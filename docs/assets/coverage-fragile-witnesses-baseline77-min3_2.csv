@@ -1,0 +1,6 @@
+target_x_m,target_y_m,nominal_candidate_positions,nominal_phase_configurations,passing_all_27_probes,largest_passing_probe_count,total_probes,position_probe_radius_m,heading_probe_error_rad
+-4.075,19.295,174,855,0,21,27,.05,0.174532925199
+-3.925,19.295,165,769,0,21,27,.05,0.174532925199
+-15.025,5.195,10,25,0,15,27,.05,0.174532925199
+-10.825,5.045,4,7,0,15,27,.05,0.174532925199
+14.975,-9.805,4,6,0,13,27,.05,0.174532925199

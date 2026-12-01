@@ -31,14 +31,17 @@ only after observing the stated behavior and record unverified work honestly.
 - Preserve source-image headers in detections. Use the image timestamp for
   TF2 person localization, not a latest transform while the robot is turning.
 - Read the original assignment in `README.md`; it is the project specification.
-- The current `search` executable is a readiness starter, not an implemented
-  autonomous mission. Describe unfinished behavior accurately.
+- `search` includes source-time perception and optional full/smoke mission
+  modes. Use the current acceptance evidence to describe verified behavior;
+  implementation or a short smoke run alone does not prove a full mission.
 - Do not hardcode known person locations into the search algorithm or invent
   detector-range measurements, localization accuracy, or report results.
 
 # Useful entry points
 
-- `search/src/search.cpp`: C++ subscriptions, TF2 and MRTP Navigator starter.
+- `search/src/search.cpp`: C++ source-time perception and mission integration.
+- `search/src/mission_controller.cpp`: supervised mission states and scan evidence.
+- `search/src/navigator_worker.cpp`: isolated MRTP Navigator action calls.
 - `detector/detector/detector_node.py`: CPU YOLO person detections.
 - `scripts/project.sh`: build, warehouse, detector, search, topics, teleop.
 - `setup-logs/`: local runtime checks; ignored by Git.

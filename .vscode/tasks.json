@@ -15,68 +15,185 @@
       "label": "Build project",
       "type": "process",
       "command": "/bin/bash",
-      "args": ["${workspaceFolder}/scripts/project.sh", "build"],
+      "args": [
+        "${workspaceFolder}/scripts/project.sh",
+        "build"
+      ],
       "windows": {
         "command": "powershell.exe",
-        "args": ["-NoLogo", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}\\.vscode\\Run-Task.ps1", "build"]
+        "args": [
+          "-NoLogo",
+          "-NoProfile",
+          "-ExecutionPolicy",
+          "Bypass",
+          "-File",
+          "${workspaceFolder}\\.vscode\\Run-Task.ps1",
+          "build"
+        ]
       },
-      "group": { "kind": "build", "isDefault": true },
-      "problemMatcher": ["$gcc"]
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": [
+        "$gcc"
+      ]
     },
     {
-      "label": "Start warehouse + RViz",
+      "label": "Start warehouse",
       "type": "process",
       "command": "/bin/bash",
-      "args": ["${workspaceFolder}/scripts/project.sh", "warehouse"],
+      "args": [
+        "${workspaceFolder}/scripts/project.sh",
+        "warehouse"
+      ],
       "windows": {
         "command": "powershell.exe",
-        "args": ["-NoLogo", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}\\.vscode\\Run-Task.ps1", "warehouse"]
+        "args": [
+          "-NoLogo",
+          "-NoProfile",
+          "-ExecutionPolicy",
+          "Bypass",
+          "-File",
+          "${workspaceFolder}\\.vscode\\Run-Task.ps1",
+          "warehouse"
+        ]
       },
-      "problemMatcher": []
+      "problemMatcher": [
+
+      ]
     },
     {
       "label": "Run detector",
       "type": "process",
       "command": "/bin/bash",
-      "args": ["${workspaceFolder}/scripts/project.sh", "detector"],
+      "args": [
+        "${workspaceFolder}/scripts/project.sh",
+        "detector"
+      ],
       "windows": {
         "command": "powershell.exe",
-        "args": ["-NoLogo", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}\\.vscode\\Run-Task.ps1", "detector"]
+        "args": [
+          "-NoLogo",
+          "-NoProfile",
+          "-ExecutionPolicy",
+          "Bypass",
+          "-File",
+          "${workspaceFolder}\\.vscode\\Run-Task.ps1",
+          "detector"
+        ]
       },
-      "problemMatcher": []
+      "problemMatcher": [
+
+      ]
     },
     {
       "label": "Run stationary perception",
       "type": "process",
       "command": "/bin/bash",
-      "args": ["${workspaceFolder}/scripts/project.sh", "search"],
+      "args": [
+        "${workspaceFolder}/scripts/project.sh",
+        "search"
+      ],
       "windows": {
         "command": "powershell.exe",
-        "args": ["-NoLogo", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}\\.vscode\\Run-Task.ps1", "search"]
+        "args": [
+          "-NoLogo",
+          "-NoProfile",
+          "-ExecutionPolicy",
+          "Bypass",
+          "-File",
+          "${workspaceFolder}\\.vscode\\Run-Task.ps1",
+          "search"
+        ]
       },
-      "problemMatcher": []
+      "problemMatcher": [
+
+      ]
     },
     {
       "label": "List ROS topics",
       "type": "process",
       "command": "/bin/bash",
-      "args": ["${workspaceFolder}/scripts/project.sh", "topics"],
+      "args": [
+        "${workspaceFolder}/scripts/project.sh",
+        "topics"
+      ],
       "windows": {
         "command": "powershell.exe",
-        "args": ["-NoLogo", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}\\.vscode\\Run-Task.ps1", "topics"]
+        "args": [
+          "-NoLogo",
+          "-NoProfile",
+          "-ExecutionPolicy",
+          "Bypass",
+          "-File",
+          "${workspaceFolder}\\.vscode\\Run-Task.ps1",
+          "topics"
+        ]
       },
-      "problemMatcher": []
+      "problemMatcher": [
+
+      ]
     },
     {
       "label": "Drive robot with keyboard",
       "type": "process",
       "command": "/bin/bash",
-      "args": ["${workspaceFolder}/scripts/project.sh", "teleop"],
+      "args": [
+        "${workspaceFolder}/scripts/project.sh",
+        "teleop"
+      ],
       "windows": {
         "command": "powershell.exe",
-        "args": ["-NoLogo", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}\\.vscode\\Run-Task.ps1", "teleop"]
+        "args": [
+          "-NoLogo",
+          "-NoProfile",
+          "-ExecutionPolicy",
+          "Bypass",
+          "-File",
+          "${workspaceFolder}\\.vscode\\Run-Task.ps1",
+          "teleop"
+        ]
       },
-      "problemMatcher": []
+      "problemMatcher": [
+
+      ]
+    },
+    {
+      "label": "Run full warehouse mission",
+      "type": "process",
+      "command": "/bin/bash",
+      "args": [
+        "${workspaceFolder}/scripts/project.sh",
+        "mission"
+      ],
+      "problemMatcher": [
+
+      ]
+    },
+    {
+      "label": "Run mission smoke test (subset)",
+      "type": "process",
+      "command": "/bin/bash",
+      "args": [
+        "${workspaceFolder}/scripts/project.sh",
+        "smoke"
+      ],
+      "problemMatcher": [
+
+      ]
+    },
+    {
+      "label": "Open people RViz",
+      "type": "process",
+      "command": "/bin/bash",
+      "args": [
+        "${workspaceFolder}/scripts/project.sh",
+        "rviz"
+      ],
+      "problemMatcher": [
+
+      ]
     }
   ]
 }

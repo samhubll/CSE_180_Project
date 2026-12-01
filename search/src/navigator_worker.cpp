@@ -1,0 +1,152 @@
+// Copyright 2026 CSE180 student
+// SPDX-License-Identifier: Apache-2.0
+// One MRTP action per owned process. The parent enforces the wall watchdog,
+// independently cancels outstanding Nav2 goals, and reaps this process.
+#include <chrono>
+#include <cmath>
+#include <filesystem>
+#include <fstream>
+#include <iostream>
+#include <limits>
+#include <memory>
+#include <stdexcept>
+#include <string>
+#include <thread>
+
+#include "navigation/navigation.hpp"
+#include "nlohmann/json.hpp"
+#include "rclcpp/rclcpp.hpp"
+
+namespace
+{
+using Steady = std::chrono::steady_clock;
+
+void write_result(const std::string & path, const nlohmann::json & result)
+{
+  const std::string temporary = path + ".tmp";
+  std::ofstream output(temporary, std::ios::trunc);
+  if (!output) {
+    throw std::runtime_error("Cannot write action result " + path);
+  }
+  output << result.dump(2) << '\n';
+  output.close();
+  if (!output) {
+    throw std::runtime_error("Cannot finish action result " + path);
+  }
+  std::filesystem::rename(temporary, path);
+}
+
+const char * result_name(rclcpp_action::ResultCode result)
+{
+  switch (result) {
+    case rclcpp_action::ResultCode::SUCCEEDED: return "success";
+    case rclcpp_action::ResultCode::ABORTED: return "aborted";
+    case rclcpp_action::ResultCode::CANCELED: return "canceled";
+    default: return "unknown";
+  }
+}
+}  // namespace
+
+int main(int argc, char ** argv)
+{
+  rclcpp::init(argc, argv);
+  std::unique_ptr<Navigator> navigator;
+  std::string output_path;
+  nlohmann::json record = {{"status", "error"}, {"accepted", false}};
+  const auto wall_started = Steady::now();
+  bool task_finished = false;
+  int exit_code = 2;
+  try {
+    navigator = std::make_unique<Navigator>(false, false);
+    if (!navigator->get_parameter("use_sim_time").as_bool()) {
+      throw std::runtime_error("navigator_worker requires use_sim_time:=true");
+    }
+    const auto mode = navigator->declare_parameter<std::string>("mode", "");
+    output_path = navigator->declare_parameter<std::string>("output_path", "");
+    const double unset = std::numeric_limits<double>::quiet_NaN();
+    const auto x = navigator->declare_parameter<double>("x", unset);
+    const auto y = navigator->declare_parameter<double>("y", unset);
+    const auto yaw = navigator->declare_parameter<double>("yaw", unset);
+    const auto angle = navigator->declare_parameter<double>("angle", unset);
+    if (output_path.empty() || (mode != "navigate" && mode != "spin")) {
+      throw std::runtime_error("Require output_path and mode=navigate|spin");
+    }
+    if ((mode == "navigate" &&
+      (!std::isfinite(x) || !std::isfinite(y) || !std::isfinite(yaw))) ||
+      (mode == "spin" && (!std::isfinite(angle) || std::abs(angle) > 6.283185307179586)))
+    {
+      throw std::runtime_error("Require finite goal coordinates or bounded spin angle");
+    }
+    record["mode"] = mode;
+    record["status"] = "starting";
+    write_result(output_path, record);
+    // Receive /clock on Navigator itself, before timestamping its first goal.
+    // No external executor owns this node; MRTP spins it internally below.
+    const auto clock_deadline = Steady::now() + std::chrono::seconds(10);
+    while (rclcpp::ok() && navigator->now().nanoseconds() <= 0 &&
+      Steady::now() < clock_deadline)
+    {
+      rclcpp::spin_some(navigator->get_node_base_interface());
+      std::this_thread::sleep_for(std::chrono::milliseconds(10));
+    }
+    if (!rclcpp::ok() || navigator->now().nanoseconds() <= 0) {
+      throw std::runtime_error("No simulated clock before action");
+    }
+    const auto sim_started = navigator->now().nanoseconds();
+    bool accepted;
+    if (mode == "navigate") {
+      auto target = std::make_shared<geometry_msgs::msg::Pose>();
+      target->position.x = x;
+      target->position.y = y;
+      target->orientation.z = std::sin(yaw / 2);
+      target->orientation.w = std::cos(yaw / 2);
+      accepted = navigator->GoToPose(target);
+    } else {
+      accepted = navigator->Spin(angle);
+    }
+    record["accepted"] = accepted;
+    if (!accepted) {
+      record["status"] = "rejected";
+      task_finished = true;
+    } else {
+      record["status"] = "running";
+      write_result(output_path, record);
+      while (rclcpp::ok() && !navigator->IsTaskComplete()) {
+        std::this_thread::sleep_for(std::chrono::milliseconds(10));
+      }
+      if (!rclcpp::ok()) {
+        record["status"] = "canceled";
+      } else {
+        record["status"] = result_name(navigator->GetResult());
+        task_finished = true;
+      }
+    }
+    record["simulated_sec"] = (navigator->now().nanoseconds() - sim_started) * 1e-9;
+    record["wall_sec"] = std::chrono::duration<double>(Steady::now() - wall_started).count();
+    write_result(output_path, record);
+    exit_code = record["status"] == "success" ? 0 : 1;
+  } catch (const std::exception & error) {
+    record["status"] = "error";
+    record["reason"] = error.what();
+    record["wall_sec"] = std::chrono::duration<double>(Steady::now() - wall_started).count();
+    std::cerr << "navigator_worker: " << error.what() << '\n';
+    if (!output_path.empty()) {
+      try {
+        write_result(output_path, record);
+      } catch (const std::exception & write_error) {
+        std::cerr << write_error.what() << '\n';
+      }
+    }
+  }
+  if (navigator && task_finished && rclcpp::ok()) {
+    navigator.reset();
+  } else {
+    // Navigator::~Navigator() invokes CancelTask(), whose waits are unbounded.
+    // On interrupted/exceptional paths the parent owns cancellation and reaps
+    // us; leave this process-local allocation to the OS instead of hanging in
+    // that destructor. No allocation survives the process.
+    (void)navigator.release();
+  }
+  rclcpp::shutdown();
+  return exit_code;
+}

@@ -23,13 +23,19 @@ camera rate 10 Hz in simulated time. The initial confidence threshold remains
 range/angle results are recorded; final whole-world search accuracy remains
 unmeasured.
 
-`search` now implements the stationary perception slice: bounded timestamp
+`search` retains the verified stationary perception slice: bounded timestamp
 matching, robust depth projection, image-time TF, distinct-image track
-confirmation and stable map markers. A visible default person has been
-confirmed live. Waypoint exploration, unknown-person coverage, return-home
-behavior and final mission/report results remain unfinished. See
+confirmation and stable map markers. It now also contains an explicit C++
+mission controller, supervised MRTP action workers, readiness/localization
+checks, image-time scan-credit gates and recorded-home return logic. Default
+`search` remains perception-only; full and smoke modes are explicit. This
+new implementation still needs complete runtime acceptance. Unknown-person
+coverage, achieved home return and final mission/report/archive results are
+not yet verified. See
 [sensor inspection](docs/sensor-contract.md), [implementation policy](docs/perception.md)
-and [actual validation](docs/perception-validation.md).
+and [actual validation](docs/perception-validation.md). The
+[December 1 implementation record](docs/implementation-progress.md) preserves
+the failed integration attempts and separates fixes from unverified outcomes.
 
 ## Milestones
 
@@ -92,8 +98,9 @@ Target: November 23 to 27. Dependency: milestones 1 and 2.
   of view, measured range, shelf occlusions and spin coverage.
 - [x] Save a map picture showing waypoint order, viewing directions and gaps.
 - [ ] Close or explicitly justify the remaining reachable-floor coverage gaps
-  and verify full open-area coverage; residual cells remain in the northern
-  rack pocket and other near-cutoff strips of the stationary-view model.
+  and verify full open-area coverage. The revised exact-pose model sees all
+  reachable safe-floor cell centers, but edge-floor gaps and execution-
+  tolerance losses remain; full coverage is not established.
 
 Acceptance: range and threshold notes contain measurements; the route covers
 each reachable open area from useful viewpoints. Use warehouse geometry and
@@ -102,13 +109,24 @@ sensor reach to choose the route, not knowledge of where default people stand.
 Measurement and planning deliverables are recorded in
 [detector-range.md](docs/detector-range.md) and
 [coverage-plan.md](docs/coverage-plan.md). Full coverage acceptance remains
-**unproven**: the current 52-stop plan has measured geometric gaps, and map
-localization drift caused observed accuracy failures. Neither the geometric
-visibility percentage nor read-only planner success proves a completed search.
+**unproven**: the current 70-stop plan uses independently measured 2.7–8 m
+radial range and a separate 2.611 m optical-depth minimum. It has 99.7531%
+native-grid known-free visibility, leaving 3.1608 m² edge-floor gaps; pose/yaw
+tolerance probes also lose some safe-floor coverage. The 52-stop evidence
+remains labeled as historical. Map localization drift caused observed
+accuracy failures. Neither geometric visibility nor read-only planner success
+proves a completed search. The [near-range extension](docs/near-range-validation.md)
+retains all 13 new trials, with nine post-cleanup repeats supplying 90/90
+recognized and accurate localizations; its slight cropping and on-axis scope
+remain explicit.
 
 ### 4 Integrate the Nav2 mission
 
 Target: November 27 to December 2. Dependency: milestones 2 and 3.
+
+The C++ state machine and supporting checks are implemented. The boxes below
+remain **unchecked pending actual final runtime acceptance**; source presence
+or an earlier stationary/unit test does not complete this milestone.
 
 - [ ] Implement explicit mission states for waiting/localization, visiting a
   waypoint, scanning/spinning, returning home and completing the report.
@@ -125,8 +143,11 @@ Target: November 27 to December 2. Dependency: milestones 2 and 3.
 
 Acceptance: a complete default-world mission reaches its phases in order,
 perception remains live during movement, navigation failures are handled,
-and the robot returns within the configured Nav2 goal tolerances. Record the
-actual home error and task results. Use Nav2 for motion and obstacle avoidance.
+and the robot returns to its actual recorded home within 0.25 m xy and
+0.10 rad yaw, with successful actions, stopped motion and verified cleanup.
+The full compiled route has 70 stops and 560 required views. Record achieved
+view evidence, actual home error and task results. Use Nav2 for motion and
+obstacle avoidance; a smoke subset or planned path does not satisfy acceptance.
 
 ### 5 Validate accuracy and unknown placements
 
@@ -254,3 +275,45 @@ Next is milestone 4 integration, including localization readiness/drift
 handling, measured scan completion and return-home states. Route gap review
 and final unknown-placement/mission accuracy remain required; no autonomous
 search mission or return-home behavior was executed or implemented here.
+
+### December 1 session: implementation present, final validation pending
+
+Implemented explicit C++ mission states, supervised MRTP Navigator action
+processes with wall deadlines/two-attempt budgets, cancellation/cleanup,
+legitimate map/AMCL/laser readiness and localization-epoch handling. Perception
+keeps its timestamp-matched robust depth/image-time TF behavior. Scans have
+separate processed-image evidence, so empty arrays count while duplicate,
+transit and old-heading frames do not. Actual starting map xy/yaw is recorded
+before movement; achieved return and stopped cleanup gate successful completion.
+These are implementation facts, not a full-mission PASS.
+
+The revised geometry-only route has 70 stops with eight stationary headings
+per stop. New near-range trials measured 90/90 recognized and accurately
+localized images in the nine post-cleanup repeats. All 130 trial images,
+the four supplementary duplicate-search setup warnings, source-time rejection
+evidence and restored default-world proof remain documented. The route uses
+2.7–8 m radial range plus a 2.611 m usable optical-depth minimum; it does not
+remove the retained 2.058 m failures or claim near-sector edge performance
+from on-axis measurements. Current full-floor and execution-sensitivity gaps
+remain explicit in the coverage notes.
+
+Three earlier one-stop integration attempts failed before completing any of
+their eight views: AMCL covariance roundoff rejected valid near-zero values;
+a subsequent run had no simulation clock after the included display/world
+shutdown; a third was falsely blocked by a known-hit-fraction gate despite
+61 known laser hits and 0.060/0.090 m median/p90 residuals. The retained
+[implementation record](docs/implementation-progress.md) gives exact result
+paths and durations. Focused fixes now tolerate covariance down to -1e-9,
+run RViz separately from the warehouse, and require at least 40 known finite
+hits with unchanged 0.20/0.50 m residual limits while retaining unknown-hit
+diagnostics. Their affected live checks still need repetition on final code.
+
+Build/run helpers now distinguish stationary perception, smoke and full
+missions, embed a source/configuration identity and preserve new result paths.
+Read-only C++ environment collection, independent one-to-one scoring,
+explicit C++ uncertainty injection, a strict 34-gate acceptance matrix and
+whole-workspace extraction/build packaging tools are available. The final
+Release build/scoped checks and live acceptance remain in progress. No full
+mission, final report PDF, extracted ZIP build, unknown-placement success or
+oral demonstration is certified by this record. All milestone 4–6 acceptance
+boxes remain unchecked until actual final evidence supports them.

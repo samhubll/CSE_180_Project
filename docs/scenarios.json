@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "locked_before_execution_utc": "2026-12-01",
+  "scope": "Independent validation fixtures only. Production search never reads this file.",
+  "criteria": {
+    "max_horizontal_error_m": 0.5,
+    "minimum_distinct_images": 2,
+    "allow_extra_confirmed_tracks": false,
+    "require_full_route": true,
+    "home_xy_tolerance_m": 0.25,
+    "home_yaw_tolerance_rad": 0.10
+  },
+  "scenarios": [
+    {
+      "id": "default-world",
+      "kind": "required_success",
+      "status": "locked_pending_run",
+      "description": "Restored default world; ordinary launch localization; fresh search tracks and markers.",
+      "truth": [
+        {"id": "default-standing", "model": "Person 1 - Standing", "x": 1.0, "y": -1.0, "z": 0.0, "yaw": 1.57},
+        {"id": "default-walking", "model": "Person 2 - Walking", "x": -12.0, "y": 15.0, "z": 0.0, "yaw": 0.0}
+      ]
+    },
+    {
+      "id": "added-ordinary",
+      "kind": "required_success",
+      "status": "locked_pending_visibility_and_run",
+      "description": "Default people plus an independently placed standing person in the ordinary southern aisle. Verify visible full-body source images before scoring success.",
+      "inherits": "default-world",
+      "truth": [{"id": "ordinary-added", "model": "Validation ordinary person", "x": -5.0, "y": -9.0, "z": 0.0, "yaw": 0.0}]
+    },
+    {
+      "id": "added-partial",
+      "kind": "required_success",
+      "status": "locked_pending_visibility_and_run",
+      "description": "Default people plus a standing person beside the western end of the middle northern shelf. Required partial-occlusion condition: an actual planned-view source image shows the full head and contiguous upper torso while the shelf hides part of the lower body. Save image and identify the occluding shelf. If this condition is not achieved, report setup failure; do not quietly substitute a fully occluded diagnostic.",
+      "inherits": "default-world",
+      "truth": [{"id": "partial-added", "model": "Validation partial person", "x": -5.85, "y": 9.8, "z": 0.0, "yaw": 0.0}]
+    },
+    {
+      "id": "added-weak-pocket",
+      "kind": "required_success",
+      "status": "locked_pending_visibility_and_run",
+      "description": "Default people plus a standing person on the west aisle strip identified as weak in the baseline coverage model. Verify actual source-image visibility; a model or spawn collision is a setup failure, not a missed required scenario to relabel after testing.",
+      "inherits": "default-world",
+      "truth": [{"id": "weak-added", "model": "Validation weak pocket person", "x": -13.7, "y": -10.45, "z": 0.0, "yaw": 1.57}]
+    },
+    {
+      "id": "second-start",
+      "kind": "required_success",
+      "status": "locked_pending_run",
+      "description": "Drive to a different legitimate map pose with Nav2 before starting a fresh full search. Record the actual localized home; do not teleport or truth-seed AMCL. The full mission must return to that recorded pose and orientation.",
+      "inherits": "default-world",
+      "truth": []
+    },
+    {
+      "id": "temporary-obstacle",
+      "kind": "required_success",
+      "status": "locked_pending_run",
+      "description": "Place a temporary Gazebo obstacle across an upcoming planned transit after the mission starts. Require observed avoidance/replanning or bounded explicit incomplete status without false view credit. Remove the obstacle and repeat the affected transit successfully. Record obstacle dimensions, pose, times and action outcomes before interpreting results."
+    },
+    {
+      "id": "close-pair",
+      "kind": "diagnostic",
+      "status": "locked_pending_run",
+      "description": "Two added people separated by 0.4 m in an open aisle. Report recognition, distinct tracks and one-to-one errors. The mandated 0.6 m merge rule may merge them; this diagnostic cannot replace a required added-person success scenario.",
+      "truth": [
+        {"id": "close-a", "model": "Validation close A", "x": -5.0, "y": -9.0, "z": 0.0, "yaw": 0.0},
+        {"id": "close-b", "model": "Validation close B", "x": -5.0, "y": -8.6, "z": 0.0, "yaw": 0.0}
+      ]
+    },
+    {"id": "failure-unreachable", "kind": "required_failure_handling", "status": "locked_pending_run", "description": "An independently supplied unreachable test goal must produce rejection, abort or bounded timeout, cancellation and explicit incomplete status."},
+    {"id": "failure-detector", "kind": "required_failure_handling", "status": "locked_pending_run", "description": "Stop the owned detector during an active scan; missing processed images cannot complete that view."},
+    {"id": "failure-depth", "kind": "required_failure_handling", "status": "locked_pending_run", "description": "Temporarily remove the configured depth stream; no stale/latest-depth localization and no complete mission."},
+    {"id": "failure-tf", "kind": "required_failure_handling", "status": "locked_pending_run", "description": "Remove required image-time TF/history; reject or retry within a bound without fabricated points or false view completion."},
+    {"id": "failure-clock", "kind": "required_failure_handling", "status": "locked_pending_run", "description": "Pause the simulation clock while an action or scan is active; a wall-time watchdog must cancel/stop and report incomplete."},
+    {"id": "failure-localization", "kind": "required_failure_handling", "status": "locked_pending_run", "description": "Interrupt AMCL or supply an explicit legitimate relocalization discontinuity; reject incompatible epochs and fail safely or recover explicitly without Gazebo truth."},
+    {"id": "failure-cancel", "kind": "required_failure_handling", "status": "locked_pending_run", "description": "Cancel/Ctrl+C during an action; verify owned process cleanup, zero velocity and repeatable startup with no remaining competing goal."},
+    {"id": "build-tests", "kind": "automated", "status": "repeatable"},
+    {"id": "geometry", "kind": "automated", "status": "repeatable"},
+    {"id": "packaging", "kind": "automated", "status": "repeatable"},
+    {"id": "observed-demo", "kind": "required_observation", "status": "pending"}
+  ]
+}

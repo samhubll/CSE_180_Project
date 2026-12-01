@@ -22,6 +22,11 @@ namespace search_perception
 // image time: TF2 treats it as a request for its latest transform.
 int64_t stamp_ns(const builtin_interfaces::msg::Time & stamp);
 
+// Metadata/buffer validity is separate from ROI support. An empty processed
+// camera view may have only no-return pixels and must not create a person.
+bool valid_depth_layout(
+  const sensor_msgs::msg::Image & image, std::string * reason = nullptr);
+
 struct DepthOptions
 {
   double roi_fraction = 0.5;

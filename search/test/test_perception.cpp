@@ -120,6 +120,29 @@ TEST(Depth, MedianRejectsInvalidValuesAndOutliers)
   EXPECT_DOUBLE_EQ(sample->v, 9.5);
 }
 
+TEST(Depth, LayoutValidityIsSeparateFromPersonDepthSupport)
+{
+  auto frame = image32();
+  fill(frame, std::numeric_limits<double>::infinity());
+  EXPECT_TRUE(sp::valid_depth_layout(frame));
+  EXPECT_FALSE(sp::sample_depth(frame, box()));
+  auto malformed = frame;
+  malformed.data.pop_back();
+  EXPECT_FALSE(sp::valid_depth_layout(malformed));
+  malformed = frame;
+  malformed.step = frame.width * 4 - 1;
+  EXPECT_FALSE(sp::valid_depth_layout(malformed));
+  malformed = frame;
+  malformed.encoding = "rgb8";
+  EXPECT_FALSE(sp::valid_depth_layout(malformed));
+  malformed = frame;
+  malformed.is_bigendian = 2;
+  EXPECT_FALSE(sp::valid_depth_layout(malformed));
+  malformed = frame;
+  malformed.height = 0;
+  EXPECT_FALSE(sp::valid_depth_layout(malformed));
+}
+
 TEST(Depth, EvenMedianAveragesCentralValues)
 {
   auto image = image32();

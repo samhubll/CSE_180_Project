@@ -1,0 +1,993 @@
+// Copyright 2026 CSE180 student
+// SPDX-License-Identifier: Apache-2.0
+#include "search/mission_controller.hpp"
+
+#include <algorithm>
+#include <cmath>
+#include <csignal>
+#include <filesystem>
+#include <fstream>
+#include <limits>
+#include <stdexcept>
+#include <utility>
+#include <fcntl.h>
+#include <sys/prctl.h>
+#include <sys/types.h>
+#include <sys/wait.h>
+#include <unistd.h>
+
+#include "search/perception.hpp"
+#include "geometry_msgs/msg/point_stamped.hpp"
+#include "tf2/utils.hpp"
+#include "tf2_geometry_msgs/tf2_geometry_msgs.hpp"
+
+namespace search_mission
+{
+namespace
+{
+using Json = nlohmann::json;
+using Steady = std::chrono::steady_clock;
+double elapsed(Steady::time_point since)
+{
+  return std::chrono::duration<double>(Steady::now() - since).count();
+}
+Json pose_json(const search_coverage::Waypoint & p)
+{
+  return {{"x", p.x}, {"y", p.y}, {"yaw", p.yaw},
+    {"position_tolerance_m", p.position_tolerance_m}};
+}
+bool finite_quaternion(const geometry_msgs::msg::Quaternion & q)
+{
+  const double norm = q.x * q.x + q.y * q.y + q.z * q.z + q.w * q.w;
+  return std::isfinite(norm) && std::abs(norm - 1.0) < 0.01;
+}
+}  // namespace
+
+Controller::Controller(
+  rclcpp::Node & node, tf2_ros::Buffer & tf,
+  std::function<SensorHealth()> sensors, std::function<Json()> people,
+  std::function<void()> quarantine)
+: node_(node), tf_(tf), sensors_(std::move(sensors)), people_(std::move(people)),
+  quarantine_(std::move(quarantine))
+{
+  mode_ = node_.declare_parameter<std::string>("mission_mode", "perception");
+  if (mode_ != "perception" && mode_ != "full" && mode_ != "smoke") {
+    throw std::runtime_error("mission_mode must be perception, full or smoke");
+  }
+  enabled_ = mode_ != "perception";
+  if (!enabled_) {return;}
+  source_identity_ = node_.declare_parameter<std::string>("source_identity",
+      SEARCH_SOURCE_IDENTITY);
+  if (source_identity_ != SEARCH_SOURCE_IDENTITY) {
+    throw std::runtime_error("Source identity differs from this binary; rebuild before running");
+  }
+  output_ = node_.declare_parameter<std::string>("mission_output", "/tmp/cse180-mission.json");
+  if (output_.empty() || std::filesystem::exists(output_) ||
+    std::filesystem::exists(output_ + ".events.jsonl"))
+  {
+    throw std::runtime_error("mission_output must be new and nonempty; preserve old evidence");
+  }
+  const auto parent = std::filesystem::path(output_).parent_path();
+  if (!parent.empty()) {std::filesystem::create_directories(parent);}
+  events_path_ = output_ + ".events.jsonl";
+  std::ofstream probe(events_path_, std::ios::app);
+  if (!probe) {throw std::runtime_error("Cannot write mission evidence");}
+  route_ = search_coverage::warehouse_waypoints();
+  const auto smoke_count = node_.declare_parameter<int>("smoke_waypoints", 2);
+  const auto smoke_start = node_.declare_parameter<int>("smoke_start_index", 0);
+  if (mode_ == "smoke") {
+    if (smoke_count < 1 || smoke_start < 0 ||
+      static_cast<std::size_t>(smoke_start + smoke_count) > route_.size())
+    {
+      throw std::runtime_error("Invalid smoke subset; full always executes entire compiled route");
+    }
+    route_ = {route_.begin() + smoke_start, route_.begin() + smoke_start + smoke_count};
+  }
+  const auto validation_goal = node_.declare_parameter<std::vector<double>>(
+    "validation_goal_override", std::vector<double>{});
+  const auto acknowledge_validation = node_.declare_parameter<bool>(
+    "acknowledge_validation", false);
+  if (!validation_goal.empty()) {
+    if (mode_ != "smoke" || !acknowledge_validation || validation_goal.size() != 3 ||
+      !std::all_of(validation_goal.begin(), validation_goal.end(),
+      [](double v) {return std::isfinite(v);}))
+    {
+      throw std::runtime_error(
+              "A validation goal requires smoke mode, explicit acknowledgement and finite x/y/yaw");
+    }
+    // Failure fixture only. Full mode always uses the entire compiled route.
+    route_ = {{validation_goal[0], validation_goal[1], validation_goal[2], 0.25}};
+  }
+  amcl_topic_ = node_.declare_parameter<std::string>("amcl_topic", "/amcl_pose");
+  startup_timeout_ = node_.declare_parameter<double>("readiness_wall_timeout_sec", 90.0);
+  goal_timeout_ = node_.declare_parameter<double>("goal_wall_timeout_sec", 240.0);
+  spin_timeout_ = node_.declare_parameter<double>("spin_wall_timeout_sec", 45.0);
+  view_timeout_ = node_.declare_parameter<double>("view_wall_timeout_sec", 20.0);
+  clock_timeout_ = node_.declare_parameter<double>("clock_stall_wall_sec", 3.0);
+  return_xy_ = node_.declare_parameter<double>("home_xy_tolerance_m", 0.25);
+  return_yaw_ = node_.declare_parameter<double>("home_yaw_tolerance_rad", 0.10);
+  covariance_xy_ = node_.declare_parameter<double>("max_amcl_xy_variance", 0.25);
+  covariance_yaw_ = node_.declare_parameter<double>("max_amcl_yaw_variance", 0.12);
+  quality_median_limit_ = node_.declare_parameter<double>("max_scan_map_median_m", 0.20);
+  quality_p90_limit_ = node_.declare_parameter<double>("max_scan_map_p90_m", 0.50);
+  max_attempts_ = node_.declare_parameter<int>("max_action_attempts", 2);
+  for (double value : {startup_timeout_, goal_timeout_, spin_timeout_, view_timeout_,
+      clock_timeout_, return_xy_, return_yaw_, covariance_xy_, covariance_yaw_,
+      quality_median_limit_, quality_p90_limit_})
+  {
+    if (!std::isfinite(value) || value <= 0) {
+      throw std::runtime_error("Mission deadlines/tolerances must be finite and positive");
+    }
+  }
+  if (max_attempts_ < 1 || max_attempts_ > 3 || return_xy_ > 0.25 ||
+    return_yaw_ > search_coverage::kMaximumHeadingErrorRad)
+  {
+    throw std::runtime_error("Invalid bounded action budget or loose home tolerances");
+  }
+  char executable[4096];
+  const auto length = readlink("/proc/self/exe", executable, sizeof(executable) - 1);
+  if (length <= 0) {throw std::runtime_error("Cannot locate installed Navigator worker");}
+  executable[length] = '\0';
+  worker_path_ = (std::filesystem::path(executable).parent_path() / "navigator_worker").string();
+  if (access(worker_path_.c_str(), X_OK) != 0) {
+    throw std::runtime_error("navigator_worker is not installed next to search");
+  }
+  map_subscription_ = node_.create_subscription<nav_msgs::msg::OccupancyGrid>(
+    "/map", rclcpp::QoS(1).reliable().transient_local(),
+    [this](const nav_msgs::msg::OccupancyGrid & map) {
+      have_map_ = map.header.frame_id == "map" && std::isfinite(map.info.resolution) &&
+      map.info.resolution > 0 && map.info.width > 0 && map.info.height > 0 &&
+      map.data.size() == static_cast<std::size_t>(map.info.width) * map.info.height &&
+      std::any_of(map.data.begin(), map.data.end(), [](int8_t v) {return v == 0;});
+      if (have_map_ && !map_distance_) {
+        search_localization::Grid grid;
+        grid.width = map.info.width; grid.height = map.info.height;
+        grid.resolution = map.info.resolution;
+        grid.origin_x = map.info.origin.position.x; grid.origin_y = map.info.origin.position.y;
+        grid.origin_yaw = tf2::getYaw(map.info.origin.orientation);
+        grid.data = map.data;
+        map_distance_ = std::make_unique<search_localization::DistanceField>(grid);
+        event("localization_map_loaded", {{"width", grid.width}, {"height", grid.height},
+          {"resolution", grid.resolution}, {"occupied_cells", map_distance_->occupied_cells()}});
+      }
+    });
+  scan_subscription_ = node_.create_subscription<sensor_msgs::msg::LaserScan>(
+    "/scan", rclcpp::SensorDataQoS(), [this](const sensor_msgs::msg::LaserScan & scan) {
+      const auto source = search_perception::stamp_ns(scan.header.stamp);
+      if (!map_distance_ || source <= 0 || source - quality_ns_ < 500000000LL ||
+      !std::isfinite(scan.angle_min) || !std::isfinite(scan.angle_increment))
+      {
+        return;
+      }
+      geometry_msgs::msg::TransformStamped transform;
+      try {
+        transform = tf_.lookupTransform("map", scan.header.frame_id, rclcpp::Time(source));
+      } catch (const tf2::TransformException &) {
+        return;
+      }
+      std::vector<search_localization::Hit> hits;
+      const std::size_t stride = std::max<std::size_t>(1, scan.ranges.size() / 180);
+      for (std::size_t i = 0; i < scan.ranges.size(); i += stride) {
+        const double range = scan.ranges[i];
+        if (!std::isfinite(range) || range < std::max(0.1f, scan.range_min) ||
+        range > std::min(30.0f, scan.range_max)) {continue;}
+        const double angle = scan.angle_min + i * scan.angle_increment;
+        geometry_msgs::msg::PointStamped ray, mapped;
+        ray.point.x = range * std::cos(angle); ray.point.y = range * std::sin(angle);
+        tf2::doTransform(ray, mapped, transform);
+        hits.push_back({mapped.point.x, mapped.point.y});
+      }
+      map_quality_ = map_distance_->evaluate(hits);
+      quality_ns_ = source;
+      if (source / 5000000000LL != last_quality_log_ns_ / 5000000000LL) {
+        last_quality_log_ns_ = source;
+        event("scan_map_quality", {{"source_ns", source}, {"support", map_quality_.support},
+          {"finite_hits", map_quality_.finite_hits}, {"known_hits", map_quality_.known_hits},
+          {"median_m", map_quality_.median_m}, {"p90_m", map_quality_.p90_m},
+          {"sufficient", map_quality_.sufficient}});
+      }
+    });
+  amcl_subscription_ = node_.create_subscription<geometry_msgs::msg::PoseWithCovarianceStamped>(
+    amcl_topic_, rclcpp::QoS(10).reliable().transient_local(),
+    [this](const geometry_msgs::msg::PoseWithCovarianceStamped & p) {on_amcl(p);});
+  odom_subscription_ = node_.create_subscription<nav_msgs::msg::Odometry>(
+    "/odom", rclcpp::SensorDataQoS(),
+    [this](const nav_msgs::msg::Odometry & odom) {
+      const auto stamp = search_perception::stamp_ns(odom.header.stamp);
+      if (stamp <= 0 || odom.header.frame_id != "odom" ||
+      (odom.child_frame_id != "base_footprint" && odom.child_frame_id != "base_link"))
+      {
+        return;
+      }
+      if (!odometry_.empty() &&
+      stamp <= search_perception::stamp_ns(odometry_.back().header.stamp)) {return;}
+      odometry_.push_back(odom);
+      while (odometry_.size() > 1000 ||
+      stamp - search_perception::stamp_ns(odometry_.front().header.stamp) > 9000000000LL)
+      {
+        odometry_.pop_front();
+      }
+    });
+  stop_publisher_ = node_.create_publisher<geometry_msgs::msg::Twist>("/cmd_vel", 10);
+  status_publisher_ = node_.create_publisher<std_msgs::msg::String>(
+    "/search/mission_status", rclcpp::QoS(1).reliable().transient_local());
+  result_publisher_ = node_.create_publisher<std_msgs::msg::String>(
+    "/search/mission_result", rclcpp::QoS(1).reliable().transient_local());
+  navigate_client_ = rclcpp_action::create_client<nav2_msgs::action::NavigateToPose>(
+    &node_, "/navigate_to_pose");
+  spin_client_ = rclcpp_action::create_client<nav2_msgs::action::Spin>(&node_, "/spin");
+  parameter_client_ = node_.create_client<rcl_interfaces::srv::SetParameters>(
+    "/controller_server/set_parameters");
+  get_parameter_client_ = node_.create_client<rcl_interfaces::srv::GetParameters>(
+    "/controller_server/get_parameters");
+  localization_update_client_ = node_.create_client<std_srvs::srv::Empty>(
+    "/request_nomotion_update");
+  cancel_service_ = node_.create_service<std_srvs::srv::Trigger>(
+    "/search/cancel",
+    [this](const std_srvs::srv::Trigger::Request::SharedPtr,
+    std_srvs::srv::Trigger::Response::SharedPtr response) {
+      cancel("cancel_service");
+      response->success = true;
+      response->message = "Mission cancelled; outstanding actions cancelled and worker stopped";
+    });
+  created_ = state_wall_ = clock_wall_ = Steady::now();
+  localization_request_wall_ = waiting_log_wall_ = created_ - std::chrono::seconds(10);
+  event("configuration", {
+      {"mode", mode_}, {"waypoints", route_.size()}, {"headings", 8},
+      {"amcl_topic", amcl_topic_}, {"home_xy_tolerance_m", return_xy_},
+      {"home_yaw_tolerance_rad", return_yaw_}, {"max_action_attempts", max_attempts_},
+      {"clock_stall_wall_sec", clock_timeout_}, {"readiness_wall_timeout_sec", startup_timeout_},
+      {"goal_wall_timeout_sec", goal_timeout_}, {"spin_wall_timeout_sec", spin_timeout_},
+      {"view_wall_timeout_sec", view_timeout_}, {"max_amcl_xy_variance", covariance_xy_},
+      {"max_amcl_yaw_variance", covariance_yaw_}, {"settle_sim_sec", 0.5},
+      {"dwell_sim_sec", 2.0}, {"required_distinct_images", 2},
+      {"max_linear_speed_mps", 0.02}, {"max_angular_speed_rps", 0.03},
+      {"localization_jump_xy_m", 0.5}, {"localization_jump_yaw_rad", 0.35},
+      {"covariance_negative_roundoff_tolerance", 1e-9}, {"source_identity", source_identity_}});
+  timer_ = node_.create_wall_timer(std::chrono::milliseconds(50), [this]() {tick();});
+}
+
+Controller::~Controller()
+{
+  try {
+    if (enabled_ && !done_) {cancel("process_shutdown");}
+  } catch (const std::exception & error) {
+    RCLCPP_ERROR(node_.get_logger(), "Shutdown evidence/ROS error: %s", error.what());
+  }
+  for (int pid : {worker_pid_, retiring_pid_}) {
+    if (pid > 0) {
+      kill(-pid, SIGKILL);
+      (void)waitpid(pid, nullptr, WNOHANG);
+    }
+  }
+  if (enabled_ && !result_written_) {
+    try {
+      write_result(final_status_.empty() ? "failed" : final_status_,
+        final_reason_.empty() ? "exceptional_shutdown_cleanup_unverified" : final_reason_);
+    } catch (const std::exception & error) {
+      RCLCPP_ERROR(node_.get_logger(), "Cannot save exceptional shutdown: %s", error.what());
+    }
+  }
+}
+
+void Controller::event(const std::string & name, Json details)
+{
+  if (!enabled_) {return;}
+  details["event"] = name;
+  details["state"] = state_;
+  details["sim_ns"] = node_.now().nanoseconds();
+  details["wall_elapsed_sec"] = elapsed(created_);
+  std::ofstream file(events_path_, std::ios::app);
+  file << details.dump() << '\n';
+  if (!file) {throw std::runtime_error("Mission evidence write failed");}
+  if (name != "processed_image") {
+    RCLCPP_INFO(node_.get_logger(), "Mission %s", details.dump().c_str());
+  }
+}
+
+void Controller::state(const std::string & name)
+{
+  state_ = name;
+  state_wall_ = Steady::now();
+  event("state", {{"waypoint", waypoint_ + 1}, {"heading", heading_}});
+  std_msgs::msg::String message;
+  message.data = Json{{"state", name}, {"waypoint", waypoint_ + 1},
+    {"heading", heading_}, {"views_completed", views_completed_},
+    {"views_required", route_.size() * 8}}.dump();
+  status_publisher_->publish(message);
+}
+
+void Controller::on_amcl(const geometry_msgs::msg::PoseWithCovarianceStamped & pose)
+{
+  const auto stamp = search_perception::stamp_ns(pose.header.stamp);
+  const auto & p = pose.pose.pose;
+  bool valid = pose.header.frame_id == "map" && stamp > 0 &&
+    std::isfinite(p.position.x) && std::isfinite(p.position.y) &&
+    finite_quaternion(p.orientation);
+  for (double v : pose.pose.covariance) {
+    valid = valid && std::isfinite(v);
+  }
+  // AMCL's covariance subtraction can produce tiny negative diagonal values
+  // near zero (observed -2.97e-11). Reject real negatives, tolerate roundoff.
+  for (int i : {0, 7, 35}) {
+    valid = valid && pose.pose.covariance[i] >= -1e-9;
+  }
+  valid = valid && pose.pose.covariance[0] <= covariance_xy_ &&
+    pose.pose.covariance[7] <= covariance_xy_ && pose.pose.covariance[35] <= covariance_yaw_;
+  have_amcl_ = valid;
+  if (valid) {amcl_ = pose; amcl_ns_ = stamp;}
+  if (!valid && home_recorded_ && !done_) {fail("invalid_or_uncertain_amcl");}
+}
+
+bool Controller::pose_at(int64_t source, PoseSample & pose) const
+{
+  if (source <= 0 || odometry_.empty()) {return false;}
+  try {
+    const auto transform = tf_.lookupTransform("map", "base_link", rclcpp::Time(source));
+    if (!finite_quaternion(transform.transform.rotation)) {return false;}
+    const nav_msgs::msg::Odometry * before = nullptr;
+    const nav_msgs::msg::Odometry * after = nullptr;
+    for (const auto & odom : odometry_) {
+      const auto stamp = search_perception::stamp_ns(odom.header.stamp);
+      if (stamp <= source) {before = &odom;}
+      if (stamp >= source) {after = &odom; break;}
+    }
+    if (!before || !after ||
+      source - search_perception::stamp_ns(before->header.stamp) > 150000000LL ||
+      search_perception::stamp_ns(after->header.stamp) - source > 150000000LL)
+    {
+      return false;
+    }
+    const auto finite_twist = [](const nav_msgs::msg::Odometry & odom) {
+        return std::isfinite(odom.twist.twist.linear.x) &&
+               std::isfinite(odom.twist.twist.linear.y) &&
+               std::isfinite(odom.twist.twist.angular.z);
+      };
+    if (!finite_twist(*before) || !finite_twist(*after)) {return false;}
+    pose.x = transform.transform.translation.x;
+    pose.y = transform.transform.translation.y;
+    pose.yaw = tf2::getYaw(transform.transform.rotation);
+    // A frame near a stopping boundary must not borrow one nearby stopped
+    // velocity sample. Require bracketing odometry and take the larger speed.
+    pose.linear_speed = std::max(
+      std::hypot(before->twist.twist.linear.x, before->twist.twist.linear.y),
+      std::hypot(after->twist.twist.linear.x, after->twist.twist.linear.y));
+    pose.angular_speed = std::max(std::abs(before->twist.twist.angular.z),
+      std::abs(after->twist.twist.angular.z));
+    pose.source_ns = source;
+    return finite_pose(pose);
+  } catch (const tf2::TransformException &) {
+    return false;
+  }
+}
+
+bool Controller::current_pose(PoseSample & pose) const
+{
+  if (odometry_.empty()) {return false;}
+  try {
+    // Navigation/readiness may use the newest common fresh control sample.
+    // Person localization and scan images ALWAYS keep their exact source time.
+    const auto latest = tf_.lookupTransform("map", "base_link", tf2::TimePointZero);
+    const auto source = std::min(search_perception::stamp_ns(latest.header.stamp),
+      search_perception::stamp_ns(odometry_.back().header.stamp));
+    const auto current = node_.now().nanoseconds();
+    if (source <= 0 || source > current || current - source > 300000000LL) {return false;}
+    return pose_at(source, pose);
+  } catch (const tf2::TransformException &) {
+    return false;
+  }
+}
+
+bool Controller::ready(std::string & reason)
+{
+  const auto now = node_.now().nanoseconds();
+  if (now <= 0 || first_sim_ <= 0 || now - first_sim_ < 1000000000LL) {
+    reason = "progressing_sim_clock"; return false;
+  }
+  if (!have_map_) {reason = "map"; return false;}
+  if (!map_quality_.sufficient || quality_ns_ <= 0 || now - quality_ns_ > 2000000000LL ||
+    map_quality_.finite_hits == 0 ||
+    map_quality_.median_m > quality_median_limit_ || map_quality_.p90_m > quality_p90_limit_)
+  {
+    reason = "scan_map_localization_consistency"; return false;
+  }
+  if (!have_amcl_ || now - amcl_ns_ > 60000000000LL || amcl_ns_ > now + 100000000LL) {
+    reason = "finite_fresh_amcl_and_covariance"; return false;
+  }
+  const auto health = sensors_();
+  if (!health.camera_depth_contract) {
+    reason = "registered_camera_depth_contract"; return false;
+  }
+  for (auto source : {health.rgb_ns, health.depth_ns, health.camera_ns, health.detector_ns}) {
+    if (source <= 0 || now - source > 5000000000LL || source > now + 100000000LL) {
+      reason = "live_rgb_depth_calibration_detector"; return false;
+    }
+  }
+  if (odometry_.empty() ||
+    now - search_perception::stamp_ns(odometry_.back().header.stamp) > 500000000LL)
+  {
+    reason = "odometry"; return false;
+  }
+  try {
+    const auto map_odom = tf_.lookupTransform("map", "odom", rclcpp::Time(0));
+    if (!finite_quaternion(map_odom.transform.rotation)) {
+      reason = "invalid_map_odom"; return false;
+    }
+    const double x = map_odom.transform.translation.x, y = map_odom.transform.translation.y;
+    const double yaw = tf2::getYaw(map_odom.transform.rotation);
+    if (!std::isfinite(x) || !std::isfinite(y)) {reason = "invalid_map_odom"; return false;}
+    if (have_map_odom_ && home_recorded_ &&
+      (std::hypot(x - last_map_odom_x_, y - last_map_odom_y_) > 0.5 ||
+      angle_error(yaw, last_map_odom_yaw_) > 0.35))
+    {
+      home_epoch_valid_ = false;
+      event("localization_discontinuity", {{"previous", {last_map_odom_x_,
+            last_map_odom_y_, last_map_odom_yaw_}}, {"current", {x, y, yaw}},
+          {"quarantined_people", people_()}});
+      quarantine_();
+      reason = "localization_discontinuity"; return false;
+    }
+    last_map_odom_x_ = x; last_map_odom_y_ = y; last_map_odom_yaw_ = yaw;
+    have_map_odom_ = true;
+    PoseSample current;
+    if (!current_pose(current) ||
+      !tf_.canTransform("base_link", node_.get_parameter("optical_frame").as_string(),
+      rclcpp::Time(0)))
+    {
+      reason = "current_and_image_time_tf"; return false;
+    }
+  } catch (const tf2::TransformException &) {
+    reason = "tf_chain"; return false;
+  }
+  if (!navigate_client_->action_server_is_ready() || !spin_client_->action_server_is_ready() ||
+    !parameter_client_->service_is_ready() || !get_parameter_client_->service_is_ready())
+  {
+    reason = "nav2_action_and_parameter_servers"; return false;
+  }
+  return true;
+}
+
+void Controller::navigate(const search_coverage::Waypoint & target, bool home)
+{
+  target_ = target;
+  returning_ = home;
+  configuring_ = true;
+  state(home ? "returning_home" : "traveling");
+  if (original_parameters_.empty()) {
+    auto get_request = std::make_shared<rcl_interfaces::srv::GetParameters::Request>();
+    get_request->names = {"general_goal_checker.xy_goal_tolerance",
+      "general_goal_checker.yaw_goal_tolerance"};
+    get_parameter_client_->async_send_request(get_request,
+      [this](rclcpp::Client<rcl_interfaces::srv::GetParameters>::SharedFuture future) {
+        if (done_ || !configuring_) {return;}
+        const auto response = future.get();
+        if (response->values.size() != 2 ||
+        response->values[0].type != rcl_interfaces::msg::ParameterType::PARAMETER_DOUBLE ||
+        response->values[1].type != rcl_interfaces::msg::ParameterType::PARAMETER_DOUBLE)
+        {
+          fail("cannot_snapshot_nav2_goal_tolerances"); return;
+        }
+        for (std::size_t i = 0; i < response->values.size(); ++i) {
+          rcl_interfaces::msg::Parameter parameter;
+          parameter.name = i == 0 ? "general_goal_checker.xy_goal_tolerance" :
+          "general_goal_checker.yaw_goal_tolerance";
+          parameter.value = response->values[i];
+          original_parameters_.push_back(parameter);
+        }
+        event("nav2_parameters_snapshotted", {
+          {"xy_tolerance", response->values[0].double_value},
+          {"yaw_tolerance", response->values[1].double_value}});
+        navigate(target_, returning_);
+      });
+    return;
+  }
+  auto request = std::make_shared<rcl_interfaces::srv::SetParameters::Request>();
+  request->parameters.push_back(rclcpp::Parameter(
+    "general_goal_checker.xy_goal_tolerance", std::min(0.15, target.position_tolerance_m * 0.7)).
+    to_parameter_msg());
+  request->parameters.push_back(rclcpp::Parameter(
+    "general_goal_checker.yaw_goal_tolerance", 0.10).to_parameter_msg());
+  parameter_client_->async_send_request(request,
+    [this](rclcpp::Client<rcl_interfaces::srv::SetParameters>::SharedFuture future) {
+      if (done_ || !configuring_) {return;}
+      configuring_ = false;
+      const auto response = future.get();
+      if (response->results.size() != 2 ||
+      !std::all_of(response->results.begin(), response->results.end(),
+      [](const auto & r) {return r.successful;}))
+      {
+        fail("nav2_goal_tolerance_configuration_failed"); return;
+      }
+      launch_worker("navigate");
+    });
+}
+
+void Controller::launch_worker(const std::string & mode, double angle)
+{
+  if (worker_pid_ > 0) {fail("competing_worker_prevented"); return;}
+  action_mode_ = mode;
+  worker_result_ = output_ + ".action-" + std::to_string(action_records_.size()) +
+    "-" + std::to_string(attempts_) + ".json";
+  std::filesystem::remove(worker_result_);
+  std::vector<std::string> args = {worker_path_, "--ros-args", "-p", "use_sim_time:=true",
+    "-p", "mode:=" + mode, "-p", "output_path:=" + worker_result_,
+    "-p", "x:=" + std::to_string(target_.x), "-p", "y:=" + std::to_string(target_.y),
+    "-p", "yaw:=" + std::to_string(target_.yaw), "-p", "angle:=" + std::to_string(angle)};
+  std::vector<char *> arguments;
+  for (auto & arg : args) {
+    arguments.push_back(arg.data());
+  }
+  arguments.push_back(nullptr);
+  worker_pid_ = fork();
+  if (worker_pid_ == 0) {
+    setpgid(0, 0);
+    prctl(PR_SET_PDEATHSIG, SIGKILL);
+    if (getppid() == 1) {_exit(125);}
+    execv(worker_path_.c_str(), arguments.data());
+    _exit(127);
+  }
+  if (worker_pid_ < 0) {fail("cannot_start_navigator_worker"); return;}
+  setpgid(worker_pid_, worker_pid_);
+  action_wall_ = Steady::now();
+  event("action_started", {{"action", mode}, {"target", pose_json(target_)},
+      {"angle", angle}, {"attempt", attempts_ + 1}, {"worker_pid", worker_pid_}});
+}
+
+void Controller::poll_worker()
+{
+  int status = 0;
+  const auto result = waitpid(worker_pid_, &status, WNOHANG);
+  if (result == 0) {
+    const double limit = action_mode_ == "spin" ? spin_timeout_ : goal_timeout_;
+    if (elapsed(action_wall_) > limit) {
+      event("action_timeout", {{"action", action_mode_}, {"wall_limit_sec", limit}});
+      stop_actions();
+      action_finished("timeout");
+    }
+    return;
+  }
+  worker_pid_ = -1;
+  Json evidence = Json::object();
+  std::ifstream file(worker_result_);
+  try {
+    if (file) {file >> evidence;}
+    if (!evidence.is_object()) {evidence = {{"status", "malformed_worker_result"}};}
+  } catch (const Json::exception & error) {
+    evidence = {{"status", "malformed_worker_result"}, {"reason", error.what()}};
+  }
+  std::string outcome = evidence.contains("status") && evidence["status"].is_string() ?
+    evidence["status"].get<std::string>() : "malformed_worker_result";
+  if (outcome == "starting" || outcome == "running") {outcome = "worker_error";}
+  if (result < 0 || !WIFEXITED(status) || WEXITSTATUS(status) != 0) {
+    if (outcome == "success") {outcome = "worker_exit_error";}
+  }
+  event("action_result", {{"action", action_mode_}, {"result", evidence},
+      {"exit_status", status}, {"path", worker_result_}});
+  action_finished(outcome);
+}
+
+void Controller::action_finished(const std::string & outcome)
+{
+  action_records_.push_back({{"action", action_mode_}, {"outcome", outcome},
+      {"waypoint", waypoint_ + 1}, {"heading", heading_}, {"target", pose_json(target_)},
+      {"wall_sec", elapsed(action_wall_)}});
+  if (outcome != "success") {
+    if (outcome != "timeout") {stop_actions();}
+    ++attempts_;
+    if (outcome == "canceled" || attempts_ >= max_attempts_) {
+      fail("action_" + action_mode_ + "_" + outcome); return;
+    }
+    state("recovery");
+    return;
+  }
+  state("arrival_verification");
+}
+
+void Controller::begin_view()
+{
+  view_pose_records_ = Json::array();
+  const double yaw = search_coverage::wrap_angle(
+    route_[waypoint_].yaw + search_coverage::kScanOffsetsRad[heading_]);
+  target_ = route_[waypoint_];
+  target_.yaw = yaw;
+  view_.begin({target_.x, target_.y, yaw, target_.position_tolerance_m},
+    node_.now().nanoseconds());
+  state("settling");
+}
+
+void Controller::processed_image(int64_t source_ns)
+{
+  if (!enabled_ || done_ || source_ns <= 0) {return;}
+  const auto now = node_.now().nanoseconds();
+  latency_.push_back({{"source_ns", source_ns}, {"arrival_ns", now},
+      {"age_sim_sec", (now - source_ns) * 1e-9}, {"state", state_}});
+  if (state_ != "settling" && state_ != "collecting_views") {return;}
+  PoseSample captured;
+  if (!pose_at(source_ns, captured)) {
+    event("view_image_rejected", {{"source_ns", source_ns}, {"reason", "image_time_base_or_odom"}});
+    return;
+  }
+  if (view_.observe(source_ns, captured, now)) {
+    view_pose_records_.push_back({{"source_ns", source_ns}, {"x", captured.x},
+        {"y", captured.y}, {"yaw", captured.yaw}, {"linear_speed", captured.linear_speed},
+        {"angular_speed", captured.angular_speed}});
+    last_view_source_ = source_ns;
+    event("processed_image", {{"source_ns", source_ns}, {"waypoint", waypoint_ + 1},
+        {"heading", heading_}, {"captured_pose", {captured.x, captured.y, captured.yaw}},
+        {"linear_speed", captured.linear_speed}, {"angular_speed", captured.angular_speed}});
+  } else if (view_.images() == 0) {
+    view_pose_records_ = Json::array();
+  }
+}
+
+void Controller::tick()
+{
+  const auto sim = node_.now().nanoseconds();
+  if (done_) {
+    cleanup_tick();
+    return;
+  }
+  if (sim > last_sim_) {
+    clock_wall_ = Steady::now();
+    if (first_sim_ <= 0) {first_sim_ = sim;}
+  } else if (sim < last_sim_ && home_recorded_) {
+    home_epoch_valid_ = false;
+    event("clock_rewind", {{"quarantined_people", people_()}});
+    quarantine_();
+    fail("simulation_clock_rewind"); return;
+  }
+  last_sim_ = sim;
+  if (elapsed(localization_request_wall_) > 10.0 &&
+    localization_update_client_->service_is_ready())
+  {
+    // A stationary AMCL need not republish its pose without an update.
+    // This requests ordinary scan/map localization; it supplies no pose.
+    localization_request_wall_ = Steady::now();
+    (void)localization_update_client_->async_send_request(
+      std::make_shared<std_srvs::srv::Empty::Request>());
+  }
+  if (home_recorded_ && elapsed(clock_wall_) > clock_timeout_) {
+    fail("simulation_clock_stalled"); return;
+  }
+  std::string not_ready;
+  if (!ready(not_ready)) {
+    if (elapsed(waiting_log_wall_) > 5.0) {
+      waiting_log_wall_ = Steady::now();
+      event("readiness_wait", {{"reason", not_ready}});
+    }
+    if (home_recorded_) {
+      view_.invalidate(not_ready);
+      if (!health_bad_) {health_bad_ = true; health_bad_wall_ = Steady::now();}
+      if (not_ready == "localization_discontinuity" || elapsed(health_bad_wall_) >= 0.5) {
+        fail(not_ready);
+      }
+      return;
+    }
+    if (elapsed(created_) > startup_timeout_) {fail("readiness_timeout_" + not_ready);}
+    return;
+  }
+  health_bad_ = false;
+  PoseSample current;
+  if (!current_pose(current)) {return;}
+  if (state_ == "startup") {
+    if (std::abs(current.linear_speed) > 0.02 || std::abs(current.angular_speed) > 0.03) {return;}
+    state("recording_home");
+    home_ = {current.x, current.y, current.yaw, return_xy_};
+    home_recorded_ = true;
+    mission_sim_ = sim;
+    event("home_recorded", {{"home", pose_json(home_)}, {"pose_source_ns", current.source_ns},
+        {"amcl", {
+            {"x", amcl_.pose.pose.position.x}, {"y", amcl_.pose.pose.position.y},
+            {"covariance", amcl_.pose.covariance}}}});
+    attempts_ = 0;
+    navigate(route_.front(), false);
+    return;
+  }
+  if (configuring_) {
+    if (elapsed(state_wall_) > 5.0) {fail("nav2_parameter_service_timeout");}
+    return;
+  }
+  if (worker_pid_ > 0) {poll_worker(); return;}
+  if (state_ == "recovery") {
+    stop_publisher_->publish(geometry_msgs::msg::Twist());
+    if (!cancellations_complete() || !stopped() || retiring_pid_ > 0) {
+      if (retiring_pid_ > 0 && waitpid(retiring_pid_, nullptr, WNOHANG) == retiring_pid_) {
+        retiring_pid_ = -1;
+      }
+      if (elapsed(state_wall_) > 5.0) {fail("recovery_cancellation_or_stop_unverified");}
+      return;
+    }
+    if (elapsed(state_wall_) >= 1.0) {
+      if (action_mode_ == "navigate") {navigate(target_, returning_);} else {
+        state("turning");
+        launch_worker("spin", search_coverage::wrap_angle(target_.yaw - current.yaw));
+      }
+    }
+    return;
+  }
+  if (state_ == "arrival_verification") {
+    const double xy = std::hypot(current.x - target_.x, current.y - target_.y);
+    const double yaw = angle_error(current.yaw, target_.yaw);
+    if (xy > target_.position_tolerance_m ||
+      yaw > (returning_ ? return_yaw_ : search_coverage::kMaximumHeadingErrorRad))
+    {
+      if (elapsed(state_wall_) < 1.0) {return;}
+      event("arrival_gate_failed", {{"xy_error_m", xy}, {"yaw_error_rad", yaw},
+          {"target", pose_json(target_)}});
+      ++attempts_;
+      if (attempts_ >= max_attempts_) {fail("achieved_pose_gate_failed"); return;}
+      if (xy > target_.position_tolerance_m) {navigate(target_, returning_);} else {
+        state("turning"); launch_worker("spin",
+          search_coverage::wrap_angle(target_.yaw - current.yaw));
+      }
+      return;
+    }
+    if (std::abs(current.linear_speed) > 0.02 || std::abs(current.angular_speed) > 0.03) {
+      if (elapsed(state_wall_) > 5.0) {fail("robot_not_stopped_after_action");}
+      return;
+    }
+    attempts_ = 0;
+    event("arrival_verified", {{"xy_error_m", xy}, {"yaw_error_rad", yaw},
+        {"actual", {current.x, current.y, current.yaw}}, {"returning_home", returning_}});
+    if (returning_) {
+      home_xy_error_ = xy; home_yaw_error_ = yaw;
+      frozen_ = true;
+      state("finalizing");
+      finalize("completed", "all_required_views_and_home_verified");
+    } else {begin_view();}
+    return;
+  }
+  if (state_ == "settling" || state_ == "collecting_views") {
+    const auto previous_settle = view_.settled_after_ns();
+    view_.update(sim, current);
+    if (view_.images() == 0) {view_pose_records_ = Json::array();}
+    if (previous_settle > 0 && view_.settled_after_ns() == 0) {
+      event("view_reset", {{"reason", view_.last_reason()}});
+    }
+    if (view_.settled_after_ns() > 0 && sim > view_.settled_after_ns() &&
+      state_ == "settling")
+    {
+      // Keep one timeout for the entire view, including all reset intervals.
+      state_ = "collecting_views";
+      event("state", {{"waypoint", waypoint_ + 1}, {"heading", heading_}});
+    }
+    if (view_.complete(sim)) {
+      Json proof = {{"waypoint", waypoint_ + 1}, {"heading", heading_},
+        {"target", pose_json(target_)}, {"stationary_since_ns", view_.stationary_since_ns()},
+        {"settled_after_ns", view_.settled_after_ns()}, {"completed_ns", sim},
+        {"stationary_through_ns", view_.stationary_through_ns()},
+        {"source_stamps", view_.source_stamps()}, {"image_poses", view_pose_records_}};
+      view_records_.push_back(proof);
+      ++views_completed_;
+      event("view_completed", proof);
+      attempts_ = 0;
+      if (++heading_ < search_coverage::kScanOffsetsRad.size()) {
+        target_.yaw = search_coverage::wrap_angle(
+          route_[waypoint_].yaw + search_coverage::kScanOffsetsRad[heading_]);
+        state("turning");
+        launch_worker("spin", search_coverage::wrap_angle(target_.yaw - current.yaw));
+      } else {
+        heading_ = 0;
+        if (++waypoint_ < route_.size()) {navigate(route_[waypoint_], false);} else {
+          drain_start_ = sim; state("draining_delayed_observations");
+        }
+      }
+      return;
+    }
+    if (elapsed(state_wall_) > view_timeout_) {
+      missed_.push_back({{"waypoint", waypoint_ + 1}, {"heading", heading_},
+          {"reason", view_.last_reason()}, {"images", view_.images()}});
+      fail("view_evidence_timeout_" + view_.last_reason());
+    }
+    return;
+  }
+  if (state_ == "draining_delayed_observations" && (sim - drain_start_) * 1e-9 >= drain_sec_) {
+    // All image timestamps after this cutoff are excluded from the final list.
+    frozen_ = true;
+    event("perception_frozen", {{"last_eligible_source_ns", sim}, {"people", people_()}});
+    navigate(home_, true);
+  }
+}
+
+void Controller::stop_actions()
+{
+  configuring_ = false;
+  if (rclcpp::ok()) {
+    if (navigate_client_ && navigate_client_->action_server_is_ready()) {
+      cancel_nav_ = navigate_client_->async_cancel_all_goals();
+    }
+    if (spin_client_ && spin_client_->action_server_is_ready()) {
+      cancel_spin_ = spin_client_->async_cancel_all_goals();
+    }
+    if (stop_publisher_) {stop_publisher_->publish(geometry_msgs::msg::Twist());}
+  }
+  if (worker_pid_ > 0) {
+    // SIGKILL is intentional: MRTP's shutdown destructor can itself wait
+    // forever. Nav2 cancellation is independently dispatched above.
+    kill(-worker_pid_, SIGKILL);
+    if (waitpid(worker_pid_, nullptr, WNOHANG) == 0) {retiring_pid_ = worker_pid_;}
+    worker_pid_ = -1;
+  }
+}
+
+bool Controller::cancellations_complete() const
+{
+  for (const auto & future : {cancel_nav_, cancel_spin_}) {
+    if (future.valid() && future.wait_for(std::chrono::seconds(0)) != std::future_status::ready) {
+      return false;
+    }
+    if (future.valid()) {
+      const auto response = future.get();
+      if (!response ||
+        response->return_code != action_msgs::srv::CancelGoal::Response::ERROR_NONE)
+      {
+        return false;
+      }
+    }
+  }
+  return true;
+}
+
+bool Controller::stopped() const
+{
+  return !odometry_.empty() &&
+         node_.now().nanoseconds() - search_perception::stamp_ns(
+    odometry_.back().header.stamp) <= 500000000LL &&
+         std::hypot(odometry_.back().twist.twist.linear.x,
+      odometry_.back().twist.twist.linear.y) <= 0.02 &&
+         std::abs(odometry_.back().twist.twist.angular.z) <= 0.03;
+}
+
+void Controller::cleanup_tick()
+{
+  stop_publisher_->publish(geometry_msgs::msg::Twist());
+  if (retiring_pid_ > 0) {
+    const auto reaped = waitpid(retiring_pid_, nullptr, WNOHANG);
+    if (reaped == retiring_pid_ || reaped < 0) {retiring_pid_ = -1;}
+  }
+  if (!restore_requested_) {
+    restore_requested_ = true;
+    if (original_parameters_.empty()) {
+      restore_acknowledged_ = true;
+    } else if (parameter_client_->service_is_ready()) {
+      auto request = std::make_shared<rcl_interfaces::srv::SetParameters::Request>();
+      request->parameters = original_parameters_;
+      parameter_client_->async_send_request(request,
+        [this](rclcpp::Client<rcl_interfaces::srv::SetParameters>::SharedFuture future) {
+          const auto response = future.get();
+          restore_acknowledged_ = response->results.size() == original_parameters_.size() &&
+          std::all_of(response->results.begin(), response->results.end(),
+          [](const auto & r) {return r.successful;});
+          event("nav2_parameters_restored", {{"success", restore_acknowledged_}});
+        });
+    }
+  }
+  if (result_written_) {return;}
+  const bool clean = cancellations_complete() && retiring_pid_ <= 0 &&
+    restore_acknowledged_ && stopped();
+  if (elapsed(done_wall_) >= 2.0 && (clean || elapsed(done_wall_) >= 5.0)) {
+    if (!clean && final_status_ == "completed") {
+      final_status_ = "failed";
+      final_reason_ = "final_cleanup_unverified";
+    }
+    state(final_status_);
+    write_result(final_status_, final_reason_);
+    result_written_ = true;
+  }
+}
+
+void Controller::epoch_invalidated(const std::string & reason)
+{
+  if (!enabled_ || done_ || !home_recorded_) {return;}
+  home_epoch_valid_ = false;
+  event("epoch_invalidated", {{"reason", reason}, {"quarantined_people", people_()}});
+  fail("epoch_invalidated_" + reason);
+}
+
+bool Controller::epoch_consistent()
+{
+  if (!enabled_ || !home_recorded_) {return true;}
+  if (!home_epoch_valid_) {return false;}
+  try {
+    const auto transform = tf_.lookupTransform("map", "odom", rclcpp::Time(0));
+    const auto & p = transform.transform.translation;
+    if (have_map_odom_ &&
+      (std::hypot(p.x - last_map_odom_x_, p.y - last_map_odom_y_) > 0.5 ||
+      angle_error(tf2::getYaw(transform.transform.rotation), last_map_odom_yaw_) > 0.35))
+    {
+      epoch_invalidated("map_odom_discontinuity_before_observation");
+      return false;
+    }
+  } catch (const tf2::TransformException &) {
+    // Missing historical inputs remain retried by the perception queue; the
+    // separate readiness/health watchdog bounds loss of the current chain.
+  }
+  return true;
+}
+
+void Controller::fail(const std::string & reason)
+{
+  if (done_) {return;}
+  failure_ = reason;
+  view_.invalidate(reason);
+  stop_actions();
+  frozen_ = true;
+  finalize("failed", reason);
+}
+
+void Controller::cancel(const std::string & reason)
+{
+  if (!enabled_ || done_) {return;}
+  stop_actions();
+  frozen_ = true;
+  finalize("cancelled", reason);
+}
+
+void Controller::finalize(const std::string & status, const std::string & reason)
+{
+  done_ = true;
+  done_wall_ = Steady::now();
+  final_status_ = status;
+  final_reason_ = reason;
+  state("finalizing");
+}
+
+void Controller::write_result(const std::string & status, const std::string & reason)
+{
+  const auto sim = node_.now().nanoseconds();
+  Json uncompleted = Json::array();
+  for (std::size_t waypoint = 1; waypoint <= route_.size(); ++waypoint) {
+    for (std::size_t heading = 0; heading < 8; ++heading) {
+      const auto completed = std::find_if(view_records_.begin(), view_records_.end(),
+          [waypoint, heading](const auto & view) {
+            return view["waypoint"] == waypoint && view["heading"] == heading;
+        });
+      if (completed == view_records_.end()) {
+        uncompleted.push_back({{"waypoint", waypoint}, {"heading", heading},
+            {"reason", reason}, {"status", "not_completed"}});
+      }
+    }
+  }
+  Json result = {{"schema_version", 1}, {"status", status}, {"reason", reason},
+    {"mode", mode_}, {"source_identity", source_identity_},
+    {"home_recorded", home_recorded_}, {"home_epoch_valid", home_epoch_valid_},
+    {"home", pose_json(home_)}, {"home_xy_tolerance_m", return_xy_},
+    {"home_yaw_tolerance_rad", return_yaw_}, {"stopped", stopped()},
+    {"cleanup", {{"cancellation_responses_received", cancellations_complete()},
+        {"worker_reaped", retiring_pid_ <= 0 && worker_pid_ <= 0},
+        {"nav2_parameters_restored", restore_acknowledged_}}},
+    {"localization_quality", {{"source_ns", quality_ns_}, {"support", map_quality_.support},
+        {"median_m", map_quality_.median_m}, {"p90_m", map_quality_.p90_m},
+        {"max_median_m", quality_median_limit_}, {"max_p90_m", quality_p90_limit_}}},
+    {"return", {{"xy_error", home_xy_error_}, {"yaw_error", home_yaw_error_},
+        {"action_result", status == "completed" ? "success" : "unverified"}}},
+    {"waypoints_required", route_.size()}, {"views_required", route_.size() * 8},
+    {"views_completed", views_completed_}, {"views", view_records_},
+    {"missed_views", uncompleted}, {"view_timeout_details", missed_},
+    {"actions", action_records_}, {"people", people_()}, {"processing", latency_},
+    {"start_sim_ns", mission_sim_}, {"end_sim_ns", sim},
+    {"sim_duration", mission_sim_ > 0 ? (sim - mission_sim_) * 1e-9 : 0.0},
+    {"wall_duration", elapsed(created_)}, {"events_path", events_path_}};
+  std::ofstream file(output_ + ".tmp");
+  file << result.dump(2) << '\n';
+  file.close();
+  if (!file) {throw std::runtime_error("Cannot export final mission result");}
+  std::filesystem::rename(output_ + ".tmp", output_);
+  std_msgs::msg::String message; message.data = result.dump();
+  result_publisher_->publish(message);
+  RCLCPP_INFO(node_.get_logger(), "Mission result %s: %s; %zu/%zu views, %s",
+    status.c_str(), reason.c_str(), views_completed_, route_.size() * 8, output_.c_str());
+  for (const auto & person : result["people"]) {
+    RCLCPP_INFO(node_.get_logger(), "Final confirmed person: %s", person.dump().c_str());
+  }
+}
+
+bool Controller::finished() const
+{
+  return enabled_ && done_ && result_written_;
+}
+int Controller::exit_code() const
+{
+  return state_ == "completed" ? 0 : 1;
+}
+}  // namespace search_mission

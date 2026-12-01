@@ -3,7 +3,7 @@
 <package format="3">
   <name>search</name>
   <version>0.0.0</version>
-  <description>C++ timestamp-matched person localization and confirmed map markers; autonomous mission pending.</description>
+  <description>C++ source-time person localization and supervised MRTP warehouse mission; see acceptance records.</description>
   <maintainer email="student@ucmerced.edu">CSE 180 Student</maintainer>
   <license>Apache-2.0</license>
 
@@ -19,11 +19,17 @@
   <depend>tf2_ros</depend>
   <depend>tf2_geometry_msgs</depend>
   <depend>navigation</depend>
+  <depend>nav_msgs</depend>
+  <depend>nav2_msgs</depend>
+  <depend>std_msgs</depend>
+  <depend>std_srvs</depend>
+  <depend>nlohmann_json</depend>
+  <depend>rcl_interfaces</depend>
+  <depend>action_msgs</depend>
+  <exec_depend>rviz2</exec_depend>
 
   <test_depend>ament_lint_auto</test_depend>
   <test_depend>ament_cmake_gtest</test_depend>
-  <test_depend>nlohmann_json</test_depend>
-  <test_depend>nav2_msgs</test_depend>
   <test_depend>ament_lint_common</test_depend>
 
   <export>

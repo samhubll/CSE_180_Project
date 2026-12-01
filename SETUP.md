@@ -1,256 +1,362 @@
 # Project setup
 
-This repository is inside the existing CSE180 workspace:
+The C++ `search` node now contains perception and an explicit autonomous mission
+controller. Its default mode remains **stationary perception**. Full-route
+execution, scored unknown-person scenarios, home return, the final report and
+submission ZIP still need the final observed acceptance checks. Implemented
+code and an earlier passing perception test are not full-mission evidence.
+See [ROADMAP.md](ROADMAP.md) and the [implementation record](docs/implementation-progress.md).
+
+## Environment and build
+
+Open this repository in the `mrtp-jazzy` course Docker container:
 
 ```text
-/MRTP/CSE180/
-  src/CSE_180_Project/
-    search/                 C++ stationary person localization
-    detector/               Python YOLO person detector
-    scripts/                ROS environment and build/run commands
-    .vscode/                terminals, tasks and C++ completion
-    README.md               original project assignment
+/MRTP/CSE180/                         actual project workspace
+  src/CSE_180_Project/                this Git repository
+    search/                          C++ perception, mission and validation tools
+    detector/                        Python YOLO person detector
+    scripts/                         build/run/acceptance/packaging commands
+    docs/                            measured records, map and report source
+/MRTP/MRTP/install/setup.bash         required external course overlay
+/opt/cse180-project-venv              detector/colcon Python environment
+/opt/cse180-models/yolov8n.pt          external pretrained model
 ```
 
-## Open and build
-
-Use the VS Code window attached to the `mrtp-jazzy` container. The bottom-left
-corner should show a container connection. This gives C++ access to the actual
-Linux compiler, ROS headers and MRTP library.
-
-Press **Ctrl+Shift+B** to build both project packages. Use **Terminal > New
-Terminal** for a Bash shell that automatically sources ROS Jazzy, MRTP, CSE180
-and the project Python environment. The shell starts at `/MRTP/CSE180`.
-
-From a project terminal, the equivalent build command is:
+Read the preserved [assignment README](README.md). From the repository:
 
 ```bash
-bash "$CSE180_PROJECT_ROOT/scripts/project.sh" build
+cd /MRTP/CSE180/src/CSE_180_Project
+bash scripts/project.sh build
+source scripts/ros-env.bash
 ```
 
-Use that task/script rather than an unsourced Windows PowerShell terminal.
-The build uses `python3 -m colcon` so the detector executable points at its
-isolated machine-learning environment.
+The build enters `/MRTP/CSE180`, sources ROS Jazzy and the MRTP overlay, and
+uses `python3 -m colcon` from the ML environment. It builds `search` and
+`detector` in **Release** mode. Pressing **Ctrl+Shift+B** in the attached VS
+Code window runs the same task. Do not run native ROS commands in Windows
+PowerShell. On a Windows host, use the configured Docker tasks or, for example:
 
-## Run
+```powershell
+docker exec -it mrtp-jazzy bash -lc 'cd /MRTP/CSE180/src/CSE_180_Project && bash scripts/project.sh build'
+```
 
-Choose **Terminal > Run Task** and run these in separate task terminals:
+The newer mission/RViz task entries expect a Linux/container window. The same
+`docker exec` pattern runs their Bash commands from a Windows host.
 
-1. **Start warehouse + RViz**
-2. **Run detector**
-3. **Run stationary perception**
-
-The exact task labels are listed in `.vscode/tasks.json`. The warehouse task
-reuses the running launch if it is already up. View Gazebo and RViz at:
-
-[Open noVNC](http://localhost:8080/vnc.html?autoconnect=true&resize=scale)
-
-Equivalent commands, after the environment is sourced:
+The default overlay is a sibling MRTP workspace. For an extracted workspace
+elsewhere, explicitly locate the actual external overlay:
 
 ```bash
-ros2 launch gazeboenvs tb4_warehouse.launch.py use_rviz:=True
-ros2 run detector detector --ros-args -p use_sim_time:=true
-ros2 run search search --ros-args -p use_sim_time:=true
+export CSE180_MRTP_SETUP=/MRTP/MRTP/install/setup.bash
+bash /path/to/extracted/CSE180/src/CSE_180_Project/scripts/project.sh build
 ```
 
-Stop each running task with Ctrl+C. The perception node sends no navigation goals.
-Use the keyboard teleop task when you intentionally want to move the robot;
-press `k` to stop before quitting teleop.
+Do not treat the original workspace's existing `install/` as portability proof.
+The packaging tool separately extracts and rebuilds all archived packages.
 
-The warehouse's default RViz configuration does not display the project people
-topic. For a focused map and confirmed-people view, open
-`search/config/people.rviz` through **File > Open Config** in the running RViz,
-or start a separate RViz from a sourced terminal after building:
+## Start the simulation and display
+
+Use separate Bash terminals/tasks, checking for an existing launch first:
 
 ```bash
-ros2 run rviz2 rviz2 -d "$(ros2 pkg prefix search)/share/search/config/people.rviz" \
-  --ros-args -p use_sim_time:=true
+bash scripts/project.sh warehouse
+# Separate terminal, if a project RViz instance is not already running:
+bash scripts/project.sh rviz
 ```
 
-This configuration uses fixed frame `map`, the warehouse `/map`, and a
-**MarkerArray** display for `/people/markers` with reliable/transient-local
-QoS. Confirmed people appear as green spheres after observations from at least
-two distinct source images. Pan and zoom the top-down view to inspect them.
-An empty marker display can mean that no visible person has been confirmed;
-check the `search` status and rejection logs before drawing conclusions.
+The warehouse helper reuses an existing course launch. A new launch uses
+`use_rviz:=False use_sim_time:=true`; RViz runs as a separate process with
+`search/config/people.rviz`. This separation matters: the course's included
+RViz process can shut down the entire world when RViz exits. A config hot-load
+crashed RViz during integration and exposed that shutdown coupling. Close and
+restart the separate project display when changing its configuration.
 
-## What is implemented
+The project RViz configuration shows `/map`, TF/localization and reliable,
+transient-local `/people/markers` in fixed frame `map`. Confirmed people are
+green spheres after at least two distinct source images. A finite marker
+number alone does not prove that RViz rendered it; inspect the actual GUI.
+An empty display can also mean no visible person has yet been confirmed.
 
-- `detector` runs the official YOLOv8n pretrained model on CPU. Defaults are
-  `cpu_threads=1`, requested `inference_size=640`, `confidence_threshold=0.5`
-  and a `max_rate_hz=2.0` simulated-time cap. Actual throughput depends on load.
-  The one-thread setting follows the measured course-container benchmark;
-  `cpu_threads=0` retains the library's automatic thread setting for comparison.
-  Source RGB remains 320 x 240; the recorded inference tensor has a different
-  size after rectangular preprocessing. Only person detections above the
-  threshold are published as `vision_msgs/msg/Detection2DArray`, preserving
-  source image timestamps and frames on both arrays and boxes.
-- `search` keeps a bounded, timestamp-sorted depth history and matches RGB
-  detections to depth within a configurable tolerance. It takes the median
-  valid depth in a clipped central box region, validates calibration, projects
-  into the optical frame and transforms into `map` at the source image time.
-  Unavailable timestamped TF is retried; localization never substitutes latest
-  TF. It merges observations within 0.6 m, averages positions, counts distinct
-  source images and publishes stable-ID markers only after two observations.
-  It reports camera intrinsics, accepted observations, confirmations and
-  rejection counts. Simulation time is required.
-- MRTP `Navigator` remains linked and configured for simulation time, outside
-  the perception executor because its methods spin internally. This slice
-  sends no navigation goals.
-- [search/include/search/coverage_plan.hpp](search/include/search/coverage_plan.hpp)
-  records the geometry-based warehouse waypoint and viewing-heading plan for
-  milestone 4. It is planning data; the current search executable does not
-  execute the route. The annotated map, assumptions and remaining coverage
-  gaps are in [docs/coverage-plan.md](docs/coverage-plan.md).
+View the desktop at [noVNC](http://localhost:8080/vnc.html?autoconnect=true&resize=scale).
+The current session uses persistent Xvfb display `:2`, with root-owned tmux
+sessions `cse180-display`, `cse180-window-manager`, `cse180-vnc`,
+`cse180-novnc`, `cse180-warehouse`, `cse180-rviz` and `cse180-detector`.
+The noVNC endpoint returned HTTP 200 in the integration check; GUI observation
+remains a separate acceptance item. The corresponding logs are under ignored
+`setup-logs/final/`. Inspect existing processes/sessions before starting
+replacements; avoid duplicate simulators, displays or detector nodes.
 
-**This is a development setup, not a completed final-project submission.**
-Autonomous waypoint execution, return-home behavior and the final mission
-report remain unfinished. Milestone 3 measurements describe specific distance,
-angle, occlusion and localization conditions; they do not establish complete
-warehouse coverage, whole-world person counts or final mission accuracy.
-Implementation policies, checks and limitations are documented in
-[docs/perception.md](docs/perception.md). The actual sensor calibration,
-registration and timing evidence are in
-[docs/sensor-contract.md](docs/sensor-contract.md); recorded runtime outcomes
-belong in [docs/perception-validation.md](docs/perception-validation.md),
-[docs/detector-range.md](docs/detector-range.md) and [ROADMAP.md](ROADMAP.md).
+## Choose perception, smoke or full mission explicitly
 
-## Detector and coverage measurements
-
-[docs/detector-range.md](docs/detector-range.md) records the numerical reliability
-criterion, thread benchmark, matched-threshold comparisons, actual trial
-results and their limits. It distinguishes recognition from usable localization,
-which also needs valid ROI depth, source-time TF and acceptable validation error.
-The coverage plan uses these measurements together with the warehouse map,
-shelf occlusions and planned stationary views. Route execution and return-home
-acceptance remain milestone 4 work.
-
-For a measurement run, use one detector and one search process in separate
-terminals. Stop an earlier instance before changing profiles. From a sourced
-project terminal:
+For stationary perception, start one detector and one search process:
 
 ```bash
-ros2 run detector detector --ros-args -p use_sim_time:=true \
-  -p cpu_threads:=1 -p inference_size:=640 -p max_rate_hz:=2.0 \
-  -p confidence_threshold:=0.5 -p log_performance:=true
-ros2 run search search --ros-args -p use_sim_time:=true \
-  -p min_confidence:=0.5 -p log_measurements:=true
+bash scripts/project.sh detector
+# Separate terminal:
+bash scripts/project.sh search
 ```
 
-`log_performance` and `log_measurements` are optional diagnostics and default
-to false. The C++ `range_probe` independently records processed source images,
-scores, depth/TF replay outcomes and arrival latency. The detector's own
-simulation clock can lag during synchronous inference; use the independent
-probe's arrival-age measurements as explained in the range notes. Actual
-search acceptance and rejection logs are correlated by source timestamp rather
-than inferred solely from the probe's replay.
+`search` selects `mission_mode:=perception` and sends no motion goals. The
+YOLO defaults are one CPU thread, requested inference size 640, confidence
+0.5 and a 2 Hz simulated-time cap. The search threshold is also 0.5. Only
+`detector` is Python; robot-side mission, geometry and collectors are C++.
+All simulation-facing project nodes, including Navigator, require/use
+`use_sim_time:=true`.
 
-The validation wrapper supplies truth only at runtime. Set `TRIAL_LABEL` to a
-new label and `TARGET_MODEL`, `TARGET_X`, `TARGET_Y`, `TARGET_YAW` and `CONFIDENCE`
-from the recorded validation scenario, then run:
+Stop the standalone perception process before a mission. The mission wrapper
+refuses an existing search process, takes a process lock, preserves prior
+results and checks the detector's actual settings. It starts a detector only
+if absent, and cleans up only the detector/processes that it owns.
 
 ```bash
-bash scripts/measure-trial.sh "$TRIAL_LABEL" "$TARGET_MODEL" \
-  "$TARGET_X" "$TARGET_Y" "$TARGET_YAW" "$CONFIDENCE" 10
-ruby scripts/summarize-trials.rb
+# Full compiled route: 70 stops, eight headings each, 560 required views.
+bash scripts/project.sh mission full setup-logs/mission/default-run-01/result.json
+
+# Separate, later integration subset; never run both commands concurrently.
+bash scripts/project.sh smoke setup-logs/mission/smoke-run-01/result.json \
+  -p smoke_waypoints:=2 -p smoke_start_index:=0
 ```
 
-The wrapper checks that live detector and search confidence thresholds match,
-records stationary Gazebo poses, and invokes the bounded C++ collector after
-warm-up. It refuses to overwrite an existing trial. Raw JSONL, snapshots and
-logs are saved under ignored `setup-logs/milestone3/`; concise results and
-reproducible commands are tracked in the range notes. Keep any movement inside
-Gazebo and record visibility/false-positive annotations from the source images.
+Use a **new output path** on every run. The wrapper saves `.mission.log`,
+optional owned-detector `.detector.log`, `.events.jsonl` and per-action result
+files beside the mission result. It embeds a source/configuration identity
+and rejects a mismatch with the compiled implementation. The default wrapper
+path is a new timestamped directory under `setup-logs/mission/`.
 
-`validation_initial_pose` is a separate controlled-experiment helper. It
-requires `acknowledge_validation:=true`, simulated time and explicit `x/y/yaw`
-parameters before publishing one initial pose. It accepts a supplied validation
-pose and is not called by search or used to read Gazebo automatically. Pose-seeded
-trials must remain labeled separately from ordinary AMCL trials; see the range
-notes for that distinction.
+The full route is hardcoded C++ map geometry; it never reads person truth or
+stops at a known count. Its current model requires radial range **2.7–8 m**,
+a separate usable optical-axis depth of at least **2.611 m**, and FOV 1.25 rad.
+The [annotated map and coverage record](docs/coverage-plan.md) retain all edge
+floor and remaining gaps. Nominal native-grid visibility is 99.7531% of all
+known-free floor, with **3.1608 m²** of edge-floor gaps; all nominal safe-floor
+cell centers are visible. Actual tolerance perturbations lose some safe
+coverage, so neither those percentages nor finding default people prove a
+complete warehouse search.
 
-After building, run the project checks from the workspace:
+Allow a sustained full run. Settling/dwell alone is
+`70 × 8 × (0.5 + 2.0) = 1400` simulated seconds, before travel, turning,
+retries, delayed-image drain and return. A two-stop smoke run cannot stand in
+for this route. Actual mission time must be recorded.
+
+## Mission behavior and safety gates
+
+The controller has explicit startup, recording-home, traveling, arrival,
+turning, settling, collecting, recovery, return, finalization and terminal
+states. Before movement it checks a progressing clock, map, actual AMCL pose,
+live camera/detector streams, odometry, TF, Nav2 servers and a laser/map
+consistency diagnostic. The course FAQ calls the pose source `/amcl`; the
+live installation exposes **`/amcl_pose`**, of type
+`geometry_msgs/msg/PoseWithCovarianceStamped`, with reliable/transient-local
+QoS. `/amcl` is a node name here, not the pose topic. `amcl_topic` is configurable.
+
+Readiness accepts covariance roundoff down to -1e-9 but rejects substantive
+negative/high/nonfinite covariance. At least 40 known finite laser hits must
+have median map residual at most 0.20 m and p90 at most 0.50 m. Unknown hits
+are recorded, not used as residuals; no minimum known-hit fraction is imposed.
+Small covariance and scan agreement are useful diagnostics, not truth accuracy
+proof. Pose jumps/clock rewinds explicitly invalidate incompatible epochs,
+quarantine perception state and prevent successful completion. Production
+never queries Gazebo truth or invokes the validation-only pose initializer.
+
+The mission records its **actual localized starting map xy/yaw** before
+movement, independently of the route's nominal seed. Each MRTP action runs
+in a supervised owned C++ child process, keeping its internally spinning
+Navigator separate from the perception executor. The controller applies wall
+watchdogs and independent Nav2 cancellation/process cleanup, with at most two
+attempts. It distinguishes rejected, aborted, cancelled and timed-out actions.
+Computed paths do not count as executed arrivals.
+
+A view requires the waypoint's actual xy gate (0.25 m ordinary, 0.05 m for
+stored tight goals), yaw error at most 10°, linear speed at most 0.02 m/s and
+angular speed at most 0.03 rad/s, 0.5 simulated seconds settling and at least
+2.0 seconds dwell. At least two unique processed source images captured after
+settling must satisfy the **image-time** pose/heading/odometry gates. Empty
+arrays count as processed views and create no people. Transit, repeated and
+old-heading frames cannot complete a view. Movement resets its evidence.
+
+Perception preserves the bounded 8-second/160-frame depth history, 20 ms
+matching tolerance, central-ROI median/support checks and source-time TF.
+There is no latest-TF localization fallback. Accepted map observations merge
+within 0.6 m and confirm after two distinct source images; markers retain
+stable IDs within a compatible session. At the last view, bounded delayed
+processing precedes freezing results. Successful return needs actual xy error
+at most **0.25 m**, yaw error at most **0.10 rad**, stopped motion and verified
+cleanup. Failed views or failed return remain incomplete.
+
+Exact thresholds, commands and evidence policy are in
+[mission-validation.md](docs/mission-validation.md),
+[perception.md](docs/perception.md) and
+[failure-test-protocol.md](docs/failure-test-protocol.md).
+
+## Stop and check cleanup
+
+```bash
+bash scripts/project.sh cancel
+# Or Ctrl+C in the owned mission terminal, then wait for cleanup.
+source scripts/ros-env.bash
+ros2 topic echo /odom --once
+```
+
+Check a fresh odometry stamp and stopped speeds, the result's cleanup fields,
+and no remaining owned Navigator goal/worker or teleop publisher. Do not run
+teleop, full mission, smoke mission and stationary search simultaneously.
+Keyboard teleop is simulation-only; press `k` before quitting it. Stop owned
+standalone detector/RViz terminals with Ctrl+C when finished. Preserve the
+warehouse if still needed for the next validation.
+
+## Tests, measurement and independent scoring
+
+Run fresh scoped checks; a workspace-wide old summary may include unrelated
+course packages or stale results:
 
 ```bash
 source scripts/ros-env.bash
 cd "$CSE180_WS"
 AMENT_CPPCHECK_ALLOW_SLOW_VERSIONS=1 python3 -m colcon test \
-  --packages-select search detector --event-handlers console_direct+
-python3 -m colcon test-result --verbose
+  --packages-select search detector --return-code-on-test-failure \
+  --event-handlers console_direct+
+python3 -m colcon test-result --test-result-base build/search/test_results --verbose
+python3 -m colcon test-result --test-result-base build/detector --verbose
+cd "$CSE180_PROJECT_ROOT"
+ruby scripts/acceptance-results.rb --identity
 ```
 
-The C++ checks cover perception geometry/input handling and the stored coverage
-plan. Workspace-wide test summaries can also include older course packages;
-use the selected package results when reporting this project's verification.
+Tests cover perception geometry/bad input, view credit/timing/action outcomes,
+localization quality, coverage and one-to-one scoring. Validation executables
+are installed with the normal testing-enabled build. A passed unit suite does
+not prove full route execution, GUI rendering or independent person accuracy.
 
-## Useful topics and code
-
-The installed simulation bridges these camera topics:
-
-```text
-/rgbd_camera/image         sensor_msgs/msg/Image
-/rgbd_camera/depth_image   sensor_msgs/msg/Image
-/rgbd_camera/camera_info   sensor_msgs/msg/CameraInfo
-/people/detections        vision_msgs/msg/Detection2DArray
-/people/markers           visualization_msgs/msg/MarkerArray
-```
-
-Inspect the live system:
+For an independent live contract/motion capture, run the read-only C++ probe
+while the actual mission owns motion:
 
 ```bash
-ros2 topic list -t
-ros2 action list -t
-ros2 topic echo /rgbd_camera/camera_info --once
-ros2 node info /search
-ros2 topic hz /people/detections
+identity=$(ruby scripts/acceptance-results.rb --identity)
+ros2 run search environment_probe --ros-args -p use_sim_time:=true \
+  -p duration_wall_sec:=60.0 -p require_motion:=true -p amcl_topic:=/amcl_pose \
+  -p source_identity:="$identity" \
+  -p output_path:="$CSE180_PROJECT_ROOT/setup-logs/final/motion-environment-01.json"
 ```
 
-MRTP's Navigator API is in:
+`require_motion=true` needs real moving source images. The probe measures
+source/header/depth/TF matching, actual phases/rates/latency, settings and
+finite markers without goals or Gazebo truth. Its hypothetical 3 m ray's
+source/latest-TF displacement is not localization accuracy. Corroborate its
+contract checks with actual search logs and observed RViz/Gazebo evidence.
 
-```text
-/MRTP/MRTP/src/navigation/include/navigation/navigation.hpp
-```
-
-Relevant methods are `SetInitialPose`, `WaitUntilNav2Active`, `GoToPose`,
-`Spin`, `IsTaskComplete`, `GetResult`, and `CancelTask`. Study the library's
-own spin behavior before mixing Navigator calls with an executor.
-
-The localization code uses the pinhole model
-`X=(u-cx)*d/fx`, `Y=(v-cy)*d/fy`, `Z=d`. Use calibration for the image/depth
-stream actually being processed. An optical frame normally has x right,
-y down and z forward. Recheck RGB/depth registration before remapping camera
-topics; matching dimensions alone do not establish registration.
-
-## Python environment
-
-The CPU-only environment is `/opt/cse180-project-venv`, separate from the
-course environment. The default model is `/opt/cse180-models/yolov8n.pt`.
-These are stored in the existing Docker container, not committed to Git.
-Exact installed versions and setup checks are saved in `setup-logs/`.
-If this container is deleted/recreated, the additional Python environment
-and weights must be recreated as well. From a sourced ROS terminal inside
-the course container, run:
+The original [detector-range record](docs/detector-range.md) retains the
+25 trials/250 images, including 2.058 m failures and AMCL-related accuracy
+failures. The [near-range extension](docs/near-range-validation.md) records
+13 trials/130 images; nine post-cleanup repeats support the conditional new
+near bound. It discloses slight head cropping, on-axis scope and the four
+supplementary duplicate-search trials. Do not merge timestamps across
+restarted Gazebo epochs:
 
 ```bash
-bash "$CSE180_PROJECT_ROOT/scripts/setup-detector.sh"
+ruby scripts/summarize-near-trials.rb
 ```
 
-The paired CPU Torch/torchvision versions and direct detector dependencies
-are pinned in this script and `requirements-detector.txt`.
+For a new stationary range trial, supply validation truth only to the separate
+collector, keeping detector and search confidence equal:
 
-The original assignment README is preserved. The initial local setup commit
-provides a baseline for the team’s later implementation changes.
+```bash
+bash scripts/measure-trial.sh "$TRIAL_LABEL" "$TARGET_MODEL" \
+  "$TARGET_X" "$TARGET_Y" "$TARGET_YAW" "$CONFIDENCE" 10
+```
 
-## Codex in VS Code
+Production never reads the independent [scenario catalog](docs/scenarios.json).
+Score actual complete or failed results with the C++ one-to-one scorer:
 
-The official extension ID is `openai.chatgpt`. It must be available in the
-VS Code environment that has the project open, including the attached
-container. Open the Codex tab/icon, or run **Codex: Open Codex Sidebar** from
-the Command Palette. If that environment asks for a ChatGPT sign-in, complete
-the sign-in yourself. Installation and authentication are separate checks.
+```bash
+ros2 run search score_mission "$MISSION_RESULT" docs/scenarios.json \
+  default-world "$SCORING_RESULT"
+```
 
-`AGENTS.md` gives Codex the ROS workspace paths, build command and project
-constraints. `ROADMAP.md` defines the remaining milestones and checks.
-`CODEX_START.md` preserves the first-session scope: verified sensor inputs,
-C++ person localization and confirmed-person markers. Use the working record
-and validation notes to choose the next unfinished milestone.
+It reports misses/extras and requires at least two source images and at most
+0.5 m horizontal error per one-to-one match. A failed/short mission cannot
+produce a full-search scoring PASS. The scorer's synthetic `--self-test`
+checks mechanics only. Added-person success scenarios and close-pair
+limitations need their own actual runs.
+
+The C++ uncertainty fixture and other bounded injections are documented in
+[failure-test-protocol.md](docs/failure-test-protocol.md). For example, during
+an independently started active mission:
+
+```bash
+ros2 run search validation_fault --ros-args -p use_sim_time:=true \
+  -p acknowledge_validation:=true -p mode:=uncertain_localization \
+  -p duration_wall_sec:=2.0 -p source_identity:="$identity" \
+  -p output_path:="$CSE180_PROJECT_ROOT/setup-logs/final/localization-fault-01.json"
+```
+
+A zero fixture exit means a fault was injected, not that mission handling
+passed. The separate `validation_initial_pose` helper is never production
+recovery; any truth-seeded controlled trial stays explicitly labeled.
+
+## Full acceptance, report and submission ZIP
+
+```bash
+bash scripts/acceptance.sh --full --output-dir setup-logs/final-acceptance
+```
+
+Full mode runs a fresh build/scoped checks and evaluates the 34 required A–G
+gates against hashed, source-identified scenario artifacts. It writes
+`acceptance.json` and `acceptance.md`. Any required FAIL, BLOCKED, pending or
+stale evidence returns nonzero. `--automated` can report automated success
+with **OVERALL INCOMPLETE**; `--evaluate-only` explicitly skips build/test
+reruns. Neither option replaces full observed missions. The student's oral
+explanation remains a separate [manual demo checklist](docs/demo-checklist.md).
+
+The intended final PDF is `docs/report.pdf`, with editable `docs/report.tex`.
+After measured full-mission results have been inserted, build and inspect it:
+
+```bash
+(cd docs && pdflatex -interaction=nonstopmode -halt-on-error report.tex)
+pdfinfo docs/report.pdf
+pdftoppm -png -r 120 docs/report.pdf setup-logs/final/report-page
+```
+
+Verify at most two pages, every required section, actual full-world results,
+and legible/unclipped rendered pages. Report source alone is not PDF/layout
+acceptance. A default full-mission table, final PDF inspection and submission
+artifact verification remain pending until their evidence is recorded.
+
+```bash
+bash scripts/package-workspace.sh
+```
+
+The archive is made from the **entire actual `/MRTP/CSE180` workspace**, not
+only this repository. It inventories all six source packages (`gotogoal`,
+`patrol`, `safedrive`, `scout`, `search`, `detector`), preserves required source
+and configuration/report, verifies ZIP integrity/expected paths, extracts to
+a new separate temporary directory and rebuilds all archived packages. The
+original CSE180 install/build prefixes are cleared during that extraction
+build. Existing machine-specific installed binaries are not build proof.
+
+Default ZIP/hash/verification outputs are outside the workspace under
+`/MRTP/submissions/`; the actual filename, bytes, SHA256 and extraction-build
+status are recorded in its `.verification/packaging.json`. Explicit exclusions
+are regenerable `build/`, `install/`, `log/`, Git metadata, caches, raw
+`setup-logs/`, model blobs and credential files. Required source packages are
+not silently omitted. `--no-extracted-build` leaves packaging incomplete and
+returns nonzero. The external ROS Jazzy/course MRTP overlay and detector
+setup are documented dependencies, not archived cached-install substitutes.
+Keep generated ZIPs and large raw artifacts out of source commits.
+
+## Recreate detector dependencies
+
+The course image must provide ROS Jazzy, Nav2/Gazebo and the built MRTP
+`navigation`/`gazeboenvs` overlay. Detector weights and its ML environment are
+external to Git; recreate them inside the course container with:
+
+```bash
+bash scripts/setup-detector.sh
+```
+
+`requirements-detector.txt` and that script pin the paired CPU Torch/torchvision
+and detector packages. Model identity/actual settings are recorded in the
+range notes. The acceptance/report/archive commands additionally need Ruby,
+zip/unzip, pdfinfo/pdftoppm and LaTeX; retain those tools in the demonstration
+container or install their documented OS equivalents. The original assignment
+README stays unchanged. Commit and push completed logical units as authorized
+in `AGENTS.md`; do not upload to the course submission system automatically.

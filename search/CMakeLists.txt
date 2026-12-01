@@ -1,6 +1,10 @@
 cmake_minimum_required(VERSION 3.8)
 project(search)
 
+if(NOT CMAKE_BUILD_TYPE)
+  set(CMAKE_BUILD_TYPE Release CACHE STRING "Build type" FORCE)
+endif()
+
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
@@ -21,24 +25,70 @@ find_package(tf2 REQUIRED)
 find_package(tf2_ros REQUIRED)
 find_package(tf2_geometry_msgs REQUIRED)
 find_package(navigation REQUIRED)
+find_package(nav_msgs REQUIRED)
+find_package(nav2_msgs REQUIRED)
+find_package(std_msgs REQUIRED)
+find_package(std_srvs REQUIRED)
+find_package(nlohmann_json REQUIRED)
+find_package(rcl_interfaces REQUIRED)
+find_package(action_msgs REQUIRED)
+
+# Embed the same identity used by the acceptance collector. Changing source,
+# tests, dependencies or run scripts reconfigures this build and its identity.
+file(GLOB_RECURSE identity_inputs CONFIGURE_DEPENDS
+  "${CMAKE_CURRENT_SOURCE_DIR}/*"
+  "${CMAKE_CURRENT_SOURCE_DIR}/../detector/*"
+  "${CMAKE_CURRENT_SOURCE_DIR}/../scripts/*")
+set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS ${identity_inputs})
+execute_process(
+  COMMAND ruby "${CMAKE_CURRENT_SOURCE_DIR}/../scripts/acceptance-results.rb" --identity
+  OUTPUT_VARIABLE CSE180_SOURCE_IDENTITY OUTPUT_STRIP_TRAILING_WHITESPACE
+  COMMAND_ERROR_IS_FATAL ANY)
+
+add_library(mission_core src/mission.cpp)
+target_include_directories(mission_core PUBLIC include)
+add_library(localization_quality src/localization_quality.cpp)
+target_include_directories(localization_quality PUBLIC include)
+add_executable(navigator_worker src/navigator_worker.cpp)
+target_link_libraries(navigator_worker nlohmann_json::nlohmann_json)
+ament_target_dependencies(navigator_worker navigation rclcpp rclcpp_action geometry_msgs)
+install(TARGETS navigator_worker DESTINATION lib/${PROJECT_NAME})
 
 add_library(perception src/perception.cpp)
 target_include_directories(perception PUBLIC
   $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>)
 ament_target_dependencies(perception geometry_msgs sensor_msgs vision_msgs)
 
-add_executable(search src/search.cpp)
-target_link_libraries(search perception)
+add_executable(search src/search.cpp src/mission_controller.cpp)
+target_link_libraries(search perception mission_core localization_quality nlohmann_json::nlohmann_json)
+target_compile_definitions(search PRIVATE SEARCH_SOURCE_IDENTITY="${CSE180_SOURCE_IDENTITY}")
 ament_target_dependencies(search
   rclcpp rclcpp_action geometry_msgs sensor_msgs vision_msgs visualization_msgs
-  tf2 tf2_ros tf2_geometry_msgs navigation)
+  tf2 tf2_ros tf2_geometry_msgs navigation nav_msgs nav2_msgs std_msgs std_srvs rcl_interfaces
+  action_msgs)
 install(TARGETS search DESTINATION lib/${PROJECT_NAME})
 install(DIRECTORY config DESTINATION share/${PROJECT_NAME})
 
 if(BUILD_TESTING)
   find_package(ament_cmake_gtest REQUIRED)
-  find_package(nlohmann_json REQUIRED)
-  find_package(nav2_msgs REQUIRED)
+  ament_add_gtest(test_mission test/test_mission.cpp)
+  target_link_libraries(test_mission mission_core)
+  ament_add_gtest(test_localization_quality test/test_localization_quality.cpp)
+  target_link_libraries(test_localization_quality localization_quality)
+  add_executable(score_mission test/score_mission.cpp)
+  target_link_libraries(score_mission nlohmann_json::nlohmann_json)
+  install(TARGETS score_mission DESTINATION lib/${PROJECT_NAME})
+  add_test(NAME score_mission_self_test COMMAND score_mission --self-test)
+  add_executable(environment_probe test/environment_probe.cpp)
+  target_link_libraries(environment_probe perception nlohmann_json::nlohmann_json)
+  ament_target_dependencies(environment_probe
+    rclcpp nav_msgs geometry_msgs sensor_msgs vision_msgs visualization_msgs
+    tf2 tf2_ros tf2_geometry_msgs rcl_interfaces)
+  install(TARGETS environment_probe DESTINATION lib/${PROJECT_NAME})
+  add_executable(validation_fault test/validation_fault.cpp)
+  target_link_libraries(validation_fault perception nlohmann_json::nlohmann_json)
+  ament_target_dependencies(validation_fault rclcpp geometry_msgs)
+  install(TARGETS validation_fault DESTINATION lib/${PROJECT_NAME})
   ament_add_gtest(test_perception test/test_perception.cpp)
   target_link_libraries(test_perception perception)
   ament_target_dependencies(test_perception tf2 tf2_ros tf2_geometry_msgs)

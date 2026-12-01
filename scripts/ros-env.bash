@@ -2,7 +2,7 @@
 project_root=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
 export CSE180_PROJECT_ROOT="$project_root"
 export CSE180_WS=$(cd -- "$project_root/../.." && pwd)
-course_setup="$CSE180_WS/../MRTP/install/setup.bash"
+course_setup="${CSE180_MRTP_SETUP:-$CSE180_WS/../MRTP/install/setup.bash}"
 
 source /opt/ros/jazzy/setup.bash
 if [[ -f "$course_setup" ]]; then

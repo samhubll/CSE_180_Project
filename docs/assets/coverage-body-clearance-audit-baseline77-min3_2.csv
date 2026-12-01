@@ -1,0 +1,5 @@
+target_x_m,target_y_m,reachable_safe,candidate_spacing_m,heading_phases,connected_candidate_positions,visible_candidate_positions,visible_positions_ignoring_near_cutoff,largest_visible_camera_distance_upper_bound_m,witness_x_m,witness_y_m,witness_first_yaw_rad,nominal_phase_configurations,passing_all_27_probes,largest_passing_probe_count,total_probes
+-6.925,21.275,0,0.03,8,1156916,0,10550,2.83212592413,,,,0,0,0,27
+-6.895,21.275,0,0.03,8,1156916,0,10557,2.80783579774,,,,0,0,0,27
+-6.865,21.275,0,0.03,8,1156916,461,11063,6.30896796804,-1.945,24.665,0,2951,484,27,27
+-6.895,21.245,0,0.03,8,1156916,665,11575,6.35045049894,-2.155,24.665,0,4619,2150,27,27

@@ -1,0 +1,161 @@
+# Implementation and retained integration failures
+
+Status at the December 1, 2026 documentation update, **before final runtime
+acceptance**. The mission implementation is present; a complete default-world
+search, scored unknown placements, verified home return, final PDF layout and
+submission ZIP/extracted build have not yet been certified. The report has an
+editable source, not a completed report-acceptance result.
+
+## Implemented behavior
+
+The default `search`/`mission_mode=perception` remains stationary. Explicit
+`full` mode executes the compiled 70-stop route with eight headings per stop
+(560 required views); `smoke` uses an explicitly labeled subset. The C++
+controller records its actual localized home before movement, supervises a
+separate MRTP Navigator process per action, checks actual action/arrival
+outcomes, validates source-time stationary scan evidence, drains eligible
+delayed observations, returns to recorded xy/yaw and waits for stopped cleanup
+before a successful result. Rejected, aborted, cancelled and timed-out goals
+remain distinct; no person count is a stopping condition.
+
+Perception retains its bounded depth history, robust central median/support,
+calibrated projection, image-time TF, 0.6 m merging, two-distinct-image
+confirmation and stable-ID markers. Empty arrays have a separate validated
+processed-image path. A late transit/previous-heading image cannot earn
+stationary view credit. Readiness uses legitimate `/map`, parameterized
+`/amcl_pose`, odometry, live streams, map/odom/base/optical TF, Nav2 servers
+and a laser/map consistency diagnostic. There is no production Gazebo truth
+lookup, truth initialization, entity-count target or truth-based recovery.
+
+See [mission-validation.md](mission-validation.md) for thresholds,
+[failure-test-protocol.md](failure-test-protocol.md) for predeclared injections,
+[coverage-plan.md](coverage-plan.md) for geometry and execution sensitivity,
+and [SETUP.md](../SETUP.md) for actual commands.
+
+## Failed integration attempts are retained
+
+The first three attempts below were **one-stop smoke subsets**, not full
+searches. Each finished **zero of eight required views**, before recording a
+successful mission start/return. Durations come from actual result JSON.
+These older results cannot certify later changed code.
+
+| Run | Actual terminal result/reason | Wall duration | Observed cause and focused correction |
+| --- | --- | ---: | --- |
+| `smoke-integration1` | `failed`, `readiness_timeout_finite_fresh_amcl_and_covariance` | 90.031798 s | Strict nonnegative diagonal covariance rejected native AMCL roundoff. The observed xy values included about -1.15e-13 and -2.97e-11. Accept down to -1e-9 while rejecting substantive negative, nonfinite or high covariance. |
+| `smoke-quality2` | `failed`, `readiness_timeout_progressing_sim_clock` | 95.076560 s | `/clock` stayed zero and no camera/depth/detection stream arrived after the display/course world shutdown. Keep the clock requirement; run RViz independently so GUI exit cannot terminate the mission's world. |
+| `smoke-quality3` | `failed`, `readiness_timeout_scan_map_localization_consistency` | 92.084070 s | Repeated scans had 113 finite hits, 61 known hits, median 0.060 m and p90 0.090 m; absolute support was sufficient but a known-hit-fraction gate falsely blocked readiness. Remove that fraction gate, retain unknown-hit diagnostics and at least 40 known finite hits with median ≤0.20 m/p90 ≤0.50 m. |
+
+Raw result, log and adjacent event files are:
+
+- `setup-logs/final/smoke-integration1.json` and `.log`.
+- `setup-logs/final/smoke-quality2.json`, `.log` and `smoke-quality2-environment.json`.
+- `setup-logs/final/smoke-quality3.json` and `.log`.
+
+The first result predates the embedded `source_identity` field and is not
+source-identified final evidence. The latter two record the older identity
+`deae8ed96922722f577da0256c0969810a5afe17dc6e095166285d0e7853ab21`.
+Failed runs remain evidence of their actual conditions; they must not be
+relabeled as passed checks for the final implementation. The focused
+corrections need relevant new live validation, followed by the complete
+required gate when mission behavior changed.
+
+The laser-map diagnostic does not establish truth accuracy. Many rays can hit
+unknown/out-of-map cells, which have no scored occupied-cell residual; a large
+fraction alone is not evidence of a bad pose. Conversely, small residuals and
+small AMCL covariance do not eliminate drift or false localization matches.
+Independent person scoring still requires one-to-one horizontal errors at
+most 0.5 m, with misses/extras retained.
+
+### First motion-bearing smoke attempt: `smoke-navigation4`
+
+`setup-logs/final/smoke-navigation4.json` and `.log`, adjacent action/event
+files and `.exit` retain a later **failed** one-stop smoke run. Its identity
+is `158c8ed74e564415e138e76b8d0063e4bd7f49eafbd845cd7ec44a4ae69636b4`.
+It recorded actual localized home, completed one MRTP transit and two MRTP
+spins with successful action replies and verified arrivals, then failed with
+`current_and_image_time_tf` while collecting heading 2. The process exited 1
+after **46.701511 wall seconds / 33.969 simulated seconds**. Only **2/8 views**
+were credited; headings 2–7 remain incomplete.
+
+The first two credited views retained four and three distinct source stamps,
+respectively. Their stationary dwell after settling was 2.002 and 2.017
+simulated seconds; every recorded image pose had zero linear/angular speed.
+The seven matching `PERFORMANCE` records in
+`setup-logs/final/detector-final-live.log` all report `detection_count:0`.
+This is actual empty-array view evidence, not a person-localization or
+recognition-success result. The first transit's verified xy/yaw errors were
+0.049384 m / 0.060288 rad. The two verified spin arrivals remained within the
+declared xy/yaw gates. These are localized arrival checks, not independent
+ground-truth accuracy measurements.
+
+The result reports `stopped:true` and all three cleanup flags true
+(`cancellation_responses_received`, `nav2_parameters_restored`,
+`worker_reaped`). Return is explicitly `unverified`, with sentinel errors
+-1; the run did not return home or complete the route. The native after-state
+is retained in `setup-logs/final/after-smoke-navigation4-world.json`.
+
+### Focused changes requiring a fresh live repeat
+
+The current controller obtains a control pose at the newest common fresh TF
+and odometry timestamp, bounded to 0.3 simulated seconds old, instead of
+requesting a fixed `now - 0.1 s` control sample. The smoke failure establishes
+the observed TF/readiness rejection; it does not by itself isolate every
+timing cause. Person projection and scan-image poses still require TF at the
+exact source-image timestamp and bracketing odometry within 0.15 seconds on
+each side. The control-pose change does not authorize latest-TF person
+localization.
+
+The current perception integration also checks the registered calibration /
+depth-layout contract during readiness and before processed-view credit.
+Empty processed arrays use their own bounded queue, preserving the baseline
+person-localization queue. An all-no-return depth image can have valid layout
+without supplying a valid person depth; the focused C++ check
+`Depth.LayoutValidityIsSeparateFromPersonDepthSupport` preserves that
+distinction. Mission observations begin at the actual recorded-home epoch;
+older source images cannot seed the mission's person estimates. These source
+changes require a new build and live smoke/transit/turn/return evidence before
+the full scenarios. The failed `smoke-navigation4` record is not a pass for
+the revised configuration.
+
+## Display/process correction
+
+Hot-loading the project configuration crashed the included RViz display during
+integration. The course launch's display-exit coupling shut down the world;
+the later smoke attempt correctly refused to move without a progressing
+simulation clock. New `project.sh warehouse` launches with `use_rviz:=False`
+and starts no project RViz itself. `project.sh rviz` starts the display as a
+separate process with the desired configuration already loaded.
+
+The current desktop is persistent Xvfb `:2`; tmux sessions own the display,
+window manager, VNC/noVNC, warehouse, detector and separate RViz. The HTTP
+endpoint returned 200; the motion-bearing smoke run above establishes its
+limited actual Gazebo transit/turn evidence. Final RViz rendering and the
+complete mission demonstration remain observed acceptance items. Reusing the
+existing launch and auditing process
+ownership prevents competing publishers, goals or accidental simulator exits.
+These environment changes preserve real sensor/time checks rather than
+substituting wall time or synthetic person outputs.
+
+## Range/coverage update and remaining acceptance
+
+The [near-range record](near-range-validation.md) preserves 13 trials/130
+distinct source images. Nine post-cleanup repeated frontal/side/rear trials
+had 90/90 recognition and actual accurate localizations. Four supplementary
+trials ran with an older stationary search process and keep that warning;
+they are not single-publisher/marker evidence. Slight top-of-head cropping,
+correlated static imagery, on-axis scope and the original 2.058 m failures
+remain explicit.
+
+The refined fixed-map route uses radial 2.7–8 m plus a separate minimum usable
+optical depth of 2.611 m. At exact planned poses it sees all native safe-floor
+cell centers and 99.7531% of all known-free floor, retaining 3.1608 m² of
+edge-floor gaps. One allowed combined pose/yaw perturbation loses 0.3150 m²
+of coarse safe-floor coverage. The model is therefore not a full-coverage or
+recognition guarantee. Current-route execution, actual-view replay and unknown
+placements still need their own observed evidence.
+
+The strict final acceptance command must remain nonzero while any required
+full mission, scoring, failure handling, GUI/PDF observation or extracted
+workspace build is failing, blocked or pending. The final source freeze,
+Release build, scoped tests and subsequent runtime checks are in progress.
+No milestone 4–6 acceptance box is checked by implementation alone.

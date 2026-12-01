@@ -1,15 +1,19 @@
-// Stationary perception slice. The autonomous Navigator mission is a later milestone.
+// Source-time perception and an optional, supervised autonomous warehouse mission.
 #include <algorithm>
 #include <chrono>
 #include <cmath>
 #include <cstdint>
+#include <atomic>
+#include <csignal>
 #include <deque>
 #include <map>
 #include <memory>
 #include <stdexcept>
 #include <string>
+#include <set>
+#include <thread>
 
-#include "navigation/navigation.hpp"
+#include "search/mission_controller.hpp"
 #include "rclcpp/rclcpp.hpp"
 #include "search/perception.hpp"
 #include "tf2/exceptions.hpp"
@@ -67,9 +71,11 @@ public:
         const auto source = perception::stamp_ns(image->header.stamp);
         const double age = (current - source) * 1e-9;
         if (image->header.frame_id == optical_frame_ &&
-        current > 0 && source > 0 && age >= -0.1 && age <= 8.0)
+        current > 0 && source > 0 && age >= -0.1 && age <= 8.0 &&
+        perception::valid_depth_layout(*image))
         {
           depth_history_.push(image);
+          health_.depth_ns = source;
         } else {
           reject("depth_header_or_age");
         }
@@ -107,6 +113,24 @@ public:
         }
         camera_ = info;
         newest_camera_source_ = source;
+        health_.camera_ns = source;
+      });
+    rgb_subscription_ = create_subscription<sensor_msgs::msg::Image>(
+      "/rgbd_camera/image", rclcpp::SensorDataQoS(),
+      [this](const sensor_msgs::msg::Image & image) {
+        const auto source = perception::stamp_ns(image.header.stamp);
+        const auto current = now().nanoseconds();
+        if (source > 0 && image.header.frame_id == optical_frame_ &&
+        current > 0 && current - source >= -100000000LL &&
+        current - source <= 5000000000LL &&
+        image.encoding == "rgb8" && image.width == 320 && image.height == 240 &&
+        image.step >= static_cast<uint64_t>(image.width) * 3 &&
+        image.data.size() >= static_cast<uint64_t>(image.step) * image.height)
+        {
+          health_.rgb_ns = source;
+          rgb_sources_.insert(source);
+          while (rgb_sources_.size() > 160) {rgb_sources_.erase(rgb_sources_.begin());}
+        }
       });
     detections_subscription_ = create_subscription<vision_msgs::msg::Detection2DArray>(
       detections_topic, rclcpp::SensorDataQoS(),
@@ -134,6 +158,7 @@ public:
           return;
         }
         newest_source_ = stamp;
+        health_.detector_ns = stamp;
         ++images_;
         if (!detections->detections.empty()) {
           if (pending_.size() >= 32) {
@@ -142,20 +167,58 @@ public:
           }
           pending_.push_back(detections);
         }
+        // Scan evidence has its own bounded queue, including empty arrays.
+        // An unmatched empty view cannot block baseline person localization.
+        if (mission_ && mission_->enabled()) {
+          if (view_pending_.size() >= 32) {
+            view_pending_.pop_front();
+            reject("view_pending_overflow");
+          }
+          view_pending_.push_back(detections);
+        }
       });
     marker_publisher_ = create_publisher<visualization_msgs::msg::MarkerArray>(
       "/people/markers", rclcpp::QoS(1).reliable().transient_local());
     // Clear retained markers from an earlier search process on startup.
     clear_markers();
+    mission_ = std::make_unique<search_mission::Controller>(
+      *this, *tf_buffer_, [this]() {return sensor_health();}, [this]() {return people();},
+      [this]() {reset("localization epoch invalidated");});
     process_timer_ = create_wall_timer(std::chrono::milliseconds(50), [this]() {process();});
     status_timer_ = create_wall_timer(std::chrono::seconds(5), [this]() {status();});
     RCLCPP_INFO(get_logger(),
-      "Stationary perception only; no motion goals. depth tolerance=%.3fs, max age=%.1fs; "
+      "Perception ready; mission_mode selects perception/full/smoke. depth tolerance=%.3fs, max age=%.1fs; "
       "depth history <=160 frames/8s; merge=0.6m, confirm=2 distinct images",
       match_tolerance_, max_age_);
   }
 
+  bool finished() const {return mission_ && mission_->finished();}
+  ~Search() override {mission_.reset();}
+  int result() const {return mission_ ? mission_->exit_code() : 0;}
+  void cancel() {if (mission_) {mission_->cancel("SIGINT_or_SIGTERM");}}
+
 private:
+  search_mission::SensorHealth sensor_health() const
+  {
+    auto health = health_;
+    const auto depth = depth_history_.match(health.depth_ns, 0, optical_frame_);
+    health.camera_depth_contract = camera_ && depth &&
+      perception::valid_depth_layout(*depth) && perception::valid_calibration(*camera_, *depth);
+    return health;
+  }
+
+  nlohmann::json people() const
+  {
+    nlohmann::json output = nlohmann::json::array();
+    for (const auto & track : tracks_.tracks()) {
+      if (track.confirmed) {
+        output.push_back({{"id", track.id}, {"x", track.position.x},
+            {"y", track.position.y}, {"z", track.position.z},
+            {"observations", track.observations}, {"last_source_ns", track.last_source_ns}});
+      }
+    }
+    return output;
+  }
   void log_rejection(const std_msgs::msg::Header & header, const std::string & reason)
   {
     if (log_measurements_) {
@@ -182,27 +245,47 @@ private:
 
   void reset(const char * reason)
   {
+    if (mission_) {mission_->epoch_invalidated(reason);}
+    RCLCPP_WARN(get_logger(), "Perception reset archive: %s", people().dump().c_str());
     RCLCPP_WARN(get_logger(), "Clearing perception: %s", reason);
     depth_history_.clear();
     pending_.clear();
+    view_pending_.clear();
     tracks_.clear();
     camera_.reset();
     newest_source_ = 0;
     newest_camera_source_ = 0;
     calibration_epoch_ = 0;
+    rgb_sources_.clear();
     clear_markers();
   }
 
   void process()
   {
+    if (mission_ && !mission_->epoch_consistent()) {
+      if (camera_ || !tracks_.tracks().empty()) {reset("incompatible localization epoch");}
+      return;
+    }
     const auto current = now().nanoseconds();
     if (last_now_ > current) {
       reset("simulation clock moved backwards");
     }
     last_now_ = current;
+    process_views(current);
     for (auto it = pending_.begin(); it != pending_.end(); ) {
       const auto & detections = **it;
       const auto source = perception::stamp_ns(detections.header.stamp);
+      if (mission_ && mission_->enabled() &&
+        (mission_->observation_start_ns() <= 0 || source < mission_->observation_start_ns()))
+      {
+        // Mission tracks begin only after legitimate readiness/home recording.
+        // Delayed startup images cannot blend a prior localization epoch into
+        // the result. Perception-only behavior remains independent of a mission.
+        reject("before_mission_observation_epoch");
+        log_rejection(detections.header, "before_mission_observation_epoch");
+        it = pending_.erase(it);
+        continue;
+      }
       const double age = (current - source) * 1e-9;
       if (age > max_age_ || age < -0.1) {
         reject(age > max_age_ ? "stale_image" : "future_image");
@@ -238,6 +321,10 @@ private:
           "map", optical_frame_, rclcpp::Time(detections.header.stamp));
       } catch (const tf2::TransformException &) {
         break;
+      }
+      if (mission_ && mission_->frozen()) {
+        it = pending_.erase(it);
+        continue;
       }
       for (const auto & detection : detections.detections) {
         if (detection.header != detections.header) {
@@ -300,6 +387,41 @@ private:
     }
   }
 
+  void process_views(int64_t current)
+  {
+    for (auto it = view_pending_.begin(); it != view_pending_.end(); ) {
+      const auto & detections = **it;
+      const auto source = perception::stamp_ns(detections.header.stamp);
+      const double age = (current - source) * 1e-9;
+      if (age > max_age_ || age < -0.1) {
+        reject("view_stale_or_future");
+        log_rejection(detections.header, "view_stale_or_future");
+        it = view_pending_.erase(it);
+        continue;
+      }
+      if (!camera_) {break;}
+      const auto depth = depth_history_.match(
+        source, static_cast<int64_t>(match_tolerance_ * 1e9), optical_frame_);
+      if (!depth || !rgb_sources_.count(source) || !tf_buffer_->canTransform(
+          "map", optical_frame_, rclcpp::Time(detections.header.stamp)))
+      {
+        break;
+      }
+      const bool headers_valid = std::all_of(
+        detections.detections.begin(), detections.detections.end(),
+        [&detections](const auto & detection) {return detection.header == detections.header;});
+      if (!headers_valid || !perception::valid_depth_layout(*depth) ||
+        !perception::valid_calibration(*camera_, *depth))
+      {
+        reject("view_invalid_header_calibration_or_depth_layout");
+        log_rejection(detections.header, "view_invalid_header_calibration_or_depth_layout");
+      } else if (mission_) {
+        mission_->processed_image(source);
+      }
+      it = view_pending_.erase(it);
+    }
+  }
+
   void publish_markers()
   {
     visualization_msgs::msg::MarkerArray markers;
@@ -358,37 +480,77 @@ private:
   size_t images_{0}, observations_{0};
   bool markers_dirty_{false};
   bool log_measurements_{false};
+  search_mission::SensorHealth health_;
+  std::set<int64_t> rgb_sources_;
+  std::unique_ptr<search_mission::Controller> mission_;
   perception::DepthOptions depth_options_;
   perception::DepthHistory depth_history_;
   perception::TrackStore tracks_;
   std::map<std::string, size_t> rejections_;
   sensor_msgs::msg::CameraInfo::ConstSharedPtr camera_;
   std::deque<vision_msgs::msg::Detection2DArray::ConstSharedPtr> pending_;
+  std::deque<vision_msgs::msg::Detection2DArray::ConstSharedPtr> view_pending_;
   std::unique_ptr<tf2_ros::Buffer> tf_buffer_;
   std::unique_ptr<tf2_ros::TransformListener> tf_listener_;
   rclcpp::Subscription<sensor_msgs::msg::Image>::SharedPtr depth_subscription_;
+  rclcpp::Subscription<sensor_msgs::msg::Image>::SharedPtr rgb_subscription_;
   rclcpp::Subscription<sensor_msgs::msg::CameraInfo>::SharedPtr camera_subscription_;
   rclcpp::Subscription<vision_msgs::msg::Detection2DArray>::SharedPtr detections_subscription_;
   rclcpp::Publisher<visualization_msgs::msg::MarkerArray>::SharedPtr marker_publisher_;
   rclcpp::TimerBase::SharedPtr process_timer_, status_timer_;
 };
 
+namespace
+{
+volatile std::sig_atomic_t interrupted = 0;
+void interrupt_handler(int) {interrupted = 1;}
+}
+
 int main(int argc, char * argv[])
 {
-  rclcpp::init(argc, argv);
+  rclcpp::init(argc, argv, rclcpp::InitOptions(), rclcpp::SignalHandlerOptions::None);
+  std::signal(SIGINT, interrupt_handler);
+  std::signal(SIGTERM, interrupt_handler);
   int result = 0;
+  std::shared_ptr<Search> node;
+  rclcpp::executors::SingleThreadedExecutor executor;
+  bool attached = false;
   try {
-    auto node = std::make_shared<Search>();
-    // Keep MRTP linked and configured on simulation time. It owns its internal
-    // spin calls, so it is deliberately outside the perception executor. No
-    // Navigator methods send goals in this milestone.
-    auto navigator = std::make_shared<Navigator>(false, false);
-    navigator->set_parameter(rclcpp::Parameter("use_sim_time", true));
-    rclcpp::spin(node);
+    node = std::make_shared<Search>();
+    executor.add_node(node);
+    attached = true;
+    bool cancelled = false;
+    while (rclcpp::ok()) {
+      executor.spin_some();
+      if (interrupted && !cancelled) {node->cancel(); cancelled = true;}
+      if (node->finished()) {result = node->result(); break;}
+      if (cancelled && node->get_parameter("mission_mode").as_string() == "perception") {break;}
+      std::this_thread::sleep_for(std::chrono::milliseconds(5));
+    }
   } catch (const std::exception & error) {
     RCLCPP_FATAL(rclcpp::get_logger("search"), "%s", error.what());
     result = 1;
+    if (node) {
+      // Even an evidence I/O exception must not bypass Nav2 cancellation.
+      // Keep servicing ROS for a fixed wall window; persistent write failures
+      // remain failures and never create an acceptance result.
+      try {
+        node->cancel();
+      } catch (const std::exception &) {
+      }
+      const auto deadline = std::chrono::steady_clock::now() + std::chrono::seconds(5);
+      while (rclcpp::ok() && std::chrono::steady_clock::now() < deadline) {
+        try {
+          executor.spin_some();
+        } catch (const std::exception &) {
+        }
+        if (node->finished()) {break;}
+        std::this_thread::sleep_for(std::chrono::milliseconds(20));
+      }
+    }
   }
+  if (attached) {executor.remove_node(node);}
+  node.reset();
   rclcpp::shutdown();
   return result;
 }

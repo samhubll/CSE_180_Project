@@ -44,23 +44,31 @@ int64_t stamp_ns(const builtin_interfaces::msg::Time & stamp)
   return static_cast<int64_t>(stamp.sec) * 1000000000LL + stamp.nanosec;
 }
 
-std::optional<DepthEstimate> sample_depth(
-  const sensor_msgs::msg::Image & image, const vision_msgs::msg::BoundingBox2D & box,
-  const DepthOptions & options, std::string * reason)
+bool valid_depth_layout(const sensor_msgs::msg::Image & image, std::string * reason)
 {
   const bool float_depth = image.encoding == "32FC1";
   const std::size_t bytes_per_pixel = float_depth ? 4 : 2;
   if (!float_depth && image.encoding != "16UC1") {
     explain(reason, "depth encoding must be 32FC1 metres or 16UC1 millimetres");
-    return std::nullopt;
+    return false;
   }
   if (image.width == 0 || image.height == 0 || image.is_bigendian > 1 ||
     image.step < static_cast<uint64_t>(image.width) * bytes_per_pixel ||
     static_cast<uint64_t>(image.step) * image.height > image.data.size())
   {
     explain(reason, "invalid depth image dimensions, row stride or data length");
-    return std::nullopt;
+    return false;
   }
+  return true;
+}
+
+std::optional<DepthEstimate> sample_depth(
+  const sensor_msgs::msg::Image & image, const vision_msgs::msg::BoundingBox2D & box,
+  const DepthOptions & options, std::string * reason)
+{
+  if (!valid_depth_layout(image, reason)) {return std::nullopt;}
+  const bool float_depth = image.encoding == "32FC1";
+  const std::size_t bytes_per_pixel = float_depth ? 4 : 2;
   if (!std::isfinite(options.roi_fraction) || options.roi_fraction <= 0.0 ||
     options.roi_fraction > 1.0 || options.min_valid_pixels == 0 ||
     !std::isfinite(options.min_valid_fraction) || options.min_valid_fraction <= 0.0 ||
