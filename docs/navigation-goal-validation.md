@@ -29,16 +29,16 @@ both position and yaw; independent stationary/image-time view gates still
 apply. Home uses its own 0.10 m activation radius rather than inheriting a
 previous tight goal's smaller radius.
 
-The controller snapshots, applies, checks acknowledgments and restores five
+The controller snapshots, applies and checks acknowledgments for five
 parameters: XY tolerance, yaw tolerance, goal-checker statefulness, progress
 radius and goal-angle activation radius. Partial/rejected configuration fails
-explicitly; final cleanup restores the original values when acknowledged; missing acknowledgments remain unverified
-cleanup. Existing action and
-progress wall/time bounds are unchanged. New C++ checks replay the observed
+explicitly. Final cleanup attempts restoration and requires acknowledgments
+for success; missing acknowledgments leave cleanup unverified. Existing
+action and progress wall/time bounds are unchanged. New C++ checks replay the observed
 lateral-offset activation case and the tight-to-home transition; they do not
 simulate MPPI or establish live convergence.
 
-The prescribed build and scoped package checks run before the fresh two-stop
+The prescribed build and scoped package checks passed before the fresh two-stop
 trial. Its new output directory is
 `/tmp/cse180-validation/20261201-goal-angle-01`. `manifest.json` and
 `declaration.json` predeclare the source identity, unchanged strict gates and
