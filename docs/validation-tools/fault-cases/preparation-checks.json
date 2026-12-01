@@ -1,0 +1,125 @@
+{
+  "kind": "preparation_checks_only",
+  "live_cases": "UNRUN",
+  "handling_acceptance_claimed": false,
+  "checks": [
+    {
+      "path": "docs/validation-tools/fault-cases/F4-historical.sh",
+      "kind": "bash_syntax_only",
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "path": "docs/validation-tools/fault-cases/F4-historical.sh",
+      "kind": "embedded_ruby_syntax_only",
+      "block": 0,
+      "exit": 0,
+      "output": "Syntax OK\n"
+    },
+    {
+      "path": "docs/validation-tools/fault-cases/F4-historical.sh",
+      "kind": "embedded_ruby_syntax_only",
+      "block": 1,
+      "exit": 0,
+      "output": "Syntax OK\n"
+    },
+    {
+      "path": "docs/validation-tools/fault-cases/F4-historical.sh",
+      "kind": "embedded_ruby_syntax_only",
+      "block": 2,
+      "exit": 0,
+      "output": "Syntax OK\n"
+    },
+    {
+      "path": "docs/validation-tools/fault-cases/F4-historical.sh",
+      "kind": "embedded_ruby_syntax_only",
+      "block": 3,
+      "exit": 0,
+      "output": "Syntax OK\n"
+    },
+    {
+      "path": "docs/validation-tools/fault-cases/F4-missing-chain.sh",
+      "kind": "bash_syntax_only",
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "path": "docs/validation-tools/fault-cases/F4-missing-chain.sh",
+      "kind": "embedded_ruby_syntax_only",
+      "block": 0,
+      "exit": 0,
+      "output": "Syntax OK\n"
+    },
+    {
+      "path": "docs/validation-tools/fault-cases/F4-missing-chain.sh",
+      "kind": "embedded_ruby_syntax_only",
+      "block": 1,
+      "exit": 0,
+      "output": "Syntax OK\n"
+    },
+    {
+      "path": "docs/validation-tools/fault-cases/common.bash",
+      "kind": "bash_syntax_only",
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "path": "docs/validation-tools/fault-cases/common.bash",
+      "kind": "embedded_ruby_syntax_only",
+      "block": 0,
+      "exit": 0,
+      "output": "Syntax OK\n"
+    },
+    {
+      "path": "docs/validation-tools/fault-cases/own-detector.sh",
+      "kind": "bash_syntax_only",
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "path": "docs/validation-tools/fault-cases/run-case.sh",
+      "kind": "bash_syntax_only",
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "path": "docs/validation-tools/fault-cases/run-case.sh",
+      "kind": "embedded_ruby_syntax_only",
+      "block": 0,
+      "exit": 0,
+      "output": "Syntax OK\n"
+    },
+    {
+      "path": "docs/validation-tools/fault-cases/run-case.sh",
+      "kind": "embedded_ruby_syntax_only",
+      "block": 1,
+      "exit": 0,
+      "output": "Syntax OK\n"
+    },
+    {
+      "path": "docs/validation-tools/fault-cases/F4-inspect.rb",
+      "kind": "ruby_syntax_only",
+      "exit": 0,
+      "output": "Syntax OK\n"
+    },
+    {
+      "path": "docs/validation-tools/fault-cases/helpers.rb",
+      "kind": "ruby_syntax_only",
+      "exit": 0,
+      "output": "Syntax OK\n"
+    },
+    {
+      "kind": "offline_repository_path_resolution",
+      "expected": "/MRTP/CSE180/src/CSE_180_Project",
+      "actual": "/MRTP/CSE180/src/CSE_180_Project",
+      "exit": 0
+    },
+    {
+      "kind": "offline_latest_buffer_predicate_self_test",
+      "exit": 0,
+      "output": "{\"kind\":\"offline_predicate_self_test_only\",\"checks\":9,\"passed\":true,\"live_cases\":\"UNRUN\",\"acceptance_PASS_claimed\":false}\n",
+      "synthetic_inputs_are_not_live_evidence": true
+    }
+  ],
+  "all_syntax_path_and_predicate_checks_passed": true
+}

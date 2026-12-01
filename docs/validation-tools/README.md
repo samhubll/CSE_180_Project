@@ -244,6 +244,15 @@ explicitly distinguished from the existing `rejections` counter; adding records
 does not change those counters or strict pass conditions. Overflow is reported
 as incomplete diagnostic detail, never hidden. No latest-TF fallback is used.
 
+Each drop also records `latest_time_tf_at_decision`: a diagnostic latest-time
+`map`←optical lookup from the same buffer as the historical lookup. It records
+availability, finiteness, the returned latest-common source stamp, lookup
+start/completion times or the actual exception. These sequential lookups belong
+to the same drop decision; they are not an atomic TF transaction. The latest
+result never supplies a point or changes retry, age, warmup or A4/B3 gates.
+Older collector captures without this field cannot prove the corresponding
+same-buffer F4 witness.
+
 For accepted processed images, each sample also records the full map-frame
 base and optical translations and quaternions at that exact source timestamp.
 These supplement the existing base xy/yaw values for checking a separately
@@ -266,6 +275,11 @@ requested full observation. This tool does not validate truth accuracy, GUI
 rendering, full-route completion or coverage.
 
 ## Search-only localization-epoch fault
+
+Portable, explicitly **UNRUN** orchestration candidates for F1–F7, including
+the separate historical-TF diagnostic, are documented in
+[fault-cases/README.md](fault-cases/README.md). Their syntax checks are not
+fault-handling acceptance.
 
 `tf_epoch_fault` is an explicit validation relay. It forwards the real global
 `/tf` to **`/validation/epoch_tf` with reliable, volatile QoS**. Only the tested

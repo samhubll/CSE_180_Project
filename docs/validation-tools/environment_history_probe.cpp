@@ -564,12 +564,31 @@ private:
         source_tf["reason"] = error.what();
       }
     }
+    // Diagnostic only: pair the historical failure with a latest-common-time
+    // lookup from this SAME receiver buffer during this drop decision. Never
+    // substitute this transform for source-time localization or acceptance.
+    Json latest_tf = {{"attempted", true}, {"diagnostic_only", true},
+      {"used_for_localization", false}, {"same_buffer_as_image_time_lookup", true},
+      {"target_frame", "map"}, {"source_frame", kOptical},
+      {"lookup_started_ns", now().nanoseconds()}};
+    try {
+      const auto transform = buffer_.lookupTransform("map", kOptical, tf2::TimePointZero);
+      latest_tf["available"] = true;
+      latest_tf["finite"] = finite_transform(transform);
+      latest_tf["latest_common_source_ns"] = stamp_ns(transform.header.stamp);
+    } catch (const tf2::TransformException & error) {
+      latest_tf["available"] = false;
+      latest_tf["finite"] = false;
+      latest_tf["reason"] = error.what();
+    }
+    latest_tf["lookup_completed_ns"] = now().nanoseconds();
     rejection_records_.push_back({{"source_ns", source}, {"frame", header.frame_id},
       {"raw_source_sec", header.stamp.sec}, {"raw_source_nanosec", header.stamp.nanosec},
       {"arrival_ns", input.arrival_ns}, {"decision_ns", now().nanoseconds()},
       {"pending_wall_sec", elapsed(input.arrival_wall)},
       {"reason", reason}, {"disposition", disposition}, {"boxes", input.message->detections.size()},
-      {"history_at_decision", history}, {"image_time_tf_at_decision", source_tf}});
+      {"history_at_decision", history}, {"image_time_tf_at_decision", source_tf},
+      {"latest_time_tf_at_decision", latest_tf}});
   }
 
   static bool moving(const nav_msgs::msg::Odometry & odom)

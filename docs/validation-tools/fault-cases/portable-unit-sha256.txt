@@ -1,0 +1,12 @@
+76ed106a9dd891cca824dbcd0e35963d1fb6c4845fa77f3573e44c0ace9e39f4  docs/validation-tools/fault-cases/F4-README.md
+2637a1727ec1f7d6c0a0a8c373939240b448b4cb2f7d5963b1f5d9ede06f4511  docs/validation-tools/fault-cases/F4-historical.sh
+c69250f35560b95bea16d272c85c08864465c7a7c0f75390563767a70f431618  docs/validation-tools/fault-cases/F4-inspect.rb
+33630020a227eae7c4e344feb71e61147c01bb471a2ebcfa6c80692fc89b66f7  docs/validation-tools/fault-cases/F4-missing-chain.sh
+90c4cea1c096ea5d8352fe40f6d460c3a9695233ba8d5129696ef9e0abffda0c  docs/validation-tools/fault-cases/README.md
+c1afb1570ac68696af4d86b83d6d8efb72c5477f404acd31adfb465863d6a11b  docs/validation-tools/fault-cases/STATUS.md
+d5f8e175fe9853e22a4fa624a78b0a0f400639469fc5087e868ed69a475a4249  docs/validation-tools/fault-cases/common.bash
+6849414da3c3aa2944b97096cb8d9ed09fe3affd7e3e340328f72d362c9099fa  docs/validation-tools/fault-cases/helpers.rb
+dbf67897dda67a9a4480be0301ad38be666b7828696c2c60a6cac198c666f326  docs/validation-tools/fault-cases/original-candidate-sha256.txt
+4dc5feb19c8003277e7f4d09d8adc82c1ca32554db2a380eda51abb97e294639  docs/validation-tools/fault-cases/own-detector.sh
+e2d963e6b272c112ef056a5412ccf6203ecca942d2d8a92029568062519fa4c1  docs/validation-tools/fault-cases/preparation-checks.json
+598e72dd2f33f5e9daa2088aeb9a67ea6709121a9f0ee7ea739cdd9481fda9fa  docs/validation-tools/fault-cases/run-case.sh
