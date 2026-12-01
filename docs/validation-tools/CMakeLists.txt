@@ -21,6 +21,7 @@ find_package(tf2 REQUIRED)
 find_package(tf2_ros REQUIRED)
 find_package(tf2_geometry_msgs REQUIRED)
 find_package(rcl_interfaces REQUIRED)
+find_package(tf2_msgs REQUIRED)
 
 file(SHA256 "${CMAKE_CURRENT_SOURCE_DIR}/stop_action_collector.cpp" collector_source_sha)
 set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS
@@ -98,3 +99,31 @@ ament_target_dependencies(environment_history_probe
   rclcpp nav_msgs geometry_msgs sensor_msgs vision_msgs visualization_msgs
   tf2 tf2_ros tf2_geometry_msgs rcl_interfaces)
 install(TARGETS environment_history_probe DESTINATION bin)
+
+file(SHA256 "${CMAKE_CURRENT_SOURCE_DIR}/tf_epoch_fault.cpp" tf_epoch_fault_sha)
+set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS
+  "${CMAKE_CURRENT_SOURCE_DIR}/tf_epoch_fault.cpp")
+add_executable(tf_epoch_fault tf_epoch_fault.cpp)
+target_compile_definitions(tf_epoch_fault PRIVATE TF_EPOCH_FAULT_SOURCE_SHA="${tf_epoch_fault_sha}")
+target_link_libraries(tf_epoch_fault nlohmann_json::nlohmann_json)
+ament_target_dependencies(tf_epoch_fault rclcpp std_msgs tf2_msgs)
+install(TARGETS tf_epoch_fault DESTINATION bin)
+
+file(SHA256 "${CMAKE_CURRENT_SOURCE_DIR}/odom_capture.cpp" odom_capture_sha)
+set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS
+  "${CMAKE_CURRENT_SOURCE_DIR}/odom_capture.cpp")
+add_executable(odom_capture odom_capture.cpp)
+target_compile_definitions(odom_capture PRIVATE ODOM_CAPTURE_SOURCE_SHA="${odom_capture_sha}")
+target_link_libraries(odom_capture nlohmann_json::nlohmann_json)
+ament_target_dependencies(odom_capture rclcpp nav_msgs)
+install(TARGETS odom_capture DESTINATION bin)
+
+# Offline JSON/math analysis only: deliberately no ROS target dependencies.
+file(SHA256 "${CMAKE_CURRENT_SOURCE_DIR}/odometry_analysis.cpp" odometry_analysis_sha)
+set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS
+  "${CMAKE_CURRENT_SOURCE_DIR}/odometry_analysis.cpp")
+add_executable(odometry_analysis odometry_analysis.cpp)
+target_compile_definitions(odometry_analysis PRIVATE
+  ODOMETRY_ANALYSIS_SOURCE_SHA="${odometry_analysis_sha}")
+target_link_libraries(odometry_analysis nlohmann_json::nlohmann_json)
+install(TARGETS odometry_analysis DESTINATION bin)

@@ -1,5 +1,11 @@
 # Independent stop/action observations
 
+The separate [odometry analysis](../odometry-validation.md) is an offline
+C++17 JSON/math tool. Its `odometry_analysis` target has no ROS dependencies;
+it never publishes, queries a model, changes parameters or commands motion.
+The linked notes retain the predeclared baseline limits, measured failures,
+short native overlap, source-contract failures and exact reproduction commands.
+
 `stop_action_collector` is a C++ observer for cancellation and stop evidence.
 It creates subscriptions only: no topic publishers, services, motion goals,
 model queries or Gazebo truth access. ROS parameter services/events and rosout
@@ -258,3 +264,116 @@ planned collection durations, `collection_completed:false`, `pass:false` and a
 nonzero exit. A4/B3 measurements from an interrupted capture do not certify the
 requested full observation. This tool does not validate truth accuracy, GUI
 rendering, full-route completion or coverage.
+
+## Search-only localization-epoch fault
+
+`tf_epoch_fault` is an explicit validation relay. It forwards the real global
+`/tf` to **`/validation/epoch_tf` with reliable, volatile QoS**. Only the tested
+search process remaps its dynamic TF input; Nav2, Navigator, AMCL, the global
+TF stream and `/tf_static` keep their ordinary inputs. No robot/person pose,
+initial pose, goal, detector output or Gazebo truth is published or read.
+
+The relay begins unchanged. It arms only after a newly received volatile
+`/search/mission_status` from the sole verified `/search` publisher reports at
+least one completed view and `heading>0` in an active scanning/turning phase.
+Then the first valid **actual AMCL publisher GID** `map`→`odom` transform starts
+a fixed **2-wall-second** window. During that window only its x translation is
+offset by **+0.8 m**; original source stamps, rotations and other transforms
+are preserved. Ordinary forwarding resumes afterward. Success of the fixture
+requires an actual changed transform and a subsequent verified unchanged AMCL
+transform. It does not mean the mission handled the fault successfully, and
+the arming status alone does not guarantee an action is already executing.
+
+```bash
+source scripts/ros-env.bash
+cmake -S docs/validation-tools -B /tmp/cse180-validation-tools \
+  -DCMAKE_BUILD_TYPE=Release
+cmake --build /tmp/cse180-validation-tools --target tf_epoch_fault -j1
+identity=$(ruby scripts/acceptance-results.rb --identity)
+case_dir="$CSE180_PROJECT_ROOT/setup-logs/final/epoch-fault-NEW"
+mkdir -p "$case_dir"
+# Start before the separately owned fresh mission. All paths must be new.
+/tmp/cse180-validation-tools/tf_epoch_fault --ros-args \
+  -p use_sim_time:=true -p acknowledge_validation:=true \
+  -p source_identity:="$identity" -p duration_wall_sec:=180.0 \
+  -p output_path:="$case_dir/fixture.json" >"$case_dir/fixture.log" 2>&1 &
+fixture_pid=$!
+# Separate mission command, using the regular real detector and ordinary route:
+if bash scripts/run-mission.sh smoke "$case_dir/mission.json" \
+  -p smoke_waypoints:=2 -r /tf:=/validation/epoch_tf \
+  >"$case_dir/mission-wrapper.log" 2>&1; then mission_rc=0; else mission_rc=$?; fi
+if wait "$fixture_pid"; then fixture_rc=0; else fixture_rc=$?; fi
+printf '%s\n' "$mission_rc" >"$case_dir/mission.exit"
+printf '%s\n' "$fixture_rc" >"$case_dir/fixture.exit"
+```
+
+Predeclare the test and run with one controller and no competing TF relay.
+The context identity is caller supplied and must independently match the real
+mission result; the fixture logs its own source hash separately. Its fixed
+topics cannot be remapped. The total wall deadline is configurable within
+10–180 seconds (default 60), with clock-startup/stall bounds; choose enough time
+for actual wrapper readiness and the first completed view before execution.
+Missing clock, ambiguity, absent AMCL transforms, or no trigger yields incomplete
+fixture evidence. SIGINT/SIGTERM preserve partial JSON and return nonzero;
+`injection_observed` stays false unless a transform actually changed. Exceptions
+after construction also retain partial evidence where the output is writable.
+Input messages require positive source times, nonempty distinct frames and
+finite translations/unit quaternions. Invalid messages are counted and rejected.
+Injected samples (maximum 200), publisher GID/type, qualifying status, original/
+modified transforms and source/receipt/window times are retained. No system-time
+or latest-transform substitute is manufactured.
+
+Record handling independently: exact compared transforms/current odom reference,
+correction exceeding 0.5 m, invalidated home epoch, no false view completion,
+owned worker/goal termination and fresh stopped odometry. To test clearing
+positive tracks, first arrange and **observe** at least one real confirmed
+person in the fresh mission; an empty southern scan cannot prove that behavior.
+Retain the pre-fault people archive and reset/empty-marker evidence. Start the
+independent action/stop collector before the mission and choose its expected
+goal outcome before injection. Afterward stop the relay, remove the search-only
+remap, verify ordinary TF/localization and repeat an ordinary scan. No change to
+AMCL/global TF is required to restore this fixture. This epoch-jump case does
+not replace the separate high-covariance or historical-TF scenarios.
+
+## Independent odometry capture
+
+`odom_capture` records `/odom` and the simulated clock without subscribing to TF
+or Gazebo truth. It creates no publishers or services. Build only this standalone
+target; a production workspace rebuild is unnecessary:
+
+```bash
+source scripts/ros-env.bash
+cmake -S docs/validation-tools -B /tmp/cse180-validation-tools \
+  -DCMAKE_BUILD_TYPE=Release
+cmake --build /tmp/cse180-validation-tools --target odom_capture -j1
+identity=$(ruby scripts/acceptance-results.rb --identity)
+/tmp/cse180-validation-tools/odom_capture --ros-args \
+  -p use_sim_time:=true -p source_identity:="$identity" \
+  -p duration_wall_sec:=120.0 -p output_path:=/tmp/NEW-odom-capture.json \
+  >/tmp/NEW-odom-capture.log 2>&1
+```
+
+Use a new path and separately controlled Gazebo-only movement. The log announces
+when progressing simulated time and valid odometry have arrived; wait for that
+before starting a measurement maneuver. The total capture duration includes
+startup and is bounded to 3–600 wall seconds (default 120).
+
+Each retained row records the actual source stamp plus raw seconds/nanoseconds,
+header/child frames, position XYZ, quaternion XYZW, linear/angular twist XYZ,
+receipt ROS clock, steady elapsed wall seconds and Unix receipt nanoseconds.
+Unix time is diagnostic receipt metadata; it never replaces a simulation source
+stamp. Validation checks finite values, positive stamps, `odom`/`base_link` frames
+and unit quaternions within 0.01 squared-norm tolerance. Malformed rows are kept
+with `valid:false` and explicit counters; nonfinite values remain distinguishable
+as `"NaN"`, `"+Inf"` or `"-Inf"`. Duplicate/reordered sources and unavailable arrival
+clock values are reported separately. At most 60,000 rows are retained; overflow
+is counted and prevents a complete successful recording check.
+
+SIGINT/SIGTERM keep the ROS context alive through JSON finalization and produce
+`interrupted:true`, `collection_completed:false`, `pass:false` and nonzero exit.
+The source context is supplied by the caller; the recorder's compiled source hash
+is separate. Exit zero checks recording/input integrity, not odometry accuracy,
+AMCL calibration or mission success. Independently capture physical simulation
+poses, align their **simulated source times**, account for the initial coordinate
+offset/rotation, and measure translation/rotation errors before proposing AMCL
+motion-noise changes. Never feed validation truth into production localization.

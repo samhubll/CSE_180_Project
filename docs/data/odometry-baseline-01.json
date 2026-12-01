@@ -1,0 +1,473 @@
+{
+  "action_window_note": "Supervisor envelopes include worker discovery; interrupted windows close explicitly; open windows get no metrics. These boundaries do not prove physical stops, so no rotation calibration ratio is fitted.",
+  "action_window_parse_counts": {
+    "open_action_windows": 1
+  },
+  "alignment": {
+    "fit_count": 1,
+    "method": "One earliest matched pose: yaw difference and translation; no scale fit",
+    "odom_anchor": {
+      "source_ns": 1092252000000,
+      "xy_yaw": [
+        3.346653346865181,
+        -2.376451112541617,
+        -2.952531604532562
+      ]
+    },
+    "refit_after_anchor": false,
+    "source_ns": 1092252000000,
+    "world_anchor": {
+      "source_ns": 1092252000000,
+      "xy_yaw": [
+        3.1880135334327777,
+        -18.895162651729958,
+        -1.8820148847628286
+      ]
+    },
+    "world_from_odom_xy_yaw": [
+      -0.5024920921012719,
+      -20.691764093977444,
+      1.0705167197697332
+    ]
+  },
+  "all_collector_contracts_pass": false,
+  "analysis_completed": true,
+  "analysis_source_sha256": "be60cc856da5d34aedbc02b65f5e2eba9b6ceed9707fafa8eba9cf6cb68af93f",
+  "contexts_match_manifest": true,
+  "diagnostic_criteria_met": false,
+  "diagnostic_motion_qualification_uses_matched_cohort": true,
+  "diagnostic_scope": "Only the temporally matched cohort; no complete-capture or collector-contract PASS",
+  "diagnostic_status": "EXCEEDS_DECLARED_LIMITS",
+  "direct_map_world_error_at_processed_images": {
+    "absolute_wrapped_yaw_rad": {
+      "count": 240,
+      "maximum": 0.05184679563753214,
+      "mean": 0.013413271772424651,
+      "median": 0.01041083737942583,
+      "minimum": 1.896110060650713e-05,
+      "p95": 0.03710034851652377,
+      "rmse": 0.01737335297954417
+    },
+    "horizontal_m": {
+      "count": 240,
+      "maximum": 0.35479912319792817,
+      "mean": 0.2143312150191077,
+      "median": 0.21491425894186816,
+      "minimum": 0.04274338203575974,
+      "p95": 0.30324878554377555,
+      "rmse": 0.22394423705292515
+    }
+  },
+  "input_files": [
+    {
+      "bytes": 843,
+      "path": "/tmp/cse180-validation/20261201-odometry-01/baseline-01/manifest.json",
+      "sha256": "0b98b66010333f067bdb5ba0e2d8e87db30af1fb25f1f758f28647fb11a563e7"
+    },
+    {
+      "bytes": 5080372,
+      "path": "/tmp/cse180-validation/20261201-odometry-01/baseline-01/odometry.json",
+      "sha256": "dad6aac88aeb346abf723c2a78f6423e781ab9420814d088b6f1f9a77cf67315"
+    },
+    {
+      "bytes": 149354586,
+      "path": "/tmp/cse180-validation/20261201-odometry-01/baseline-01/native-poses.jsonl",
+      "sha256": "0424606d3a63967ae510df577cccbcf334718c5431962f5f92349deb1a070d87"
+    },
+    {
+      "bytes": 274105,
+      "path": "/tmp/cse180-validation/20261201-odometry-01/baseline-01/source-poses.json",
+      "sha256": "711476ff3f68280a0aacf12edbcc1112218056ec81c0991983a62dab6e9e0fc3"
+    },
+    {
+      "bytes": 72140,
+      "path": "/tmp/cse180-validation/20261201-odometry-01/baseline-01/mission.json.events.jsonl",
+      "sha256": "0ce395694fffdba4a5c17a2cb9ce6ec0f688c73aeb377ea5373f4dd971a38108"
+    }
+  ],
+  "interpolation": {
+    "extrapolation_allowed": false,
+    "maximum_each_bracket_sec": 0.05,
+    "xy": "linear",
+    "yaw": "shortest wrapped arc"
+  },
+  "interpretation": "Independent diagnostic only; no production truth input, parameter tuning, mission PASS or person accuracy claim",
+  "map_equals_native_world_assignment": true,
+  "map_world_error_by_probe_phase": {
+    "motion": {
+      "absolute_wrapped_yaw_rad": {
+        "count": 67,
+        "maximum": 0.05184679563753214,
+        "mean": 0.01714879954326211,
+        "median": 0.013306493359523275,
+        "minimum": 5.619263423639609e-05,
+        "p95": 0.04455317995162811,
+        "rmse": 0.02223311892236301
+      },
+      "horizontal_m": {
+        "count": 67,
+        "maximum": 0.301424170948876,
+        "mean": 0.2033505933642607,
+        "median": 0.2138428821653045,
+        "minimum": 0.07299272681377968,
+        "p95": 0.2892974636943468,
+        "rmse": 0.21429523749602794
+      }
+    },
+    "stationary": {
+      "absolute_wrapped_yaw_rad": {
+        "count": 173,
+        "maximum": 0.05180188250375184,
+        "mean": 0.011966564485452918,
+        "median": 0.007684859463245264,
+        "minimum": 1.896110060650713e-05,
+        "p95": 0.02582166189802715,
+        "rmse": 0.015076134116097178
+      },
+      "horizontal_m": {
+        "count": 173,
+        "maximum": 0.35479912319792817,
+        "mean": 0.21858382571780577,
+        "median": 0.21491425894186816,
+        "minimum": 0.04274338203575974,
+        "p95": 0.30324878554377555,
+        "rmse": 0.22757125599080105
+      }
+    }
+  },
+  "matched_diagnostic_inputs_qualified": true,
+  "matched_native_trajectory": {
+    "cumulative_absolute_turn_rad": 11.779306973091952,
+    "disconnected_gaps": 3,
+    "first_source_ns": 1092252000000,
+    "last_source_ns": 1248678000000,
+    "maximum_adjacent_gap_sec": 0.195,
+    "maximum_connected_interval_sec": 0.1,
+    "path_length_m": 7.426605974624739,
+    "samples": 9971,
+    "signed_unwrapped_turn_rad": 0.24492004640698717,
+    "source_span_sec": 156.42600000000002
+  },
+  "matched_odometry_trajectory": {
+    "cumulative_absolute_turn_rad": 12.105423125748217,
+    "disconnected_gaps": 3,
+    "first_source_ns": 1092252000000,
+    "last_source_ns": 1248678000000,
+    "maximum_adjacent_gap_sec": 0.195,
+    "maximum_connected_interval_sec": 0.1,
+    "path_length_m": 7.429319122026638,
+    "samples": 9971,
+    "signed_unwrapped_turn_rad": 0.4164039926375658,
+    "source_span_sec": 156.42600000000002
+  },
+  "minimum_motion_qualified": true,
+  "mission_pass_claimed": false,
+  "native_covers_full_odometry_capture": false,
+  "native_full_capture_trajectory": {
+    "cumulative_absolute_turn_rad": 11.779306973091952,
+    "disconnected_gaps": 0,
+    "first_source_ns": 1092252000000,
+    "last_source_ns": 1248678000000,
+    "maximum_adjacent_gap_sec": 0.024,
+    "maximum_connected_interval_sec": 0.1,
+    "path_length_m": 7.426605974624739,
+    "samples": 10000,
+    "signed_unwrapped_turn_rad": 0.24492004640698717,
+    "source_span_sec": 156.42600000000002
+  },
+  "native_input": {
+    "input_lines": 10000,
+    "usable_unique_samples": 10000
+  },
+  "native_model_exact_name": "turtlebot4",
+  "native_to_odom_matching": {
+    "bracket_exceeds_0_05_sec": 29,
+    "exact_source_match": 847,
+    "interpolated": 9124,
+    "lower_exceeds_0_05_sec": 21,
+    "requested": 10000,
+    "upper_exceeds_0_05_sec": 18
+  },
+  "odometry_capture_metadata": {
+    "collection_completed": true,
+    "collection_wall_sec": 300.003058248,
+    "collector_source_sha256": "0ddc6dece5b96b059dead39ec29dc4d61c6e3d4f381b3ff2f8f1f69d25886e24",
+    "pass": true
+  },
+  "odometry_error_by_measured_speed_phase": {
+    "motion": {
+      "absolute_wrapped_yaw_rad": {
+        "count": 2202,
+        "maximum": 0.19702668715612215,
+        "mean": 0.09344316433238634,
+        "median": 0.048570805787065296,
+        "minimum": 1.0273765749246877e-07,
+        "p95": 0.19219543032805253,
+        "rmse": 0.1181080956550868
+      },
+      "horizontal_m": {
+        "count": 2202,
+        "maximum": 0.8148930366271749,
+        "mean": 0.21678500560807437,
+        "median": 0.14138154644284376,
+        "minimum": 1.1108098983325379e-05,
+        "p95": 0.784999409267989,
+        "rmse": 0.3153320271741181
+      }
+    },
+    "stationary": {
+      "absolute_wrapped_yaw_rad": {
+        "count": 7769,
+        "maximum": 0.1921247554216845,
+        "mean": 0.08173109735045017,
+        "median": 0.051321380562491914,
+        "minimum": 0.0,
+        "p95": 0.1921247554216845,
+        "rmse": 0.11126440642161518
+      },
+      "horizontal_m": {
+        "count": 7769,
+        "maximum": 0.8147800140905187,
+        "mean": 0.19610711233621117,
+        "median": 0.1413688552354089,
+        "minimum": 0.0,
+        "p95": 0.8147800140905187,
+        "rmse": 0.32413098542891783
+      }
+    }
+  },
+  "odometry_full_capture_trajectory": {
+    "cumulative_absolute_turn_rad": 12.10572790454115,
+    "disconnected_gaps": 3,
+    "first_source_ns": 1091493000000,
+    "last_source_ns": 1350225000000,
+    "maximum_adjacent_gap_sec": 0.18000000000000002,
+    "maximum_connected_interval_sec": 0.1,
+    "path_length_m": 7.429483308326971,
+    "samples": 7178,
+    "signed_unwrapped_turn_rad": 0.4164039926375618,
+    "source_span_sec": 258.732
+  },
+  "odometry_input": {
+    "input_samples": 7178,
+    "usable_unique_samples": 7178
+  },
+  "percentiles": "p95 nearest rank ceil(0.95*n); median midpoint for even n; RMSE over absolute errors",
+  "phase_note": "Probe labels use nearest odometry within 0.15s; these are detector-sampled speed phases, not supervisor mission states",
+  "physical_render_pose_observations": {
+    "composed_camera_height_m": {
+      "count": 10000,
+      "maximum": 0.23891555286820046,
+      "mean": 0.23881080230394447,
+      "median": 0.23881586638174804,
+      "minimum": 0.23756680372442865,
+      "p95": 0.23881614748644622,
+      "rmse": 0.23881081058788445
+    },
+    "declared_fixed_mount_xyz_m": [
+      -0.0596,
+      0,
+      0.24353
+    ],
+    "exact_native_model": "turtlebot4",
+    "physical_up_tilt_deg": {
+      "count": 10000,
+      "maximum": 1.396651950260898,
+      "mean": 0.2562000257856719,
+      "median": 0.25199605465290686,
+      "minimum": 0.2195825837027175,
+      "p95": 0.2521247972570786,
+      "rmse": 0.2626352027561615
+    },
+    "root_z_m": {
+      "count": 10000,
+      "maximum": -0.004384246990231973,
+      "mean": -0.004450138061615737,
+      "median": -0.004449648754864384,
+      "minimum": -0.0045384793705035556,
+      "p95": -0.004449648673018661,
+      "rmse": 0.004450139382485783
+    },
+    "scope": "Observed native model poses only; assumes declared rigid mount, not virtual TF or every future pose"
+  },
+  "predeclared_manifest": {
+    "alignment": "One initial native-truth / interpolated-odom planar alignment only; never refit later samples",
+    "declared_at_utc": "2026-12-01T23:10:46Z",
+    "diagnostic_criteria": {
+      "amcl_p95_horizontal_m": 0.25,
+      "amcl_p95_yaw_rad": 0.05,
+      "odom_p95_horizontal_m": 0.1,
+      "odom_p95_yaw_rad": 0.05
+    },
+    "duration_wall_sec": 300,
+    "minimum_cumulative_turn_rad": 3.141592653589793,
+    "minimum_measured_odom_path_m": 3.0,
+    "motion": "unchanged compiled first waypoint, eight headings and return to actual localized home",
+    "note": "These are predeclared diagnostic thresholds, not measured results or replacement mission/person acceptance.",
+    "scope": "Independent validation calibration only; truth is never supplied to production",
+    "source_identity": "02d1e0fd847575a52a67c44b70fc65f7e8df1d12f1ada836c674cd1b37e546a6"
+  },
+  "qualification_note": "Matched-cohort arithmetic/input qualification only. Original source A4/B3/overall pass flags remain separate, and neither short native overlap nor these diagnostics verifies the full 300-wall-second contract.",
+  "relative_aligned_odometry_error": {
+    "absolute_wrapped_yaw_rad": {
+      "count": 9971,
+      "maximum": 0.19702668715612215,
+      "mean": 0.08431759534405249,
+      "median": 0.051321380562491914,
+      "minimum": 0.0,
+      "p95": 0.1921247554216845,
+      "rmse": 0.11281149464156019
+    },
+    "horizontal_m": {
+      "count": 9971,
+      "maximum": 0.8148930366271749,
+      "mean": 0.20067362732815214,
+      "median": 0.1413688552354089,
+      "minimum": 0.0,
+      "p95": 0.8147800140905187,
+      "rmse": 0.322208493162459
+    }
+  },
+  "schema_version": 1,
+  "source_capture_metadata": {
+    "a4_contract_pass": false,
+    "b3_motion_source_contract_pass": false,
+    "collection_completed": true,
+    "collector_source_sha256": "66204d4d30a5f27700f3b6a4a2dbb82d3185ba38a660659856585c29a4027eb6",
+    "pass": false
+  },
+  "source_context_identity": "02d1e0fd847575a52a67c44b70fc65f7e8df1d12f1ada836c674cd1b37e546a6",
+  "source_input": {
+    "input_records": 240,
+    "matched_distinct_images": 240
+  },
+  "source_to_native_matching": {
+    "exact_source_match": 48,
+    "interpolated": 192,
+    "requested": 240
+  },
+  "threshold_comparisons": {
+    "amcl_p95_horizontal": false,
+    "amcl_p95_yaw": true,
+    "odom_p95_horizontal": false,
+    "odom_p95_yaw": false
+  },
+  "tool": "odometry_analysis",
+  "action_window_summary": [
+    {
+      "action": "navigate",
+      "start_sim_ns": 1125243000000,
+      "end_sim_ns": 1138527000000,
+      "terminal_event": "action_interrupted",
+      "closed_window": true
+    },
+    {
+      "action": "navigate",
+      "start_sim_ns": 1141461000000,
+      "end_sim_ns": 1148493000000,
+      "terminal_event": "action_result",
+      "closed_window": true
+    },
+    {
+      "action": "spin",
+      "start_sim_ns": 1151139000000,
+      "end_sim_ns": 1155378000000,
+      "terminal_event": "action_result",
+      "closed_window": true
+    },
+    {
+      "action": "spin",
+      "start_sim_ns": 1158069000000,
+      "end_sim_ns": 1162602000000,
+      "terminal_event": "action_result",
+      "closed_window": true
+    },
+    {
+      "action": "spin",
+      "start_sim_ns": 1165233000000,
+      "end_sim_ns": 1169436000000,
+      "terminal_event": "action_result",
+      "closed_window": true
+    },
+    {
+      "action": "spin",
+      "start_sim_ns": 1172166000000,
+      "end_sim_ns": 1176084000000,
+      "terminal_event": "action_result",
+      "closed_window": true
+    },
+    {
+      "action": "spin",
+      "start_sim_ns": 1178778000000,
+      "end_sim_ns": 1182825000000,
+      "terminal_event": "action_interrupted",
+      "closed_window": true
+    },
+    {
+      "action": "spin",
+      "start_sim_ns": 1185831000000,
+      "end_sim_ns": 1189545000000,
+      "terminal_event": "action_result",
+      "closed_window": true
+    },
+    {
+      "action": "spin",
+      "start_sim_ns": 1192137000000,
+      "end_sim_ns": 1196943000000,
+      "terminal_event": "action_result",
+      "closed_window": true
+    },
+    {
+      "action": "spin",
+      "start_sim_ns": 1199628000000,
+      "end_sim_ns": 1203768000000,
+      "terminal_event": "action_result",
+      "closed_window": true
+    },
+    {
+      "action": "navigate",
+      "start_sim_ns": 1211490000000,
+      "end_sim_ns": 1215186000000,
+      "terminal_event": "action_interrupted",
+      "closed_window": true
+    },
+    {
+      "action": "navigate",
+      "start_sim_ns": 1218123000000,
+      "end_sim_ns": 0,
+      "terminal_event": "open",
+      "closed_window": false
+    }
+  ],
+  "self_test": {
+    "all_checks_pass": true,
+    "not_simulator_acceptance": true,
+    "self_test_checks": 18
+  },
+  "initial_self_test_fixture_failure": {
+    "occurred": true,
+    "reason": "Path test used an absolute final yaw instead of adding its declared 0.5rad turn",
+    "correction": "Corrected only the synthetic final yaw; reran all tests before retaining results"
+  },
+  "analysis_file": {
+    "path": "/tmp/cse180-validation/20261201-odometry-01/baseline-01/analysis.json",
+    "sha256": "599f982ee805fe70ba1e52a28b5ca3769d95fcc344a299d49133eb7888a03812"
+  },
+  "analyzer_source_file": {
+    "path": "docs/validation-tools/odometry_analysis.cpp",
+    "sha256": "be60cc856da5d34aedbc02b65f5e2eba9b6ceed9707fafa8eba9cf6cb68af93f"
+  },
+  "raw_matched_samples": {
+    "odom": {
+      "path": "/tmp/cse180-validation/20261201-odometry-01/baseline-01/analysis.json.odom.csv",
+      "sha256": "91f65aeecaff98bc3efefe6d9fb6e5e853807e83961ae4b2ed3e6a9ef6a0d7d3"
+    },
+    "amcl": {
+      "path": "/tmp/cse180-validation/20261201-odometry-01/baseline-01/analysis.json.amcl.csv",
+      "sha256": "850c4754a2bada91d9223bca6aad52eef4b40d306711f14ef4a2e94d140700e5"
+    }
+  },
+  "not_an_odometry_noise_model_fit": true,
+  "supports_reducing_amcl_alpha": false,
+  "physical_pose_domain_scope": "Observed native subset only; neither all future poses nor E7 acceptance"
+}
