@@ -294,9 +294,70 @@ the rejection immediately above it. Source identity
 `d392979e31725a644495bbc80b0d830c881a4b77953b3be3d12d721ef65d6b40`
 built successfully with the documented command. Fresh package checks reported
 125 search tests with zero errors/failures/skips and three detector tests with
-zero errors/failures and one existing skip. The new two-stop live smoke is
-running under `/tmp/cse180-validation/20261201-recovery-03/`; live smoke/full
-validation remains pending.
+zero errors/failures and one existing skip. The new two-stop live smoke under
+`/tmp/cse180-validation/20261201-recovery-03/` then failed **5/16 views**:
+one Navigator worker received no simulated clock within its ten-second startup
+deadline, despite the parent retaining a progressing clock and live sensors.
+It sent no action (`accepted:false`); prior localization recovery had already
+consumed the first attempt. The parent failed explicitly and verified stopped
+motion/cleanup. This is a new startup failure, not a passing live revalidation;
+see `docs/data/smoke-clock-failure-20261201.json`. Its cause remains under
+investigation. The scheduled full default-02 retry correctly did not start.
+
+Twenty independent fresh-process Navigator startup diagnostics reproduced no
+zero-clock failures (maximum first-positive time 2.950107 wall seconds). Ten
+fresh-process comparisons with one persistent startup executor also had no
+zero-clock failures (maximum 2.669884 wall seconds). Both use the actual MRTP
+constructor with explicit clock subscriptions and a control node, and send
+no goals or pose messages. They do not establish the earlier failure's root
+cause or action reliability. Source, reproducible commands and individual raw
+result hashes are retained under `docs/validation-tools/` and
+`docs/data/clock-startup-{baseline,persistent}-20261201.json`.
+
+The worker now keeps one startup executor, removes it before MRTP's internal
+spins, requires an active ROS clock with two advancing samples and no rewind,
+and records startup timing/clock/publisher diagnostics on success or failure.
+Its ten-second deadline remains. The probe's signal handler now keeps the ROS
+context alive for partial JSON finalization and marks interrupted collection
+incomplete/nonpassing. These are observability/startup corrections, not proof
+that the intermittent clock failure is repaired. The new shared residual cap
+also keeps scan-policy defaults and recovery configuration consistent. An
+unused navigation-library dependency was removed from the parent search
+target; the isolated worker still uses actual MRTP Navigator.
+
+The geometry-only route is now 73 stops / 584 views, adding a viewpoint for
+the audited feasible map-boundary pocket. Current source identity
+`8a361b6824941bf60238fd41a7ef937a637ee0afc7dcbcd13b63fc507a35e693`
+built successfully under `/tmp/cse180-validation/20261201-recovery-04/`.
+Fresh scoped search results were 125 tests, zero errors and **one failure**:
+the worker's JSON initializer had a one-line formatting divergence. Detector
+results were three tests, zero errors/failures and one existing skip. The live
+smoke/full runners did not start after this failed package gate. The formatting
+was corrected before the next build.
+
+Actual SIGINT/SIGTERM probe tests both preserved nonzero RGB/clock samples,
+saved complete partial JSON, exited 1 and marked collection incomplete and
+`pass:false`. A separate three-second ordinary capture correctly reported
+collection complete; its unrelated camera/detector contract gates remained
+nonpassing. See `docs/data/probe-signal-checks-20261201.json` for the actual
+durations, sample counts and hashes. No A4/B3 PASS is inferred.
+
+The new viewpoint's xy gate was tightened to 0.03 m after an independent
+continuous camera-fan/target-cell audit supported that smaller tolerance.
+Generic known-free map gaps remain 3.1581 m²; source-body geometry and actual
+recognition remain separate evidence. Build identity now comes from a tiny
+generated translation unit: the runtime equality guard remains, while future
+identity-only changes avoid recompiling both ROS-heavy parent source files.
+Source identity `c0c5da3c2429441aba9e82250e2940f5930230a383aeacf5fe3d4bf0a43b3777`
+is building under `/tmp/cse180-validation/20261201-recovery-05/`. Fresh checks,
+live smoke and the full default-04 run are pending.
+
+The independent 90-second probe retained 105 matched RGB/depth/image-time-TF
+arrays, zero malformed inputs/box-header errors, 1.9623 source-span Hz and
+0.300 s median / 0.372 s p95 / 0.417 s maximum simulated arrival age. It also
+recorded two missing-depth and one missing-RGB history rejections, and ended
+after the failed mission's detector stopped. Its overall A4/B3 checks failed;
+the valid samples are timing measurements only, not a contract PASS.
 
 The seven retained build/unit acceptance records in `docs/acceptance-evidence/`
 describe the earlier `06f60a9...` source identity. They are preserved history;
@@ -305,3 +366,21 @@ them to certify the current build. The final full suite must regenerate these
 records. The default-01 probe was interrupted after its mission had failed;
 its ROS context shut down before JSON finalization. The raw interruption log
 is retained, and that probe supplies no completed A4/B3 result.
+
+## User-requested pause at 20:59 UTC
+
+The current build/source identity is
+`b349b1e1c8e814e0d0e31cbf1564e64a222473eaea982542f4411a833f6d69ba`.
+The prescribed build and fresh scoped checks passed: 127 search checks with
+zero failures/errors/skips, three detector checks with zero failures/errors
+and one existing skip. The latest smoke was cancelled at the user's request
+after 8/16 views; it is not a completed validation. Independent stopped-motion
+capture and Gazebo pause were completed, with queued full runs disabled.
+
+Recent transport, pose-correction and failed-home evidence is recorded in
+`navigation-startup-validation.md`. The last completed smoke had 16/16 views
+but failed yaw return at 0.118516 rad against 0.10 rad. The new home/acceptance
+changes remain unverified through a complete live return. The actual full
+mission, required scenarios/faults, final PDF, extracted workspace archive and
+full acceptance remain pending. See `pause-handoff-20261201-2059.md` for the
+stopped state and precise resume steps. No new roadmap acceptance was checked.

@@ -139,8 +139,8 @@ private:
   int64_t amcl_ns_ = 0, last_view_source_ = 0;
   Clock::time_point created_, state_wall_, clock_wall_, action_wall_, done_wall_;
   Clock::time_point localization_request_wall_, waiting_log_wall_;
-  Clock::time_point health_bad_wall_;
-  bool health_bad_ = false;
+  Clock::time_point health_bad_wall_, view_pose_bad_wall_;
+  bool health_bad_ = false, view_pose_bad_ = false;
   std::unique_ptr<search_localization::DistanceField> map_distance_;
   search_localization::QualityMetrics map_quality_;
   int64_t quality_ns_ = 0, last_quality_log_ns_ = 0;

@@ -4,6 +4,7 @@
 #include <algorithm>
 #include <chrono>
 #include <cmath>
+#include <csignal>
 #include <cstdint>
 #include <cstring>
 #include <deque>
@@ -45,6 +46,13 @@ constexpr const char * kOptical = "oakd_rgb_camera_optical_frame";
 constexpr int64_t kHistoryNs = 12000000000LL;
 constexpr int64_t kDepthToleranceNs = 20000000LL;
 constexpr int64_t kMaximumAgeNs = 5000000000LL;
+
+volatile std::sig_atomic_t interruption_signal = 0;
+
+void record_interruption(int signal)
+{
+  interruption_signal = signal;
+}
 
 double elapsed(Steady::time_point since)
 {
@@ -296,7 +304,7 @@ public:
     }
   }
 
-  bool finish(double wall_seconds)
+  bool finish(double wall_seconds, double collection_wall_seconds)
   {
     tick();
     for (const auto & input : pending_) {++rejections_["end_of_probe_" + input.reason];}
@@ -396,8 +404,11 @@ public:
     for (const auto & value : a4) {a4_pass &= value.get<bool>();}
     bool b3_pass = historical && bounded_history && consistent_thresholds && camera_contract &&
       clock_progression && tf_chain && invalid_markers_ == 0 && phase_counts_["motion"].count >= 2;
-    const bool pass = a4_pass && historical && consistent_thresholds && invalid_odometry_ == 0 &&
-      marker_arrays_ > 0 && invalid_markers_ == 0 && (!require_motion_ || b3_pass);
+    const bool interrupted = interruption_signal != 0;
+    const bool collection_completed = !interrupted && collection_wall_seconds >= duration_;
+    const bool pass = collection_completed && a4_pass && historical && consistent_thresholds &&
+      invalid_odometry_ == 0 && marker_arrays_ > 0 && invalid_markers_ == 0 &&
+      (!require_motion_ || b3_pass);
     Json phases = Json::object();
     for (const std::string phase : {"motion", "stationary"}) {
       const double sim_exposure = sim_exposure_[phase];
@@ -412,7 +423,9 @@ public:
     }
     Json result = {{"schema_version", 1}, {"read_only", true}, {"motion_goals_sent", false},
       {"source_identity", source_identity_}, {"require_motion", require_motion_},
-      {"wall_duration_sec", wall_seconds}, {"collection_wall_sec", duration_},
+      {"wall_duration_sec", wall_seconds}, {"collection_wall_sec", collection_wall_seconds},
+      {"planned_collection_wall_sec", duration_}, {"collection_completed", collection_completed},
+      {"interrupted", interrupted}, {"interruption_signal", static_cast<int>(interruption_signal)},
       {"use_sim_time", true}, {"first_clock_ns", first_clock_}, {"last_clock_ns", last_clock_},
       {"clock_progressions", clock_progressions_}, {"clock_rewinds", clock_rewinds_},
       {"clock_last_progress_wall_age_sec", elapsed(clock_progress_wall_)},
@@ -456,12 +469,20 @@ public:
       {"a4_contract_pass", a4_pass}, {"b3_motion_source_contract_pass", b3_pass}, {"pass", pass},
       {"interpretation",
         "This independent collector checks received data and image-time TF availability. Production-localization behavior must additionally be corroborated by search logs/tests; it cannot certify GUI rendering, truth accuracy or mission success."}};
+    // A signal during the final graph/JSON work must also preserve partial
+    // measurements as incomplete, with the ROS context still valid for queries.
+    if (interruption_signal != 0) {
+      result["interrupted"] = true;
+      result["interruption_signal"] = static_cast<int>(interruption_signal);
+      result["collection_completed"] = false;
+      result["pass"] = false;
+    }
     std::ofstream file(output_ + ".tmp");
     file << result.dump(2) << '\n'; file.close();
     if (!file) {throw std::runtime_error("Cannot write environment probe JSON");}
     std::filesystem::rename(output_ + ".tmp", output_);
     std::cout << result.dump(2) << std::endl;
-    return pass;
+    return result["pass"].get<bool>();
   }
 
 private:
@@ -723,21 +744,26 @@ private:
 
 int main(int argc, char ** argv)
 {
-  rclcpp::init(argc, argv);
+  // The default handler shuts down the context before finish() can inspect the
+  // graph. Keep it alive until interrupted measurements have been written.
+  rclcpp::init(argc, argv, rclcpp::InitOptions(), rclcpp::SignalHandlerOptions::None);
+  std::signal(SIGINT, record_interruption);
+  std::signal(SIGTERM, record_interruption);
   int result = 2;
   try {
     auto probe = std::make_shared<EnvironmentProbe>();
     const auto began = Steady::now();
     rclcpp::WallRate rate(100);
-    while (rclcpp::ok() && elapsed(began) < probe->duration()) {
+    while (rclcpp::ok() && interruption_signal == 0 && elapsed(began) < probe->duration()) {
       rclcpp::spin_some(probe); probe->tick(); rate.sleep();
     }
+    const auto collection_wall_seconds = elapsed(began);
     probe->stop_collection();
     const auto drain = Steady::now();
-    while (rclcpp::ok() && elapsed(drain) < 1.0) {
+    while (rclcpp::ok() && interruption_signal == 0 && elapsed(drain) < 1.0) {
       rclcpp::spin_some(probe); probe->tick(); rate.sleep();
     }
-    result = probe->finish(elapsed(began)) ? 0 : 1;
+    result = probe->finish(elapsed(began), collection_wall_seconds) ? 0 : 1;
   } catch (const std::exception & error) {
     std::cerr << "environment_probe failed: " << error.what() << std::endl;
   }

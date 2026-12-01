@@ -59,12 +59,21 @@ target_include_directories(perception PUBLIC
   $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>)
 ament_target_dependencies(perception geometry_msgs sensor_msgs vision_msgs)
 
-add_executable(search src/search.cpp src/mission_controller.cpp)
+# Keep changing build metadata in a tiny translation unit. This preserves the
+# runtime identity guard without recompiling the ROS-heavy controller whenever
+# another source/test/script changes, especially on the host-mounted workspace.
+set(identity_source "${CMAKE_CURRENT_BINARY_DIR}/source_identity.cpp")
+file(WRITE "${identity_source}"
+  "// Generated from the acceptance source/configuration identity.\n"
+  "namespace search_mission {\n"
+  "const char * compiled_source_identity()\n"
+  "{return \"${CSE180_SOURCE_IDENTITY}\";}\n"
+  "}\n")
+add_executable(search src/search.cpp src/mission_controller.cpp "${identity_source}")
 target_link_libraries(search perception mission_core localization_quality nlohmann_json::nlohmann_json)
-target_compile_definitions(search PRIVATE SEARCH_SOURCE_IDENTITY="${CSE180_SOURCE_IDENTITY}")
 ament_target_dependencies(search
   rclcpp rclcpp_action geometry_msgs sensor_msgs vision_msgs visualization_msgs
-  tf2 tf2_ros tf2_geometry_msgs navigation nav_msgs nav2_msgs std_msgs std_srvs rcl_interfaces
+  tf2 tf2_ros tf2_geometry_msgs nav_msgs nav2_msgs std_msgs std_srvs rcl_interfaces
   action_msgs)
 install(TARGETS search DESTINATION lib/${PROJECT_NAME})
 install(DIRECTORY config DESTINATION share/${PROJECT_NAME})

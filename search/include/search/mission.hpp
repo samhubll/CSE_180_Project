@@ -208,6 +208,10 @@ bool recovery_attempt_available(
 enum class ResumeKind {Navigate, Turn, VerifyArrival, Drain, Fail};
 ResumeKind recovery_resume_kind(const std::string & original_state, const std::string & action);
 
+// Call only in the forked child immediately before exec. Preserve stdin/out/err
+// and close parent DDS sockets/shared-memory handles. Failure must prevent exec.
+bool close_inherited_descriptors();
+
 }  // namespace search_mission
 
 #endif  // SEARCH__MISSION_HPP_

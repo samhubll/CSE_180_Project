@@ -1,14 +1,21 @@
 // Copyright 2026 CSE180 student
 // SPDX-License-Identifier: Apache-2.0
 #include "search/mission.hpp"
+#include "search/localization_quality.hpp"
 
 #include <algorithm>
 #include <cmath>
 #include <limits>
 #include <stdexcept>
+#include <unistd.h>
 
 namespace search_mission
 {
+
+bool close_inherited_descriptors()
+{
+  return ::close_range(3U, std::numeric_limits<unsigned int>::max(), 0) == 0;
+}
 
 bool finite_pose(const PoseSample & pose)
 {
@@ -306,7 +313,7 @@ ScanAssessment assess_scan_quality(
   // Permit a stopped, bounded update for any tail within the distance-field
   // diagnostic's 3 m clipping domain, provided the median still agrees.
   // Readiness/resumption below retains the strict 0.20/0.50 m limits.
-  if (median_m > 0.50 || p90_m > 3.0) {
+  if (median_m > 0.50 || p90_m > search_localization::kMaximumResidualDistanceM) {
     return {ScanHealth::Fatal, "extreme_scan_residuals"};
   }
   if (median_m > median_limit || p90_m > p90_limit) {

@@ -23,6 +23,9 @@
 
 namespace search_mission
 {
+// Defined by the small CMake-generated build metadata translation unit.
+const char * compiled_source_identity();
+
 namespace
 {
 using Json = nlohmann::json;
@@ -60,8 +63,8 @@ Controller::Controller(
   enabled_ = mode_ != "perception";
   if (!enabled_) {return;}
   source_identity_ = node_.declare_parameter<std::string>("source_identity",
-      SEARCH_SOURCE_IDENTITY);
-  if (source_identity_ != SEARCH_SOURCE_IDENTITY) {
+      compiled_source_identity());
+  if (source_identity_ != compiled_source_identity()) {
     throw std::runtime_error("Source identity differs from this binary; rebuild before running");
   }
   output_ = node_.declare_parameter<std::string>("mission_output", "/tmp/cse180-mission.json");
@@ -213,6 +216,11 @@ Controller::Controller(
       {"clock_stall_wall_sec", clock_timeout_}, {"readiness_wall_timeout_sec", startup_timeout_},
       {"goal_wall_timeout_sec", goal_timeout_}, {"spin_wall_timeout_sec", spin_timeout_},
       {"view_wall_timeout_sec", view_timeout_}, {"max_amcl_xy_variance", covariance_xy_},
+      {"worker_fd_policy", "close_range_above_stderr_before_exec"},
+      {"view_pose_loss_persistence_wall_sec", 1.0},
+      {"view_pose_correction_uses_shared_retry_budget", true},
+      {"action_acceptance_wall_timeout_sec", 15.0},
+      {"home_nav2_yaw_tolerance_rad", std::min(0.10, return_yaw_ * 0.5)},
       {"max_amcl_yaw_variance", covariance_yaw_}, {"settle_sim_sec", 0.5},
       {"dwell_sim_sec", 2.0}, {"required_distinct_images", 2},
       {"max_linear_speed_mps", 0.02}, {"max_angular_speed_rps", 0.03},
@@ -223,7 +231,8 @@ Controller::Controller(
           {"maximum_nomotion_requests", 10}, {"request_cadence_wall_sec", 1.0},
           {"request_response_timeout_wall_sec", 1.0}, {"relaxes_acceptance", false}}},
       {"scan_residual_recovery", {{"eligibility_max_median_m", 0.50},
-          {"eligibility_max_p90_m", 3.0}, {"maximum_age_sim_sec", 2.0},
+          {"eligibility_max_p90_m", search_localization::kMaximumResidualDistanceM},
+          {"maximum_age_sim_sec", 2.0},
           {"minimum_support", 40}, {"strict_max_median_m", quality_median_limit_},
           {"strict_max_p90_m", quality_p90_limit_}, {"relaxes_acceptance", false}}},
       {"covariance_negative_roundoff_tolerance", 1e-9}, {"source_identity", source_identity_}});
@@ -373,6 +382,7 @@ void Controller::begin_localization_recovery(int64_t loss_source_ns, const std::
   }
   observation_fence_.pause();
   view_.invalidate("localization_uncertain");
+  view_pose_bad_ = false;
   view_pose_records_ = Json::array();
   localization_window_.begin(elapsed(created_), loss_source_ns,
     last_map_odom_x_, last_map_odom_y_, last_map_odom_yaw_);
@@ -853,7 +863,8 @@ void Controller::navigate(const search_coverage::Waypoint & target, bool home)
     "general_goal_checker.xy_goal_tolerance", std::min(0.15, target.position_tolerance_m * 0.7)).
     to_parameter_msg());
   request->parameters.push_back(rclcpp::Parameter(
-    "general_goal_checker.yaw_goal_tolerance", 0.10).to_parameter_msg());
+    "general_goal_checker.yaw_goal_tolerance",
+    returning_ ? std::min(0.10, return_yaw_ * 0.5) : 0.10).to_parameter_msg());
   parameter_client_->async_send_request(request,
     [this, generation](rclcpp::Client<rcl_interfaces::srv::SetParameters>::SharedFuture future) {
       if (done_ || !configuring_ || generation != navigation_configuration_generation_) {return;}
@@ -890,6 +901,10 @@ void Controller::launch_worker(const std::string & mode, double angle)
     setpgid(0, 0);
     prctl(PR_SET_PDEATHSIG, SIGKILL);
     if (getppid() == 1) {_exit(125);}
+    // Fast DDS descriptors are not close-on-exec in this environment. A worker
+    // must create its own ROS transport, without retaining the parent's ports
+    // and shared-memory handles. Keep only its inherited standard streams.
+    if (!close_inherited_descriptors()) {_exit(126);}
     execv(worker_path_.c_str(), arguments.data());
     _exit(127);
   }
@@ -906,6 +921,21 @@ void Controller::poll_worker()
   const auto result = waitpid(worker_pid_, &status, WNOHANG);
   if (result == 0) {
     const double limit = action_mode_ == "spin" ? spin_timeout_ : goal_timeout_;
+    Json progress = Json::object();
+    try {
+      std::ifstream progress_file(worker_result_);
+      if (progress_file) {progress_file >> progress;}
+    } catch (const Json::exception &) {
+    }
+    const bool accepted = progress.is_object() && progress.contains("accepted") &&
+      progress["accepted"].is_boolean() && progress["accepted"].get<bool>();
+    if (!accepted && elapsed(action_wall_) > std::min(15.0, limit)) {
+      event("action_acceptance_timeout", {{"action", action_mode_},
+          {"wall_limit_sec", std::min(15.0, limit)}, {"last_worker_stage", progress}});
+      stop_actions();
+      action_finished("timeout");
+      return;
+    }
     if (elapsed(action_wall_) > limit) {
       event("action_timeout", {{"action", action_mode_}, {"wall_limit_sec", limit}});
       stop_actions();
@@ -924,7 +954,9 @@ void Controller::poll_worker()
   }
   std::string outcome = evidence.contains("status") && evidence["status"].is_string() ?
     evidence["status"].get<std::string>() : "malformed_worker_result";
-  if (outcome == "starting" || outcome == "running") {outcome = "worker_error";}
+  if (outcome == "starting" || outcome == "running" || outcome == "awaiting_goal_response") {
+    outcome = "worker_error";
+  }
   if (result < 0 || !WIFEXITED(status) || WEXITSTATUS(status) != 0) {
     if (outcome == "success") {outcome = "worker_exit_error";}
   }
@@ -953,6 +985,7 @@ void Controller::action_finished(const std::string & outcome)
 
 void Controller::begin_view()
 {
+  view_pose_bad_ = false;
   view_pose_records_ = Json::array();
   const double yaw = search_coverage::wrap_angle(
     route_[waypoint_].yaw + search_coverage::kScanOffsetsRad[heading_]);
@@ -1032,6 +1065,7 @@ void Controller::tick()
   }
   std::string not_ready;
   if (!ready(not_ready)) {
+    view_pose_bad_ = false;
     if (home_recorded_ && !done_ && not_ready == "scan_map_localization_consistency") {
       const auto scan = assess_scan_quality(
         map_quality_.sufficient, map_quality_.support, quality_ns_, sim,
@@ -1058,7 +1092,7 @@ void Controller::tick()
   }
   health_bad_ = false;
   PoseSample current;
-  if (!current_pose(current)) {return;}
+  if (!current_pose(current)) {view_pose_bad_ = false; return;}
   if (state_ == "startup") {
     if (std::abs(current.linear_speed) > 0.02 || std::abs(current.angular_speed) > 0.03) {return;}
     state("recording_home");
@@ -1107,7 +1141,7 @@ void Controller::tick()
           {"target", pose_json(target_)}});
       ++attempts_;
       if (attempts_ >= max_attempts_) {fail("achieved_pose_gate_failed"); return;}
-      if (xy > target_.position_tolerance_m) {navigate(target_, returning_);} else {
+      if (xy > target_.position_tolerance_m || returning_) {navigate(target_, returning_);} else {
         state("turning"); launch_worker("spin",
           search_coverage::wrap_angle(target_.yaw - current.yaw));
       }
@@ -1117,7 +1151,6 @@ void Controller::tick()
       if (elapsed(state_wall_) > 5.0) {fail("robot_not_stopped_after_action");}
       return;
     }
-    attempts_ = 0;
     event("arrival_verified", {{"xy_error_m", xy}, {"yaw_error_rad", yaw},
         {"actual", {current.x, current.y, current.yaw}}, {"returning_home", returning_}});
     if (returning_) {
@@ -1142,6 +1175,36 @@ void Controller::tick()
     if (previous_settle > 0 && view_.settled_after_ns() == 0) {
       event("view_reset", {{"reason", view_.last_reason()}});
     }
+    const double xy = std::hypot(current.x - target_.x, current.y - target_.y);
+    const double yaw = angle_error(current.yaw, target_.yaw);
+    const bool xy_bad = xy > target_.position_tolerance_m;
+    const bool yaw_bad = yaw > search_coverage::kMaximumHeadingErrorRad;
+    if ((xy_bad || yaw_bad) && stopped()) {
+      if (!view_pose_bad_) {
+        view_pose_bad_ = true;
+        view_pose_bad_wall_ = Steady::now();
+      }
+      if (elapsed(view_pose_bad_wall_) >= 1.0) {
+        view_pose_bad_ = false;
+        view_.invalidate("correcting_current_pose_gate");
+        view_pose_records_ = Json::array();
+        ++attempts_;
+        event("view_pose_correction", {{"xy_error_m", xy}, {"yaw_error_rad", yaw},
+            {"current_pose_source_ns", current.source_ns}, {"attempts_consumed", attempts_},
+            {"maximum_attempts", max_attempts_}, {"target", pose_json(target_)},
+            {"action", xy_bad ? "navigate" : "spin"}});
+        if (attempts_ >= max_attempts_) {fail("view_pose_correction_attempts_exhausted"); return;}
+        // Keep the target and heading, then require a completely new view after
+        // actual action/arrival success. Arrival never replenishes this budget;
+        // only completing the view does. Strict readiness/current_pose above
+        // prevent steering from stale images or uncertain localization.
+        if (xy_bad) {navigate(target_, false);} else {
+          state("turning");
+          launch_worker("spin", search_coverage::wrap_angle(target_.yaw - current.yaw));
+        }
+        return;
+      }
+    } else {view_pose_bad_ = false;}
     if (view_.settled_after_ns() > 0 && sim > view_.settled_after_ns() &&
       state_ == "settling")
     {

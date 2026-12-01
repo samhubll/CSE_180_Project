@@ -142,3 +142,112 @@ declared evidence context and must independently match the actual mission
 result. The independent collector must still observe the intended goal's
 terminal state, matching mission result and at least three simulated seconds
 of fresh stopped odometry/zero-command evidence. Preserve all three outputs.
+
+## Navigator clock startup diagnostic
+
+`clock_startup_probe` investigates a worker which timed out before receiving
+simulated time. It constructs the actual MRTP Navigator but calls no motion,
+pose-publishing or service methods. The constructor advertises its normal
+initial-pose publisher and action clients; the probe sends no messages through
+them. Explicit best-effort/reliable clock subscriptions, Navigator's ROS clock
+and a separate control node record receipt times and endpoint QoS.
+
+```bash
+source scripts/ros-env.bash
+cmake -S docs/validation-tools -B /tmp/cse180-validation-tools -DCMAKE_BUILD_TYPE=Release
+cmake --build /tmp/cse180-validation-tools --target clock_startup_probe -j2
+identity=$(ruby scripts/acceptance-results.rb --identity)
+# Use a new case directory. Each process has its own ROS context.
+case_dir=/tmp/cse180-clock-startup-NEW
+mkdir -p "$case_dir"
+for trial in {1..20}; do
+  timeout --signal=TERM --kill-after=3 20 \
+    /tmp/cse180-validation-tools/clock_startup_probe --ros-args \
+    -p use_sim_time:=true -p start_type_description_service:=false \
+    -p repeats:=1 -p duration_per_repeat_wall_sec:=10.0 \
+    -p persistent_navigator_executor:=false -p source_identity:="$identity" \
+    -p output_path:="$case_dir/trial-$trial.json" >"$case_dir/trial-$trial.log" 2>&1
+  printf '%s\n' "$?" > "$case_dir/trial-$trial.exit"
+done
+```
+
+Compare a separately named run with `persistent_navigator_executor:=true`.
+Exit zero means the diagnostic wrote its result; inspect
+`failed_navigator_ros_clock_repeats` and each clock timeline. Discovered
+publishers alone do not prove sample receipt. Explicit clock receipts with a
+zero Navigator clock isolate its TimeSource path, but do not prove a thread
+bug. This probe cannot establish actual action or mission success.
+
+The retained first twenty fresh-process trials had zero zero-clock repeats;
+first positive time took at most 2.950107 wall seconds. They did **not**
+reproduce the earlier ten-second worker failure. See
+[`clock-startup-baseline-20261201.json`](../data/clock-startup-baseline-20261201.json).
+
+## Source-tagged history diagnostics
+
+`environment_history_probe` copies the existing C++ environment collector and
+adds bounded per-source drop records. Its original strict A4/B3 predicates,
+source-header matching, depth tolerance, exact image-time TF checks, history
+limits and SIGINT/SIGTERM incomplete-capture behavior remain intact. A rejected
+source still makes the same strict history check fail. The tool sends no motion
+goals, point/marker messages, pose commands or Gazebo requests.
+
+Build this standalone target from the repository; it compiles the current
+`search/src/perception.cpp` directly and requires no CSE180 build/install tree:
+
+```bash
+source scripts/ros-env.bash
+cmake -S docs/validation-tools -B /tmp/cse180-validation-tools \
+  -DCMAKE_BUILD_TYPE=Release
+cmake --build /tmp/cse180-validation-tools --target environment_history_probe -j2
+```
+
+Lock the cohort before capture. `warmup_sim_sec` defaults to the original
+**0.5 simulated seconds** and permits 0–10 seconds. The cutoff is the collector's
+first observed simulated clock plus that declared duration. A separate 2-second
+run is a future diagnostic comparison; it cannot change an earlier failed run
+or establish that all missing history came from discovery. Use a fresh file for
+each run, keep the detector/search active through capture completion, and record
+the production identity before either comparison:
+
+```bash
+identity=$(ruby scripts/acceptance-results.rb --identity)
+case_dir="$CSE180_PROJECT_ROOT/setup-logs/final/history-NEW"
+mkdir -p "$case_dir"
+/tmp/cse180-validation-tools/environment_history_probe --ros-args \
+  -p use_sim_time:=true -p duration_wall_sec:=60.0 -p require_motion:=true \
+  -p source_identity:="$identity" -p warmup_sim_sec:=0.5 \
+  -p output_path:="$case_dir/warmup-0_5.json" \
+  >"$case_dir/warmup-0_5.log" 2>&1
+# In a separately declared comparable run, change warmup_sim_sec to 2.0 and
+# use different output/log paths. Robot motion remains separately controlled.
+```
+
+The output separates `collector_source_sha256` from the caller-supplied
+`source_context_identity`/`source_identity` production fingerprint. It also hashes
+the compiled perception source/header and identifies the copied baseline. A
+matching production fingerprint does not mean this diagnostic is the production
+binary. Record both identities and the actual command.
+
+`rejection_records` stores at most 20,000 dropped-source decisions. Each row
+contains its reason, disposition, source/arrival/decision timestamps, pending
+wall duration, first received RGB/depth/odometry stamps, retained history bounds,
+nearest RGB/depth stamps and exact source-time TF availability/error at the
+decision. `disposition:"warmup_excluded"` and duplicate/malformed decisions are
+explicitly distinguished from the existing `rejections` counter; adding records
+does not change those counters or strict pass conditions. Overflow is reported
+as incomplete diagnostic detail, never hidden. No latest-TF fallback is used.
+
+A source earlier than the first received stream stamp supports a discovery-gap
+explanation for that source. A missing match inside retained bounds requires
+further investigation; increased warmup alone does not explain it. TF errors
+and nearest depth deltas distinguish missing historical transforms, missing
+samples and timestamp mismatch. These are observations of this collector's
+history: corroborate actual production behavior with the separate search logs.
+
+Exit zero still requires the strict configured capture to pass. On SIGINT or
+SIGTERM, retained measurements are written with `interrupted:true`, actual and
+planned collection durations, `collection_completed:false`, `pass:false` and a
+nonzero exit. A4/B3 measurements from an interrupted capture do not certify the
+requested full observation. This tool does not validate truth accuracy, GUI
+rendering, full-route completion or coverage.

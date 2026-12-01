@@ -1,0 +1,55 @@
+{
+  "cleanup": {
+    "cancellation_responses_received": true,
+    "nav2_parameters_restored": true,
+    "worker_reaped": true
+  },
+  "home": {
+    "position_tolerance_m": 0.25,
+    "x": 0.6702745863387269,
+    "y": -16.192263828421314,
+    "yaw": -2.279302710224181
+  },
+  "home_navigation_action_succeeded": false,
+  "mode": "smoke",
+  "reason": "view_evidence_timeout_position_gate",
+  "return": {
+    "action_result": "unverified",
+    "xy_error": -1.0,
+    "yaw_error": -1.0
+  },
+  "sim_duration": 135.198,
+  "source_identity": "14752a7e26d555757ad615b8177469cd3d33490c34daf932c54abc1976c86f53",
+  "status": "failed",
+  "stopped": true,
+  "view_timeout_details": [
+    {
+      "heading": 4,
+      "images": 0,
+      "reason": "position_gate",
+      "waypoint": 2
+    }
+  ],
+  "views_completed": 12,
+  "views_required": 16,
+  "wall_duration": 152.605758741,
+  "last_arrival_gate_failure": {
+    "event": "arrival_gate_failed",
+    "sim_ns": 35063232000000,
+    "state": "arrival_verification",
+    "target": {
+      "position_tolerance_m": 0.05,
+      "x": 3.875,
+      "y": -15.655,
+      "yaw": 0.7853981633974483
+    },
+    "wall_elapsed_sec": 103.303356957,
+    "xy_error_m": 0.07547314099371379,
+    "yaw_error_rad": 0.17001950307588687
+  },
+  "pose_corrections": [
+
+  ],
+  "raw_path": "/tmp/cse180-validation/20261201-recovery-07/smoke/result.json",
+  "raw_sha256": "993ea3060c0034924171259f77f6a2318cffeeb670e437b3c0b6278e505987ae"
+}

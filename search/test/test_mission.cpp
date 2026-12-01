@@ -4,11 +4,58 @@
 #include <cstdint>
 #include <limits>
 #include <stdexcept>
+#include <cerrno>
+#include <fcntl.h>
+#include <sys/wait.h>
+#include <unistd.h>
 
 #include "gtest/gtest.h"
 #include "search/mission.hpp"
 
 namespace sm = search_mission;
+
+TEST(MissionWorker, ChildClosesInheritedDescriptorsAndPreservesParentAndStandardStreams)
+{
+  int channels[2];
+  ASSERT_EQ(pipe(channels), 0);
+  const int high_fd = fcntl(channels[0], F_DUPFD, 1024);
+  ASSERT_GE(high_fd, 1024);
+  int standard_flags[3];
+  for (int fd = 0; fd < 3; ++fd) {
+    standard_flags[fd] = fcntl(fd, F_GETFD);
+                                                                          }
+  const pid_t child = fork();
+  ASSERT_GE(child, 0);
+  if (child == 0) {
+    // Use only descriptor syscalls and _exit after fork; no gtest callbacks.
+    bool valid = sm::close_inherited_descriptors();
+    for (int fd : {channels[0], channels[1], high_fd}) {
+      errno = 0;
+      valid = valid && fcntl(fd, F_GETFD) == -1 && errno == EBADF;
+    }
+    for (int fd = 0; fd < 3; ++fd) {
+      valid = valid && fcntl(fd, F_GETFD) == standard_flags[fd];
+    }
+    _exit(valid ? 0 : 1);
+  }
+  int status = 0;
+  pid_t reaped;
+  do {
+    reaped = waitpid(child, &status, 0);
+                                          } while (reaped == -1 && errno == EINTR);
+  EXPECT_EQ(reaped, child);
+  ASSERT_TRUE(WIFEXITED(status));
+  EXPECT_EQ(WEXITSTATUS(status), 0);
+  EXPECT_GE(fcntl(high_fd, F_GETFD), 0);
+  const char sent = 'x';
+  ASSERT_EQ(write(channels[1], &sent, 1), 1);
+  char received = 0;
+  ASSERT_EQ(read(channels[0], &received, 1), 1);
+  EXPECT_EQ(received, sent);
+  close(high_fd);
+  close(channels[0]);
+  close(channels[1]);
+}
 
 namespace
 {
@@ -109,7 +156,8 @@ TEST(MissionScan, ModerateObservedResidualsAllowRecoveryButNeverEarnReadiness)
     sm::ScanHealth::Recoverable);
   EXPECT_EQ(sm::assess_scan_quality(true, 40, second, second, 0.50001, 1.0).health,
     sm::ScanHealth::Fatal);
-  EXPECT_EQ(sm::assess_scan_quality(true, 40, second, second, 0.50, 3.00001).health,
+  EXPECT_EQ(sm::assess_scan_quality(true, 40, second, second, 0.50,
+      std::nextafter(3.0, std::numeric_limits<double>::infinity())).health,
     sm::ScanHealth::Fatal);
 }
 
@@ -501,6 +549,66 @@ TEST(MissionView, TightPositionToleranceAndWrappedYawAreApplied)
   actual = pose(3 * second, -pi + 0.16);
   EXPECT_FALSE(view.update(3 * second, actual));
   EXPECT_EQ(view.last_reason(), "heading_gate");
+}
+
+TEST(MissionView, TightArrivalDriftErasesCreditAndCorrectedViewNeedsNewSourceEvidence)
+{
+  constexpr double pi = 3.14159265358979323846;
+  const sm::ViewTarget target{3.875, -15.655, pi, 0.05};
+  // The smoke07 heading-4 arrival was valid, but that did not guarantee its
+  // later stationary poses stayed inside the tight gate. The outside pose
+  // below is a representative 0.051 m test input, not a measured drift size.
+  const auto arrival = [](int64_t stamp) {
+      return sm::PoseSample{3.857878069645767, -15.65057565229761,
+      -2.9917521994685776, 0, 0, stamp};
+    };
+  const auto corrected = [pi](int64_t stamp) {
+      return sm::PoseSample{3.875, -15.655, pi, 0, 0, stamp};
+    };
+  EXPECT_NEAR(std::hypot(arrival(second).x - target.x, arrival(second).y - target.y),
+    0.0176843250266119, 1e-12);
+  sm::ViewEvidence view;
+  view.begin(target, second);
+  for (auto stamp = second; stamp <= 2 * second; stamp += 100000000LL) {
+    ASSERT_TRUE(view.update(stamp, arrival(stamp)));
+  }
+  ASSERT_TRUE(view.observe(1600000000LL, arrival(1600000000LL), 2 * second));
+  ASSERT_TRUE(view.observe(1800000000LL, arrival(1800000000LL), 2 * second));
+  ASSERT_EQ(view.images(), 2U);
+  EXPECT_FALSE(view.complete(2 * second));
+
+  auto outside = corrected(2100000000LL);
+  outside.x += 0.051;
+  EXPECT_FALSE(view.update(2100000000LL, outside));
+  EXPECT_EQ(view.last_reason(), "position_gate");
+  EXPECT_EQ(view.images(), 0U);
+  EXPECT_TRUE(view.source_stamps().empty());
+  EXPECT_EQ(view.stationary_since_ns(), 0);
+  EXPECT_FALSE(view.complete(2100000000LL));
+
+  // Ordinary navigation/arrival verification precedes this new view. Earlier
+  // source images remain ineligible even if delivered after the corrected pose.
+  view.begin(target, 4 * second);
+  ASSERT_TRUE(view.update(4 * second, corrected(4 * second)));
+  EXPECT_EQ(view.settled_after_ns(), 4500000000LL);
+  EXPECT_FALSE(view.observe(1800000000LL, arrival(1800000000LL), 4 * second));
+  ASSERT_TRUE(view.update(4400000000LL, corrected(4400000000LL)));
+  EXPECT_FALSE(view.observe(4400000000LL, corrected(4400000000LL), 4400000000LL));
+  ASSERT_TRUE(view.update(4500000000LL, corrected(4500000000LL)));
+  EXPECT_FALSE(view.observe(4500000000LL, corrected(4500000000LL), 4500000000LL));
+  ASSERT_TRUE(view.update(5 * second, corrected(5 * second)));
+  ASSERT_TRUE(view.observe(5 * second, corrected(5 * second), 5 * second));
+  ASSERT_TRUE(view.update(5500000000LL, corrected(5500000000LL)));
+  ASSERT_TRUE(view.observe(5500000000LL, corrected(5500000000LL), 5500000000LL));
+  EXPECT_FALSE(view.observe(5500000000LL, corrected(5500000000LL), 5500000000LL));
+  EXPECT_EQ(view.images(), 2U);
+  ASSERT_TRUE(view.update(6 * second, corrected(6 * second)));
+  ASSERT_TRUE(view.update(6400000000LL, corrected(6400000000LL)));
+  EXPECT_FALSE(view.complete(6499999999LL));
+  EXPECT_FALSE(view.complete(6500000000LL));
+  ASSERT_TRUE(view.update(6500000000LL, corrected(6500000000LL)));
+  EXPECT_TRUE(view.complete(6500000000LL));
+  EXPECT_EQ(view.source_stamps(), (std::vector<int64_t>{5 * second, 5500000000LL}));
 }
 
 TEST(MissionView, StaleFutureMalformedAndWrongTimestampImagesAreRejected)

@@ -1,5 +1,9 @@
 # Paused at the user's request
 
+**Latest pause: December 1, 2026, 20:59 UTC.** Read
+[the current checkpoint](pause-handoff-20261201-2059.md) first. The older record
+below is historical and its queued runners must not be resumed.
+
 Resumed December 1, 2026 at 10:02 UTC. This file retains the historical pause
 checkpoint. See `implementation-progress.md` and subsequent acceptance evidence
 for the resumed work; do not restart old queued scripts.

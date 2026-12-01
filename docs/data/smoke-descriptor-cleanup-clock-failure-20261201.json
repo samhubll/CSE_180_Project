@@ -1,0 +1,70 @@
+{
+  "actions": [
+    {
+      "action": "navigate",
+      "heading": 0,
+      "outcome": "error",
+      "target": {
+        "position_tolerance_m": 0.25,
+        "x": 0.664999999999999,
+        "y": -16.045,
+        "yaw": 0.0
+      },
+      "wall_sec": 10.728854346,
+      "waypoint": 1
+    },
+    {
+      "action": "navigate",
+      "heading": 0,
+      "outcome": "error",
+      "target": {
+        "position_tolerance_m": 0.25,
+        "x": 0.664999999999999,
+        "y": -16.045,
+        "yaw": 0.0
+      },
+      "wall_sec": 10.692948697,
+      "waypoint": 1
+    }
+  ],
+  "cleanup": {
+    "cancellation_responses_received": true,
+    "nav2_parameters_restored": true,
+    "worker_reaped": true
+  },
+  "home": {
+    "position_tolerance_m": 0.25,
+    "x": 0.6576306818052156,
+    "y": -16.115575723508126,
+    "yaw": -2.276309081875848
+  },
+  "localization_quality": {
+    "max_median_m": 0.2,
+    "max_p90_m": 0.5,
+    "median_m": 0.0,
+    "p90_m": 0.05999999865889549,
+    "source_ns": 34352802000000,
+    "support": 130
+  },
+  "localization_recovery": {
+    "count": 0,
+    "observation_cutoff_source_ns": 34331535000000,
+    "observations_paused": true,
+    "records": [
+
+    ],
+    "strict_max_xy_variance": 0.25,
+    "strict_max_yaw_variance": 0.12
+  },
+  "mode": "smoke",
+  "reason": "action_navigate_error",
+  "sim_duration": 23.502000000000002,
+  "source_identity": "d18bcfd7edc6d3f54468efb6d8d35445ccc6c255c4ddd66bacbab3aca23a2201",
+  "status": "failed",
+  "stopped": true,
+  "views_completed": 0,
+  "views_required": 16,
+  "wall_duration": 26.504693149,
+  "raw_path": "/tmp/cse180-validation/20261201-recovery-06/smoke/result.json",
+  "raw_sha256": "78f0963d9fbb9faf82d3fa3fa3a3a38b6a7ccf3952d95d335fb5d321b2703f9e"
+}

@@ -11,6 +11,8 @@
 namespace search_localization
 {
 
+inline constexpr double kMaximumResidualDistanceM = 3.0;
+
 struct Grid
 {
   uint32_t width = 0;
@@ -31,7 +33,7 @@ struct Hit
 struct QualityPolicy
 {
   std::size_t minimum_support = 40;
-  double maximum_distance_m = 3.0;
+  double maximum_distance_m = kMaximumResidualDistanceM;
 };
 
 struct QualityMetrics

@@ -4,6 +4,7 @@
 // independently cancels outstanding Nav2 goals, and reaps this process.
 #include <chrono>
 #include <cmath>
+#include <cstdlib>
 #include <filesystem>
 #include <fstream>
 #include <iostream>
@@ -49,10 +50,19 @@ const char * result_name(rclcpp_action::ResultCode result)
 
 int main(int argc, char ** argv)
 {
+  // In this course Docker setup, newly spawned workers discovered /clock but
+  // received no samples with the default Fast DDS transports. Repeated tests
+  // under the real search parent received clock data with UDPv4 instead.
+  // Configure only this process, before ROS creates its DDS participant.
+  if (::setenv("FASTDDS_BUILTIN_TRANSPORTS", "UDPv4", 1) != 0) {
+    std::cerr << "Cannot configure Navigator worker UDPv4 transport" << std::endl;
+    return 2;
+  }
   rclcpp::init(argc, argv);
   std::unique_ptr<Navigator> navigator;
   std::string output_path;
-  nlohmann::json record = {{"status", "error"}, {"accepted", false}};
+  nlohmann::json record = {{"status", "error"}, {"accepted", false},
+    {"requested_fastdds_builtin_transports", "UDPv4"}};
   const auto wall_started = Steady::now();
   bool task_finished = false;
   int exit_code = 2;
@@ -82,16 +92,58 @@ int main(int argc, char ** argv)
     write_result(output_path, record);
     // Receive /clock on Navigator itself, before timestamping its first goal.
     // No external executor owns this node; MRTP spins it internally below.
-    const auto clock_deadline = Steady::now() + std::chrono::seconds(10);
-    while (rclcpp::ok() && navigator->now().nanoseconds() <= 0 &&
-      Steady::now() < clock_deadline)
+    const auto clock_began = Steady::now();
+    const auto clock_deadline = clock_began + std::chrono::seconds(10);
+    auto clock_updated = clock_began;
+    int64_t last_clock = 0;
+    unsigned progressions = 0, rewinds = 0;
+    double first_positive_wall = -1;
     {
-      rclcpp::spin_some(navigator->get_node_base_interface());
-      std::this_thread::sleep_for(std::chrono::milliseconds(10));
+      // Reuse one executor during startup instead of adding/removing this node
+      // through a temporary executor every 10 ms. Remove it before MRTP takes
+      // executor ownership inside its action methods.
+      rclcpp::executors::SingleThreadedExecutor startup_executor;
+      startup_executor.add_node(navigator->get_node_base_interface());
+      while (rclcpp::ok() && Steady::now() < clock_deadline) {
+        startup_executor.spin_some();
+        const auto source = navigator->now().nanoseconds();
+        if (source > last_clock) {
+          if (last_clock > 0) {++progressions;}
+          if (first_positive_wall < 0) {
+            first_positive_wall = std::chrono::duration<double>(Steady::now() - clock_began).
+              count();
+          }
+          clock_updated = Steady::now();
+        } else if (source < last_clock) {++rewinds;}
+        last_clock = source;
+        const double discovery_wall = std::chrono::duration<double>(Steady::now() - clock_began).
+          count();
+        if (rewinds > 0 || (progressions >= 2 && discovery_wall >= 3.0)) {break;}
+        std::this_thread::sleep_for(std::chrono::milliseconds(10));
+      }
+      startup_executor.remove_node(navigator->get_node_base_interface());
     }
-    if (!rclcpp::ok() || navigator->now().nanoseconds() <= 0) {
-      throw std::runtime_error("No simulated clock before action");
+    const double clock_age = std::chrono::duration<double>(Steady::now() - clock_updated).count();
+    const bool ros_clock = navigator->get_clock()->get_clock_type() == RCL_ROS_TIME &&
+      navigator->get_clock()->ros_time_is_active();
+    record["clock_startup"] = {{"wall_sec",
+      std::chrono::duration<double>(Steady::now() - clock_began).count()},
+      {"first_positive_wall_sec", first_positive_wall}, {"last_source_ns", last_clock},
+      {"progressions", progressions}, {"rewinds", rewinds}, {"last_update_age_wall_sec", clock_age},
+      {"minimum_discovery_wall_sec", 3.0},
+      {"publisher_count", navigator->count_publishers("/clock")},
+      {"clock_type", navigator->get_clock()->get_clock_type()},
+      {"ros_time_active", navigator->get_clock()->ros_time_is_active()},
+      {"dedicated_clock_thread", navigator->get_node_options().use_clock_thread()}};
+    if (!rclcpp::ok() || !ros_clock || last_clock <= 0 || progressions < 2 ||
+      rewinds > 0 || clock_age > 0.5)
+    {
+      throw std::runtime_error("No fresh progressing simulated clock before action");
     }
+    // Clock discovery may finish before all action response endpoints match.
+    // Retain the startup evidence before entering MRTP's unbounded send wait.
+    record["status"] = "awaiting_goal_response";
+    write_result(output_path, record);
     const auto sim_started = navigator->now().nanoseconds();
     bool accepted;
     if (mode == "navigate") {

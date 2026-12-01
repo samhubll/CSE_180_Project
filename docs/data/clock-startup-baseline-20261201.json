@@ -1,0 +1,211 @@
+{
+  "scope": "independent_no_action_fresh_process_Navigator_clock_diagnostic",
+  "production_source_context": "d392979e31725a644495bbc80b0d830c881a4b77953b3be3d12d721ef65d6b40",
+  "probe_source_sha256": "3f2d3a6969b31cd7bf6e58121e83d527789b572562b05e28563913ec0e892605",
+  "executor_policy": "temporary spin_some helper matching failed worker",
+  "trials": [
+    {
+      "raw_path": "/tmp/cse180-clock-startup-probe/fresh-01/trial-1.json",
+      "raw_sha256": "7f5b3ad995c3c82ee3d38e5f2f3bf5bf9f853614e8a5034ae52373d9eaef417e",
+      "diagnostic_complete": true,
+      "failed_ros_clock_repeats": 0,
+      "first_positive_wall_sec": 0.786646621,
+      "explicit_best_effort_samples": 848,
+      "explicit_reliable_samples": 847,
+      "control_samples": 847
+    },
+    {
+      "raw_path": "/tmp/cse180-clock-startup-probe/fresh-01/trial-10.json",
+      "raw_sha256": "33f23b508600f2e90e4251bba13608ae70f98f7bfa41427484daec6f067c5f3f",
+      "diagnostic_complete": true,
+      "failed_ros_clock_repeats": 0,
+      "first_positive_wall_sec": 2.753419867,
+      "explicit_best_effort_samples": 697,
+      "explicit_reliable_samples": 696,
+      "control_samples": 696
+    },
+    {
+      "raw_path": "/tmp/cse180-clock-startup-probe/fresh-01/trial-11.json",
+      "raw_sha256": "93228387a10b65f25ef7a0368e43553bacc55df213c0fd68ab64fe0293114df6",
+      "diagnostic_complete": true,
+      "failed_ros_clock_repeats": 0,
+      "first_positive_wall_sec": 0.983245656,
+      "explicit_best_effort_samples": 835,
+      "explicit_reliable_samples": 835,
+      "control_samples": 833
+    },
+    {
+      "raw_path": "/tmp/cse180-clock-startup-probe/fresh-01/trial-12.json",
+      "raw_sha256": "a6d05876156fbfdf0908f235e66ae3d21ab0e03319411a9c562c588e29ce4c0b",
+      "diagnostic_complete": true,
+      "failed_ros_clock_repeats": 0,
+      "first_positive_wall_sec": 2.08116444,
+      "explicit_best_effort_samples": 754,
+      "explicit_reliable_samples": 753,
+      "control_samples": 752
+    },
+    {
+      "raw_path": "/tmp/cse180-clock-startup-probe/fresh-01/trial-13.json",
+      "raw_sha256": "9b03ac83ab9feeb530ac3eda31a03699c1b8235fde67705e83bfbd454827aa1e",
+      "diagnostic_complete": true,
+      "failed_ros_clock_repeats": 0,
+      "first_positive_wall_sec": 2.95010699,
+      "explicit_best_effort_samples": 677,
+      "explicit_reliable_samples": 675,
+      "control_samples": 677
+    },
+    {
+      "raw_path": "/tmp/cse180-clock-startup-probe/fresh-01/trial-14.json",
+      "raw_sha256": "298340921a29a208b2436269d5839d67d4e70f2dc4a93325641c13f9511646ab",
+      "diagnostic_complete": true,
+      "failed_ros_clock_repeats": 0,
+      "first_positive_wall_sec": 0.000538819,
+      "explicit_best_effort_samples": 928,
+      "explicit_reliable_samples": 928,
+      "control_samples": 920
+    },
+    {
+      "raw_path": "/tmp/cse180-clock-startup-probe/fresh-01/trial-15.json",
+      "raw_sha256": "c3f09c37f36bfa73199e567610d0f997454cb2b120016c63935f59d1778d3b39",
+      "diagnostic_complete": true,
+      "failed_ros_clock_repeats": 0,
+      "first_positive_wall_sec": 0.917487056,
+      "explicit_best_effort_samples": 868,
+      "explicit_reliable_samples": 867,
+      "control_samples": 867
+    },
+    {
+      "raw_path": "/tmp/cse180-clock-startup-probe/fresh-01/trial-16.json",
+      "raw_sha256": "26fc049fb165c1363aaa3080aa0eaac64489068d2f7aad5b353b2eb07fa06344",
+      "diagnostic_complete": true,
+      "failed_ros_clock_repeats": 0,
+      "first_positive_wall_sec": 0.002468671,
+      "explicit_best_effort_samples": 958,
+      "explicit_reliable_samples": 958,
+      "control_samples": 959
+    },
+    {
+      "raw_path": "/tmp/cse180-clock-startup-probe/fresh-01/trial-17.json",
+      "raw_sha256": "8e19922c9c6d2606125d77d2d16a51076fedfd69a38c980e5d928caea80d229a",
+      "diagnostic_complete": true,
+      "failed_ros_clock_repeats": 0,
+      "first_positive_wall_sec": 0.436662681,
+      "explicit_best_effort_samples": 908,
+      "explicit_reliable_samples": 907,
+      "control_samples": 908
+    },
+    {
+      "raw_path": "/tmp/cse180-clock-startup-probe/fresh-01/trial-18.json",
+      "raw_sha256": "c599e3471644960d8ad66e6dd32d702dcc24f2a0452ad5d6a6758afa7057f601",
+      "diagnostic_complete": true,
+      "failed_ros_clock_repeats": 0,
+      "first_positive_wall_sec": 1.539484083,
+      "explicit_best_effort_samples": 808,
+      "explicit_reliable_samples": 808,
+      "control_samples": 777
+    },
+    {
+      "raw_path": "/tmp/cse180-clock-startup-probe/fresh-01/trial-19.json",
+      "raw_sha256": "f3863ee03b99ba14262de563dc7bfad8f377815c74364efc0f103cd345dadde2",
+      "diagnostic_complete": true,
+      "failed_ros_clock_repeats": 0,
+      "first_positive_wall_sec": 0.802140195,
+      "explicit_best_effort_samples": 876,
+      "explicit_reliable_samples": 875,
+      "control_samples": 845
+    },
+    {
+      "raw_path": "/tmp/cse180-clock-startup-probe/fresh-01/trial-2.json",
+      "raw_sha256": "4b61a3410869cde2aa36a82806c6e68c40b37a53ad6653a9d10d66f7bebacb6a",
+      "diagnostic_complete": true,
+      "failed_ros_clock_repeats": 0,
+      "first_positive_wall_sec": 1.605763999,
+      "explicit_best_effort_samples": 776,
+      "explicit_reliable_samples": 775,
+      "control_samples": 743
+    },
+    {
+      "raw_path": "/tmp/cse180-clock-startup-probe/fresh-01/trial-20.json",
+      "raw_sha256": "7936aeee8641c7366178331eb04d91dd7d31d30e22008b3c740e747c7b4403ad",
+      "diagnostic_complete": true,
+      "failed_ros_clock_repeats": 0,
+      "first_positive_wall_sec": 0.608248943,
+      "explicit_best_effort_samples": 890,
+      "explicit_reliable_samples": 889,
+      "control_samples": 887
+    },
+    {
+      "raw_path": "/tmp/cse180-clock-startup-probe/fresh-01/trial-3.json",
+      "raw_sha256": "53e0b716cddb64beb0618d10f2053b7df24fc0defa96abb6126111432d5976b0",
+      "diagnostic_complete": true,
+      "failed_ros_clock_repeats": 0,
+      "first_positive_wall_sec": 2.575223691,
+      "explicit_best_effort_samples": 680,
+      "explicit_reliable_samples": 678,
+      "control_samples": 667
+    },
+    {
+      "raw_path": "/tmp/cse180-clock-startup-probe/fresh-01/trial-4.json",
+      "raw_sha256": "a32b6add48893a2221d5294a13d6ae762d6d4ca418741e134a1327385dfc4a9d",
+      "diagnostic_complete": true,
+      "failed_ros_clock_repeats": 0,
+      "first_positive_wall_sec": 0.413604555,
+      "explicit_best_effort_samples": 907,
+      "explicit_reliable_samples": 906,
+      "control_samples": 903
+    },
+    {
+      "raw_path": "/tmp/cse180-clock-startup-probe/fresh-01/trial-5.json",
+      "raw_sha256": "4373d78253689db13f4feedfcff5de7f07676cc42bac5ed8b9d2245ade25c66a",
+      "diagnostic_complete": true,
+      "failed_ros_clock_repeats": 0,
+      "first_positive_wall_sec": 0.600971229,
+      "explicit_best_effort_samples": 888,
+      "explicit_reliable_samples": 886,
+      "control_samples": 880
+    },
+    {
+      "raw_path": "/tmp/cse180-clock-startup-probe/fresh-01/trial-6.json",
+      "raw_sha256": "2bdbb63d5a321dd07c8023ce9225dbef391d3027d58823b6a368b6d1b21d525c",
+      "diagnostic_complete": true,
+      "failed_ros_clock_repeats": 0,
+      "first_positive_wall_sec": 1.744986142,
+      "explicit_best_effort_samples": 789,
+      "explicit_reliable_samples": 787,
+      "control_samples": 788
+    },
+    {
+      "raw_path": "/tmp/cse180-clock-startup-probe/fresh-01/trial-7.json",
+      "raw_sha256": "046fbc23254638dfa82fae069b0d79d7c93dd12f7fe3aa24483a04ad35dc398a",
+      "diagnostic_complete": true,
+      "failed_ros_clock_repeats": 0,
+      "first_positive_wall_sec": 0.00095389,
+      "explicit_best_effort_samples": 957,
+      "explicit_reliable_samples": 957,
+      "control_samples": 927
+    },
+    {
+      "raw_path": "/tmp/cse180-clock-startup-probe/fresh-01/trial-8.json",
+      "raw_sha256": "748ce63abd500f5342c2eaa02901883b6ae010415ef124ddd861134ca064ab61",
+      "diagnostic_complete": true,
+      "failed_ros_clock_repeats": 0,
+      "first_positive_wall_sec": 0.797642167,
+      "explicit_best_effort_samples": 862,
+      "explicit_reliable_samples": 861,
+      "control_samples": 828
+    },
+    {
+      "raw_path": "/tmp/cse180-clock-startup-probe/fresh-01/trial-9.json",
+      "raw_sha256": "cae990b7923969aea7278fc39733e63adbb71fdfb4c9fa50bf3ad8f93a10092b",
+      "diagnostic_complete": true,
+      "failed_ros_clock_repeats": 0,
+      "first_positive_wall_sec": 1.713778593,
+      "explicit_best_effort_samples": 781,
+      "explicit_reliable_samples": 779,
+      "control_samples": 781
+    }
+  ],
+  "failures": 0,
+  "maximum_first_positive_wall_sec": 2.95010699,
+  "interpretation": "No startup failure reproduced in these trials. No root cause or mission success established."
+}

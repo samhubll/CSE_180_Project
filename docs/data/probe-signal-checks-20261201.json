@@ -1,0 +1,66 @@
+{
+  "scope": "actual_probe_signal_and_completion_metadata_checks_not_A4_B3_PASS",
+  "source_identity": "8a361b6824941bf60238fd41a7ef937a637ee0afc7dcbcd13b63fc507a35e693",
+  "build_exit": 0,
+  "search_test_summary": {
+    "tests": 125,
+    "errors": 0,
+    "failures": 1,
+    "skips": 0
+  },
+  "test_failure": "uncrustify navigator_worker.cpp one indentation line; corrected afterward",
+  "detector_test_summary": {
+    "tests": 3,
+    "errors": 0,
+    "failures": 0,
+    "skips": 1
+  },
+  "probe_metadata_checks_exit": 0,
+  "cases": [
+    {
+      "case": "INT",
+      "raw_path": "/tmp/cse180-validation/20261201-recovery-04/probe-signals/INT.json",
+      "raw_sha256": "b4bd4d695ff25e94bb0ee5c65bd42a9181d4cf753a5b60e395894663d0ac030e",
+      "exit": 1,
+      "clock_progressions": 118,
+      "collection_completed": false,
+      "collection_wall_sec": 4.370178786,
+      "interrupted": true,
+      "interruption_signal": 2,
+      "pass": false,
+      "planned_collection_wall_sec": 30.0,
+      "source_identity": "8a361b6824941bf60238fd41a7ef937a637ee0afc7dcbcd13b63fc507a35e693",
+      "rgb_samples": 23
+    },
+    {
+      "case": "TERM",
+      "raw_path": "/tmp/cse180-validation/20261201-recovery-04/probe-signals/TERM.json",
+      "raw_sha256": "d50cdf44ffb571e8758f3f3f4002a91dde13088d87791e8d2db07fee0acb6528",
+      "exit": 1,
+      "clock_progressions": 432,
+      "collection_completed": false,
+      "collection_wall_sec": 4.310099567,
+      "interrupted": true,
+      "interruption_signal": 15,
+      "pass": false,
+      "planned_collection_wall_sec": 30.0,
+      "source_identity": "8a361b6824941bf60238fd41a7ef937a637ee0afc7dcbcd13b63fc507a35e693",
+      "rgb_samples": 43
+    },
+    {
+      "case": "normal",
+      "raw_path": "/tmp/cse180-validation/20261201-recovery-04/probe-signals/normal.json",
+      "raw_sha256": "34d4fd8c20524212d12d3f53d3a85dcceca5c712a3b3ec0333798e5f27c37511",
+      "exit": 1,
+      "clock_progressions": 271,
+      "collection_completed": true,
+      "collection_wall_sec": 3.000160658,
+      "interrupted": false,
+      "interruption_signal": 0,
+      "pass": false,
+      "planned_collection_wall_sec": 3.0,
+      "source_identity": "8a361b6824941bf60238fd41a7ef937a637ee0afc7dcbcd13b63fc507a35e693",
+      "rgb_samples": 34
+    }
+  ]
+}

@@ -11,7 +11,16 @@ find_package(action_msgs REQUIRED)
 find_package(geometry_msgs REQUIRED)
 find_package(std_msgs REQUIRED)
 find_package(std_srvs REQUIRED)
+find_package(rosgraph_msgs REQUIRED)
+find_package(navigation REQUIRED)
 find_package(nlohmann_json REQUIRED)
+find_package(sensor_msgs REQUIRED)
+find_package(vision_msgs REQUIRED)
+find_package(visualization_msgs REQUIRED)
+find_package(tf2 REQUIRED)
+find_package(tf2_ros REQUIRED)
+find_package(tf2_geometry_msgs REQUIRED)
+find_package(rcl_interfaces REQUIRED)
 
 file(SHA256 "${CMAKE_CURRENT_SOURCE_DIR}/stop_action_collector.cpp" collector_source_sha)
 set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS
@@ -33,3 +42,55 @@ target_compile_definitions(cancel_mission PRIVATE
 target_link_libraries(cancel_mission nlohmann_json::nlohmann_json)
 ament_target_dependencies(cancel_mission rclcpp std_srvs)
 install(TARGETS cancel_mission DESTINATION bin)
+
+file(SHA256 "${CMAKE_CURRENT_SOURCE_DIR}/clock_startup_probe.cpp" clock_probe_source_sha)
+set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS
+  "${CMAKE_CURRENT_SOURCE_DIR}/clock_startup_probe.cpp")
+add_executable(clock_startup_probe clock_startup_probe.cpp)
+target_compile_definitions(clock_startup_probe PRIVATE PROBE_SOURCE_SHA="${clock_probe_source_sha}")
+target_link_libraries(clock_startup_probe nlohmann_json::nlohmann_json)
+ament_target_dependencies(clock_startup_probe rclcpp rosgraph_msgs navigation)
+install(TARGETS clock_startup_probe DESTINATION bin)
+
+add_executable(navigator_first_clock_probe navigator_first_clock_probe.cpp)
+file(SHA256 "${CMAKE_CURRENT_SOURCE_DIR}/navigator_first_clock_probe.cpp" first_clock_probe_sha)
+target_compile_definitions(navigator_first_clock_probe PRIVATE
+  PROBE_SOURCE_SHA="${first_clock_probe_sha}"
+  PRODUCTION_WORKER_SOURCE_SHA="34fdc27b0bbe12392600e9c7856aabf3506059d3881aca3b49bb844824cd7daf")
+target_link_libraries(navigator_first_clock_probe nlohmann_json::nlohmann_json)
+ament_target_dependencies(navigator_first_clock_probe navigation rclcpp rclcpp_action geometry_msgs)
+install(TARGETS navigator_first_clock_probe DESTINATION bin)
+
+add_executable(ros_fork_clock_launcher ros_fork_clock_launcher.cpp)
+file(SHA256 "${CMAKE_CURRENT_SOURCE_DIR}/ros_fork_clock_launcher.cpp" fork_clock_launcher_sha)
+target_compile_definitions(ros_fork_clock_launcher PRIVATE
+  FORK_LAUNCHER_SOURCE_SHA="${fork_clock_launcher_sha}")
+target_link_libraries(ros_fork_clock_launcher nlohmann_json::nlohmann_json)
+ament_target_dependencies(ros_fork_clock_launcher rclcpp rosgraph_msgs)
+install(TARGETS ros_fork_clock_launcher DESTINATION bin)
+
+# Diagnostic collector only; compile the existing perception implementation
+# directly so this standalone tool needs no project build/install artifacts.
+set(history_project_root "${CMAKE_CURRENT_SOURCE_DIR}/../..")
+set(history_perception_source "${history_project_root}/search/src/perception.cpp")
+set(history_perception_header "${history_project_root}/search/include/search/perception.hpp")
+file(SHA256 "${CMAKE_CURRENT_SOURCE_DIR}/environment_history_probe.cpp" history_collector_sha)
+file(SHA256 "${history_perception_source}" history_perception_sha)
+file(SHA256 "${history_perception_header}" history_perception_header_sha)
+set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS
+  "${CMAKE_CURRENT_SOURCE_DIR}/environment_history_probe.cpp"
+  "${history_perception_source}" "${history_perception_header}")
+add_library(history_probe_perception STATIC "${history_perception_source}")
+target_include_directories(history_probe_perception PUBLIC
+  "${history_project_root}/search/include")
+ament_target_dependencies(history_probe_perception sensor_msgs vision_msgs geometry_msgs)
+add_executable(environment_history_probe environment_history_probe.cpp)
+target_compile_definitions(environment_history_probe PRIVATE
+  HISTORY_COLLECTOR_SOURCE_SHA="${history_collector_sha}"
+  HISTORY_PERCEPTION_SOURCE_SHA="${history_perception_sha}"
+  HISTORY_PERCEPTION_HEADER_SHA="${history_perception_header_sha}")
+target_link_libraries(environment_history_probe history_probe_perception nlohmann_json::nlohmann_json)
+ament_target_dependencies(environment_history_probe
+  rclcpp nav_msgs geometry_msgs sensor_msgs vision_msgs visualization_msgs
+  tf2 tf2_ros tf2_geometry_msgs rcl_interfaces)
+install(TARGETS environment_history_probe DESTINATION bin)

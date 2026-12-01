@@ -1,0 +1,111 @@
+{
+  "scope": "independent_no_action_fresh_process_Navigator_clock_diagnostic",
+  "production_source_context": "d392979e31725a644495bbc80b0d830c881a4b77953b3be3d12d721ef65d6b40",
+  "probe_source_sha256": "3f2d3a6969b31cd7bf6e58121e83d527789b572562b05e28563913ec0e892605",
+  "executor_policy": "persistent startup executor comparator",
+  "trials": [
+    {
+      "raw_path": "/tmp/cse180-clock-startup-probe/fresh-02-persistent/trial-1.json",
+      "raw_sha256": "193706e3a9adf1fdb2cde4cba007572eb8692ad4b0ae7955343120afb1ec71b8",
+      "diagnostic_complete": true,
+      "failed_ros_clock_repeats": 0,
+      "first_positive_wall_sec": 0.439279635,
+      "explicit_best_effort_samples": 918,
+      "explicit_reliable_samples": 918,
+      "control_samples": 885
+    },
+    {
+      "raw_path": "/tmp/cse180-clock-startup-probe/fresh-02-persistent/trial-10.json",
+      "raw_sha256": "0d33c63762ef09fdbd0700f2794e8944dfbee9289c4b49d248d64d3363d0eaa2",
+      "diagnostic_complete": true,
+      "failed_ros_clock_repeats": 0,
+      "first_positive_wall_sec": 2.105461969,
+      "explicit_best_effort_samples": 763,
+      "explicit_reliable_samples": 762,
+      "control_samples": 763
+    },
+    {
+      "raw_path": "/tmp/cse180-clock-startup-probe/fresh-02-persistent/trial-2.json",
+      "raw_sha256": "57f6ff480030748e036a97dbd82993e4e5dea66caebe2ea7b797f6a92d62b372",
+      "diagnostic_complete": true,
+      "failed_ros_clock_repeats": 0,
+      "first_positive_wall_sec": 1.348420718,
+      "explicit_best_effort_samples": 799,
+      "explicit_reliable_samples": 797,
+      "control_samples": 799
+    },
+    {
+      "raw_path": "/tmp/cse180-clock-startup-probe/fresh-02-persistent/trial-3.json",
+      "raw_sha256": "28df24361cffcc688db38e0da5a997046027e9a6789703bc1a37ba68e5ed51c2",
+      "diagnostic_complete": true,
+      "failed_ros_clock_repeats": 0,
+      "first_positive_wall_sec": 2.669884276,
+      "explicit_best_effort_samples": 691,
+      "explicit_reliable_samples": 685,
+      "control_samples": 685
+    },
+    {
+      "raw_path": "/tmp/cse180-clock-startup-probe/fresh-02-persistent/trial-4.json",
+      "raw_sha256": "cdc65d56e0c5df31a526e3e202651cc3594428283e34f6d03389de6ddc2ec6aa",
+      "diagnostic_complete": true,
+      "failed_ros_clock_repeats": 0,
+      "first_positive_wall_sec": 0.00081851,
+      "explicit_best_effort_samples": 955,
+      "explicit_reliable_samples": 955,
+      "control_samples": 925
+    },
+    {
+      "raw_path": "/tmp/cse180-clock-startup-probe/fresh-02-persistent/trial-5.json",
+      "raw_sha256": "2c0f2775a5ecb63e9a1d96892949b4c5c7bc4abe74156841d1db51779fb30060",
+      "diagnostic_complete": true,
+      "failed_ros_clock_repeats": 0,
+      "first_positive_wall_sec": 1.355498475,
+      "explicit_best_effort_samples": 831,
+      "explicit_reliable_samples": 829,
+      "control_samples": 831
+    },
+    {
+      "raw_path": "/tmp/cse180-clock-startup-probe/fresh-02-persistent/trial-6.json",
+      "raw_sha256": "732b7aba89745361d1fef2168278b6bf9b0fbba51bbab1e9b47638740f0bdcb4",
+      "diagnostic_complete": true,
+      "failed_ros_clock_repeats": 0,
+      "first_positive_wall_sec": 1.955602448,
+      "explicit_best_effort_samples": 772,
+      "explicit_reliable_samples": 770,
+      "control_samples": 770
+    },
+    {
+      "raw_path": "/tmp/cse180-clock-startup-probe/fresh-02-persistent/trial-7.json",
+      "raw_sha256": "4b20e8c81e774c1d7e6dae91ac31b1f434bce1715c7da59746364fb23daa103f",
+      "diagnostic_complete": true,
+      "failed_ros_clock_repeats": 0,
+      "first_positive_wall_sec": 0.003670822,
+      "explicit_best_effort_samples": 956,
+      "explicit_reliable_samples": 956,
+      "control_samples": 956
+    },
+    {
+      "raw_path": "/tmp/cse180-clock-startup-probe/fresh-02-persistent/trial-8.json",
+      "raw_sha256": "a93d7f1d3c0ec0ab669e9817d3543389e931ff1cd2dc7bd880587e1400127fc2",
+      "diagnostic_complete": true,
+      "failed_ros_clock_repeats": 0,
+      "first_positive_wall_sec": 0.001177116,
+      "explicit_best_effort_samples": 944,
+      "explicit_reliable_samples": 944,
+      "control_samples": 942
+    },
+    {
+      "raw_path": "/tmp/cse180-clock-startup-probe/fresh-02-persistent/trial-9.json",
+      "raw_sha256": "fafe244fa3cd1cf26bb41334f508273de4b81d9b153ae37c2a7c3af532c78ce5",
+      "diagnostic_complete": true,
+      "failed_ros_clock_repeats": 0,
+      "first_positive_wall_sec": 0.991706943,
+      "explicit_best_effort_samples": 863,
+      "explicit_reliable_samples": 861,
+      "control_samples": 861
+    }
+  ],
+  "failures": 0,
+  "maximum_first_positive_wall_sec": 2.669884276,
+  "interpretation": "No startup failure reproduced. Comparator does not establish root cause or actual action success."
+}

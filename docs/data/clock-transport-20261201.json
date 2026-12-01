@@ -1,0 +1,238 @@
+{
+  "scope": "Actual search-parent transport diagnostic; alternate no-action children; not mission acceptance",
+  "parent_source_identity": "d18bcfd7edc6d3f54468efb6d8d35445ccc6c255c4ddd66bacbab3aca23a2201",
+  "same_parent_binary_for_all_cases": true,
+  "only_transport_changed_between_paired_cases": true,
+  "fast_dds_installed_version": "2.14.6-1noble.20260303.233638",
+  "official_transport_documentation": "https://fast-dds.docs.eprosima.com/en/v2.14.6/fastdds/env_vars/env_vars.html#fastdds-builtin-transports",
+  "child_records": [
+    {
+      "transport": "default",
+      "case": "run-01",
+      "raw_path": "/tmp/cse180-real-parent-clock/run-01/result.json.action-0-0.json",
+      "raw_sha256": "49bb334f12d99829d3b9361e1407be03eb9ed8c41c788598b2d585edc8fe4f4a",
+      "status": "error",
+      "clock_startup": {
+        "clock_type": 1,
+        "dedicated_clock_thread": true,
+        "first_positive_wall_sec": -1.0,
+        "last_source_ns": 0,
+        "last_update_age_wall_sec": 10.004886337,
+        "progressions": 0,
+        "publisher_count": 1,
+        "rewinds": 0,
+        "ros_time_active": true,
+        "wall_sec": 10.004887734
+      },
+      "action_or_service_requests": 0,
+      "late_diagnostics": {
+        "created": true,
+        "best_effort_count": 0,
+        "reliable_count": 0,
+        "control_count": 0
+      }
+    },
+    {
+      "transport": "default",
+      "case": "run-01",
+      "raw_path": "/tmp/cse180-real-parent-clock/run-01/result.json.action-1-1.json",
+      "raw_sha256": "595a8ea9a034a58970a8e3ec019f51064d1540224a2ae8821e1c5c616261ac89",
+      "status": "error",
+      "clock_startup": {
+        "clock_type": 1,
+        "dedicated_clock_thread": true,
+        "first_positive_wall_sec": -1.0,
+        "last_source_ns": 0,
+        "last_update_age_wall_sec": 10.005021994,
+        "progressions": 0,
+        "publisher_count": 1,
+        "rewinds": 0,
+        "ros_time_active": true,
+        "wall_sec": 10.005022984
+      },
+      "action_or_service_requests": 0,
+      "late_diagnostics": {
+        "created": true,
+        "best_effort_count": 0,
+        "reliable_count": 0,
+        "control_count": 0
+      }
+    },
+    {
+      "transport": "UDPv4",
+      "case": "run-02-udp",
+      "raw_path": "/tmp/cse180-real-parent-clock/run-02-udp/result.json.action-0-0.json",
+      "raw_sha256": "6be71e163ca676e56073cbb5d0e039ee88118727aed92d89c6781605cd445118",
+      "status": "clock_probe_ready",
+      "clock_startup": {
+        "clock_type": 1,
+        "dedicated_clock_thread": true,
+        "first_positive_wall_sec": 0.000172492,
+        "last_source_ns": 34725924000000,
+        "last_update_age_wall_sec": 0.000430859,
+        "progressions": 2,
+        "publisher_count": 1,
+        "rewinds": 0,
+        "ros_time_active": true,
+        "wall_sec": 0.023409602
+      },
+      "action_or_service_requests": 0,
+      "late_diagnostics": {
+        "created": false,
+        "best_effort_count": 0,
+        "reliable_count": 0,
+        "control_count": 0
+      }
+    },
+    {
+      "transport": "UDPv4",
+      "case": "run-02-udp",
+      "raw_path": "/tmp/cse180-real-parent-clock/run-02-udp/result.json.action-1-1.json",
+      "raw_sha256": "379cafb13e82729fc101a786525bca35d5bf915f92cb2dba6e3a3a1fc97f71bb",
+      "status": "clock_probe_ready",
+      "clock_startup": {
+        "clock_type": 1,
+        "dedicated_clock_thread": true,
+        "first_positive_wall_sec": 1.51607482,
+        "last_source_ns": 34729194000000,
+        "last_update_age_wall_sec": 0.000456673,
+        "progressions": 2,
+        "publisher_count": 1,
+        "rewinds": 0,
+        "ros_time_active": true,
+        "wall_sec": 1.537436289
+      },
+      "action_or_service_requests": 0,
+      "late_diagnostics": {
+        "created": false,
+        "best_effort_count": 0,
+        "reliable_count": 0,
+        "control_count": 0
+      }
+    },
+    {
+      "transport": "default",
+      "case": "run-03-default-repeat",
+      "raw_path": "/tmp/cse180-real-parent-clock/run-03-default-repeat/result.json.action-0-0.json",
+      "raw_sha256": "8cd73f205a1ff758746918620ac8d92d6221643e543f1e15f643a24210e5e622",
+      "status": "error",
+      "clock_startup": {
+        "clock_type": 1,
+        "dedicated_clock_thread": true,
+        "first_positive_wall_sec": -1.0,
+        "last_source_ns": 0,
+        "last_update_age_wall_sec": 10.008148456,
+        "progressions": 0,
+        "publisher_count": 1,
+        "rewinds": 0,
+        "ros_time_active": true,
+        "wall_sec": 10.008150021
+      },
+      "action_or_service_requests": 0,
+      "late_diagnostics": {
+        "created": true,
+        "best_effort_count": 0,
+        "reliable_count": 0,
+        "control_count": 0
+      }
+    },
+    {
+      "transport": "default",
+      "case": "run-03-default-repeat",
+      "raw_path": "/tmp/cse180-real-parent-clock/run-03-default-repeat/result.json.action-1-1.json",
+      "raw_sha256": "99663e869866b880beb682b7c8f1f28fe72d7cbf31e69a4ac322c771dcff43db",
+      "status": "error",
+      "clock_startup": {
+        "clock_type": 1,
+        "dedicated_clock_thread": true,
+        "first_positive_wall_sec": -1.0,
+        "last_source_ns": 0,
+        "last_update_age_wall_sec": 10.002983611,
+        "progressions": 0,
+        "publisher_count": 1,
+        "rewinds": 0,
+        "ros_time_active": true,
+        "wall_sec": 10.002984724
+      },
+      "action_or_service_requests": 0,
+      "late_diagnostics": {
+        "created": true,
+        "best_effort_count": 0,
+        "reliable_count": 0,
+        "control_count": 0
+      }
+    },
+    {
+      "transport": "UDPv4",
+      "case": "run-04-udp-repeat",
+      "raw_path": "/tmp/cse180-real-parent-clock/run-04-udp-repeat/result.json.action-0-0.json",
+      "raw_sha256": "2df9d3ed4ea2d94cbe7de882687d5f5f1955845984bf86cfbba8f7b53865b486",
+      "status": "clock_probe_ready",
+      "clock_startup": {
+        "clock_type": 1,
+        "dedicated_clock_thread": true,
+        "first_positive_wall_sec": 0.000293902,
+        "last_source_ns": 34822446000000,
+        "last_update_age_wall_sec": 0.00041122,
+        "progressions": 2,
+        "publisher_count": 1,
+        "rewinds": 0,
+        "ros_time_active": true,
+        "wall_sec": 0.022371681
+      },
+      "action_or_service_requests": 0,
+      "late_diagnostics": {
+        "created": false,
+        "best_effort_count": 0,
+        "reliable_count": 0,
+        "control_count": 0
+      }
+    },
+    {
+      "transport": "UDPv4",
+      "case": "run-04-udp-repeat",
+      "raw_path": "/tmp/cse180-real-parent-clock/run-04-udp-repeat/result.json.action-1-1.json",
+      "raw_sha256": "1ffea74eea46894ff82390e3d1789c4bf2b1665ff82bf6b57fd1aa93a804df40",
+      "status": "clock_probe_ready",
+      "clock_startup": {
+        "clock_type": 1,
+        "dedicated_clock_thread": true,
+        "first_positive_wall_sec": 1.408625812,
+        "last_source_ns": 34825614000000,
+        "last_update_age_wall_sec": 0.00042798,
+        "progressions": 2,
+        "publisher_count": 1,
+        "rewinds": 0,
+        "ros_time_active": true,
+        "wall_sec": 1.430512198
+      },
+      "action_or_service_requests": 0,
+      "late_diagnostics": {
+        "created": false,
+        "best_effort_count": 0,
+        "reliable_count": 0,
+        "control_count": 0
+      }
+    }
+  ],
+  "summary": {
+    "default": {
+      "attempts": 4,
+      "clock_ready": 0,
+      "clock_unavailable": 4
+    },
+    "UDPv4": {
+      "attempts": 4,
+      "clock_ready": 4,
+      "clock_unavailable": 0
+    }
+  },
+  "descriptor_audit": {
+    "raw_path": "/tmp/cse180-clock-startup-probe/fd-audit-01/descriptors.json",
+    "raw_sha256": "41dbac74cd93c9bc98893f8e1717fec4b4aed000dfba2b3ffc6e352718ac7845",
+    "sockets": 13,
+    "shared_memory": 3,
+    "without_close_on_exec": 16
+  },
+  "interpretation": "Default transport failed all four clock startups under this real parent; UDPv4 received a progressing clock in all four. This identifies a working transport configuration, not the underlying DDS defect or action/mission reliability."
+}
