@@ -174,7 +174,8 @@ attempts. It distinguishes rejected, aborted, cancelled and timed-out actions.
 Computed paths do not count as executed arrivals.
 
 A view requires the waypoint's actual xy gate (0.25 m ordinary, 0.05 m for
-stored tight goals), yaw error at most 10°, linear speed at most 0.02 m/s and
+tight goals and 0.03 m at the bounded pocket viewpoint), yaw error at most
+10°, linear speed at most 0.02 m/s and
 angular speed at most 0.03 rad/s, 0.5 simulated seconds settling and at least
 2.0 seconds dwell. At least two unique processed source images captured after
 settling must satisfy the **image-time** pose/heading/odometry gates. Empty

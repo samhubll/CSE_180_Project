@@ -1,5 +1,9 @@
 # Paused at the user's request
 
+Resumed December 1, 2026 at 10:02 UTC. This file retains the historical pause
+checkpoint. See `implementation-progress.md` and subsequent acceptance evidence
+for the resumed work; do not restart old queued scripts.
+
 Paused December 1, 2026, 09:10 UTC. Resume by reading `CODEX_FINISH.md`,
 `AGENTS.md`, and this record. **The final project is not accepted or complete.**
 

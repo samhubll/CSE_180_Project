@@ -204,3 +204,39 @@ full mission, scoring, failure handling, GUI/PDF observation or extracted
 workspace build is failing, blocked or pending. The final source freeze,
 Release build, scoped tests and subsequent runtime checks are in progress.
 No milestone 4–6 acceptance box is checked by implementation alone.
+
+## Resumed validation after the saved pause
+
+The user resumed work at 10:02 UTC on December 1. Git was clean at pushed
+checkpoint `b28557c`. The old Gazebo server had exited with signal 11; its
+retained stack ends in the physics plugin's `UpdateModelPose`. That stack
+does not isolate the cause. The owned course launch and its remaining Nav2/
+bridge/GUI processes were stopped, then restarted normally with the configured
+launch localization and no truth-seeded pose repair. A fresh native snapshot
+verified the original people and no added validation people.
+
+The fresh build of identity `e3301be...` passed, followed by 107 reported search
+checks with zero failures/errors and three detector checks with zero failures/
+errors and one existing skip. The attempted smoke launch then failed **before
+starting search or commanding motion**: repeated ten-second ROS CLI parameter
+queries returned no `cpu_threads` value. The detector's real inference records
+reported one requested/actual CPU thread, confidence 0.5, 640 input size,
+CPU/FP32 tensor `[1,3,480,640]`, and Ultralytics 8.3.228. This was a transport/
+startup preflight failure, not successful mission evidence.
+
+The wrapper now requests one typed YAML parameter snapshot with a bounded
+45-second CLI deadline and at most two attempts. It still requires the measured
+settings, additionally verifies the measured weights hash, saves the snapshot/
+profile, and refuses any preexisting result sidecar so failed launches survive.
+Bash syntax and synthetic expected/empty/wrong-confidence/missing-model parser
+checks passed. Wrapper identity is now
+`06f60a95313e204ba03b90fda3424fc85b807db677f8cd44eb0dc4e7603583b0`;
+the C++ perception/mission/coverage sources are unchanged. Its fresh documented
+build passed; fresh acceptance/package checks and a new live smoke are pending.
+
+Resumed raw evidence is under `/tmp/cse180-validation/20261201-resume-01/`
+and `20261201-resume-02/`. The first companion probe correctly failed because
+search never started and no motion was observed. It is not a B3 PASS. The
+Gazebo GUI was minimized during background checks to reduce software-rendering
+load; it must be restored for the actual motion/marker observation. RViz stays
+open. No full mission, report or archive acceptance follows from these records.
