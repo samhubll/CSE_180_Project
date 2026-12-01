@@ -62,6 +62,10 @@ public:
   bool frozen() const {return frozen_;}
   bool enabled() const {return enabled_;}
   int64_t observation_start_ns() const {return mission_sim_;}
+  bool accepts_observation(int64_t source_ns) const
+  {
+    return !enabled_ || (!done_ && !frozen_ && observation_fence_.accepts(source_ns));
+  }
 
 private:
   using Clock = std::chrono::steady_clock;
@@ -70,7 +74,11 @@ private:
   void state(const std::string & name);
   bool pose_at(int64_t source, PoseSample & pose) const;
   bool current_pose(PoseSample & pose) const;
-  bool ready(std::string & reason);
+  bool ready(std::string & reason, bool permit_localization_wait = false);
+  void begin_localization_recovery(int64_t loss_source_ns, const std::string & trigger);
+  void reset_localization_stability();
+  void localization_recovery_tick(int64_t sim_ns);
+  void resume_localization_recovery(int64_t sim_ns);
   void queue_scan(sensor_msgs::msg::LaserScan::ConstSharedPtr scan);
   void process_scans(int64_t now_ns);
   void prune_scans(int64_t now_ns);
@@ -104,6 +112,19 @@ private:
   bool returning_ = false, configuring_ = false, frozen_ = false, done_ = false;
   bool home_epoch_valid_ = true, have_map_odom_ = false;
   bool home_action_succeeded_ = false;
+  bool localization_recovering_ = false;
+  bool localization_stopped_ready_ = false;
+  int64_t localization_healthy_source_floor_ns_ = 0;
+  std::string localization_resume_state_, localization_resume_action_;
+  std::size_t localization_recoveries_for_work_ = 0, localization_recoveries_total_ = 0;
+  uint64_t navigation_configuration_generation_ = 0;
+  int64_t newest_amcl_source_ns_ = 0;
+  AmclHealth last_amcl_health_ = AmclHealth::Fatal;
+  ObservationFence observation_fence_;
+  RecoveryWindow localization_window_;
+  std::shared_future<std_srvs::srv::Empty::Response::SharedPtr> recovery_update_future_;
+  std::shared_future<std_srvs::srv::Empty::Response::SharedPtr> nominal_update_future_;
+  nlohmann::json localization_recovery_records_ = nlohmann::json::array();
   bool result_written_ = false, restore_requested_ = false, restore_acknowledged_ = false;
   int retiring_pid_ = -1;
   std::vector<rcl_interfaces::msg::Parameter> original_parameters_;

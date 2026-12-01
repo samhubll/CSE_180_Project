@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 #include "search/mission.hpp"
 
+#include <algorithm>
 #include <cmath>
 #include <limits>
 #include <stdexcept>
@@ -249,6 +250,205 @@ bool can_complete(const CompletionEvidence & evidence, std::string * reason)
   }
   if (reason) {*reason = rejected;}
   return rejected.empty();
+}
+
+AmclAssessment assess_amcl(
+  bool valid_header_pose, const std::array<double, 36> & covariance,
+  double xy_limit, double yaw_limit)
+{
+  if (!std::isfinite(xy_limit) || xy_limit <= 0 || xy_limit > 0.25 ||
+    !std::isfinite(yaw_limit) || yaw_limit <= 0 || yaw_limit > 0.12)
+  {
+    return {AmclHealth::Fatal, "invalid_amcl_limits"};
+  }
+  if (!valid_header_pose) {return {AmclHealth::Fatal, "invalid_amcl_header_or_pose"};}
+  for (std::size_t i = 0; i < covariance.size(); ++i) {
+    if (!std::isfinite(covariance[i])) {
+      return {AmclHealth::Fatal, "nonfinite_covariance_" + std::to_string(i)};
+    }
+  }
+  for (std::size_t i : {0U, 7U, 35U}) {
+    if (covariance[i] < -1e-9) {
+      return {AmclHealth::Fatal, "negative_planar_variance_" + std::to_string(i)};
+    }
+  }
+  if (covariance[0] > 1.0 || covariance[7] > 1.0 || covariance[35] > 0.48) {
+    return {AmclHealth::Fatal, "extreme_planar_variance"};
+  }
+  if (covariance[0] > xy_limit || covariance[7] > xy_limit || covariance[35] > yaw_limit) {
+    return {AmclHealth::Recoverable, "variance_above_readiness_limit"};
+  }
+  return {AmclHealth::Healthy, "healthy"};
+}
+
+ScanAssessment assess_scan_quality(
+  bool sufficient, std::size_t support, int64_t source_ns, int64_t now_ns,
+  double median_m, double p90_m, double median_limit, double p90_limit)
+{
+  if (!std::isfinite(median_limit) || median_limit <= 0 || median_limit > 0.20 ||
+    !std::isfinite(p90_limit) || p90_limit <= 0 || p90_limit > 0.50)
+  {
+    return {ScanHealth::Fatal, "invalid_scan_limits"};
+  }
+  if (source_ns <= 0 || now_ns <= 0 || source_ns > now_ns) {
+    return {ScanHealth::Fatal, "invalid_or_future_scan_source"};
+  }
+  if (now_ns - source_ns > 2000000000LL) {
+    return {ScanHealth::Fatal, "stale_scan_source"};
+  }
+  if (!sufficient || support < 40) {return {ScanHealth::Fatal, "insufficient_scan_support"};}
+  if (!std::isfinite(median_m) || !std::isfinite(p90_m) ||
+    median_m < 0 || p90_m < 0 || median_m > p90_m)
+  {
+    return {ScanHealth::Fatal, "invalid_scan_residuals"};
+  }
+  if (median_m > 0.50 || p90_m > 1.0) {
+    return {ScanHealth::Fatal, "extreme_scan_residuals"};
+  }
+  if (median_m > median_limit || p90_m > p90_limit) {
+    return {ScanHealth::Recoverable, "scan_residual_above_readiness_limit"};
+  }
+  return {ScanHealth::Healthy, "healthy"};
+}
+
+void ObservationFence::start(int64_t source_ns)
+{
+  if (source_ns <= 0) {throw std::invalid_argument("Observation fence needs positive time");}
+  cutoff_ns_ = source_ns;
+  paused_ = false;
+}
+
+void ObservationFence::resume(int64_t source_ns)
+{
+  if (source_ns <= 0) {throw std::invalid_argument("Observation fence needs positive time");}
+  cutoff_ns_ = std::max(cutoff_ns_, source_ns);
+  paused_ = false;
+}
+
+bool ObservationFence::accepts(int64_t source_ns) const
+{
+  return !paused_ && cutoff_ns_ > 0 && source_ns > 0 && source_ns >= cutoff_ns_;
+}
+
+void RecoveryWindow::begin(
+  double wall_sec, int64_t loss_source_ns, double anchor_x, double anchor_y, double anchor_yaw)
+{
+  if (!std::isfinite(wall_sec) || wall_sec < 0 || loss_source_ns <= 0 ||
+    !std::isfinite(anchor_x) || !std::isfinite(anchor_y) || !std::isfinite(anchor_yaw))
+  {
+    throw std::invalid_argument("Invalid localization-recovery start/anchor");
+  }
+  begun_ = true;
+  request_in_flight_ = false;
+  begun_wall_ = wall_sec;
+  last_request_wall_ = wall_sec - 1;
+  request_started_wall_ = 0;
+  anchor_x_ = anchor_x; anchor_y_ = anchor_y; anchor_yaw_ = anchor_yaw;
+  loss_source_ns_ = newest_source_ns_ = loss_source_ns;
+  healthy_source_floor_ns_ = loss_source_ns;
+  first_healthy_ns_ = last_healthy_ns_ = 0;
+  requests_ = healthy_count_ = 0;
+}
+
+bool RecoveryWindow::observe(AmclHealth health, int64_t source_ns)
+{
+  if (!begun_ || source_ns <= loss_source_ns_ || source_ns <= newest_source_ns_) {return false;}
+  newest_source_ns_ = source_ns;
+  if (health != AmclHealth::Healthy) {
+    reset_healthy();
+    return true;
+  }
+  if (source_ns < healthy_source_floor_ns_) {return false;}
+  if (healthy_count_ == 0) {first_healthy_ns_ = source_ns;}
+  ++healthy_count_;
+  last_healthy_ns_ = source_ns;
+  return true;
+}
+
+void RecoveryWindow::reset_healthy()
+{
+  healthy_count_ = 0;
+  first_healthy_ns_ = last_healthy_ns_ = 0;
+}
+
+void RecoveryWindow::set_healthy_source_floor(int64_t source_ns)
+{
+  if (!begun_ || source_ns <= 0 || source_ns < healthy_source_floor_ns_) {
+    throw std::invalid_argument("Healthy source floor must be positive and monotonic");
+  }
+  if (source_ns > healthy_source_floor_ns_) {
+    healthy_source_floor_ns_ = source_ns;
+    reset_healthy();
+  }
+}
+
+bool RecoveryWindow::healthy_ready() const
+{
+  return begun_ && healthy_count_ >= 3 && first_healthy_ns_ > 0 &&
+         last_healthy_ns_ - first_healthy_ns_ >= 1000000000LL;
+}
+
+bool RecoveryWindow::expired(double wall_sec) const
+{
+  return !begun_ || !std::isfinite(wall_sec) || wall_sec < begun_wall_ ||
+         wall_sec - begun_wall_ >= 30.0;
+}
+
+bool RecoveryWindow::cumulative_jump(double x, double y, double yaw) const
+{
+  const double yaw_change = angle_error(yaw, anchor_yaw_);
+  return !begun_ || !std::isfinite(x) || !std::isfinite(y) || !std::isfinite(yaw) ||
+         !std::isfinite(yaw_change) ||
+         std::hypot(x - anchor_x_, y - anchor_y_) > 0.5 || yaw_change > 0.35;
+}
+
+bool RecoveryWindow::request_due(double wall_sec, bool stopped) const
+{
+  return begun_ && stopped && !expired(wall_sec) && !request_in_flight_ &&
+         requests_ < 10 && wall_sec - last_request_wall_ >= 1.0;
+}
+
+void RecoveryWindow::request_started(double wall_sec)
+{
+  if (!request_due(wall_sec, true)) {
+    throw std::logic_error("Localization update is not due or already in flight");
+  }
+  ++requests_;
+  request_in_flight_ = true;
+  request_started_wall_ = last_request_wall_ = wall_sec;
+}
+
+bool RecoveryWindow::request_timed_out(double wall_sec) const
+{
+  return request_in_flight_ && (!std::isfinite(wall_sec) || wall_sec < request_started_wall_ ||
+         wall_sec - request_started_wall_ >= 1.0);
+}
+
+bool recovery_attempt_available(
+  std::size_t prior_failed_attempts, std::size_t max_attempts,
+  std::size_t recoveries_for_work)
+{
+  return recoveries_for_work == 0 && max_attempts > 1 &&
+         prior_failed_attempts < max_attempts - 1;
+}
+
+ResumeKind recovery_resume_kind(const std::string & original_state, const std::string & action)
+{
+  if (original_state == "traveling" || original_state == "returning_home") {
+    return ResumeKind::Navigate;
+  }
+  if (original_state == "turning") {return ResumeKind::Turn;}
+  if (original_state == "arrival_verification" || original_state == "settling" ||
+    original_state == "collecting_views")
+  {
+    return ResumeKind::VerifyArrival;
+  }
+  if (original_state == "draining_delayed_observations") {return ResumeKind::Drain;}
+  if (original_state == "recovery") {
+    if (action == "navigate") {return ResumeKind::Navigate;}
+    if (action == "spin") {return ResumeKind::Turn;}
+  }
+  return ResumeKind::Fail;
 }
 
 }  // namespace search_mission

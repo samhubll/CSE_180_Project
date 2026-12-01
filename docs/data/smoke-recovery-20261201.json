@@ -1,0 +1,56 @@
+{
+  "scope": "actual_two_stop_smoke_not_full_mission",
+  "source_identity": "b02204d12bfae71e4f7d83f0a2a7b171666c04ed9bb669c80c9d586507a80ec6",
+  "raw_path": "/tmp/cse180-validation/20261201-recovery-02/smoke/result.json",
+  "raw_sha256": "c1097a65de8814614fe94287d14ef66da3f6b3e5c7fb4335a24e8155b71ffadb",
+  "views_completed": 16,
+  "distinct_view_images": 60,
+  "min_source_dwell_sim_sec": 2.0020000000000002,
+  "max_image_xy_error_m": 0.2376878994319363,
+  "max_image_yaw_error_rad": 0.16700717548351163,
+  "recoveries": [
+    {
+      "trigger": "scan_map_residual_scan_residual_above_readiness_limit",
+      "duration_wall_sec": 3.2466127490000005,
+      "healthy_sources": 3,
+      "nomotion_requests": 4,
+      "median_m": 0.029999999329447746,
+      "p90_m": 0.23999999463558197
+    },
+    {
+      "trigger": "scan_map_residual_scan_residual_above_readiness_limit",
+      "duration_wall_sec": 3.3995367839999986,
+      "healthy_sources": 3,
+      "nomotion_requests": 4,
+      "median_m": 0.0,
+      "p90_m": 0.11999999731779099
+    },
+    {
+      "trigger": "amcl_covariance_variance_above_readiness_limit",
+      "duration_wall_sec": 4.702724707000016,
+      "healthy_sources": 3,
+      "nomotion_requests": 5,
+      "median_m": 0.0,
+      "p90_m": 0.05999999865889549
+    }
+  ],
+  "return": {
+    "action_result": "success",
+    "xy_error": 0.048698852714415215,
+    "yaw_error": 0.07911698825775648
+  },
+  "home": {
+    "position_tolerance_m": 0.25,
+    "x": 0.7392127188240898,
+    "y": -16.052941553352248,
+    "yaw": -2.2127731469444245
+  },
+  "stopped": true,
+  "cleanup": {
+    "cancellation_responses_received": true,
+    "nav2_parameters_restored": true,
+    "worker_reaped": true
+  },
+  "wall_duration_sec": 182.351380965,
+  "sim_duration_sec": 160.812
+}

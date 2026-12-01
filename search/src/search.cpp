@@ -286,6 +286,14 @@ private:
         it = pending_.erase(it);
         continue;
       }
+      if (mission_ && mission_->enabled() && !mission_->accepts_observation(source)) {
+        // Check before depth/TF waits so uncertain delayed frames cannot
+        // survive recovery and enter the preserved pre-loss tracks.
+        reject("outside_localization_observation_fence");
+        log_rejection(detections.header, "outside_localization_observation_fence");
+        it = pending_.erase(it);
+        continue;
+      }
       const double age = (current - source) * 1e-9;
       if (age > max_age_ || age < -0.1) {
         reject(age > max_age_ ? "stale_image" : "future_image");
@@ -392,6 +400,12 @@ private:
     for (auto it = view_pending_.begin(); it != view_pending_.end(); ) {
       const auto & detections = **it;
       const auto source = perception::stamp_ns(detections.header.stamp);
+      if (mission_ && !mission_->accepts_observation(source)) {
+        reject("view_outside_localization_observation_fence");
+        log_rejection(detections.header, "view_outside_localization_observation_fence");
+        it = view_pending_.erase(it);
+        continue;
+      }
       const double age = (current - source) * 1e-9;
       if (age > max_age_ || age < -0.1) {
         reject("view_stale_or_future");

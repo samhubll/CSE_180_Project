@@ -31,7 +31,368 @@ sm::CompletionEvidence successful_return()
 {
   return {16, 16, true, true, true, 0.12, 0.04, 0.25, 0.10, 0, 0};
 }
+
+std::array<double, 36> covariance(double x, double y, double yaw)
+{
+  std::array<double, 36> result{};
+  result[0] = x; result[7] = y; result[35] = yaw;
+  return result;
+}
 }  // namespace
+
+TEST(MissionAmcl, PreservesReadinessLimitsAndNumericalCovarianceTolerance)
+{
+  EXPECT_EQ(sm::assess_amcl(true, covariance(0.25, 0.25, 0.12)).health,
+    sm::AmclHealth::Healthy);
+  auto roundoff = covariance(-3e-11, 0.05, 0.02);
+  roundoff[1] = -0.03;  // Covariances may have negative off-diagonal entries.
+  EXPECT_EQ(sm::assess_amcl(true, roundoff).health, sm::AmclHealth::Healthy);
+  EXPECT_EQ(sm::assess_amcl(true, covariance(0.02, 0.2572487, 0.02)).health,
+    sm::AmclHealth::Recoverable);
+  EXPECT_EQ(sm::assess_amcl(true, covariance(0.02, 0.2502003, 0.02)).health,
+    sm::AmclHealth::Recoverable);
+  EXPECT_EQ(sm::assess_amcl(true, covariance(0.02, 0.2475403, 0.02)).health,
+    sm::AmclHealth::Healthy);
+}
+
+TEST(MissionAmcl, RecoveryEligibilityNeverMeansHealthy)
+{
+  EXPECT_EQ(sm::assess_amcl(true, covariance(1, 1, 0.48)).health,
+    sm::AmclHealth::Recoverable);
+  for (const auto & bad : {covariance(1.0001, 0.1, 0.1), covariance(0.1, 1.0001, 0.1),
+      covariance(0.1, 0.1, 0.4801), covariance(100, 100, 100)})
+  {
+    EXPECT_EQ(sm::assess_amcl(true, bad).health, sm::AmclHealth::Fatal);
+  }
+}
+
+TEST(MissionAmcl, RejectsMalformedUnboundedAndNonfiniteInputs)
+{
+  EXPECT_EQ(sm::assess_amcl(false, covariance(0, 0, 0)).health, sm::AmclHealth::Fatal);
+  for (std::size_t index = 0; index < 36; ++index) {
+    auto bad = covariance(0, 0, 0);
+    bad[index] = std::numeric_limits<double>::quiet_NaN();
+    EXPECT_EQ(sm::assess_amcl(true, bad).health, sm::AmclHealth::Fatal) << index;
+    bad[index] = std::numeric_limits<double>::infinity();
+    EXPECT_EQ(sm::assess_amcl(true, bad).health, sm::AmclHealth::Fatal) << index;
+  }
+  for (std::size_t index : {0U, 7U, 35U}) {
+    auto bad = covariance(0, 0, 0);
+    bad[index] = -1e-6;
+    EXPECT_EQ(sm::assess_amcl(true, bad).health, sm::AmclHealth::Fatal);
+  }
+  EXPECT_EQ(sm::assess_amcl(true, covariance(0.2, 0.2, 0.1), 0.1, 0.05).health,
+    sm::AmclHealth::Recoverable);
+  EXPECT_EQ(sm::assess_amcl(true, covariance(0, 0, 0), 0.26).health,
+    sm::AmclHealth::Fatal);
+  EXPECT_EQ(sm::assess_amcl(true, covariance(0, 0, 0), 0.25, 0.13).health,
+    sm::AmclHealth::Fatal);
+  EXPECT_EQ(sm::assess_amcl(true, covariance(0, 0, 0), 0).health, sm::AmclHealth::Fatal);
+}
+
+TEST(MissionScan, ModerateObservedResidualsAllowRecoveryButNeverEarnReadiness)
+{
+  EXPECT_EQ(sm::assess_scan_quality(true, 97, second, 2 * second, 0.09, 0.5999999).health,
+    sm::ScanHealth::Recoverable);
+  EXPECT_EQ(sm::assess_scan_quality(true, 40, second, 3 * second, 0.20, 0.50).health,
+    sm::ScanHealth::Healthy);
+  EXPECT_EQ(sm::assess_scan_quality(true, 40, second, second, 0.50, 1.0).health,
+    sm::ScanHealth::Recoverable);
+  EXPECT_EQ(sm::assess_scan_quality(true, 40, second, second, 0.20001, 0.50).health,
+    sm::ScanHealth::Recoverable);
+  EXPECT_EQ(sm::assess_scan_quality(true, 40, second, second, 0.20, 0.50001).health,
+    sm::ScanHealth::Recoverable);
+  EXPECT_EQ(sm::assess_scan_quality(true, 40, second, second, 0.50001, 1.0).health,
+    sm::ScanHealth::Fatal);
+  EXPECT_EQ(sm::assess_scan_quality(true, 40, second, second, 0.50, 1.00001).health,
+    sm::ScanHealth::Fatal);
+}
+
+TEST(MissionScan, RejectsMissingStaleFutureAndUnsupportedSources)
+{
+  EXPECT_EQ(sm::assess_scan_quality(true, 40, 0, second, 0.1, 0.2).health,
+    sm::ScanHealth::Fatal);
+  EXPECT_EQ(sm::assess_scan_quality(true, 40, second, 0, 0.1, 0.2).health,
+    sm::ScanHealth::Fatal);
+  EXPECT_EQ(sm::assess_scan_quality(true, 40, second + 1, second, 0.1, 0.2).health,
+    sm::ScanHealth::Fatal);
+  EXPECT_EQ(sm::assess_scan_quality(true, 40, second, 3 * second + 1, 0.1, 0.2).health,
+    sm::ScanHealth::Fatal);
+  EXPECT_EQ(sm::assess_scan_quality(false, 100, second, second, 0.1, 0.2).health,
+    sm::ScanHealth::Fatal);
+  EXPECT_EQ(sm::assess_scan_quality(true, 39, second, second, 0.1, 0.2).health,
+    sm::ScanHealth::Fatal);
+}
+
+TEST(MissionScan, RejectsMalformedResidualsAndCannotLoosenAcceptance)
+{
+  const double nan = std::numeric_limits<double>::quiet_NaN();
+  const double inf = std::numeric_limits<double>::infinity();
+  for (const auto & pair : {std::array<double, 2>{nan, 0.2}, {0.1, nan},
+      {inf, inf}, {-0.01, 0.2}, {0.1, -0.01}, {0.3, 0.2}})
+  {
+    EXPECT_EQ(sm::assess_scan_quality(true, 40, second, second, pair[0], pair[1]).health,
+      sm::ScanHealth::Fatal);
+  }
+  EXPECT_EQ(sm::assess_scan_quality(true, 40, second, second, 0.1, 0.2, 0.05, 0.1).health,
+    sm::ScanHealth::Recoverable);
+  EXPECT_EQ(sm::assess_scan_quality(true, 40, second, second, 0.1, 0.2, 0.21).health,
+    sm::ScanHealth::Fatal);
+  EXPECT_EQ(sm::assess_scan_quality(true, 40, second, second, 0.1, 0.2, 0.2, 0.51).health,
+    sm::ScanHealth::Fatal);
+  EXPECT_EQ(sm::assess_scan_quality(true, 40, second, second, 0.1, 0.2, 0).health,
+    sm::ScanHealth::Fatal);
+}
+
+TEST(MissionRecovery, ObservationFenceRejectsUncertainDelayedAndInvalidSourceImages)
+{
+  sm::ObservationFence fence;
+  EXPECT_TRUE(fence.paused());
+  EXPECT_FALSE(fence.accepts(second));
+  EXPECT_THROW(fence.start(0), std::invalid_argument);
+  fence.start(second);
+  EXPECT_TRUE(fence.accepts(second));
+  EXPECT_FALSE(fence.accepts(second - 1));
+  EXPECT_FALSE(fence.accepts(0));
+  fence.pause();
+  EXPECT_FALSE(fence.accepts(3 * second));
+  fence.resume(4 * second);
+  EXPECT_FALSE(fence.accepts(3 * second));
+  EXPECT_TRUE(fence.accepts(4 * second));
+  fence.resume(2 * second);
+  EXPECT_EQ(fence.cutoff_ns(), 4 * second);
+  EXPECT_FALSE(fence.accepts(3 * second));
+  EXPECT_THROW(fence.resume(-1), std::invalid_argument);
+}
+
+TEST(MissionRecovery, RequiresThreeIncreasingHealthyUpdatesSpanningOneSourceSecond)
+{
+  sm::RecoveryWindow window;
+  EXPECT_FALSE(window.healthy_ready());
+  EXPECT_FALSE(window.observe(sm::AmclHealth::Healthy, second));
+  window.begin(20, second, 0, 0, 0);
+  EXPECT_FALSE(window.observe(sm::AmclHealth::Healthy, second));
+  EXPECT_TRUE(window.observe(sm::AmclHealth::Healthy, 2 * second));
+  EXPECT_FALSE(window.observe(sm::AmclHealth::Healthy, 2 * second));
+  EXPECT_FALSE(window.observe(sm::AmclHealth::Healthy, second + 1));
+  EXPECT_TRUE(window.observe(sm::AmclHealth::Healthy, 2400000000LL));
+  EXPECT_TRUE(window.observe(sm::AmclHealth::Healthy, 2900000000LL));
+  EXPECT_EQ(window.healthy_count(), 3U);
+  EXPECT_FALSE(window.healthy_ready());
+  EXPECT_TRUE(window.observe(sm::AmclHealth::Healthy, 3 * second));
+  EXPECT_TRUE(window.healthy_ready());
+  EXPECT_EQ(window.first_healthy_source_ns(), 2 * second);
+  EXPECT_EQ(window.last_healthy_source_ns(), 3 * second);
+}
+
+TEST(MissionRecovery, NewUnhealthyUpdateResetsStableWindowButOldOneDoesNot)
+{
+  sm::RecoveryWindow window;
+  window.begin(0, second, 0, 0, 0);
+  window.observe(sm::AmclHealth::Healthy, 2 * second);
+  window.observe(sm::AmclHealth::Healthy, 3 * second);
+  EXPECT_FALSE(window.observe(sm::AmclHealth::Recoverable, 2 * second));
+  EXPECT_EQ(window.healthy_count(), 2U);
+  EXPECT_TRUE(window.observe(sm::AmclHealth::Recoverable, 4 * second));
+  EXPECT_EQ(window.healthy_count(), 0U);
+  EXPECT_EQ(window.first_healthy_source_ns(), 0);
+  window.observe(sm::AmclHealth::Healthy, 5 * second);
+  window.observe(sm::AmclHealth::Fatal, 6 * second);
+  EXPECT_EQ(window.healthy_count(), 0U);
+  window.observe(sm::AmclHealth::Healthy, 7 * second);
+  window.observe(sm::AmclHealth::Healthy, 7500000000LL);
+  window.observe(sm::AmclHealth::Healthy, 8 * second);
+  EXPECT_TRUE(window.healthy_ready());
+  EXPECT_EQ(window.first_healthy_source_ns(), 7 * second);
+}
+
+TEST(MissionRecovery, DeadlineIsTotalWallTimeAndCannotBeRenewedByUpdates)
+{
+  sm::RecoveryWindow window;
+  EXPECT_TRUE(window.expired(0));
+  window.begin(100, second, 0, 0, 0);
+  window.observe(sm::AmclHealth::Healthy, 2 * second);
+  window.observe(sm::AmclHealth::Recoverable, 3 * second);
+  EXPECT_FALSE(window.expired(129.999));
+  EXPECT_TRUE(window.expired(130));
+  EXPECT_TRUE(window.expired(99));
+  EXPECT_TRUE(window.expired(std::numeric_limits<double>::quiet_NaN()));
+  EXPECT_FALSE(window.request_due(130, true));
+}
+
+TEST(MissionRecovery, HealthyResetPreservesDeadlineSourceWatermarkRequestBudgetAndAnchor)
+{
+  sm::RecoveryWindow window;
+  window.begin(100, second, 1, 2, 0);
+  window.request_started(100);
+  window.request_finished();
+  window.observe(sm::AmclHealth::Healthy, 2 * second);
+  window.observe(sm::AmclHealth::Healthy, 2500000000LL);
+  window.observe(sm::AmclHealth::Healthy, 3 * second);
+  ASSERT_TRUE(window.healthy_ready());
+  window.reset_healthy();
+  EXPECT_FALSE(window.healthy_ready());
+  EXPECT_EQ(window.healthy_count(), 0U);
+  EXPECT_EQ(window.first_healthy_source_ns(), 0);
+  EXPECT_EQ(window.last_healthy_source_ns(), 0);
+  EXPECT_FALSE(window.observe(sm::AmclHealth::Healthy, 2 * second));
+  EXPECT_FALSE(window.observe(sm::AmclHealth::Healthy, 3 * second));
+  EXPECT_EQ(window.healthy_count(), 0U);
+  EXPECT_TRUE(window.observe(sm::AmclHealth::Healthy, 4 * second));
+  EXPECT_EQ(window.first_healthy_source_ns(), 4 * second);
+  EXPECT_EQ(window.request_count(), 1U);
+  EXPECT_FALSE(window.request_due(100.5, true));
+  EXPECT_TRUE(window.cumulative_jump(1.6, 2, 0));
+  EXPECT_FALSE(window.expired(129.99));
+  EXPECT_TRUE(window.expired(130));
+}
+
+TEST(MissionRecovery, SourceFloorRejectsQueuedPrestopHealthAndCannotRetreatOrRenewDeadline)
+{
+  sm::RecoveryWindow window;
+  EXPECT_THROW(window.set_healthy_source_floor(second), std::invalid_argument);
+  window.begin(100, second, 0, 0, 0);
+  window.request_started(100);
+  window.request_finished();
+  window.observe(sm::AmclHealth::Healthy, 2 * second);
+  window.set_healthy_source_floor(5 * second);
+  EXPECT_EQ(window.healthy_count(), 0U);
+  EXPECT_FALSE(window.observe(sm::AmclHealth::Healthy, 3 * second));
+  EXPECT_FALSE(window.observe(sm::AmclHealth::Healthy, 3500000000LL));
+  EXPECT_FALSE(window.observe(sm::AmclHealth::Healthy, 4 * second));
+  EXPECT_FALSE(window.healthy_ready());
+  EXPECT_EQ(window.healthy_count(), 0U);
+  EXPECT_TRUE(window.observe(sm::AmclHealth::Healthy, 5 * second));
+  EXPECT_TRUE(window.observe(sm::AmclHealth::Healthy, 5500000000LL));
+  window.set_healthy_source_floor(5 * second);  // Same cutoff preserves valid sequence.
+  EXPECT_EQ(window.healthy_count(), 2U);
+  EXPECT_TRUE(window.observe(sm::AmclHealth::Healthy, 6 * second));
+  EXPECT_TRUE(window.healthy_ready());
+  EXPECT_THROW(window.set_healthy_source_floor(4 * second), std::invalid_argument);
+  EXPECT_THROW(window.set_healthy_source_floor(0), std::invalid_argument);
+  EXPECT_EQ(window.healthy_source_floor_ns(), 5 * second);
+  EXPECT_EQ(window.request_count(), 1U);
+  EXPECT_FALSE(window.expired(129.99));
+  EXPECT_TRUE(window.expired(130));
+  window.set_healthy_source_floor(7 * second);
+  EXPECT_EQ(window.healthy_count(), 0U);
+  EXPECT_FALSE(window.observe(sm::AmclHealth::Healthy, 5500000000LL));
+  EXPECT_EQ(window.request_count(), 1U);
+  EXPECT_TRUE(window.cumulative_jump(0.6, 0, 0));
+  EXPECT_TRUE(window.expired(130));
+}
+
+TEST(MissionRecovery, GateLossAfterHealthyWindowRequiresNewStoppedSourceInterval)
+{
+  sm::RecoveryWindow window;
+  window.begin(100, second, 0, 0, 0);
+  window.set_healthy_source_floor(2 * second);
+  window.observe(sm::AmclHealth::Healthy, 2 * second);
+  window.observe(sm::AmclHealth::Healthy, 2500000000LL);
+  window.observe(sm::AmclHealth::Healthy, 3 * second);
+  ASSERT_TRUE(window.healthy_ready());
+  // A readiness/stop gate is lost after three healthy messages but before
+  // resumption. Its earlier proof cannot survive a later stopped interval.
+  window.reset_healthy();
+  EXPECT_FALSE(window.healthy_ready());
+  window.set_healthy_source_floor(5 * second);
+  EXPECT_FALSE(window.observe(sm::AmclHealth::Healthy, 4 * second));
+  EXPECT_FALSE(window.observe(sm::AmclHealth::Healthy, 4500000000LL));
+  EXPECT_FALSE(window.healthy_ready());
+  window.observe(sm::AmclHealth::Healthy, 5 * second);
+  window.observe(sm::AmclHealth::Healthy, 5500000000LL);
+  EXPECT_FALSE(window.healthy_ready());
+  window.observe(sm::AmclHealth::Healthy, 6 * second);
+  EXPECT_TRUE(window.healthy_ready());
+  EXPECT_EQ(window.first_healthy_source_ns(), 5 * second);
+  EXPECT_EQ(window.last_healthy_source_ns(), 6 * second);
+  EXPECT_TRUE(window.expired(130));
+}
+
+TEST(MissionRecovery, NomotionRequestsAreStoppedRateLimitedSingleFlightAndBounded)
+{
+  sm::RecoveryWindow window;
+  window.begin(10, second, 0, 0, 0);
+  EXPECT_FALSE(window.request_due(10, false));
+  ASSERT_TRUE(window.request_due(10, true));
+  window.request_started(10);
+  EXPECT_FALSE(window.request_due(10.5, true));
+  EXPECT_THROW(window.request_started(10.5), std::logic_error);
+  EXPECT_FALSE(window.request_timed_out(10.999));
+  EXPECT_TRUE(window.request_timed_out(11));
+  window.request_finished();
+  EXPECT_FALSE(window.request_timed_out(11));
+  EXPECT_FALSE(window.request_due(10.999, true));
+  EXPECT_TRUE(window.request_due(11, true));
+  for (int i = 1; i < 10; ++i) {
+    ASSERT_TRUE(window.request_due(10 + i, true));
+    window.request_started(10 + i);
+    window.request_finished();
+  }
+  EXPECT_EQ(window.request_count(), 10U);
+  EXPECT_FALSE(window.request_due(20, true));
+}
+
+TEST(MissionRecovery, CumulativeEpochJumpUsesEntryAnchorAndWrappedYaw)
+{
+  sm::RecoveryWindow window;
+  EXPECT_TRUE(window.cumulative_jump(0, 0, 0));
+  window.begin(0, second, 1, 2, 0);
+  EXPECT_FALSE(window.cumulative_jump(1.2, 2, 0));
+  EXPECT_FALSE(window.cumulative_jump(1.4, 2, 0));
+  EXPECT_TRUE(window.cumulative_jump(1.6, 2, 0));
+  EXPECT_FALSE(window.cumulative_jump(1.5, 2, 0.35));
+  EXPECT_TRUE(window.cumulative_jump(1, 2, 0.35001));
+  EXPECT_TRUE(window.cumulative_jump(1, std::numeric_limits<double>::infinity(), 0));
+  window.begin(0, second, 0, 0, 3.10);
+  EXPECT_FALSE(window.cumulative_jump(0, 0, -3.10));
+  EXPECT_TRUE(window.cumulative_jump(0, 0, -2.80));
+}
+
+TEST(MissionRecovery, BeginValidatesInputsAndResetsPriorRecoveryCounters)
+{
+  sm::RecoveryWindow window;
+  EXPECT_THROW(window.begin(-1, second, 0, 0, 0), std::invalid_argument);
+  EXPECT_THROW(window.begin(0, 0, 0, 0, 0), std::invalid_argument);
+  EXPECT_THROW(window.begin(0, second, 0, 0,
+    std::numeric_limits<double>::quiet_NaN()), std::invalid_argument);
+  window.begin(0, second, 0, 0, 0);
+  window.request_started(0);
+  window.observe(sm::AmclHealth::Healthy, 2 * second);
+  window.begin(50, 4 * second, 1, 1, 1);
+  EXPECT_EQ(window.request_count(), 0U);
+  EXPECT_EQ(window.healthy_count(), 0U);
+  EXPECT_TRUE(window.request_due(50, true));
+  EXPECT_FALSE(window.expired(79.99));
+  EXPECT_TRUE(window.expired(80));
+}
+
+TEST(MissionRecovery, InterruptedActionConsumesExistingBudgetAndOnlyOneRecovery)
+{
+  EXPECT_TRUE(sm::recovery_attempt_available(0, 2, 0));
+  EXPECT_FALSE(sm::recovery_attempt_available(1, 2, 0));
+  EXPECT_FALSE(sm::recovery_attempt_available(0, 2, 1));
+  EXPECT_FALSE(sm::recovery_attempt_available(0, 1, 0));
+  EXPECT_FALSE(sm::recovery_attempt_available(0, 0, 0));
+  EXPECT_FALSE(sm::recovery_attempt_available(std::numeric_limits<std::size_t>::max(), 2, 0));
+}
+
+TEST(MissionRecovery, ResumesSameKindOfWorkAndRejectsTerminalOrUnknownStates)
+{
+  EXPECT_EQ(sm::recovery_resume_kind("traveling", "navigate"), sm::ResumeKind::Navigate);
+  EXPECT_EQ(sm::recovery_resume_kind("returning_home", "navigate"), sm::ResumeKind::Navigate);
+  EXPECT_EQ(sm::recovery_resume_kind("turning", "spin"), sm::ResumeKind::Turn);
+  for (const auto * state : {"arrival_verification", "settling", "collecting_views"}) {
+    EXPECT_EQ(sm::recovery_resume_kind(state, "spin"), sm::ResumeKind::VerifyArrival);
+  }
+  EXPECT_EQ(sm::recovery_resume_kind("draining_delayed_observations", ""),
+    sm::ResumeKind::Drain);
+  EXPECT_EQ(sm::recovery_resume_kind("recovery", "navigate"), sm::ResumeKind::Navigate);
+  EXPECT_EQ(sm::recovery_resume_kind("recovery", "spin"), sm::ResumeKind::Turn);
+  EXPECT_EQ(sm::recovery_resume_kind("recovery", ""), sm::ResumeKind::Fail);
+  EXPECT_EQ(sm::recovery_resume_kind("completed", "navigate"), sm::ResumeKind::Fail);
+  EXPECT_EQ(sm::recovery_resume_kind("unknown", "spin"), sm::ResumeKind::Fail);
+}
 
 TEST(MissionView, EmptyProcessedImagesCountAfterSettlingAndDwell)
 {

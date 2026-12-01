@@ -166,7 +166,9 @@ Controller::Controller(
     "/odom", rclcpp::SensorDataQoS(),
     [this](const nav_msgs::msg::Odometry & odom) {
       const auto stamp = search_perception::stamp_ns(odom.header.stamp);
+      const auto sim = node_.now().nanoseconds();
       if (stamp <= 0 || odom.header.frame_id != "odom" ||
+      (sim > 0 && stamp > sim + 100000000LL) ||
       (odom.child_frame_id != "base_footprint" && odom.child_frame_id != "base_link"))
       {
         return;
@@ -215,6 +217,15 @@ Controller::Controller(
       {"dwell_sim_sec", 2.0}, {"required_distinct_images", 2},
       {"max_linear_speed_mps", 0.02}, {"max_angular_speed_rps", 0.03},
       {"localization_jump_xy_m", 0.5}, {"localization_jump_yaw_rad", 0.35},
+      {"covariance_recovery", {{"wall_timeout_sec", 30.0}, {"maximum_per_view", 1},
+          {"eligibility_max_xy_variance", 1.0}, {"eligibility_max_yaw_variance", 0.48},
+          {"healthy_source_updates", 3}, {"healthy_source_span_sim_sec", 1.0},
+          {"maximum_nomotion_requests", 10}, {"request_cadence_wall_sec", 1.0},
+          {"request_response_timeout_wall_sec", 1.0}, {"relaxes_acceptance", false}}},
+      {"scan_residual_recovery", {{"eligibility_max_median_m", 0.50},
+          {"eligibility_max_p90_m", 1.0}, {"maximum_age_sim_sec", 2.0},
+          {"minimum_support", 40}, {"strict_max_median_m", quality_median_limit_},
+          {"strict_max_p90_m", quality_p90_limit_}, {"relaxes_acceptance", false}}},
       {"covariance_negative_roundoff_tolerance", 1e-9}, {"source_identity", source_identity_}});
   timer_ = node_.create_wall_timer(std::chrono::milliseconds(50), [this]() {tick();});
 }
@@ -273,22 +284,275 @@ void Controller::on_amcl(const geometry_msgs::msg::PoseWithCovarianceStamped & p
 {
   const auto stamp = search_perception::stamp_ns(pose.header.stamp);
   const auto & p = pose.pose.pose;
-  bool valid = pose.header.frame_id == "map" && stamp > 0 &&
+  const auto sim = node_.now().nanoseconds();
+  const bool valid_header_pose = pose.header.frame_id == "map" && stamp > 0 &&
     std::isfinite(p.position.x) && std::isfinite(p.position.y) &&
-    finite_quaternion(p.orientation);
-  for (double v : pose.pose.covariance) {
-    valid = valid && std::isfinite(v);
+    std::isfinite(p.position.z) && finite_quaternion(p.orientation) &&
+    (!home_recorded_ || (stamp <= sim + 100000000LL && sim - stamp <= 60000000000LL));
+  const auto assessment = assess_amcl(
+    valid_header_pose, pose.pose.covariance, covariance_xy_, covariance_yaw_);
+  if (stamp > 0 && stamp < newest_amcl_source_ns_ && assessment.health != AmclHealth::Fatal) {
+    event("amcl_rejected", {{"reason", "out_of_order_source"}, {"source_ns", stamp},
+        {"newest_source_ns", newest_amcl_source_ns_}, {"frame", pose.header.frame_id},
+        {"pose", {p.position.x, p.position.y}}, {"covariance", pose.pose.covariance}});
+    return;
   }
-  // AMCL's covariance subtraction can produce tiny negative diagonal values
-  // near zero (observed -2.97e-11). Reject real negatives, tolerate roundoff.
-  for (int i : {0, 7, 35}) {
-    valid = valid && pose.pose.covariance[i] >= -1e-9;
+  last_amcl_health_ = assessment.health;
+  have_amcl_ = assessment.health == AmclHealth::Healthy;
+  if (stamp > 0) {newest_amcl_source_ns_ = std::max(newest_amcl_source_ns_, stamp);}
+  if (assessment.health != AmclHealth::Fatal) {amcl_ = pose; amcl_ns_ = stamp;}
+  if (assessment.health != AmclHealth::Healthy) {
+    std::vector<std::size_t> nonfinite;
+    for (std::size_t i = 0; i < pose.pose.covariance.size(); ++i) {
+      if (!std::isfinite(pose.pose.covariance[i])) {nonfinite.push_back(i);}
+    }
+    event("amcl_rejected", {{"reason", assessment.reason}, {"source_ns", stamp},
+        {"arrival_ns", sim}, {"frame", pose.header.frame_id},
+        {"position", {p.position.x, p.position.y, p.position.z}},
+        {"quaternion", {p.orientation.x, p.orientation.y, p.orientation.z, p.orientation.w}},
+        {"covariance", pose.pose.covariance}, {"nonfinite_covariance_indices", nonfinite},
+        {"strict_xy_variance", covariance_xy_}, {"strict_yaw_variance", covariance_yaw_},
+        {"recovery_eligible", assessment.health == AmclHealth::Recoverable}});
   }
-  valid = valid && pose.pose.covariance[0] <= covariance_xy_ &&
-    pose.pose.covariance[7] <= covariance_xy_ && pose.pose.covariance[35] <= covariance_yaw_;
-  have_amcl_ = valid;
-  if (valid) {amcl_ = pose; amcl_ns_ = stamp;}
-  if (!valid && home_recorded_ && !done_) {fail("invalid_or_uncertain_amcl");}
+  if (done_) {
+    if (!result_written_ && final_status_ == "completed" && !have_amcl_) {
+      final_status_ = "failed";
+      final_reason_ = "localization_lost_during_finalization_" + assessment.reason;
+    }
+    return;
+  }
+  if (localization_recovering_) {
+    std::string unhealthy;
+    if (assessment.health != AmclHealth::Healthy) {
+      localization_window_.observe(assessment.health, stamp);
+      reset_localization_stability();
+    } else if (localization_stopped_ready_ && cancellations_complete() &&
+      retiring_pid_ <= 0 && stopped() && ready(unhealthy))
+    {
+      // Arrival after stopping does not prove an AMCL scan was captured
+      // while stopped. Exclude queued source updates from the stopping interval.
+      if (stamp >= localization_healthy_source_floor_ns_ && stamp <= sim) {
+        localization_window_.observe(assessment.health, stamp);
+      }
+    } else {
+      reset_localization_stability();
+    }
+    if (assessment.health == AmclHealth::Fatal) {
+      fail("invalid_or_uncertain_amcl_" + assessment.reason);
+    }
+  } else if (home_recorded_ && assessment.health == AmclHealth::Recoverable) {
+    begin_localization_recovery(stamp, "amcl_covariance_" + assessment.reason);
+  } else if (home_recorded_ && assessment.health == AmclHealth::Fatal) {
+    fail("invalid_or_uncertain_amcl_" + assessment.reason);
+  }
+}
+
+void Controller::reset_localization_stability()
+{
+  localization_stopped_ready_ = false;
+  localization_healthy_source_floor_ns_ = 0;
+  localization_window_.reset_healthy();
+}
+
+void Controller::begin_localization_recovery(int64_t loss_source_ns, const std::string & trigger)
+{
+  if (localization_recovering_ || done_) {return;}
+  if (!recovery_attempt_available(attempts_, max_attempts_, localization_recoveries_for_work_)) {
+    fail("localization_recovery_attempts_exhausted"); return;
+  }
+  if (!have_map_odom_ || !epoch_consistent()) {
+    if (!done_) {fail("localization_recovery_has_no_valid_epoch_anchor");}
+    return;
+  }
+  localization_resume_state_ = state_;
+  localization_resume_action_ = action_mode_;
+  if (recovery_resume_kind(localization_resume_state_, localization_resume_action_) ==
+    ResumeKind::Fail)
+  {
+    fail("localization_recovery_unknown_resume_state"); return;
+  }
+  observation_fence_.pause();
+  view_.invalidate("localization_uncertain");
+  view_pose_records_ = Json::array();
+  localization_window_.begin(elapsed(created_), loss_source_ns,
+    last_map_odom_x_, last_map_odom_y_, last_map_odom_yaw_);
+  localization_recovering_ = true;
+  localization_stopped_ready_ = false;
+  localization_healthy_source_floor_ns_ = 0;
+  ++localization_recoveries_for_work_;
+  ++localization_recoveries_total_;
+  ++attempts_;
+  health_bad_ = false;
+  recovery_update_future_ = {};
+  Json record = {{"loss_source_ns", loss_source_ns}, {"began_sim_ns", node_.now().nanoseconds()},
+    {"began_wall_sec", elapsed(created_)}, {"trigger", trigger},
+    {"scan_quality", {{"source_ns", quality_ns_}, {"support", map_quality_.support},
+        {"finite_hits", map_quality_.finite_hits}, {"known_hits", map_quality_.known_hits},
+        {"sufficient", map_quality_.sufficient}, {"median_m", map_quality_.median_m},
+        {"p90_m", map_quality_.p90_m},
+        {"age_sim_sec", (node_.now().nanoseconds() - quality_ns_) * 1e-9}}},
+    {"amcl", {{"source_ns", amcl_ns_}, {"covariance", amcl_.pose.covariance}}},
+    {"resume_state", localization_resume_state_},
+    {"resume_action", localization_resume_action_}, {"target", pose_json(target_)},
+    {"returning_home", returning_}, {"home", pose_json(home_)},
+    {"map_odom_anchor", {last_map_odom_x_, last_map_odom_y_, last_map_odom_yaw_}},
+    {"people_preserved", people_()}, {"attempts_consumed", attempts_}, {"outcome", "recovering"}};
+  localization_recovery_records_.push_back(record);
+  event("localization_recovery_started", record);
+  if (worker_pid_ > 0 || configuring_) {
+    Json interrupted = {{"action", action_mode_}, {"outcome", "localization_uncertainty_pause"},
+      {"waypoint", waypoint_ + 1}, {"heading", heading_}, {"target", pose_json(target_)},
+      {"wall_sec", worker_pid_ > 0 ? elapsed(action_wall_) : elapsed(state_wall_)}};
+    if (configuring_) {interrupted["action"] = "navigate";}
+    action_records_.push_back(interrupted);
+    event("action_interrupted", interrupted);
+  }
+  stop_actions();
+  state("localization_recovery");
+}
+
+void Controller::localization_recovery_tick(int64_t sim_ns)
+{
+  stop_publisher_->publish(geometry_msgs::msg::Twist());
+  const auto wall = elapsed(created_);
+  if (localization_window_.expired(wall)) {fail("localization_recovery_wall_timeout"); return;}
+  if (retiring_pid_ > 0) {
+    const auto reaped = waitpid(retiring_pid_, nullptr, WNOHANG);
+    if (reaped == retiring_pid_ || reaped < 0) {retiring_pid_ = -1;}
+  }
+  try {
+    const auto transform = tf_.lookupTransform("map", "odom", rclcpp::Time(0));
+    const auto & translation = transform.transform.translation;
+    if (!finite_quaternion(transform.transform.rotation) ||
+      localization_window_.cumulative_jump(translation.x, translation.y,
+      tf2::getYaw(transform.transform.rotation)))
+    {
+      epoch_invalidated("cumulative_map_odom_jump_during_localization_recovery");
+      quarantine_();
+      return;
+    }
+  } catch (const tf2::TransformException &) {
+    // The unchanged current-chain watchdog below handles missing TF; no
+    // latest transform is substituted for any image localization.
+  }
+  std::string unhealthy;
+  if (!ready(unhealthy, true)) {
+    reset_localization_stability();
+    if (!health_bad_) {health_bad_ = true; health_bad_wall_ = Steady::now();}
+    if (unhealthy == "localization_discontinuity" || elapsed(health_bad_wall_) >= 0.5) {
+      fail("localization_recovery_health_" + unhealthy);
+    }
+    return;
+  }
+  health_bad_ = false;
+  if (!cancellations_complete() || retiring_pid_ > 0 || !stopped()) {
+    reset_localization_stability();
+    if (elapsed(state_wall_) > 5.0) {fail("localization_recovery_stop_or_cancel_unverified");}
+    return;
+  }
+  std::string strict_failure;
+  const bool strictly_ready = ready(strict_failure);
+  if (done_) {return;}
+  if (!strictly_ready) {
+    // Moderate covariance/residual permits only waiting here while stopped.
+    // It must erase prior healthy credit, even after three credited updates.
+    reset_localization_stability();
+  } else if (!localization_stopped_ready_) {
+    localization_healthy_source_floor_ns_ = std::max(
+      sim_ns, localization_window_.healthy_source_floor_ns());
+    localization_window_.set_healthy_source_floor(localization_healthy_source_floor_ns_);
+    localization_stopped_ready_ = true;
+  }
+  if (nominal_update_future_.valid()) {
+    if (elapsed(localization_request_wall_) >= 1.0) {
+      fail("localization_nominal_update_response_timeout");
+    }
+    return;
+  }
+  if (recovery_update_future_.valid()) {
+    if (recovery_update_future_.wait_for(std::chrono::seconds(0)) == std::future_status::ready) {
+      const bool acknowledged = static_cast<bool>(recovery_update_future_.get());
+      recovery_update_future_ = {};
+      localization_window_.request_finished();
+      event("localization_nomotion_ack", {{"acknowledged", acknowledged},
+          {"request", localization_window_.request_count()}});
+      if (!acknowledged) {fail("localization_nomotion_empty_response"); return;}
+    } else if (localization_window_.request_timed_out(wall)) {
+      fail("localization_nomotion_response_timeout"); return;
+    }
+  }
+  if (strictly_ready && have_amcl_ && localization_window_.healthy_ready() &&
+    !recovery_update_future_.valid())
+  {
+    resume_localization_recovery(sim_ns);
+    return;
+  }
+  if (localization_update_client_->service_is_ready() &&
+    localization_window_.request_due(wall, true))
+  {
+    localization_window_.request_started(wall);
+    auto pending = localization_update_client_->async_send_request(
+      std::make_shared<std_srvs::srv::Empty::Request>());
+    recovery_update_future_ = pending.future.share();
+    event("localization_nomotion_requested", {{"request", localization_window_.request_count()},
+        {"healthy_sources", localization_window_.healthy_count()},
+        {"last_amcl_source_ns", amcl_ns_},
+        {"strictly_ready", strictly_ready}, {"strict_wait_reason", strict_failure},
+        {"scan_quality", {{"source_ns", quality_ns_}, {"support", map_quality_.support},
+            {"median_m", map_quality_.median_m}, {"p90_m", map_quality_.p90_m}}},
+        {"covariance_diagonal", {amcl_.pose.covariance[0], amcl_.pose.covariance[7],
+            amcl_.pose.covariance[35]}}});
+  }
+}
+
+void Controller::resume_localization_recovery(int64_t sim_ns)
+{
+  // The caller already checked the overall deadline, full readiness, source
+  // stability, cancellation acknowledgement and fresh stopped odometry.
+  std::string unhealthy;
+  if (!ready(unhealthy) || !cancellations_complete() || retiring_pid_ > 0 || !stopped()) {
+    reset_localization_stability();
+    return;
+  }
+  PoseSample current;
+  if (!current_pose(current)) {return;}
+  const auto kind = recovery_resume_kind(localization_resume_state_, localization_resume_action_);
+  if (kind == ResumeKind::Fail) {fail("localization_recovery_unknown_resume_state"); return;}
+  observation_fence_.resume(sim_ns);
+  localization_recovering_ = false;
+  localization_stopped_ready_ = false;
+  health_bad_ = false;
+  auto & record = localization_recovery_records_.back();
+  record["outcome"] = "recovered";
+  record["resumed_sim_ns"] = sim_ns;
+  record["resumed_wall_sec"] = elapsed(created_);
+  record["new_observation_source_cutoff_ns"] = observation_fence_.cutoff_ns();
+  record["healthy_sources"] = localization_window_.healthy_count();
+  record["first_healthy_source_ns"] = localization_window_.first_healthy_source_ns();
+  record["last_healthy_source_ns"] = localization_window_.last_healthy_source_ns();
+  record["healthy_source_floor_ns"] = localization_healthy_source_floor_ns_;
+  record["nomotion_requests"] = localization_window_.request_count();
+  record["resume_strict_readiness"] = {
+    {"verified", true}, {"scan_source_ns", quality_ns_}, {"support", map_quality_.support},
+    {"median_m", map_quality_.median_m}, {"p90_m", map_quality_.p90_m},
+    {"scan_age_sim_sec", (sim_ns - quality_ns_) * 1e-9},
+    {"amcl_source_ns", amcl_ns_}, {"amcl_covariance", amcl_.pose.covariance},
+    {"stopped_pose_source_ns", current.source_ns},
+    {"linear_speed", current.linear_speed}, {"angular_speed", current.angular_speed}};
+  event("localization_recovery_resumed", record);
+  switch (kind) {
+    case ResumeKind::Navigate: navigate(target_, returning_); break;
+    case ResumeKind::Turn:
+      state("turning");
+      launch_worker("spin", search_coverage::wrap_angle(target_.yaw - current.yaw));
+      break;
+    case ResumeKind::VerifyArrival: state("arrival_verification"); break;
+    case ResumeKind::Drain:
+      drain_start_ = sim_ns;
+      state("draining_delayed_observations");
+      break;
+    default: fail("localization_recovery_unknown_resume_state"); break;
+  }
 }
 
 void Controller::prune_scans(int64_t now_ns)
@@ -472,20 +736,26 @@ bool Controller::current_pose(PoseSample & pose) const
   }
 }
 
-bool Controller::ready(std::string & reason)
+bool Controller::ready(std::string & reason, bool permit_localization_wait)
 {
   const auto now = node_.now().nanoseconds();
   if (now <= 0 || first_sim_ <= 0 || now - first_sim_ < 1000000000LL) {
     reason = "progressing_sim_clock"; return false;
   }
   if (!have_map_) {reason = "map"; return false;}
-  if (!map_quality_.sufficient || quality_ns_ <= 0 || now - quality_ns_ > 2000000000LL ||
-    map_quality_.finite_hits == 0 ||
-    map_quality_.median_m > quality_median_limit_ || map_quality_.p90_m > quality_p90_limit_)
+  const auto scan = assess_scan_quality(
+    map_quality_.sufficient, map_quality_.support, quality_ns_, now,
+    map_quality_.median_m, map_quality_.p90_m, quality_median_limit_, quality_p90_limit_);
+  if (map_quality_.finite_hits == 0 || (scan.health != ScanHealth::Healthy &&
+    !(permit_localization_wait && scan.health == ScanHealth::Recoverable)))
   {
     reason = "scan_map_localization_consistency"; return false;
   }
-  if (!have_amcl_ || now - amcl_ns_ > 60000000000LL || amcl_ns_ > now + 100000000LL) {
+  const bool waiting_for_covariance = permit_localization_wait &&
+    last_amcl_health_ == AmclHealth::Recoverable;
+  if ((!have_amcl_ && !waiting_for_covariance) || now - amcl_ns_ > 60000000000LL ||
+    amcl_ns_ > now + 100000000LL)
+  {
     reason = "finite_fresh_amcl_and_covariance"; return false;
   }
   const auto health = sensors_();
@@ -498,6 +768,7 @@ bool Controller::ready(std::string & reason)
     }
   }
   if (odometry_.empty() ||
+    search_perception::stamp_ns(odometry_.back().header.stamp) > now + 100000000LL ||
     now - search_perception::stamp_ns(odometry_.back().header.stamp) > 500000000LL)
   {
     reason = "odometry"; return false;
@@ -547,14 +818,15 @@ void Controller::navigate(const search_coverage::Waypoint & target, bool home)
   returning_ = home;
   if (home) {home_action_succeeded_ = false;}
   configuring_ = true;
+  const auto generation = ++navigation_configuration_generation_;
   state(home ? "returning_home" : "traveling");
   if (original_parameters_.empty()) {
     auto get_request = std::make_shared<rcl_interfaces::srv::GetParameters::Request>();
     get_request->names = {"general_goal_checker.xy_goal_tolerance",
       "general_goal_checker.yaw_goal_tolerance"};
     get_parameter_client_->async_send_request(get_request,
-      [this](rclcpp::Client<rcl_interfaces::srv::GetParameters>::SharedFuture future) {
-        if (done_ || !configuring_) {return;}
+      [this, generation](rclcpp::Client<rcl_interfaces::srv::GetParameters>::SharedFuture future) {
+        if (done_ || !configuring_ || generation != navigation_configuration_generation_) {return;}
         const auto response = future.get();
         if (response->values.size() != 2 ||
         response->values[0].type != rcl_interfaces::msg::ParameterType::PARAMETER_DOUBLE ||
@@ -583,8 +855,8 @@ void Controller::navigate(const search_coverage::Waypoint & target, bool home)
   request->parameters.push_back(rclcpp::Parameter(
     "general_goal_checker.yaw_goal_tolerance", 0.10).to_parameter_msg());
   parameter_client_->async_send_request(request,
-    [this](rclcpp::Client<rcl_interfaces::srv::SetParameters>::SharedFuture future) {
-      if (done_ || !configuring_) {return;}
+    [this, generation](rclcpp::Client<rcl_interfaces::srv::SetParameters>::SharedFuture future) {
+      if (done_ || !configuring_ || generation != navigation_configuration_generation_) {return;}
       configuring_ = false;
       const auto response = future.get();
       if (response->results.size() != 2 ||
@@ -693,7 +965,7 @@ void Controller::begin_view()
 
 void Controller::processed_image(int64_t source_ns)
 {
-  if (!enabled_ || done_ || source_ns <= 0) {return;}
+  if (!enabled_ || !accepts_observation(source_ns)) {return;}
   const auto now = node_.now().nanoseconds();
   latency_.push_back({{"source_ns", source_ns}, {"arrival_ns", now},
       {"age_sim_sec", (now - source_ns) * 1e-9}, {"state", state_}});
@@ -733,21 +1005,42 @@ void Controller::tick()
     fail("simulation_clock_rewind"); return;
   }
   last_sim_ = sim;
-  if (elapsed(localization_request_wall_) > 10.0 &&
+  if (nominal_update_future_.valid() &&
+    nominal_update_future_.wait_for(std::chrono::seconds(0)) == std::future_status::ready)
+  {
+    (void)nominal_update_future_.get();
+    nominal_update_future_ = {};
+  }
+  if (!localization_recovering_ && !nominal_update_future_.valid() &&
+    elapsed(localization_request_wall_) > 10.0 &&
     localization_update_client_->service_is_ready())
   {
     // A stationary AMCL need not republish its pose without an update.
     // This requests ordinary scan/map localization; it supplies no pose.
     localization_request_wall_ = Steady::now();
-    (void)localization_update_client_->async_send_request(
+    auto pending = localization_update_client_->async_send_request(
       std::make_shared<std_srvs::srv::Empty::Request>());
+    nominal_update_future_ = pending.future.share();
   }
   if (home_recorded_ && elapsed(clock_wall_) > clock_timeout_) {
     fail("simulation_clock_stalled"); return;
   }
   process_scans(sim);
+  if (localization_recovering_) {
+    localization_recovery_tick(sim);
+    return;
+  }
   std::string not_ready;
   if (!ready(not_ready)) {
+    if (home_recorded_ && !done_ && not_ready == "scan_map_localization_consistency") {
+      const auto scan = assess_scan_quality(
+        map_quality_.sufficient, map_quality_.support, quality_ns_, sim,
+        map_quality_.median_m, map_quality_.p90_m, quality_median_limit_, quality_p90_limit_);
+      if (scan.health == ScanHealth::Recoverable) {
+        begin_localization_recovery(quality_ns_, "scan_map_residual_" + scan.reason);
+        return;
+      }
+    }
     if (elapsed(waiting_log_wall_) > 5.0) {
       waiting_log_wall_ = Steady::now();
       event("readiness_wait", {{"reason", not_ready}});
@@ -772,6 +1065,7 @@ void Controller::tick()
     home_ = {current.x, current.y, current.yaw, return_xy_};
     home_recorded_ = true;
     mission_sim_ = sim;
+    observation_fence_.start(sim);
     event("home_recorded", {{"home", pose_json(home_)}, {"pose_source_ns", current.source_ns},
         {"amcl", {
             {"x", amcl_.pose.pose.position.x}, {"y", amcl_.pose.pose.position.y},
@@ -865,6 +1159,7 @@ void Controller::tick()
       ++views_completed_;
       event("view_completed", proof);
       attempts_ = 0;
+      localization_recoveries_for_work_ = 0;
       if (++heading_ < search_coverage::kScanOffsetsRad.size()) {
         target_.yaw = search_coverage::wrap_angle(
           route_[waypoint_].yaw + search_coverage::kScanOffsetsRad[heading_]);
@@ -895,6 +1190,7 @@ void Controller::tick()
 
 void Controller::stop_actions()
 {
+  ++navigation_configuration_generation_;
   configuring_ = false;
   if (rclcpp::ok()) {
     if (navigate_client_ && navigate_client_->action_server_is_ready()) {
@@ -934,8 +1230,10 @@ bool Controller::cancellations_complete() const
 
 bool Controller::stopped() const
 {
+  const auto now = node_.now().nanoseconds();
   return !odometry_.empty() &&
-         node_.now().nanoseconds() - search_perception::stamp_ns(
+         search_perception::stamp_ns(odometry_.back().header.stamp) <= now &&
+         now - search_perception::stamp_ns(
     odometry_.back().header.stamp) <= 500000000LL &&
          std::hypot(odometry_.back().twist.twist.linear.x,
       odometry_.back().twist.twist.linear.y) <= 0.02 &&
@@ -982,9 +1280,16 @@ void Controller::cleanup_tick()
 
 void Controller::epoch_invalidated(const std::string & reason)
 {
-  if (!enabled_ || done_ || !home_recorded_) {return;}
+  if (!enabled_ || !home_recorded_ || result_written_) {return;}
   home_epoch_valid_ = false;
   event("epoch_invalidated", {{"reason", reason}, {"quarantined_people", people_()}});
+  if (done_) {
+    if (final_status_ == "completed") {
+      final_status_ = "failed";
+      final_reason_ = "epoch_invalidated_" + reason;
+    }
+    return;
+  }
   fail("epoch_invalidated_" + reason);
 }
 
@@ -1029,6 +1334,19 @@ void Controller::cancel(const std::string & reason)
 
 void Controller::finalize(const std::string & status, const std::string & reason)
 {
+  observation_fence_.pause();
+  if (localization_recovering_) {
+    auto & record = localization_recovery_records_.back();
+    record["outcome"] = status;
+    record["reason"] = reason;
+    record["ended_sim_ns"] = node_.now().nanoseconds();
+    record["ended_wall_sec"] = elapsed(created_);
+    record["healthy_sources"] = localization_window_.healthy_count();
+    record["nomotion_requests"] = localization_window_.request_count();
+    event("localization_recovery_ended", record);
+    localization_recovering_ = false;
+    localization_stopped_ready_ = false;
+  }
   done_ = true;
   done_wall_ = Steady::now();
   final_status_ = status;
@@ -1064,6 +1382,12 @@ void Controller::write_result(const std::string & status, const std::string & re
     {"localization_quality", {{"source_ns", quality_ns_}, {"support", map_quality_.support},
         {"median_m", map_quality_.median_m}, {"p90_m", map_quality_.p90_m},
         {"max_median_m", quality_median_limit_}, {"max_p90_m", quality_p90_limit_}}},
+    {"localization_recovery", {{"count", localization_recoveries_total_},
+        {"records", localization_recovery_records_},
+        {"observation_cutoff_source_ns", observation_fence_.cutoff_ns()},
+        {"observations_paused", observation_fence_.paused()},
+        {"strict_max_xy_variance", covariance_xy_},
+        {"strict_max_yaw_variance", covariance_yaw_}}},
     {"scan_processing", {{"received", scans_received_}, {"processed", scans_processed_},
         {"pending", pending_scans_.size()}, {"pending_peak", scan_pending_peak_},
         {"maximum_pending", kMaximumPendingScans}, {"history_sim_sec", 2.0},

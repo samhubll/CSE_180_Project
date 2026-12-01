@@ -240,3 +240,39 @@ search never started and no motion was observed. It is not a B3 PASS. The
 Gazebo GUI was minimized during background checks to reduce software-rendering
 load; it must be restored for the actual motion/marker observation. RViz stays
 open. No full mission, report or archive acceptance follows from these records.
+
+## Successful recovery smoke and first full run
+
+After the retained 0/16 covariance failure and 5/16 fresh-residual failure,
+bounded localization recovery was implemented without changing the strict
+0.25/0.12 covariance or 0.20/0.50 m residual limits. Recovery cancels/stops,
+fences uncertain-time images, requests ordinary no-motion scan updates, and
+resumes the same target only after three healthy source updates spanning at
+least one simulated second. Attempts, requests and wall time remain bounded;
+home and valid prior tracks remain in their localization epoch.
+
+Source identity `b02204d12bfae71e4f7d83f0a2a7b171666c04ed9bb669c80c9d586507a80ec6`
+built successfully. Fresh scoped results were 125 reported search checks with
+zero failures/errors/skips and three detector checks with zero failures/errors
+and one existing skip; the pure mission suite contains 37 tests.
+
+The real two-stop smoke completed **16/16 views**, including the second stop's
+0.05 m gate, and returned to its actual recorded home with **0.048699 m xy /
+0.079117 rad yaw error**. Motion was stopped and cancellation acknowledgements,
+worker reaping and original Nav2 parameter restoration were verified. Actual
+duration was **182.351381 wall / 160.812 simulated seconds**. Its three stopped
+recoveries took 3.247, 3.400 and 4.703 wall seconds: two scan-residual triggers
+and one covariance trigger, including recovery during home return.
+
+An independent offline replay checked all 60 distinct credited image poses,
+unique stamps, per-view xy/yaw/velocity gates and source-time dwell (minimum
+2.002 simulated seconds). The numerical summary and raw result hash are in
+`docs/data/smoke-recovery-20261201.json`; raw evidence remains under
+`/tmp/cse180-validation/20261201-recovery-02/`. This southern-aisle subset had
+no confirmed people and is not default-world accuracy or full-route acceptance.
+
+At 19:32 UTC the first full 72-stop / 576-view run started under
+`/tmp/cse180-validation/20261201-default-01/`. Its independent native fixture
+check found only the original validation people. All 72 read-only Nav2 planning
+legs passed with zero planned endpoint error; that is planning evidence only.
+Full execution, scoring, actual coverage and home return remain pending.
