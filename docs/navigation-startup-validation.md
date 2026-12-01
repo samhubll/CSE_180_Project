@@ -171,3 +171,12 @@ allowance, action wall deadlines, mission arrival/view gates and final home
 tolerances remain unchanged. Policy regression checks were added; the new
 build and relevant live smoke/full-route validation are **pending** in this
 record. The earlier `b349...` measurements do not validate this new policy.
+
+The prescribed build then passed at source `8383200e945f8b91af69c5afe04b0f788a6ae6bbad789c0cc851a20afced5e89`. Fresh scoped checks
+reported **130 search tests**, zero errors/failures/skips, and **three detector
+tests**, zero errors/failures with one existing skip. The three new C++ checks
+cover inner tolerances, the observed drift/progress scale and malformed inputs.
+The independent history collector also built with supplementary full source-time
+base/optical transforms; its acceptance rules are unchanged. Actual smoke and
+full-route results for this source remain pending. See
+[navigation-inner-goal-build-20261201.json](data/navigation-inner-goal-build-20261201.json).

@@ -30,6 +30,21 @@ double angle_error(double actual, double intended)
   return std::abs(std::remainder(actual - intended, tau));
 }
 
+NavigationGoalPolicy navigation_goal_policy(
+  double position_tolerance_m, double yaw_tolerance_rad)
+{
+  if (!std::isfinite(position_tolerance_m) || position_tolerance_m <= 0 ||
+    !std::isfinite(yaw_tolerance_rad) || yaw_tolerance_rad <= 0)
+  {
+    throw std::invalid_argument("Navigation goal tolerances must be finite and positive");
+  }
+  const double xy = std::min(0.10, position_tolerance_m * 0.4);
+  if (xy <= 0) {
+    throw std::invalid_argument("Navigation XY tolerance underflowed");
+  }
+  return {xy, yaw_tolerance_rad, std::min(0.10, xy), false};
+}
+
 ViewEvidence::ViewEvidence(const ViewPolicy & policy)
 : policy_(policy)
 {

@@ -47,6 +47,20 @@ struct ViewPolicy
 bool finite_pose(const PoseSample & pose);
 double angle_error(double actual, double intended);
 
+struct NavigationGoalPolicy
+{
+  double xy_tolerance_m;
+  double yaw_tolerance_rad;
+  double progress_radius_m;
+  bool stateful;
+};
+
+// Inner Nav2 tolerances reserve space inside the unchanged mission pose gate.
+// Recheck XY while aligning yaw; centimeter corrections must also count as
+// progress without extending the controller's existing progress deadline.
+NavigationGoalPolicy navigation_goal_policy(
+  double position_tolerance_m, double yaw_tolerance_rad);
+
 // The caller supplies map<-base and odometry AT the source timestamp for
 // observe(). No transform lookup or arrival-pose substitution occurs here.
 // Empty detection arrays deliberately use the same processed-image path.

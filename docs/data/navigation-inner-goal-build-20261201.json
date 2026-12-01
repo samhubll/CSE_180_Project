@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "source_identity": "8383200e945f8b91af69c5afe04b0f788a6ae6bbad789c0cc851a20afced5e89",
+  "observed_at_utc": "2026-12-01T22:37:33Z",
+  "scope": "actual prescribed build and scoped package checks; live smoke and full mission not yet verified",
+  "build": {
+    "command": "bash scripts/project.sh build",
+    "exit_code": 0
+  },
+  "search_checks": {
+    "tests": 130,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "detector_checks": {
+    "tests": 3,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 1,
+    "note": "Existing skip retained"
+  },
+  "navigation_policy": {
+    "xy_inner_tolerance_m": "min(0.10, 0.4 * mission gate)",
+    "goal_checker_stateful": false,
+    "progress_radius_m": "inner xy tolerance",
+    "progress_time_allowance_changed": false,
+    "mission_pose_gates_changed": false,
+    "original_parameters_restored": [
+      "general_goal_checker.xy_goal_tolerance",
+      "general_goal_checker.yaw_goal_tolerance",
+      "general_goal_checker.stateful",
+      "progress_checker.required_movement_radius"
+    ]
+  },
+  "raw_evidence": [
+    {
+      "path": "/tmp/cse180-validation/20261201-recovery-11/build.log",
+      "sha256": "02a6ef63667539cae5ede6a1c779a0825f41b49fb895b61fdca1e310034e17eb"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261201-recovery-11/package-tests.log",
+      "sha256": "b43f7636069150871ac80c680fb03b3fa8d1b5c40dccbe2542e56c91de91dff6"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261201-recovery-11/search-tests.log",
+      "sha256": "8b7ef78820be8f8c4f41e8dc72078b886567847e0dfcb4ed69cbadee242eede8"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261201-recovery-11/detector-tests.log",
+      "sha256": "4ccd88de7b5eefbc8d7250d6f3e74c0956d34f9678406007c8025ea01835cbc3"
+    }
+  ],
+  "live_validation_status": "PENDING; two-stop smoke started, required full route not yet run"
+}

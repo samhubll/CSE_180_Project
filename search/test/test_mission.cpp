@@ -87,6 +87,59 @@ std::array<double, 36> covariance(double x, double y, double yaw)
 }
 }  // namespace
 
+TEST(MissionNavigation, InnerGoalsReserveRoomWithinOrdinaryTightAndPocketGates)
+{
+  for (const auto & sample : {std::array<double, 2>{0.25, 0.10}, {0.05, 0.020},
+      {0.03, 0.012}})
+  {
+    const auto policy = sm::navigation_goal_policy(sample[0], 0.10);
+    EXPECT_NEAR(policy.xy_tolerance_m, sample[1], 1e-12);
+    EXPECT_NEAR(policy.progress_radius_m, sample[1], 1e-12);
+    EXPECT_LT(policy.xy_tolerance_m, sample[0]);
+    EXPECT_DOUBLE_EQ(policy.yaw_tolerance_rad, 0.10);
+    EXPECT_FALSE(policy.stateful);
+  }
+  const auto home = sm::navigation_goal_policy(0.25, 0.05);
+  EXPECT_DOUBLE_EQ(home.yaw_tolerance_rad, 0.05);
+  EXPECT_NEAR(home.xy_tolerance_m, 0.10, 1e-12);
+}
+
+TEST(MissionNavigation, ObservedLateXYDriftNoLongerStartsAtTheInnerGoalBoundary)
+{
+  const auto policy = sm::navigation_goal_policy(0.05, 0.10);
+  // Smoke10's successful corrective arrival later crossed the mission gate.
+  // This replays its radial increase, not a bound on future localization error.
+  const double arrival_error = 0.03431188918699901;
+  const double later_error = 0.05006503074488753;
+  const double observed_radial_increase = later_error - arrival_error;
+  EXPECT_GT(arrival_error, policy.xy_tolerance_m);
+  EXPECT_GT(later_error, 0.05);
+  EXPECT_LT(policy.xy_tolerance_m + observed_radial_increase, 0.05);
+  // A representative approach from the observed first correction trigger to
+  // the new inner goal makes measurable progress, unlike the old 0.5 m radius.
+  const double correction_distance = 0.0509514785742479 - policy.xy_tolerance_m;
+  EXPECT_GT(correction_distance, policy.progress_radius_m);
+  EXPECT_LT(correction_distance, 0.5);
+}
+
+TEST(MissionNavigation, RejectsInvalidInputsAndPreservesTheRequestedYawTolerance)
+{
+  const double nan = std::numeric_limits<double>::quiet_NaN();
+  const double inf = std::numeric_limits<double>::infinity();
+  for (double value : {0.0, -0.01, nan, inf, -inf}) {
+    EXPECT_THROW(sm::navigation_goal_policy(value, 0.10), std::invalid_argument);
+    EXPECT_THROW(sm::navigation_goal_policy(0.05, value), std::invalid_argument);
+  }
+  EXPECT_THROW(sm::navigation_goal_policy(
+      std::numeric_limits<double>::denorm_min(), 0.10), std::invalid_argument);
+  const auto small = sm::navigation_goal_policy(0.01, 0.001);
+  EXPECT_GT(small.xy_tolerance_m, 0);
+  EXPECT_DOUBLE_EQ(small.yaw_tolerance_rad, 0.001);
+  const auto capped = sm::navigation_goal_policy(std::numeric_limits<double>::max(), 0.10);
+  EXPECT_DOUBLE_EQ(capped.xy_tolerance_m, 0.10);
+  EXPECT_DOUBLE_EQ(capped.progress_radius_m, 0.10);
+}
+
 TEST(MissionAmcl, PreservesReadinessLimitsAndNumericalCovarianceTolerance)
 {
   EXPECT_EQ(sm::assess_amcl(true, covariance(0.25, 0.25, 0.12)).health,

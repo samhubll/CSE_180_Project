@@ -433,3 +433,10 @@ the earlier `b349...` run**. Its source reasoning and pending live checks are
 in [navigation-startup-validation.md](navigation-startup-validation.md).
 The complete mission/scenarios/faults, final PDF/ZIP and full acceptance remain
 unverified; no roadmap acceptance was added here.
+
+The inner-goal correction built successfully with the prescribed command at
+source `8383200e945f8b91af69c5afe04b0f788a6ae6bbad789c0cc851a20afced5e89`. Fresh package checks were 130 search tests with zero
+errors/failures/skips and three detector tests with zero errors/failures plus
+one existing skip. A fresh actual two-stop smoke has started; its scan/home
+result and the required full route remain unverified. Build evidence is in
+[data/navigation-inner-goal-build-20261201.json](data/navigation-inner-goal-build-20261201.json).

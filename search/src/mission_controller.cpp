@@ -220,6 +220,10 @@ Controller::Controller(
       {"view_pose_loss_persistence_wall_sec", 1.0},
       {"view_pose_correction_uses_shared_retry_budget", true},
       {"action_acceptance_wall_timeout_sec", 15.0},
+      {"nav2_goal_stateful", false},
+      {"nav2_xy_tolerance_fraction", 0.4},
+      {"nav2_xy_tolerance_cap_m", 0.10},
+      {"nav2_progress_radius_matches_inner_xy", true},
       {"home_nav2_yaw_tolerance_rad", std::min(0.10, return_yaw_ * 0.5)},
       {"max_amcl_yaw_variance", covariance_yaw_}, {"settle_sim_sec", 0.5},
       {"dwell_sim_sec", 2.0}, {"required_distinct_images", 2},
@@ -833,44 +837,63 @@ void Controller::navigate(const search_coverage::Waypoint & target, bool home)
   if (original_parameters_.empty()) {
     auto get_request = std::make_shared<rcl_interfaces::srv::GetParameters::Request>();
     get_request->names = {"general_goal_checker.xy_goal_tolerance",
-      "general_goal_checker.yaw_goal_tolerance"};
+      "general_goal_checker.yaw_goal_tolerance", "general_goal_checker.stateful",
+      "progress_checker.required_movement_radius"};
     get_parameter_client_->async_send_request(get_request,
       [this, generation](rclcpp::Client<rcl_interfaces::srv::GetParameters>::SharedFuture future) {
         if (done_ || !configuring_ || generation != navigation_configuration_generation_) {return;}
         const auto response = future.get();
-        if (response->values.size() != 2 ||
+        if (response->values.size() != 4 ||
         response->values[0].type != rcl_interfaces::msg::ParameterType::PARAMETER_DOUBLE ||
-        response->values[1].type != rcl_interfaces::msg::ParameterType::PARAMETER_DOUBLE)
+        response->values[1].type != rcl_interfaces::msg::ParameterType::PARAMETER_DOUBLE ||
+        response->values[2].type != rcl_interfaces::msg::ParameterType::PARAMETER_BOOL ||
+        response->values[3].type != rcl_interfaces::msg::ParameterType::PARAMETER_DOUBLE)
         {
           fail("cannot_snapshot_nav2_goal_tolerances"); return;
         }
+        const std::array<std::string, 4> names = {"general_goal_checker.xy_goal_tolerance",
+          "general_goal_checker.yaw_goal_tolerance", "general_goal_checker.stateful",
+          "progress_checker.required_movement_radius"};
         for (std::size_t i = 0; i < response->values.size(); ++i) {
           rcl_interfaces::msg::Parameter parameter;
-          parameter.name = i == 0 ? "general_goal_checker.xy_goal_tolerance" :
-          "general_goal_checker.yaw_goal_tolerance";
+          parameter.name = names[i];
           parameter.value = response->values[i];
           original_parameters_.push_back(parameter);
         }
         event("nav2_parameters_snapshotted", {
           {"xy_tolerance", response->values[0].double_value},
-          {"yaw_tolerance", response->values[1].double_value}});
+          {"yaw_tolerance", response->values[1].double_value},
+          {"stateful", response->values[2].bool_value},
+          {"progress_radius_m", response->values[3].double_value}});
         navigate(target_, returning_);
       });
     return;
   }
+  const auto policy = navigation_goal_policy(target.position_tolerance_m,
+    returning_ ? std::min(0.10, return_yaw_ * 0.5) : 0.10);
   auto request = std::make_shared<rcl_interfaces::srv::SetParameters::Request>();
   request->parameters.push_back(rclcpp::Parameter(
-    "general_goal_checker.xy_goal_tolerance", std::min(0.15, target.position_tolerance_m * 0.7)).
+    "general_goal_checker.xy_goal_tolerance", policy.xy_tolerance_m).
     to_parameter_msg());
   request->parameters.push_back(rclcpp::Parameter(
-    "general_goal_checker.yaw_goal_tolerance",
-    returning_ ? std::min(0.10, return_yaw_ * 0.5) : 0.10).to_parameter_msg());
+    "general_goal_checker.yaw_goal_tolerance", policy.yaw_tolerance_rad).to_parameter_msg());
+  // Stateful SimpleGoalChecker latches xy before its final turn. Keep checking
+  // both coordinates at completion and leave margin for stationary AMCL updates.
+  request->parameters.push_back(rclcpp::Parameter(
+    "general_goal_checker.stateful", policy.stateful).to_parameter_msg());
+  // The course's 0.5 m progress radius cannot recognize centimetre corrections.
+  // Retain its time allowance and the independent action wall-time deadline.
+  request->parameters.push_back(rclcpp::Parameter(
+    "progress_checker.required_movement_radius", policy.progress_radius_m).to_parameter_msg());
+  event("nav2_goal_policy", {{"xy_tolerance_m", policy.xy_tolerance_m},
+      {"yaw_tolerance_rad", policy.yaw_tolerance_rad}, {"stateful", policy.stateful},
+      {"progress_radius_m", policy.progress_radius_m}, {"target", pose_json(target)}});
   parameter_client_->async_send_request(request,
     [this, generation](rclcpp::Client<rcl_interfaces::srv::SetParameters>::SharedFuture future) {
       if (done_ || !configuring_ || generation != navigation_configuration_generation_) {return;}
       configuring_ = false;
       const auto response = future.get();
-      if (response->results.size() != 2 ||
+      if (response->results.size() != 4 ||
       !std::all_of(response->results.begin(), response->results.end(),
       [](const auto & r) {return r.successful;}))
       {
