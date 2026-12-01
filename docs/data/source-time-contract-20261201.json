@@ -1,0 +1,435 @@
+{
+  "a4_contract_pass": true,
+  "a4_metrics": {
+    "amcl_verified": true,
+    "camera_contract": true,
+    "clock_progression": true,
+    "map_verified": true,
+    "simulated_time": true,
+    "tf_chain": true
+  },
+  "amcl_publishers": [
+    {
+      "message_type": "geometry_msgs/msg/PoseWithCovarianceStamped",
+      "node": "//amcl",
+      "qos_depth": 0,
+      "qos_durability": 1,
+      "qos_durability_name": "TRANSIENT_LOCAL",
+      "qos_history": 3,
+      "qos_reliability": 1,
+      "qos_reliability_name": "RELIABLE"
+    }
+  ],
+  "arrival_age_sim_sec": {
+    "count": 142,
+    "maximum": 0.36000000000000004,
+    "median": 0.29100000000000004,
+    "minimum": 0.228,
+    "p95": 0.321
+  },
+  "b3_metrics": {
+    "bounded_history": true,
+    "image_time_tf": true,
+    "max_latency_sim_sec": 0.36000000000000004,
+    "no_fake_points": true,
+    "perception_during_motion": true,
+    "preserved_headers": true,
+    "processed_images": 142,
+    "processing_rate_sim_hz": 2.0
+  },
+  "b3_motion_source_contract_pass": true,
+  "box_header_mismatches": 0,
+  "calibration": {
+    "d": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "frame": "oakd_rgb_camera_optical_frame",
+    "k": [
+      221.76500407999384,
+      0.0,
+      160.0,
+      0.0,
+      221.76500407999382,
+      120.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "p": [
+      221.76500407999384,
+      0.0,
+      160.0,
+      0.0,
+      0.0,
+      221.76500407999382,
+      120.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    "r": [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "samples": 729,
+    "stamp_ns": 36958200000000,
+    "valid": true
+  },
+  "clock_progressions": 8308,
+  "clock_rewinds": 0,
+  "collection_completed": true,
+  "collection_wall_sec": 90.009205401,
+  "collector_source_sha256": "e1a7f143b0daf625f1207488c9c602ce6da72bef54120af39db48eb6f9835c23",
+  "configured_amcl_topic": "/amcl_pose",
+  "copied_baseline_source_sha256": "32aca8dc4af13489d3cfbe938a1db08eefb9b5e78dc06600aeb9e5fc9bcc9cb3",
+  "deleteall_snapshots": 19,
+  "depth": {
+    "bigendian": 0,
+    "encoding": "32FC1",
+    "frame": "oakd_rgb_camera_optical_frame",
+    "height": 240,
+    "step": 1280,
+    "width": 320
+  },
+  "depth_delta_sec": {
+    "count": 142,
+    "maximum": 0.0,
+    "median": 0.0,
+    "minimum": 0.0,
+    "p95": 0.0
+  },
+  "detection_depth_matches": 142,
+  "detection_rgb_header_matches": 142,
+  "dropped_source_decisions": 2,
+  "duplicate_or_reordered_arrays": 0,
+  "empty_processed_arrays": 142,
+  "final_amcl_graph": {
+    "/amcl": [
+
+    ],
+    "/amcl_pose": [
+      "geometry_msgs/msg/PoseWithCovarianceStamped"
+    ]
+  },
+  "first_clock_ns": 36885612000000,
+  "initial_amcl_graph": {
+    "/amcl": [
+
+    ],
+    "/amcl_pose": [
+      "geometry_msgs/msg/PoseWithCovarianceStamped"
+    ]
+  },
+  "interrupted": false,
+  "interruption_signal": 0,
+  "invalid_inputs": {
+    "calibration": 0,
+    "depth": 0,
+    "odometry": 0,
+    "rgb": 0
+  },
+  "invalid_markers": 0,
+  "last_clock_ns": 36958224000000,
+  "limits": {
+    "array_retry_wall_sec": 2,
+    "final_drain_wall_sec": 1,
+    "header_history_sim_sec": 12,
+    "header_samples_per_stream": 1600,
+    "marker_ids": 1024,
+    "odometry_samples": 1600,
+    "pending_arrays": 128,
+    "recorded_array_samples": 20000,
+    "rejection_records": 20000,
+    "tf_cache_sim_sec": 12
+  },
+  "malformed_arrays": 0,
+  "map": {
+    "frame": "map",
+    "height": 1674,
+    "origin": [
+      -15.1,
+      -25.0
+    ],
+    "resolution_m": 0.029999999329447746,
+    "valid": true,
+    "width": 1006
+  },
+  "marker_arrays": 19,
+  "marker_ids": [
+
+  ],
+  "node_parameters": {
+    "/navigator": {
+      "request_sent": true,
+      "values": {
+        "use_sim_time": true
+      }
+    },
+    "/person_detector": {
+      "request_sent": true,
+      "values": {
+        "confidence_threshold": 0.5,
+        "cpu_threads": 1,
+        "inference_size": 640,
+        "max_rate_hz": 2.0,
+        "use_sim_time": true
+      }
+    },
+    "/search": {
+      "request_sent": true,
+      "values": {
+        "depth_tolerance_sec": 0.02,
+        "max_detection_age_sec": 5.0,
+        "min_confidence": 0.5,
+        "use_sim_time": true
+      }
+    }
+  },
+  "pass": true,
+  "perception_header_sha256": "7058ddb780c9cca8ba620fec2a1e5264e6c9c7ef23ff7cd7b5595013b5a5e701",
+  "perception_source_sha256": "a9f1c2bc4977bdf6c95c587f7260efa0723dfe7e7d11ce43556409af3f28a28a",
+  "phase_measurements": {
+    "motion": {
+      "arrival_age_sim_sec": {
+        "count": 54,
+        "maximum": 0.36000000000000004,
+        "median": 0.29400000000000004,
+        "minimum": 0.231,
+        "p95": 0.333
+      },
+      "exposure_sim_sec": 27.94200000000078,
+      "exposure_wall_sec": 36.75054904899998,
+      "processed": {
+        "count": 54,
+        "first_source_ns": 36886401000000,
+        "last_source_ns": 36951402000000,
+        "source_span_sim_hz": 0.8153720711989046,
+        "wall_hz": 0.593281102111946
+      },
+      "processed_per_exposure_sim_sec": 1.932574618853285,
+      "processed_per_exposure_wall_sec": 1.4693658026170195
+    },
+    "stationary": {
+      "arrival_age_sim_sec": {
+        "count": 88,
+        "maximum": 0.34800000000000003,
+        "median": 0.29100000000000004,
+        "minimum": 0.228,
+        "p95": 0.318
+      },
+      "exposure_sim_sec": 43.58100000000136,
+      "exposure_wall_sec": 50.35281226400005,
+      "processed": {
+        "count": 88,
+        "first_source_ns": 36906900000000,
+        "last_source_ns": 36956901000000,
+        "source_span_sim_hz": 1.739965200695986,
+        "wall_hz": 0.9668284627009489
+      },
+      "processed_per_exposure_sim_sec": 2.0192285629057904,
+      "processed_per_exposure_wall_sec": 1.747668025742347
+    }
+  },
+  "planned_collection_wall_sec": 90.0,
+  "rejection_records_complete": true,
+  "rejections": {
+  },
+  "rgb": {
+    "bigendian": 0,
+    "encoding": "rgb8",
+    "frame": "oakd_rgb_camera_optical_frame",
+    "height": 240,
+    "step": 960,
+    "width": 320
+  },
+  "streams": {
+    "depth": {
+      "count": 734,
+      "first_source_ns": 36884700000000,
+      "last_source_ns": 36958101000000,
+      "source_span_sim_hz": 9.986239969482705,
+      "wall_hz": 8.064228313892006
+    },
+    "odometry": {
+      "count": 2022,
+      "first_source_ns": 36885456000000,
+      "last_source_ns": 36958212000000,
+      "source_span_sim_hz": 27.77777777777778,
+      "wall_hz": 22.21508126796953
+    },
+    "processed": {
+      "count": 142,
+      "first_source_ns": 36886401000000,
+      "last_source_ns": 36956901000000,
+      "source_span_sim_hz": 2.0,
+      "wall_hz": 1.5601095648128949
+    },
+    "rgb": {
+      "count": 737,
+      "first_source_ns": 36884502000000,
+      "last_source_ns": 36958101000000,
+      "source_span_sim_hz": 10.000135871411297,
+      "wall_hz": 8.097188375120448
+    }
+  },
+  "tf_chain": {
+    "base_link_from_oakd_rgb_camera_optical_frame": {
+      "available": true,
+      "finite": true,
+      "rotation_xyzw": [
+        -0.5,
+        0.4999999999999999,
+        -0.5,
+        0.5000000000000001
+      ],
+      "stamp_ns": 0,
+      "translation": [
+        -0.05960000000000001,
+        0.0,
+        0.24353
+      ]
+    },
+    "map_from_odom": {
+      "available": true,
+      "finite": true,
+      "rotation_xyzw": [
+        0.0,
+        0.0,
+        -0.6201530117816906,
+        0.7844808741952212
+      ],
+      "stamp_ns": 36959101000000,
+      "translation": [
+        -0.794400585710068,
+        -10.935268272945082,
+        0.0
+      ]
+    },
+    "odom_from_base_link": {
+      "available": true,
+      "finite": true,
+      "rotation_xyzw": [
+        0.0,
+        0.0,
+        -0.06299769489133632,
+        0.9980136724706622
+      ],
+      "stamp_ns": 36958212000000,
+      "translation": [
+        5.2662441664197654,
+        0.33539052662015234,
+        0.0
+      ]
+    }
+  },
+  "thresholds_consistent": true,
+  "timestamp_tf_success": 142,
+  "use_sim_time": true,
+  "wall_duration_sec": 91.019248393,
+  "warmup_sim_sec": 0.5,
+  "warmup_source_cutoff_ns": 36886112000000,
+  "warmup_sources_before_history": 2,
+  "schema_version": 1,
+  "kind": "observed_source_time_transport_contract",
+  "scenario_id": "smoke-two-stop-motion",
+  "source_context_identity": "b349b1e1c8e814e0d0e31cbf1564e64a222473eaea982542f4411a833f6d69ba",
+  "source_identity_note": "Caller-supplied production context; the independent collector has its own collector_source_sha256.",
+  "tool": "environment_history_probe",
+  "processed_record_count": 142,
+  "warmup_exclusions": [
+    {
+      "disposition": "warmup_excluded",
+      "image_time_tf_at_decision": {
+        "attempted": true,
+        "available": false,
+        "reason": "\"map\" passed to lookupTransform argument target_frame does not exist. "
+      },
+      "reason": "warmup_source_before_cutoff",
+      "source_ns": 36885402000000
+    },
+    {
+      "disposition": "warmup_excluded",
+      "image_time_tf_at_decision": {
+        "attempted": true,
+        "available": false,
+        "reason": "\"map\" passed to lookupTransform argument target_frame does not exist. "
+      },
+      "reason": "warmup_source_before_cutoff",
+      "source_ns": 36885900000000
+    }
+  ],
+  "eligible_source_records_all_matched": true,
+  "hypothetical_latest_comparison": {
+    "image_latest_yaw_difference_rad": {
+      "count": 142,
+      "maximum": 0.2856614998181768,
+      "median": 3.377762030657566e-05,
+      "minimum": 0.0,
+      "p95": 0.23732549984411833
+    },
+    "hypothetical_3m_ray_displacement_m": {
+      "count": 142,
+      "maximum": 0.837106037722462,
+      "median": 0.00020208218213340191,
+      "minimum": 0.0,
+      "p95": 0.726813136844687
+    },
+    "is_person_localization_accuracy": false
+  },
+  "raw_evidence": [
+    {
+      "path": "/tmp/cse180-validation/20261201-recovery-10/smoke/environment.json",
+      "sha256": "09ee56eebb1639f16bdd80d23080d39d6a47998da20247cdd3c0ac53642a2b8e",
+      "preserved_repository_path": "setup-logs/final/20261201-recovery-10/smoke/environment.json"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261201-recovery-10/smoke/environment.log",
+      "sha256": "09ee56eebb1639f16bdd80d23080d39d6a47998da20247cdd3c0ac53642a2b8e",
+      "preserved_repository_path": "setup-logs/final/20261201-recovery-10/smoke/environment.log"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261201-recovery-10/smoke/result.json.detector-profile.json",
+      "sha256": "5313cd274bfdbd545845be494f2a6f9c7a8a9a11a762b2b10f81c46d59f29754",
+      "preserved_repository_path": "setup-logs/final/20261201-recovery-10/smoke/result.json.detector-profile.json"
+    }
+  ],
+  "detector_profile": {
+    "parameters": {
+      "confidence_threshold": 0.5,
+      "cpu_threads": 1,
+      "detections_topic": "/people/detections",
+      "device": "cpu",
+      "image_topic": "/rgbd_camera/image",
+      "inference_size": 640,
+      "log_performance": true,
+      "max_rate_hz": 2.0,
+      "model_path": "/opt/cse180-models/yolov8n.pt",
+      "start_type_description_service": true,
+      "use_sim_time": true
+    },
+    "model_path": "/opt/cse180-models/yolov8n.pt",
+    "weights_sha256": "f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36",
+    "verified": true
+  },
+  "limitations": [
+    "The independent collector PASS is scoped to this 90-second window and b349 production context; its own source hash is recorded separately.",
+    "Both excluded arrays were explicitly before the predeclared 0.5-simulated-second collector warmup source floor; their unavailable TF/history details remain in raw JSON.",
+    "All 142 eligible processed arrays were empty; this does not verify positive person localization, positive-box header preservation, confirmation, stable nonempty markers or accuracy.",
+    "No mission success or home return follows from the collector transport PASS.",
+    "Changed mission behavior/source identities require fresh relevant live validation; these records remain historical evidence."
+  ],
+  "preserved_raw_mirror": "setup-logs/final/20261201-recovery-10"
+}

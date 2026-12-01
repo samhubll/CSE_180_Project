@@ -87,5 +87,87 @@ The next implementation gives worker action endpoints a three-second startup
 discovery interval, records `awaiting_goal_response` before MRTP's send wait,
 and separately bounds acceptance at 15 wall seconds. It uses a 0.05 rad inner
 Nav2 home-yaw goal for the unchanged 0.10 rad final gate and uses absolute
-map-frame navigation for home-yaw corrections. These settings require a new
-live smoke and full-route validation before any acceptance claim.
+map-frame navigation for home-yaw corrections. The resumed smoke below
+exercised its startup/action path; the changed home-return behavior was not
+reached and remains unverified.
+
+## Resumed smoke: settled-position gate failure
+
+The resumed two-stop run at source
+`b349b1e1c8e814e0d0e31cbf1564e64a222473eaea982542f4411a833f6d69ba`
+failed **15/16 views**, with waypoint 2 / heading 7 uncompleted. Its 18 actual
+actions reported success; all 18 worker records had advancing simulated clock,
+with maximum startup **3.010955 wall seconds** and maximum first-positive
+clock time **2.422389 seconds**. These action outcomes did not override the
+achieved-pose/source-image scan gates.
+
+At that final heading, an initial stopped correction was triggered at
+**0.050951 m** xy error against the **0.05 m** gate. The corrective navigation
+then reported success and arrival passed at **0.034312 m xy / 0.034206 rad
+yaw** error. During settling, position again crossed the gate. The next
+recorded correction request was at **0.050065 m xy / 0.034884 rad yaw**; both
+available action attempts had been consumed, so the mission failed explicitly
+with `view_pose_correction_attempts_exhausted`. No sixteenth view was credited.
+These records show loss of the localized position gate after arrival; they do
+not isolate physical movement versus a localization-estimate change as its
+cause.
+
+The result reported **337.755255 wall / 288.180 simulated seconds**, stopped
+motion, received cancellation responses, worker reaping and restored original
+Nav2 parameters. Independent shutdown/action acceptance remains separate.
+Home was recorded from legitimate localization, but **return was not reached**:
+its `unverified` action result and negative error sentinels are not measured
+home errors. There were no confirmed people in this southern subset.
+An offline check of the 15 credited view records found **53 unique source
+images**, valid per-view pose/speed/time gates and at least **2.002 simulated
+seconds** source-time dwell. This does not credit the failed view or a full
+mission. The [failure summary](data/smoke-settled-position-failure-20261201.json)
+pins the actual result/events/log hashes under
+`/tmp/cse180-validation/20261201-recovery-10/smoke/`. An identical raw mirror
+is preserved under ignored `setup-logs/final/20261201-recovery-10/`; each JSON
+summary names and verifies its mirrored evidence paths as well.
+
+## Observed source-time transport during this run
+
+A separate C++ `environment_history_probe` completed **90.009205 wall seconds**
+of collection, reporting **A4 contract PASS and B3 motion/source contract PASS**
+for that same `b349...` production context. All **142 eligible arrays** matched
+RGB headers, matched depth at **0.000 s** delta and obtained image-time TF;
+54 were received from moving source poses and 88 from stationary poses. Two
+earlier arrays were explicitly excluded below the predeclared **0.5 simulated
+second** collector warmup source floor, with their unavailable TF/history
+details retained. There were no post-warmup matching rejections, malformed
+arrays, duplicate/reordered arrays or invalid marker records.
+
+Measured output was **2.000 source-span images/s**; arrival age was
+**0.291 s median / 0.321 s p95 / 0.360 s maximum** in simulated time. The
+collector verified `/amcl_pose` and its reliable/transient-local publisher,
+the map/calibration/TF chain and actual simulated-time parameters. All 142
+arrays were **empty**; the 19 marker snapshots contained no confirmed IDs.
+This is not positive-person localization, positive-box header, confirmation,
+nonempty-marker rendering or accuracy evidence. The collector's own source
+hash and caller-supplied production context are recorded separately in
+[source-time-contract-20261201.json](data/source-time-contract-20261201.json).
+Its PASS does not make the failed smoke successful or validate later behavior
+changes.
+
+## Next Nav2 policy correction — live validation pending
+
+The course's post-run parameter snapshot retained a stateful goal checker and
+**0.5 m** progress radius. Jazzy's stateful goal checker can latch xy success
+while finishing yaw; its progress checker resets the progress deadline after
+sufficient xy movement. These mechanisms explain why action success and a
+centimetre-scale settled-pose gate need separate treatment, without establishing
+the precise cause of the observed position change.
+See the official [SimpleGoalChecker source](https://raw.githubusercontent.com/ros-navigation/navigation2/jazzy/nav2_controller/plugins/simple_goal_checker.cpp)
+and [SimpleProgressChecker source](https://raw.githubusercontent.com/ros-navigation/navigation2/jazzy/nav2_controller/plugins/simple_progress_checker.cpp).
+
+The next implementation snapshots/restores all four affected parameters,
+requests `stateful=false`, uses an inner xy tolerance of
+**`min(0.10 m, 0.4 × mission xy gate)`**, and sets the progress radius to that
+inner tolerance. This asks Nav2 to keep checking xy while allowing small
+corrections to count as progress. The existing **10-second** progress time
+allowance, action wall deadlines, mission arrival/view gates and final home
+tolerances remain unchanged. Policy regression checks were added; the new
+build and relevant live smoke/full-route validation are **pending** in this
+record. The earlier `b349...` measurements do not validate this new policy.

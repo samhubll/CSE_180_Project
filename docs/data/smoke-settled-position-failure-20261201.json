@@ -1,0 +1,168 @@
+{
+  "schema_version": 1,
+  "kind": "actual_failed_two_stop_smoke",
+  "scenario_id": "smoke-two-stop-settled-position",
+  "source_identity": "b349b1e1c8e814e0d0e31cbf1564e64a222473eaea982542f4411a833f6d69ba",
+  "date_utc": "2026-12-01",
+  "mode": "smoke",
+  "status": "failed",
+  "reason": "view_pose_correction_attempts_exhausted",
+  "views_completed": 15,
+  "views_required": 16,
+  "waypoints_required": 2,
+  "missed_views": [
+    {
+      "heading": 7,
+      "reason": "view_pose_correction_attempts_exhausted",
+      "status": "not_completed",
+      "waypoint": 2
+    }
+  ],
+  "wall_duration_sec": 337.755254531,
+  "sim_duration_sec": 288.18,
+  "home": {
+    "position_tolerance_m": 0.25,
+    "x": 3.875438414455279,
+    "y": -15.750013439538627,
+    "yaw": -0.0063316914113690885
+  },
+  "home_recorded": true,
+  "home_epoch_valid": true,
+  "home_navigation_action_succeeded": false,
+  "return_result": {
+    "action_result": "unverified",
+    "xy_error": -1.0,
+    "yaw_error": -1.0
+  },
+  "return_verified": false,
+  "stopped_reported_by_mission": true,
+  "cleanup_reported_by_mission": {
+    "cancellation_responses_received": true,
+    "nav2_parameters_restored": true,
+    "worker_reaped": true
+  },
+  "independent_stop_action_acceptance": false,
+  "people": [
+
+  ],
+  "completed_view_record_checks": {
+    "pass": true,
+    "views_checked": 15,
+    "source_images": 53,
+    "distinct_source_images": 53,
+    "minimum_stationary_source_dwell_sim_sec": 2.0020000000000002,
+    "maximum_xy_error_across_all_image_poses_m": 0.19771190633273686,
+    "maximum_yaw_error_rad": 0.17245458927222734,
+    "scope": "Checks only the retained credited view records; no credit for the failed sixteenth view and no continuous motion/accuracy claim."
+  },
+  "action_outcomes": {
+    "success": 18
+  },
+  "worker_clock": {
+    "records": 18,
+    "all_progressing": true,
+    "maximum_startup_wall_sec": 3.010954895,
+    "maximum_first_positive_wall_sec": 2.422388708
+  },
+  "pose_gate_events": [
+    {
+      "event": "arrival_gate_failed",
+      "sim_ns": 36999651000000,
+      "state": "arrival_verification",
+      "target": {
+        "position_tolerance_m": 0.05,
+        "x": 3.875,
+        "y": -15.655,
+        "yaw": 2.356194490192345
+      },
+      "wall_elapsed_sec": 137.2535729,
+      "xy_error_m": 0.07904649293687403,
+      "yaw_error_rad": 0.1588803627428481
+    },
+    {
+      "action": "navigate",
+      "attempts_consumed": 1,
+      "current_pose_source_ns": 37115640000000,
+      "event": "view_pose_correction",
+      "maximum_attempts": 2,
+      "sim_ns": 37115670000000,
+      "state": "settling",
+      "target": {
+        "position_tolerance_m": 0.05,
+        "x": 3.875,
+        "y": -15.655,
+        "yaw": -0.7853981633974483
+      },
+      "wall_elapsed_sec": 279.053891706,
+      "xy_error_m": 0.0509514785742479,
+      "yaw_error_rad": 0.14647731901109917
+    },
+    {
+      "action": "navigate",
+      "attempts_consumed": 2,
+      "current_pose_source_ns": 37168704000000,
+      "event": "view_pose_correction",
+      "maximum_attempts": 2,
+      "sim_ns": 37168725000000,
+      "state": "settling",
+      "target": {
+        "position_tolerance_m": 0.05,
+        "x": 3.875,
+        "y": -15.655,
+        "yaw": -0.7853981633974483
+      },
+      "wall_elapsed_sec": 335.703126424,
+      "xy_error_m": 0.05006503074488753,
+      "yaw_error_rad": 0.034883985443081245
+    }
+  ],
+  "last_corrective_arrival": {
+    "actual": [
+      3.8611782020980527,
+      -15.686404834696884,
+      -0.8196044327626532
+    ],
+    "event": "arrival_verified",
+    "returning_home": false,
+    "sim_ns": 37167435000000,
+    "state": "arrival_verification",
+    "wall_elapsed_sec": 334.353691349,
+    "xy_error_m": 0.03431188918699901,
+    "yaw_error_rad": 0.03420626936520488
+  },
+  "final_localization_quality": {
+    "max_median_m": 0.2,
+    "max_p90_m": 0.5,
+    "median_m": 0.0,
+    "p90_m": 0.08999999798834324,
+    "source_ns": 37168602000000,
+    "support": 122
+  },
+  "localization_recoveries": 0,
+  "raw_evidence": [
+    {
+      "path": "/tmp/cse180-validation/20261201-recovery-10/smoke/result.json",
+      "sha256": "08fb25e1f03b6c5f29d506baa207d60f079820e74b6ed5d3bb94872d456eb821",
+      "preserved_repository_path": "setup-logs/final/20261201-recovery-10/smoke/result.json"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261201-recovery-10/smoke/result.json.events.jsonl",
+      "sha256": "834afb00b8c6f8c022a43cf13a45945d2edc59f998a2e8bed205a415a19c2ffe",
+      "preserved_repository_path": "setup-logs/final/20261201-recovery-10/smoke/result.json.events.jsonl"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261201-recovery-10/smoke/result.json.mission.log",
+      "sha256": "db3ae012b1f38befb2a4cc8cfd1fef5801f9ab480b4fb4d00efa75b172535389",
+      "preserved_repository_path": "setup-logs/final/20261201-recovery-10/smoke/result.json.mission.log"
+    }
+  ],
+  "limitations": [
+    "The failed final view received no scan credit.",
+    "The actual cause of the settled XY change is not isolated as physical motion versus localization change by these records.",
+    "No home-return attempt or result was verified; negative sentinel errors are not measured return errors.",
+    "All 18 action successes do not imply completed views or mission success.",
+    "This b349 implementation predates the next Nav2 policy change and cannot validate that changed behavior.",
+    "No full route, person accuracy or final acceptance PASS follows."
+  ],
+  "preserved_raw_mirror": "setup-logs/final/20261201-recovery-10"
+}

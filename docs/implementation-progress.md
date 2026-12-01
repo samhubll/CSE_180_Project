@@ -384,3 +384,52 @@ changes remain unverified through a complete live return. The actual full
 mission, required scenarios/faults, final PDF, extracted workspace archive and
 full acceptance remain pending. See `pause-handoff-20261201-2059.md` for the
 stopped state and precise resume steps. No new roadmap acceptance was checked.
+
+## Resumed validation: 15/16 views, source-time contract observed
+
+The resumed two-stop smoke under
+`/tmp/cse180-validation/20261201-recovery-10/smoke/` used source identity
+`b349b1e1c8e814e0d0e31cbf1564e64a222473eaea982542f4411a833f6d69ba`.
+It failed **15/16 views** with `view_pose_correction_attempts_exhausted` at
+waypoint 2 / heading 7. A correction at 0.050951 m xy error succeeded and
+arrival passed at 0.034312 m, but position again crossed the unchanged 0.05 m
+gate during settling; the next correction request at 0.050065 m exhausted the
+two-attempt budget. The logs establish loss of the localized position gate,
+without isolating physical movement versus localization-estimate change.
+
+All 18 worker actions reported success with advancing simulated clock. Actual
+duration was **337.755255 wall / 288.180 simulated seconds**. The mission
+reported stopped motion, cancellation acknowledgements, worker reaping and
+original Nav2 parameter restoration. Independent shutdown acceptance remains
+pending. The 15 credited records passed an offline check of all 53 distinct
+source-image pose/speed/time gates, with minimum source-time dwell 2.002 s.
+The final view received no credit; home return was not reached, and its
+negative error sentinels are not measurements. The failed result and raw
+hashes are retained in
+[`smoke-settled-position-failure-20261201.json`](data/smoke-settled-position-failure-20261201.json).
+The actual raw directory is also preserved under ignored
+`setup-logs/final/20261201-recovery-10/`, with mirror hashes checked against
+the original `/tmp/` evidence.
+
+An independent 90.009205-wall-second C++ collection during this run reported
+**A4/B3 contract PASS** for `b349...`: all 142 eligible processed arrays
+matched RGB, depth and exact image-time TF, including 54 moving and 88
+stationary source poses. Two earlier source arrays were explicitly excluded
+by its predeclared 0.5-simulated-second warmup floor; their raw history/TF
+decisions are preserved. Measured source-span rate was 2.000 Hz and simulated
+arrival age 0.291 s median / 0.321 s p95 / 0.360 s maximum. Every eligible
+array was empty, so this provides no positive-person, confirmation, stable
+nonempty-marker or accuracy acceptance. The
+[`source-time-contract-20261201.json`](data/source-time-contract-20261201.json)
+records the independent collector source hash separately from its production
+context, actual parameters, matching counts and raw evidence hashes.
+
+The next behavior change tightens Nav2's inner xy goal to
+`min(0.10 m, 0.4 × mission xy gate)`, disables goal-checker statefulness and
+matches its progress radius to that inner tolerance. Four original parameters
+are preserved/restored; the 10-second progress allowance and mission/home gates
+remain unchanged. This policy is being built and has **not been validated by
+the earlier `b349...` run**. Its source reasoning and pending live checks are
+in [navigation-startup-validation.md](navigation-startup-validation.md).
+The complete mission/scenarios/faults, final PDF/ZIP and full acceptance remain
+unverified; no roadmap acceptance was added here.
