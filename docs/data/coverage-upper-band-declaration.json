@@ -1,0 +1,17 @@
+{
+  "declared_before_upper_band_runs_utc": "2026-12-01T22:55:00Z",
+  "purpose": "Separate geometry-only upper torso/head visibility experiment requested by root; retain old band results",
+  "new_target_height_m": [1.30, 1.55],
+  "old_target_height_m": [1.05, 1.30],
+  "camera_height_m": [0.24352999, 0.24353001],
+  "virtual_tf_residual_tilt_deg": 0.0,
+  "target_horizontal_radius_m_cases": [0.0, 0.46],
+  "root_horizontal_range_m": [2.7, 8.0],
+  "root_optical_depth_min_m": 2.611,
+  "all_accepted_xy_yaw_poses_considered": true,
+  "full_horizontal_vertical_frustum_required": true,
+  "known_limit": "New band may lie above the central half of a full-body detector box; it cannot establish actual ROI depth support or usable localization",
+  "actual_roi_verified": false,
+  "recognition_verified": false,
+  "E7_pass_claimed": false
+}

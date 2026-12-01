@@ -1,0 +1,375 @@
+{
+  "scope": "Offline whole-cell/source-pose geometry; not recognition, ROI depth or mission acceptance",
+  "unchanged_route_stops": 73,
+  "original_map_only_native_misses": 3509,
+  "original_nominal_sampled_gap_area_m2": 3.1581,
+  "prior_zero_residual_certificate_scope": "Only the internal source-body subset of the original 3509 nominal misses",
+  "all_knownfree_continuous_2d": {
+    "E7_pass_claimed": false,
+    "continuous_fan_visible_cells": 1384099,
+    "full_coverage": false,
+    "prior_nominal_visible_cells_certified": 1383646,
+    "prior_nominal_visible_cells_tested": 1418783,
+    "prior_nominal_visible_cells_unproved": 35137,
+    "sampled_unproved_area_upper_bound_m2": 34.3737,
+    "scope": "Conservative fixed-source continuous whole-native-cell visibility under frozen source xy/yaw gates; no recognition claim",
+    "stops": 73,
+    "tested_knownfree_cells": 1422292,
+    "unproved_cells": 38193,
+    "wall_seconds": 66.174807418
+  },
+  "body_wholecell_classification_on_2d_unproved": {
+    "MaleVisitorOnPhone": {
+      "tested": 38193,
+      "all_yaw_whole_cell_collision_proven": 34247,
+      "nonexcluded_internal": 2606,
+      "nonexcluded_exterior": 1340
+    },
+    "casual_female": {
+      "tested": 38193,
+      "all_yaw_whole_cell_collision_proven": 35563,
+      "nonexcluded_internal": 2275,
+      "nonexcluded_exterior": 355
+    }
+  },
+  "refined_same_gate_outer_camera_envelope": {
+    "E7_pass_claimed": false,
+    "extra_continuous_certificates": 40,
+    "full_coverage": false,
+    "remaining_unproved_cells": 38153,
+    "route_unchanged": true,
+    "tested_old_unproved_cells": 38193
+  },
+  "internal_nonexcluded_union": {
+    "scope": "Internal cells not excluded by either source-body whole-cell all-yaw proof",
+    "remaining_by_body": {
+      "MaleVisitorOnPhone": 2576,
+      "casual_female": 2250
+    },
+    "union_cells": 2576,
+    "not_excluded_is_not_free_placement_proof": true,
+    "full_coverage": false,
+    "E7_pass_claimed": false
+  },
+  "conditional_3d_profiles": {
+    "wide-lower-r0": {
+      "E7_pass_claimed": false,
+      "actual_domain_verified": false,
+      "camera_height_interval_m": [
+        0.2,
+        0.3
+      ],
+      "central_roi_support_verified": false,
+      "conditional_only": true,
+      "continuous3d_clear_and_framed": 1104,
+      "full_coverage": false,
+      "mount_tilt_xy_uncertainty_m": 0.00875123044358641,
+      "recognition_verified": false,
+      "remaining_unproved": 1472,
+      "residual_tilt_rotation_bound_deg": 2.0,
+      "route_stops": 73,
+      "target_extra_xy_radius_m": 0.0,
+      "target_height_interval_m": [
+        1.05,
+        1.3
+      ],
+      "tested_cells": 2576,
+      "wall_seconds": 48.107369122
+    },
+    "wide-lower-r0.46": {
+      "E7_pass_claimed": false,
+      "actual_domain_verified": false,
+      "camera_height_interval_m": [
+        0.2,
+        0.3
+      ],
+      "central_roi_support_verified": false,
+      "conditional_only": true,
+      "continuous3d_clear_and_framed": 389,
+      "full_coverage": false,
+      "mount_tilt_xy_uncertainty_m": 0.00875123044358641,
+      "recognition_verified": false,
+      "remaining_unproved": 2187,
+      "residual_tilt_rotation_bound_deg": 2.0,
+      "route_stops": 73,
+      "target_extra_xy_radius_m": 0.46,
+      "target_height_interval_m": [
+        1.05,
+        1.3
+      ],
+      "tested_cells": 2576,
+      "wall_seconds": 36.128833126
+    },
+    "planar-lower-r0": {
+      "E7_pass_claimed": false,
+      "actual_domain_verified": false,
+      "camera_height_interval_m": [
+        0.24352999,
+        0.24353001
+      ],
+      "central_roi_support_verified": false,
+      "conditional_only": true,
+      "continuous3d_clear_and_framed": 1309,
+      "full_coverage": false,
+      "mount_tilt_xy_uncertainty_m": 0.0,
+      "recognition_verified": false,
+      "remaining_unproved": 1267,
+      "residual_tilt_rotation_bound_deg": 0.0,
+      "route_stops": 73,
+      "target_extra_xy_radius_m": 0.0,
+      "target_height_interval_m": [
+        1.05,
+        1.3
+      ],
+      "tested_cells": 2576,
+      "wall_seconds": 29.820022415
+    },
+    "planar-lower-r0.46": {
+      "E7_pass_claimed": false,
+      "actual_domain_verified": false,
+      "camera_height_interval_m": [
+        0.24352999,
+        0.24353001
+      ],
+      "central_roi_support_verified": false,
+      "conditional_only": true,
+      "continuous3d_clear_and_framed": 474,
+      "full_coverage": false,
+      "mount_tilt_xy_uncertainty_m": 0.0,
+      "recognition_verified": false,
+      "remaining_unproved": 2102,
+      "residual_tilt_rotation_bound_deg": 0.0,
+      "route_stops": 73,
+      "target_extra_xy_radius_m": 0.46,
+      "target_height_interval_m": [
+        1.05,
+        1.3
+      ],
+      "tested_cells": 2576,
+      "wall_seconds": 59.77022183
+    },
+    "planar-upper-r0": {
+      "E7_pass_claimed": false,
+      "actual_domain_verified": false,
+      "camera_height_interval_m": [
+        0.24352999,
+        0.24353001
+      ],
+      "central_roi_support_verified": false,
+      "conditional_only": true,
+      "continuous3d_clear_and_framed": 2254,
+      "full_coverage": false,
+      "mount_tilt_xy_uncertainty_m": 0.0,
+      "recognition_verified": false,
+      "remaining_unproved": 322,
+      "residual_tilt_rotation_bound_deg": 0.0,
+      "route_stops": 73,
+      "target_extra_xy_radius_m": 0.0,
+      "target_height_interval_m": [
+        1.3,
+        1.55
+      ],
+      "tested_cells": 2576,
+      "wall_seconds": 31.550233251
+    },
+    "planar-upper-r0.46": {
+      "E7_pass_claimed": false,
+      "actual_domain_verified": false,
+      "camera_height_interval_m": [
+        0.24352999,
+        0.24353001
+      ],
+      "central_roi_support_verified": false,
+      "conditional_only": true,
+      "continuous3d_clear_and_framed": 2061,
+      "full_coverage": false,
+      "mount_tilt_xy_uncertainty_m": 0.0,
+      "recognition_verified": false,
+      "remaining_unproved": 515,
+      "residual_tilt_rotation_bound_deg": 0.0,
+      "route_stops": 73,
+      "target_extra_xy_radius_m": 0.46,
+      "target_height_interval_m": [
+        1.3,
+        1.55
+      ],
+      "tested_cells": 2576,
+      "wall_seconds": 26.061889101
+    }
+  },
+  "declared_source_visual_bounds": {
+    "scope": "Declared cached-source visual geometry interpretation only; no person positions",
+    "male": {
+      "vertices": 1289,
+      "bounds_xyz_m": [
+        [
+          -0.112053,
+          0.351347
+        ],
+        [
+          -0.304667,
+          0.206214
+        ],
+        [
+          -0.001669,
+          1.73886
+        ]
+      ],
+      "maximum_root_xy_radius_m": 0.3589161881177833
+    },
+    "female": {
+      "vertices": 17041,
+      "bounds_xyz_m": [
+        [
+          -0.28780009,
+          0.32210001
+        ],
+        [
+          -0.40089218926803605,
+          0.15065648619254887
+        ],
+        [
+          -0.000600169757706541,
+          1.671806638852172
+        ]
+      ],
+      "maximum_root_xy_radius_m": 0.4535670913961561
+    },
+    "female_interpretation": "COLLADA node matrices, meter=1, Z_UP kept, then SDF roll=.04 and z=.02",
+    "source_sha256": {
+      "/root/.gz/fuel/fuel.gazebosim.org/openrobotics/models/malevisitoronphone/2/meshes/MaleVisitorStatic.obj": "5a5508f4adf0b69df858727b8dbce97fc6e735f35c72da9aaf0fc7b364e20db3",
+      "/root/.gz/fuel/fuel.gazebosim.org/plateau/models/casual female/1/meshes/casual_female.dae": "b0f47228b4a1cfa5026f24f5955d5f2b7cc7f7a770888951041a787b3e51d994"
+    },
+    "declared_bounding_cylinder_radius_m": 0.46,
+    "renderer_loading_equivalence_verified": false,
+    "static_visual_occluder_enclosure_verified": false,
+    "central_roi_depth_support_verified": false,
+    "recognition_verified": false
+  },
+  "upper_band_predeclaration": {
+    "declared_before_upper_band_runs_utc": "2026-12-01T22:55:00Z",
+    "purpose": "Separate geometry-only upper torso/head visibility experiment requested by root; retain old band results",
+    "new_target_height_m": [
+      1.3,
+      1.55
+    ],
+    "old_target_height_m": [
+      1.05,
+      1.3
+    ],
+    "camera_height_m": [
+      0.24352999,
+      0.24353001
+    ],
+    "virtual_tf_residual_tilt_deg": 0.0,
+    "target_horizontal_radius_m_cases": [
+      0.0,
+      0.46
+    ],
+    "root_horizontal_range_m": [
+      2.7,
+      8.0
+    ],
+    "root_optical_depth_min_m": 2.611,
+    "all_accepted_xy_yaw_poses_considered": true,
+    "full_horizontal_vertical_frustum_required": true,
+    "known_limit": "New band may lie above the central half of a full-body detector box; it cannot establish actual ROI depth support or usable localization",
+    "actual_roi_verified": false,
+    "recognition_verified": false,
+    "E7_pass_claimed": false
+  },
+  "tests": {
+    "column": {
+      "all_checks_pass": true,
+      "frustum_positive_cases": 40,
+      "geometric_checks": 198,
+      "not_actual_simulator_evidence": true,
+      "sampled_actual_pose_patch_cases": 138240
+    },
+    "cylinder": {
+      "all_checks_pass": true,
+      "frustum_positive_cases": 40,
+      "geometric_checks": 198,
+      "not_actual_simulator_evidence": true,
+      "sampled_actual_pose_patch_cases": 1105920
+    },
+    "failed_initial_synthetic_fixture_attempt_preserved": true,
+    "failure_reason": "Empty synthetic enclosing-box name; fixture corrected, then tests rerun",
+    "finite_samples_are_not_continuous_proof": true
+  },
+  "dependencies_observed": {
+    "gxx": "13.2.0",
+    "ruby": "3.2",
+    "libqhull_dev": "2020.2-6build1",
+    "optional_libassimp_dev": "5.3.1+ds-2build1"
+  },
+  "input_sha256": {
+    "/tmp/cse180-boundary-packaged/source-world-scene.json": "91bd5cc669b9798f1cc0f2c49d812bb6cccd18b839ab9de65bbc1a3c26eb9f96",
+    "/tmp/cse180-body-occupancy/source-bodies.json": "95201c0b9727c843e59d2556982b880011869deaa2652659fe1db8fa02732af4",
+    "search/include/search/coverage_plan.hpp": "d6dfad030bcf7b8a71152ce30fc0ebb7c895c85be9200205d3d1d028a8cc420a",
+    "/opt/ros/jazzy/share/nav2_bringup/maps/warehouse.pgm": "934ce2ca1feacc2216b68142349c6ebb3e46cc7c76fd80a9c2d2a6fb85ba7ff7",
+    "docs/assets/coverage-fine-gaps.csv": "3f2f1e16592eafe6f2a497f1da0e2f68daa4760147dc4e9d6376d5be9a4df3c0",
+    "docs/data/coverage-upper-band-declaration.json": "3ca95afb8400b2b5f7cd97547fc3639f2c009435bb6ba3881a9350b937da5770",
+    "docs/coverage-boundary-tools/fixed-includes.json": "dce86363118fb55e7f394c05842c61ad9f280281217d5d9a72d11733b301b64d"
+  },
+  "portable_source_sha256": {
+    "docs/coverage-tools/global-cell-envelope.hpp": "08474ffdd0946802f85c6fecbde4e49232b11ce29450799c5ba14359bf4500fb",
+    "docs/coverage-tools/global-floor-audit.cpp": "d5eb18a2098ce911cb6ba10a5a8a419b9db95fd46801037f35b266965848c11d",
+    "docs/coverage-tools/global-floor-refine.cpp": "a292ec00d399a5f745e00224c099cac6522cf80ce08c44546fea10b98989e357",
+    "docs/coverage-tools/global-3d-cell-proof.cpp": "e541bf64d9d7e097ea61ff776cd7204232e850d0fd375434976d36bdc961cebc",
+    "docs/coverage-tools/global-3d-cell-proof-tests.cpp": "fe1631ba79d7388ea148f44479298dc247d8063516be690820c6d5e73376ce63",
+    "docs/coverage-tools/select-global-body-cells.rb": "ff182177bf411a21bf289b136b6296175251cfa3df9fa2e1e0188842aa586ba1",
+    "docs/coverage-tools/publish-global-audit.rb": "7621c800ee09a283aebc461b763c30acc84d38aec5266545d671e4466cc6d77d",
+    "docs/coverage-tools/source-visual-bounds.rb": "01d22c85bb8d99d69726b09c6b959e7f5c1b24c0f1925902aa525fd42e61b819",
+    "docs/coverage-tools/source-visual-bounds-assimp.cpp": "e28094853858e19147c56e2c930aa5bc24eb18f0947aa0d71ff708ebb4a74929",
+    "docs/coverage-tools/body-occupancy.cpp": "34aaac747510d680597466998003ad6a30e2c2cefa625c7df5b1e589cae29480",
+    "docs/coverage-tools/joint-cell-proof.cpp": "201be33e70c9350c748ecdce1fd5fcd32afa0f321b16e926678f96d7821800b7",
+    "docs/coverage-boundary-tools/geometry.hpp": "802ff54ed8366b6bfb35871c1bcbe14bc316ef4f1b8eca8b37bb3bdc023a43ac",
+    "docs/coverage-boundary-tools/extract-scene.rb": "a5c443fee5796cc2765a689351fedb58c6b4a026392a082c8892d3d0d65eddf8",
+    "docs/coverage-tools/extract-body-fixtures.rb": "965f7cf7764c38305f10e30db2d1525d78fff957430c70ff886fa92a98ff357e"
+  },
+  "local_tf_configuration_sha256": {
+    "/opt/ros/jazzy/share/nav2_minimal_tb4_description/urdf/icreate/create3.urdf.xacro": "ee7d112fce511318d67a3a56c6d7da524b1992dac61c90deaa95fa4dd8a14674",
+    "/opt/ros/jazzy/share/nav2_minimal_tb4_description/urdf/standard/turtlebot4.urdf.xacro": "68cacc39dded2ca0bcd0dbf4f3b39d99f92331c6751decb455f629e8c2933e40",
+    "/opt/ros/jazzy/share/nav2_minimal_tb4_description/urdf/sensors/camera_bracket.urdf.xacro": "29f1b80594c19695a7f0bd98c9e7f4b976134beddabcce25257ea9797b750b50",
+    "/opt/ros/jazzy/share/nav2_minimal_tb4_description/urdf/sensors/oakd.urdf.xacro": "12119caa39090d9d4b3df2b150cb6f31a6991ed685913529f90f91e1b6cf38b5",
+    "/opt/ros/jazzy/share/nav2_minimal_tb4_sim/configs/tb4_bridge.yaml": "3e1628f93ec4b2df60e7c668d9f63300dba980f249f2b034fb75a8056845b73d"
+  },
+  "raw_result_sha256": {
+    "all/unproved.csv": "95fe357cd91751aa68b13e439d6380ed8669673f3b7884c3dfca36b7876fa659",
+    "refined/unproved.csv": "a8471f896b95f953a5a98a6a1e334f8a11f77e5f2d0b0839655860d98416766f",
+    "selection/targets.csv": "12658a2a323c02de402cd8e51fbe0afa1c48a0bf7c229b1dfa6266c4dfa5d863",
+    "body-cell/MaleVisitorOnPhone.csv": "0e344c9a60a78f48ec6632897b02354ccf26fb93aab705f8f7ee97d2156a3e93",
+    "body-cell/casual_female.csv": "e0d1d3b17b7cb95111dbc8b02f3d1c1d8a7654f41771a8b7510852cacbc19f4d",
+    "wide-lower-r0/results.csv": "6e69d421467184900e9dc573a156728b2153881aedf3b159e327cc18aebb47d1",
+    "wide-lower-r0.46/results.csv": "1164004e74233f6660b0db5c7f013852e3f45e0601051d4706bf8b685a190c28",
+    "planar-lower-r0/results.csv": "13117785360d68083019d695370ffa062238b0f6b942747d6b1926805b9299bf",
+    "planar-lower-r0.46/results.csv": "d06b311d93ba393f928aaa2bc876902de65a514169bbf55f9fb045f978a79e3f",
+    "planar-upper-r0/results.csv": "f8f8dedcae2db249eefa0449bdeb85ccc4ca64cd3de0dc4edee6db4d3971c0f9",
+    "planar-upper-r0.46/results.csv": "222ea9a86b34292b6d39547e35e515fac9c8ad45bc19debc21cdd21003bdf683"
+  },
+  "virtual_tf_pinned_primary_sources": {
+    "gazebo_sim_8_11_0": "https://raw.githubusercontent.com/gazebosim/gz-sim/gz-sim8_8.11.0/src/systems/diff_drive/DiffDrive.cc",
+    "amcl_1_3_12": "https://raw.githubusercontent.com/ros-navigation/navigation2/1.3.12/nav2_amcl/src/amcl_node.cpp",
+    "bridge_tf_1_0_22": "https://raw.githubusercontent.com/gazebosim/ros_gz/1.0.22/ros_gz_bridge/src/convert/tf2_msgs.cpp",
+    "bridge_pose_1_0_22": "https://raw.githubusercontent.com/gazebosim/ros_gz/1.0.22/ros_gz_bridge/src/convert/geometry_msgs.cpp"
+  },
+  "limitations": [
+    "Original sampled map gaps and all exterior body candidates remain explicit",
+    "Not-excluded cells are not certified free body placements",
+    "Continuous enclosure uses floating arithmetic with stated outward margins",
+    "Virtual planar TF inference does not bound physical rendered pose or AMCL registration error",
+    "Fixed collision surfaces are not proved to enclose all visual occluders",
+    "Optional 0.46m radius is a declared cached-source visual bounding cylinder, not a universal body size",
+    "Upper band visibility does not establish central-ROI depth support or actual detector recognition",
+    "Only the 2576-cell internal union received the 3D test; earlier 2D-certified cells are not globally 3D-framing certified",
+    "Residues are unproved; no continuous inherent-unobservability certificate was obtained",
+    "No route, perception, runtime gate or production source identity changed in this docs-only audit"
+  ],
+  "actual_render_domain_verified": false,
+  "central_roi_depth_support_verified": false,
+  "actual_recognition_verified": false,
+  "E7_status": "PENDING",
+  "E7_pass_claimed": false,
+  "full_coverage": false
+}

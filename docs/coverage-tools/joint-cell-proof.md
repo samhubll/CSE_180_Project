@@ -46,6 +46,11 @@ standing-prism candidate cells remain explicit. Actual scene/image evidence and
 full mission acceptance remain required. A narrow root-column miss also does
 not imply a whole person is hidden; the validation notes keep that distinction.
 
+The later [global audit](global-cell-audit.md) separately checks previously
+nominal-visible cells and retains substantial conditional geometric residues.
+The zero in this document's selected subset must not be generalized to those
+cells, all physical floor, central-ROI depth or recognition.
+
 ## Reproduce without ROS or Gazebo
 
 First follow the body/boundary READMEs to create `/tmp/cse180-body-repro/scene.json`,

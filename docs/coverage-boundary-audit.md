@@ -120,3 +120,10 @@ remains explicit. This does not certify actual visual geometry, camera/depth
 support, recognition, every previously visible map cell or mission execution.
 The [proposed camera diagnostic](geometry-gap-validation.md) is validation
 planning only and has not been run.
+
+The later [global whole-cell audit](coverage-tools/global-cell-audit.md) extends
+the geometric investigation to previously nominal-visible cells. It retains
+unproved cells even under conditional 3D height-band bounds; those bounds do
+not establish actual central-ROI depth. The subset certificate above remains
+valid within its declared scope, while E7 and generic full coverage remain
+pending rather than inheriting a global pass from that subset.

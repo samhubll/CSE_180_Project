@@ -315,6 +315,33 @@ west targets with radial range 4.135–4.816 m, optical depth at least 3.754 m,
 viewing angle at most 28.473° and whole-disk exact clearance at least 1.530 m.
 Neither certificate supplies whole-body visibility or a detector guarantee.
 
+### Scope of the continuous geometry evidence
+
+The zero-residual [joint-cell certificate](coverage-tools/joint-cell-proof.md)
+applies only to the internal source-body subset of the original **3,509
+nominal map misses**. It does not extend automatically to previously visible
+cell centers. The separate [global audit](coverage-tools/global-cell-audit.md)
+checks all 1,422,292 known-free cells as whole 0.03 m squares over the accepted
+source xy/yaw domains. Its initial conservative 2D fan leaves **38,193 cells
+unproved**, including **35,137 previously nominal-visible cells**. A refined
+camera envelope certifies 40 more; source-body whole-cell collision filtering
+leaves a **2,576-cell internal union** for further conditional 3D analysis.
+
+With a structurally planar virtual camera and a declared 1.30–1.55 m upper
+height band, the 3D bound still leaves **322 root-column cells** or **515 cells
+for a 0.46 m cached-source visual bounding cylinder** unproved. These are
+failures of sufficient geometric bounds, not measured missed people or a
+proof of inherent unobservability. The upper band is not the detector box's
+central ROI; its visibility cannot establish valid depth support or usable
+localization. Virtual TF planarity also does not prove the physical render
+pose or static visual occluders match the collision model. Counts, input
+hashes, test evidence and reproducible commands are retained in the linked
+audit. **E7 remains pending, and `full_coverage:false` / 3.1581 m² nominal
+sampled map gaps remain unchanged.** No production route or gates changed in
+this wider audit.
+The 3D stage tested only that internal union; it does not confer calibrated
+3D framing or whole-body guarantees on every cell passing the earlier 2D fan.
+
 Settling/dwell alone requires
 **73 × 8 × (0.5 + 2.0) = 1460 simulated seconds (24 min 20 s)**, before travel,
 turning, retries, delayed-processing drain and return. This adds 20 s to the

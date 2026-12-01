@@ -212,3 +212,10 @@ The [source-body audit](body-occupancy.md) and
 remaining native map misses against pinned source collision bodies and
 continuous target/source-pose bounds. Their model-specific scope does not
 certify recognition, actual imagery, the entire continuous map or E7 PASS.
+
+The later [global whole-cell audit](global-cell-audit.md) explicitly checks the
+previously nominal-visible cells too. Its 2D and conditional 3D residues remain
+unproved; an upper body-height band does not establish central-ROI depth.
+Portable C++/Ruby sources, dependencies, commands, pinned virtual-TF producer
+sources and concise hashed results are linked there. This docs-only audit
+does not alter the frozen route, issue E7 PASS or remove original map gaps.

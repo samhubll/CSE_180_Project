@@ -38,3 +38,13 @@ TF and one-to-one localization errors. Do not infer those measurements from the
 geometric prediction. `scenario-fixture.sh` reads new catalog entries dynamically,
 so a separately declared diagnostic scenario can be added without changing the
 production mission or fixture script. No catalog entry has been added here.
+
+The later [global conditional 3D audit](coverage-tools/global-cell-audit.md)
+also tests a separately declared 1.30–1.55 m height band. In this same
+unexecuted nominal visual-mesh prediction, 335 mesh vertices lie in that band,
+but only **3** lie in the predicted full-body box's central half. The earlier
+1.05–1.30 m band contains 514 vertices, with 98 in that predicted central
+half. These are mesh vertices, not pixels. Upper-band clearance therefore
+cannot substitute for measured central-ROI depth support, and neither band
+establishes actual YOLO box shape, recognition or localization. The fixture
+and image/depth checks above remain unperformed.
