@@ -212,6 +212,24 @@ TEST(MissionNavigation, ObservedLateXYDriftNoLongerStartsAtTheInnerGoalBoundary)
   EXPECT_LT(correction_distance, 0.5);
 }
 
+TEST(MissionNavigation, FinalYawDoesNotOpposeObservedLateralCorrection)
+{
+  const auto tight = sm::navigation_goal_policy(0.05, 0.10);
+  // Fresh laser-profile trial02's post-spin correction was 0.21625 m from
+  // target with only 0.08049 rad yaw error, then Navigate aborted. This checks
+  // the critic's activation condition, not a simulated MPPI convergence proof.
+  const double observed_distance = 0.21625033709560257;
+  EXPECT_LT(observed_distance, 0.5);  // Course final-yaw scoring was active.
+  EXPECT_GT(observed_distance, tight.goal_angle_activation_m);
+  EXPECT_LT(0.010, tight.goal_angle_activation_m);
+  // A tight view must not leave an activation radius too small for home:
+  // inside home's XY goal, final-yaw scoring must become available again.
+  const auto home = sm::navigation_goal_policy(0.25, 0.05);
+  EXPECT_DOUBLE_EQ(home.goal_angle_activation_m, home.xy_tolerance_m);
+  EXPECT_GT(home.goal_angle_activation_m, tight.goal_angle_activation_m);
+  EXPECT_LT(0.08, home.goal_angle_activation_m);
+}
+
 TEST(MissionNavigation, RejectsInvalidInputsAndPreservesTheRequestedYawTolerance)
 {
   const double nan = std::numeric_limits<double>::quiet_NaN();

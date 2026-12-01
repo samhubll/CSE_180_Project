@@ -1,0 +1,63 @@
+{
+  "kind": "prescribed_goal_angle_policy_build_and_scoped_checks",
+  "source_identity": "ff229842901babc627e79cda4578ffb0b0c73c5e4efd60f3491cb5e9eb6168ca",
+  "build_command": "bash scripts/project.sh build",
+  "build_exit": 0,
+  "package_exit_codes": [
+    0,
+    0,
+    0
+  ],
+  "search": {
+    "tests": 135,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0
+  },
+  "detector": {
+    "tests": 3,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 1
+  },
+  "live_trial_status": "PENDING",
+  "full_acceptance_PASS_claimed": false,
+  "evidence": [
+    {
+      "path": "/tmp/cse180-validation/20261201-goal-angle-01/build.log",
+      "sha256": "6c1d1454c4f9b7ddc87f6a8ab8ee91e9b18098e430cee7ab006bf24e74a4ddc4"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261201-goal-angle-01/build.exit",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261201-goal-angle-01/package-tests.log",
+      "sha256": "ed441bb3d4ceb4f9f877b1fb874070845cf21f8394296019d877d169438c4fd0"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261201-goal-angle-01/package-tests.exit",
+      "sha256": "a17138988e1387532b5cb0bd7a23f18a11d537123873e67154dada3c6359e53e"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261201-goal-angle-01/search-tests.log",
+      "sha256": "920611b259add0dcb86e97855521f39455f198889e364607446cd4a2803ed02e"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261201-goal-angle-01/detector-tests.log",
+      "sha256": "4ccd88de7b5eefbc8d7250d6f3e74c0956d34f9678406007c8025ea01835cbc3"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261201-goal-angle-01/source-identity.txt",
+      "sha256": "55465507bc4f90de22689b313fb6469d59fffbc2bcf53ba20e1e3d8f2dd6a02a"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261201-goal-angle-01/declaration.json",
+      "sha256": "f35bc3b539371e4344b338e9c9df48efe647a0886ca3c19941a9b565f053b4fd"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261201-goal-angle-01/manifest.json",
+      "sha256": "ab2f63df76407764247d48f05ceef2b6238238b88e0bbb4a580d14843698df6f"
+    }
+  ]
+}

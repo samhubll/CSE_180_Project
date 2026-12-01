@@ -486,3 +486,8 @@ The later explicit three-parameter AMCL trials, including the fresh
 **9/16-view failed** run and its independently measured map-position error,
 are retained in [odometry-validation.md](odometry-validation.md). Those
 settings are not selected as a successful production profile.
+
+The [tight-goal navigation record](navigation-goal-validation.md) documents the
+subsequent focused MPPI policy change, its measured motivation and the fresh
+trial protocol. Its live outcome remains unverified until actual results are
+recorded.

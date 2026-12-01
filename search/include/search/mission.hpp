@@ -72,12 +72,15 @@ struct NavigationGoalPolicy
   double xy_tolerance_m;
   double yaw_tolerance_rad;
   double progress_radius_m;
+  double goal_angle_activation_m;
   bool stateful;
 };
 
 // Inner Nav2 tolerances reserve space inside the unchanged mission pose gate.
 // Recheck XY while aligning yaw; centimeter corrections must also count as
 // progress without extending the controller's existing progress deadline.
+// For a differential-drive base, defer final-yaw scoring until position is
+// inside the same inner goal; early yaw scoring can oppose lateral correction.
 NavigationGoalPolicy navigation_goal_policy(
   double position_tolerance_m, double yaw_tolerance_rad);
 

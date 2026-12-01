@@ -870,22 +870,25 @@ void Controller::navigate(const search_coverage::Waypoint & target, bool home)
     auto get_request = std::make_shared<rcl_interfaces::srv::GetParameters::Request>();
     get_request->names = {"general_goal_checker.xy_goal_tolerance",
       "general_goal_checker.yaw_goal_tolerance", "general_goal_checker.stateful",
-      "progress_checker.required_movement_radius"};
+      "progress_checker.required_movement_radius",
+      "FollowPath.GoalAngleCritic.threshold_to_consider"};
     get_parameter_client_->async_send_request(get_request,
       [this, generation](rclcpp::Client<rcl_interfaces::srv::GetParameters>::SharedFuture future) {
         if (done_ || !configuring_ || generation != navigation_configuration_generation_) {return;}
         const auto response = future.get();
-        if (response->values.size() != 4 ||
+        if (response->values.size() != 5 ||
         response->values[0].type != rcl_interfaces::msg::ParameterType::PARAMETER_DOUBLE ||
         response->values[1].type != rcl_interfaces::msg::ParameterType::PARAMETER_DOUBLE ||
         response->values[2].type != rcl_interfaces::msg::ParameterType::PARAMETER_BOOL ||
-        response->values[3].type != rcl_interfaces::msg::ParameterType::PARAMETER_DOUBLE)
+        response->values[3].type != rcl_interfaces::msg::ParameterType::PARAMETER_DOUBLE ||
+        response->values[4].type != rcl_interfaces::msg::ParameterType::PARAMETER_DOUBLE)
         {
           fail("cannot_snapshot_nav2_goal_tolerances"); return;
         }
-        const std::array<std::string, 4> names = {"general_goal_checker.xy_goal_tolerance",
+        const std::array<std::string, 5> names = {"general_goal_checker.xy_goal_tolerance",
           "general_goal_checker.yaw_goal_tolerance", "general_goal_checker.stateful",
-          "progress_checker.required_movement_radius"};
+          "progress_checker.required_movement_radius",
+          "FollowPath.GoalAngleCritic.threshold_to_consider"};
         for (std::size_t i = 0; i < response->values.size(); ++i) {
           rcl_interfaces::msg::Parameter parameter;
           parameter.name = names[i];
@@ -896,7 +899,8 @@ void Controller::navigate(const search_coverage::Waypoint & target, bool home)
           {"xy_tolerance", response->values[0].double_value},
           {"yaw_tolerance", response->values[1].double_value},
           {"stateful", response->values[2].bool_value},
-          {"progress_radius_m", response->values[3].double_value}});
+          {"progress_radius_m", response->values[3].double_value},
+          {"goal_angle_activation_m", response->values[4].double_value}});
         navigate(target_, returning_);
       });
     return;
@@ -917,15 +921,23 @@ void Controller::navigate(const search_coverage::Waypoint & target, bool home)
   // Retain its time allowance and the independent action wall-time deadline.
   request->parameters.push_back(rclcpp::Parameter(
     "progress_checker.required_movement_radius", policy.progress_radius_m).to_parameter_msg());
+  // MPPI's course default scores final yaw throughout the last 0.5 m. At a
+  // tight lateral correction this can favor remaining pointed at the goal
+  // heading over rotating to approach the goal. Match activation to this
+  // action's inner XY goal, including the larger recorded-home goal.
+  request->parameters.push_back(rclcpp::Parameter(
+    "FollowPath.GoalAngleCritic.threshold_to_consider",
+    policy.goal_angle_activation_m).to_parameter_msg());
   event("nav2_goal_policy", {{"xy_tolerance_m", policy.xy_tolerance_m},
       {"yaw_tolerance_rad", policy.yaw_tolerance_rad}, {"stateful", policy.stateful},
-      {"progress_radius_m", policy.progress_radius_m}, {"target", pose_json(target)}});
+      {"progress_radius_m", policy.progress_radius_m},
+      {"goal_angle_activation_m", policy.goal_angle_activation_m}, {"target", pose_json(target)}});
   parameter_client_->async_send_request(request,
     [this, generation](rclcpp::Client<rcl_interfaces::srv::SetParameters>::SharedFuture future) {
       if (done_ || !configuring_ || generation != navigation_configuration_generation_) {return;}
       configuring_ = false;
       const auto response = future.get();
-      if (response->results.size() != 4 ||
+      if (response->results.size() != 5 ||
       !std::all_of(response->results.begin(), response->results.end(),
       [](const auto & r) {return r.successful;}))
       {
