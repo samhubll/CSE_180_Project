@@ -1,0 +1,140 @@
+{
+  "kind": "offline_2d_map_point_visibility_bounds",
+  "viewpoint": {
+    "x_m": -11.75,
+    "y_m": -15.5,
+    "first_heading_rad": 0,
+    "intended_heading_rad": 1.5707963267948966,
+    "position_tolerance_m": 0.25,
+    "heading_tolerance_rad": 0.17453292519943295
+  },
+  "sensor": {
+    "radial_minimum_m": 2.7,
+    "radial_maximum_m": 8,
+    "minimum_usable_optical_depth_m": 2.611,
+    "horizontal_fov_rad": 1.25,
+    "camera_rear_offset_m": 0.0596
+  },
+  "clearance": {
+    "nominal_exact_m": 1.78,
+    "nominal_conservative_lower_bound_m": 1.771715728752538,
+    "whole_disk_true_clearance_lower_bound_from_exact_m": 1.53,
+    "whole_disk_true_clearance_lower_bound_from_conservative_m": 1.521715728752538
+  },
+  "targets": [
+    {
+      "target_x_m": -11.725,
+      "target_y_m": -11.005,
+      "minimum_radial_range_m": 4.30371810960291,
+      "maximum_radial_range_upper_bound_m": 4.804669521153148,
+      "minimum_optical_depth_m": 4.231969645348201,
+      "fov_absolute_angle_upper_bound_rad": 0.24902463949581322,
+      "fov_half_angle_rad": 0.625,
+      "fov_angular_margin_rad": 0.3759753605041868
+    },
+    {
+      "target_x_m": -11.575,
+      "target_y_m": -11.005,
+      "minimum_radial_range_m": 4.306670252751324,
+      "maximum_radial_range_upper_bound_m": 4.808005272982859,
+      "minimum_optical_depth_m": 4.205922418698162,
+      "fov_absolute_angle_upper_bound_rad": 0.28232426084005263,
+      "fov_half_angle_rad": 0.625,
+      "fov_angular_margin_rad": 0.34267573915994737
+    },
+    {
+      "target_x_m": -11.425,
+      "target_y_m": -11.005,
+      "minimum_radial_range_m": 4.314552438398767,
+      "maximum_radial_range_upper_bound_m": 4.816333850584034,
+      "minimum_optical_depth_m": 4.179875192048122,
+      "fov_absolute_angle_upper_bound_rad": 0.3154612359040197,
+      "fov_half_angle_rad": 0.625,
+      "fov_angular_margin_rad": 0.3095387640959803
+    },
+    {
+      "target_x_m": -11.125,
+      "target_y_m": -11.155000000000001,
+      "minimum_radial_range_m": 4.196382905400175,
+      "maximum_radial_range_upper_bound_m": 4.699320947850784,
+      "minimum_optical_depth_m": 3.9800595757962123,
+      "fov_absolute_angle_upper_bound_rad": 0.38798347782786935,
+      "fov_half_angle_rad": 0.625,
+      "fov_angular_margin_rad": 0.23701652217213065
+    },
+    {
+      "target_x_m": -10.975,
+      "target_y_m": -11.155000000000001,
+      "minimum_radial_range_m": 4.219587912998045,
+      "maximum_radial_range_upper_bound_m": 4.723175647929917,
+      "minimum_optical_depth_m": 3.954012349146172,
+      "fov_absolute_angle_upper_bound_rad": 0.4212474954231669,
+      "fov_half_angle_rad": 0.625,
+      "fov_angular_margin_rad": 0.20375250457683308
+    },
+    {
+      "target_x_m": -10.825,
+      "target_y_m": -11.155000000000001,
+      "minimum_radial_range_m": 4.247678432547344,
+      "maximum_radial_range_upper_bound_m": 4.751969863034818,
+      "minimum_optical_depth_m": 3.9279651224961327,
+      "fov_absolute_angle_upper_bound_rad": 0.45403895776562103,
+      "fov_half_angle_rad": 0.625,
+      "fov_angular_margin_rad": 0.17096104223437897
+    },
+    {
+      "target_x_m": -10.675,
+      "target_y_m": -11.155000000000001,
+      "minimum_radial_range_m": 4.2805635911202975,
+      "maximum_radial_range_upper_bound_m": 4.78560826630157,
+      "minimum_optical_depth_m": 3.9019178958460934,
+      "fov_absolute_angle_upper_bound_rad": 0.4862972759657569,
+      "fov_half_angle_rad": 0.625,
+      "fov_angular_margin_rad": 0.1387027240342431
+    },
+    {
+      "target_x_m": -10.675,
+      "target_y_m": -11.305,
+      "minimum_radial_range_m": 4.134905710566762,
+      "maximum_radial_range_upper_bound_m": 4.640148464109367,
+      "minimum_optical_depth_m": 3.754196732894263,
+      "fov_absolute_angle_upper_bound_rad": 0.4969453666183359,
+      "fov_half_angle_rad": 0.625,
+      "fov_angular_margin_rad": 0.12805463338166412
+    }
+  ],
+  "finite_validation": {
+    "passed": 216,
+    "total": 216,
+    "csv": "/tmp/west-robust-view-probes.csv"
+  },
+  "continuous_los_outer_envelope": {
+    "camera_origin_disk_radius_m": 0.26038896453552085,
+    "circumscribed_polygon_sides": 128,
+    "blocked_rectangle_intersections": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "source": "/tmp/west_los_envelope.cpp",
+    "results": "/tmp/west-los-envelope.txt"
+  },
+  "strong_route_validation": {
+    "waypoints": 72,
+    "sampled_safe_targets": 46231,
+    "witnessed_targets": 46231,
+    "remaining_targets": 0,
+    "target_grid_spacing_m": 0.15,
+    "proof_kind": "one fixed waypoint and one intended heading per target, visible at all 9 own-position probes times 3 own-yaw errors",
+    "summary": "/tmp/coverage72-independent-strong-safe-summary.txt",
+    "gap_csv": "/tmp/coverage72-independent-strong-safe-gaps.csv",
+    "witness_csv": "/tmp/coverage72-independent-strong-safe-witnesses.csv",
+    "temporary_header": "/tmp/coverage72-independent/search/coverage_plan.hpp"
+  },
+  "scope": "The eight west target bounds cover the declared continuous disk/yaw set in the fixed 2D raster model. The whole-route proof is only the stated finite target/pose/yaw audit; it does not prove continuous full-floor visibility, actual execution, localization accuracy, whole-body visibility or recognition."
+}

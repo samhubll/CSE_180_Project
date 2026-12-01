@@ -6,6 +6,7 @@
 #include <chrono>
 #include <deque>
 #include <functional>
+#include <map>
 #include <memory>
 #include <string>
 #include <vector>
@@ -70,6 +71,9 @@ private:
   bool pose_at(int64_t source, PoseSample & pose) const;
   bool current_pose(PoseSample & pose) const;
   bool ready(std::string & reason);
+  void queue_scan(sensor_msgs::msg::LaserScan::ConstSharedPtr scan);
+  void process_scans(int64_t now_ns);
+  void prune_scans(int64_t now_ns);
   void navigate(const search_coverage::Waypoint & target, bool home);
   void launch_worker(const std::string & mode, double angle = 0.0);
   void poll_worker();
@@ -99,6 +103,7 @@ private:
   bool enabled_ = false, have_map_ = false, have_amcl_ = false, home_recorded_ = false;
   bool returning_ = false, configuring_ = false, frozen_ = false, done_ = false;
   bool home_epoch_valid_ = true, have_map_odom_ = false;
+  bool home_action_succeeded_ = false;
   bool result_written_ = false, restore_requested_ = false, restore_acknowledged_ = false;
   int retiring_pid_ = -1;
   std::vector<rcl_interfaces::msg::Parameter> original_parameters_;
@@ -118,6 +123,17 @@ private:
   std::unique_ptr<search_localization::DistanceField> map_distance_;
   search_localization::QualityMetrics map_quality_;
   int64_t quality_ns_ = 0, last_quality_log_ns_ = 0;
+  struct PendingScan
+  {
+    sensor_msgs::msg::LaserScan::ConstSharedPtr message;
+    bool waiting_for_tf = false;
+  };
+  std::deque<PendingScan> pending_scans_;
+  int64_t newest_scan_source_ns_ = 0, last_scan_wait_log_ns_ = 0;
+  std::size_t scans_received_ = 0, scans_processed_ = 0, scan_pending_peak_ = 0;
+  std::size_t scan_tf_wait_attempts_ = 0, scans_waited_for_tf_ = 0;
+  std::size_t scans_recovered_after_tf_wait_ = 0;
+  std::map<std::string, std::size_t> scan_rejections_;
   double quality_median_limit_ = 0.20, quality_p90_limit_ = 0.50;
   geometry_msgs::msg::PoseWithCovarianceStamped amcl_;
   std::deque<nav_msgs::msg::Odometry> odometry_;

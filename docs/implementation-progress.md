@@ -9,8 +9,8 @@ editable source, not a completed report-acceptance result.
 ## Implemented behavior
 
 The default `search`/`mission_mode=perception` remains stationary. Explicit
-`full` mode executes the compiled 70-stop route with eight headings per stop
-(560 required views); `smoke` uses an explicitly labeled subset. The C++
+`full` mode executes the compiled 72-stop route with eight headings per stop
+(576 required views); `smoke` uses an explicitly labeled subset. The C++
 controller records its actual localized home before movement, supervises a
 separate MRTP Navigator process per action, checks actual action/arrival
 outcomes, validates source-time stationary scan evidence, drains eligible
@@ -117,6 +117,49 @@ changes require a new build and live smoke/transit/turn/return evidence before
 the full scenarios. The failed `smoke-navigation4` record is not a pass for
 the revised configuration.
 
+### Two-stop repeat: retained scan-consistency failure
+
+`/MRTP/CSE180/setup-logs/final/smoke-navigation5.json` is a failed two-stop
+repeat, not a complete mission. `project.sh` enters the workspace, so its
+relative output argument resolved there rather than inside the repository.
+Identity: `ce6ae82db40bec338be1c027c56527488fceb1d3018b4f5004d642d262ae649e`.
+The documented Release build exited 0, followed by fresh scoped results:
+search 101 reported checks, zero failures/errors; detector three reported
+checks, zero failures/errors and one existing copyright skip.
+
+The run credited **4/16 views** and stopped after **61.585385 wall seconds /
+38.841 simulated seconds** with `scan_map_localization_consistency`.
+One transit and five spins returned successful action results; the second
+spin at heading 1 was a bounded correction after its achieved heading missed
+the gate. Home was recorded from localization, but return was unverified.
+Stopped motion and all three cleanup flags were true. The preceding quality
+sample had 100 known hits and median/p90 residuals 0.030/0.120 m; the sample
+after failure had 97 hits and 0.030/0.060 m. These samples do not establish
+truth accuracy. The intervening source-time freshness failure is retained.
+
+Inspection found that the scan callback discarded a scan whenever its exact
+source-time TF was not yet available. The focused correction queues a bounded
+history for retry, retaining exact-time TF, the two-second freshness limit and
+existing residual thresholds. Its effect requires a fresh live repeat; this
+failure is not evidence that the correction passed.
+
+The independent 181.002014-wall-second probe passed its live contract/motion
+checks: 261 distinct processed arrays, 1.962249 simulated-source Hz / 1.441973
+wall Hz, with median/p95/maximum arrival ages 0.303/0.357/0.648 simulated
+seconds. It retained six warmup sources outside its new history separately.
+This southern-aisle run had empty detection arrays; these measurements verify
+processed-image timing, not positive-person localization accuracy. Probe:
+`setup-logs/final/smoke-navigation5-environment.json`.
+
+The Windows-mounted workspace uses 9p. After the build and tests finished,
+the regenerable build cache was copied to `/tmp/cse180-build-cache-dec01`
+and `/MRTP/CSE180/build` linked to it. Its original cache remains at
+`/MRTP/CSE180-build-cache-backup-dec01`, outside the workspace. Sources,
+installed nodes and documented build command remain in their original paths.
+Subsequent runtime evidence uses explicit absolute paths on Linux storage;
+raw results are copied back after a run. This cache change is not extracted-
+workspace portability evidence.
+
 ## Display/process correction
 
 Hot-loading the project configuration crashed the included RViz display during
@@ -149,9 +192,11 @@ remain explicit.
 The refined fixed-map route uses radial 2.7–8 m plus a separate minimum usable
 optical depth of 2.611 m. At exact planned poses it sees all native safe-floor
 cell centers and 99.7531% of all known-free floor, retaining 3.1608 m² of
-edge-floor gaps. One allowed combined pose/yaw perturbation loses 0.3150 m²
-of coarse safe-floor coverage. The model is therefore not a full-coverage or
-recognition guarantee. Current-route execution, actual-view replay and unknown
+edge-floor gaps. The earlier 70-stop model lost 0.3150 m² of coarse safe-floor
+coverage in one allowed perturbation. The 72-stop refinement retains a fixed
+waypoint/heading witness across 27 individual pose/yaw probes for every coarse
+safe target. These finite checks are not a full-coverage or recognition
+guarantee. Current-route execution, actual-view replay and unknown
 placements still need their own observed evidence.
 
 The strict final acceptance command must remain nonzero while any required

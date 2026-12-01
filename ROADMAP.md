@@ -99,8 +99,8 @@ Target: November 23 to 27. Dependency: milestones 1 and 2.
 - [x] Save a map picture showing waypoint order, viewing directions and gaps.
 - [ ] Close or explicitly justify the remaining reachable-floor coverage gaps
   and verify full open-area coverage. The revised exact-pose model sees all
-  reachable safe-floor cell centers, but edge-floor gaps and execution-
-  tolerance losses remain; full coverage is not established.
+  reachable safe-floor cell centers, but edge-floor gaps and continuous
+  execution/recognition acceptance remain; full coverage is not established.
 
 Acceptance: range and threshold notes contain measurements; the route covers
 each reachable open area from useful viewpoints. Use warehouse geometry and
@@ -109,10 +109,11 @@ sensor reach to choose the route, not knowledge of where default people stand.
 Measurement and planning deliverables are recorded in
 [detector-range.md](docs/detector-range.md) and
 [coverage-plan.md](docs/coverage-plan.md). Full coverage acceptance remains
-**unproven**: the current 70-stop plan uses independently measured 2.7–8 m
+**unproven**: the current 72-stop plan uses independently measured 2.7–8 m
 radial range and a separate 2.611 m optical-depth minimum. It has 99.7531%
-native-grid known-free visibility, leaving 3.1608 m² edge-floor gaps; pose/yaw
-tolerance probes also lose some safe-floor coverage. The 52-stop evidence
+native-grid known-free visibility, leaving 3.1608 m² edge-floor gaps. Each
+coarse safe target has a fixed viewpoint/heading passing 27 pose/yaw probes;
+continuous execution and recognition remain unverified. The 52-stop evidence
 remains labeled as historical. Map localization drift caused observed
 accuracy failures. Neither geometric visibility nor read-only planner success
 proves a completed search. The [near-range extension](docs/near-range-validation.md)
@@ -145,7 +146,7 @@ Acceptance: a complete default-world mission reaches its phases in order,
 perception remains live during movement, navigation failures are handled,
 and the robot returns to its actual recorded home within 0.25 m xy and
 0.10 rad yaw, with successful actions, stopped motion and verified cleanup.
-The full compiled route has 70 stops and 560 required views. Record achieved
+The full compiled route has 72 stops and 576 required views. Record achieved
 view evidence, actual home error and task results. Use Nav2 for motion and
 obstacle avoidance; a smoke subset or planned path does not satisfy acceptance.
 
@@ -287,7 +288,7 @@ transit and old-heading frames do not. Actual starting map xy/yaw is recorded
 before movement; achieved return and stopped cleanup gate successful completion.
 These are implementation facts, not a full-mission PASS.
 
-The revised geometry-only route has 70 stops with eight stationary headings
+The revised geometry-only route has 72 stops with eight stationary headings
 per stop. New near-range trials measured 90/90 recognized and accurately
 localized images in the nine post-cleanup repeats. All 130 trial images,
 the four supplementary duplicate-search setup warnings, source-time rejection

@@ -1,0 +1,10 @@
+{
+  "waypoints": 70,
+  "minimum_range_m": 2.7,
+  "maximum_range_m": 8,
+  "minimum_optical_depth_m": 2.611,
+  "sample_spacing_m": 0.03,
+  "all_known_free": {"visible": 1418780, "total": 1422292, "gap_area_m2": 3.1608},
+  "reachable_safe": {"visible": 1156916, "total": 1156916, "gap_area_m2": 0},
+  "full_coverage": false
+}

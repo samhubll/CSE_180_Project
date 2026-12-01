@@ -1,0 +1,30 @@
+Geometry-only refinement evidence, 2026-12-01.
+No ROS actions, simulator changes, person truth, or recognition claims in this check.
+Map: /opt/ros/jazzy/share/nav2_bringup/maps/warehouse.pgm
+Final route: 70 stops; 70/70 conservative-clear and connected; minimum 0.458786797 m.
+Measured planning policy: radial 2.7-8 m; optical depth >=2.611 m;
+sensor depth clip >=0.3 m; horizontal FOV 1.25 rad; eight headings per stop.
+Near-range evidence is recorded separately in docs/near-range-validation.md.
+Native 0.03 m: 1418780/1422292 known-free and 1156916/1156916 safe targets visible.
+Native sampled gap: 3512 edge targets, 3.1608 m2; full_coverage remains false.
+Coarse 0.15 m: 56818/56912 known-free; 46231/46231 safe; 94 gaps, 2.1150 m2.
+No old77/min3.2 visible native target is lost; 476 additional native targets gained.
+Remaining target exact clearance: max 0.106066 m; no residual >=0.20 m.
+Four former >=0.20 m targets pass 108/108 FIXED-intended-heading perturbation probes.
+Minimum probed camera range 2.705605 m; optical depth 2.661194 m.
+Required viewpoint (-9.145,19.745,3*pi/16), final stop 48, position gate 0.05 m.
+Nominal exact goal clearance 0.465 m, but permitted disk includes exact 0.415 m:
+visibility robustness is not whole-disk clearance certification.
+Current coarse candidate audit: 1156916 safe positions *8 phases; 8/94 nominal
+witnesses; 2 have common-yaw finite-probe witnesses but remain uncredited edge gaps.
+Whole-route 27-case sensitivity: safe 46217-46231/46231, known-free 56738-56818/56912;
+up to 3 perturbed goals below conservative planning clearance.
+Offline four-connected distance: 384.420 m before nominal return, 2.220 m return.
+Minimum settling/dwell budget: 1400 sim seconds before travel, turns, retries, return.
+Native machine-readable planned metrics: docs/assets/coverage-metrics.json.
+Baseline52 and baseline77/min3.2 evidence retained; actual mission evidence is separate.
+Integrated geometry/executed-evidence gtests: 12/12 pass; CLI SHA256 correlation verified.
+Final-source native replay matches the frozen70 planned metrics JSON exactly;
+zero newly missed native cells relative to baseline77/min3.2.
+Standalone compilation, cpplint, uncrustify and git diff --check pass.
+Reproduction commands, assumptions and limits: docs/coverage-plan.md.

@@ -998,7 +998,7 @@ std::vector<std::vector<double>> path_distances(
       << "<text x=\"746\" y=\"994\">plus ≥2 new processed images.</text>"
       << "<text x=\"746\" y=\"1020\">"
       << (executed ? "At least 2 distinct post-settle images." :
-  "Purple rings: 0.05 m arrival gate.")
+  "Purple rings: arrival gate ≤0.05 m.")
       << "</text><text x=\"746\" y=\"1042\">"
       << (executed ? "Only validated view records count." : "Other stops: 0.25 m arrival gate.")
       << "</text>"

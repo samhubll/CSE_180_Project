@@ -31,6 +31,7 @@ that the mission handled it correctly.
 
 | Scenario | Injection | Required observed response |
 | --- | --- | --- |
+| `temporary-obstacle` | Independent static box across the upcoming first-to-second aisle transit, after home is recorded | Actual avoidance/replanning or bounded explicit incomplete result, no false view credit; verify removal and a successful ordinary recovery transit. |
 | `failure-unreachable` | Explicit acknowledged smoke-only goal outside the map | Rejected/aborted or wall-timed-out action, bounded retries and incomplete result; no visited-view or home-success claim. |
 | `failure-detector` | Suspend the owned real detector during an active scan | Missing fresh processed images prevent view completion; cancel/stop with explicit incomplete result, then recover after resuming the detector. |
 | `failure-depth` | Suspend only the ROS depth bridge during an active scan | No latest/unmatched depth substitution; delayed eligible old images may finish normally, but new unmatched sources cannot become points or view credit. Stale health eventually fails safely. |
@@ -76,6 +77,80 @@ ros2 run search search --ros-args -p use_sim_time:=true \
 
 Normal full mode rejects a nonempty `validation_goal_override`, even if the
 acknowledgement is supplied. It always executes the compiled warehouse route.
+
+## Temporary obstacle: preregistered first-to-second transit
+
+The independent helper [temporary-obstacle.sh](../scripts/temporary-obstacle.sh)
+uses one fixed model, **`Validation temporary transit barrier`**. Before its
+first live test, the fixture is fixed as a **0.4 × 6.0 × 1.0 m** static box,
+centered at warehouse world/map **(2.3, -15.8, 0.5) m**, yaw **0 rad**. Its
+footprint is x=2.1–2.5 m, y=-18.8–-12.8 m; its base is at z=0. The first two
+compiled route centers are (0.665, -16.045) and (3.875, -15.655) m. This
+map/route-only placement crosses their direct eastward aisle transit while
+leaving the first robot viewpoint clear, including its 0.25 m position gate.
+It does not use person positions, force a route change in production, or
+guarantee a detour exists. Confirm actual floor placement and robot clearance
+before interpreting the live test; native fixture placement alone does not
+prove costmap observation or collision avoidance.
+
+Use a fresh two-stop smoke run, with the **60 wall-second navigation timeout
+and two attempts declared here before execution**. This shorter failure-test
+profile is not the normal full-mission profile. In the mission terminal:
+
+```bash
+bash scripts/run-mission.sh smoke "$fault_dir/obstacle.json" \
+  -p smoke_waypoints:=2 -p goal_wall_timeout_sec:=60.0 -p max_action_attempts:=2
+```
+
+In the independent fixture terminal, observe `/search/mission_status`. Spawn
+only after home has been recorded and the first waypoint is actually scanning,
+before the first-to-second transit. Save the status/event at insertion so a
+late spawn cannot be presented as an upcoming-transit test:
+
+```bash
+trap 'bash "$CSE180_PROJECT_ROOT/scripts/temporary-obstacle.sh" --remove' EXIT
+date -u '+spawn command UTC %Y-%m-%dT%H:%M:%SZ' >"$fault_dir/obstacle-onset.txt"
+bash scripts/temporary-obstacle.sh --spawn >"$fault_dir/obstacle-spawn.log" 2>&1
+# Observe the actual transit/result; retain costmap/laser, action and motion evidence.
+# After the mission reaches its bounded terminal result:
+date -u '+remove command UTC %Y-%m-%dT%H:%M:%SZ' >"$fault_dir/obstacle-removal.txt"
+bash scripts/temporary-obstacle.sh --remove >"$fault_dir/obstacle-remove.log" 2>&1
+trap - EXIT
+# With fresh stopped odometry and no owned goals remaining, repeat the ordinary path.
+bash scripts/run-mission.sh smoke "$fault_dir/obstacle-recovery.json" \
+  -p smoke_waypoints:=2
+```
+
+The helper submits an inline SDF with collision and visual box geometry; it
+downloads no model and calls no ROS goal, velocity, TF or localization API.
+`EntityFactory` uses the exact name and `allow_renaming:false`. Each mutation
+retains a unique `setup-logs/fixtures/*-temporary-obstacle-*` directory with
+the fixed plan, SDF/request, UTC command, actual Boolean service reply and
+native before/after pose snapshots through `scenario-fixture.sh --snapshot`.
+The service has a 12 wall-second outer bound / 5-second request timeout;
+eight bounded native observations verify exact-name presence or absence and
+pose within 0.01 m / 0.01 rad. A true reply without native insertion fails.
+The helper's ownership ledger records the observed native ID; removal refuses
+an unowned or replaced model with the same name. A pending acknowledged create
+with no native model can be cleared with `--remove`; a present unowned model
+requires explicit investigation, not deletion by name. The helper does not
+silently remove the barrier on successful spawn; cleanup is explicit above.
+
+Report actual action outcomes, achieved trajectory and whether the obstacle
+appeared in the local costmap. Avoidance/replanning requires observed motion
+around the actual obstacle, not a computed path alone. Alternatively, a bounded
+explicit failure must retain incomplete route/view status and cancellation /
+stopped-motion evidence. Verify native removal, then require successful actual
+recovery transit; a passing helper exit is never mission PASS evidence.
+
+Before live use, Bash syntax and nine synthetic-only cases passed in a private
+`/tmp/cse180-obstacle-offline-*` copy with ROS sourcing disabled and both native
+snapshots and Gazebo services replaced by stubs. They checked spawn/removal,
+already-absent cleanup, duplicate-name refusal, unowned/replaced-ID refusal,
+false acknowledgement, acknowledged-but-absent insertion and pending-entry
+recovery. The static SDF dimensions and exact-name request were inspected.
+These checks establish helper mechanics only; live insertion, sensor/costmap
+observation, obstacle handling and recovery remain required observations.
 
 ## Unreachable goal
 

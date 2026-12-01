@@ -43,7 +43,8 @@ inline bool in_view(double bearing, double heading, double fov = kHorizontalFovR
 }
 
 // Fixed-map geometry only; exact-pose sampled visibility is not execution proof.
-// The 70-stop route retains all baseline77/min3.2 native visible floor.
+// The 72-stop route retains all baseline70/min2.7 native visible floor.
+// Two additional robust views close the observed safe-floor pose counterexamples.
 // New near-range trials support radial >=2.7 m and optical depth >=2.611 m.
 // Low-clearance edge gaps remain; see docs/coverage-plan.md.
 inline const std::vector<Waypoint> & warehouse_waypoints()
@@ -70,6 +71,7 @@ inline const std::vector<Waypoint> & warehouse_waypoints()
     {-7.6749999999999998, -22.855, 0.19634954084936199, 0.050000000000000003},
     {-13.5, -23.5, 0, 0.25},
     {-13.5, -18.5, -1.571, 0.25},
+    {-11.75, -15.5, 0.0, 0.25},
     {-10.734999999999999, -13.945, 0, 0.25},
     {-13.5, -11.5, -1.571, 0.25},
     {-11.125, -9.0549999999999997, 0.19634954084936199, 0.050000000000000003},
@@ -96,7 +98,7 @@ inline const std::vector<Waypoint> & warehouse_waypoints()
     {-13.5, 22.5, 0.46400000000000002, 0.25},
     {-13.734999999999999, 24.155000000000001, 0, 0.25},
     {-9.9250000000000007, 24.695, 0, 0.050000000000000003},
-    {-9.1449999999999996, 19.745000000000001, 0.58904862254808599, 0.050000000000000003},
+    {-9.121, 19.739, 0.58904862254808599, 0.03},
     {-6.9249999999999998, 19.745000000000001, 0, 0.050000000000000003},
     {-4.7350000000000003, 19.655000000000001, 0, 0.050000000000000003},
     {7.5, 22.5, -2.5310000000000001, 0.25},
@@ -119,6 +121,7 @@ inline const std::vector<Waypoint> & warehouse_waypoints()
     {8.5, -21.5, -0.78500000000000003, 0.25},
     {8.2249999999999996, -20.905000000000001, 0, 0.050000000000000003},
     {1.625, -23.004999999999999, 0, 0.050000000000000003},
+    {1.95, -20.7, 0.0, 0.25},
   };
   return waypoints;
 }

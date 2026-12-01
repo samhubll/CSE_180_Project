@@ -1,0 +1,102 @@
+{
+  "kind": "offline_2d_map_point_visibility_bounds",
+  "viewpoint": {
+    "x_m": -9.121,
+    "y_m": 19.739,
+    "first_heading_rad": 0.5890486225480862,
+    "position_tolerance_m": 0.03,
+    "heading_tolerance_rad": 0.17453292519943295
+  },
+  "sensor": {
+    "radial_minimum_m": 2.7,
+    "radial_maximum_m": 8,
+    "usable_optical_depth_minimum_m": 2.611,
+    "horizontal_fov_rad": 1.25,
+    "camera_rear_offset_m": 0.0596
+  },
+  "clearance": {
+    "nominal_exact_m": 0.48899999999999955,
+    "nominal_conservative_lower_bound_m": 0.4803015151901672,
+    "whole_disk_true_clearance_lower_bound_from_exact_m": 0.4589999999999995,
+    "whole_disk_true_clearance_lower_bound_from_conservative_m": 0.45030151519016726,
+    "minimum_recomputed_local_conservative_estimator_in_dense_probes_m": 0.4422721529744675
+  },
+  "targets": [
+    {
+      "target_x_m": -6.925,
+      "target_y_m": 21.275,
+      "bearing_from_goal_rad": 0.6103591265479961,
+      "base_bearing_minus_intended_rad": 0.021310503999909858,
+      "minimum_radial_range_m": 2.708356878953746,
+      "minimum_optical_depth_m": 2.658242923769326,
+      "fov_maximum_absolute_angle_bound_rad": 0.2292840987105356,
+      "fov_half_angle_rad": 0.625,
+      "fov_margin_rad": 0.39571590128946443,
+      "fov_halfplane_minimum_margin_m": 1.1199771218773622
+    },
+    {
+      "target_x_m": -6.895,
+      "target_y_m": 21.275,
+      "bearing_from_goal_rad": 0.6040012384239102,
+      "base_bearing_minus_intended_rad": 0.014952615875823971,
+      "minimum_radial_range_m": 2.7330656073214463,
+      "minimum_optical_depth_m": 2.68570226814291,
+      "fov_maximum_absolute_angle_bound_rad": 0.22262145592479826,
+      "fov_half_angle_rad": 0.625,
+      "fov_margin_rad": 0.40237854407520174,
+      "fov_halfplane_minimum_margin_m": 1.1458418907464267
+    },
+    {
+      "target_x_m": -6.865,
+      "target_y_m": 21.275,
+      "bearing_from_goal_rad": 0.5977583915930814,
+      "base_bearing_minus_intended_rad": 0.008709769044995208,
+      "minimum_radial_range_m": 2.7578781724121235,
+      "minimum_optical_depth_m": 2.7131616125164926,
+      "fov_maximum_absolute_angle_bound_rad": 0.21607806789687037,
+      "fov_half_angle_rad": 0.625,
+      "fov_margin_rad": 0.40892193210312966,
+      "fov_halfplane_minimum_margin_m": 1.17170665961549
+    },
+    {
+      "target_x_m": -6.895,
+      "target_y_m": 21.245,
+      "bearing_from_goal_rad": 0.5948136437344548,
+      "base_bearing_minus_intended_rad": 0.0057650211863685685,
+      "minimum_radial_range_m": 2.7162394885005394,
+      "minimum_optical_depth_m": 2.6736198674471487,
+      "fov_maximum_absolute_angle_bound_rad": 0.213642608247835,
+      "fov_half_angle_rad": 0.625,
+      "fov_margin_rad": 0.411357391752165,
+      "fov_halfplane_minimum_margin_m": 1.1610410266215303
+    }
+  ],
+  "dense_validation": {
+    "passed": 59204,
+    "total": 59204,
+    "boundary_directions": 360,
+    "heading_samples": 41,
+    "includes_center": true,
+    "csv": "/tmp/pocket-balanced-3-dense.csv",
+    "finite_108_csv": "/tmp/pocket-balanced-3-108.csv"
+  },
+  "continuous_los_outer_envelope": {
+    "camera_origin_disk_radius_m": 0.04038896453552085,
+    "circumscribed_polygon_sides": 128,
+    "blocked_rectangle_intersections": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "source": "/tmp/pocket_los_envelope.cpp",
+    "results": "/tmp/pocket-los-envelope.txt"
+  },
+  "proof_notes": [
+    "Distance to the fixed union of blocked cell rectangles/map boundary is 1-Lipschitz. The conservative nominal value is a lower bound on that exact distance, hence nominal_bound - tolerance is a true clearance lower bound throughout the disk. This does not imply the independently recomputed per-cell conservative estimator stays above that bound.",
+    "Radial and optical minima over the position disk are norm(v)-tolerance and dot(v,u)-tolerance. For these target bearings and +/-10 degree yaw interval, the minimum cosine occurs at a yaw endpoint; neither interval contains an interior cosine minimum.",
+    "For a simple FOV angular bound, camera displacement from nominal base is at most offset+tolerance, so target-bearing deviation is at most asin((offset+tolerance)/base_target_distance). Add the nominal bearing error and yaw-error bound.",
+    "Every possible camera origin is inside a disk of radius position_tolerance + 2*offset*sin(yaw_tolerance/2) around the nominal camera. Its convex hull with the target is enclosed by a circumscribed 128-gon hull. No blocked cell rectangle touches that outer polygon for any of the four targets.",
+    "These are numerical bounds for 2D raster point visibility under declared map/pose/sensor assumptions. They do not prove physical execution, calibration accuracy, whole-body visibility or recognition."
+  ]
+}

@@ -26,6 +26,11 @@ void advance(sm::ViewEvidence & view, int64_t from, int64_t to)
   }
   EXPECT_TRUE(view.update(to, pose(to)));
 }
+
+sm::CompletionEvidence successful_return()
+{
+  return {16, 16, true, true, true, 0.12, 0.04, 0.25, 0.10, 0, 0};
+}
 }  // namespace
 
 TEST(MissionView, EmptyProcessedImagesCountAfterSettlingAndDwell)
@@ -271,4 +276,97 @@ TEST(MissionAction, CancellationIsTerminalAndOnlySuccessAdvances)
   EXPECT_EQ(budget.finish(sm::ActionOutcome::Aborted), sm::AttemptDecision::Retry);
   EXPECT_EQ(budget.finish(sm::ActionOutcome::Succeeded), sm::AttemptDecision::Advance);
   EXPECT_THROW(sm::AttemptBudget invalid(0), std::invalid_argument);
+}
+
+TEST(MissionCompletion, RequiresEveryViewAndDoesNotDependOnAnyPersonCount)
+{
+  auto evidence = successful_return();
+  std::string reason;
+  EXPECT_TRUE(sm::can_complete(evidence, &reason));
+  EXPECT_TRUE(reason.empty());
+  evidence.views_completed = 15;
+  EXPECT_FALSE(sm::can_complete(evidence, &reason));
+  EXPECT_EQ(reason, "required_views_incomplete");
+  evidence.views_completed = 17;
+  EXPECT_FALSE(sm::can_complete(evidence));
+  evidence.views_required = evidence.views_completed = 0;
+  EXPECT_FALSE(sm::can_complete(evidence));
+}
+
+TEST(MissionCompletion, FailedHomeActionCannotPassEvenAtPerfectHomeCoordinates)
+{
+  auto evidence = successful_return();
+  evidence.home_action_succeeded = false;
+  evidence.home_xy_error_m = evidence.home_yaw_error_rad = 0;
+  std::string reason;
+  EXPECT_FALSE(sm::can_complete(evidence, &reason));
+  EXPECT_EQ(reason, "home_action_not_succeeded");
+}
+
+TEST(MissionCompletion, RequiresRecordedHomeAndCompatibleLocalizationEpoch)
+{
+  auto evidence = successful_return();
+  evidence.home_recorded = false;
+  EXPECT_FALSE(sm::can_complete(evidence));
+  evidence = successful_return();
+  evidence.localization_epoch_valid = false;
+  std::string reason;
+  EXPECT_FALSE(sm::can_complete(evidence, &reason));
+  EXPECT_EQ(reason, "home_epoch_invalid");
+}
+
+TEST(MissionCompletion, AppliesInclusiveAchievedReturnAndStationaryBoundaries)
+{
+  auto evidence = successful_return();
+  evidence.home_xy_error_m = 0.25;
+  evidence.home_yaw_error_rad = 0.10;
+  evidence.linear_speed_mps = 0.02;
+  evidence.angular_speed_rps = -0.03;
+  EXPECT_TRUE(sm::can_complete(evidence));
+  evidence.home_xy_error_m += 0.000001;
+  EXPECT_FALSE(sm::can_complete(evidence));
+  evidence.home_xy_error_m = 0.25;
+  evidence.home_yaw_error_rad += 0.000001;
+  EXPECT_FALSE(sm::can_complete(evidence));
+  evidence = successful_return();
+  evidence.linear_speed_mps = 0.020001;
+  EXPECT_FALSE(sm::can_complete(evidence));
+  evidence = successful_return();
+  evidence.angular_speed_rps = -0.030001;
+  EXPECT_FALSE(sm::can_complete(evidence));
+}
+
+TEST(MissionCompletion, RejectsUnknownNonfiniteAndNegativeReturnMeasurements)
+{
+  EXPECT_FALSE(sm::can_complete(sm::CompletionEvidence{}));
+  for (auto member : {&sm::CompletionEvidence::home_xy_error_m,
+      &sm::CompletionEvidence::home_yaw_error_rad,
+      &sm::CompletionEvidence::linear_speed_mps,
+      &sm::CompletionEvidence::angular_speed_rps})
+  {
+    auto evidence = successful_return();
+    evidence.*member = std::numeric_limits<double>::quiet_NaN();
+    EXPECT_FALSE(sm::can_complete(evidence));
+    evidence.*member = std::numeric_limits<double>::infinity();
+    EXPECT_FALSE(sm::can_complete(evidence));
+  }
+  auto evidence = successful_return();
+  evidence.home_xy_error_m = -1;
+  EXPECT_FALSE(sm::can_complete(evidence));
+}
+
+TEST(MissionCompletion, HonorsTighterConfiguredGatesAndRejectsLooserOnes)
+{
+  auto evidence = successful_return();
+  evidence.home_xy_tolerance_m = 0.10;
+  EXPECT_FALSE(sm::can_complete(evidence));
+  evidence = successful_return();
+  evidence.home_yaw_tolerance_rad = 0.03;
+  EXPECT_FALSE(sm::can_complete(evidence));
+  evidence = successful_return();
+  evidence.home_xy_tolerance_m = 0.250001;
+  EXPECT_FALSE(sm::can_complete(evidence));
+  evidence = successful_return();
+  evidence.home_yaw_tolerance_rad = 0.100001;
+  EXPECT_FALSE(sm::can_complete(evidence));
 }

@@ -27,6 +27,9 @@ namespace
 {
 using Json = nlohmann::json;
 using Steady = std::chrono::steady_clock;
+constexpr std::size_t kMaximumPendingScans = 40;
+constexpr int64_t kScanHistoryNs = 2000000000LL;
+constexpr int64_t kScanQualityIntervalNs = 500000000LL;
 double elapsed(Steady::time_point since)
 {
   return std::chrono::duration<double>(Steady::now() - since).count();
@@ -120,7 +123,7 @@ Controller::Controller(
     }
   }
   if (max_attempts_ < 1 || max_attempts_ > 3 || return_xy_ > 0.25 ||
-    return_yaw_ > search_coverage::kMaximumHeadingErrorRad)
+    return_yaw_ > 0.10)
   {
     throw std::runtime_error("Invalid bounded action budget or loose home tolerances");
   }
@@ -152,40 +155,9 @@ Controller::Controller(
       }
     });
   scan_subscription_ = node_.create_subscription<sensor_msgs::msg::LaserScan>(
-    "/scan", rclcpp::SensorDataQoS(), [this](const sensor_msgs::msg::LaserScan & scan) {
-      const auto source = search_perception::stamp_ns(scan.header.stamp);
-      if (!map_distance_ || source <= 0 || source - quality_ns_ < 500000000LL ||
-      !std::isfinite(scan.angle_min) || !std::isfinite(scan.angle_increment))
-      {
-        return;
-      }
-      geometry_msgs::msg::TransformStamped transform;
-      try {
-        transform = tf_.lookupTransform("map", scan.header.frame_id, rclcpp::Time(source));
-      } catch (const tf2::TransformException &) {
-        return;
-      }
-      std::vector<search_localization::Hit> hits;
-      const std::size_t stride = std::max<std::size_t>(1, scan.ranges.size() / 180);
-      for (std::size_t i = 0; i < scan.ranges.size(); i += stride) {
-        const double range = scan.ranges[i];
-        if (!std::isfinite(range) || range < std::max(0.1f, scan.range_min) ||
-        range > std::min(30.0f, scan.range_max)) {continue;}
-        const double angle = scan.angle_min + i * scan.angle_increment;
-        geometry_msgs::msg::PointStamped ray, mapped;
-        ray.point.x = range * std::cos(angle); ray.point.y = range * std::sin(angle);
-        tf2::doTransform(ray, mapped, transform);
-        hits.push_back({mapped.point.x, mapped.point.y});
-      }
-      map_quality_ = map_distance_->evaluate(hits);
-      quality_ns_ = source;
-      if (source / 5000000000LL != last_quality_log_ns_ / 5000000000LL) {
-        last_quality_log_ns_ = source;
-        event("scan_map_quality", {{"source_ns", source}, {"support", map_quality_.support},
-          {"finite_hits", map_quality_.finite_hits}, {"known_hits", map_quality_.known_hits},
-          {"median_m", map_quality_.median_m}, {"p90_m", map_quality_.p90_m},
-          {"sufficient", map_quality_.sufficient}});
-      }
+    "/scan", rclcpp::SensorDataQoS(),
+    [this](sensor_msgs::msg::LaserScan::ConstSharedPtr scan) {
+      queue_scan(std::move(scan));
     });
   amcl_subscription_ = node_.create_subscription<geometry_msgs::msg::PoseWithCovarianceStamped>(
     amcl_topic_, rclcpp::QoS(10).reliable().transient_local(),
@@ -317,6 +289,128 @@ void Controller::on_amcl(const geometry_msgs::msg::PoseWithCovarianceStamped & p
   have_amcl_ = valid;
   if (valid) {amcl_ = pose; amcl_ns_ = stamp;}
   if (!valid && home_recorded_ && !done_) {fail("invalid_or_uncertain_amcl");}
+}
+
+void Controller::prune_scans(int64_t now_ns)
+{
+  while (!pending_scans_.empty()) {
+    const auto source = search_perception::stamp_ns(pending_scans_.front().message->header.stamp);
+    if (now_ns - source > kScanHistoryNs) {
+      ++scan_rejections_["expired"];
+    } else if (source <= quality_ns_) {
+      ++scan_rejections_["superseded"];
+    } else {
+      break;
+    }
+    pending_scans_.pop_front();
+  }
+}
+
+void Controller::queue_scan(sensor_msgs::msg::LaserScan::ConstSharedPtr scan)
+{
+  ++scans_received_;
+  const auto now = node_.now().nanoseconds();
+  const auto source = search_perception::stamp_ns(scan->header.stamp);
+  if (now <= 0) {++scan_rejections_["clock_not_ready"]; return;}
+  if (source <= 0 || scan->header.frame_id.empty()) {
+    ++scan_rejections_["source_header"]; return;
+  }
+  if (source > now) {++scan_rejections_["future_source"]; return;}
+  if (now - source > kScanHistoryNs) {++scan_rejections_["stale_arrival"]; return;}
+  if (source <= newest_scan_source_ns_) {
+    ++scan_rejections_["duplicate_or_out_of_order"]; return;
+  }
+  if (scan->ranges.empty() || scan->ranges.size() > 20000 ||
+    !std::isfinite(scan->angle_min) || !std::isfinite(scan->angle_max) ||
+    !std::isfinite(scan->angle_increment) || scan->angle_increment == 0 ||
+    !std::isfinite(scan->range_min) || !std::isfinite(scan->range_max) ||
+    scan->range_min < 0 || scan->range_max <= scan->range_min ||
+    !std::isfinite(scan->time_increment) || scan->time_increment < 0 ||
+    !std::isfinite(scan->scan_time) || scan->scan_time < 0)
+  {
+    ++scan_rejections_["malformed_geometry"]; return;
+  }
+  newest_scan_source_ns_ = source;
+  prune_scans(now);
+  if (pending_scans_.size() >= kMaximumPendingScans) {
+    pending_scans_.pop_front();
+    ++scan_rejections_["queue_overflow"];
+  }
+  pending_scans_.push_back({std::move(scan), false});
+  scan_pending_peak_ = std::max(scan_pending_peak_, pending_scans_.size());
+}
+
+void Controller::process_scans(int64_t now_ns)
+{
+  if (now_ns <= 0) {return;}
+  prune_scans(now_ns);
+  if (!map_distance_) {return;}
+  // Choose the newest eligible scan with an available EXACT source-time TF.
+  // A newly arrived scan need not have received its corresponding /tf yet;
+  // retain it and try older eligible scans instead of dropping or blocking it.
+  for (std::size_t cursor = pending_scans_.size(); cursor > 0; --cursor) {
+    auto & pending = pending_scans_[cursor - 1];
+    const auto & scan = *pending.message;
+    const auto source = search_perception::stamp_ns(scan.header.stamp);
+    if (source > now_ns ||
+      (quality_ns_ > 0 && source - quality_ns_ < kScanQualityIntervalNs))
+    {
+      continue;
+    }
+    geometry_msgs::msg::TransformStamped transform;
+    try {
+      transform = tf_.lookupTransform("map", scan.header.frame_id, rclcpp::Time(source));
+    } catch (const tf2::TransformException &) {
+      ++scan_tf_wait_attempts_;
+      if (!pending.waiting_for_tf) {
+        pending.waiting_for_tf = true;
+        ++scans_waited_for_tf_;
+      }
+      if (last_scan_wait_log_ns_ == 0 || now_ns - last_scan_wait_log_ns_ >= 1000000000LL) {
+        last_scan_wait_log_ns_ = now_ns;
+        event("scan_waiting_for_source_tf", {{"source_ns", source},
+            {"age_sim_sec", (now_ns - source) * 1e-9},
+            {"pending", pending_scans_.size()}, {"tf_wait_attempts", scan_tf_wait_attempts_}});
+      }
+      continue;
+    }
+    const auto & translation = transform.transform.translation;
+    if (!finite_quaternion(transform.transform.rotation) ||
+      !std::isfinite(translation.x) || !std::isfinite(translation.y) ||
+      !std::isfinite(translation.z))
+    {
+      ++scan_rejections_["invalid_source_tf"];
+      pending_scans_.erase(pending_scans_.begin() + static_cast<std::ptrdiff_t>(cursor - 1));
+      continue;
+    }
+    std::vector<search_localization::Hit> hits;
+    const std::size_t stride = std::max<std::size_t>(1, scan.ranges.size() / 180);
+    for (std::size_t i = 0; i < scan.ranges.size(); i += stride) {
+      const double range = scan.ranges[i];
+      if (!std::isfinite(range) || range < std::max(0.1f, scan.range_min) ||
+        range > std::min(30.0f, scan.range_max)) {continue;}
+      const double angle = scan.angle_min + i * scan.angle_increment;
+      geometry_msgs::msg::PointStamped ray, mapped;
+      ray.point.x = range * std::cos(angle); ray.point.y = range * std::sin(angle);
+      tf2::doTransform(ray, mapped, transform);
+      hits.push_back({mapped.point.x, mapped.point.y});
+    }
+    map_quality_ = map_distance_->evaluate(hits);
+    quality_ns_ = source;
+    ++scans_processed_;
+    const bool retried = pending.waiting_for_tf;
+    if (retried) {++scans_recovered_after_tf_wait_;}
+    if (source / 5000000000LL != last_quality_log_ns_ / 5000000000LL) {
+      last_quality_log_ns_ = source;
+      event("scan_map_quality", {{"source_ns", source}, {"support", map_quality_.support},
+          {"finite_hits", map_quality_.finite_hits}, {"known_hits", map_quality_.known_hits},
+          {"median_m", map_quality_.median_m}, {"p90_m", map_quality_.p90_m},
+          {"sufficient", map_quality_.sufficient}, {"retried_source_tf", retried},
+          {"age_sim_sec", (now_ns - source) * 1e-9}, {"pending", pending_scans_.size()}});
+    }
+    prune_scans(now_ns);
+    break;
+  }
 }
 
 bool Controller::pose_at(int64_t source, PoseSample & pose) const
@@ -451,6 +545,7 @@ void Controller::navigate(const search_coverage::Waypoint & target, bool home)
 {
   target_ = target;
   returning_ = home;
+  if (home) {home_action_succeeded_ = false;}
   configuring_ = true;
   state(home ? "returning_home" : "traveling");
   if (original_parameters_.empty()) {
@@ -580,6 +675,7 @@ void Controller::action_finished(const std::string & outcome)
     state("recovery");
     return;
   }
+  if (returning_ && action_mode_ == "navigate") {home_action_succeeded_ = true;}
   state("arrival_verification");
 }
 
@@ -649,6 +745,7 @@ void Controller::tick()
   if (home_recorded_ && elapsed(clock_wall_) > clock_timeout_) {
     fail("simulation_clock_stalled"); return;
   }
+  process_scans(sim);
   std::string not_ready;
   if (!ready(not_ready)) {
     if (elapsed(waiting_log_wall_) > 5.0) {
@@ -731,6 +828,13 @@ void Controller::tick()
         {"actual", {current.x, current.y, current.yaw}}, {"returning_home", returning_}});
     if (returning_) {
       home_xy_error_ = xy; home_yaw_error_ = yaw;
+      const CompletionEvidence evidence{route_.size() * 8, views_completed_,
+        home_recorded_, home_epoch_valid_, home_action_succeeded_, xy, yaw,
+        return_xy_, return_yaw_, current.linear_speed, current.angular_speed};
+      std::string reason;
+      if (!can_complete(evidence, &reason)) {
+        fail("completion_guard_" + reason); return;
+      }
       frozen_ = true;
       state("finalizing");
       finalize("completed", "all_required_views_and_home_verified");
@@ -951,6 +1055,7 @@ void Controller::write_result(const std::string & status, const std::string & re
   Json result = {{"schema_version", 1}, {"status", status}, {"reason", reason},
     {"mode", mode_}, {"source_identity", source_identity_},
     {"home_recorded", home_recorded_}, {"home_epoch_valid", home_epoch_valid_},
+    {"home_navigation_action_succeeded", home_action_succeeded_},
     {"home", pose_json(home_)}, {"home_xy_tolerance_m", return_xy_},
     {"home_yaw_tolerance_rad", return_yaw_}, {"stopped", stopped()},
     {"cleanup", {{"cancellation_responses_received", cancellations_complete()},
@@ -959,6 +1064,15 @@ void Controller::write_result(const std::string & status, const std::string & re
     {"localization_quality", {{"source_ns", quality_ns_}, {"support", map_quality_.support},
         {"median_m", map_quality_.median_m}, {"p90_m", map_quality_.p90_m},
         {"max_median_m", quality_median_limit_}, {"max_p90_m", quality_p90_limit_}}},
+    {"scan_processing", {{"received", scans_received_}, {"processed", scans_processed_},
+        {"pending", pending_scans_.size()}, {"pending_peak", scan_pending_peak_},
+        {"maximum_pending", kMaximumPendingScans}, {"history_sim_sec", 2.0},
+        {"quality_interval_sim_sec", 0.5}, {"exact_source_tf", true},
+        {"newest_received_source_ns", newest_scan_source_ns_},
+        {"tf_wait_attempts", scan_tf_wait_attempts_},
+        {"scans_waited_for_tf", scans_waited_for_tf_},
+        {"scans_recovered_after_tf_wait", scans_recovered_after_tf_wait_},
+        {"rejections", scan_rejections_}}},
     {"return", {{"xy_error", home_xy_error_}, {"yaw_error", home_yaw_error_},
         {"action_result", status == "completed" ? "success" : "unverified"}}},
     {"waypoints_required", route_.size()}, {"views_required", route_.size() * 8},

@@ -110,11 +110,11 @@ results and checks the detector's actual settings. It starts a detector only
 if absent, and cleans up only the detector/processes that it owns.
 
 ```bash
-# Full compiled route: 70 stops, eight headings each, 560 required views.
-bash scripts/project.sh mission full setup-logs/mission/default-run-01/result.json
+# Full compiled route: 72 stops, eight headings each, 576 required views.
+bash scripts/project.sh mission full /tmp/cse180-validation/default-run-01/result.json
 
 # Separate, later integration subset; never run both commands concurrently.
-bash scripts/project.sh smoke setup-logs/mission/smoke-run-01/result.json \
+bash scripts/project.sh smoke /tmp/cse180-validation/smoke-run-01/result.json \
   -p smoke_waypoints:=2 -p smoke_start_index:=0
 ```
 
@@ -123,6 +123,10 @@ optional owned-detector `.detector.log`, `.events.jsonl` and per-action result
 files beside the mission result. It embeds a source/configuration identity
 and rejects a mismatch with the compiled implementation. The default wrapper
 path is a new timestamped directory under `setup-logs/mission/`.
+Use absolute result paths: `project.sh` enters the workspace before launching
+the wrapper. On this Windows/9p mount, Linux `/tmp` avoids synchronous evidence
+writes on the host filesystem. Copy each completed run's directory into the
+repository's ignored `setup-logs/` afterwards; preserve failed runs too.
 
 The full route is hardcoded C++ map geometry; it never reads person truth or
 stops at a known count. Its current model requires radial range **2.7–8 m**,
@@ -130,12 +134,14 @@ a separate usable optical-axis depth of at least **2.611 m**, and FOV 1.25 rad.
 The [annotated map and coverage record](docs/coverage-plan.md) retain all edge
 floor and remaining gaps. Nominal native-grid visibility is 99.7531% of all
 known-free floor, with **3.1608 m²** of edge-floor gaps; all nominal safe-floor
-cell centers are visible. Actual tolerance perturbations lose some safe
-coverage, so neither those percentages nor finding default people prove a
+cell centers are visible. The 72-stop plan also passes the documented 27-point
+pose/yaw probes with a fixed viewpoint/heading witness per coarse safe target.
+Finite probes do not certify every possible pose, full-body visibility or
+recognition; neither those percentages nor finding default people prove a
 complete warehouse search.
 
 Allow a sustained full run. Settling/dwell alone is
-`70 × 8 × (0.5 + 2.0) = 1400` simulated seconds, before travel, turning,
+`72 × 8 × (0.5 + 2.0) = 1440` simulated seconds, before travel, turning,
 retries, delayed-image drain and return. A two-stop smoke run cannot stand in
 for this route. Actual mission time must be recorded.
 

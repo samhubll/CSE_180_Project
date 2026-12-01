@@ -11,8 +11,8 @@ confirmation and approximately 0.5 m horizontal scoring requirements remain
 in force. A successful default-world search alone does not prove complete
 coverage or success for unknown placements.
 
-The current compiled full route has **70 stops × 8 headings = 560 required
-views**. Settling and minimum dwell alone take at least **1400 simulated
+The current compiled full route has **72 stops × 8 headings = 576 required
+views**. Settling and minimum dwell alone take at least **1440 simulated
 seconds**, before navigation, turning, delayed-input drain and home return.
 The current conditional coverage model uses radial camera range **2.7–8 m**
 and a separate optical-axis depth **at least 2.611 m**. See

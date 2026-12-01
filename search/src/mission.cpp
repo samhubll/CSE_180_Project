@@ -216,4 +216,39 @@ void AttemptBudget::reset()
   terminal_ = false;
 }
 
+bool can_complete(const CompletionEvidence & evidence, std::string * reason)
+{
+  std::string rejected;
+  if (evidence.views_required == 0 || evidence.views_completed != evidence.views_required) {
+    rejected = "required_views_incomplete";
+  } else if (!evidence.home_recorded) {
+    rejected = "home_not_recorded";
+  } else if (!evidence.localization_epoch_valid) {
+    rejected = "home_epoch_invalid";
+  } else if (!evidence.home_action_succeeded) {
+    rejected = "home_action_not_succeeded";
+  } else if (!std::isfinite(evidence.home_xy_tolerance_m) ||
+    evidence.home_xy_tolerance_m <= 0 || evidence.home_xy_tolerance_m > 0.25 ||
+    !std::isfinite(evidence.home_yaw_tolerance_rad) ||
+    evidence.home_yaw_tolerance_rad <= 0 || evidence.home_yaw_tolerance_rad > 0.10)
+  {
+    rejected = "invalid_home_tolerances";
+  } else if (!std::isfinite(evidence.home_xy_error_m) || evidence.home_xy_error_m < 0 ||
+    !std::isfinite(evidence.home_yaw_error_rad) || evidence.home_yaw_error_rad < 0 ||
+    !std::isfinite(evidence.linear_speed_mps) || !std::isfinite(evidence.angular_speed_rps))
+  {
+    rejected = "nonfinite_or_invalid_home_measurements";
+  } else if (evidence.home_xy_error_m > evidence.home_xy_tolerance_m) {
+    rejected = "home_xy_gate";
+  } else if (evidence.home_yaw_error_rad > evidence.home_yaw_tolerance_rad) {
+    rejected = "home_yaw_gate";
+  } else if (std::abs(evidence.linear_speed_mps) > 0.02 ||
+    std::abs(evidence.angular_speed_rps) > 0.03)
+  {
+    rejected = "robot_not_stopped";
+  }
+  if (reason) {*reason = rejected;}
+  return rejected.empty();
+}
+
 }  // namespace search_mission

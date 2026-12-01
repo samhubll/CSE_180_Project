@@ -5,6 +5,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <limits>
 #include <string>
 #include <vector>
 
@@ -99,6 +100,25 @@ private:
   std::size_t attempts_ = 0;
   bool terminal_ = false;
 };
+
+struct CompletionEvidence
+{
+  std::size_t views_required = 0;
+  std::size_t views_completed = 0;
+  bool home_recorded = false;
+  bool localization_epoch_valid = false;
+  bool home_action_succeeded = false;
+  double home_xy_error_m = std::numeric_limits<double>::quiet_NaN();
+  double home_yaw_error_rad = std::numeric_limits<double>::quiet_NaN();
+  double home_xy_tolerance_m = 0.25;
+  double home_yaw_tolerance_rad = 0.10;
+  double linear_speed_mps = std::numeric_limits<double>::quiet_NaN();
+  double angular_speed_rps = std::numeric_limits<double>::quiet_NaN();
+};
+
+// Person count is deliberately absent: all required views and actual home
+// return must pass even in an empty world or after an arbitrary number of finds.
+bool can_complete(const CompletionEvidence & evidence, std::string * reason = nullptr);
 
 }  // namespace search_mission
 
