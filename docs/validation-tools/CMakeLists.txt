@@ -54,6 +54,8 @@ install(TARGETS clock_startup_probe DESTINATION bin)
 
 add_executable(navigator_first_clock_probe navigator_first_clock_probe.cpp)
 file(SHA256 "${CMAKE_CURRENT_SOURCE_DIR}/navigator_first_clock_probe.cpp" first_clock_probe_sha)
+set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS
+  "${CMAKE_CURRENT_SOURCE_DIR}/navigator_first_clock_probe.cpp")
 target_compile_definitions(navigator_first_clock_probe PRIVATE
   PROBE_SOURCE_SHA="${first_clock_probe_sha}"
   PRODUCTION_WORKER_SOURCE_SHA="34fdc27b0bbe12392600e9c7856aabf3506059d3881aca3b49bb844824cd7daf")
@@ -63,6 +65,8 @@ install(TARGETS navigator_first_clock_probe DESTINATION bin)
 
 add_executable(ros_fork_clock_launcher ros_fork_clock_launcher.cpp)
 file(SHA256 "${CMAKE_CURRENT_SOURCE_DIR}/ros_fork_clock_launcher.cpp" fork_clock_launcher_sha)
+set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS
+  "${CMAKE_CURRENT_SOURCE_DIR}/ros_fork_clock_launcher.cpp")
 target_compile_definitions(ros_fork_clock_launcher PRIVATE
   FORK_LAUNCHER_SOURCE_SHA="${fork_clock_launcher_sha}")
 target_link_libraries(ros_fork_clock_launcher nlohmann_json::nlohmann_json)

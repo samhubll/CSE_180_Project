@@ -238,6 +238,13 @@ explicitly distinguished from the existing `rejections` counter; adding records
 does not change those counters or strict pass conditions. Overflow is reported
 as incomplete diagnostic detail, never hidden. No latest-TF fallback is used.
 
+For accepted processed images, each sample also records the full map-frame
+base and optical translations and quaternions at that exact source timestamp.
+These supplement the existing base xy/yaw values for checking a separately
+declared 3D coverage domain, including camera height and tilt. Recording these
+values does not impose a height/tilt gate, prove visibility, or change A4/B3
+acceptance. Older captures without the fields cannot establish those bounds.
+
 A source earlier than the first received stream stamp supports a discovery-gap
 explanation for that source. A missing match inside retained bounds requires
 further investigation; increased warmup alone does not explain it. TF errors
