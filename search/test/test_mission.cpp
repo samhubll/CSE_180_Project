@@ -98,13 +98,18 @@ TEST(MissionScan, ModerateObservedResidualsAllowRecoveryButNeverEarnReadiness)
     sm::ScanHealth::Healthy);
   EXPECT_EQ(sm::assess_scan_quality(true, 40, second, second, 0.50, 1.0).health,
     sm::ScanHealth::Recoverable);
+  // Actual first-full-run failure: healthy majority with a large endpoint tail.
+  EXPECT_EQ(sm::assess_scan_quality(true, 92, second, second, 0.06, 1.440365767).health,
+    sm::ScanHealth::Recoverable);
+  EXPECT_EQ(sm::assess_scan_quality(true, 40, second, second, 0.50, 3.0).health,
+    sm::ScanHealth::Recoverable);
   EXPECT_EQ(sm::assess_scan_quality(true, 40, second, second, 0.20001, 0.50).health,
     sm::ScanHealth::Recoverable);
   EXPECT_EQ(sm::assess_scan_quality(true, 40, second, second, 0.20, 0.50001).health,
     sm::ScanHealth::Recoverable);
   EXPECT_EQ(sm::assess_scan_quality(true, 40, second, second, 0.50001, 1.0).health,
     sm::ScanHealth::Fatal);
-  EXPECT_EQ(sm::assess_scan_quality(true, 40, second, second, 0.50, 1.00001).health,
+  EXPECT_EQ(sm::assess_scan_quality(true, 40, second, second, 0.50, 3.00001).health,
     sm::ScanHealth::Fatal);
 }
 

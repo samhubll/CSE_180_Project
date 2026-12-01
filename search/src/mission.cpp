@@ -302,7 +302,11 @@ ScanAssessment assess_scan_quality(
   {
     return {ScanHealth::Fatal, "invalid_scan_residuals"};
   }
-  if (median_m > 0.50 || p90_m > 1.0) {
+  // A minority of scan endpoints can hit dynamic objects or map boundaries.
+  // Permit a stopped, bounded update for any tail within the distance-field
+  // diagnostic's 3 m clipping domain, provided the median still agrees.
+  // Readiness/resumption below retains the strict 0.20/0.50 m limits.
+  if (median_m > 0.50 || p90_m > 3.0) {
     return {ScanHealth::Fatal, "extreme_scan_residuals"};
   }
   if (median_m > median_limit || p90_m > p90_limit) {

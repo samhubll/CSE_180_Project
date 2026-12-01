@@ -275,4 +275,33 @@ At 19:32 UTC the first full 72-stop / 576-view run started under
 `/tmp/cse180-validation/20261201-default-01/`. Its independent native fixture
 check found only the original validation people. All 72 read-only Nav2 planning
 legs passed with zero planned endpoint error; that is planning evidence only.
-Full execution, scoring, actual coverage and home return remain pending.
+The run failed safely after **5/576 views**, with 571 views uncompleted. Its
+fresh supported scan had median **0.060000 m**, p90 **1.440366 m**, and support
+92. This exceeded the previous 1.0 m recovery-entry tail cap, so no stopped
+localization recovery was attempted. No people were confirmed in this short
+southern subset; the independent full-mission scorer correctly failed. Worker
+reaping, cancellation responses, original Nav2 parameters and stopped motion
+were verified. See `docs/data/default-full-failure-20261201.json`; the raw
+result and failed score are retained under the run directory above.
+
+The next correction permits a bounded **stopped recovery attempt** for p90
+tails up to the distance diagnostic's existing 3.0 m clipping domain, provided
+the median remains at most 0.50 m and the source is fresh and supported. It
+does not change strict readiness/resumption (median 0.20 m, p90 0.50 m), person
+scoring, source-time localization, recovery budgets or epoch checks. Regression
+checks include the actual failed residuals, the diagnostic-domain boundary and
+the rejection immediately above it. Source identity
+`d392979e31725a644495bbc80b0d830c881a4b77953b3be3d12d721ef65d6b40`
+built successfully with the documented command. Fresh package checks reported
+125 search tests with zero errors/failures/skips and three detector tests with
+zero errors/failures and one existing skip. The new two-stop live smoke is
+running under `/tmp/cse180-validation/20261201-recovery-03/`; live smoke/full
+validation remains pending.
+
+The seven retained build/unit acceptance records in `docs/acceptance-evidence/`
+describe the earlier `06f60a9...` source identity. They are preserved history;
+the evaluator must mark them stale for the changed source, rather than use
+them to certify the current build. The final full suite must regenerate these
+records. The default-01 probe was interrupted after its mission had failed;
+its ROS context shut down before JSON finalization. The raw interruption log
+is retained, and that probe supplies no completed A4/B3 result.

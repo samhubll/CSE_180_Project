@@ -223,7 +223,7 @@ Controller::Controller(
           {"maximum_nomotion_requests", 10}, {"request_cadence_wall_sec", 1.0},
           {"request_response_timeout_wall_sec", 1.0}, {"relaxes_acceptance", false}}},
       {"scan_residual_recovery", {{"eligibility_max_median_m", 0.50},
-          {"eligibility_max_p90_m", 1.0}, {"maximum_age_sim_sec", 2.0},
+          {"eligibility_max_p90_m", 3.0}, {"maximum_age_sim_sec", 2.0},
           {"minimum_support", 40}, {"strict_max_median_m", quality_median_limit_},
           {"strict_max_p90_m", quality_p90_limit_}, {"relaxes_acceptance", false}}},
       {"covariance_negative_roundoff_tolerance", 1e-9}, {"source_identity", source_identity_}});
