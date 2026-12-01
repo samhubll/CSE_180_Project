@@ -47,6 +47,18 @@ bool finite_quaternion(const geometry_msgs::msg::Quaternion & q)
   const double norm = q.x * q.x + q.y * q.y + q.z * q.z + q.w * q.w;
   return std::isfinite(norm) && std::abs(norm - 1.0) < 0.01;
 }
+bool correction_reference(
+  tf2_ros::Buffer & buffer, int64_t now_ns, double & x, double & y, int64_t & source_ns)
+{
+  // Latest TF is used only for this fresh control/epoch diagnostic. Person
+  // localization and view credit still require exact image-time transforms.
+  const auto odom_base = buffer.lookupTransform("odom", "base_link", rclcpp::Time(0));
+  source_ns = search_perception::stamp_ns(odom_base.header.stamp);
+  x = odom_base.transform.translation.x;
+  y = odom_base.transform.translation.y;
+  return source_ns > 0 && source_ns <= now_ns && now_ns - source_ns <= 300000000LL &&
+         std::isfinite(x) && std::isfinite(y) && finite_quaternion(odom_base.transform.rotation);
+}
 }  // namespace
 
 Controller::Controller(
@@ -229,6 +241,7 @@ Controller::Controller(
       {"dwell_sim_sec", 2.0}, {"required_distinct_images", 2},
       {"max_linear_speed_mps", 0.02}, {"max_angular_speed_rps", 0.03},
       {"localization_jump_xy_m", 0.5}, {"localization_jump_yaw_rad", 0.35},
+      {"localization_jump_reference", "same_fresh_odom_base_point"},
       {"covariance_recovery", {{"wall_timeout_sec", 30.0}, {"maximum_per_view", 1},
           {"eligibility_max_xy_variance", 1.0}, {"eligibility_max_yaw_variance", 0.48},
           {"healthy_source_updates", 3}, {"healthy_source_span_sim_sec", 1.0},
@@ -437,10 +450,18 @@ void Controller::localization_recovery_tick(int64_t sim_ns)
   try {
     const auto transform = tf_.lookupTransform("map", "odom", rclcpp::Time(0));
     const auto & translation = transform.transform.translation;
-    if (!finite_quaternion(transform.transform.rotation) ||
+    double reference_x = 0, reference_y = 0;
+    int64_t reference_ns = 0;
+    if (correction_reference(tf_, sim_ns, reference_x, reference_y, reference_ns) &&
+      (!finite_quaternion(transform.transform.rotation) ||
       localization_window_.cumulative_jump(translation.x, translation.y,
-      tf2::getYaw(transform.transform.rotation)))
+      tf2::getYaw(transform.transform.rotation), reference_x, reference_y)))
     {
+      event("localization_discontinuity", {{"context", "recovery_anchor"},
+          {"previous", localization_recovery_records_.back()["map_odom_anchor"]},
+          {"current", {translation.x, translation.y, tf2::getYaw(transform.transform.rotation)}},
+          {"odom_reference_xy", {reference_x, reference_y}},
+          {"odom_reference_source_ns", reference_ns}});
       epoch_invalidated("cumulative_map_odom_jump_during_localization_recovery");
       quarantine_();
       return;
@@ -795,13 +816,24 @@ bool Controller::ready(std::string & reason, bool permit_localization_wait)
     const double x = map_odom.transform.translation.x, y = map_odom.transform.translation.y;
     const double yaw = tf2::getYaw(map_odom.transform.rotation);
     if (!std::isfinite(x) || !std::isfinite(y)) {reason = "invalid_map_odom"; return false;}
+    double reference_x = 0, reference_y = 0;
+    int64_t reference_ns = 0;
+    if (!correction_reference(tf_, now, reference_x, reference_y, reference_ns)) {
+      reason = "fresh_odometry_tf_for_epoch_check"; return false;
+    }
+    const auto correction = map_correction_delta(
+      {last_map_odom_x_, last_map_odom_y_, last_map_odom_yaw_}, {x, y, yaw},
+      reference_x, reference_y);
     if (have_map_odom_ && home_recorded_ &&
-      (std::hypot(x - last_map_odom_x_, y - last_map_odom_y_) > 0.5 ||
-      angle_error(yaw, last_map_odom_yaw_) > 0.35))
+      (correction.translation_m > 0.5 || correction.yaw_rad > 0.35))
     {
       home_epoch_valid_ = false;
       event("localization_discontinuity", {{"previous", {last_map_odom_x_,
             last_map_odom_y_, last_map_odom_yaw_}}, {"current", {x, y, yaw}},
+          {"translation_at_base_m", correction.translation_m},
+          {"yaw_change_rad", correction.yaw_rad},
+          {"odom_reference_xy", {reference_x, reference_y}},
+          {"odom_reference_source_ns", reference_ns},
           {"quarantined_people", people_()}});
       quarantine_();
       reason = "localization_discontinuity"; return false;
@@ -1032,9 +1064,30 @@ void Controller::processed_image(int64_t source_ns)
     return;
   }
   if (view_.observe(source_ns, captured, now)) {
-    view_pose_records_.push_back({{"source_ns", source_ns}, {"x", captured.x},
-        {"y", captured.y}, {"yaw", captured.yaw}, {"linear_speed", captured.linear_speed},
-        {"angular_speed", captured.angular_speed}});
+    Json record = {{"source_ns", source_ns}, {"x", captured.x},
+      {"y", captured.y}, {"yaw", captured.yaw}, {"linear_speed", captured.linear_speed},
+      {"angular_speed", captured.angular_speed}};
+    // Supplement the existing scan proof with full source-time poses so an
+    // offline 3D coverage audit can check height/tilt for every credited image.
+    // Missing metadata is explicit and cannot certify a 3D coverage domain.
+    try {
+      const auto base = tf_.lookupTransform("map", "base_link", rclcpp::Time(source_ns));
+      const auto optical = tf_.lookupTransform("map",
+        node_.get_parameter("optical_frame").as_string(), rclcpp::Time(source_ns));
+      const auto full_pose = [](const geometry_msgs::msg::TransformStamped & transform) {
+          const auto & p = transform.transform.translation;
+          const auto & q = transform.transform.rotation;
+          return Json{{"translation", {p.x, p.y, p.z}},
+          {"rotation_xyzw", {q.x, q.y, q.z, q.w}}};
+        };
+      record["base_transform_at_image"] = full_pose(base);
+      record["optical_transform_at_image"] = full_pose(optical);
+      record["source_time_3d_tf_available"] = true;
+    } catch (const tf2::TransformException & error) {
+      record["source_time_3d_tf_available"] = false;
+      record["source_time_3d_tf_error"] = error.what();
+    }
+    view_pose_records_.push_back(std::move(record));
     last_view_source_ = source_ns;
     event("processed_image", {{"source_ns", source_ns}, {"waypoint", waypoint_ + 1},
         {"heading", heading_}, {"captured_pose", {captured.x, captured.y, captured.yaw}},
@@ -1386,10 +1439,28 @@ bool Controller::epoch_consistent()
   try {
     const auto transform = tf_.lookupTransform("map", "odom", rclcpp::Time(0));
     const auto & p = transform.transform.translation;
-    if (have_map_odom_ &&
-      (std::hypot(p.x - last_map_odom_x_, p.y - last_map_odom_y_) > 0.5 ||
-      angle_error(tf2::getYaw(transform.transform.rotation), last_map_odom_yaw_) > 0.35))
+    double reference_x = 0, reference_y = 0;
+    int64_t reference_ns = 0;
+    if (!correction_reference(tf_, node_.now().nanoseconds(),
+      reference_x, reference_y, reference_ns))
     {
+      // The readiness watchdog bounds unavailable current input. Do not call
+      // an unobserved correction a discontinuity or reset compatible tracks.
+      return true;
+    }
+    const auto correction = map_correction_delta(
+      {last_map_odom_x_, last_map_odom_y_, last_map_odom_yaw_},
+      {p.x, p.y, tf2::getYaw(transform.transform.rotation)}, reference_x, reference_y);
+    if (have_map_odom_ &&
+      (correction.translation_m > 0.5 || correction.yaw_rad > 0.35))
+    {
+      event("localization_discontinuity", {{"context", "before_observation"},
+          {"previous", {last_map_odom_x_, last_map_odom_y_, last_map_odom_yaw_}},
+          {"current", {p.x, p.y, tf2::getYaw(transform.transform.rotation)}},
+          {"translation_at_base_m", correction.translation_m},
+          {"yaw_change_rad", correction.yaw_rad},
+          {"odom_reference_xy", {reference_x, reference_y}},
+          {"odom_reference_source_ns", reference_ns}});
       epoch_invalidated("map_odom_discontinuity_before_observation");
       return false;
     }

@@ -47,6 +47,26 @@ struct ViewPolicy
 bool finite_pose(const PoseSample & pose);
 double angle_error(double actual, double intended);
 
+struct FrameTransform2D
+{
+  double x;
+  double y;
+  double yaw;
+};
+
+struct PoseCorrection
+{
+  double translation_m;
+  double yaw_rad;
+};
+
+// Evaluate both map<-odom transforms at the SAME current base point in odom.
+// Raw transform-translation differences depend on the chosen odom origin.
+// Invalid inputs/results return infinities so jump guards fail closed.
+PoseCorrection map_correction_delta(
+  const FrameTransform2D & before, const FrameTransform2D & after,
+  double odom_x, double odom_y);
+
 struct NavigationGoalPolicy
 {
   double xy_tolerance_m;
@@ -194,7 +214,7 @@ public:
   int64_t healthy_source_floor_ns() const {return healthy_source_floor_ns_;}
   bool healthy_ready() const;
   bool expired(double wall_sec) const;
-  bool cumulative_jump(double x, double y, double yaw) const;
+  bool cumulative_jump(double x, double y, double yaw, double odom_x, double odom_y) const;
   bool request_due(double wall_sec, bool stopped) const;
   void request_started(double wall_sec);
   void request_finished() {request_in_flight_ = false;}

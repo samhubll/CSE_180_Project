@@ -87,6 +87,96 @@ std::array<double, 36> covariance(double x, double y, double yaw)
 }
 }  // namespace
 
+TEST(MissionLocalization, RotationAboutCurrentBaseDoesNotInventATranslationJump)
+{
+  const double odom_x = 50, odom_y = -30, correction_yaw = 0.04;
+  const sm::FrameTransform2D before{0, 0, 0};
+  const sm::FrameTransform2D after{
+    odom_x - std::cos(correction_yaw) * odom_x + std::sin(correction_yaw) * odom_y,
+    odom_y - std::sin(correction_yaw) * odom_x - std::cos(correction_yaw) * odom_y,
+    correction_yaw};
+  ASSERT_GT(std::hypot(after.x - before.x, after.y - before.y), 0.5);
+  const auto correction = sm::map_correction_delta(before, after, odom_x, odom_y);
+  EXPECT_NEAR(correction.translation_m, 0, 1e-12);
+  EXPECT_NEAR(correction.yaw_rad, correction_yaw, 1e-12);
+  sm::RecoveryWindow window;
+  window.begin(0, second, before.x, before.y, before.yaw);
+  EXPECT_FALSE(window.cumulative_jump(after.x, after.y, after.yaw, odom_x, odom_y));
+}
+
+TEST(MissionLocalization, CorrectionIsInvariantToTranslatedAndRotatedOdomCoordinates)
+{
+  const sm::FrameTransform2D before{1.2, -3.4, 0.15};
+  const sm::FrameTransform2D after{1.3, -3.35, 0.18};
+  const double odom_x = 4, odom_y = 2.7;
+  const auto original = sm::map_correction_delta(before, after, odom_x, odom_y);
+  // Define old odom coordinates = R(phi) * new coordinates + shift. Compose
+  // both transforms with that same change of coordinates and re-express base.
+  const double shift_x = 100, shift_y = -80, phi = 0.7;
+  const auto rebase = [shift_x, shift_y, phi](const sm::FrameTransform2D & frame) {
+      return sm::FrameTransform2D{
+      frame.x + std::cos(frame.yaw) * shift_x - std::sin(frame.yaw) * shift_y,
+      frame.y + std::sin(frame.yaw) * shift_x + std::cos(frame.yaw) * shift_y,
+      frame.yaw + phi};
+    };
+  const auto rebased_before = rebase(before), rebased_after = rebase(after);
+  const double rebased_x = std::cos(phi) * (odom_x - shift_x) +
+    std::sin(phi) * (odom_y - shift_y);
+  const double rebased_y = -std::sin(phi) * (odom_x - shift_x) +
+    std::cos(phi) * (odom_y - shift_y);
+  const auto rebased = sm::map_correction_delta(
+    rebased_before, rebased_after, rebased_x, rebased_y);
+  EXPECT_NEAR(rebased.translation_m, original.translation_m, 1e-12);
+  EXPECT_NEAR(rebased.yaw_rad, original.yaw_rad, 1e-12);
+  EXPECT_LT(original.translation_m, 0.5);
+  EXPECT_GT(std::hypot(rebased_after.x - rebased_before.x,
+      rebased_after.y - rebased_before.y), 0.5);
+}
+
+TEST(MissionLocalization, ActualLargeBaseCorrectionAndYawJumpStillFailClosed)
+{
+  const auto translated = sm::map_correction_delta({0, 0, 0}, {0.6, 0, 0}, 4, 2.7);
+  EXPECT_NEAR(translated.translation_m, 0.6, 1e-12);
+  EXPECT_DOUBLE_EQ(translated.yaw_rad, 0);
+  sm::RecoveryWindow window;
+  window.begin(0, second, 0, 0, 0);
+  EXPECT_TRUE(window.cumulative_jump(0.6, 0, 0, 4, 2.7));
+  // Conversely, a rotation can displace base by >0.5 m with no raw translation.
+  const auto rotated = sm::map_correction_delta({0, 0, 0}, {0, 0, 0.04}, 20, 0);
+  EXPECT_GT(rotated.translation_m, 0.5);
+  EXPECT_TRUE(window.cumulative_jump(0, 0, 0.04, 20, 0));
+  EXPECT_TRUE(window.cumulative_jump(0, 0, 0.35001, 0, 0));
+  const double pi = 3.14159265358979323846;
+  const auto wrapped = sm::map_correction_delta({0, 0, pi - 0.01},
+      {0, 0, -pi + 0.01}, 0, 0);
+  EXPECT_NEAR(wrapped.yaw_rad, 0.02, 1e-12);
+}
+
+TEST(MissionLocalization, InvalidTransformBaseAndOverflowReturnUnboundedCorrection)
+{
+  const double nan = std::numeric_limits<double>::quiet_NaN();
+  const double inf = std::numeric_limits<double>::infinity();
+  for (std::size_t index = 0; index < 8; ++index) {
+    for (double invalid : {nan, inf, -inf}) {
+      std::array<double, 8> values{};
+      values[index] = invalid;
+      const auto correction = sm::map_correction_delta(
+        {values[0], values[1], values[2]}, {values[3], values[4], values[5]},
+        values[6], values[7]);
+      EXPECT_TRUE(std::isinf(correction.translation_m));
+      EXPECT_TRUE(std::isinf(correction.yaw_rad));
+    }
+  }
+  const double maximum = std::numeric_limits<double>::max();
+  const auto overflow = sm::map_correction_delta({-maximum, 0, 0}, {maximum, 0, 0}, 0, 0);
+  EXPECT_TRUE(std::isinf(overflow.translation_m));
+  EXPECT_TRUE(std::isinf(overflow.yaw_rad));
+  sm::RecoveryWindow window;
+  window.begin(0, second, 0, 0, 0);
+  EXPECT_TRUE(window.cumulative_jump(0, 0, 0, nan, 0));
+  EXPECT_TRUE(window.cumulative_jump(0, 0, 0, 0, inf));
+}
+
 TEST(MissionNavigation, InnerGoalsReserveRoomWithinOrdinaryTightAndPocketGates)
 {
   for (const auto & sample : {std::array<double, 2>{0.25, 0.10}, {0.05, 0.020},
@@ -348,7 +438,7 @@ TEST(MissionRecovery, HealthyResetPreservesDeadlineSourceWatermarkRequestBudgetA
   EXPECT_EQ(window.first_healthy_source_ns(), 4 * second);
   EXPECT_EQ(window.request_count(), 1U);
   EXPECT_FALSE(window.request_due(100.5, true));
-  EXPECT_TRUE(window.cumulative_jump(1.6, 2, 0));
+  EXPECT_TRUE(window.cumulative_jump(1.6, 2, 0, 0, 0));
   EXPECT_FALSE(window.expired(129.99));
   EXPECT_TRUE(window.expired(130));
 }
@@ -384,7 +474,7 @@ TEST(MissionRecovery, SourceFloorRejectsQueuedPrestopHealthAndCannotRetreatOrRen
   EXPECT_EQ(window.healthy_count(), 0U);
   EXPECT_FALSE(window.observe(sm::AmclHealth::Healthy, 5500000000LL));
   EXPECT_EQ(window.request_count(), 1U);
-  EXPECT_TRUE(window.cumulative_jump(0.6, 0, 0));
+  EXPECT_TRUE(window.cumulative_jump(0.6, 0, 0, 0, 0));
   EXPECT_TRUE(window.expired(130));
 }
 
@@ -442,17 +532,17 @@ TEST(MissionRecovery, NomotionRequestsAreStoppedRateLimitedSingleFlightAndBounde
 TEST(MissionRecovery, CumulativeEpochJumpUsesEntryAnchorAndWrappedYaw)
 {
   sm::RecoveryWindow window;
-  EXPECT_TRUE(window.cumulative_jump(0, 0, 0));
+  EXPECT_TRUE(window.cumulative_jump(0, 0, 0, 0, 0));
   window.begin(0, second, 1, 2, 0);
-  EXPECT_FALSE(window.cumulative_jump(1.2, 2, 0));
-  EXPECT_FALSE(window.cumulative_jump(1.4, 2, 0));
-  EXPECT_TRUE(window.cumulative_jump(1.6, 2, 0));
-  EXPECT_FALSE(window.cumulative_jump(1.5, 2, 0.35));
-  EXPECT_TRUE(window.cumulative_jump(1, 2, 0.35001));
-  EXPECT_TRUE(window.cumulative_jump(1, std::numeric_limits<double>::infinity(), 0));
+  EXPECT_FALSE(window.cumulative_jump(1.2, 2, 0, 0, 0));
+  EXPECT_FALSE(window.cumulative_jump(1.4, 2, 0, 0, 0));
+  EXPECT_TRUE(window.cumulative_jump(1.6, 2, 0, 0, 0));
+  EXPECT_FALSE(window.cumulative_jump(1.5, 2, 0.35, 0, 0));
+  EXPECT_TRUE(window.cumulative_jump(1, 2, 0.35001, 0, 0));
+  EXPECT_TRUE(window.cumulative_jump(1, std::numeric_limits<double>::infinity(), 0, 0, 0));
   window.begin(0, second, 0, 0, 3.10);
-  EXPECT_FALSE(window.cumulative_jump(0, 0, -3.10));
-  EXPECT_TRUE(window.cumulative_jump(0, 0, -2.80));
+  EXPECT_FALSE(window.cumulative_jump(0, 0, -3.10, 0, 0));
+  EXPECT_TRUE(window.cumulative_jump(0, 0, -2.80, 0, 0));
 }
 
 TEST(MissionRecovery, BeginValidatesInputsAndResetsPriorRecoveryCounters)

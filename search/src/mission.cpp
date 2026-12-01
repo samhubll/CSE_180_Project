@@ -30,6 +30,28 @@ double angle_error(double actual, double intended)
   return std::abs(std::remainder(actual - intended, tau));
 }
 
+PoseCorrection map_correction_delta(
+  const FrameTransform2D & before, const FrameTransform2D & after,
+  double odom_x, double odom_y)
+{
+  const double inf = std::numeric_limits<double>::infinity();
+  for (double value : {before.x, before.y, before.yaw, after.x, after.y, after.yaw,
+      odom_x, odom_y})
+  {
+    if (!std::isfinite(value)) {return {inf, inf};}
+  }
+  const double yaw = angle_error(after.yaw, before.yaw);
+  const double cosine_delta = std::cos(after.yaw) - std::cos(before.yaw);
+  const double sine_delta = std::sin(after.yaw) - std::sin(before.yaw);
+  // Subtract transformed points algebraically, keeping the common point and
+  // avoiding needless subtraction of two large absolute map positions.
+  const double dx = (after.x - before.x) + cosine_delta * odom_x - sine_delta * odom_y;
+  const double dy = (after.y - before.y) + sine_delta * odom_x + cosine_delta * odom_y;
+  const double translation = std::hypot(dx, dy);
+  if (!std::isfinite(translation) || !std::isfinite(yaw)) {return {inf, inf};}
+  return {translation, yaw};
+}
+
 NavigationGoalPolicy navigation_goal_policy(
   double position_tolerance_m, double yaw_tolerance_rad)
 {
@@ -420,12 +442,14 @@ bool RecoveryWindow::expired(double wall_sec) const
          wall_sec - begun_wall_ >= 30.0;
 }
 
-bool RecoveryWindow::cumulative_jump(double x, double y, double yaw) const
+bool RecoveryWindow::cumulative_jump(
+  double x, double y, double yaw, double odom_x, double odom_y) const
 {
-  const double yaw_change = angle_error(yaw, anchor_yaw_);
-  return !begun_ || !std::isfinite(x) || !std::isfinite(y) || !std::isfinite(yaw) ||
-         !std::isfinite(yaw_change) ||
-         std::hypot(x - anchor_x_, y - anchor_y_) > 0.5 || yaw_change > 0.35;
+  const auto correction = map_correction_delta(
+    {anchor_x_, anchor_y_, anchor_yaw_}, {x, y, yaw}, odom_x, odom_y);
+  return !begun_ || !std::isfinite(correction.translation_m) ||
+         !std::isfinite(correction.yaw_rad) || correction.translation_m > 0.5 ||
+         correction.yaw_rad > 0.35;
 }
 
 bool RecoveryWindow::request_due(double wall_sec, bool stopped) const

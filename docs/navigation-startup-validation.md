@@ -209,3 +209,25 @@ audit checks whether the raw map-to-odom translation metric depends on the
 odometry origin; it does not establish that as this failure's cause. The
 [retained summary](data/smoke-localization-epoch-failure-20261201.json) pins raw
 mission, history and aborted-diagnostic evidence. The full retry did not start.
+
+## Coordinate-invariant correction guard
+
+The guard now applies both old/new map-to-odom transforms to the **same fresh
+odometry-frame robot point**. Comparing transform translations alone depends
+on the chosen odometry origin. The change retains the 0.5 m / 0.35 rad limits,
+finite/fresh current-input watchdogs, bounded recovery and image-time-only
+localization. All three guards use the same metric; future failures record
+the old/new transforms and reference point/source timestamp. Four pure C++
+regressions cover rotation about the robot, coordinate rebasing, genuine jumps
+and malformed/overflow inputs. This fixes the coordinate dependence without
+asserting that it caused smoke11.
+
+The prescribed build passed at source `02d1e0fd847575a52a67c44b70fc65f7e8df1d12f1ada836c674cd1b37e546a6`; fresh checks reported
+**134 search tests**, zero errors/failures/skips, and **three detector tests**,
+zero errors/failures with one existing skip. The simulation was restarted
+through the normal course launch and configured initial pose, without a truth
+initializer. A fresh two-stop smoke is running; full scan/home acceptance is
+pending. Each credited image now also retains full exact source-time camera
+and base transforms for a later 3D execution-domain audit. Supplementary
+metadata does not change the existing scan-credit gates. See
+[epoch-reference-build-20261201.json](data/epoch-reference-build-20261201.json).

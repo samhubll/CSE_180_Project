@@ -452,3 +452,11 @@ restored. Full execution/home/scoring remain unverified. See
 [data/smoke-localization-epoch-failure-20261201.json](data/smoke-localization-epoch-failure-20261201.json).
 The old world was then stopped and relaunched through the ordinary course
 launch and configured initial pose, without a truth-seeded pose helper.
+
+The coordinate-dependent map-to-odom translation guard was corrected to
+evaluate the pose correction at a common fresh odometry-frame robot point.
+The 0.5 m / 0.35 rad limits remain. New credited-image metadata retains full
+source-time camera/base poses for the 3D audit. Source `02d1e0fd847575a52a67c44b70fc65f7e8df1d12f1ada836c674cd1b37e546a6` built with
+134 passing search checks and three passing detector checks (one existing
+skip); a fresh normally initialized Gazebo smoke has started. Its result and
+full acceptance remain pending. See [epoch-reference-build-20261201.json](data/epoch-reference-build-20261201.json).

@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "source_identity": "02d1e0fd847575a52a67c44b70fc65f7e8df1d12f1ada836c674cd1b37e546a6",
+  "observed_at_utc": "2026-12-01T22:57:37Z",
+  "scope": "actual prescribed build and scoped checks; live smoke/full results pending",
+  "build_command": "bash scripts/project.sh build",
+  "build_exit_code": 0,
+  "search": {
+    "tests": 134,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0
+  },
+  "detector": {
+    "tests": 3,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 1
+  },
+  "change": "Evaluate old/new map-to-odom at the same fresh odom-base point; unchanged 0.5 m / 0.35 rad limits. Credit records supplement existing scan proof with exact source-time full base/optical transforms.",
+  "tests_added": [
+    "Rotation about the base does not become translation of the odom origin",
+    "Translated and rotated odometry-coordinate invariance",
+    "Genuine translation/yaw corrections still invalidate the epoch",
+    "Nonfinite/overflow inputs fail closed"
+  ],
+  "raw_evidence": [
+    {
+      "path": "/tmp/cse180-validation/20261201-recovery-12/build.log",
+      "sha256": "878da726f2240e16dc30b4186e663d6ea20a30ea3957db0505c53e2b10ad6180"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261201-recovery-12/package-tests.log",
+      "sha256": "d3c2fc035dad663ad8355826d71e3484dedf936eb31784d6a7d9e876a880cc5b"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261201-recovery-12/search-tests.log",
+      "sha256": "a58a3683022920f7168d98c7261a1ebcacc071ca931eeba9aabacbac365319af"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261201-recovery-12/detector-tests.log",
+      "sha256": "4ccd88de7b5eefbc8d7250d6f3e74c0956d34f9678406007c8025ea01835cbc3"
+    }
+  ],
+  "limitations": [
+    "Does not establish the cause of smoke11; the exact failed pair was not logged.",
+    "Full scan/home, person scoring, fault cases and complete acceptance remain unverified."
+  ]
+}
