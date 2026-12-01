@@ -1,0 +1,134 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=0.55in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,graphicx,amsmath,booktabs,tabularx,array}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{1em}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\newcommand{\topic}[1]{\texttt{#1}}
+\newcommand{\heading}[1]{\par\smallskip\textbf{#1}\par\nobreak}
+\input{report-data.tex}
+\begin{document}
+\begin{center}
+{\Large\bfseries Search the warehouse --- CSE180}\\[-1pt]
+\ReportStatus\\[-1pt]
+{\small Default scenario; source/configuration SHA-256 prefix \texttt{\ReportSource}.}
+\end{center}
+\vspace{-5pt}
+
+\heading{Sensors, calibration and navigation inspection}
+\begin{tabularx}{\textwidth}{@{}p{2.45in}p{1.32in}X@{}}
+\toprule Topic & Message type & Observed image metadata\\\midrule
+\topic{/rgbd\_camera/image} & \texttt{Image} & \ReportRgbMetadata\\
+\topic{/rgbd\_camera/depth\_image} & \texttt{Image} & \ReportDepthMetadata\\
+\topic{/rgbd\_camera/camera\_info} & \texttt{CameraInfo} & Common registered RGB-D calibration\\
+\bottomrule
+\end{tabularx}
+These three message types have prefix \texttt{sensor\_msgs/msg/}.
+All images use \topic{\ReportOpticalFrame}. The active Gazebo model has one
+RGB-D viewpoint, 10 Hz camera rate and $1.25$ rad ($71.6^\circ$) horizontal FOV;
+registration was checked in the active sensor/bridge configuration.
+$f_x=K[0]=\ReportFx$, $f_y=K[4]=\ReportFy$,
+$c_x=K[2]=\ReportCx$, $c_y=K[5]=\ReportCy$; distortion is zero.
+For optical-axis depth $d$ in meters:
+\[X=(u-c_x)d/f_x,\qquad Y=(v-c_y)d/f_y,\qquad Z=d.\]
+Optical $x$ points right (base $-y$), $y$ down (base $-z$), $z$ forward
+(base $+x$), matching image columns, rows and depth. The measured
+base-to-optical translation is $(-0.0596,0,0.24353)$ m; quaternion
+$(-0.5,0.5,-0.5,0.5)$. Depth is \texttt{32FC1} meters; no-return $+\infty$
+was observed. NaN, nonpositive and out-of-range depths are rejected.
+
+The map is \topic{/map}, \texttt{nav\_msgs/msg/OccupancyGrid}. Actual AMCL pose is
+\topic{\ReportAmclTopic}, \texttt{geometry\_msgs/msg/}\allowbreak\texttt{PoseWithCovarianceStamped},
+QoS \texttt{\ReportAmclQos}; \topic{/amcl} is a node name here, not the pose topic.
+{\small\raggedright Nav2 action servers: \topic{navigate\_to\_pose}, \topic{spin},
+\topic{compute\_path\_to\_pose}, \topic{compute\_path\_through\_poses},
+\topic{navigate\_through\_poses}, \topic{follow\_path}, \topic{follow\_waypoints},
+\topic{backup}, \topic{drive\_on\_heading}, \topic{wait}, \topic{smooth\_path},
+\topic{assisted\_teleop}, \topic{compute\_route}, \topic{compute\_and\_track\_route},
+\topic{follow\_gps\_waypoints}, \topic{dock\_robot}, \topic{undock\_robot}.\par}
+MRTP provides \texttt{GoToPose}, \texttt{Spin}, \texttt{IsTaskComplete},
+\texttt{GetResult}, \texttt{CancelTask}, \texttt{SetInitialPose} and
+\texttt{WaitUntilNav2Active}. The mission records localized home; a supervised
+subprocess isolates MRTP's internal spins from perception, with wall deadlines.
+
+\heading{Detection and calibrated map positions}
+YOLOv8n pretrained CPU detector: confidence \ReportThreshold{} in detector
+and search, \ReportThreads{} CPU thread(s), requested size \ReportInferenceSize,
+\ReportRateCap{} simulated Hz cap; earlier measured tensor was FP32
+$[1,3,480,640]$ from $320\times240$ RGB. Matched-threshold trials retained
+$0.5$: lowering to $0.35$ did not recover distant side views;
+$0.65$ would suppress some recorded frontal scores. Ten-image criteria
+required at least $8/10$ recognition and $8/10$ localization within $0.5$ m.
+Controlled side repeats at $8.60$--$8.74$ m passed; a favorable frontal
+$19.96$ m case passed, whereas side views at $11.34$ and $13.94$ m missed.
+Near-$2.058$ m cropped views missed. These are conditional trials, not guarantees.
+
+During the supplied independent runtime probe (\ReportProbeWall{} wall s),
+\ReportProcessedCount{} distinct processed images gave \ReportRate.
+Source-to-arrival age was \ReportLatency.
+The C++ localizer matches depth within $20$ ms in an $8$ s/160-frame history,
+uses the valid-depth median of the clipped central $50\%$ box (at least
+25 valid pixels and $25\%$ support), and transforms at the \emph{source image}
+timestamp. Missing history retries or rejects; latest TF is never substituted.
+Observations within $0.6$ m update a running average; at least two distinct
+images confirm a stable map marker. Close people may merge under this rule.
+
+\heading{Actual default full-route result --- independent one-to-one scoring}
+Status \textbf{\ReportMissionStatus}: \ReportReason.
+Views: \ReportViewCounts. Duration: \ReportSimDuration{} simulated s /
+\ReportWallDuration{} wall s. \ReportMatchCounts.
+\begin{center}\small
+\begin{tabularx}{\textwidth}{@{}X c c r r l@{}}
+\toprule Person / track & Truth $(x,y)$ m & Estimate $(x,y)$ m & Error m & Images & Outcome\\\midrule
+\ReportRows
+\bottomrule
+\end{tabularx}
+\end{center}
+\vspace{-7pt}
+Truth belongs only to independent validation. Scoring requires every default
+person once, error $\leq0.5$ m, two images and zero extra confirmed tracks.
+Recorded home: \ReportHome. Return xy/yaw errors: \ReportReturn.
+Declared return gates are $0.25$ m and $0.10$ rad; stopped flag: \ReportStopped.
+
+\heading{Observed failures and limitations}
+An early smoke run timed out after $90.032$ wall s with no home or action:
+AMCL covariance near $-3\times10^{-11}$ was rejected as negative. A $10^{-9}$
+roundoff allowance fixed that check. Earlier unseeded person error reached
+$0.590$ m despite $10/10$ detections; no-motion updates did not fix it. Small
+covariance does not prove accuracy; scan/map residuals and localization epochs
+are checked. A partial-shelf view at $5.741$ m missed. Unknown-person success
+and full coverage require separate evidence; failed gates remain failed.
+
+\newpage
+\begin{center}
+{\large\bfseries Warehouse waypoints and remaining coverage}\\[2pt]
+\includegraphics[width=6.10in,height=6.90in,keepaspectratio]{coverage-plan.png}
+\end{center}
+\vspace{-7pt}
+\textbf{Route rationale.} \ReportWaypointCount{} hardcoded C++ stops are chosen
+from fixed warehouse floor/shelf geometry, clearance and reachability,
+independently of person truth. Eight $45^\circ$ headings use the measured
+\ReportMinimumRange--\ReportMaximumRange{} m annulus, optical depth
+$\geq\ReportMinimumOpticalDepth$ m, and $71.6^\circ$ FOV;
+overlapping views address shelf occlusion and the near blind region.
+Actual xy must meet each waypoint's stored tolerance, yaw must be within
+$10^\circ$, and stopped settling/dwell must reach $0.5+2.0$ simulated s with
+two fresh source images. Empty arrays count; transit and prior-heading
+images do not. Planner paths are not proof of executed views.
+
+\textbf{Computed geometry.} At \ReportCoverageSpacing{} m cell spacing:
+\ReportCoverage{} \ReportCoverageStatus{}
+Unknown/occupied cells are opaque; known-free edge floor stays in the
+denominator. Finite cell/pose tests cannot prove continuous visibility or
+compensate for an unachieved pose. Runtime missed views are reported on page 1.
+
+\textbf{Evidence.} Inputs: \ReportEvidenceFiles.
+See \texttt{docs/sensor-contract.md}, \texttt{docs/detector-range.md},
+\texttt{docs/coverage-plan.md}, \texttt{docs/mission-validation.md} and the
+acceptance matrix. Adjacent provenance hashes the inputs. Layout and the
+student's oral explanation need separate observed/manual checks.
+\end{document}
