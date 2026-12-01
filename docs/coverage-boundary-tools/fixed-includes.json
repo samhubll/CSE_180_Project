@@ -1,0 +1,280 @@
+{
+  "source_world_sha256": "2bec8475bacf5c54fb5dbbe220ea534fe3659dda6e7b701578d07b043e53fe9b",
+  "source_world_original_path": "/tmp/nav2_yft73smi.sdf",
+  "note": "Static warehouse includes only; no person or robot inclusions, dynamic chair poses, or commented pallet include.",
+  "includes": [
+    {
+      "name": "warehouse",
+      "uri": "https://fuel.gazebosim.org/1.0/OpenRobotics/models/Warehouse",
+      "model_sdf": "/root/.gz/fuel/fuel.gazebosim.org/openrobotics/models/warehouse/5/model.sdf",
+      "world_pose": [
+        0.0,
+        0.0,
+        -0.1,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "shelf_big_0",
+      "uri": "https://fuel.gazebosim.org/1.0/MovAi/models/shelf_big",
+      "model_sdf": "/root/.gz/fuel/fuel.gazebosim.org/movai/models/shelf_big/2/model.sdf",
+      "world_pose": [
+        -8.5,
+        -13.0,
+        0.0,
+        0.0,
+        -0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "shelf_big_1",
+      "uri": "https://fuel.gazebosim.org/1.0/MovAi/models/shelf_big",
+      "model_sdf": "/root/.gz/fuel/fuel.gazebosim.org/movai/models/shelf_big/2/model.sdf",
+      "world_pose": [
+        6.5,
+        -13.0,
+        0.0,
+        0.0,
+        -0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "shelf_big_2",
+      "uri": "https://fuel.gazebosim.org/1.0/MovAi/models/shelf_big",
+      "model_sdf": "/root/.gz/fuel/fuel.gazebosim.org/movai/models/shelf_big/2/model.sdf",
+      "world_pose": [
+        -1.5,
+        -13.0,
+        0.0,
+        0.0,
+        -0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "shelf_3",
+      "uri": "https://fuel.gazebosim.org/1.0/MovAi/models/shelf",
+      "model_sdf": "/root/.gz/fuel/fuel.gazebosim.org/movai/models/shelf/1/model.sdf",
+      "world_pose": [
+        13.5,
+        4.5,
+        0.0,
+        0.0,
+        -0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "shelf_4",
+      "uri": "https://fuel.gazebosim.org/1.0/MovAi/models/shelf",
+      "model_sdf": "/root/.gz/fuel/fuel.gazebosim.org/movai/models/shelf/1/model.sdf",
+      "world_pose": [
+        10.0,
+        4.5,
+        0.0,
+        0.0,
+        -0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "shelf_5",
+      "uri": "https://fuel.gazebosim.org/1.0/MovAi/models/shelf",
+      "model_sdf": "/root/.gz/fuel/fuel.gazebosim.org/movai/models/shelf/1/model.sdf",
+      "world_pose": [
+        13.5,
+        -21.0,
+        0.0,
+        0.0,
+        -0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "shelf_6",
+      "uri": "https://fuel.gazebosim.org/1.0/MovAi/models/shelf",
+      "model_sdf": "/root/.gz/fuel/fuel.gazebosim.org/movai/models/shelf/1/model.sdf",
+      "world_pose": [
+        13.5,
+        -15.0,
+        0.0,
+        0.0,
+        -0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "shelf_7",
+      "uri": "https://fuel.gazebosim.org/1.0/MovAi/models/shelf",
+      "model_sdf": "/root/.gz/fuel/fuel.gazebosim.org/movai/models/shelf/1/model.sdf",
+      "world_pose": [
+        0.4,
+        -2.0,
+        0.0,
+        0.0,
+        -0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "shelf_big_3",
+      "uri": "https://fuel.gazebosim.org/1.0/MovAi/models/shelf_big",
+      "model_sdf": "/root/.gz/fuel/fuel.gazebosim.org/movai/models/shelf_big/2/model.sdf",
+      "world_pose": [
+        3.5,
+        9.5,
+        0.0,
+        0.0,
+        0.0,
+        1.57
+      ]
+    },
+    {
+      "name": "shelf_big_4",
+      "uri": "https://fuel.gazebosim.org/1.0/MovAi/models/shelf_big",
+      "model_sdf": "/root/.gz/fuel/fuel.gazebosim.org/movai/models/shelf_big/2/model.sdf",
+      "world_pose": [
+        -1.3,
+        18.5,
+        0.0,
+        0.0,
+        0.0,
+        1.57
+      ]
+    },
+    {
+      "name": "shelf_0",
+      "uri": "https://fuel.gazebosim.org/1.0/MovAi/models/shelf",
+      "model_sdf": "/root/.gz/fuel/fuel.gazebosim.org/movai/models/shelf/1/model.sdf",
+      "world_pose": [
+        -10.0,
+        21.5,
+        0.0,
+        0.0,
+        -0.0,
+        1.57
+      ]
+    },
+    {
+      "name": "shelf_1",
+      "uri": "https://fuel.gazebosim.org/1.0/MovAi/models/shelf",
+      "model_sdf": "/root/.gz/fuel/fuel.gazebosim.org/movai/models/shelf/1/model.sdf",
+      "world_pose": [
+        -7.0,
+        23.6,
+        0.0,
+        0.0,
+        -0.0,
+        1.57
+      ]
+    },
+    {
+      "name": "shelf_2",
+      "uri": "https://fuel.gazebosim.org/1.0/MovAi/models/shelf",
+      "model_sdf": "/root/.gz/fuel/fuel.gazebosim.org/movai/models/shelf/1/model.sdf",
+      "world_pose": [
+        -4.0,
+        21.5,
+        0.0,
+        0.0,
+        -0.0,
+        1.57
+      ]
+    },
+    {
+      "name": "barrier_0",
+      "uri": "https://fuel.gazebosim.org/1.0/OpenRobotics/models/Jersey Barrier",
+      "model_sdf": "/root/.gz/fuel/fuel.gazebosim.org/openrobotics/models/jersey barrier/6/model.sdf",
+      "world_pose": [
+        -10.4,
+        14.75,
+        0.0,
+        0.0,
+        0.0,
+        1.57
+      ]
+    },
+    {
+      "name": "barrier_1",
+      "uri": "https://fuel.gazebosim.org/1.0/OpenRobotics/models/Jersey Barrier",
+      "model_sdf": "/root/.gz/fuel/fuel.gazebosim.org/openrobotics/models/jersey barrier/6/model.sdf",
+      "world_pose": [
+        -10.4,
+        10.5,
+        0.0,
+        0.0,
+        0.0,
+        1.57
+      ]
+    },
+    {
+      "name": "barrier_2",
+      "uri": "https://fuel.gazebosim.org/1.0/OpenRobotics/models/Jersey Barrier",
+      "model_sdf": "/root/.gz/fuel/fuel.gazebosim.org/openrobotics/models/jersey barrier/6/model.sdf",
+      "world_pose": [
+        -10.4,
+        6.5,
+        0.0,
+        0.0,
+        0.0,
+        1.57
+      ]
+    },
+    {
+      "name": "barrier_3",
+      "uri": "https://fuel.gazebosim.org/1.0/OpenRobotics/models/Jersey Barrier",
+      "model_sdf": "/root/.gz/fuel/fuel.gazebosim.org/openrobotics/models/jersey barrier/6/model.sdf",
+      "world_pose": [
+        -12.85,
+        4.85,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "fchair_0",
+      "uri": "https://fuel.gazebosim.org/1.0/OpenRobotics/models/foldable_chair",
+      "model_sdf": "/root/.gz/fuel/fuel.gazebosim.org/openrobotics/models/foldable_chair/3/model.sdf",
+      "world_pose": [
+        -11.5,
+        6.4,
+        0.0,
+        0.0,
+        -0.0,
+        -1.8
+      ]
+    },
+    {
+      "name": "fchair1",
+      "uri": "https://fuel.gazebosim.org/1.0/OpenRobotics/models/foldable_chair",
+      "model_sdf": "/root/.gz/fuel/fuel.gazebosim.org/openrobotics/models/foldable_chair/3/model.sdf",
+      "world_pose": [
+        -14.0,
+        6.5,
+        0.0,
+        0.0,
+        -0.0,
+        1.9
+      ]
+    },
+    {
+      "name": "table0",
+      "uri": "https://fuel.gazebosim.org/1.0/OpenRobotics/models/Table",
+      "model_sdf": "/root/.gz/fuel/fuel.gazebosim.org/openrobotics/models/table/4/model.sdf",
+      "world_pose": [
+        -12.7,
+        6.5,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ]
+}
