@@ -81,7 +81,7 @@
     "map_pgm_sha256": "934ce2ca1feacc2216b68142349c6ebb3e46cc7c76fd80a9c2d2a6fb85ba7ff7",
     "map_yaml_sha256": "ec00d3d25912028e3debed9ded3d6471f70a3bf0f0d1a3f9470458f3068cc585",
     "native_gaps_sha256": "3f2f1e16592eafe6f2a497f1da0e2f68daa4760147dc4e9d6376d5be9a4df3c0",
-    "frozen_route_sha256": "c6d36a615db99bb68de4be47bc1217f1cf057d9846276a3bf558b4f5d9083f15",
+    "frozen_route_sha256": "d6dfad030bcf7b8a71152ce30fc0ebb7c895c85be9200205d3d1d028a8cc420a",
     "static_model_sdfs_and_meshes": "docs/coverage-boundary-tools/source-sha256.txt"
   },
   "native_free_cell_center_checks": 3509,

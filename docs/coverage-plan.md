@@ -104,15 +104,19 @@ The retained 72-stop refinement preserved the first two stops unchanged:
   accepted-disk clearance margin while retaining the four target views.
 
 The current **73-stop** route adds **`(5.525,0.245)`, first yaw 0, xy gate
-0.05 m**, immediately after the former fourth stop, before continuing north.
+0.03 m**, immediately after the former fourth stop, before continuing north.
 This is stop **5**; all former stops 5–72 shift by one. A source-world collision
 audit identified a physically feasible shelf-edge placement among the old
 map gaps, and this viewpoint came from an independent geometry-only candidate
 pool. Actual person positions or detections were not selection inputs. Its
 nominal conservative mapped clearance is **1.688787 m**; exact clearance is
-**1.695 m**, giving a **1.645 m** lower bound throughout its accepted disk.
+**1.695 m**, giving a **1.665 m** lower bound throughout its accepted disk.
 The [boundary audit](coverage-boundary-audit.md) separates this model-specific
 validation from generic floor coverage and actual recognition.
+The first 0.05 m version is preserved with `-baseline73-xy05` artifact names;
+the final 0.03 m gate comes from the separate
+[conditional joint-cell bounds](coverage-tools/joint-cell-proof.md).
+Its coordinates, intended headings and nominal map visibility are unchanged.
 
 All **73/73** exact goals are in the cleared connected component. The minimum
 conservative nominal goal clearance remains **0.458786797 m**. Offline
@@ -270,8 +274,8 @@ arrays count as processed views. Transit images and delayed frames from an
 earlier heading cannot earn scan credit. The perception callbacks must keep
 running during navigation and scanning.
 
-There are **37 goals with 0.05 m xy gates**, **one with a 0.03 m gate**
-(stop 50), and **35 ordinary goals with 0.25 m gates**. Purple rings mark gates
+There are **36 goals with 0.05 m xy gates**, **two with 0.03 m gates**
+(stops 5 and 50), and **35 ordinary goals with 0.25 m gates**. Purple rings mark gates
 at most 0.05 m. Action success or a computed path endpoint does not establish
 arrival: actual map pose, stationary state and source-image timing must pass.
 

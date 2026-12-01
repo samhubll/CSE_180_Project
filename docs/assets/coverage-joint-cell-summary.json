@@ -1,0 +1,312 @@
+{
+  "scope": "Conditional fixed-source collision-model audit of the original map-only missed native cells",
+  "full_coverage": false,
+  "E7_pass_claimed": false,
+  "current_and_historical_profiles": {
+    "current_wp5_xy03": {
+      "E7_pass_claimed": false,
+      "body_fixture": {
+        "bodies": [
+          {
+            "mesh_sha256": "feded16115d772d51b75be16941e5ee376cd92bf1aee6b84f4d21fac4dc47878",
+            "model_sdf": "/root/.gz/fuel/fuel.gazebosim.org/openrobotics/models/malevisitoronphone/2/model.sdf",
+            "model_sdf_sha256": "c2da242d84552b6383e084a4022bfe14ba9561fbf3f80f789249ecf3a8329447",
+            "name": "MaleVisitorOnPhone",
+            "path": "/root/.gz/fuel/fuel.gazebosim.org/openrobotics/models/malevisitoronphone/2/meshes/MaleVisitorStatic_Col.obj",
+            "poses": [
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "type": "mesh",
+            "uri": "https://fuel.gazebosim.org/1.0/openrobotics/models/malevisitoronphone/2/files/meshes/MaleVisitorStatic_Col.obj"
+          },
+          {
+            "model_sdf": "/root/.gz/fuel/fuel.gazebosim.org/plateau/models/casual female/1/model.sdf",
+            "model_sdf_sha256": "70a3a24f3b80f6bbd780a05a5a2c10d974e2928bbc50427bb54fcbb000b05222",
+            "name": "casual_female",
+            "poses": [
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0.0,
+                0.0,
+                0.9,
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "size": [
+              0.76,
+              0.33,
+              1.77
+            ],
+            "type": "box"
+          }
+        ],
+        "scope": "Validation body geometry only; no person positions"
+      },
+      "continuous_target_and_pose_model": true,
+      "full_coverage": false,
+      "maxdepth": 10,
+      "results": [
+        {
+          "body": "MaleVisitorOnPhone",
+          "collision_invalid_area_m2": 5.625e-05,
+          "collision_invalid_leaves": 1,
+          "initial_area_m2": 0.2034,
+          "initial_internal_cells": 226,
+          "leaves": 232,
+          "unresolved_area_m2": 0.0,
+          "unresolved_leaves": 0,
+          "visible_area_m2": 0.20334375000000088,
+          "visible_leaves": 231,
+          "unresolved_leaf_center_x_bounds_m": [
+            null,
+            null
+          ],
+          "unresolved_leaf_center_y_bounds_m": [
+            null,
+            null
+          ]
+        },
+        {
+          "body": "casual_female",
+          "collision_invalid_area_m2": 0.0,
+          "collision_invalid_leaves": 0,
+          "initial_area_m2": 0.1827,
+          "initial_internal_cells": 203,
+          "leaves": 203,
+          "unresolved_area_m2": 0.0,
+          "unresolved_leaves": 0,
+          "visible_area_m2": 0.18270000000000058,
+          "visible_leaves": 203,
+          "unresolved_leaf_center_x_bounds_m": [
+            null,
+            null
+          ],
+          "unresolved_leaf_center_y_bounds_m": [
+            null,
+            null
+          ]
+        }
+      ],
+      "source_body_scope_only": true,
+      "source_route_stops": 73,
+      "leaf_csv_sha256": "df62a01a7737d379dca391deec5829d08c1a5ea51039503d4eb647a504ce45b3"
+    },
+    "baseline_wp5_xy05": {
+      "E7_pass_claimed": false,
+      "body_fixture": {
+        "bodies": [
+          {
+            "mesh_sha256": "feded16115d772d51b75be16941e5ee376cd92bf1aee6b84f4d21fac4dc47878",
+            "model_sdf": "/root/.gz/fuel/fuel.gazebosim.org/openrobotics/models/malevisitoronphone/2/model.sdf",
+            "model_sdf_sha256": "c2da242d84552b6383e084a4022bfe14ba9561fbf3f80f789249ecf3a8329447",
+            "name": "MaleVisitorOnPhone",
+            "path": "/root/.gz/fuel/fuel.gazebosim.org/openrobotics/models/malevisitoronphone/2/meshes/MaleVisitorStatic_Col.obj",
+            "poses": [
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "type": "mesh",
+            "uri": "https://fuel.gazebosim.org/1.0/openrobotics/models/malevisitoronphone/2/files/meshes/MaleVisitorStatic_Col.obj"
+          },
+          {
+            "model_sdf": "/root/.gz/fuel/fuel.gazebosim.org/plateau/models/casual female/1/model.sdf",
+            "model_sdf_sha256": "70a3a24f3b80f6bbd780a05a5a2c10d974e2928bbc50427bb54fcbb000b05222",
+            "name": "casual_female",
+            "poses": [
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0.0,
+                0.0,
+                0.9,
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "size": [
+              0.76,
+              0.33,
+              1.77
+            ],
+            "type": "box"
+          }
+        ],
+        "scope": "Validation body geometry only; no person positions"
+      },
+      "continuous_target_and_pose_model": true,
+      "full_coverage": false,
+      "maxdepth": 10,
+      "results": [
+        {
+          "body": "MaleVisitorOnPhone",
+          "collision_invalid_area_m2": 0.0001829772949218749,
+          "collision_invalid_leaves": 82,
+          "initial_area_m2": 0.2034,
+          "initial_internal_cells": 226,
+          "leaves": 13924,
+          "unresolved_area_m2": 1.1252403259274856e-05,
+          "unresolved_leaves": 13110,
+          "visible_area_m2": 0.20320577030182146,
+          "visible_leaves": 732,
+          "unresolved_leaf_center_x_bounds_m": [
+            -0.8404931640624999,
+            -0.8359521484375
+          ],
+          "unresolved_leaf_center_y_bounds_m": [
+            -4.0477685546875,
+            -4.042905273437499
+          ]
+        },
+        {
+          "body": "casual_female",
+          "collision_invalid_area_m2": 0.0,
+          "collision_invalid_leaves": 0,
+          "initial_area_m2": 0.1827,
+          "initial_internal_cells": 203,
+          "leaves": 203,
+          "unresolved_area_m2": 0.0,
+          "unresolved_leaves": 0,
+          "visible_area_m2": 0.18270000000000058,
+          "visible_leaves": 203,
+          "unresolved_leaf_center_x_bounds_m": [
+            null,
+            null
+          ],
+          "unresolved_leaf_center_y_bounds_m": [
+            null,
+            null
+          ]
+        }
+      ],
+      "source_body_scope_only": true,
+      "source_route_stops": 73,
+      "leaf_csv_sha256": "e2c6f439680c6f8ffcec832e8987d69203db98cd393e1086e8ba5066babfa576"
+    }
+  },
+  "corroboration_checks": {
+    "actual_certified_cells_sampled": 453,
+    "all_samples_pass": true,
+    "note": "Numerical sampling corroborates analytic bounds, not a replacement for the interval proof or scene/recognition validation",
+    "pose_target_frustum_samples": 2841669,
+    "synthetic_polygon_checks": 10
+  },
+  "source_sha256": {
+    "search/include/search/coverage_plan.hpp": "d6dfad030bcf7b8a71152ce30fc0ebb7c895c85be9200205d3d1d028a8cc420a",
+    "docs/coverage-tools/baseline73-xy05/search/coverage_plan.hpp": "c6d36a615db99bb68de4be47bc1217f1cf057d9846276a3bf558b4f5d9083f15",
+    "docs/coverage-tools/body-occupancy.cpp": "34aaac747510d680597466998003ad6a30e2c2cefa625c7df5b1e589cae29480",
+    "docs/coverage-tools/joint-cell-proof.cpp": "201be33e70c9350c748ecdce1fd5fcd32afa0f321b16e926678f96d7821800b7",
+    "docs/coverage-tools/joint-cell-proof-tests.cpp": "41a8e45f117016f6e92dcf43dad3bb34e13267fdb2d14eb1f2fda2243881d104",
+    "docs/coverage-tools/publish-joint-proof.rb": "4aa0aa2c6cefeae9b039a7dd7652ffa244814e95b4ba73a5071bb49e0afab6df",
+    "docs/assets/coverage-body-cell-classification.csv": "398cdb1286025fb7d4442830a68cbe47713b2cd7e04f0437ae4c127c866b9ca2",
+    "docs/assets/coverage-body-source-summary.json": "f6b1f0aae099f743684305fc523031703fc38904c97bf3967137bc357ed67571"
+  },
+  "continuous_bounds": {
+    "camera_rear_offset_m": 0.0596,
+    "camera_origin_enclosing_disk_m": "xy_gate + 2*0.0596*sin(10 degrees / 2)",
+    "camera_disk_polygon_sides": 128,
+    "polygon_is_circumscribed": true,
+    "target_cell_full_side_m": 0.03,
+    "body_yaw_interval_degrees": 1,
+    "maximum_adaptive_depth": 10,
+    "minimum_radial_range_m": 2.7,
+    "maximum_radial_range_m": 8.0,
+    "minimum_optical_depth_m": 2.611,
+    "horizontal_fov_rad": 1.25,
+    "heading_error_rad": 0.17453292519943295
+  },
+  "limitations": [
+    "Only the two pinned source collision bodies, fixed-source warehouse and declared geometry/calibration.",
+    "Audit covers remaining map-only missed cells after body exclusions, not a continuous visibility proof for all previously visible map cells.",
+    "The ten exterior candidate cells remain explicit and unassessed by the interior joint proof.",
+    "Collision meshes may differ from rendering; no recognition, valid central-ROI depth, image framing, accuracy or actual mission result is certified.",
+    "Visible-first allocation is a proof partition, not a measurement of physically occupiable area.",
+    "Live scene and actual image-time pose evidence remain required; generic map coverage stays partial."
+  ]
+}

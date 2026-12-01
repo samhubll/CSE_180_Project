@@ -187,11 +187,13 @@ mkdir -p /tmp/cse180-coverage-proof-repro/details
   /tmp/cse180-coverage-proof-repro/details
 ```
 
-Expected current results: 73 stops; 37 xy gates of 0.05 m, one of 0.03 m and
+Expected current results: 73 stops; 36 xy gates of 0.05 m, two of 0.03 m and
 35 of 0.25 m; minimum conservative nominal goal clearance 0.458786797 m;
 388.200 m grid travel before nominal return plus 0.780 m to the ordering seed.
 The new stop 5 has conservative/exact nominal clearances 1.688787/1.695 m,
-and the complete 0.05 m disk has exact clearance at least 1.645 m. These
+and the complete 0.03 m disk has exact clearance at least 1.665 m. The original
+0.05 m gate and its affected assets remain explicit `-baseline73-xy05`
+artifacts; no coordinates or intended headings changed. These
 distances are offline four-connected grid lengths, not observed travel,
 Nav2 paths or a hardcoded production home pose.
 
@@ -204,3 +206,9 @@ stops; the current 73-stop route gains three native targets over both. Recorded
 image-time execution requires the separate `--executed` replay,
 including mandatory integer `stationary_through_ns`, matching mission SHA256
 and source identity. No planned or synthetic proof substitutes for a full run.
+
+The [source-body audit](body-occupancy.md) and
+[conditional joint-cell proof](joint-cell-proof.md) separately test the
+remaining native map misses against pinned source collision bodies and
+continuous target/source-pose bounds. Their model-specific scope does not
+certify recognition, actual imagery, the entire continuous map or E7 PASS.

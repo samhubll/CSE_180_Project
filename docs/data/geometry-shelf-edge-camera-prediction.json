@@ -1,0 +1,51 @@
+{
+  "assumed_camera_map_height_m": 0.24353,
+  "assumed_pitch_rad": 0,
+  "bbox_pixels": [
+    193.53494441655351,
+    76.19475308532489,
+    206.55811200651266,
+    127.32735211852673
+  ],
+  "body_root_geometry_counterexample": [
+    -0.835,
+    -4.075,
+    0.0
+  ],
+  "body_yaw_rad": 0,
+  "central_half_bbox_pixels": [
+    196.7907363140433,
+    88.97790284362534,
+    203.30232010902287,
+    114.54420236022628
+  ],
+  "central_roi_vertices": 147,
+  "central_roi_vertices_with_clear_static_rays": 147,
+  "cx_cy": [
+    160,
+    120
+  ],
+  "diagnostic_only": true,
+  "fx_fy": 221.76500408,
+  "limitations": [
+    "Predicted projection from nominal geometry; no actual RGB or YOLO boxes",
+    "Collision geometry may differ from visual occlusion",
+    "Vertex rays ignore person self-occlusion and do not count visible pixels",
+    "Does not establish valid central-ROI depth support, detection probability, localization accuracy or E7PASS",
+    "Camera mapheight/pitch must be rechecked from exact image-time TF"
+  ],
+  "nominal_base_pose": [
+    5.525,
+    0.245,
+    3.9269908169872414
+  ],
+  "upper_vertices_clear_static_rays": 967,
+  "upper_z_ge_1_2m_vertices": 1019,
+  "vertices_with_clear_fixed_collision_rays": 1170,
+  "view_heading": 5,
+  "view_waypoint": 5,
+  "visual_mesh_vertices": 1289,
+  "actual_measurements": false,
+  "proposed_fixture_not_spawned": true,
+  "source_visual_mesh_sha256": "5a5508f4adf0b69df858727b8dbce97fc6e735f35c72da9aaf0fc7b364e20db3"
+}

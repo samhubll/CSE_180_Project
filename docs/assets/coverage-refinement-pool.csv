@@ -122,4 +122,4 @@ pool_index,source,x_m,y_m,first_yaw_rad,position_tolerance_m,conservative_goal_c
 120,pose_disk_clearance_refinement,-9.121,19.739,0.589048622548,0.03,0.48030151519,2.7,2.611,,49,0.03,50,0.03
 121,fixed_witness_counterexample_refinement,-11.75,-15.5,0,0.25,1.77171572875,2.7,2.611,,22,0.25,23,0.25
 122,common_pose_counterexample_refinement,1.95,-20.7,0,0.25,2.85171572875,2.7,2.611,,72,0.25,73,0.25
-123,fixed_source_body_geometry_boundary_refinement,5.525,0.245,0,0.05,1.6887867965644,2.7,2.611,,,,5,0.05
+123,fixed_source_body_geometry_boundary_refinement,5.525,0.245,0,0.05,1.6887867965644,2.7,2.611,,,,5,0.03

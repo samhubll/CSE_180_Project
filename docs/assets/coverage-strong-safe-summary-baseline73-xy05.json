@@ -1,0 +1,32 @@
+{
+  "kind": "finite_fixed_waypoint_and_heading_map_audit",
+  "waypoints": 73,
+  "map_sha256": "934ce2ca1feacc2216b68142349c6ebb3e46cc7c76fd80a9c2d2a6fb85ba7ff7",
+  "coverage_input_sha256": {
+    "search/test/coverage_map.cpp": "236abaa549c1cbcdb0c7b14c3878cffac959523226fe8ec03b36b750167720f1",
+    "docs/coverage-tools/fixed-witness-audit.cpp": "727e43af2331e5f832d37dab994a381b2daac2343dd33f114da302c407441b01",
+    "docs/coverage-tools/pose-counterexamples.cpp": "2a21f3920e34edc66964ab30b941c95fbf81e0eed8cfb081a7e896c59bf654f6",
+    "docs/coverage-tools/route-details.cpp": "88709d710cadf8482970be480fc40b674523aa255682fbc54109e0b2a97894f2",
+    "docs/coverage-tools/baseline73-xy05/search/coverage_plan.hpp": "c6d36a615db99bb68de4be47bc1217f1cf057d9846276a3bf558b4f5d9083f15"
+  },
+  "sample_spacing_m": 0.15,
+  "sampled_safe_targets": 46231,
+  "witnessed_targets": 46231,
+  "remaining_targets": 0,
+  "sampled_gap_area_m2": 0,
+  "position_probes": "center plus eight directions at each waypoint position_tolerance_m",
+  "yaw_error_rad": [
+    -0.17453292519943295,
+    0,
+    0.17453292519943295
+  ],
+  "probe_cases_per_witness": 27,
+  "witness_rule": "one fixed waypoint and one fixed intended heading per target, visible at every own-position/yaw probe",
+  "witness_csv": "coverage-strong-safe-witnesses-baseline73-xy05.csv",
+  "gap_csv": "coverage-strong-safe-gaps-baseline73-xy05.csv",
+  "generator": "../coverage-tools/fixed-witness-audit.cpp",
+  "full_coverage": false,
+  "actual_execution_verified": false,
+  "scope": "Finite target/pose/yaw samples in the fixed 2D map; no continuous whole-floor, localization accuracy, whole-body visibility or recognition proof.",
+  "historical_snapshot": true
+}

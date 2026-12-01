@@ -26,7 +26,7 @@
   "nominal_camera_slab_projection_collisions": 0,
   "nominal_misses": 193,
   "nominal_visible": 578,
-  "single_view_calls": 45154,
+  "single_view_calls": 45117,
   "slab_z_m": [
     0.02,
     1.8
@@ -74,5 +74,5 @@
   ],
   "minimum_optical_axis_depth_m": 2.611,
   "horizontal_fov_rad": 1.25,
-  "frozen_route_sha256": "c6d36a615db99bb68de4be47bc1217f1cf057d9846276a3bf558b4f5d9083f15"
+  "frozen_route_sha256": "d6dfad030bcf7b8a71152ce30fc0ebb7c895c85be9200205d3d1d028a8cc420a"
 }

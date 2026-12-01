@@ -111,3 +111,12 @@ cell centers have finite fixed-27 physical LOS witnesses. Center witnesses do
 not establish sight throughout each cell, visual body framing, recognition or
 execution, so generic floor coverage and E7 remain unproven. The original map
 denominator and explicit residuals remain unchanged by this classification.
+
+The subsequent [conditional joint-cell proof](coverage-tools/joint-cell-proof.md)
+combines whole-cell body exclusions and continuous physical-LOS bounds for
+the internal residual subset. Tightening only stop 5's xy gate to 0.03 m
+resolves its numerical certificate residual; the former 0.05 m comparison
+remains explicit. This does not certify actual visual geometry, camera/depth
+support, recognition, every previously visible map cell or mission execution.
+The [proposed camera diagnostic](geometry-gap-validation.md) is validation
+planning only and has not been run.

@@ -52,8 +52,9 @@ artifacts remain named explicitly.
 
 A witness for a target **center** is not a visibility certificate for every
 point throughout its cell. Fixed-27 camera-pose checks likewise do not cover
-every allowed pose continuously. Joint target-cell LOS certificates or
-subdivision, current visual geometry, actual framing and recognition remain
+every allowed pose continuously. The separate [joint cell proof](joint-cell-proof.md)
+now combines subdivision with continuous source-pose/target bounds for this
+residual subset. Current visual geometry, actual framing and recognition remain
 unverified. The model-specific collision explanation cannot certify arbitrary
 smaller bodies or partially intersecting fixtures. `full_coverage:false` and
 E7 pending remain explicit.

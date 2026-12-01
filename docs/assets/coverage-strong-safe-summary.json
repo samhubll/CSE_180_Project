@@ -3,7 +3,7 @@
   "waypoints": 73,
   "map_sha256": "934ce2ca1feacc2216b68142349c6ebb3e46cc7c76fd80a9c2d2a6fb85ba7ff7",
   "coverage_input_sha256": {
-    "search/include/search/coverage_plan.hpp": "c6d36a615db99bb68de4be47bc1217f1cf057d9846276a3bf558b4f5d9083f15",
+    "search/include/search/coverage_plan.hpp": "d6dfad030bcf7b8a71152ce30fc0ebb7c895c85be9200205d3d1d028a8cc420a",
     "search/test/coverage_map.cpp": "236abaa549c1cbcdb0c7b14c3878cffac959523226fe8ec03b36b750167720f1",
     "docs/coverage-tools/fixed-witness-audit.cpp": "727e43af2331e5f832d37dab994a381b2daac2343dd33f114da302c407441b01",
     "docs/coverage-tools/pose-counterexamples.cpp": "2a21f3920e34edc66964ab30b941c95fbf81e0eed8cfb081a7e896c59bf654f6",

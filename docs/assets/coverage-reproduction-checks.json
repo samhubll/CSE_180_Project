@@ -3,7 +3,7 @@
   "runtime_source_identity": null,
   "source_identity_scope": "Only the listed coverage component hashes identify this offline run; concurrent mission implementation changes and fresh workspace/runtime tests are separate.",
   "coverage_input_sha256": {
-    "search/include/search/coverage_plan.hpp": "c6d36a615db99bb68de4be47bc1217f1cf057d9846276a3bf558b4f5d9083f15",
+    "search/include/search/coverage_plan.hpp": "d6dfad030bcf7b8a71152ce30fc0ebb7c895c85be9200205d3d1d028a8cc420a",
     "search/test/coverage_map.cpp": "236abaa549c1cbcdb0c7b14c3878cffac959523226fe8ec03b36b750167720f1",
     "docs/coverage-tools/fixed-witness-audit.cpp": "727e43af2331e5f832d37dab994a381b2daac2343dd33f114da302c407441b01",
     "docs/coverage-tools/pose-counterexamples.cpp": "2a21f3920e34edc66964ab30b941c95fbf81e0eed8cfb081a7e896c59bf654f6",
@@ -66,13 +66,13 @@
       ]
     },
     "route_details": {
-      "critical_0_03": 1,
+      "critical_0_03": 2,
       "four_connected_travel_before_return_m": 388.2,
       "minimum_conservative_nominal_m": 0.4587867965644027,
       "nominal_seed_return_m": 0.78,
       "ordinary_0_25": 35,
       "source_is_geometry_only": true,
-      "tight_0_05": 37,
+      "tight_0_05": 36,
       "total_nominal_grid_travel_m": 388.97999999999996,
       "waypoints": 73
     },
@@ -99,12 +99,12 @@
     "coverage-metrics.json": "2b2095c16a22c95aaad41f9b726fa0085b3d367e3248f813a809f050e79437bc",
     "coverage-gaps.csv": "e5a4253c6f335b15df1a859ff06576252e6d5cc8b5d45e58752ddf22000075f4",
     "coverage-fine-gaps.csv": "3f2f1e16592eafe6f2a497f1da0e2f68daa4760147dc4e9d6376d5be9a4df3c0",
-    "coverage-waypoints.csv": "081e2919ec7d6a3620c0e57fc22ec861ab8455b04ba2b62d919a6d7aab0df0a6",
-    "coverage-fine-waypoints.csv": "081e2919ec7d6a3620c0e57fc22ec861ab8455b04ba2b62d919a6d7aab0df0a6",
-    "coverage-goal-disks.csv": "72a78132c24d8137e1dbc1226eba9362f6af2d1390cdddc7b5b79899b837fcc0",
+    "coverage-waypoints.csv": "b6788693409177d3eb74db0a6f77305f90b503b04b4072243939b42004100ee0",
+    "coverage-fine-waypoints.csv": "b6788693409177d3eb74db0a6f77305f90b503b04b4072243939b42004100ee0",
+    "coverage-goal-disks.csv": "dde801225c6dc2c794afcaa842cae67c8d5d70054d380f2dfc3e8c4e57134aa7",
     "coverage-strong-safe-gaps.csv": "cb03905210ef403d5021af75b767701695f8c5af291c6e9e66d32ff3ad28e818",
-    "coverage-strong-safe-witnesses.csv": "360d1de56e9d1d148e0fe7bfff52c5818f898ea40143daa4fc3eec6ce56d08e2",
-    "coverage-pose-sensitivity.csv": "4eea5fec4702c2f3dc2e8ffc002b7858bb84ebfe3f115adb5902b871026dfeda"
+    "coverage-strong-safe-witnesses.csv": "ef0fa2c68bc60d1f82e4fa186498bd393e4713abecda94f27670337ec2db4216",
+    "coverage-pose-sensitivity.csv": "5da2be483792ef10444d8dc453d9ec3dd3728481b7f3946d54f7f44d4dfe1075"
   },
   "commands": "../coverage-tools/README.md and ../coverage-plan.md#reproduce-the-offline-evidence",
   "full_coverage": false,
@@ -113,5 +113,11 @@
     "Native target centers remain a finite floor sample.",
     "Physical collision-body interpretation is a separate declared validation model, not universal human coverage.",
     "No real person recognition, localization, transit/scan/home, live GUI, package build or report acceptance follows."
-  ]
+  ],
+  "new_waypoint5_final_xy_gate_m": 0.03,
+  "previous_waypoint5_xy05_profile": {
+    "record": "coverage-reproduction-checks-baseline73-xy05.json",
+    "sha256": "9a75b4a3c34cdff158d90fcde4fc1d04b6afc783159a1535a5810a57b9ae6927",
+    "configuration_change": "Only waypoint5 xy tolerance0.05->0.03m; nominal coordinates/headings and visibility unchanged."
+  }
 }
