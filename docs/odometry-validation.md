@@ -81,6 +81,70 @@ error, slip, stochastic noise and map/localizer effects. Denser laser or other
 engineering trials require separately declared settings and fresh evidence;
 a changed initial state is not a controlled repeat of this baseline.
 
+## Declared laser-update comparison: not selected for production
+
+The temporary AMCL candidate changes only `max_beams:60→180`,
+`update_min_d:0.25→0.05` m and `update_min_a:0.20→0.05` rad. All five
+motion-model alphas remain 0.2; likelihood settings and strict mission gates
+stay unchanged. The generated parameter file is passed explicitly to the
+normal course launch. Neither this candidate nor its measurements justify
+reducing the motion-noise alphas.
+
+The first attempt applied those three keys to an already drifted state.
+It failed readiness with `scan_map_localization_consistency` after
+**92.052615 wall seconds**, **0/8 views**, and no action starts. It cannot
+measure moving performance. The
+[retained failed result](data/laser-profile-drifted-start-failure-20261201.json)
+must not be interpreted as an initialized comparison.
+
+The fresh comparison used the normal configured course spawn/AMCL initial
+pose, without a truth initializer. It failed **9/16 views** after
+**408.360249 wall /202.317 simulated seconds**, with
+`action_navigate_aborted`. There were **zero localization recoveries**;
+the last strict scan residuals were median **0.0 m**, P90 **0.060 m**,
+121 known hits. Its first tight transit took **151.539558 wall seconds**.
+After the next spin, a stopped pose was **0.216250 m** from the 0.05 m-gate
+target while yaw error was **0.080492 rad**. Corrective navigation aborted.
+The actual course log also contains `Failed to make progress` events.
+The result reports stopped motion and all cleanup flags true; home was
+unreached and its negative error sentinels are not measurements.
+
+The [independent matched comparison](data/odometry-laser-fresh-02.json)
+uses the same predeclared diagnostic limits as baseline01. It matches
+**19,781/19,796 native samples** to odometry; six fail the tight bracket
+requirement and nine lack an upper bracket. The matched path is
+**9.586277 m**, with **14.452457 rad** cumulative odometry turn.
+
+| Quantity | Median | P95 | Maximum |
+| --- | ---: | ---: | ---: |
+| Initially aligned odometry xy | 0.694269 m | **0.719553 m** | 0.722252 m |
+| Initially aligned odometry yaw | 0.224947 rad | **0.361900 rad** | 0.367402 rad |
+| Direct source-time map/world xy | 0.190498 m | **0.526020 m** | 0.530521 m |
+| Direct source-time map/world yaw | 0.002784 rad | **0.029124 rad** | 0.069637 rad |
+
+All **396 distinct processed images** match native truth (89 motion,
+307 stationary). The source-contract collector passes A4/B3 with zero
+rejections; all arrays are empty. Its actual rate is **1.994949 simulated
+Hz** and arrival-age median/P95/maximum is **0.294/0.369/1.146 simulated
+seconds**. The native interval is 216.132 simulated seconds; the 420-wall-
+second odometry capture spans 216.468 simulated seconds. Their small
+unmatched boundaries remain explicit.
+
+The candidate fails the predeclared odometry xy/yaw and map xy P95 limits.
+Good scan agreement did not establish accurate map position. This fresh
+initial state and longer action stalls differ from baseline01, so these
+numbers do not establish a controlled improvement or degradation due only
+to laser settings. The candidate remains experimental, not a final setting
+or a full-mission/person-localization PASS.
+
+Reproduce from the retained raw captures with the standalone analyzer command below,
+substituting
+`/tmp/cse180-validation/20261201-odometry-01/candidate-fresh-02` and its
+`manifest.json`. The declaration predates motion, at
+`2026-12-01T23:33:03Z`; compact output retains input and analyzer hashes.
+Raw mission, action and event evidence is linked from the
+[failed fresh-start record](data/laser-profile-fresh-start-failure-20261201.json).
+
 ## Observed physical camera domain
 
 Native model quaternions give body-root z **[-0.00453848,-0.00438425] m** and

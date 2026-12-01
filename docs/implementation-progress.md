@@ -9,8 +9,8 @@ editable source, not a completed report-acceptance result.
 ## Implemented behavior
 
 The default `search`/`mission_mode=perception` remains stationary. Explicit
-`full` mode executes the compiled 72-stop route with eight headings per stop
-(576 required views); `smoke` uses an explicitly labeled subset. The C++
+`full` mode executes the compiled 73-stop route with eight headings per stop
+(584 required views); `smoke` uses an explicitly labeled subset. The C++
 controller records its actual localized home before movement, supervises a
 separate MRTP Navigator process per action, checks actual action/arrival
 outcomes, validates source-time stationary scan evidence, drains eligible
@@ -460,3 +460,29 @@ source-time camera/base poses for the 3D audit. Source `02d1e0fd847575a52a67c44b
 134 passing search checks and three passing detector checks (one existing
 skip); a fresh normally initialized Gazebo smoke has started. Its result and
 full acceptance remain pending. See [epoch-reference-build-20261201.json](data/epoch-reference-build-20261201.json).
+
+### Resumed exact-time build: all views reached, home still failed
+
+The prescribed build of source `02d1e0fd847575a52a67c44b70fc65f7e8df1d12f1ada836c674cd1b37e546a6`
+passed, with 134 search checks and zero failures/errors/skips; detector had
+three checks, zero failures/errors and one existing skip. The subsequent
+[recovery12 result](data/smoke-all-views-home-failure-20261201.json) reached
+**16/16 views**, but failed `localization_recovery_attempts_exhausted` during
+home return after **315.256029 wall /243.978 simulated seconds**. The home
+recovery was triggered by scan P90 **0.504853 m**, then a later strict sample
+had P90 **0.720 m**. These are scan-residual failures; the recorded covariance
+values do not establish covariance as the cause. Both bounded recoveries
+reported a strict healthy resume before the later failure. Return was
+unverified, not successful.
+
+All credited source images retained full source-time base/optical transforms.
+The independent 90-wall-second collector passed A4/B3: **128** distinct images,
+44 motion and 84 stationary, with **128/128** RGB-header/depth/image-time TF
+matches, zero rejections, actual **2.000063 simulated Hz**, and median/P95/max
+arrival ages **0.300/0.351/0.402 simulated seconds**. All arrays were empty;
+this does not verify positive detections, markers or person accuracy.
+
+The later explicit three-parameter AMCL trials, including the fresh
+**9/16-view failed** run and its independently measured map-position error,
+are retained in [odometry-validation.md](odometry-validation.md). Those
+settings are not selected as a successful production profile.

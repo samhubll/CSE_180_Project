@@ -1,0 +1,361 @@
+{
+  "actions": [
+    {
+      "action": "navigate",
+      "heading": 0,
+      "outcome": "aborted",
+      "target": {
+        "position_tolerance_m": 0.25,
+        "x": 0.664999999999999,
+        "y": -16.045,
+        "yaw": 0.0
+      },
+      "wall_sec": 33.737110573,
+      "waypoint": 1
+    },
+    {
+      "action": "navigate",
+      "heading": 0,
+      "outcome": "success",
+      "target": {
+        "position_tolerance_m": 0.25,
+        "x": 0.664999999999999,
+        "y": -16.045,
+        "yaw": 0.0
+      },
+      "wall_sec": 5.97884912,
+      "waypoint": 1
+    },
+    {
+      "action": "spin",
+      "heading": 1,
+      "outcome": "success",
+      "target": {
+        "position_tolerance_m": 0.25,
+        "x": 0.664999999999999,
+        "y": -16.045,
+        "yaw": 0.7853981633974483
+      },
+      "wall_sec": 7.205237969,
+      "waypoint": 1
+    },
+    {
+      "action": "spin",
+      "heading": 2,
+      "outcome": "success",
+      "target": {
+        "position_tolerance_m": 0.25,
+        "x": 0.664999999999999,
+        "y": -16.045,
+        "yaw": 1.5707963267948966
+      },
+      "wall_sec": 7.899351054,
+      "waypoint": 1
+    },
+    {
+      "action": "spin",
+      "heading": 3,
+      "outcome": "success",
+      "target": {
+        "position_tolerance_m": 0.25,
+        "x": 0.664999999999999,
+        "y": -16.045,
+        "yaw": 2.356194490192345
+      },
+      "wall_sec": 7.533506982,
+      "waypoint": 1
+    },
+    {
+      "action": "spin",
+      "heading": 4,
+      "outcome": "success",
+      "target": {
+        "position_tolerance_m": 0.25,
+        "x": 0.664999999999999,
+        "y": -16.045,
+        "yaw": 3.141592653589793
+      },
+      "wall_sec": 6.895793439,
+      "waypoint": 1
+    },
+    {
+      "action": "spin",
+      "heading": 5,
+      "outcome": "success",
+      "target": {
+        "position_tolerance_m": 0.25,
+        "x": 0.664999999999999,
+        "y": -16.045,
+        "yaw": -2.356194490192345
+      },
+      "wall_sec": 6.898578013,
+      "waypoint": 1
+    },
+    {
+      "action": "spin",
+      "heading": 6,
+      "outcome": "success",
+      "target": {
+        "position_tolerance_m": 0.25,
+        "x": 0.664999999999999,
+        "y": -16.045,
+        "yaw": -1.5707963267948966
+      },
+      "wall_sec": 5.789727097,
+      "waypoint": 1
+    },
+    {
+      "action": "spin",
+      "heading": 7,
+      "outcome": "success",
+      "target": {
+        "position_tolerance_m": 0.25,
+        "x": 0.664999999999999,
+        "y": -16.045,
+        "yaw": -0.7853981633974483
+      },
+      "wall_sec": 6.78662978,
+      "waypoint": 1
+    },
+    {
+      "action": "navigate",
+      "heading": 0,
+      "outcome": "success",
+      "target": {
+        "position_tolerance_m": 0.05,
+        "x": 3.875,
+        "y": -15.655,
+        "yaw": 0.0
+      },
+      "wall_sec": 151.539557903,
+      "waypoint": 2
+    },
+    {
+      "action": "spin",
+      "heading": 1,
+      "outcome": "success",
+      "target": {
+        "position_tolerance_m": 0.05,
+        "x": 3.875,
+        "y": -15.655,
+        "yaw": 0.7853981633974483
+      },
+      "wall_sec": 8.19441565,
+      "waypoint": 2
+    },
+    {
+      "action": "navigate",
+      "heading": 1,
+      "outcome": "aborted",
+      "target": {
+        "position_tolerance_m": 0.05,
+        "x": 3.875,
+        "y": -15.655,
+        "yaw": 0.7853981633974483
+      },
+      "wall_sec": 106.887097115,
+      "waypoint": 2
+    }
+  ],
+  "cleanup": {
+    "cancellation_responses_received": true,
+    "nav2_parameters_restored": true,
+    "worker_reaped": true
+  },
+  "end_sim_ns": 246621000000,
+  "events_path": "/tmp/cse180-validation/20261201-odometry-01/candidate-fresh-02/mission.json.events.jsonl",
+  "home": {
+    "position_tolerance_m": 0.25,
+    "x": 2.1200000000001302,
+    "y": -21.29999999999421,
+    "yaw": 1.5699999999996754
+  },
+  "home_epoch_valid": true,
+  "home_navigation_action_succeeded": false,
+  "home_recorded": true,
+  "home_xy_tolerance_m": 0.25,
+  "home_yaw_tolerance_rad": 0.1,
+  "localization_quality": {
+    "max_median_m": 0.2,
+    "max_p90_m": 0.5,
+    "median_m": 0.0,
+    "p90_m": 0.05999999865889549,
+    "source_ns": 245202000000,
+    "support": 121
+  },
+  "localization_recovery": {
+    "count": 0,
+    "observation_cutoff_source_ns": 44304000000,
+    "observations_paused": true,
+    "records": [
+
+    ],
+    "strict_max_xy_variance": 0.25,
+    "strict_max_yaw_variance": 0.12
+  },
+  "missed_views": [
+    {
+      "heading": 1,
+      "reason": "action_navigate_aborted",
+      "status": "not_completed",
+      "waypoint": 2
+    },
+    {
+      "heading": 2,
+      "reason": "action_navigate_aborted",
+      "status": "not_completed",
+      "waypoint": 2
+    },
+    {
+      "heading": 3,
+      "reason": "action_navigate_aborted",
+      "status": "not_completed",
+      "waypoint": 2
+    },
+    {
+      "heading": 4,
+      "reason": "action_navigate_aborted",
+      "status": "not_completed",
+      "waypoint": 2
+    },
+    {
+      "heading": 5,
+      "reason": "action_navigate_aborted",
+      "status": "not_completed",
+      "waypoint": 2
+    },
+    {
+      "heading": 6,
+      "reason": "action_navigate_aborted",
+      "status": "not_completed",
+      "waypoint": 2
+    },
+    {
+      "heading": 7,
+      "reason": "action_navigate_aborted",
+      "status": "not_completed",
+      "waypoint": 2
+    }
+  ],
+  "mode": "smoke",
+  "people": [
+
+  ],
+  "reason": "action_navigate_aborted",
+  "return": {
+    "action_result": "unverified",
+    "xy_error": -1.0,
+    "yaw_error": -1.0
+  },
+  "schema_version": 1,
+  "sim_duration": 202.317,
+  "source_identity": "02d1e0fd847575a52a67c44b70fc65f7e8df1d12f1ada836c674cd1b37e546a6",
+  "start_sim_ns": 44304000000,
+  "status": "failed",
+  "stopped": true,
+  "view_timeout_details": [
+
+  ],
+  "views_completed": 9,
+  "views_required": 16,
+  "wall_duration": 408.360249239,
+  "waypoints_required": 2,
+  "raw_result": {
+    "path": "/tmp/cse180-validation/20261201-odometry-01/candidate-fresh-02/mission.json",
+    "sha256": "d77dfd319e66af49d796a9d7970084fd3de908bf270cd29a413919a16811c249"
+  },
+  "not_final_acceptance": true,
+  "full_mission_executed": false,
+  "source_time_3d_view_poses": {
+    "total": 33,
+    "available": 33
+  },
+  "independent_source_contract": {
+    "a4_contract_pass": true,
+    "b3_motion_source_contract_pass": true,
+    "pass": true,
+    "collection_completed": true,
+    "collection_wall_sec": 420.007486475,
+    "collector_source_sha256": "66204d4d30a5f27700f3b6a4a2dbb82d3185ba38a660659856585c29a4027eb6",
+    "source_context_identity": "02d1e0fd847575a52a67c44b70fc65f7e8df1d12f1ada836c674cd1b37e546a6",
+    "warmup_sim_sec": 2.0,
+    "warmup_sources_before_history": 0,
+    "a4_metrics": {
+      "amcl_verified": true,
+      "camera_contract": true,
+      "clock_progression": true,
+      "map_verified": true,
+      "simulated_time": true,
+      "tf_chain": true
+    },
+    "b3_metrics": {
+      "bounded_history": true,
+      "image_time_tf": true,
+      "max_latency_sim_sec": 1.1460000000000001,
+      "no_fake_points": true,
+      "perception_during_motion": true,
+      "preserved_headers": true,
+      "processed_images": 396,
+      "processing_rate_sim_hz": 1.994949494949495
+    },
+    "detection_depth_matches": 396,
+    "detection_rgb_header_matches": 396,
+    "timestamp_tf_success": 396,
+    "empty_processed_arrays": 396,
+    "arrival_age_sim_sec": {
+      "count": 396,
+      "maximum": 1.1460000000000001,
+      "median": 0.29400000000000004,
+      "minimum": 0.162,
+      "p95": 0.36900000000000005
+    },
+    "rejections": {
+    },
+    "phase_measurements": {
+      "motion": {
+        "arrival_age_sim_sec": {
+          "count": 89,
+          "maximum": 0.402,
+          "median": 0.29400000000000004,
+          "minimum": 0.165,
+          "p95": 0.35700000000000004
+        },
+        "exposure_sim_sec": 45.55800000000147,
+        "exposure_wall_sec": 90.00326650400028,
+        "processed": {
+          "count": 89,
+          "first_source_ns": 47400000000,
+          "last_source_ns": 232902000000,
+          "source_span_sim_hz": 0.4743884162973984,
+          "wall_hz": 0.21139741925981875
+        },
+        "processed_per_exposure_sim_sec": 1.9535537117519892,
+        "processed_per_exposure_wall_sec": 0.9888529989747018
+      },
+      "stationary": {
+        "arrival_age_sim_sec": {
+          "count": 307,
+          "maximum": 1.1460000000000001,
+          "median": 0.29400000000000004,
+          "minimum": 0.162,
+          "p95": 0.36900000000000005
+        },
+        "exposure_sim_sec": 168.7799999999514,
+        "exposure_wall_sec": 325.9792187449995,
+        "processed": {
+          "count": 307,
+          "first_source_ns": 41400000000,
+          "last_source_ns": 239400000000,
+          "source_span_sim_hz": 1.5454545454545454,
+          "wall_hz": 0.7292023338512849
+        },
+        "processed_per_exposure_sim_sec": 1.8189358928788268,
+        "processed_per_exposure_wall_sec": 0.9417778261507946
+      }
+    },
+    "raw": {
+      "path": "/tmp/cse180-validation/20261201-odometry-01/candidate-fresh-02/source-poses.json",
+      "sha256": "56db6467a6a8f1d50f9f8fa47821e51a01246709a3ed6c258b2a74057226402d"
+    }
+  }
+}

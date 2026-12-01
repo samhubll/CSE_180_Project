@@ -1,0 +1,703 @@
+{
+  "actions": [
+    {
+      "action": "navigate",
+      "heading": 0,
+      "outcome": "success",
+      "target": {
+        "position_tolerance_m": 0.25,
+        "x": 0.664999999999999,
+        "y": -16.045,
+        "yaw": 0.0
+      },
+      "wall_sec": 25.166253426,
+      "waypoint": 1
+    },
+    {
+      "action": "spin",
+      "heading": 1,
+      "outcome": "success",
+      "target": {
+        "position_tolerance_m": 0.25,
+        "x": 0.664999999999999,
+        "y": -16.045,
+        "yaw": 0.7853981633974483
+      },
+      "wall_sec": 5.54476748,
+      "waypoint": 1
+    },
+    {
+      "action": "spin",
+      "heading": 2,
+      "outcome": "success",
+      "target": {
+        "position_tolerance_m": 0.25,
+        "x": 0.664999999999999,
+        "y": -16.045,
+        "yaw": 1.5707963267948966
+      },
+      "wall_sec": 6.159609382,
+      "waypoint": 1
+    },
+    {
+      "action": "spin",
+      "heading": 3,
+      "outcome": "success",
+      "target": {
+        "position_tolerance_m": 0.25,
+        "x": 0.664999999999999,
+        "y": -16.045,
+        "yaw": 2.356194490192345
+      },
+      "wall_sec": 5.794004474,
+      "waypoint": 1
+    },
+    {
+      "action": "spin",
+      "heading": 4,
+      "outcome": "success",
+      "target": {
+        "position_tolerance_m": 0.25,
+        "x": 0.664999999999999,
+        "y": -16.045,
+        "yaw": 3.141592653589793
+      },
+      "wall_sec": 5.386635446,
+      "waypoint": 1
+    },
+    {
+      "action": "spin",
+      "heading": 5,
+      "outcome": "success",
+      "target": {
+        "position_tolerance_m": 0.25,
+        "x": 0.664999999999999,
+        "y": -16.045,
+        "yaw": -2.356194490192345
+      },
+      "wall_sec": 5.400453317,
+      "waypoint": 1
+    },
+    {
+      "action": "spin",
+      "heading": 6,
+      "outcome": "localization_uncertainty_pause",
+      "target": {
+        "position_tolerance_m": 0.25,
+        "x": 0.664999999999999,
+        "y": -16.045,
+        "yaw": -1.5707963267948966
+      },
+      "wall_sec": 5.344016531,
+      "waypoint": 1
+    },
+    {
+      "action": "spin",
+      "heading": 6,
+      "outcome": "success",
+      "target": {
+        "position_tolerance_m": 0.25,
+        "x": 0.664999999999999,
+        "y": -16.045,
+        "yaw": -1.5707963267948966
+      },
+      "wall_sec": 4.74000392,
+      "waypoint": 1
+    },
+    {
+      "action": "spin",
+      "heading": 7,
+      "outcome": "success",
+      "target": {
+        "position_tolerance_m": 0.25,
+        "x": 0.664999999999999,
+        "y": -16.045,
+        "yaw": -0.7853981633974483
+      },
+      "wall_sec": 5.345034177,
+      "waypoint": 1
+    },
+    {
+      "action": "navigate",
+      "heading": 7,
+      "outcome": "success",
+      "target": {
+        "position_tolerance_m": 0.25,
+        "x": 0.664999999999999,
+        "y": -16.045,
+        "yaw": -0.7853981633974483
+      },
+      "wall_sec": 64.567941676,
+      "waypoint": 1
+    },
+    {
+      "action": "navigate",
+      "heading": 0,
+      "outcome": "success",
+      "target": {
+        "position_tolerance_m": 0.05,
+        "x": 3.875,
+        "y": -15.655,
+        "yaw": 0.0
+      },
+      "wall_sec": 16.481870189,
+      "waypoint": 2
+    },
+    {
+      "action": "spin",
+      "heading": 1,
+      "outcome": "success",
+      "target": {
+        "position_tolerance_m": 0.05,
+        "x": 3.875,
+        "y": -15.655,
+        "yaw": 0.7853981633974483
+      },
+      "wall_sec": 5.34866785,
+      "waypoint": 2
+    },
+    {
+      "action": "spin",
+      "heading": 2,
+      "outcome": "success",
+      "target": {
+        "position_tolerance_m": 0.05,
+        "x": 3.875,
+        "y": -15.655,
+        "yaw": 1.5707963267948966
+      },
+      "wall_sec": 5.046384066,
+      "waypoint": 2
+    },
+    {
+      "action": "spin",
+      "heading": 3,
+      "outcome": "success",
+      "target": {
+        "position_tolerance_m": 0.05,
+        "x": 3.875,
+        "y": -15.655,
+        "yaw": 2.356194490192345
+      },
+      "wall_sec": 5.048176495,
+      "waypoint": 2
+    },
+    {
+      "action": "spin",
+      "heading": 4,
+      "outcome": "success",
+      "target": {
+        "position_tolerance_m": 0.05,
+        "x": 3.875,
+        "y": -15.655,
+        "yaw": 3.141592653589793
+      },
+      "wall_sec": 5.196648178,
+      "waypoint": 2
+    },
+    {
+      "action": "navigate",
+      "heading": 4,
+      "outcome": "success",
+      "target": {
+        "position_tolerance_m": 0.05,
+        "x": 3.875,
+        "y": -15.655,
+        "yaw": 3.141592653589793
+      },
+      "wall_sec": 34.668323507,
+      "waypoint": 2
+    },
+    {
+      "action": "spin",
+      "heading": 5,
+      "outcome": "success",
+      "target": {
+        "position_tolerance_m": 0.05,
+        "x": 3.875,
+        "y": -15.655,
+        "yaw": -2.356194490192345
+      },
+      "wall_sec": 7.000234077,
+      "waypoint": 2
+    },
+    {
+      "action": "spin",
+      "heading": 6,
+      "outcome": "success",
+      "target": {
+        "position_tolerance_m": 0.05,
+        "x": 3.875,
+        "y": -15.655,
+        "yaw": -1.5707963267948966
+      },
+      "wall_sec": 5.096420335,
+      "waypoint": 2
+    },
+    {
+      "action": "spin",
+      "heading": 7,
+      "outcome": "success",
+      "target": {
+        "position_tolerance_m": 0.05,
+        "x": 3.875,
+        "y": -15.655,
+        "yaw": -0.7853981633974483
+      },
+      "wall_sec": 5.596954567,
+      "waypoint": 2
+    },
+    {
+      "action": "navigate",
+      "heading": 0,
+      "outcome": "localization_uncertainty_pause",
+      "target": {
+        "position_tolerance_m": 0.25,
+        "x": 2.1200000000001333,
+        "y": -21.299999999995528,
+        "yaw": 1.5699999999997434
+      },
+      "wall_sec": 6.483643953,
+      "waypoint": 3
+    }
+  ],
+  "cleanup": {
+    "cancellation_responses_received": true,
+    "nav2_parameters_restored": true,
+    "worker_reaped": true
+  },
+  "end_sim_ns": 622392000000,
+  "events_path": "/tmp/cse180-validation/20261201-recovery-12/smoke/result.json.events.jsonl",
+  "home": {
+    "position_tolerance_m": 0.25,
+    "x": 2.1200000000001333,
+    "y": -21.299999999995528,
+    "yaw": 1.5699999999997434
+  },
+  "home_epoch_valid": true,
+  "home_navigation_action_succeeded": false,
+  "home_recorded": true,
+  "home_xy_tolerance_m": 0.25,
+  "home_yaw_tolerance_rad": 0.1,
+  "localization_quality": {
+    "max_median_m": 0.2,
+    "max_p90_m": 0.5,
+    "median_m": 0.029999999329447746,
+    "p90_m": 0.7199999839067459,
+    "source_ns": 620802000000,
+    "support": 93
+  },
+  "localization_recovery": {
+    "count": 2,
+    "observation_cutoff_source_ns": 611691000000,
+    "observations_paused": true,
+    "records": [
+      {
+        "amcl": {
+          "covariance": [
+            0.010906356555859809,
+            0.006141137433658628,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.006141137433658628,
+            0.1287730748216802,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.020829633998239897
+          ],
+          "source_ns": 436002000000
+        },
+        "attempts_consumed": 1,
+        "began_sim_ns": 436104000000,
+        "began_wall_sec": 82.856812229,
+        "first_healthy_source_ns": 437100000000,
+        "healthy_source_floor_ns": 436731000000,
+        "healthy_sources": 3,
+        "home": {
+          "position_tolerance_m": 0.25,
+          "x": 2.1200000000001333,
+          "y": -21.299999999995528,
+          "yaw": 1.5699999999997434
+        },
+        "last_healthy_source_ns": 438801000000,
+        "loss_source_ns": 436002000000,
+        "map_odom_anchor": [
+          1.4781554637515226,
+          -21.381350675718515,
+          1.4299847164290334
+        ],
+        "new_observation_source_cutoff_ns": 438930000000,
+        "nomotion_requests": 4,
+        "outcome": "recovered",
+        "people_preserved": [
+
+        ],
+        "resume_action": "spin",
+        "resume_state": "turning",
+        "resume_strict_readiness": {
+          "amcl_covariance": [
+            0.004092663563027177,
+            -0.0026608836060191265,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            -0.0026608836060191265,
+            0.11739075394223164,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0029407413964558536
+          ],
+          "amcl_source_ns": 438801000000,
+          "angular_speed": 0.0,
+          "linear_speed": 0.0,
+          "median_m": 0.0,
+          "p90_m": 0.029999999329447746,
+          "scan_age_sim_sec": 0.528,
+          "scan_source_ns": 438402000000,
+          "stopped_pose_source_ns": 438921000000,
+          "support": 152,
+          "verified": true
+        },
+        "resumed_sim_ns": 438930000000,
+        "resumed_wall_sec": 86.208052905,
+        "returning_home": false,
+        "scan_quality": {
+          "age_sim_sec": 0.10200000000000001,
+          "finite_hits": 156,
+          "known_hits": 96,
+          "median_m": 0.07242640525233651,
+          "p90_m": 0.5399999879300594,
+          "source_ns": 436002000000,
+          "sufficient": true,
+          "support": 96
+        },
+        "target": {
+          "position_tolerance_m": 0.25,
+          "x": 0.664999999999999,
+          "y": -16.045,
+          "yaw": -1.5707963267948966
+        },
+        "trigger": "scan_map_residual_scan_residual_above_readiness_limit"
+      },
+      {
+        "amcl": {
+          "covariance": [
+            0.00798229313165777,
+            -0.008729208056521998,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            -0.008729208056521998,
+            0.1400896805328955,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.011165226336611224
+          ],
+          "source_ns": 608700000000
+        },
+        "attempts_consumed": 1,
+        "began_sim_ns": 608880000000,
+        "began_wall_sec": 296.952267734,
+        "first_healthy_source_ns": 609900000000,
+        "healthy_source_floor_ns": 609519000000,
+        "healthy_sources": 3,
+        "home": {
+          "position_tolerance_m": 0.25,
+          "x": 2.1200000000001333,
+          "y": -21.299999999995528,
+          "yaw": 1.5699999999997434
+        },
+        "last_healthy_source_ns": 611601000000,
+        "loss_source_ns": 608802000000,
+        "map_odom_anchor": [
+          -0.49368594814047917,
+          -20.333087737219625,
+          1.0611356398951282
+        ],
+        "new_observation_source_cutoff_ns": 611691000000,
+        "nomotion_requests": 4,
+        "outcome": "recovered",
+        "people_preserved": [
+
+        ],
+        "resume_action": "navigate",
+        "resume_state": "returning_home",
+        "resume_strict_readiness": {
+          "amcl_covariance": [
+            0.0036379428644028877,
+            -0.004336796936378562,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            -0.004336796936385667,
+            0.116491158861038,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.003478985583513219
+          ],
+          "amcl_source_ns": 611601000000,
+          "angular_speed": 0.0,
+          "linear_speed": 0.0,
+          "median_m": 0.0,
+          "p90_m": 0.05999999865889549,
+          "scan_age_sim_sec": 0.48900000000000005,
+          "scan_source_ns": 611202000000,
+          "stopped_pose_source_ns": 611685000000,
+          "support": 150,
+          "verified": true
+        },
+        "resumed_sim_ns": 611691000000,
+        "resumed_wall_sec": 300.503980593,
+        "returning_home": true,
+        "scan_quality": {
+          "age_sim_sec": 0.078,
+          "finite_hits": 156,
+          "known_hits": 119,
+          "median_m": 0.042426405922888766,
+          "p90_m": 0.504852802458046,
+          "source_ns": 608802000000,
+          "sufficient": true,
+          "support": 119
+        },
+        "target": {
+          "position_tolerance_m": 0.25,
+          "x": 2.1200000000001333,
+          "y": -21.299999999995528,
+          "yaw": 1.5699999999997434
+        },
+        "trigger": "scan_map_residual_scan_residual_above_readiness_limit"
+      }
+    ],
+    "strict_max_xy_variance": 0.25,
+    "strict_max_yaw_variance": 0.12
+  },
+  "missed_views": [
+
+  ],
+  "mode": "smoke",
+  "people": [
+
+  ],
+  "reason": "localization_recovery_attempts_exhausted",
+  "return": {
+    "action_result": "unverified",
+    "xy_error": -1.0,
+    "yaw_error": -1.0
+  },
+  "schema_version": 1,
+  "sim_duration": 243.978,
+  "source_identity": "02d1e0fd847575a52a67c44b70fc65f7e8df1d12f1ada836c674cd1b37e546a6",
+  "start_sim_ns": 378414000000,
+  "status": "failed",
+  "stopped": true,
+  "view_timeout_details": [
+
+  ],
+  "views_completed": 16,
+  "views_required": 16,
+  "wall_duration": 315.256029375,
+  "waypoints_required": 2,
+  "raw_result": {
+    "path": "/tmp/cse180-validation/20261201-recovery-12/smoke/result.json",
+    "sha256": "a015ff5f712d1f6552c01f0e86836475f88594e8068154dcae032590cf3d3dce"
+  },
+  "not_final_acceptance": true,
+  "full_mission_executed": false,
+  "source_time_3d_view_poses": {
+    "total": 58,
+    "available": 58
+  },
+  "independent_source_contract": {
+    "a4_contract_pass": true,
+    "b3_motion_source_contract_pass": true,
+    "pass": true,
+    "collection_completed": true,
+    "collection_wall_sec": 90.008763958,
+    "collector_source_sha256": "66204d4d30a5f27700f3b6a4a2dbb82d3185ba38a660659856585c29a4027eb6",
+    "source_context_identity": "02d1e0fd847575a52a67c44b70fc65f7e8df1d12f1ada836c674cd1b37e546a6",
+    "warmup_sim_sec": 2.0,
+    "warmup_sources_before_history": 4,
+    "a4_metrics": {
+      "amcl_verified": true,
+      "camera_contract": true,
+      "clock_progression": true,
+      "map_verified": true,
+      "simulated_time": true,
+      "tf_chain": true
+    },
+    "b3_metrics": {
+      "bounded_history": true,
+      "image_time_tf": true,
+      "max_latency_sim_sec": 0.402,
+      "no_fake_points": true,
+      "perception_during_motion": true,
+      "preserved_headers": true,
+      "processed_images": 128,
+      "processing_rate_sim_hz": 2.0000629941100505
+    },
+    "detection_depth_matches": 128,
+    "detection_rgb_header_matches": 128,
+    "timestamp_tf_success": 128,
+    "empty_processed_arrays": 128,
+    "arrival_age_sim_sec": {
+      "count": 128,
+      "maximum": 0.402,
+      "median": 0.30000000000000004,
+      "minimum": 0.228,
+      "p95": 0.35100000000000003
+    },
+    "rejections": {
+    },
+    "phase_measurements": {
+      "motion": {
+        "arrival_age_sim_sec": {
+          "count": 44,
+          "maximum": 0.402,
+          "median": 0.309,
+          "minimum": 0.228,
+          "p95": 0.381
+        },
+        "exposure_sim_sec": 22.188000000000574,
+        "exposure_wall_sec": 30.472356025000064,
+        "processed": {
+          "count": 44,
+          "first_source_ns": 381402000000,
+          "last_source_ns": 441900000000,
+          "source_span_sim_hz": 0.710767298092499,
+          "wall_hz": 0.48341824491818525
+        },
+        "processed_per_exposure_sim_sec": 1.9830539030105852,
+        "processed_per_exposure_wall_sec": 1.4439316724936404
+      },
+      "stationary": {
+        "arrival_age_sim_sec": {
+          "count": 84,
+          "maximum": 0.384,
+          "median": 0.29700000000000004,
+          "minimum": 0.228,
+          "p95": 0.336
+        },
+        "exposure_sim_sec": 43.629000000001376,
+        "exposure_wall_sec": 59.75764135599986,
+        "processed": {
+          "count": 84,
+          "first_source_ns": 396402000000,
+          "last_source_ns": 444900000000,
+          "source_span_sim_hz": 1.7114107798259721,
+          "wall_hz": 0.92288937666199
+        },
+        "processed_per_exposure_sim_sec": 1.925324898576574,
+        "processed_per_exposure_wall_sec": 1.4056779701122881
+      }
+    },
+    "raw": {
+      "path": "/tmp/cse180-validation/20261201-recovery-12/smoke/environment.json",
+      "sha256": "42c1da078af99f3fa926244d8a82566b49db8e7a39c73e2bcf69fb079116fe02"
+    }
+  }
+}
