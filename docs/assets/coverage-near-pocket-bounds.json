@@ -4,16 +4,27 @@
     "x_m": -9.121,
     "y_m": 19.739,
     "first_heading_rad": 0.5890486225480862,
+    "intended_heading_rad": 0.5890486225480862,
     "position_tolerance_m": 0.03,
     "heading_tolerance_rad": 0.17453292519943295
   },
   "sensor": {
     "radial_minimum_m": 2.7,
-    "radial_maximum_m": 8,
+    "radial_maximum_m": 8.0,
     "usable_optical_depth_minimum_m": 2.611,
     "horizontal_fov_rad": 1.25,
     "camera_rear_offset_m": 0.0596
   },
+  "map": {
+    "path": "/opt/ros/jazzy/share/nav2_bringup/maps/warehouse.pgm",
+    "sha256": "934ce2ca1feacc2216b68142349c6ebb3e46cc7c76fd80a9c2d2a6fb85ba7ff7",
+    "resolution_m": 0.03,
+    "origin_x_m": -15.1,
+    "origin_y_m": -25.0,
+    "width": 1006,
+    "height": 1674
+  },
+  "target_fixture": "docs/assets/coverage-body-clearance-audit-baseline77-min3_2.csv",
   "clearance": {
     "nominal_exact_m": 0.48899999999999955,
     "nominal_conservative_lower_bound_m": 0.4803015151901672,
@@ -27,8 +38,9 @@
       "target_y_m": 21.275,
       "bearing_from_goal_rad": 0.6103591265479961,
       "base_bearing_minus_intended_rad": 0.021310503999909858,
-      "minimum_radial_range_m": 2.708356878953746,
-      "minimum_optical_depth_m": 2.658242923769326,
+      "minimum_radial_range_m": 2.7083568789537473,
+      "maximum_radial_range_upper_bound_m": 2.769471638717048,
+      "minimum_optical_depth_m": 2.6582429237693277,
       "fov_maximum_absolute_angle_bound_rad": 0.2292840987105356,
       "fov_half_angle_rad": 0.625,
       "fov_margin_rad": 0.39571590128946443,
@@ -39,8 +51,9 @@
       "target_y_m": 21.275,
       "bearing_from_goal_rad": 0.6040012384239102,
       "base_bearing_minus_intended_rad": 0.014952615875823971,
-      "minimum_radial_range_m": 2.7330656073214463,
-      "minimum_optical_depth_m": 2.68570226814291,
+      "minimum_radial_range_m": 2.7330656073214477,
+      "maximum_radial_range_upper_bound_m": 2.794109567370764,
+      "minimum_optical_depth_m": 2.6857022681429115,
       "fov_maximum_absolute_angle_bound_rad": 0.22262145592479826,
       "fov_half_angle_rad": 0.625,
       "fov_margin_rad": 0.40237854407520174,
@@ -51,8 +64,9 @@
       "target_y_m": 21.275,
       "bearing_from_goal_rad": 0.5977583915930814,
       "base_bearing_minus_intended_rad": 0.008709769044995208,
-      "minimum_radial_range_m": 2.7578781724121235,
-      "minimum_optical_depth_m": 2.7131616125164926,
+      "minimum_radial_range_m": 2.757878172412125,
+      "maximum_radial_range_upper_bound_m": 2.818854843359263,
+      "minimum_optical_depth_m": 2.7131616125164943,
       "fov_maximum_absolute_angle_bound_rad": 0.21607806789687037,
       "fov_half_angle_rad": 0.625,
       "fov_margin_rad": 0.40892193210312966,
@@ -63,23 +77,86 @@
       "target_y_m": 21.245,
       "bearing_from_goal_rad": 0.5948136437344548,
       "base_bearing_minus_intended_rad": 0.0057650211863685685,
-      "minimum_radial_range_m": 2.7162394885005394,
-      "minimum_optical_depth_m": 2.6736198674471487,
+      "minimum_radial_range_m": 2.716239488500541,
+      "maximum_radial_range_upper_bound_m": 2.777184789360143,
+      "minimum_optical_depth_m": 2.67361986744715,
       "fov_maximum_absolute_angle_bound_rad": 0.213642608247835,
       "fov_half_angle_rad": 0.625,
       "fov_margin_rad": 0.411357391752165,
-      "fov_halfplane_minimum_margin_m": 1.1610410266215303
+      "fov_halfplane_minimum_margin_m": 1.1610410266215305
     }
   ],
+  "finite_validation": {
+    "passed": 108,
+    "total": 108,
+    "per_target_failures": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "minimum_camera_range_m": 2.7088429607360887,
+    "minimum_optical_depth_m": 2.660282687690843,
+    "minimum_exact_base_clearance_m": 0.4590000000000002,
+    "minimum_local_conservative_estimator_m": 0.4437396842923286,
+    "csv": "docs/assets/coverage-near-pocket-probes.csv"
+  },
   "dense_validation": {
     "passed": 59204,
     "total": 59204,
+    "per_target_failures": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "minimum_camera_range_m": 2.708357219906737,
+    "minimum_optical_depth_m": 2.6582432093477046,
+    "minimum_exact_base_clearance_m": 0.4590000000000002,
+    "minimum_local_conservative_estimator_m": 0.4422721529744675,
     "boundary_directions": 360,
     "heading_samples": 41,
     "includes_center": true,
-    "csv": "/tmp/pocket-balanced-3-dense.csv",
-    "finite_108_csv": "/tmp/pocket-balanced-3-108.csv"
+    "generator": "docs/coverage-tools/pocket_certificate.cpp",
+    "generated_csv_basename": "coverage-near-pocket-dense-probes.csv",
+    "finite_108_csv": "docs/assets/coverage-near-pocket-probes.csv"
   },
+  "negative_alternatives": [
+    {
+      "passed": 87,
+      "total": 108,
+      "per_target_failures": [
+        9,
+        3,
+        0,
+        9
+      ],
+      "minimum_camera_range_m": 2.6684816497505914,
+      "minimum_optical_depth_m": 2.6200045091045254,
+      "minimum_exact_base_clearance_m": 0.44500000000000084,
+      "minimum_local_conservative_estimator_m": 0.41075904018708176,
+      "x_m": -9.1,
+      "y_m": 19.745,
+      "position_tolerance_m": 0.05
+    },
+    {
+      "passed": 84,
+      "total": 108,
+      "per_target_failures": [
+        9,
+        6,
+        0,
+        9
+      ],
+      "minimum_camera_range_m": 2.6643718476978173,
+      "minimum_optical_depth_m": 2.615427951708929,
+      "minimum_exact_base_clearance_m": 0.44500000000000084,
+      "minimum_local_conservative_estimator_m": 0.41464466094066915,
+      "x_m": -9.095,
+      "y_m": 19.745,
+      "position_tolerance_m": 0.05
+    }
+  ],
   "continuous_los_outer_envelope": {
     "camera_origin_disk_radius_m": 0.04038896453552085,
     "circumscribed_polygon_sides": 128,
@@ -89,14 +166,30 @@
       0,
       0
     ],
-    "source": "/tmp/pocket_los_envelope.cpp",
-    "results": "/tmp/pocket-los-envelope.txt"
+    "map_boundary_intersections": [
+      false,
+      false,
+      false,
+      false
+    ],
+    "source": "docs/coverage-tools/pocket_proof_common.cpp",
+    "generator": "docs/coverage-tools/pocket_certificate.cpp",
+    "results_artifact": "docs/assets/coverage-near-pocket-bounds.json",
+    "generated_csv_basename": "coverage-near-pocket-los.csv"
   },
   "proof_notes": [
-    "Distance to the fixed union of blocked cell rectangles/map boundary is 1-Lipschitz. The conservative nominal value is a lower bound on that exact distance, hence nominal_bound - tolerance is a true clearance lower bound throughout the disk. This does not imply the independently recomputed per-cell conservative estimator stays above that bound.",
-    "Radial and optical minima over the position disk are norm(v)-tolerance and dot(v,u)-tolerance. For these target bearings and +/-10 degree yaw interval, the minimum cosine occurs at a yaw endpoint; neither interval contains an interior cosine minimum.",
-    "For a simple FOV angular bound, camera displacement from nominal base is at most offset+tolerance, so target-bearing deviation is at most asin((offset+tolerance)/base_target_distance). Add the nominal bearing error and yaw-error bound.",
-    "Every possible camera origin is inside a disk of radius position_tolerance + 2*offset*sin(yaw_tolerance/2) around the nominal camera. Its convex hull with the target is enclosed by a circumscribed 128-gon hull. No blocked cell rectangle touches that outer polygon for any of the four targets.",
-    "These are numerical bounds for 2D raster point visibility under declared map/pose/sensor assumptions. They do not prove physical execution, calibration accuracy, whole-body visibility or recognition."
-  ]
+    "Exact distance to blocked cell rectangles/map boundary is 1-Lipschitz. The conservative nominal value is a lower bound on that exact distance; nominal_bound minus tolerance therefore bounds true clearance throughout the disk. This does not imply the independently recomputed per-cell conservative estimator stays above that bound.",
+    "Radial and optical minima over the position disk are norm(v) minus tolerance and dot(v,u) minus tolerance. The generator checks yaw endpoints and any interior cosine minimum.",
+    "Camera displacement from nominal base is at most offset plus tolerance; the target-bearing deviation is at most asin((offset+tolerance)/base_target_distance). Add the nominal bearing error and yaw-error bound for a conservative FOV bound.",
+    "Every possible camera origin is inside a disk of radius position_tolerance plus 2*offset*sin(yaw_tolerance/2). A circumscribed 128-gon encloses that disk. Separating-axis tests check its convex hull with the target against every relevant occupied/unknown closed cell rectangle and the map boundary.",
+    "These numerical certificates concern 2D raster point visibility under declared assumptions. They do not prove physical execution, calibration accuracy, whole-body visibility or recognition."
+  ],
+  "reproduction": {
+    "source": "docs/coverage-tools/pocket_certificate.cpp",
+    "shared_source": "docs/coverage-tools/pocket_proof_common.cpp",
+    "compile_command": "g++ -std=c++17 -O3 -Wall -Wextra -Wpedantic -Isearch/include docs/coverage-tools/pocket_certificate.cpp -o /tmp/pocket_certificate",
+    "run_command": "/tmp/pocket_certificate /opt/ros/jazzy/share/nav2_bringup/maps/warehouse.pgm /tmp/cse180-coverage-proofs",
+    "output_directory_argument": "argv[2]; default /tmp/cse180-coverage-proofs",
+    "dense_csv_is_generated_not_committed": true
+  }
 }

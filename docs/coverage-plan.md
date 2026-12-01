@@ -1,6 +1,6 @@
 # Warehouse coverage plan
 
-The current plan has **70 hardcoded C++ stops**, **2.7–8 m radial camera
+The current plan has **72 hardcoded C++ stops**, **2.7–8 m radial camera
 range**, a separate **2.611 m minimum optical-axis usable depth**, **1.25 rad
 horizontal FOV** and **at least 0.45 m conservative mapped goal clearance**.
 The new near bounds come from the [near-range validation](near-range-validation.md),
@@ -82,23 +82,46 @@ The final refinement follows new, independently validated near-range data:
    distances and repeated segment reversal, keeping their stored viewing
    phases. Multiple deterministic initial orders reduce avoidable detours.
 
-All **70/70** exact goals are in the cleared connected component. The minimum
-conservative goal clearance remains **0.458786797 m**. The offline ordered
-four-connected distance is **384.420 m before return**, plus **2.220 m** to
-the nominal ordering seed, compared with 392.400 m total for the former
-77-stop ordering. These are map-grid distances, not Nav2 paths or observed
-robot travel. Actual paths, achieved poses and view completion require their
-own evidence.
+The 70-stop result above is retained as the nominal-coverage baseline. Its
+allowed-pose probes exposed real open-floor gaps: the worst common-error case
+missed 14 safe samples, and the union across those cases contained 22 distinct
+safe targets. A stronger audit, requiring one fixed waypoint and heading per
+target to work at every own-pose probe, found eight additional west-aisle
+counterexamples after the first correction. These failures are retained in the
+[70-stop counterexample CSV](assets/coverage-safe-counterexamples-baseline70.csv)
+and [71-stop stronger counterexamples](assets/coverage-strong-safe-counterexamples-baseline71.csv).
+
+The current 72-stop refinement preserves the first two stops unchanged:
+
+- Add **`(1.95,-20.7)`, first yaw 0, xy gate 0.25 m**, as stop 72. One fixed
+  intended heading per target covers all 22 southern counterexamples across
+  all 27 own-pose/yaw probes: **594/594 cases**.
+- Add **`(-11.75,-15.5)`, first yaw 0, xy gate 0.25 m**, as stop 22, between
+  the former stops 21 and 22. Fixed heading π/2 covers all eight stronger
+  west-aisle counterexamples: **216/216 cases**.
+- Move the former near-pocket view to **`(-9.121,19.739)`, first yaw 3π/16**,
+  now stop 49, and reduce only its xy gate to **0.03 m**. This repairs its
+  accepted-disk clearance margin while retaining the four target views.
+
+All **72/72** exact goals are in the cleared connected component. The minimum
+conservative nominal goal clearance remains **0.458786797 m**. Offline
+four-connected travel is **387.000 m before return**, plus **0.780 m** to the
+nominal ordering seed, totaling **387.780 m**. The 70-stop baseline totaled
+386.640 m and the earlier 77-stop ordering 392.400 m. These map-grid lengths
+are not Nav2 paths or observed travel. The 72-stop route has **exactly the
+same nominal visible native targets as the 70-stop route**; its extra views
+improve tolerance robustness rather than inflate the nominal percentage.
 
 The [comparison CSV](assets/coverage-comparison.csv) retains the earlier
-45/49/52/76/77-stop models and the current 70-stop result. Its historical
+45/49/52/76/77/70-stop models and the current 72-stop result. The historical
 0.3 m optical floor was sensor clipping only; the current usable optical
-floor is 2.611 m. The
-[52-stop map](assets/coverage-plan-baseline52.png) and
-[77-stop/minimum-3.2 map](assets/coverage-plan-baseline77-min3_2.png), with their
-SVG/waypoint/gap artifacts, remain explicitly historical. The
-[refinement-pool CSV](assets/coverage-refinement-pool.csv) records the current
-120 candidates, their origins and final stop numbers.
+floor is 2.611 m. Baseline map/waypoint/gap artifacts remain explicit:
+[52-stop map](assets/coverage-plan-baseline52.png),
+[77-stop/minimum-3.2 map](assets/coverage-plan-baseline77-min3_2.png), and
+[70-stop/minimum-2.7 map](assets/coverage-plan-baseline70-min2_7.png).
+The [refinement-pool CSV](assets/coverage-refinement-pool.csv) keeps the original
+120 candidates, the three focused changes, and both historical/current stop
+numbers. No globally optimal robust-route claim is made.
 
 ## Nominal visibility and remaining floor
 
@@ -161,24 +184,35 @@ Four native targets in the 77-stop/minimum-3.2 baseline had exact clearances
 visible camera-distance upper bounds were 2.832126 and 2.807836 m. That was a
 finite numerical result, not continuous impossibility.
 
-All four are now visible from the required geometry-only viewpoint
-**`(-9.145,19.745)`, first heading `3π/16`**, with a **0.05 m xy gate**.
-For each target, the **same intended heading** remains visible at the planned
-point plus eight 0.05 m displacement directions, each with heading errors
--10°, 0°, +10°: **108/108 target/probe cases pass**, including the 2.611 m
-optical floor. Minimum probed camera range is **2.705605 m** and minimum
-optical depth **2.661194 m**. The
-[fixed-heading probe CSV](assets/coverage-near-pocket-probes.csv) records every
-case. These finite probes are not proof for all continuous poses or future
-body aspects.
+All four are now visible from stop 49,
+**`(-9.121,19.739)`, first heading `3π/16`, xy gate 0.03 m**. For each target,
+the **same intended heading** works at the center plus eight boundary
+directions, each with yaw errors -10°, 0°, +10°: **108/108 cases pass**.
+A denser check also passes **59,204/59,204 cases** (center plus 360 boundary
+directions, 41 yaw samples, four targets). The
+[probe CSV](assets/coverage-near-pocket-probes.csv) and
+[bounds JSON](assets/coverage-near-pocket-bounds.json) preserve the evidence.
 
-The viewpoint's conservative nominal clearance is **0.458787 m** and exact
-nominal clearance **0.465 m**. Its permitted 0.05 m position disk includes
-probes with exact clearance **0.415 m**, below the 0.45 m planning margin.
-Thus visibility robustness does **not** certify clearance throughout the
-arrival gate. Nav2/costmaps, actual pose checking and observed execution remain
-necessary; nominal goal clearance must not be described as an entire safe
-0.05 m disk.
+The numerical 2D bounds extend beyond those samples: over the entire 0.03 m
+position disk and ±10° yaw interval, radial range is **at least 2.708357 m**,
+optical depth **at least 2.658243 m**, and the conservative maximum viewing
+angle **13.137°**, inside the 35.810° half-FOV. A conservative outer envelope
+of all camera origins, joined to each target, intersects no occupied/unknown
+cell rectangle. These bounds certify the four declared map points under the
+stated model, not physical execution or whole-body recognition.
+
+Nominal exact goal clearance is **0.489 m** and its conservative lower bound
+**0.480302 m**. Distance to blocked cell rectangles is 1-Lipschitz, so the
+entire accepted 0.03 m disk retains exact clearance **at least 0.459 m**
+(or at least 0.450302 m using the conservative nominal bound alone). A local
+per-cell conservative estimator may return a lower value; that does not
+invalidate the exact-distance bound. The earlier 70-stop point
+`(-9.145,19.745)` with a 0.05 m gate reached only 0.415 m clearance and is
+retained as a failed margin case. Tested 0.05 m alternatives at
+`(-9.100,19.745)` and `(-9.095,19.745)` failed 21 and 24 of 108 visibility
+cases respectively, and their disks also reached 0.445 m clearance. The
+0.03 m gate is required by this chosen refinement; its actual navigation
+precision remains unverified.
 
 The [baseline candidate audit](assets/coverage-candidate-audit-baseline77-min3_2.csv)
 and [baseline body audit](assets/coverage-body-clearance-audit-baseline77-min3_2.csv)
@@ -214,31 +248,52 @@ arrays count as processed views. Transit images and delayed frames from an
 earlier heading cannot earn scan credit. The perception callbacks must keep
 running during navigation and scanning.
 
-There are **37 tight goals with 0.05 m actual xy gates** and **33 ordinary
-goals with 0.25 m gates**. Purple rings identify the tight goals. Action
-success or a computed path endpoint does not establish arrival within these
-gates; actual map pose, stationary state and source-image timing must be
-checked. Goal clearance does not imply clearance throughout a tolerance disk,
-as the near-pocket example demonstrates.
+There are **36 goals with 0.05 m xy gates**, **one with a 0.03 m gate**
+(stop 49), and **35 ordinary goals with 0.25 m gates**. Purple rings mark gates
+at most 0.05 m. Action success or a computed path endpoint does not establish
+arrival: actual map pose, stationary state and source-image timing must pass.
 
-The [27-case sensitivity CSV](assets/coverage-pose-sensitivity.csv) perturbs
-every stop to its center or eight directions at its own xy tolerance, with
-common yaw shifts -10°, 0°, +10°, then rechecks 0.15 m targets. Across these
-finite cases, all-free visibility ranges **56,738–56,818 / 56,912** and safe
-visibility **46,217–46,231 / 46,231**. Thus permitted pose errors can uncover
-**14 coarse safe targets (0.3150 m²)** despite complete nominal safe coverage.
-One common-direction probe places **three goals** below 0.45 m conservative
-mapped clearance. These are diagnostic perturbations, not alternative safe
-routes or observed controller errors. Independently varying errors and
-localization drift may be worse. Nominal coverage cannot be promoted to
-robust execution coverage merely by checking current gates.
+The [goal-disk CSV](assets/coverage-goal-disks.csv) separates nominal clearance
+from an entire accepted position disk. Two retained goals, stops 48
+`(-9.925,24.695)` and 51 `(-4.735,19.655)`, each have exact nominal clearance
+0.465 m but a 0.05 m disk reaching 0.415 m. They meet the **nominal** 0.45 m
+planning filter; the whole route does not have a 0.45 m clearance certificate
+for every accepted pose. Nav2/costmaps and actual observed pose/clearance
+remain necessary. The near-pocket correction must not be generalized to those
+unchanged goals.
+
+The [current 27-case sensitivity CSV](assets/coverage-pose-sensitivity.csv)
+uses common world-direction position offsets and common yaw shifts. All
+**46,231/46,231 coarse safe targets remain visible in every current case**;
+known-free visibility ranges **56,747–56,818 / 56,912**. Two goals can fall
+below the conservative planning-clearance threshold in these perturbations.
+The [70-stop baseline CSV](assets/coverage-pose-sensitivity-baseline70-min2_7.csv)
+retains the former 14-sample safe gap, rather than erasing the failure.
+
+A stronger [fixed-witness audit](assets/coverage-strong-safe-summary.json)
+requires **one fixed waypoint and one intended heading per target** to remain
+visible at all nine own-position probes and all three own-yaw errors. The
+72-stop route covers **46,231/46,231 safe targets at 0.15 m spacing**, leaving
+zero finite counterexamples. Its [per-target witnesses](assets/coverage-strong-safe-witnesses.csv)
+and [gap CSV](assets/coverage-strong-safe-gaps.csv) retain that result. This
+avoids hiding independent heading/waypoint errors inside one common shift.
+It is still a finite target/pose audit, not a continuous whole-floor proof.
+
+The focused southern and western additions have separate continuous
+position-disk/yaw bounds for their counterexample points. The
+[southern bounds](assets/coverage-safe-counterexample-bounds.csv) certify all
+22 targets, with conservative radial bounds 3.060–7.311 m, optical depth at least 2.684 m and no
+opaque cell intersecting the conservative camera-origin fan. The
+[western bounds](assets/coverage-west-view-bounds.json) certify all eight
+west targets with radial range 4.135–4.816 m, optical depth at least 3.754 m,
+viewing angle at most 28.473° and whole-disk exact clearance at least 1.530 m.
+Neither certificate supplies whole-body visibility or a detector guarantee.
 
 Settling/dwell alone requires
-**70 × 8 × (0.5 + 2.0) = 1400 simulated seconds (23 min 20 s)**, before
-travel, turning, retries, delayed-processing drain and return. This saves
-140 s relative to the former 77-stop plan's 1540 s; the 52-stop baseline's
-budget was 1040 s. Actual mission duration must be measured. A short subset
-proves only that subset.
+**72 × 8 × (0.5 + 2.0) = 1440 simulated seconds (24 min)**, before travel,
+turning, retries, delayed-processing drain and return. This adds 40 s to the
+70-stop baseline and saves 100 s relative to the 77-stop baseline. Actual
+mission duration must be measured. A short subset proves only that subset.
 
 ## Range and localization conditions
 
@@ -295,7 +350,7 @@ g++ -std=c++17 -O3 -Wall -Wextra -Wpedantic -Isearch/include \
   8 --audit-gaps docs/assets/coverage-candidate-audit.csv 5 1 8 1
 
 # Native residual diagnostic restricted to exact target clearance >=0.20 m.
-# The final70 route has no residual targets above this threshold.
+# The current72 route has no residual targets above this threshold.
 # This filter does not alter the full-floor visibility denominator.
 /tmp/coverage_map /opt/ros/jazzy/share/nav2_bringup/maps/warehouse.pgm \
   8 --audit-gaps docs/assets/coverage-body-clearance-audit.csv 1 1 8 1 0.2
@@ -313,7 +368,13 @@ candidate audits that
 keep near-only views uncredited and actually probe valid far-side witnesses.
 They also cover executed-view timing, unique source evidence, pose/speed gates,
 single-sector visibility, full-route target checking and mission-file SHA256.
-They use synthetic maps and JSON evidence with no person data.
+They use synthetic maps and JSON evidence with no person data. The durable
+[offline proof tools](coverage-tools/README.md) reproduce the 70/71 failures,
+the 72-stop fixed-witness audit and the three focused visibility certificates.
+Their README records exact compile/run commands and the input map SHA256. The
+[reproduction-check record](assets/coverage-reproduction-checks.json) retains
+compiled results, exact numeric comparisons and the interrupted attempt; no
+interrupted check is credited as passing evidence.
 
 ## Evaluate actual executed camera views
 
@@ -338,7 +399,9 @@ poses below the conservative planning-clearance threshold.
 A view earns credit only with at least two unique, nonreused source stamps
 and matching image-time poses captured after settling, sufficient simulated
 settle/dwell time, stationary speeds, and actual xy/yaw inside the target's
-gates. Full-mode targets are checked against the current hardcoded route.
+gates. The integer `stationary_through_ns` field is mandatory and must lie
+between `settled_after_ns + 2 s` and `completed_ns`; an arrival clock or an
+older record missing that field cannot substitute for this endpoint proof. Full-mode targets are checked against the current hardcoded route.
 Each accepted image supplies **one actual camera sector** at its recorded
 pose/yaw. The evaluator never adds the other seven planned headings to an
 actual pose. Coverage is the union of these eligible image sectors, not
@@ -353,7 +416,7 @@ reports actual gaps rather than automatically issuing a full-coverage pass.
 
 ## Historical read-only Nav2 path evidence
 
-These retained checks apply to earlier routes; they do not verify all 77
+These retained checks apply to earlier routes; they do not verify all 72
 current legs or any actual transit/scan/home return:
 
 | Historical route/check | Result | Path length before return | Endpoint policy |
@@ -368,4 +431,4 @@ explicit hypothetical start at the previous point and called only
 ComputePathToPose on simulated time. No motion goals were sent. The original
 three tighter additions had been individually checked before entering that
 baseline. The current route needs its own path and execution evidence; these
-historical results must not be relabeled as a 77-stop pass.
+historical results must not be relabeled as a 72-stop pass.

@@ -8,6 +8,8 @@
 #define SEARCH_COVERAGE_MAP_NO_MAIN
 #include "../../search/test/coverage_map.cpp"  // NOLINT(build/include)
 
+namespace
+{
 namespace coverage_proof
 {
 using Document = nlohmann::ordered_json;
@@ -113,7 +115,7 @@ ProbeResult probes(
       result.failures[target_index] += !visible;
       result.min_range = std::min(result.min_range, range);
       result.min_optical = std::min(result.min_optical, optical);
-      if (out) {
+      if (out.is_open()) {
         out << target.x << ',' << target.y << ',' << view.p.x << ',' << view.p.y << ','
             << view.intended_heading << ',' << pos << ',' << p.x << ',' << p.y << ','
             << error << ',' << range << ',' << optical << ',' << positions[pos].exact << ',';
@@ -328,6 +330,63 @@ Document proof_notes()
       "These numerical certificates concern 2D raster point visibility under declared assumptions. "
       "They do not prove physical execution, calibration accuracy, whole-body visibility or recognition."});
 }
+
+std::vector<Point> read_targets(const std::string & path, std::size_t expected)
+{
+  std::ifstream in(path);
+  if (!in) {throw std::runtime_error("cannot read target fixture " + path);}
+  std::string line;
+  std::getline(in, line);
+  std::vector<Point> targets;
+  while (std::getline(in, line)) {
+    if (line.empty()) {continue;}
+    std::replace(line.begin(), line.end(), ',', ' ');
+    std::istringstream row(line);
+    Point p{};
+    if (!(row >> p.x >> p.y) || !std::isfinite(p.x) || !std::isfinite(p.y)) {
+      throw std::runtime_error("invalid target fixture row");
+    }
+    targets.push_back(p);
+  }
+  if (targets.size() != expected) {throw std::runtime_error("unexpected target fixture count");}
+  return targets;
+}
+
+Document probe_document(const ProbeResult & result)
+{
+  return {{"passed", result.passed}, {"total", result.total},
+    {"per_target_failures", result.failures}, {"minimum_camera_range_m", result.min_range},
+    {"minimum_optical_depth_m", result.min_optical},
+    {"minimum_exact_base_clearance_m", result.min_exact_clearance},
+    {"minimum_local_conservative_estimator_m", result.min_conservative_estimator}};
+}
+
+bool certificate_passes(
+  const Document & bounds, const Document & clearance, const Document & los,
+  const ProbeResult & finite, const ProbeResult & dense)
+{
+  if (finite.passed != finite.total || dense.passed != dense.total ||
+    clearance.at("nominal_conservative_lower_bound_m").get<double>() < sc::kPlanningClearanceM ||
+    clearance.at("whole_disk_true_clearance_lower_bound_from_exact_m").get<double>() <
+    sc::kPlanningClearanceM) {return false;}
+  for (const auto & target : bounds) {
+    if (target.at("minimum_radial_range_m").get<double>() < sc::kMinimumUsableRangeM ||
+      target.at("maximum_radial_range_upper_bound_m").get<double>() > sc::kUsableRangeM ||
+      target.at("minimum_optical_depth_m").get<double>() < sc::kMinimumUsableOpticalDepthM ||
+      target.at("fov_maximum_absolute_angle_bound_rad").get<double>() > sc::kHorizontalFovRad / 2)
+    {
+      return false;
+    }
+  }
+  for (const auto & count : los.at("blocked_rectangle_intersections")) {
+    if (count.get<std::size_t>() != 0) {return false;}
+  }
+  for (const auto & boundary : los.at("map_boundary_intersections")) {
+    if (boundary.get<bool>()) {return false;}
+  }
+  return true;
+}
 }  // namespace coverage_proof
+}  // namespace
 
 #endif  // CSE180_COVERAGE_PROOF_COMMON_CPP_
