@@ -1,0 +1,110 @@
+{
+  "scope": "All-known-free whole-cell continuous 2D fixed-collision comparison; not body framing or recognition",
+  "current_header_sha256": "ec604d31a2a2b1fe589a0e2278a8a895b48ea9981034e40b6fd591776a18c56b",
+  "baseline_header_sha256": "d6dfad030bcf7b8a71152ce30fc0ebb7c895c85be9200205d3d1d028a8cc420a",
+  "baseline_header_fixture": "docs/coverage-tools/baseline73-shelfedge-xy03/search/coverage_plan.hpp",
+  "historical_full_record": "docs/data/coverage-global-audit.json",
+  "historical_full_record_sha256": "9428db5c50cccc2b97d17689ca9ab4e1968b4af9f96edc023838868722d55230",
+  "current": {
+    "E7_pass_claimed": false,
+    "continuous_fan_visible_cells": 1384056,
+    "full_coverage": false,
+    "prior_nominal_visible_cells_certified": 1383611,
+    "prior_nominal_visible_cells_tested": 1418796,
+    "prior_nominal_visible_cells_unproved": 35185,
+    "sampled_unproved_area_upper_bound_m2": 34.4124,
+    "scope": "Conservative fixed-source continuous whole-native-cell visibility under frozen source xy/yaw gates; no recognition claim",
+    "stops": 73,
+    "tested_knownfree_cells": 1422292,
+    "unproved_cells": 38236,
+    "wall_seconds": 113.067539386
+  },
+  "baseline_same_method": {
+    "E7_pass_claimed": false,
+    "continuous_fan_visible_cells": 1384099,
+    "full_coverage": false,
+    "prior_nominal_visible_cells_certified": 1383646,
+    "prior_nominal_visible_cells_tested": 1418783,
+    "prior_nominal_visible_cells_unproved": 35137,
+    "sampled_unproved_area_upper_bound_m2": 34.3737,
+    "scope": "Conservative fixed-source continuous whole-native-cell visibility under frozen source xy/yaw gates; no recognition claim",
+    "stops": 73,
+    "tested_knownfree_cells": 1422292,
+    "unproved_cells": 38193,
+    "wall_seconds": 80.135452245
+  },
+  "continuous_certificates_lost": 44,
+  "continuous_certificates_gained": 1,
+  "lost_cell_square_area_m2": 0.039599999999999996,
+  "gain_cell_square_area_m2": 0.0009,
+  "lost_cell_x_bounds_m": [
+    8.225,
+    8.555
+  ],
+  "lost_cell_y_bounds_m": [
+    4.055,
+    4.175
+  ],
+  "loss_body_wholecell_classification": [
+    {
+      "all_yaw_collision_proven": 33,
+      "all_yaw_collision_proven_internal": 33,
+      "body": "MaleVisitorOnPhone",
+      "maximum_xy_radius_m": 0.4535122890440787,
+      "not_excluded_targets": 11,
+      "planes": 6,
+      "required_interior_margin_m": 0.025170944756634117,
+      "vertices": 8
+    },
+    {
+      "all_yaw_collision_proven": 42,
+      "all_yaw_collision_proven_internal": 42,
+      "body": "casual_female",
+      "maximum_xy_radius_m": 0.4142764777295472,
+      "not_excluded_targets": 2,
+      "planes": 6,
+      "required_interior_margin_m": 0.024828547710569207,
+      "vertices": 8
+    }
+  ],
+  "loss_body_self_tests": {
+    "checks": 17,
+    "self_test_passed": true
+  },
+  "loss_body_scope": "Two source collision bodies only; nonexcluded is not free placement proof; no original floor removed",
+  "raw_current_unproved_csv": {
+    "path": "/tmp/cse180-broad-adopt/global-run/unproved.csv",
+    "sha256": "0f2710fccc118044b4976b0fbdc0a0d1a5ea18797439084b86bb88fd0a949681"
+  },
+  "raw_baseline_unproved_csv": {
+    "path": "/tmp/cse180-all-floor-audit/all/unproved.csv",
+    "sha256": "95fe357cd91751aa68b13e439d6380ed8669673f3b7884c3dfca36b7876fa659"
+  },
+  "source_sha256": {
+    "search/include/search/coverage_plan.hpp": "ec604d31a2a2b1fe589a0e2278a8a895b48ea9981034e40b6fd591776a18c56b",
+    "search/test/coverage_map.cpp": "236abaa549c1cbcdb0c7b14c3878cffac959523226fe8ec03b36b750167720f1",
+    "search/test/test_coverage_plan.cpp": "4843fa1d319943836a2df2033da3f961a0ec9b3ed635acb7f096b40799b2cef0",
+    "docs/coverage-tools/fixed-witness-audit.cpp": "727e43af2331e5f832d37dab994a381b2daac2343dd33f114da302c407441b01",
+    "docs/coverage-tools/pose-counterexamples.cpp": "2a21f3920e34edc66964ab30b941c95fbf81e0eed8cfb081a7e896c59bf654f6",
+    "docs/coverage-tools/global-floor-audit.cpp": "d5eb18a2098ce911cb6ba10a5a8a419b9db95fd46801037f35b266965848c11d",
+    "docs/coverage-tools/joint-cell-proof.cpp": "201be33e70c9350c748ecdce1fd5fcd32afa0f321b16e926678f96d7821800b7",
+    "docs/coverage-tools/body-occupancy.cpp": "34aaac747510d680597466998003ad6a30e2c2cefa625c7df5b1e589cae29480",
+    "docs/coverage-tools/compare-continuous-fans.rb": "bf44471339859b86c57a70d7ce7ccf250a6d2d66697a58126569570d2a88e543",
+    "docs/coverage-tools/global-3d-cell-proof.cpp": "e541bf64d9d7e097ea61ff776cd7204232e850d0fd375434976d36bdc961cebc",
+    "docs/coverage-tools/global-cell-envelope.hpp": "08474ffdd0946802f85c6fecbde4e49232b11ce29450799c5ba14359bf4500fb",
+    "docs/coverage-boundary-tools/geometry.hpp": "802ff54ed8366b6bfb35871c1bcbe14bc316ef4f1b8eca8b37bb3bdc023a43ac",
+    "docs/coverage-tools/route-details.cpp": "bdae129d08b4bd5323b449dca3969d527b31bd439445eaa8dad70914d78182eb",
+    "docs/coverage-tools/broad-viewpoint-check.cpp": "0e0ec2194aa41b6a52a4323a5567bfcf4de1f4e67255a49568f6495c2acf0374",
+    "docs/coverage-tools/publish-broad-route-audit.rb": "2b5b270c012fca1600d35348707400a324a505159361bd5f866a3870ed127f48"
+  },
+  "map_sha256": "934ce2ca1feacc2216b68142349c6ebb3e46cc7c76fd80a9c2d2a6fb85ba7ff7",
+  "fixed_scene_sha256": "91bd5cc669b9798f1cc0f2c49d812bb6cccd18b839ab9de65bbc1a3c26eb9f96",
+  "fixed_collision_mesh_sha256": {
+    "/root/.gz/fuel/fuel.gazebosim.org/openrobotics/models/warehouse/5/meshes/warehouse_colision.stl": "78fa7f71edc7ec8347e647ca29a0f347036f8a9c253e502e74f8fc6e1180e0e8"
+  },
+  "current_global_3d_recomputed": false,
+  "central_roi_depth_verified": false,
+  "recognition_verified": false,
+  "E7_pass_claimed": false,
+  "full_coverage": false
+}

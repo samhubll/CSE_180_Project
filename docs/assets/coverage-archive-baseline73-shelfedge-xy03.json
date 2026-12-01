@@ -1,0 +1,100 @@
+{
+  "kind": "historical_baseline73_shelfedge_xy03_archive",
+  "header_path": "docs/coverage-tools/baseline73-shelfedge-xy03/search/coverage_plan.hpp",
+  "header_sha256": "d6dfad030bcf7b8a71152ce30fc0ebb7c895c85be9200205d3d1d028a8cc420a",
+  "scope": "Exact bytes of immediate previous current artifacts, archived before broad-vantage route replacement; no new runtime claim.",
+  "artifacts": [
+    {
+      "current_path": "docs/assets/coverage-plan.svg",
+      "historical_path": "docs/assets/coverage-plan-baseline73-shelfedge-xy03.svg",
+      "sha256": "5002a38957fb98516b547dec93207ada97b20b6bb4686c54b85d064a883b9ccb"
+    },
+    {
+      "current_path": "docs/assets/coverage-plan.png",
+      "historical_path": "docs/assets/coverage-plan-baseline73-shelfedge-xy03.png",
+      "sha256": "77035c5f587501871c227fd7a3e1b6d7de36e6073935e0500f98851e76c83364"
+    },
+    {
+      "current_path": "docs/assets/coverage-metrics.json",
+      "historical_path": "docs/assets/coverage-metrics-baseline73-shelfedge-xy03.json",
+      "sha256": "2b2095c16a22c95aaad41f9b726fa0085b3d367e3248f813a809f050e79437bc"
+    },
+    {
+      "current_path": "docs/assets/coverage-gaps.csv",
+      "historical_path": "docs/assets/coverage-gaps-baseline73-shelfedge-xy03.csv",
+      "sha256": "e5a4253c6f335b15df1a859ff06576252e6d5cc8b5d45e58752ddf22000075f4"
+    },
+    {
+      "current_path": "docs/assets/coverage-fine-gaps.csv",
+      "historical_path": "docs/assets/coverage-fine-gaps-baseline73-shelfedge-xy03.csv",
+      "sha256": "3f2f1e16592eafe6f2a497f1da0e2f68daa4760147dc4e9d6376d5be9a4df3c0"
+    },
+    {
+      "current_path": "docs/assets/coverage-waypoints.csv",
+      "historical_path": "docs/assets/coverage-waypoints-baseline73-shelfedge-xy03.csv",
+      "sha256": "b6788693409177d3eb74db0a6f77305f90b503b04b4072243939b42004100ee0"
+    },
+    {
+      "current_path": "docs/assets/coverage-fine-waypoints.csv",
+      "historical_path": "docs/assets/coverage-fine-waypoints-baseline73-shelfedge-xy03.csv",
+      "sha256": "b6788693409177d3eb74db0a6f77305f90b503b04b4072243939b42004100ee0"
+    },
+    {
+      "current_path": "docs/assets/coverage-validation.txt",
+      "historical_path": "docs/assets/coverage-validation-baseline73-shelfedge-xy03.txt",
+      "sha256": "18d65c5bc6832823fe977a7fcae8b7e2d3b6ae47957e815d2988661b3dccef6d"
+    },
+    {
+      "current_path": "docs/assets/coverage-goal-disks.csv",
+      "historical_path": "docs/assets/coverage-goal-disks-baseline73-shelfedge-xy03.csv",
+      "sha256": "dde801225c6dc2c794afcaa842cae67c8d5d70054d380f2dfc3e8c4e57134aa7"
+    },
+    {
+      "current_path": "docs/assets/coverage-comparison.csv",
+      "historical_path": "docs/assets/coverage-comparison-baseline73-shelfedge-xy03.csv",
+      "sha256": "1775105016aaf2fba812f917b8c3922e4a0b982fb55d23a39731bfd1814ab4c5"
+    },
+    {
+      "current_path": "docs/assets/coverage-pose-sensitivity.csv",
+      "historical_path": "docs/assets/coverage-pose-sensitivity-baseline73-shelfedge-xy03.csv",
+      "sha256": "5da2be483792ef10444d8dc453d9ec3dd3728481b7f3946d54f7f44d4dfe1075"
+    },
+    {
+      "current_path": "docs/assets/coverage-reproduction-checks.json",
+      "historical_path": "docs/assets/coverage-reproduction-checks-baseline73-shelfedge-xy03.json",
+      "sha256": "27836e3979a9113e904611f0d323f8a5c51f2e42d9f96dbd03bf4a8557ce13d1"
+    },
+    {
+      "current_path": "docs/assets/coverage-strong-safe-gaps.csv",
+      "historical_path": "docs/assets/coverage-strong-safe-gaps-baseline73-shelfedge-xy03.csv",
+      "sha256": "cb03905210ef403d5021af75b767701695f8c5af291c6e9e66d32ff3ad28e818"
+    },
+    {
+      "current_path": "docs/assets/coverage-strong-safe-witnesses.csv",
+      "historical_path": "docs/assets/coverage-strong-safe-witnesses-baseline73-shelfedge-xy03.csv",
+      "sha256": "ef0fa2c68bc60d1f82e4fa186498bd393e4713abecda94f27670337ec2db4216"
+    },
+    {
+      "current_path": "docs/assets/coverage-strong-safe-summary.json",
+      "historical_path": "docs/assets/coverage-strong-safe-summary-baseline73-shelfedge-xy03.json",
+      "sha256": "a9ea5b075839e5695e486c01888582e5f42365f0c178098be6ef08d2bb2b1cdb"
+    },
+    {
+      "current_path": "docs/assets/coverage-gap-clearance-histogram.csv",
+      "historical_path": "docs/assets/coverage-gap-clearance-histogram-baseline73-shelfedge-xy03.csv",
+      "sha256": "64d5c8464de74be95c121238b20c40ed827586ff184b921c68dfdda50034c44d",
+      "source_header_sha256": null,
+      "note": "Exact pre-replacement existing histogram bytes; its native bins sum3512, so this file was already stale against the preceding3509-gap route. Do not infer old73 generation provenance from its archive suffix."
+    },
+    {
+      "current_path": "docs/assets/coverage-refinement-pool.csv",
+      "historical_path": "docs/assets/coverage-refinement-pool-baseline73-shelfedge-xy03.csv",
+      "sha256": "0fff5ee20ddd032791307fb19c85bfe47c11bf4b319251790b2a9c76e7ada496",
+      "source_header_sha256": "d6dfad030bcf7b8a71152ce30fc0ebb7c895c85be9200205d3d1d028a8cc420a"
+    }
+  ],
+  "historical_coverage_tool_sha256": {
+    "docs/coverage-tools/route-details.cpp": "88709d710cadf8482970be480fc40b674523aa255682fbc54109e0b2a97894f2",
+    "search/test/coverage_map.cpp": "236abaa549c1cbcdb0c7b14c3878cffac959523226fe8ec03b36b750167720f1"
+  }
+}

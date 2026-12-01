@@ -35,10 +35,21 @@ int main(int argc, char ** argv)
       exact << ',' << exact - waypoint.position_tolerance_m << '\n';
   }
   const auto distances = path_distances(grid, component, points);
+  std::ofstream legs(std::string(argv[2]) + "/route-legs.csv");
+  if (!legs) {throw std::runtime_error("Cannot create route-leg evidence");}
+  // Index zero is the declared OFFLINE ordering seed, never production home.
+  legs << "from_index,to_index,from_x_m,from_y_m,to_x_m,to_y_m,"
+    "four_connected_grid_m\n" << std::setprecision(15);
   double before_return = 0;
   for (std::size_t i = 0; i + 1 < points.size(); ++i) {
     before_return += distances[i][i + 1];
+    legs << i << ',' << i + 1 << ',' << points[i].x << ',' << points[i].y << ',' <<
+      points[i + 1].x << ',' << points[i + 1].y << ',' << distances[i][i + 1] << '\n';
   }
+  legs << points.size() - 1 << ",0," << points.back().x << ',' << points.back().y << ',' <<
+    points.front().x << ',' << points.front().y << ',' << distances.back().front() << '\n';
+  legs.close();
+  if (!legs) {throw std::runtime_error("Cannot write route-leg evidence");}
   const Json result = {
     {"waypoints", route.size()}, {"tight_0_05", tight}, {"ordinary_0_25", ordinary},
     {"critical_0_03", critical}, {"minimum_conservative_nominal_m", minimum},

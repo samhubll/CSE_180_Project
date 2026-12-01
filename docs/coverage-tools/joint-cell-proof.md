@@ -1,5 +1,12 @@
 # Conditional continuous geometry at the residual cells
 
+This record is historical evidence for the former tight73 header
+`d6dfad030bcf7b8a71152ce30fc0ebb7c895c85be9200205d3d1d028a8cc420a`
+and its declared input subsets. Its JSON hashes and failed/unverified checks
+remain unchanged. See the [current broad73 audit](broad-viewpoint.md) for the
+replacement header, current nominal gaps and explicit continuous-certificate
+losses. The old conditional 3D results are not relabeled as current evidence.
+
 This extends the [source-body audit](body-occupancy.md) without changing the
 original map-only denominator or claiming E7 PASS. Production does not read
 these tools or body fixtures. Generic map coverage remains

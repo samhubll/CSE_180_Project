@@ -111,7 +111,7 @@ Measurement and planning deliverables are recorded in
 [coverage-plan.md](docs/coverage-plan.md). Full coverage acceptance remains
 **unproven**: the current 73-stop plan uses independently measured 2.7–8 m
 radial range and a separate 2.611 m optical-depth minimum. It has approximately
-99.7533% native-grid known-free visibility, leaving 3.1581 m² edge-floor gaps. Each
+99.7542% native-grid known-free visibility, leaving 3.1464 m² edge-floor gaps. Each
 coarse safe target has a fixed viewpoint/heading passing 27 pose/yaw probes;
 continuous execution and recognition remain unverified. The 52-stop evidence
 remains labeled as historical. Map localization drift caused observed

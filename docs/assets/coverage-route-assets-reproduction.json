@@ -1,0 +1,111 @@
+{
+  "kind": "offline_broad73_route_asset_reproduction",
+  "source": {
+    "coverage_input_sha256": {
+      "search/include/search/coverage_plan.hpp": "ec604d31a2a2b1fe589a0e2278a8a895b48ea9981034e40b6fd591776a18c56b",
+      "search/test/coverage_map.cpp": "236abaa549c1cbcdb0c7b14c3878cffac959523226fe8ec03b36b750167720f1",
+      "docs/coverage-tools/route-details.cpp": "bdae129d08b4bd5323b449dca3969d527b31bd439445eaa8dad70914d78182eb",
+      "docs/coverage-tools/route-assets-record.rb": "70cdf022854db67886d9ab1f4424f35667dada82c8bc6d2ce25c91d0a506126e"
+    },
+    "map_sha256": "934ce2ca1feacc2216b68142349c6ebb3e46cc7c76fd80a9c2d2a6fb85ba7ff7"
+  },
+  "route_waypoints": 73,
+  "views": 584,
+  "nominal_coarse": {
+    "waypoints": 73,
+    "minimum_range_m": 2.7,
+    "maximum_range_m": 8,
+    "minimum_optical_depth_m": 2.611,
+    "sample_spacing_m": 0.15,
+    "all_known_free": {
+      "visible": 56818,
+      "total": 56912,
+      "gap_area_m2": 2.115
+    },
+    "reachable_safe": {
+      "visible": 46231,
+      "total": 46231,
+      "gap_area_m2": 0
+    },
+    "full_coverage": false
+  },
+  "nominal_native": {
+    "waypoints": 73,
+    "minimum_range_m": 2.7,
+    "maximum_range_m": 8,
+    "minimum_optical_depth_m": 2.611,
+    "sample_spacing_m": 0.03,
+    "all_known_free": {
+      "visible": 1418796,
+      "total": 1422292,
+      "gap_area_m2": 3.1464
+    },
+    "reachable_safe": {
+      "visible": 1156916,
+      "total": 1156916,
+      "gap_area_m2": 0
+    },
+    "full_coverage": false
+  },
+  "route_details": {
+    "critical_0_03": 1,
+    "four_connected_travel_before_return_m": 387.12,
+    "minimum_conservative_nominal_m": 0.4587867965644027,
+    "nominal_seed_return_m": 0.78,
+    "ordinary_0_25": 36,
+    "source_is_geometry_only": true,
+    "tight_0_05": 36,
+    "total_nominal_grid_travel_m": 387.9,
+    "waypoints": 73
+  },
+  "native_targets_gained_over_previous_shelfedge73": 13,
+  "native_targets_lost_over_previous_shelfedge73": 0,
+  "coarse_gaps_byte_identical_to_previous_shelfedge73": true,
+  "maximum_native_gap_exact_clearance_m": 0.106066017178,
+  "artifact_sha256": {
+    "coverage-plan.svg": "710475bb1013136e1242a16bf39da725e05eb979100e1047435a3ee482f07b0d",
+    "coverage-plan.png": "b9bb1381de57e6737d0355e3d237bd47cab5b5a42896557f511aea75f9e6c469",
+    "coverage-metrics.json": "75513104a641a247959d38c98964c7ec0813939150a7a3b28c354b7e73f0f6d9",
+    "coverage-coarse-metrics.json": "fd4daa96d26d0af0c7ced0e32211d81b4563d2f2e37f66f0e11c6b448109b64d",
+    "coverage-route-details.json": "6c12094aa236b413f93064c73bffb3dde28a7e17aedd54dc90c0696862a94852",
+    "coverage-route-legs.csv": "2a7e5ed5f7033bfae433373c36bd21a7aab5404731794edab5f7c3aef4d843c9",
+    "coverage-gap-clearance-histogram.csv": "fa5fcf88e7e147d1f52d46bd4bd2a1a664ede648bffe4a65df127bb55b5f9544",
+    "coverage-refinement-pool.csv": "91bf343358c23908401e7e26e22afcfb38bfb7d54376dac16b30733eee5b3b03",
+    "coverage-validation.txt": "cda06a0eb864cdd9f40481892e30abcd183ad82a7fe80c0ecf1161cfa535111f",
+    "coverage-gaps.csv": "e5a4253c6f335b15df1a859ff06576252e6d5cc8b5d45e58752ddf22000075f4",
+    "coverage-fine-gaps.csv": "590193ae69aded7862d9904492d2fdfb90c8bdcf649eb5a4b40dd99524d72cc5",
+    "coverage-waypoints.csv": "de4afec3dc7753fa16fe50ee562f5a7fced3111803e8b41dd02d73feea047a16",
+    "coverage-fine-waypoints.csv": "de4afec3dc7753fa16fe50ee562f5a7fced3111803e8b41dd02d73feea047a16",
+    "coverage-goal-disks.csv": "6b056676ff67842423bf8b997e3e48f2288cd81ae66cec7ec6ee6c49fa9bcb40",
+    "coverage-comparison.csv": "c64467e6c3409204fd418aa7ac0b2233a27b4d430667a00462931406cc6cbe25"
+  },
+  "historical_archive": "coverage-archive-baseline73-shelfedge-xy03.json",
+  "historical_header_sha256": "d6dfad030bcf7b8a71152ce30fc0ebb7c895c85be9200205d3d1d028a8cc420a",
+  "full_coverage": false,
+  "actual_execution_verified": false,
+  "ros_or_simulator_used": false,
+  "person_positions_used": false,
+  "rendered_png": true,
+  "png_visually_inspected": true,
+  "scope": "Nominal finite occupancy-map targets and four-connected grid travel only; fixed/common/global/body audits and actual camera/mission acceptance are separate.",
+  "commands": [
+    "g++ -std=c++17 -O3 -Wall -Wextra -Wpedantic -Isearch/include search/test/coverage_map.cpp -o RUN/coverage_map",
+    "g++ -std=c++17 -O3 -Wall -Wextra -Wpedantic -Isearch/include docs/coverage-tools/route-details.cpp -o RUN/route_details",
+    "RUN/coverage_map MAP.pgm 8 --check RUN/coverage-plan.svg 5 RUN/coverage RUN/coarse-metrics.json > RUN/coarse.log",
+    "RUN/coverage_map MAP.pgm 8 --check RUN/native.svg 1 RUN/coverage-fine RUN/native-metrics.json > RUN/native.log",
+    "RUN/route_details MAP.pgm RUN/details > RUN/details.log",
+    "ruby docs/coverage-tools/route-assets-record.rb RUN MAP.pgm"
+  ],
+  "reproduction_note": "Before compilation save JSON mapping the header, coverage_map.cpp and route-details.cpp to their SHA256 under RUN/coverage-inputs.json; create RUN/details. RUN denotes one fresh output directory. CSV source identity is pinned by this artifact-hash record; SVG embeds its input hashes.",
+  "manual_render_review": {
+    "png_sha256": "b9bb1381de57e6737d0355e3d237bd47cab5b5a42896557f511aea75f9e6c469",
+    "observed": [
+      "73-stop title and route-order labels are readable.",
+      "Stop4 is the west-facing broad viewpoint; old shelf-edge stop is absent.",
+      "Heading arrows, purple tight-gate rings, residual floor samples and limitations legend are visible."
+    ],
+    "observed_gazebo_or_rviz_gui": false,
+    "automatically_regenerated": false,
+    "note": "This human visual-review record follows actual PNG inspection; rerunning the postprocessor leaves its default false until a new visual review."
+  }
+}

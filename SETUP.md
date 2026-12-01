@@ -133,7 +133,7 @@ stops at a known count. Its current model requires radial range **2.7–8 m**,
 a separate usable optical-axis depth of at least **2.611 m**, and FOV 1.25 rad.
 The [annotated map and coverage record](docs/coverage-plan.md) retain all edge
 floor and remaining gaps. Nominal native-grid visibility is approximately
-99.7533% of all known-free floor, with **3.1581 m²** of edge-floor gaps; all
+99.7542% of all known-free floor, with **3.1464 m²** of edge-floor gaps; all
 nominal safe-floor cell centers are visible. The 73-stop plan also passes the documented 27-point
 pose/yaw probes with a fixed viewpoint/heading witness per coarse safe target.
 Finite probes do not certify every possible pose, full-body visibility or
@@ -174,7 +174,7 @@ attempts. It distinguishes rejected, aborted, cancelled and timed-out actions.
 Computed paths do not count as executed arrivals.
 
 A view requires the waypoint's actual xy gate (0.25 m ordinary, 0.05 m for
-tight goals and 0.03 m at the two bounded pocket viewpoints), yaw error at most
+tight goals and 0.03 m at the bounded pocket viewpoint), yaw error at most
 10°, linear speed at most 0.02 m/s and
 angular speed at most 0.03 rad/s, 0.5 simulated seconds settling and at least
 2.0 seconds dwell. At least two unique processed source images captured after

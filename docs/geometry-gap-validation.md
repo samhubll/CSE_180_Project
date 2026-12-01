@@ -1,5 +1,13 @@
 # Proposed shelf-edge camera diagnostic — not yet run
 
+The original nominal pixel prediction below belongs to the former tight73
+stop 5. The current route uses broad stop 4; its separate
+[geometry validation record](data/geometry-broad-viewpoint-validation.json)
+and [audit](coverage-tools/broad-viewpoint.md) retain the current header hash.
+The body pose remains validation metadata, never production input. Neither
+prediction is actual RGB/depth/detector evidence; the live diagnostic is still
+unrun.
+
 These are independent validation notes, never production navigation or detector
 inputs. No fixture was spawned and no camera measurement, recognition or usable
 localization result is claimed here. Required scenario definitions stay locked.

@@ -1,0 +1,120 @@
+{
+  "E7_pass_claimed": false,
+  "body_fixture": {
+    "bodies": [
+      {
+        "mesh_sha256": "feded16115d772d51b75be16941e5ee376cd92bf1aee6b84f4d21fac4dc47878",
+        "model_sdf": "/root/.gz/fuel/fuel.gazebosim.org/openrobotics/models/malevisitoronphone/2/model.sdf",
+        "model_sdf_sha256": "c2da242d84552b6383e084a4022bfe14ba9561fbf3f80f789249ecf3a8329447",
+        "name": "MaleVisitorOnPhone",
+        "path": "/root/.gz/fuel/fuel.gazebosim.org/openrobotics/models/malevisitoronphone/2/meshes/MaleVisitorStatic_Col.obj",
+        "poses": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "type": "mesh",
+        "uri": "https://fuel.gazebosim.org/1.0/openrobotics/models/malevisitoronphone/2/files/meshes/MaleVisitorStatic_Col.obj"
+      },
+      {
+        "model_sdf": "/root/.gz/fuel/fuel.gazebosim.org/plateau/models/casual female/1/model.sdf",
+        "model_sdf_sha256": "70a3a24f3b80f6bbd780a05a5a2c10d974e2928bbc50427bb54fcbb000b05222",
+        "name": "casual_female",
+        "poses": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0.0,
+            0.0,
+            0.9,
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "size": [
+          0.76,
+          0.33,
+          1.77
+        ],
+        "type": "box"
+      }
+    ],
+    "scope": "Validation body geometry only; no person positions"
+  },
+  "continuous_target_and_pose_model": true,
+  "full_coverage": false,
+  "maxdepth": 10,
+  "results": [
+    {
+      "body": "MaleVisitorOnPhone",
+      "collision_invalid_area_m2": 0.0,
+      "collision_invalid_leaves": 0,
+      "initial_area_m2": 0.2034,
+      "initial_internal_cells": 226,
+      "leaves": 226,
+      "unresolved_area_m2": 0.0,
+      "unresolved_leaves": 0,
+      "visible_area_m2": 0.20340000000000086,
+      "visible_leaves": 226
+    },
+    {
+      "body": "casual_female",
+      "collision_invalid_area_m2": 0.0,
+      "collision_invalid_leaves": 0,
+      "initial_area_m2": 0.1827,
+      "initial_internal_cells": 203,
+      "leaves": 203,
+      "unresolved_area_m2": 0.0,
+      "unresolved_leaves": 0,
+      "visible_area_m2": 0.18270000000000058,
+      "visible_leaves": 203
+    }
+  ],
+  "source_body_scope_only": true,
+  "source_route_stops": 73,
+  "wall_seconds": 0.328417111,
+  "current_header_sha256": "ec604d31a2a2b1fe589a0e2278a8a895b48ea9981034e40b6fd591776a18c56b",
+  "input_classification_scope": "Regression of the same original tight73 3509-miss source-body subset, not all current floor",
+  "input_classification_sha256": "398cdb1286025fb7d4442830a68cbe47713b2cd7e04f0437ae4c127c866b9ca2"
+}

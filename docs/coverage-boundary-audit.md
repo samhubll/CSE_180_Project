@@ -1,5 +1,12 @@
 # Fixed-source warehouse boundary audit
 
+This record is historical evidence for the former tight73 header
+`d6dfad030bcf7b8a71152ce30fc0ebb7c895c85be9200205d3d1d028a8cc420a`
+and its declared input subsets. Its JSON hashes and failed/unverified checks
+remain unchanged. See the [current broad73 audit](coverage-tools/broad-viewpoint.md) for the
+replacement header, current nominal gaps and explicit continuous-certificate
+losses. The old conditional 3D results are not relabeled as current evidence.
+
 **The remaining map-only misses cannot all be dismissed as wall/shelf raster
 artifacts.** Some missed centers are clear fixed-source floor. A separate,
 conservative physical-geometry LOS check explains many map-shadow misses, but

@@ -8,9 +8,9 @@ not from a coverage-percentage adjustment. The sensor's 0.3 m depth clip
 remains a separate constraint.
 
 At exact planned poses the route sees all **1,156,916 reachable safe-floor
-cell centers** in the native 0.03 m map. **3,509 known-free edge-floor cell
-centers remain unseen**, corresponding to **3.1581 m² sampled gap area** and
-99.7533% all-known-free visibility. Full coverage remains **partial/unproven**;
+cell centers** in the native 0.03 m map. **3,496 known-free edge-floor cell
+centers remain unseen**, corresponding to **3.1464 m² sampled gap area** and
+99.7542% all-known-free visibility. Full coverage remains **partial/unproven**;
 edge floor stays in the denominator. These are geometry results, not person
 recognition, localization accuracy or completed-mission results.
 
@@ -22,7 +22,7 @@ execution and home return need separate runtime evidence.
 
 ![Ordered warehouse viewpoints and remaining gaps](assets/coverage-plan.png)
 
-The [SVG](assets/coverage-plan.svg) preserves numbered stops, first headings,
+The [current source/asset record](assets/coverage-route-assets-reproduction.json) pins the new header and generated tables. The [SVG](assets/coverage-plan.svg) preserves numbered stops, first headings,
 map coordinates, scale, north, occupied/unknown cells and 0.15 m visibility
 samples. Label leaders identify crowded goals. Dashed links show order, not
 collision-free paths. Native residuals are listed individually in the
@@ -103,29 +103,38 @@ The retained 72-stop refinement preserved the first two stops unchanged:
   then stop 49 (now 50), and reduce only its xy gate to **0.03 m**. This repairs its
   accepted-disk clearance margin while retaining the four target views.
 
-The current **73-stop** route adds **`(5.525,0.245)`, first yaw 0, xy gate
-0.03 m**, immediately after the former fourth stop, before continuing north.
-This is stop **5**; all former stops 5–72 shift by one. A source-world collision
-audit identified a physically feasible shelf-edge placement among the old
-map gaps, and this viewpoint came from an independent geometry-only candidate
-pool. Actual person positions or detections were not selection inputs. Its
-nominal conservative mapped clearance is **1.688787 m**; exact clearance is
-**1.695 m**, giving a **1.665 m** lower bound throughout its accepted disk.
-The [boundary audit](coverage-boundary-audit.md) separates this model-specific
-validation from generic floor coverage and actual recognition.
-The first 0.05 m version is preserved with `-baseline73-xy05` artifact names;
-the final 0.03 m gate comes from the separate
-[conditional joint-cell bounds](coverage-tools/joint-cell-proof.md).
-Its coordinates, intended headings and nominal map visibility are unchanged.
+The former **73-stop** route added `(5.525,0.245)` with a 0.03 m xy gate as
+stop 5. Its map, header and evidence remain preserved with
+`-baseline73-shelfedge-xy03` names and header SHA256
+`d6dfad030bcf7b8a71152ce30fc0ebb7c895c85be9200205d3d1d028a8cc420a`.
+The older 0.05 m version remains separately named `-baseline73-xy05`.
+
+The current **73-stop** route replaces that view with
+**`(3.575,-4.0)`, first yaw π, xy gate 0.25 m**, now stop **4**, between
+`(3.5,-11.5)` and the former stop 4 `(2.825,-1.555)`, which becomes stop 5.
+Stops 1–3 and 6–73 are unchanged. The broad westward view comes from fixed
+warehouse/map geometry; actual person positions and detections were not inputs.
+Its exact nominal mapped clearance is **1.395 m**, so the entire ordinary
+0.25 m acceptance disk retains **at least 1.145 m** clearance. The retained
+near-pocket stop 50 is now the only 0.03 m gate.
+
+The [broad-viewpoint audit](coverage-tools/broad-viewpoint.md) records why this
+is a useful replacement and its limits. For one declared source visual body
+and validation orientation, continuous collision-LOS/framing bounds cover
+camera z=0.20–0.30 m, residual rotation ≤2°, source yaw error ±10° and height
+bands including z=0.02–1.75 m; the 0.50 m source-position stress disk also
+passes. This is geometry validation, not an actual detector ROI, depth-support
+or recognition measurement. Full target-cell body expansion and unrestricted
+body orientations are not certified.
 
 All **73/73** exact goals are in the cleared connected component. The minimum
 conservative nominal goal clearance remains **0.458786797 m**. Offline
-four-connected travel is **388.200 m before return**, plus **0.780 m** to the
-nominal ordering seed, totaling **388.980 m**. The retained 72-stop route totaled
+four-connected travel is **387.120 m before return**, plus **0.780 m** to the
+nominal ordering seed, totaling **387.900 m**. The previous tight73 route totaled 388.980 m; the retained 72-stop route totaled
 387.780 m; the 70-stop baseline totaled
 386.640 m and the earlier 77-stop ordering 392.400 m. These map-grid lengths
-are not Nav2 paths or observed travel. The 73-stop route loses **zero** native
-targets visible from 72 stops and gains **three**. Its additional viewpoint
+are not Nav2 paths or observed travel. The current route loses **zero** native
+targets visible from the previous tight73 route and gains **13**. Its additional viewpoint
 addresses a geometry counterexample; it does not establish recognition or
 complete floor coverage. The 72-stop baseline's visible native set was exactly
 the same as the 70-stop baseline.
@@ -157,9 +166,9 @@ alone earns no camera credit.
 
 | Target grid and set | Visible / sampled | Visibility | Sampled gap |
 | --- | ---: | ---: | ---: |
-| Native 0.03 m, all known-free | 1,418,783 / 1,422,292 | 99.7533% | **3.1581 m²** |
+| Native 0.03 m, all known-free | 1,418,796 / 1,422,292 | 99.7542% | **3.1464 m²** |
 | Native 0.03 m, reachable safe | 1,156,916 / 1,156,916 | 100.0000% | 0.0000 m² |
-| Native 0.03 m, edge/disconnected | 261,867 / 265,376 | 98.6777% | **3.1581 m²** |
+| Native 0.03 m, edge/disconnected | 261,880 / 265,376 | 98.6826% | **3.1464 m²** |
 | 0.15 m, all known-free | 56,818 / 56,912 | 99.8348% | **2.1150 m²** |
 | 0.15 m, reachable safe | 46,231 / 46,231 | 100.0000% | 0.0000 m² |
 | 0.15 m, edge/disconnected | 10,587 / 10,681 | 99.1199% | **2.1150 m²** |
@@ -170,7 +179,7 @@ floor: 2D point visibility does not prove full-body visibility, framing,
 recognition, localization accuracy or robust execution coverage.
 
 The final route loses **zero** native targets visible from the former
-77-stop/minimum-3.2 plan and gains **479** additional native targets. The old
+77-stop/minimum-3.2 plan and gains **492** additional native targets. The old
 52-stop coarse result remains 56,528/56,912 all-free and 46,178/46,231 safe,
 with 8.6400 m² and 1.1925 m² gaps; it must not be confused with the current
 route or its updated measured profile.
@@ -186,7 +195,7 @@ Largest remaining native clusters include:
 | -4.135 to -3.625 | 19.295 to 20.675 | 150 | 0.1350 m² |
 | -6.985 to -6.805 | 21.575 to 22.415 | 141 | 0.1269 m² |
 
-Of 3,509 native misses, **587** become visible only if the usable radial and
+Of 3,496 native misses, **587** become visible only if the usable radial and
 optical near limits are ignored; sensor clipping remains enforced. That is a
 diagnostic, not coverage credit. The [coarse](assets/coverage-gaps.csv) and
 [native](assets/coverage-fine-gaps.csv) gap CSVs retain every target. The
@@ -274,8 +283,8 @@ arrays count as processed views. Transit images and delayed frames from an
 earlier heading cannot earn scan credit. The perception callbacks must keep
 running during navigation and scanning.
 
-There are **36 goals with 0.05 m xy gates**, **two with 0.03 m gates**
-(stops 5 and 50), and **35 ordinary goals with 0.25 m gates**. Purple rings mark gates
+There are **36 goals with 0.05 m xy gates**, **one with a 0.03 m gate**
+(stop 50), and **36 ordinary goals with 0.25 m gates**. Purple rings mark gates
 at most 0.05 m. Action success or a computed path endpoint does not establish
 arrival: actual map pose, stationary state and source-image timing must pass.
 
@@ -291,7 +300,7 @@ unchanged goals.
 The [current 27-case sensitivity CSV](assets/coverage-pose-sensitivity.csv)
 uses common world-direction position offsets and common yaw shifts. All
 **46,231/46,231 coarse safe targets remain visible in every current case**;
-known-free visibility ranges **56,749–56,818 / 56,912**. Two goals can fall
+known-free visibility ranges **56,751–56,818 / 56,912**. Two goals can fall
 below the conservative planning-clearance threshold in these perturbations.
 The [70-stop baseline CSV](assets/coverage-pose-sensitivity-baseline70-min2_7.csv)
 retains the former 14-sample safe gap, rather than erasing the failure.
@@ -317,30 +326,34 @@ Neither certificate supplies whole-body visibility or a detector guarantee.
 
 ### Scope of the continuous geometry evidence
 
-The zero-residual [joint-cell certificate](coverage-tools/joint-cell-proof.md)
-applies only to the internal source-body subset of the original **3,509
-nominal map misses**. It does not extend automatically to previously visible
-cell centers. The separate [global audit](coverage-tools/global-cell-audit.md)
-checks all 1,422,292 known-free cells as whole 0.03 m squares over the accepted
-source xy/yaw domains. Its initial conservative 2D fan leaves **38,193 cells
-unproved**, including **35,137 previously nominal-visible cells**. A refined
-camera envelope certifies 40 more; source-body whole-cell collision filtering
-leaves a **2,576-cell internal union** for further conditional 3D analysis.
+Nominal no-loss is **not robust no-loss**. The current
+[global continuous 2D comparison](data/coverage-global-audit-broad73.json)
+checks every known-free 0.03 m square and every accepted source xy/yaw pose
+under its conservative fixed-collision projection. It certifies
+**1,384,056 /1,422,292 cells**, leaving **38,236 unproved**, including
+**35,185 current nominal-visible centers**. Relative to tight73, **44
+continuous certificates are lost and one is gained**. All loss coordinates
+are retained in the [loss CSV](assets/coverage-continuous2d-certificate-losses.csv).
+They occupy x=8.225–8.555, y=4.055–4.175 m, with exact map clearance
+0.045–0.171026 m, outside the robot's 0.45 m center-clearance component.
 
-With a structurally planar virtual camera and a declared 1.30–1.55 m upper
-height band, the 3D bound still leaves **322 root-column cells** or **515 cells
-for a 0.46 m cached-source visual bounding cylinder** unproved. These are
-failures of sufficient geometric bounds, not measured missed people or a
-proof of inherent unobservability. The upper band is not the detector box's
-central ROI; its visibility cannot establish valid depth support or usable
-localization. Virtual TF planarity also does not prove the physical render
-pose or static visual occluders match the collision model. Counts, input
-hashes, test evidence and reproducible commands are retained in the linked
-audit. **E7 remains pending, and `full_coverage:false` / 3.1581 m² nominal
-sampled map gaps remain unchanged.** No production route or gates changed in
-this wider audit.
-The 3D stage tested only that internal union; it does not confer calibrated
-3D framing or whole-body guarantees on every cell passing the earlier 2D fan.
+A separate whole-cell/all-yaw collision audit excludes 33 of those 44 squares
+for the source prism and 42 for the source box. The remaining **11 /2** are
+not excluded; they must not be silently deleted or described as free-placement
+proof. Nor do failed sufficient LOS bounds demonstrate an invisible person.
+The full current body/global 3D audit and actual ROI/recognition checks remain
+outstanding. Generic nominal gaps remain **3,496 /3.1464 m²**, and
+`full_coverage:false` / **E7 pending** remain explicit.
+
+The previous [global audit](coverage-tools/global-cell-audit.md) and
+[zero-residual subset certificate](coverage-tools/joint-cell-proof.md) retain
+their old header hashes as history. The same original residual subset was
+rerun with the new header: all 226 prism and 203 box squares receive continuous
+2D LOS certificates without subdivision. That is a bounded regression, not
+an all-floor 3D, full-body or depth/recognition guarantee. The old conditional
+3D upper-band results (322 root-column /515 cylinder cells unproved) were
+**not recomputed for this replacement** and must not be relabeled current.
+Upper-band visibility does not establish the detector box's central ROI.
 
 Settling/dwell alone requires
 **73 × 8 × (0.5 + 2.0) = 1460 simulated seconds (24 min 20 s)**, before travel,
@@ -424,7 +437,7 @@ single-sector visibility, full-route target checking and mission-file SHA256.
 They use synthetic maps and JSON evidence with no person data. The durable
 [offline proof tools](coverage-tools/README.md) reproduce the 70/71 failures,
 the 73-stop fixed-witness audit and the three focused visibility certificates.
-Their README records exact compile/run commands and the input map SHA256. The
+Their README records exact compile/run commands and the input map SHA256. The [broad replacement audit](coverage-tools/broad-viewpoint.md) records the current reruns and explicit continuous losses. The
 [reproduction-check record](assets/coverage-reproduction-checks.json) retains
 compiled results, exact numeric comparisons and the interrupted attempt; no
 interrupted check is credited as passing evidence.

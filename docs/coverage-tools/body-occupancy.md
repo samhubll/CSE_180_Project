@@ -1,5 +1,12 @@
 # Source-body occupancy is separate from floor visibility
 
+This record is historical evidence for the former tight73 header
+`d6dfad030bcf7b8a71152ce30fc0ebb7c895c85be9200205d3d1d028a8cc420a`
+and its declared input subsets. Its JSON hashes and failed/unverified checks
+remain unchanged. See the [current broad73 audit](broad-viewpoint.md) for the
+replacement header, current nominal gaps and explicit continuous-certificate
+losses. The old conditional 3D results are not relabeled as current evidence.
+
 This offline validation reads no person placements or Gazebo/ROS APIs. It uses
 only the fixed warehouse source geometry, every native map-only missed cell,
 and two independently declared collision bodies extracted from cached model

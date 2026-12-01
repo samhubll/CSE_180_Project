@@ -96,7 +96,9 @@ The immediate predecessor's 72-stop header is retained at
 `-Idocs/coverage-tools/baseline72` before `-Isearch/include` to reproduce that
 historical route without editing production. Its original 3,512 native gaps,
 map, metrics and proof record have explicit `-baseline72` asset filenames.
-The current 73-stop native audit gains three points and retains 3,509 gaps.
+The historical tight73 native audit gained three points and retained 3,509
+gaps. The current broad73 replacement gains 13 more nominal centers, retains
+3,496 gaps, and has explicit continuous-certificate losses described below.
 
 ## Southern counterexample view
 
@@ -187,11 +189,12 @@ mkdir -p /tmp/cse180-coverage-proof-repro/details
   /tmp/cse180-coverage-proof-repro/details
 ```
 
-Expected current results: 73 stops; 36 xy gates of 0.05 m, two of 0.03 m and
-35 of 0.25 m; minimum conservative nominal goal clearance 0.458786797 m;
-388.200 m grid travel before nominal return plus 0.780 m to the ordering seed.
-The new stop 5 has conservative/exact nominal clearances 1.688787/1.695 m,
-and the complete 0.03 m disk has exact clearance at least 1.665 m. The original
+Expected current results: 73 stops; 36 xy gates of 0.05 m, one of 0.03 m and
+36 of 0.25 m; minimum conservative nominal goal clearance 0.458786797 m;
+387.120 m grid travel before nominal return plus 0.780 m to the ordering seed.
+The broad stop 4 has exact nominal clearance 1.395 m; its complete 0.25 m
+disk has exact clearance at least 1.145 m. The former tight stop 5 is retained
+only in the baseline73-shelfedge-xy03 header and artifacts. The original
 0.05 m gate and its affected assets remain explicit `-baseline73-xy05`
 artifacts; no coordinates or intended headings changed. These
 distances are offline four-connected grid lengths, not observed travel,
@@ -202,7 +205,9 @@ The primary tool and its exact commands remain in
 nominal visibility is evaluated at 0.03 m; the stronger whole-route audit above
 uses 0.15 m target spacing and must not be relabeled as a native continuous
 certificate. Planned visible native targets were unchanged between 70 and 72
-stops; the current 73-stop route gains three native targets over both. Recorded
+stops; the former tight73 route gained three native targets over both. The broad73
+replacement gains 13 more and loses no nominally visible native centers;
+this is not robust no-loss. Recorded
 image-time execution requires the separate `--executed` replay,
 including mandatory integer `stationary_through_ns`, matching mission SHA256
 and source identity. No planned or synthetic proof substitutes for a full run.
@@ -219,3 +224,7 @@ unproved; an upper body-height band does not establish central-ROI depth.
 Portable C++/Ruby sources, dependencies, commands, pinned virtual-TF producer
 sources and concise hashed results are linked there. This docs-only audit
 does not alter the frozen route, issue E7 PASS or remove original map gaps.
+
+The [current broad73 audit](broad-viewpoint.md) records 44 lost and one gained
+continuous 2D certificate, despite nominal improvement. Historical body/global
+3D records retain their original header hashes and are not current-route proofs.

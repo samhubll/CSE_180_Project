@@ -1,0 +1,123 @@
+{
+  "kind": "offline_geometry_route73_reproduction",
+  "runtime_source_identity": null,
+  "source_identity_scope": "Only the listed coverage component hashes identify this offline run; concurrent mission implementation changes and fresh workspace/runtime tests are separate.",
+  "coverage_input_sha256": {
+    "search/include/search/coverage_plan.hpp": "d6dfad030bcf7b8a71152ce30fc0ebb7c895c85be9200205d3d1d028a8cc420a",
+    "search/test/coverage_map.cpp": "236abaa549c1cbcdb0c7b14c3878cffac959523226fe8ec03b36b750167720f1",
+    "docs/coverage-tools/fixed-witness-audit.cpp": "727e43af2331e5f832d37dab994a381b2daac2343dd33f114da302c407441b01",
+    "docs/coverage-tools/pose-counterexamples.cpp": "2a21f3920e34edc66964ab30b941c95fbf81e0eed8cfb081a7e896c59bf654f6",
+    "docs/coverage-tools/route-details.cpp": "88709d710cadf8482970be480fc40b674523aa255682fbc54109e0b2a97894f2"
+  },
+  "map_sha256": "934ce2ca1feacc2216b68142349c6ebb3e46cc7c76fd80a9c2d2a6fb85ba7ff7",
+  "compile_flags": "-std=c++17 -O3 -Wall -Wextra -Wpedantic -Isearch/include",
+  "ros_or_simulator_used": false,
+  "git_operations_used": false,
+  "checks": {
+    "nominal_coarse": {
+      "compiled": true,
+      "waypoints": 73,
+      "valid_goals": 73,
+      "known_free_visible": 56818,
+      "known_free_total": 56912,
+      "safe_visible": 46231,
+      "safe_total": 46231,
+      "remaining_targets": 94,
+      "gap_area_m2": 2.115
+    },
+    "nominal_native": {
+      "compiled": true,
+      "waypoints": 73,
+      "valid_goals": 73,
+      "known_free_visible": 1418783,
+      "known_free_total": 1422292,
+      "safe_visible": 1156916,
+      "safe_total": 1156916,
+      "remaining_targets": 3509,
+      "gap_area_m2": 3.1581,
+      "targets_gained_over_baseline72": 3,
+      "targets_lost_over_baseline72": 0
+    },
+    "fixed73_safe": {
+      "compiled": true,
+      "witnessed": 46231,
+      "total": 46231,
+      "remaining": 0,
+      "own_pose_yaw_probes": 27
+    },
+    "common73_safe": {
+      "compiled": true,
+      "scenarios": 27,
+      "safe_misses_each_scenario": 0,
+      "unique_safe_counterexamples": 0
+    },
+    "pose_sensitivity73": {
+      "compiled": true,
+      "scenarios": 27,
+      "safe_visible_each": 46231,
+      "total_safe": 46231,
+      "known_free_visibility_range": [
+        56749,
+        56818
+      ],
+      "poses_below_planning_clearance_range": [
+        0,
+        2
+      ]
+    },
+    "route_details": {
+      "critical_0_03": 2,
+      "four_connected_travel_before_return_m": 388.2,
+      "minimum_conservative_nominal_m": 0.4587867965644027,
+      "nominal_seed_return_m": 0.78,
+      "ordinary_0_25": 35,
+      "source_is_geometry_only": true,
+      "tight_0_05": 36,
+      "total_nominal_grid_travel_m": 388.97999999999996,
+      "waypoints": 73
+    },
+    "candidate_audit_retained": {
+      "rerun": false,
+      "reason": "The candidate audit is route-independent once its input gaps are selected. The 94 coarse target rows are byte-identical to baseline72; map, range/optical/FOV policy and candidate lattice are unchanged.",
+      "coarse_gaps_byte_identical": true
+    },
+    "rendered_map": {
+      "svg_generated": true,
+      "png_rendered": true,
+      "png_visually_inspected": true,
+      "observed_gazebo_or_rviz_gui": false
+    }
+  },
+  "prior_proofs": {
+    "record": "coverage-reproduction-checks-baseline72.json",
+    "sha256": "8394246c668b1fdda41f7ebce9000d7fa45e9640b3c59d8df78d4d88e3a30315",
+    "note": "Historical 70/71 failures and 72/focused certificates retained; these were not relabeled as new workspace/runtime checks."
+  },
+  "artifacts_sha256": {
+    "coverage-plan.svg": "5002a38957fb98516b547dec93207ada97b20b6bb4686c54b85d064a883b9ccb",
+    "coverage-plan.png": "77035c5f587501871c227fd7a3e1b6d7de36e6073935e0500f98851e76c83364",
+    "coverage-metrics.json": "2b2095c16a22c95aaad41f9b726fa0085b3d367e3248f813a809f050e79437bc",
+    "coverage-gaps.csv": "e5a4253c6f335b15df1a859ff06576252e6d5cc8b5d45e58752ddf22000075f4",
+    "coverage-fine-gaps.csv": "3f2f1e16592eafe6f2a497f1da0e2f68daa4760147dc4e9d6376d5be9a4df3c0",
+    "coverage-waypoints.csv": "b6788693409177d3eb74db0a6f77305f90b503b04b4072243939b42004100ee0",
+    "coverage-fine-waypoints.csv": "b6788693409177d3eb74db0a6f77305f90b503b04b4072243939b42004100ee0",
+    "coverage-goal-disks.csv": "dde801225c6dc2c794afcaa842cae67c8d5d70054d380f2dfc3e8c4e57134aa7",
+    "coverage-strong-safe-gaps.csv": "cb03905210ef403d5021af75b767701695f8c5af291c6e9e66d32ff3ad28e818",
+    "coverage-strong-safe-witnesses.csv": "ef0fa2c68bc60d1f82e4fa186498bd393e4713abecda94f27670337ec2db4216",
+    "coverage-pose-sensitivity.csv": "5da2be483792ef10444d8dc453d9ec3dd3728481b7f3946d54f7f44d4dfe1075"
+  },
+  "commands": "../coverage-tools/README.md and ../coverage-plan.md#reproduce-the-offline-evidence",
+  "full_coverage": false,
+  "actual_execution_verified": false,
+  "limitations": [
+    "Native target centers remain a finite floor sample.",
+    "Physical collision-body interpretation is a separate declared validation model, not universal human coverage.",
+    "No real person recognition, localization, transit/scan/home, live GUI, package build or report acceptance follows."
+  ],
+  "new_waypoint5_final_xy_gate_m": 0.03,
+  "previous_waypoint5_xy05_profile": {
+    "record": "coverage-reproduction-checks-baseline73-xy05.json",
+    "sha256": "9a75b4a3c34cdff158d90fcde4fc1d04b6afc783159a1535a5810a57b9ae6927",
+    "configuration_change": "Only waypoint5 xy tolerance0.05->0.03m; nominal coordinates/headings and visibility unchanged."
+  }
+}
