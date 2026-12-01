@@ -1,0 +1,100 @@
+{
+  "height_membership": [
+    {
+      "inside_fixed_collision": 2734,
+      "outside_fixed_collision": 778,
+      "z_m": 0.02
+    },
+    {
+      "inside_fixed_collision": 2734,
+      "outside_fixed_collision": 778,
+      "z_m": 0.05
+    },
+    {
+      "inside_fixed_collision": 2728,
+      "outside_fixed_collision": 784,
+      "z_m": 0.1
+    },
+    {
+      "inside_fixed_collision": 2715,
+      "outside_fixed_collision": 797,
+      "z_m": 0.3
+    },
+    {
+      "inside_fixed_collision": 2706,
+      "outside_fixed_collision": 806,
+      "z_m": 0.5
+    },
+    {
+      "inside_fixed_collision": 2706,
+      "outside_fixed_collision": 806,
+      "z_m": 0.8
+    },
+    {
+      "inside_fixed_collision": 2700,
+      "outside_fixed_collision": 812,
+      "z_m": 1.0
+    },
+    {
+      "inside_fixed_collision": 2666,
+      "outside_fixed_collision": 846,
+      "z_m": 1.5
+    },
+    {
+      "inside_fixed_collision": 2666,
+      "outside_fixed_collision": 846,
+      "z_m": 1.8
+    }
+  ],
+  "native_gap_cell_centers": 3512,
+  "non_static_chairs_excluded": true,
+  "ray_direction_disagreements": 0,
+  "static_analytic_primitives": 44,
+  "warehouse_mesh_closed_components": 19,
+  "warehouse_mesh_triangles": 3192,
+  "continuous_vertical_segment": {
+    "z_min_m": 0.02,
+    "z_max_m": 1.8,
+    "intersects_fixed_collision": 2738,
+    "clear_of_fixed_collision": 774,
+    "clear_inside_outer_xy_bounds": 715,
+    "clear_outside_outer_xy_bounds": 59,
+    "inside_horizontal_clearance_m": [
+      0.00249938964844,
+      2.33932525427
+    ],
+    "note": "Declared geometric slab; not a universal person height or radius. Cell centers do not establish whole-cell areas."
+  },
+  "largest_clear_internal_witness": {
+    "x_m": "-3.625",
+    "y_m": "12.395",
+    "collision_free_vertical_segment_z_0.02_to_1.8m": "1",
+    "min_horizontal_distance_to_fixed_collision_m": "2.33932525427",
+    "nearest_fixed_source": "shelf_big_3/shelf_big_chassi_collision",
+    "inside_warehouse_outer_xy_bounds": "1"
+  },
+  "full_coverage": false,
+  "interpretation": "Not all mapped-boundary misses are physical walls/shelves. Open fixed-source floor exists among them; map clearance cannot justify excluding every residual. Separate conservative LOS results retain unresolved centers.",
+  "source_identity": {
+    "original_world_sha256": "2bec8475bacf5c54fb5dbbe220ea534fe3659dda6e7b701578d07b043e53fe9b",
+    "fixed_includes_sha256": "dce86363118fb55e7f394c05842c61ad9f280281217d5d9a72d11733b301b64d",
+    "map_pgm_sha256": "934ce2ca1feacc2216b68142349c6ebb3e46cc7c76fd80a9c2d2a6fb85ba7ff7",
+    "map_yaml_sha256": "ec00d3d25912028e3debed9ded3d6471f70a3bf0f0d1a3f9470458f3068cc585",
+    "native_gaps_sha256": "b0b6e63dc5cb12ce29a19d88ddec40c3d166fa571162f03b9a9b763b59a6284d",
+    "frozen_route_sha256": "6fb58346d195c0397aeed6d2171b82b226e72ae0a0054e6dc52988dbc28620c3",
+    "static_model_sdfs_and_meshes": "docs/coverage-boundary-tools/source-sha256.txt"
+  },
+  "native_free_cell_center_checks": 3512,
+  "map_shadow_witness": {
+    "x_m": -3.625,
+    "y_m": 12.395,
+    "free_pixel": 254,
+    "nearest_blocked_cell_center_m": [
+      -3.625,
+      12.424999999999997
+    ],
+    "nearest_blocked_pixel": 205,
+    "exact_map_clearance_m": 0.014999999999997585,
+    "note": "The nearby map shadow has no corresponding fixed collision boundary; the pallet include in the source world is commented out."
+  }
+}

@@ -3,12 +3,12 @@
 **The remaining map-only misses cannot all be dismissed as wall/shelf raster
 artifacts.** Some missed centers are clear fixed-source floor. A separate,
 conservative physical-geometry LOS check explains many map-shadow misses, but
-**201 centers remain without a fixed 27-probe witness**. Recognition and actual
+**199 centers remain without a fixed 27-probe witness**. Recognition and actual
 coverage of these areas have not been validated. Full-floor coverage remains
 partial/unproven.
 
-This independent offline validation uses the unchanged 72-stop route, the
-3,512 native misses already retained in `coverage-fine-gaps.csv`, the course
+This independent offline validation uses the 73-stop route, the
+3,509 native misses already retained in `coverage-fine-gaps.csv`, the course
 map, and fixed collision geometry extracted from the existing warehouse SDF
 and cached Fuel models. It reads no person locations, robot truth, live entity
 lists, ROS/Gazebo API, or mission results; it commands no movement. Production
@@ -27,8 +27,8 @@ include is absent. Source geometry does not establish the later live scene.
 | Classification of original missed centers | Count |
 | --- | ---: |
 | Intersects fixed collision somewhere in the slab | 2,738 |
-| Entire segment clears fixed collision | 774 |
-| Clear segment inside outer warehouse xy bounds | 715 |
+| Entire segment clears fixed collision | 771 |
+| Clear segment inside outer warehouse xy bounds | 712 |
 | Clear segment outside outer warehouse xy bounds | 59 |
 
 The Warehouse collision STL has 3,192 triangles in 19 closed components; every
@@ -54,7 +54,7 @@ into another tracked table.
 
 ## Conservative fixed-source line of sight
 
-For the 774 clear-column centers, a sight segment must avoid the **entire
+For the 771 clear-column centers, a sight segment must avoid the **entire
 projection** of fixed collisions through z=0.02–1.8 m. Endpoint containment,
 crossings, boundary touches, and collinear overlaps block sight. This is
 conservative for height rays contained within the slab; failure does not prove
@@ -70,28 +70,44 @@ crossed with -10°, 0°, +10° yaw errors.
 
 | Result for clear-column centers | Internal | Exterior | Total |
 | --- | ---: | ---: | ---: |
-| Nominal witness | 581 | 0 | 581 |
+| Nominal witness | 578 | 0 | 578 |
 | Nominal residual | 134 | 59 | 193 |
-| One fixed witness at all 27 probes | 573 | 0 | 573 |
-| Fixed-27 residual | 142 | 59 | 201 |
+| One fixed witness at all 27 probes | 572 | 0 | 572 |
+| Fixed-27 residual | 140 | 59 | 199 |
 
 The open map-shadow counterexample above has a fixed 27/27 witness at waypoint
-**27**, heading **3**, intended yaw **0.67519449019234479 rad**, xy tolerance
-**0.25 m**. All 178 internal centers with source-world slab horizontal clearance
+**28**, heading **3**, intended yaw **0.67519449019234479 rad**, xy tolerance
+**0.25 m**. All 177 internal centers with source-world slab horizontal clearance
 ≥0.20 m receive fixed-27 witnesses. Remaining internal nominal residuals have
 clearance at most **0.096249 m**; remaining internal fixed-27 residuals at most
-**0.115 m**. These thresholds describe the finite result. They do not remove
+**0.096249 m**. These thresholds describe the finite result. They do not remove
 any residual or establish that a person cannot occupy it.
 
-All 72 nominal base columns and all 15,552 tested camera columns clear the fixed
+All 73 nominal base columns and all 15,768 tested camera columns clear the fixed
 slab projection. The smallest nominal base clearance is **0.255001 m** at
-waypoint 48. This checks points/columns, not a robot footprint, every accepted
+waypoint 49. This checks points/columns, not a robot footprint, every accepted
 pose, navigable travel, or observed collision safety.
 
 The [LOS summary](assets/boundary-audit-physical-los-summary.json),
-[774 per-point records](assets/boundary-audit-witnesses.csv), and
-[201 unresolved records](assets/boundary-audit-misses.csv) preserve successes
+[771 per-point records](assets/boundary-audit-witnesses.csv), and
+[199 unresolved records](assets/boundary-audit-misses.csv) preserve successes
 and residuals with their source-world physical clearance. The original map-only
 denominator and `full_coverage:false` remain unchanged. The finite geometric
 witnesses do not prove continuous whole-floor coverage, all allowed poses,
 whole-body visibility, recognition, localization accuracy, or mission execution.
+
+## Source-body and whole-cell follow-up
+
+The prior 72-stop/3,512-center audit is preserved in the explicit `*-baseline72`
+assets. The new stop 5 was chosen from fixed geometry after an exact source-body
+check exposed a feasible narrow shelf-edge placement; no person location was
+used. Current map-only visibility gains three centers and leaves 3,509 misses.
+
+The separate [source-body audit](coverage-tools/body-occupancy.md) now checks
+actual collision shapes at every yaw, including a complete native-cell
+root-translation bound. It proves collision throughout 3,273 cells for the
+standing prism and 3,306 for the other source box. All remaining internal
+cell centers have finite fixed-27 physical LOS witnesses. Center witnesses do
+not establish sight throughout each cell, visual body framing, recognition or
+execution, so generic floor coverage and E7 remain unproven. The original map
+denominator and explicit residuals remain unchanged by this classification.

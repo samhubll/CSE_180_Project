@@ -1,43 +1,41 @@
-Offline 72-stop geometry/proof reconciliation, 2026-12-01.
-No ROS, simulator or Git operations; no runtime-source edits in this reconciliation.
-Frozen C++/coverage-input checkpoint runtime identity:
-e3301be1aad911b1402ac4fee6e80d70f5ca10bbd4ad15deabb157fe5404be64
-Root later changed only its mission wrapper; current observed wrapper identity:
-06f60a95313e204ba03b90fda3424fc85b807db677f8cd44eb0dc4e7603583b0
-Unchanged coverage input component hashes are in coverage-reproduction-checks.json.
+Offline 73-stop geometry reconciliation, 2026-12-01.
+No ROS, simulator, Git operations or person-position inputs in these runs.
+Coverage component hashes and commands: coverage-reproduction-checks.json.
 Map SHA256:
 934ce2ca1feacc2216b68142349c6ebb3e46cc7c76fd80a9c2d2a6fb85ba7ff7
 
-Policy: radial 2.7-8 m; usable optical depth >=2.611 m; sensor clip >=0.3 m;
-horizontal FOV 1.25 rad; eight headings per stop.
-72/72 nominal goals are conservative-clear and connected; minimum 0.458786797 m.
-Native 0.03 m: 1418780/1422292 known-free and 1156916/1156916 safe targets visible.
-Nominal gap: 3512 edge samples, 3.1608 m2; full_coverage remains false.
-Coarse 0.15 m: 56818/56912 known-free; 46231/46231 safe; 94 gaps, 2.1150 m2.
-The visible native target set is EXACTLY unchanged from 70 stops.
-The first two stops are unchanged; added views improve tolerance robustness.
+Policy: radial2.7-8m, usable optical depth>=2.611m, sensor clip>=0.3m,
+horizontal FOV1.25rad, eight headings per stop, achieved heading gate10deg.
+73/73 nominal goals conservative-clear and connected; minimum0.458786797m.
+New stop5(5.525,0.245),yaw0,xygate0.05m: conservative clearance1.688786797m,
+exact clearance1.695m, exact whole-disk lower bound1.645m.
+Native0.03m:1418783/1422292 known-free and1156916/1156916 safe targets visible.
+3509 native edge misses,3.1581m2 sampled gap; full_coverage remains false.
+Gains3 native targets and loses0 against baseline72.
+Coarse0.15m:56818/56912 known-free;46231/46231 safe;94gaps,2.1150m2.
+Coarse gap rows byte-identical to baseline72; its route-independent candidate
+lattice audit remains applicable to these unchanged94targets and camera policy.
 
-Retained 70-stop failure: worst common-error case 14 safe misses; 22 unique targets.
-Retained 71-stop failure: eight safe misses in the stronger fixed-witness audit.
-Current 72-stop fixed-witness audit: 46231/46231 safe targets pass all 27 own-pose/yaw cases.
-Current common-error audit: all 27 cases retain 46231/46231 safe targets;
-known-free visibility ranges 56747-56818/56912. These audits remain finite samples.
-Southern view (1.95,-20.7), gate 0.25 m: 594/594 probes and 22/22 point certificates.
-Western view (-11.75,-15.5), gate 0.25 m: 216/216 probes and eight point certificates.
-Pocket view (-9.121,19.739), gate 0.03 m: 108/108 probes and 59204/59204 dense cases;
-full-disk radial >=2.708356879 m, optical >=2.658242924 m, exact clearance >=0.459 m.
-Tested 0.05 m pocket alternatives passed only 87/108 and 84/108; failures retained.
-Two other retained goal disks still reach exact 0.415 m clearance:
-stop 48 (-9.925,24.695), stop 51 (-4.735,19.655); their nominal goals pass 0.45 m.
-Remaining nominal missed targets have exact clearance <=0.106066 m.
-No universal body cutoff excludes them, and finite no-witness is not impossibility.
-Offline four-connected travel: 387.000 m before nominal return, 0.780 m return.
-Settling/dwell lower bound: 1440 simulated seconds before travel/turns/retries/return.
+Fresh fixed73 audit:46231/46231 safe targets have one fixed waypoint/heading
+which passes all27 of that view's own-position/yaw probes;0counterexamples.
+Fresh common-error73 audit:27scenarios,0safe misses in every scenario.
+Fresh sensitivity:46231/46231 safe everycase; known-free56749..56818/56912.
+Two accepted-pose probes can fall below nominal conservative-clearance filter.
+The finite audits do not certify continuous floor, complete pose disks or bodies.
 
-All standalone reproduction checks and numeric comparisons are recorded in
-coverage-reproduction-checks.json; exact commands are in docs/coverage-tools/README.md.
-Runtime coverage tests 12/12 and source/style checks passed at the frozen checkpoint.
-This artifact is not a fresh workspace build, mission, recognition or home-return result.
-Actual replay requires fresh mission JSON/SHA, source identity and integer
-stationary_through_ns endpoint proof; planned views earn no actual view credit.
-Full-floor and actual-execution coverage remain partial/unproven by this artifact.
+Offline four-connected travel388.200m before nominal return,0.780m seedreturn,
+total388.980m. The seed is offline ordering only; actual production home is read
+from legitimate localization before motion. These are not Nav2/observed distances.
+37goals use0.05m gates,1 uses0.03m,35 use0.25m.
+Pocket nowstop50; retained weak disks nowstops49/52 can reach exact0.415m.
+Minimum settle/dwell73x8x(0.5+2.0)=1460simsec before travel/turns/retries/return.
+
+Baseline72 header/map/metrics/gaps/proof artifacts have explicit baseline72names.
+Its3512misses and3.1608m2 gap were preserved; old70/71failures remain recorded.
+The source-body occupancy/physical LOS analysis is separately model-conditional;
+no declared body radius removes targets from this map denominator.
+New mapPNG was rendered from the73-stop SVG and visually inspected for labels,
+order, heading arrows, residuals and legend. This is not liveRViz/Gazebo proof.
+No fresh package build/runtime or person recognition/localization/home check
+follows from these offline results. Actual executed coverage requires the
+separate source-image pose/stamp replay and its actual full mission SHA256.

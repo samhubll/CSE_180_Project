@@ -85,7 +85,7 @@ identity match unless the pinned inputs also match.
 
 ## Methods and outputs
 
-`boundary` checks every one of the 3,512 original missed native centers against
+`boundary` checks every one of the 3,509 original missed native centers against
 fixed collision solids. It composes world, model, link, and collision transforms.
 Boxes and vertical cylinders are analytic. The Warehouse STL has 3,192 triangles,
 4,788 undirected edges each occurring twice, and 19 closed components. Membership
@@ -100,7 +100,7 @@ projections are exact circles; unsupported tilted cylinders raise an error.
 For clear columns, horizontal distance is to this union of projected fixed
 collision geometry. The slab is a declared query, not a universal human height.
 
-`physical_los` considers only the 774 clear-column centers. A segment touching
+`physical_los` considers only the 771 clear-column centers. A segment touching
 any projected blocker is rejected, as is a camera column inside a blocker. It
 checks endpoint containment, crossings, collinear overlap, and boundary contact
 with a 1e-9 m intersection tolerance. Synthetic segment checks run at startup.
@@ -112,24 +112,24 @@ does not certify rendered image visibility. Vertical image framing is not evalua
 A view also requires horizontal radial range **2.7–8 m**, optical-axis depth
 **≥2.611 m** (and the 0.3 m sensor clip), **1.25 rad** horizontal FOV, and the
 rear camera offset **0.0596 m** rotated by the actual tested heading. It reads
-the unchanged 72-waypoint production header and eight scan offsets. A fixed
+the unchanged 73-waypoint production header and eight scan offsets. A fixed
 witness uses one waypoint and one intended heading at all 27 combinations:
 center/eight boundary xy directions at that waypoint's stored 0.03/0.05/0.25 m
 tolerance, crossed with yaw errors -10°, 0°, +10°.
 
 Expected results: **2,738** centers intersect fixed geometry somewhere in the
-slab; **774** columns clear, including **715** inside the outer warehouse xy
-bounds and **59** outside. Physical LOS witnesses cover **581** nominally and
-**573** with a fixed 27-probe witness. **201** fixed-27 residuals remain,
-including 142 internal and all 59 exterior centers. Every one of the 178
+slab; **771** columns clear, including **712** inside the outer warehouse xy
+bounds and **59** outside. Physical LOS witnesses cover **578** nominally and
+**572** with a fixed 27-probe witness. **199** fixed-27 residuals remain,
+including 140 internal and all 59 exterior centers. Every one of the 177
 internal audited centers with slab clearance ≥0.20 m has a fixed-27 witness;
 that threshold describes results and excludes no target.
 
 Generated detailed CSVs retain all memberships, columns, 27 outcomes for each
 best nominal witness, separate nominal misses, and waypoint/camera collision
-checks. The four published assets retain the summaries, all 774 per-point
-witness records, and all 201 fixed-27 residuals with physical clearance. The
-publisher independently verifies that all 3,512 inputs are known-free native
+checks. The four published assets retain the summaries, all 771 per-point
+witness records, and all 199 fixed-27 residuals with physical clearance. The
+publisher independently verifies that all 3,509 inputs are known-free native
 map centers. Variable wall time is omitted from published summaries.
 
 These are static, finite geometric checks. They do not certify an entire cell,
@@ -137,3 +137,8 @@ continuous pose disk, robot footprint/navigation, person occupancy/full-body
 visibility, dynamic occlusion, image framing, recognition, localization accuracy,
 or executed coverage. No target denominator changes, no universal body-radius
 assumption, and no full-floor PASS follow. See [the audit interpretation](../coverage-boundary-audit.md).
+
+The explicit `*-baseline72` artifacts preserve the earlier 3,512-center result.
+The model-specific, whole-cell occupancy follow-up is documented separately in
+[body-occupancy.md](../coverage-tools/body-occupancy.md); it does not turn
+center-only LOS or collision-model results into recognition/full-coverage PASS.

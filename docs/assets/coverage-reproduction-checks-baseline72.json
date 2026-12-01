@@ -1,0 +1,82 @@
+{
+  "kind": "offline_documentation_proof_reproduction",
+  "runtime_source_identity": "e3301be1aad911b1402ac4fee6e80d70f5ca10bbd4ad15deabb157fe5404be64",
+  "map_sha256": "934ce2ca1feacc2216b68142349c6ebb3e46cc7c76fd80a9c2d2a6fb85ba7ff7",
+  "runtime_source_modified": false,
+  "ros_or_simulator_used": false,
+  "git_operations_used": false,
+  "compile_flags": "-std=c++17 -O3 -Wall -Wextra -Wpedantic",
+  "checks": {
+    "baseline70_common_pose": {
+      "compiled": true,
+      "worst_safe_misses": 14,
+      "unique_safe_counterexamples": 22,
+      "committed_counterexample_csv_numeric_difference": 0
+    },
+    "current72_common_pose": {
+      "compiled": true,
+      "scenarios": 27,
+      "safe_misses_each_scenario": 0
+    },
+    "baseline71_fixed_witness": {
+      "compiled": true,
+      "visible_safe_targets": 46223,
+      "total_safe_targets": 46231,
+      "remaining_safe_targets": 8,
+      "committed_gap_csv_numeric_difference": 0
+    },
+    "current72_fixed_witness": {
+      "compiled": true,
+      "visible_safe_targets": 46231,
+      "total_safe_targets": 46231,
+      "remaining_safe_targets": 0,
+      "committed_witness_csv_numeric_difference": 0
+    },
+    "southern_view_search_and_certificate": {
+      "compiled": true,
+      "candidate_count": 538,
+      "finite_cases_passed": 594,
+      "finite_cases_total": 594,
+      "certified_target_points": 22,
+      "committed_probe_and_bounds_csv_numeric_difference": 0
+    },
+    "near_pocket_certificate": {
+      "compiled": true,
+      "finite_passed": 108,
+      "finite_total": 108,
+      "dense_passed": 59204,
+      "dense_total": 59204,
+      "committed_finite_csv_numeric_difference": 0,
+      "analytic_and_los_checks_valid": true
+    },
+    "west_certificate": {
+      "compiled": true,
+      "finite_passed": 216,
+      "finite_total": 216,
+      "dense_passed": 118408,
+      "dense_total": 118408,
+      "committed_finite_csv_numeric_difference": 0,
+      "analytic_and_los_checks_valid": true
+    }
+  },
+  "interrupted_attempts": [
+    {
+      "check": "current72_common_pose",
+      "exit_code": 143,
+      "credited_as_evidence": false,
+      "subsequent_isolated_retry_passed": true
+    }
+  ],
+  "commands": "../coverage-tools/README.md",
+  "full_coverage": false,
+  "actual_execution_verified": false,
+  "scope": "Offline fixed-map point visibility and finite/analytic pose assumptions. Does not supply a fresh workspace build, simulator mission, detection/localization accuracy or home-return result.",
+  "coverage_input_sha256": {
+    "search/include/search/coverage_plan.hpp": "6fb58346d195c0397aeed6d2171b82b226e72ae0a0054e6dc52988dbc28620c3",
+    "search/test/coverage_map.cpp": "236abaa549c1cbcdb0c7b14c3878cffac959523226fe8ec03b36b750167720f1",
+    "search/test/test_coverage_plan.cpp": "4843fa1d319943836a2df2033da3f961a0ec9b3ed635acb7f096b40799b2cef0"
+  },
+  "source_identity_scope": "e3301be... records the frozen coverage/C++ checkpoint. Geometry inputs remain unchanged; the root later changed only its mission wrapper.",
+  "runtime_wrapper_identity_observed_during_reconciliation": "06f60a95313e204ba03b90fda3424fc85b807db677f8cd44eb0dc4e7603583b0",
+  "runtime_wrapper_identity_note": "Root reported an intentional run-mission preflight/evidence-guard fix. No coverage C++ or header changed; no new runtime success is inferred here."
+}

@@ -1,19 +1,23 @@
-# Original world provenance only (not required for reduced-fixture reproduction):
-# 2bec8475bacf5c54fb5dbbe220ea534fe3659dda6e7b701578d07b043e53fe9b  /tmp/nav2_yft73smi.sdf
 934ce2ca1feacc2216b68142349c6ebb3e46cc7c76fd80a9c2d2a6fb85ba7ff7  /opt/ros/jazzy/share/nav2_bringup/maps/warehouse.pgm
 ec00d3d25912028e3debed9ded3d6471f70a3bf0f0d1a3f9470458f3068cc585  /opt/ros/jazzy/share/nav2_bringup/maps/warehouse.yaml
 5bd74fe8bda9f9e200150713338385b9b0a7e0d087ab82c48e3ae51c869b69ec  /root/.gz/fuel/fuel.gazebosim.org/movai/models/shelf/1/model.sdf
 0fb3e7441418919d3feb561f33b6d1088c862f9bc4b095e1313bdc5bfe9e49d7  /root/.gz/fuel/fuel.gazebosim.org/movai/models/shelf_big/2/model.sdf
 aee1f51c36c70511283b0357d3b396c95edb024c0019f1c1cf0be40fe5dc04dd  /root/.gz/fuel/fuel.gazebosim.org/openrobotics/models/foldable_chair/3/model.sdf
 8ca20acc01547394d9f0a3e5c914c85d3f257a3e809f7e5de35eb2fdb72ed31c  /root/.gz/fuel/fuel.gazebosim.org/openrobotics/models/jersey barrier/6/model.sdf
+feded16115d772d51b75be16941e5ee376cd92bf1aee6b84f4d21fac4dc47878  /root/.gz/fuel/fuel.gazebosim.org/openrobotics/models/malevisitoronphone/2/meshes/MaleVisitorStatic_Col.obj
+c2da242d84552b6383e084a4022bfe14ba9561fbf3f80f789249ecf3a8329447  /root/.gz/fuel/fuel.gazebosim.org/openrobotics/models/malevisitoronphone/2/model.sdf
 99fb1778308e10e4c28bf66238e17fc6feef78bc6898c3ab40adfaea6613c2e6  /root/.gz/fuel/fuel.gazebosim.org/openrobotics/models/table/4/model.sdf
 78fa7f71edc7ec8347e647ca29a0f347036f8a9c253e502e74f8fc6e1180e0e8  /root/.gz/fuel/fuel.gazebosim.org/openrobotics/models/warehouse/5/meshes/warehouse_colision.stl
 8a2a1e3cf36d53d676841455c3d244a616230a584f81f6327542063c32973c24  /root/.gz/fuel/fuel.gazebosim.org/openrobotics/models/warehouse/5/model.sdf
-b0b6e63dc5cb12ce29a19d88ddec40c3d166fa571162f03b9a9b763b59a6284d  docs/assets/coverage-fine-gaps.csv
+70a3a24f3b80f6bbd780a05a5a2c10d974e2928bbc50427bb54fcbb000b05222  /root/.gz/fuel/fuel.gazebosim.org/plateau/models/casual female/1/model.sdf
+3f2f1e16592eafe6f2a497f1da0e2f68daa4760147dc4e9d6376d5be9a4df3c0  docs/assets/coverage-fine-gaps.csv
 91746f64fb8463f0dab593efed4ce9faa5d48589452c46b464a8ea6ed6b5d5b9  docs/coverage-boundary-tools/boundary.cpp
 a5c443fee5796cc2765a689351fedb58c6b4a026392a082c8892d3d0d65eddf8  docs/coverage-boundary-tools/extract-scene.rb
 dce86363118fb55e7f394c05842c61ad9f280281217d5d9a72d11733b301b64d  docs/coverage-boundary-tools/fixed-includes.json
 802ff54ed8366b6bfb35871c1bcbe14bc316ef4f1b8eca8b37bb3bdc023a43ac  docs/coverage-boundary-tools/geometry.hpp
 1f08cc6a8d156f1b38064957ded81ef1f55312c4a61e4a47d6c71d7c29f8b8c3  docs/coverage-boundary-tools/physical_los.cpp
 c0c3f015fe53200e4cbf681b53ddc5a0cb7629146b94dc222724128eadccde20  docs/coverage-boundary-tools/publish-results.rb
-6fb58346d195c0397aeed6d2171b82b226e72ae0a0054e6dc52988dbc28620c3  search/include/search/coverage_plan.hpp
+34aaac747510d680597466998003ad6a30e2c2cefa625c7df5b1e589cae29480  docs/coverage-tools/body-occupancy.cpp
+965f7cf7764c38305f10e30db2d1525d78fff957430c70ff886fa92a98ff357e  docs/coverage-tools/extract-body-fixtures.rb
+c3658478bb24eb7a275f12dd839e06a591daa2a1fede3df0007e7ed36a74f299  docs/coverage-tools/publish-body-audit.rb
+c6d36a615db99bb68de4be47bc1217f1cf057d9846276a3bf558b4f5d9083f15  search/include/search/coverage_plan.hpp

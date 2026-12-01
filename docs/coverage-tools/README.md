@@ -26,7 +26,7 @@ Keep generated output outside the source tree. The examples use:
 mkdir -p /tmp/cse180-coverage-proof-repro
 ```
 
-## Retained common-error counterexamples: 70 versus 72 stops
+## Retained common-error counterexamples: 70 versus current 73 stops
 
 `pose-counterexamples.cpp` evaluates the reachable safe target grid at 0.15 m.
 It tests the center and eight position directions at each waypoint's own xy
@@ -46,14 +46,14 @@ g++ -std=c++17 -O3 -Wall -Wextra -Wpedantic \
   > /tmp/cse180-coverage-proof-repro/counter70-summary.txt
 
 g++ -std=c++17 -O3 -Wall -Wextra -Wpedantic -Isearch/include \
-  docs/coverage-tools/pose-counterexamples.cpp -o /tmp/coverage_counter72
-/tmp/coverage_counter72 /opt/ros/jazzy/share/nav2_bringup/maps/warehouse.pgm \
-  /tmp/cse180-coverage-proof-repro/counter72 \
-  > /tmp/cse180-coverage-proof-repro/counter72-summary.txt
+  docs/coverage-tools/pose-counterexamples.cpp -o /tmp/coverage_counter73
+/tmp/coverage_counter73 /opt/ros/jazzy/share/nav2_bringup/maps/warehouse.pgm \
+  /tmp/cse180-coverage-proof-repro/counter73 \
+  > /tmp/cse180-coverage-proof-repro/counter73-summary.txt
 ```
 
 Expected: the 70-stop fixture has a worst-case 14-sample safe gap and 22
-unique counterexample targets; the frozen 72-stop route has zero safe misses
+unique counterexample targets; the current 73-stop route has zero safe misses
 in all 27 cases. The retained baseline is
 [coverage-safe-counterexamples-baseline70.csv](../assets/coverage-safe-counterexamples-baseline70.csv).
 Output names end in `-counterexamples.csv`; a header-only result means no
@@ -76,20 +76,27 @@ g++ -std=c++17 -O3 -Wall -Wextra -Wpedantic \
   > /tmp/cse180-coverage-proof-repro/fixed71-summary.txt
 
 g++ -std=c++17 -O3 -Wall -Wextra -Wpedantic -Isearch/include \
-  docs/coverage-tools/fixed-witness-audit.cpp -o /tmp/coverage_fixed72
-/tmp/coverage_fixed72 /opt/ros/jazzy/share/nav2_bringup/maps/warehouse.pgm \
-  /tmp/cse180-coverage-proof-repro/fixed72 \
-  > /tmp/cse180-coverage-proof-repro/fixed72-summary.txt
+  docs/coverage-tools/fixed-witness-audit.cpp -o /tmp/coverage_fixed73
+/tmp/coverage_fixed73 /opt/ros/jazzy/share/nav2_bringup/maps/warehouse.pgm \
+  /tmp/cse180-coverage-proof-repro/fixed73 \
+  > /tmp/cse180-coverage-proof-repro/fixed73-summary.txt
 ```
 
 Expected: the 71-stop fixture covers 46,223/46,231 safe targets and leaves
 [eight west-aisle counterexamples](../assets/coverage-strong-safe-counterexamples-baseline71.csv).
-The current 72-stop route covers 46,231/46,231. Outputs are `-gaps.csv` and
+The current 73-stop route covers 46,231/46,231. Outputs are `-gaps.csv` and
 `-witnesses.csv`; the current committed
 [summary](../assets/coverage-strong-safe-summary.json),
 [gaps](../assets/coverage-strong-safe-gaps.csv) and
 [witnesses](../assets/coverage-strong-safe-witnesses.csv) are separate from
 actual mission evidence.
+
+The immediate predecessor's 72-stop header is retained at
+`docs/coverage-tools/baseline72/search/coverage_plan.hpp`. Add
+`-Idocs/coverage-tools/baseline72` before `-Isearch/include` to reproduce that
+historical route without editing production. Its original 3,512 native gaps,
+map, metrics and proof record have explicit `-baseline72` asset filenames.
+The current 73-stop native audit gains three points and retains 3,509 gaps.
 
 ## Southern counterexample view
 
@@ -169,11 +176,31 @@ or recognition. The main planned metrics intentionally retain
 
 ## Native nominal coverage and actual execution
 
+`route-details.cpp` regenerates the per-goal nominal/exact/whole-disk lower
+bounds and four-connected travel totals using the same map implementation:
+
+```bash
+g++ -std=c++17 -O3 -Wall -Wextra -Wpedantic -Isearch/include \
+  docs/coverage-tools/route-details.cpp -o /tmp/coverage_route_details
+mkdir -p /tmp/cse180-coverage-proof-repro/details
+/tmp/coverage_route_details /opt/ros/jazzy/share/nav2_bringup/maps/warehouse.pgm \
+  /tmp/cse180-coverage-proof-repro/details
+```
+
+Expected current results: 73 stops; 37 xy gates of 0.05 m, one of 0.03 m and
+35 of 0.25 m; minimum conservative nominal goal clearance 0.458786797 m;
+388.200 m grid travel before nominal return plus 0.780 m to the ordering seed.
+The new stop 5 has conservative/exact nominal clearances 1.688787/1.695 m,
+and the complete 0.05 m disk has exact clearance at least 1.645 m. These
+distances are offline four-connected grid lengths, not observed travel,
+Nav2 paths or a hardcoded production home pose.
+
 The primary tool and its exact commands remain in
 [coverage-plan.md](../coverage-plan.md#reproduce-the-offline-evidence). Native
 nominal visibility is evaluated at 0.03 m; the stronger whole-route audit above
 uses 0.15 m target spacing and must not be relabeled as a native continuous
-certificate. Planned visible native targets are unchanged between 70 and 72
-stops. Recorded image-time execution requires the separate `--executed` replay,
+certificate. Planned visible native targets were unchanged between 70 and 72
+stops; the current 73-stop route gains three native targets over both. Recorded
+image-time execution requires the separate `--executed` replay,
 including mandatory integer `stationary_through_ns`, matching mission SHA256
 and source identity. No planned or synthetic proof substitutes for a full run.

@@ -1,7 +1,7 @@
 {
   "all_probe_camera_slab_projection_collisions": 0,
   "best_nominal_witness_failed_probe_reasons_for_fixed_misses": {
-    "6": 65
+    "6": 51
   },
   "failure_codes": {
     "1": "camera intersects slab projection",
@@ -11,13 +11,13 @@
     "5": "outside FOV",
     "6": "projected collision LOS"
   },
-  "fixed_27_misses": 201,
-  "fixed_27_visible": 573,
+  "fixed_27_misses": 199,
+  "fixed_27_visible": 572,
   "full_coverage": false,
   "headings_per_waypoint": 8,
-  "internal_fixed_27_visible": 573,
-  "internal_nominal_visible": 581,
-  "internal_targets": 715,
+  "internal_fixed_27_visible": 572,
+  "internal_nominal_visible": 578,
+  "internal_targets": 712,
   "intersection_epsilon_m": 1.0e-09,
   "limitations": "Static cached fixed-source geometry; finite cell centers and 27 poses; conservative full-slab blockers; not current physical scene, continuous pose certificate, full body, image visibility, recognition or execution proof. Original negative map-boundary result remains valid.",
   "mesh_ray_disagreements": 0,
@@ -25,22 +25,22 @@
   "nominal_base_slab_projection_collisions": 0,
   "nominal_camera_slab_projection_collisions": 0,
   "nominal_misses": 193,
-  "nominal_visible": 581,
-  "single_view_calls": 44836,
+  "nominal_visible": 578,
+  "single_view_calls": 45154,
   "slab_z_m": [
     0.02,
     1.8
   ],
   "target_set": "continuous-column-clear native missed centers from boundary audit",
-  "targets": 774,
-  "total_camera_probes": 15552,
-  "waypoints": 72,
+  "targets": 771,
+  "total_camera_probes": 15768,
+  "waypoints": 73,
   "internal_nominal_miss_max_slab_horizontal_clearance_m": 0.0962491269224,
-  "internal_fixed_27_miss_max_slab_horizontal_clearance_m": 0.115,
+  "internal_fixed_27_miss_max_slab_horizontal_clearance_m": 0.0962491269224,
   "internal_clearance_at_least_0_20_m": {
-    "targets": 178,
-    "nominal_visible": 178,
-    "fixed_27_visible": 178,
+    "targets": 177,
+    "nominal_visible": 177,
+    "fixed_27_visible": 177,
     "note": "Diagnostic threshold only; no target excluded and no universal body radius assumed."
   },
   "open_map_shadow_witness": {
@@ -49,15 +49,15 @@
     "inside_warehouse_outer_bounds": "1",
     "column_horizontal_clearance_m": "2.3393252542699998",
     "nominal_visible": "1",
-    "nominal_waypoint": "27",
+    "nominal_waypoint": "28",
     "nominal_heading": "3",
     "fixed_27_visible": "1",
-    "fixed_waypoint": "27",
+    "fixed_waypoint": "28",
     "fixed_heading": "3",
     "intended_yaw_rad": "0.67519449019234479",
     "xy_tolerance_m": "0.25",
     "best_nominal_witness_passed_probes": "27",
-    "best_waypoint": "27",
+    "best_waypoint": "28",
     "best_heading": "3"
   },
   "position_probes": "Center plus eight own boundary directions k*pi/4, k=0..7, at the waypoint stored xy tolerance.",
@@ -74,5 +74,5 @@
   ],
   "minimum_optical_axis_depth_m": 2.611,
   "horizontal_fov_rad": 1.25,
-  "frozen_route_sha256": "6fb58346d195c0397aeed6d2171b82b226e72ae0a0054e6dc52988dbc28620c3"
+  "frozen_route_sha256": "c6d36a615db99bb68de4be47bc1217f1cf057d9846276a3bf558b4f5d9083f15"
 }
