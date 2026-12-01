@@ -440,3 +440,15 @@ errors/failures/skips and three detector tests with zero errors/failures plus
 one existing skip. A fresh actual two-stop smoke has started; its scan/home
 result and the required full route remain unverified. Build evidence is in
 [data/navigation-inner-goal-build-20261201.json](data/navigation-inner-goal-build-20261201.json).
+
+The `8383200...` live smoke later failed **11/16 views** during stopped
+localization recovery with an epoch-discontinuity rejection. The planned
+heading-critic diagnostic was refused because its selected action had already
+finished, so it changed no parameter. The initial moving history probe failed
+one startup historical-TF match; the separately predeclared 2-second-warmup
+repeat had no history rejections but no qualifying motion and therefore also
+failed B3. Four original navigation values were independently read back as
+restored. Full execution/home/scoring remain unverified. See
+[data/smoke-localization-epoch-failure-20261201.json](data/smoke-localization-epoch-failure-20261201.json).
+The old world was then stopped and relaunched through the ordinary course
+launch and configured initial pose, without a truth-seeded pose helper.

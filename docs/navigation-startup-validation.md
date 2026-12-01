@@ -180,3 +180,32 @@ The independent history collector also built with supplementary full source-time
 base/optical transforms; its acceptance rules are unchanged. Actual smoke and
 full-route results for this source remain pending. See
 [navigation-inner-goal-build-20261201.json](data/navigation-inner-goal-build-20261201.json).
+
+## Inner-goal live result: localization epoch failure
+
+The actual `8383200...` two-stop run completed **11/16 views**, then failed
+`epoch_invalidated_map_odom_discontinuity_before_observation` during its fourth
+bounded localization recovery. Its slow second navigation eventually succeeded
+after 91.088 wall seconds; the action was not still running when the proposed
+GoalAngleCritic diagnostic checked its guard. **No parameter intervention was
+applied.** Five views and home return remain uncompleted. The result reported
+stopped motion and all three owned-cleanup checks passed. A separate parameter read verified
+the four original navigation values and unchanged heading-critic threshold.
+Actual duration was **284.054141 wall / 227.313 simulated seconds**.
+
+The initial 90-second independent probe passed A4 but failed B3: one eligible
+source at 37898.400 s preceded its earliest retained TF (37898.701 s). Its
+predeclared warmup floor was 37898.369 s. This is an observed collector-startup
+history gap, not proof that the production buffer fabricated a point. All 138
+subsequent matched arrays had exact depth matches. A separately declared
+45-second repeat used a 2.0-simulated-second warmup; it had zero matching
+rejections but no qualifying moving source images, so **B3 still failed**.
+Neither result is relabeled PASS. Supplementary full transforms in the first
+capture measured camera z 0.24353 m and level optical up within floating-point
+roundoff for those 138 sources only.
+
+The exact transform pair behind the epoch rejection was not logged. The next
+audit checks whether the raw map-to-odom translation metric depends on the
+odometry origin; it does not establish that as this failure's cause. The
+[retained summary](data/smoke-localization-epoch-failure-20261201.json) pins raw
+mission, history and aborted-diagnostic evidence. The full retry did not start.
