@@ -1,0 +1,2279 @@
+{
+  "schema_version": 1,
+  "scope": "Two actual FAILED all360-ray smoke contexts; faster1.25 and fresh normal1.0, separately declared. Neither profile/mission accepted.",
+  "source_identity": "63c5a679dcef98aef4a7da2707b3782937031fc6c1fd53eb9c42bdf57fda762e",
+  "build_binding": {
+    "actual_build_root": "/tmp/cse180-validation/20261202-full-rays-01",
+    "build_exit": "0",
+    "package_tests_exit": "0 0 0",
+    "normal_rate_reuses_exact_source_and_build": true,
+    "new_normal_rate_build_claimed": false
+  },
+  "scan_policy": {
+    "actual_scan_ray_count": 360,
+    "evaluated_stride": 1,
+    "local_range_m": 8,
+    "maximum_median_m": 0.2,
+    "maximum_p90_m": 0.5,
+    "minimum_known_support": 40,
+    "exact_source_time_tf": true,
+    "full_sensor_range_m": 20,
+    "full_diagnostic_used_for_readiness": false
+  },
+  "cases": [
+    {
+      "name": "20261202-full-rays-01",
+      "root": "/tmp/cse180-validation/20261202-full-rays-01",
+      "source_identity": "63c5a679dcef98aef4a7da2707b3782937031fc6c1fd53eb9c42bdf57fda762e",
+      "protocol": {
+        "scope": "prospective all-native-ray health policy plus explicitly measured1.25targetrate profile",
+        "change": {
+          "alpha3": 0.001,
+          "alpha4": 0.001
+        },
+        "unchanged": "alpha1/2/5=.2;alllaserweights/range8;position-headingpolicy7params;innerXY/stop/1simdwell/outergates/deadlines/retries",
+        "repetitions": 2,
+        "world": "fresh ordinary course initial localization then consecutive same-world16view/home runs; no Gazebo truthseed",
+        "native_adoption_guard": {
+          "all_credited_source_base_xy_error_max_m": 0.25,
+          "all_credited_source_base_yaw_error_max_rad": 0.1,
+          "scope": "independent offline validation only; also retain fullcohort andcurved-transiterrors; notpersonaccuracy"
+        },
+        "pass_requires": "both16requiredviews/actualhome/stopped/all7restored; individualraw/native/camera/sourcechecks; actualnativecreditedsourceguard",
+        "failure_policy": "retainallfailed/cancelled outcomes and prioralpha4-only adverseevidence; stoprepetitionsafterfirstfailedmission",
+        "scan_change": "evaluate all360 realLaserScan rayindexes instead ofdiscarding alternate rays; keep8m/.20median/.50p90/40support/exactsourceTF",
+        "physics_profile": {
+          "target_rtf": 1.25,
+          "step_s": 0.003,
+          "gravity": [
+            0.0,
+            0.0,
+            -9.8
+          ],
+          "actual_motion_validation": "UNRUN; combined acceptance experiment notisolatedcausality; requireactualframe/native/homechecks"
+        }
+      },
+      "physics_readbacks": {
+        "before.json": {
+          "desired_real_time_factor": 1.0,
+          "gravity_m_s2": [
+            0.0,
+            0.0,
+            -9.8
+          ],
+          "live_read_only_query_executed": true,
+          "max_step_size_s": 0.003,
+          "raw_snapshot_bytes": 156491,
+          "reported_actual_real_time_factor": 0.0,
+          "scope": "read_only_world_components",
+          "source_sim_seconds": 1.758,
+          "world_entity": 1
+        },
+        "candidate.json": {
+          "desired_real_time_factor": 1.25,
+          "gravity_m_s2": [
+            0.0,
+            0.0,
+            -9.8
+          ],
+          "live_read_only_query_executed": true,
+          "max_step_size_s": 0.003,
+          "raw_snapshot_bytes": 156193,
+          "reported_actual_real_time_factor": 0.0,
+          "scope": "read_only_world_components",
+          "source_sim_seconds": 3.171,
+          "world_entity": 1
+        },
+        "restored.json": {
+          "desired_real_time_factor": 1.0,
+          "gravity_m_s2": [
+            0.0,
+            0.0,
+            -9.8
+          ],
+          "live_read_only_query_executed": true,
+          "max_step_size_s": 0.003,
+          "raw_snapshot_bytes": 156276,
+          "reported_actual_real_time_factor": 0.0,
+          "scope": "read_only_world_components",
+          "source_sim_seconds": 523.074,
+          "world_entity": 1
+        }
+      },
+      "trial_01": {
+        "mission": {
+          "status": "failed",
+          "reason": "localization_recovery_wall_timeout",
+          "mode": "smoke",
+          "start_sim_ns": 102141000000,
+          "end_sim_ns": 172131000000,
+          "views_completed": 0,
+          "views_required": 16,
+          "wall_duration": 80.004827134,
+          "sim_duration": 69.99000000000001,
+          "stopped": true,
+          "cleanup": {
+            "cancellation_responses_received": true,
+            "nav2_parameters_restored": true,
+            "worker_reaped": true
+          },
+          "home_navigation_action_succeeded": false,
+          "return": {
+            "action_result": "unverified",
+            "xy_error": -1.0,
+            "yaw_error": -1.0
+          }
+        },
+        "exits": {
+          "driver": "1",
+          "mission": "1",
+          "recorder": "0",
+          "native-poses": "0",
+          "camera": "1",
+          "source-safety-v2": "1"
+        }
+      },
+      "trial_02": {
+        "status": "NOT_RUN",
+        "reason": "Predeclared halt after first failed mission; no second-run acceptance evidence"
+      },
+      "restoration": {
+        "scope": "read-only actual controller parameter dump after terminal cleanup",
+        "source_identity": "63c5a679dcef98aef4a7da2707b3782937031fc6c1fd53eb9c42bdf57fda762e",
+        "terminal_status": "failed",
+        "cleanup_reported": {
+          "cancellation_responses_received": true,
+          "nav2_parameters_restored": true,
+          "worker_reaped": true
+        },
+        "all_seven_restored": true,
+        "checks": {
+          "general_goal_checker.xy_goal_tolerance": {
+            "expected": 0.25,
+            "actual": 0.25,
+            "matches": true
+          },
+          "general_goal_checker.yaw_goal_tolerance": {
+            "expected": 0.25,
+            "actual": 0.25,
+            "matches": true
+          },
+          "general_goal_checker.stateful": {
+            "expected": true,
+            "actual": true,
+            "matches": true
+          },
+          "progress_checker.required_movement_radius": {
+            "expected": 0.5,
+            "actual": 0.5,
+            "matches": true
+          },
+          "FollowPath.GoalAngleCritic.threshold_to_consider": {
+            "expected": 0.5,
+            "actual": 0.5,
+            "matches": true
+          },
+          "FollowPath.PathAngleCritic.threshold_to_consider": {
+            "expected": 0.5,
+            "actual": 0.5,
+            "matches": true
+          },
+          "FollowPath.GoalAngleCritic.enabled": {
+            "expected": true,
+            "actual": true,
+            "matches": true
+          }
+        },
+        "mission_sha256": "9dc6a22957bf77c587602b0f37f1421453205cff3ff017ebdfd9010ba8063baf",
+        "dump_sha256": "0f083e8643242b4df078b49955aee755729434d9b387aa2c105ad2bd95024ba0"
+      },
+      "native_recording": {
+        "acknowledge_gazebo_validation": true,
+        "allowed_absolute_native_ros_clock_delta_ns": 5000000000,
+        "clock_progressions": 20060,
+        "collection_completed": true,
+        "collection_wall_sec": 137.683716192,
+        "collector_binary_sha256": "a37dea4a333244b44e562dacd84c75e184550b04aacd7e9f5d3e5d86cd8cd0b6",
+        "collector_protocol_version": 2,
+        "collector_source_sha256": "e84b8a6e0c76e8f66785c25261ef9fdb0a995e0ae148bc5897290448b257351f",
+        "complete_row_bytes": 2510472,
+        "exact_native_model": "turtlebot4",
+        "fault": "",
+        "first_clock_ns": 49386000000,
+        "first_source_ns": 49398000000,
+        "identical_duplicates_ignored": 0,
+        "interpretation": "Recording integrity only. Native validation truth is never supplied to ROS, localization, goals or detections; no mission or accuracy PASS is inferred.",
+        "interrupted": false,
+        "interruption_signal": 0,
+        "last_clock_ns": 172134000000,
+        "last_source_ns": 172134000000,
+        "malformed_samples": 0,
+        "maximum_absolute_native_ros_clock_delta_ns": 18000000,
+        "maximum_output_bytes": 2147483648,
+        "maximum_samples": 8000000,
+        "maximum_source_gap_ns": 27000000,
+        "messages_without_exact_root": 0,
+        "mission_interval_covered": true,
+        "mission_mode": "smoke",
+        "mission_pass_claimed": false,
+        "mission_result_path": "/tmp/cse180-validation/20261202-full-rays-01/trial-01/mission.json",
+        "mission_status": "failed",
+        "native_root_id": 136,
+        "native_topic": "/world/warehouse/pose/info",
+        "output_bytes": 2510472,
+        "output_path": "/tmp/cse180-validation/20261202-full-rays-01/trial-01/native-poses.jsonl",
+        "output_sha256": "9893f9fa9a0b269db0021c90f58d8a1ebb2fbb35870c656b13fb65ead38249cf",
+        "pass": true,
+        "planned_collection_wall_sec": 1200.0,
+        "preclock_messages_ignored": 169,
+        "publishes_native_or_ros_data": false,
+        "ready": true,
+        "ready_wall_sec": 3.266285922,
+        "received_messages": 7256,
+        "recorded_samples": 7087,
+        "recording_checks_pass": true,
+        "rejections": {
+        },
+        "schema_version": 1,
+        "sends_motion_or_truth_seed": false,
+        "source_context_identity": "63c5a679dcef98aef4a7da2707b3782937031fc6c1fd53eb9c42bdf57fda762e",
+        "stop_reason": "matching_mission_terminal_and_native_tail",
+        "tool": "native_pose_capture",
+        "use_sim_time": true
+      },
+      "native_credited_adoption_guard": {
+        "status": "UNVERIFIED",
+        "credited_views": 0,
+        "credited_sources": 0,
+        "xy_limit_m": 0.25,
+        "yaw_limit_rad": 0.1,
+        "reason": "No credited view witness; no vacuous accuracy pass"
+      },
+      "actual_all_ray_replay": {
+        "summary": {
+          "paired_source_count": 24,
+          "expected_observation_counts": {
+            "local": 28,
+            "full_sensor": 15
+          },
+          "exact_observation_counts": {
+            "local": 28,
+            "full_sensor": 15
+          },
+          "mismatch_count": 0,
+          "minimum_local_support": 91,
+          "maximum_local_support": 230,
+          "minimum_full_support": 122,
+          "state_transitions": {
+            "healthy->healthy": 8,
+            "rejected->rejected": 16
+          },
+          "maximum_native_xy_error_m": 0.2690460044936582,
+          "maximum_native_yaw_error_rad": 0.015016629261985768,
+          "maximum_physical_tilt_deg": 0.2519961995086318,
+          "local_rejected_sources": [
+            140502000000,
+            141702000000,
+            142902000000,
+            143502000000,
+            144702000000,
+            145302000000,
+            145902000000,
+            146502000000,
+            147702000000,
+            148902000000,
+            149502000000,
+            150102000000,
+            155502000000,
+            160302000000,
+            165102000000,
+            169902000000
+          ]
+        },
+        "all_recorded_containers_exact": true,
+        "trigger": {
+          "source_ns": 140502000000,
+          "source_kind": "recorded_scan_tf_native",
+          "native": {
+            "xyz": [
+              0.12680666121033207,
+              -15.183313872710661,
+              -0.00444964872715387
+            ],
+            "q": [
+              -0.0017348767297521719,
+              -0.0013513526217196145,
+              -0.7889084055438911,
+              0.6145068687256635
+            ],
+            "brackets_ns": [
+              140487000000,
+              140508000000
+            ]
+          },
+          "odombase_brackets_ns": [
+            140472000000,
+            140508000000
+          ],
+          "mapodom_brackets": [
+            {
+              "source_ns": 140500000000,
+              "receipt_ns": 139566000000,
+              "translation": [
+                1.4865987169376105,
+                -21.57183132315272,
+                0.0
+              ],
+              "quaternion": [
+                -0.0,
+                -0.0,
+                0.6721396928266475,
+                0.7404243603008345
+              ]
+            },
+            {
+              "source_ns": 140602000000,
+              "receipt_ns": 139686000000,
+              "translation": [
+                1.5145066265805656,
+                -21.57916563238269,
+                0.0
+              ],
+              "quaternion": [
+                -0.0,
+                -0.0,
+                0.6742249929082994,
+                0.7385260042393929
+              ]
+            }
+          ],
+          "map_base_xyz": [
+            -0.016392618498198397,
+            -15.30840653771682,
+            0.0
+          ],
+          "map_base_yaw": -1.8144581191037406,
+          "xy_error_m": 0.19014260055912002,
+          "yaw_error_rad": 0.0036092953505437726,
+          "pitch_deg": -0.25199616520031476,
+          "roll_deg": -2.5748588265720614e-08,
+          "up_tilt_deg": 0.2519961652005903,
+          "full": {
+            "clipped": 0,
+            "finite": 316,
+            "known": 152,
+            "median": 0.20999999530613422,
+            "p90": 1.4103657677404595,
+            "sufficient": true,
+            "support": 152
+          },
+          "local8": {
+            "clipped": 0,
+            "finite": 269,
+            "known": 107,
+            "median": 0.20999999530613422,
+            "p90": 0.20999999530613422,
+            "sufficient": true,
+            "support": 107
+          },
+          "native_physical_full": {
+            "clipped": 0,
+            "finite": 316,
+            "known": 159,
+            "median": 0.05999999865889549,
+            "p90": 1.2685281090700429,
+            "sufficient": true,
+            "support": 159
+          },
+          "native_physical_local8": {
+            "clipped": 0,
+            "finite": 269,
+            "known": 114,
+            "median": 0.05999999865889549,
+            "p90": 0.08999999798834324,
+            "sufficient": true,
+            "support": 114
+          },
+          "full_state": "rejected",
+          "local_state": "rejected",
+          "endpoint_height_bounds_m": [
+            0.12038536029455138,
+            0.2181636825148991
+          ],
+          "endpoints_within_1cm_floor": 0
+        },
+        "recovery": {
+          "amcl": {
+            "covariance": [
+              0.00021534718800605523,
+              -9.337483770965882e-05,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              -9.33748377095478e-05,
+              0.00023898947284806127,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.005834990123125012
+            ],
+            "source_ns": 140400000000
+          },
+          "attempts_consumed": 1,
+          "began_sim_ns": 140613000000,
+          "began_wall_sec": 47.904250709,
+          "ended_sim_ns": 170133000000,
+          "ended_wall_sec": 77.95412773,
+          "healthy_sources": 0,
+          "home": {
+            "position_tolerance_m": 0.25,
+            "x": 2.120000000000143,
+            "y": -21.299999999997965,
+            "yaw": 1.5700000000000345
+          },
+          "loss_source_ns": 140502000000,
+          "map_odom_anchor": [
+            1.4859221552546475,
+            -21.634960482502656,
+            1.4780681047700603
+          ],
+          "nomotion_requests": 10,
+          "outcome": "failed",
+          "people_preserved": [
+
+          ],
+          "reason": "localization_recovery_wall_timeout",
+          "resume_action": "navigate",
+          "resume_state": "traveling",
+          "returning_home": false,
+          "scan_quality": {
+            "age_sim_sec": 0.111,
+            "finite_hits": 269,
+            "known_hits": 107,
+            "median_m": 0.20999999530613422,
+            "p90_m": 0.20999999530613422,
+            "source_ns": 140502000000,
+            "sufficient": true,
+            "support": 107
+          },
+          "target": {
+            "position_tolerance_m": 0.25,
+            "x": 0.664999999999999,
+            "y": -16.045,
+            "yaw": 0.0
+          },
+          "trigger": "scan_map_residual_scan_residual_above_readiness_limit"
+        },
+        "scope": "Actual all360 raw-ray source-time map transforms; full20m retained only as diagnostic; native physical endpoint transform is validation only"
+      },
+      "accepted_source_native": {
+        "summary": {
+          "count": 166,
+          "collector_phases": {
+            "stationary": 96,
+            "motion": 70
+          },
+          "odom_classes": {
+            "stationary": 96,
+            "translation_with_or_without_turn": 68,
+            "in_place_turn": 2
+          },
+          "native_classes": {
+            "stationary": 96,
+            "translation_with_or_without_turn": 68,
+            "in_place_turn": 2
+          },
+          "maximum_native_xy_error_m": 0.2690460044936576,
+          "maximum_native_yaw_error_rad": 0.031234979359684,
+          "maximum_physical_tilt_deg": 0.2519962333740963
+        },
+        "unpaired_native_sources": 166,
+        "accepted_source_count": 166,
+        "total_accepted_source_records": 332,
+        "scope_ns": [
+          88902000000,
+          171900000000
+        ],
+        "error": {
+          "xy": {
+            "count": 166,
+            "minimum": 1.5503496646215778e-05,
+            "median": 0.03562150398183174,
+            "p95": 0.2690460044936576,
+            "maximum": 0.2690460044936576,
+            "mean": 0.11484879376193415,
+            "rms": 0.16741999052816536
+          },
+          "yaw": {
+            "count": 166,
+            "minimum": 1.5358239124907413e-09,
+            "median": 0.0029409195869543048,
+            "p95": 0.01887180609044048,
+            "maximum": 0.031234979359684,
+            "mean": 0.005065554951748655,
+            "rms": 0.008153669290689438
+          }
+        },
+        "limitation": "Long source collector outlives mission/native tail. Only actual bracketing native samples are paired; centered velocity needs100ms on each side; no extrapolation."
+      },
+      "motion_diagnostics": {
+        "turning_translation_windows": {
+          "definition": "Actual consecutive AMCL updates with odom translation>1um and |yaw|>=.05rad, including updates triggered by rotation before .05m travel; descriptive only",
+          "count": 39,
+          "distributions": {
+            "odom_translation_m": {
+              "count": 39,
+              "minimum": 0.0010651619619942855,
+              "median": 0.008285354920477472,
+              "p95": 0.06508885140750462,
+              "maximum": 0.06964265033630697,
+              "mean": 0.015978703435063232,
+              "rms": 0.024163394758190748
+            },
+            "native_translation_m": {
+              "count": 39,
+              "minimum": 0.0008445905792028149,
+              "median": 0.00828120116602879,
+              "p95": 0.06477117582058035,
+              "maximum": 0.06937141143711963,
+              "mean": 0.015801886521359554,
+              "rms": 0.023989453406732537
+            },
+            "body_translation_vector_residual_m": {
+              "count": 39,
+              "minimum": 2.4967852840691456e-05,
+              "median": 0.00016907286868679726,
+              "p95": 0.0004683699101870871,
+              "maximum": 0.00046904713709002775,
+              "mean": 0.00019659159978997477,
+              "rms": 0.0002574224745496383
+            },
+            "absolute_yaw_residual_rad": {
+              "count": 39,
+              "minimum": 2.8817429998523325e-07,
+              "median": 0.001554500673273125,
+              "p95": 0.0038298278235513396,
+              "maximum": 0.004021132425070309,
+              "mean": 0.001959736615871091,
+              "rms": 0.0024112003711192517
+            },
+            "amcl_map_estimate_translation_m": {
+              "count": 39,
+              "minimum": 0.0015805718870653246,
+              "median": 0.006927003604115057,
+              "p95": 0.06597618397305759,
+              "maximum": 0.06783347082678727,
+              "mean": 0.015357930437292252,
+              "rms": 0.023918430123043392
+            }
+          }
+        },
+        "odom_pure_whole_spins": {
+          "native_translation_m": {
+            "count": 0
+          },
+          "odom_translation_m": {
+            "count": 0
+          },
+          "map_translation_m": {
+            "count": 0
+          },
+          "yaw_scale_odom_over_native": {
+            "count": 0
+          }
+        }
+      },
+      "camera": {
+        "exit_code": 1,
+        "verified_ppms": 184,
+        "all_credited_sources_joined": true,
+        "mission_processed_distinct_sources": 76,
+        "mission_processed_sources_missing_camera": [
+
+        ],
+        "all_mission_processed_sources_joined": true,
+        "detector_performance_sources_in_capture_interval": 185,
+        "detector_performance_sources_without_ppm": [
+          {
+            "source_ns": 94902000000,
+            "detection_count": 0,
+            "frame_id": "oakd_rgb_camera_optical_frame"
+          }
+        ],
+        "home_recorded_pose_source_ns": 102132000000,
+        "missing_detector_sources_all_before_home": true,
+        "limitation": "Retain actual camera manifest status and exit; exact image joins are a separate diagnostic and never override a partial recorder outcome.",
+        "manifest": {
+          "recording_only_pass": false,
+          "recording_status": "partial_inputs",
+          "collection_completed": true,
+          "interrupted": false,
+          "captured_images": 184,
+          "captured_empty_images": 184,
+          "captured_nonempty_images": 0,
+          "dropped_by_reason": {
+            "missing_exact_rgb_history": 1
+          },
+          "last_drop_source_ns_by_reason": {
+            "missing_exact_rgb_history": 94902000000
+          },
+          "first_captured_source_ns": 80400000000,
+          "last_captured_source_ns": 172401000000,
+          "warmup_sim_sec": 7.0,
+          "warmup_source_cutoff_ns": 80113000000,
+          "recorder_protocol_version": 4,
+          "collector_source_sha256": "ee75e17bf1f6d0ce271bc31298eeb427a6503f46bc834716e15107a4b7d858a8",
+          "source_context_identity": "63c5a679dcef98aef4a7da2707b3782937031fc6c1fd53eb9c42bdf57fda762e"
+        }
+      },
+      "source_contract": {
+        "pass": false,
+        "a4_contract_pass": false,
+        "b3_motion_source_contract_pass": true,
+        "b3_acceptance_gate_pass_claimed": false,
+        "collection_completed": true,
+        "complete_outcome_accounting": true,
+        "all_inputs_available": false,
+        "a4_metrics": {
+          "amcl_verified": false,
+          "camera_contract": true,
+          "clock_progression": true,
+          "map_verified": true,
+          "simulated_time": true,
+          "tf_chain": true
+        },
+        "b3_metrics": {
+          "bounded_history": true,
+          "image_time_tf": true,
+          "max_latency_sim_sec": 0.48300000000000004,
+          "perception_during_motion": true,
+          "preserved_headers": true,
+          "processed_images": 332,
+          "processing_rate_sim_hz": 1.987987987987988
+        },
+        "outcome_counts": {
+          "accepted": 332,
+          "rejected": 2,
+          "warmup_excluded": 15
+        },
+        "rejections": {
+          "depth_match_missing": 2
+        },
+        "amcl": {
+          "age_sim_sec": 107.304,
+          "covariance": [
+            8.929648221467205e-05,
+            1.1223235162671763e-05,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.122323516256074e-05,
+            0.00011043136393595887,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.004154376806276696
+          ],
+          "frame": "map",
+          "position_xy": [
+            -0.036347653512697406,
+            -15.391903675108923
+          ],
+          "samples": 146,
+          "stamp_ns": 150000000000,
+          "valid": false
+        },
+        "phase_measurements": {
+          "motion": {
+            "arrival_age_sim_sec": {
+              "count": 70,
+              "maximum": 0.459,
+              "median": 0.315,
+              "minimum": 0.228,
+              "p95": 0.41400000000000003
+            },
+            "exposure_sim_sec": 34.90800000000101,
+            "exposure_wall_sec": 39.74913256800008,
+            "processed": {
+              "count": 70,
+              "first_source_ns": 106401000000,
+              "last_source_ns": 140901000000,
+              "source_span_sim_hz": 2.0,
+              "wall_hz": 0.3867144102790404
+            },
+            "processed_per_exposure_sim_sec": 2.0052709980519645,
+            "processed_per_exposure_wall_sec": 1.7610447191583067
+          },
+          "stationary": {
+            "arrival_age_sim_sec": {
+              "count": 262,
+              "maximum": 0.48300000000000004,
+              "median": 0.336,
+              "minimum": 0.264,
+              "p95": 0.405
+            },
+            "exposure_sim_sec": 139.2629999999978,
+            "exposure_wall_sec": 139.32544854500057,
+            "processed": {
+              "count": 262,
+              "first_source_ns": 88902000000,
+              "last_source_ns": 255402000000,
+              "source_span_sim_hz": 1.5675675675675675,
+              "wall_hz": 1.4474167927586943
+            },
+            "processed_per_exposure_sim_sec": 1.881332442931749,
+            "processed_per_exposure_wall_sec": 1.8804891908557317
+          }
+        },
+        "source_context_identity": "63c5a679dcef98aef4a7da2707b3782937031fc6c1fd53eb9c42bdf57fda762e",
+        "source_safety_protocol_version": 2,
+        "warmup_sim_sec": 7.0,
+        "first_clock_ns": 81897000000,
+        "last_clock_ns": 257304000000,
+        "arrival_age_sim_sec": {
+          "count": 332,
+          "maximum": 0.48300000000000004,
+          "median": 0.333,
+          "minimum": 0.228,
+          "p95": 0.41400000000000003
+        },
+        "rejection_records": [
+          {
+            "source_ns": 100902000000,
+            "arrival_ns": 101202000000,
+            "decision_ns": 103047000000,
+            "reason": "depth_match_missing",
+            "disposition": "rejected"
+          },
+          {
+            "source_ns": 175602000000,
+            "arrival_ns": 175911000000,
+            "decision_ns": 178026000000,
+            "reason": "depth_match_missing",
+            "disposition": "rejected"
+          }
+        ],
+        "limitation": "Preserve actual NONPASS/A4false: final AMCL stale after mission ends during longer stationary collection. Motion source sub-contract is narrower than full collector/acceptance pass."
+      },
+      "all_required_checks_pass": false,
+      "mission_pass": false
+    },
+    {
+      "name": "20261202-full-rays-normal-rate-01",
+      "root": "/tmp/cse180-validation/20261202-full-rays-normal-rate-01",
+      "source_identity": "63c5a679dcef98aef4a7da2707b3782937031fc6c1fd53eb9c42bdf57fda762e",
+      "protocol": {
+        "scope": "fresh normal-rate control for all-real-ray policy; code/sourceunchanged63c5",
+        "change": {
+          "alpha3": 0.001,
+          "alpha4": 0.001
+        },
+        "unchanged": "alpha1/2/5=.2;alllaserweights/range8;position-headingpolicy7params;innerXY/stop/1simdwell/outergates/deadlines/retries",
+        "repetitions": 2,
+        "world": "fresh ordinary course initial localization then consecutive same-world16view/home runs; no Gazebo truthseed",
+        "native_adoption_guard": {
+          "all_credited_source_base_xy_error_max_m": 0.25,
+          "all_credited_source_base_yaw_error_max_rad": 0.1,
+          "scope": "independent offline validation only; also retain fullcohort andcurved-transiterrors; notpersonaccuracy"
+        },
+        "pass_requires": "both16requiredviews/actualhome/stopped/all7restored; individualraw/native/camera/sourcechecks; actualnativecreditedsourceguard",
+        "failure_policy": "retainallfailed/cancelled outcomes and prioralpha4-only adverseevidence; stoprepetitionsafterfirstfailedmission",
+        "scan_change": "evaluate all360 realLaserScan rayindexes instead ofdiscarding alternate rays; keep8m/.20median/.50p90/40support/exactsourceTF",
+        "physics_profile": {
+          "target_rtf": 1.0,
+          "step_s": 0.003,
+          "gravity": [
+            0.0,
+            0.0,
+            -9.8
+          ]
+        },
+        "build_run": "/tmp/cse180-validation/20261202-full-rays-01",
+        "previous_faster_trial": "failed0/16+recorderissues, restored1.0; notaccepted"
+      },
+      "physics_readbacks": {
+        "before.json": {
+          "desired_real_time_factor": 1.0,
+          "gravity_m_s2": [
+            0.0,
+            0.0,
+            -9.8
+          ],
+          "live_read_only_query_executed": true,
+          "max_step_size_s": 0.003,
+          "raw_snapshot_bytes": 156216,
+          "reported_actual_real_time_factor": 0.0,
+          "scope": "read_only_world_components",
+          "source_sim_seconds": 48.273,
+          "world_entity": 1
+        }
+      },
+      "trial_01": {
+        "mission": {
+          "status": "failed",
+          "reason": "localization_recovery_wall_timeout",
+          "mode": "smoke",
+          "start_sim_ns": 81549000000,
+          "end_sim_ns": 146355000000,
+          "views_completed": 0,
+          "views_required": 16,
+          "wall_duration": 79.451525846,
+          "sim_duration": 64.806,
+          "stopped": true,
+          "cleanup": {
+            "cancellation_responses_received": true,
+            "nav2_parameters_restored": true,
+            "worker_reaped": true
+          },
+          "home_navigation_action_succeeded": false,
+          "return": {
+            "action_result": "unverified",
+            "xy_error": -1.0,
+            "yaw_error": -1.0
+          }
+        },
+        "exits": {
+          "driver": "1",
+          "mission": "1",
+          "recorder": "0",
+          "native-poses": "0",
+          "camera": "0",
+          "source-safety-v2": "1"
+        }
+      },
+      "trial_02": {
+        "status": "NOT_RUN",
+        "reason": "Predeclared halt after first failed mission; no second-run acceptance evidence"
+      },
+      "restoration": {
+        "scope": "read-only actual controller parameter dump after terminal cleanup",
+        "source_identity": "63c5a679dcef98aef4a7da2707b3782937031fc6c1fd53eb9c42bdf57fda762e",
+        "terminal_status": "failed",
+        "cleanup_reported": {
+          "cancellation_responses_received": true,
+          "nav2_parameters_restored": true,
+          "worker_reaped": true
+        },
+        "all_seven_restored": true,
+        "checks": {
+          "general_goal_checker.xy_goal_tolerance": {
+            "expected": 0.25,
+            "actual": 0.25,
+            "matches": true
+          },
+          "general_goal_checker.yaw_goal_tolerance": {
+            "expected": 0.25,
+            "actual": 0.25,
+            "matches": true
+          },
+          "general_goal_checker.stateful": {
+            "expected": true,
+            "actual": true,
+            "matches": true
+          },
+          "progress_checker.required_movement_radius": {
+            "expected": 0.5,
+            "actual": 0.5,
+            "matches": true
+          },
+          "FollowPath.GoalAngleCritic.threshold_to_consider": {
+            "expected": 0.5,
+            "actual": 0.5,
+            "matches": true
+          },
+          "FollowPath.PathAngleCritic.threshold_to_consider": {
+            "expected": 0.5,
+            "actual": 0.5,
+            "matches": true
+          },
+          "FollowPath.GoalAngleCritic.enabled": {
+            "expected": true,
+            "actual": true,
+            "matches": true
+          }
+        },
+        "mission_sha256": "3c701889b7d33219d8e92874461a6523bb5ce8b011ba802b62a37f381aaf6e8e",
+        "dump_sha256": "0f083e8643242b4df078b49955aee755729434d9b387aa2c105ad2bd95024ba0"
+      },
+      "native_recording": {
+        "acknowledge_gazebo_validation": true,
+        "allowed_absolute_native_ros_clock_delta_ns": 5000000000,
+        "clock_progressions": 19564,
+        "collection_completed": true,
+        "collection_wall_sec": 131.835559644,
+        "collector_binary_sha256": "a37dea4a333244b44e562dacd84c75e184550b04aacd7e9f5d3e5d86cd8cd0b6",
+        "collector_protocol_version": 2,
+        "collector_source_sha256": "e84b8a6e0c76e8f66785c25261ef9fdb0a995e0ae148bc5897290448b257351f",
+        "complete_row_bytes": 2417806,
+        "exact_native_model": "turtlebot4",
+        "fault": "",
+        "first_clock_ns": 39012000000,
+        "first_source_ns": 39294000000,
+        "identical_duplicates_ignored": 0,
+        "interpretation": "Recording integrity only. Native validation truth is never supplied to ROS, localization, goals or detections; no mission or accuracy PASS is inferred.",
+        "interrupted": false,
+        "interruption_signal": 0,
+        "last_clock_ns": 146373000000,
+        "last_source_ns": 146361000000,
+        "malformed_samples": 0,
+        "maximum_absolute_native_ros_clock_delta_ns": 312000000,
+        "maximum_output_bytes": 2147483648,
+        "maximum_samples": 8000000,
+        "maximum_source_gap_ns": 24000000,
+        "messages_without_exact_root": 0,
+        "mission_interval_covered": true,
+        "mission_mode": "smoke",
+        "mission_pass_claimed": false,
+        "mission_result_path": "/tmp/cse180-validation/20261202-full-rays-normal-rate-01/trial-01/mission.json",
+        "mission_status": "failed",
+        "native_root_id": 136,
+        "native_topic": "/world/warehouse/pose/info",
+        "output_bytes": 2417806,
+        "output_path": "/tmp/cse180-validation/20261202-full-rays-normal-rate-01/trial-01/native-poses.jsonl",
+        "output_sha256": "b189b2782ded2caa5e2a214ff55a8ca2599734c7e91c7d443af8cbcdc6b1760b",
+        "pass": true,
+        "planned_collection_wall_sec": 1200.0,
+        "preclock_messages_ignored": 122,
+        "publishes_native_or_ros_data": false,
+        "ready": true,
+        "ready_wall_sec": 2.363402303,
+        "received_messages": 6955,
+        "recorded_samples": 6833,
+        "recording_checks_pass": true,
+        "rejections": {
+        },
+        "schema_version": 1,
+        "sends_motion_or_truth_seed": false,
+        "source_context_identity": "63c5a679dcef98aef4a7da2707b3782937031fc6c1fd53eb9c42bdf57fda762e",
+        "stop_reason": "matching_mission_terminal_and_native_tail",
+        "tool": "native_pose_capture",
+        "use_sim_time": true
+      },
+      "native_credited_adoption_guard": {
+        "status": "UNVERIFIED",
+        "credited_views": 0,
+        "credited_sources": 0,
+        "xy_limit_m": 0.25,
+        "yaw_limit_rad": 0.1,
+        "reason": "No credited view witness; no vacuous accuracy pass"
+      },
+      "actual_all_ray_replay": {
+        "summary": {
+          "paired_source_count": 23,
+          "expected_observation_counts": {
+            "local": 27,
+            "full_sensor": 14
+          },
+          "exact_observation_counts": {
+            "local": 27,
+            "full_sensor": 14
+          },
+          "mismatch_count": 0,
+          "minimum_local_support": 91,
+          "maximum_local_support": 247,
+          "minimum_full_support": 122,
+          "state_transitions": {
+            "healthy->healthy": 8,
+            "rejected->rejected": 15
+          },
+          "maximum_native_xy_error_m": 0.23798226149717308,
+          "maximum_native_yaw_error_rad": 0.024014997430701346,
+          "maximum_physical_tilt_deg": 0.25223096435929865,
+          "local_rejected_sources": [
+            118002000000,
+            119202000000,
+            119802000000,
+            120402000000,
+            121002000000,
+            121602000000,
+            122802000000,
+            123402000000,
+            124602000000,
+            125202000000,
+            126402000000,
+            130002000000,
+            135402000000,
+            140202000000,
+            144402000000
+          ]
+        },
+        "all_recorded_containers_exact": true,
+        "trigger": {
+          "source_ns": 118002000000,
+          "source_kind": "recorded_scan_tf_native",
+          "native": {
+            "xyz": [
+              0.1326807201427163,
+              -15.307246176579302,
+              -0.004449648702882522
+            ],
+            "q": [
+              -0.0017693670262359587,
+              -0.0013058672667845548,
+              -0.8045925176018923,
+              0.5938232436256237
+            ],
+            "brackets_ns": [
+              117993000000,
+              118011000000
+            ]
+          },
+          "odombase_brackets_ns": [
+            117972000000,
+            118008000000
+          ],
+          "mapodom_brackets": [
+            {
+              "source_ns": 118000000000,
+              "receipt_ns": 117108000000,
+              "translation": [
+                1.551346158803029,
+                -21.517775466776115,
+                0.0
+              ],
+              "quaternion": [
+                -0.0,
+                -0.0,
+                0.6758447523065335,
+                0.7370440087129942
+              ]
+            },
+            {
+              "source_ns": 118102000000,
+              "receipt_ns": 117150000000,
+              "translation": [
+                1.551346158803029,
+                -21.517775466776115,
+                0.0
+              ],
+              "quaternion": [
+                -0.0,
+                -0.0,
+                0.6758447523065335,
+                0.7370440087129942
+              ]
+            }
+          ],
+          "map_base_xyz": [
+            -0.017859854647902296,
+            -15.395548291010691,
+            0.0
+          ],
+          "map_base_yaw": -1.8626800757345185,
+          "xy_error_m": 0.17452715568456392,
+          "yaw_error_rad": 0.0073043808109969355,
+          "pitch_deg": -0.2519961083057858,
+          "roll_deg": -2.6911809914590368e-08,
+          "up_tilt_deg": 0.2519961083054349,
+          "full": {
+            "clipped": 0,
+            "finite": 316,
+            "known": 152,
+            "median": 0.20999999530613422,
+            "p90": 1.4279393604764663,
+            "sufficient": true,
+            "support": 152
+          },
+          "local8": {
+            "clipped": 0,
+            "finite": 269,
+            "known": 107,
+            "median": 0.20999999530613422,
+            "p90": 0.23999999463558197,
+            "sufficient": true,
+            "support": 107
+          },
+          "native_physical_full": {
+            "clipped": 0,
+            "finite": 316,
+            "known": 157,
+            "median": 0.05999999865889549,
+            "p90": 1.5055129518713684,
+            "sufficient": true,
+            "support": 157
+          },
+          "native_physical_local8": {
+            "clipped": 0,
+            "finite": 269,
+            "known": 112,
+            "median": 0.05999999865889549,
+            "p90": 0.08999999798834324,
+            "sufficient": true,
+            "support": 112
+          },
+          "full_state": "rejected",
+          "local_state": "rejected",
+          "endpoint_height_bounds_m": [
+            0.12041011975809311,
+            0.217473018918532
+          ],
+          "endpoints_within_1cm_floor": 0
+        },
+        "recovery": {
+          "amcl": {
+            "covariance": [
+              0.00011498810942465413,
+              2.3789515896432967e-05,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              2.3789515896432967e-05,
+              0.00018486469392087201,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.00850793296350162
+            ],
+            "source_ns": 118002000000
+          },
+          "attempts_consumed": 1,
+          "began_sim_ns": 118089000000,
+          "began_wall_sec": 47.353524274,
+          "ended_sim_ns": 144531000000,
+          "ended_wall_sec": 77.406343212,
+          "healthy_sources": 0,
+          "home": {
+            "position_tolerance_m": 0.25,
+            "x": 2.1200000000001262,
+            "y": -21.299999999994522,
+            "yaw": 1.5699999999998875
+          },
+          "loss_source_ns": 118002000000,
+          "map_odom_anchor": [
+            1.5648622232170433,
+            -21.558102335897328,
+            1.490536286818255
+          ],
+          "nomotion_requests": 10,
+          "outcome": "failed",
+          "people_preserved": [
+
+          ],
+          "reason": "localization_recovery_wall_timeout",
+          "resume_action": "navigate",
+          "resume_state": "traveling",
+          "returning_home": false,
+          "scan_quality": {
+            "age_sim_sec": 0.08700000000000001,
+            "finite_hits": 269,
+            "known_hits": 107,
+            "median_m": 0.20999999530613422,
+            "p90_m": 0.23999999463558197,
+            "source_ns": 118002000000,
+            "sufficient": true,
+            "support": 107
+          },
+          "target": {
+            "position_tolerance_m": 0.25,
+            "x": 0.664999999999999,
+            "y": -16.045,
+            "yaw": 0.0
+          },
+          "trigger": "scan_map_residual_scan_residual_above_readiness_limit"
+        },
+        "scope": "Actual all360 raw-ray source-time map transforms; full20m retained only as diagnostic; native physical endpoint transform is validation only"
+      },
+      "accepted_source_native": {
+        "summary": {
+          "count": 145,
+          "collector_phases": {
+            "stationary": 79,
+            "motion": 66
+          },
+          "odom_classes": {
+            "stationary": 79,
+            "translation_with_or_without_turn": 63,
+            "in_place_turn": 3
+          },
+          "native_classes": {
+            "stationary": 79,
+            "translation_with_or_without_turn": 63,
+            "in_place_turn": 3
+          },
+          "maximum_native_xy_error_m": 0.23798226058103583,
+          "maximum_native_yaw_error_rad": 0.0351973154704166,
+          "maximum_physical_tilt_deg": 0.255090265765314
+        },
+        "unpaired_native_sources": 151,
+        "accepted_source_count": 145,
+        "total_accepted_source_records": 296,
+        "scope_ns": [
+          73902000000,
+          145902000000
+        ],
+        "error": {
+          "xy": {
+            "count": 145,
+            "minimum": 1.2422479296384334e-05,
+            "median": 0.04249524122193895,
+            "p95": 0.235605172206722,
+            "maximum": 0.23798226058103583,
+            "mean": 0.10361238418388811,
+            "rms": 0.14663883726206536
+          },
+          "yaw": {
+            "count": 145,
+            "minimum": 1.5356751426054416e-09,
+            "median": 0.0033072585423101764,
+            "p95": 0.020755309781824938,
+            "maximum": 0.0351973154704166,
+            "mean": 0.006016842431420806,
+            "rms": 0.009029146382628648
+          }
+        },
+        "limitation": "Long source collector outlives mission/native tail. Only actual bracketing native samples are paired; centered velocity needs100ms on each side; no extrapolation."
+      },
+      "motion_diagnostics": {
+        "turning_translation_windows": {
+          "definition": "Actual consecutive AMCL updates with odom translation>1um and |yaw|>=.05rad, including updates triggered by rotation before .05m travel; descriptive only",
+          "count": 37,
+          "distributions": {
+            "odom_translation_m": {
+              "count": 37,
+              "minimum": 0.0009171333321996404,
+              "median": 0.00871607336612982,
+              "p95": 0.06920086510660638,
+              "maximum": 0.0750979995034899,
+              "mean": 0.017348159323622093,
+              "rms": 0.02599746724171461
+            },
+            "native_translation_m": {
+              "count": 37,
+              "minimum": 0.000803152499476086,
+              "median": 0.0084188327328404,
+              "p95": 0.06885695765858568,
+              "maximum": 0.07482406843033625,
+              "mean": 0.017154822587736415,
+              "rms": 0.025817121646633308
+            },
+            "body_translation_vector_residual_m": {
+              "count": 37,
+              "minimum": 1.4485487123462663e-05,
+              "median": 0.0001610277520777966,
+              "p95": 0.000468003192575054,
+              "maximum": 0.0004811116641933714,
+              "mean": 0.00021424541596743357,
+              "rms": 0.0002763255974658774
+            },
+            "absolute_yaw_residual_rad": {
+              "count": 37,
+              "minimum": 1.0790012534581117e-05,
+              "median": 0.0016451288929448804,
+              "p95": 0.0037135135998216384,
+              "maximum": 0.003755836964334236,
+              "mean": 0.0018064844243047792,
+              "rms": 0.002308153552866649
+            },
+            "amcl_map_estimate_translation_m": {
+              "count": 37,
+              "minimum": 0.0022289644260183893,
+              "median": 0.007636964590231134,
+              "p95": 0.06960681070727798,
+              "maximum": 0.07518435767320662,
+              "mean": 0.01690978998855154,
+              "rms": 0.02581855708798485
+            }
+          }
+        },
+        "odom_pure_whole_spins": {
+          "native_translation_m": {
+            "count": 0
+          },
+          "odom_translation_m": {
+            "count": 0
+          },
+          "map_translation_m": {
+            "count": 0
+          },
+          "yaw_scale_odom_over_native": {
+            "count": 0
+          }
+        }
+      },
+      "camera": {
+        "exit_code": 0,
+        "verified_ppms": 165,
+        "all_credited_sources_joined": true,
+        "mission_processed_distinct_sources": 72,
+        "mission_processed_sources_missing_camera": [
+
+        ],
+        "all_mission_processed_sources_joined": true,
+        "detector_performance_sources_in_capture_interval": 165,
+        "detector_performance_sources_without_ppm": [
+
+        ],
+        "home_recorded_pose_source_ns": 81540000000,
+        "missing_detector_sources_all_before_home": true,
+        "limitation": "Retain actual camera manifest status and exit; exact image joins are a separate diagnostic and never override a partial recorder outcome.",
+        "manifest": {
+          "recording_only_pass": true,
+          "recording_status": "complete_after_matching_terminal",
+          "collection_completed": true,
+          "interrupted": false,
+          "captured_images": 165,
+          "captured_empty_images": 165,
+          "captured_nonempty_images": 0,
+          "dropped_by_reason": {
+          },
+          "last_drop_source_ns_by_reason": {
+          },
+          "first_captured_source_ns": 64401000000,
+          "last_captured_source_ns": 146400000000,
+          "warmup_sim_sec": 7.0,
+          "warmup_source_cutoff_ns": 64273000000,
+          "recorder_protocol_version": 4,
+          "collector_source_sha256": "ee75e17bf1f6d0ce271bc31298eeb427a6503f46bc834716e15107a4b7d858a8",
+          "source_context_identity": "63c5a679dcef98aef4a7da2707b3782937031fc6c1fd53eb9c42bdf57fda762e"
+        }
+      },
+      "source_contract": {
+        "pass": false,
+        "a4_contract_pass": false,
+        "b3_motion_source_contract_pass": true,
+        "b3_acceptance_gate_pass_claimed": false,
+        "collection_completed": true,
+        "complete_outcome_accounting": true,
+        "all_inputs_available": false,
+        "a4_metrics": {
+          "amcl_verified": false,
+          "camera_contract": true,
+          "clock_progression": true,
+          "map_verified": true,
+          "simulated_time": true,
+          "tf_chain": true
+        },
+        "b3_metrics": {
+          "bounded_history": true,
+          "image_time_tf": true,
+          "max_latency_sim_sec": 0.40800000000000003,
+          "perception_during_motion": true,
+          "preserved_headers": true,
+          "processed_images": 296,
+          "processing_rate_sim_hz": 2.0000271190117833
+        },
+        "outcome_counts": {
+          "accepted": 296,
+          "warmup_excluded": 14
+        },
+        "rejections": {
+        },
+        "amcl": {
+          "age_sim_sec": 96.363,
+          "covariance": [
+            0.00010195426585765362,
+            4.040721904097211e-05,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            4.040721904097211e-05,
+            0.00011949460355253905,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0048511615785697074
+          ],
+          "frame": "map",
+          "position_xy": [
+            -0.0402364731716061,
+            -15.456153070833562
+          ],
+          "samples": 141,
+          "stamp_ns": 126600000000,
+          "valid": false
+        },
+        "phase_measurements": {
+          "motion": {
+            "arrival_age_sim_sec": {
+              "count": 66,
+              "maximum": 0.372,
+              "median": 0.29700000000000004,
+              "minimum": 0.24000000000000002,
+              "p95": 0.35700000000000004
+            },
+            "exposure_sim_sec": 33.06600000000097,
+            "exposure_wall_sec": 40.82050093099998,
+            "processed": {
+              "count": 66,
+              "first_source_ns": 85902000000,
+              "last_source_ns": 118401000000,
+              "source_span_sim_hz": 2.000061540355088,
+              "wall_hz": 0.3646204026394977
+            },
+            "processed_per_exposure_sim_sec": 1.9960079840318776,
+            "processed_per_exposure_wall_sec": 1.6168346417786892
+          },
+          "stationary": {
+            "arrival_age_sim_sec": {
+              "count": 230,
+              "maximum": 0.40800000000000003,
+              "median": 0.29400000000000004,
+              "minimum": 0.23700000000000002,
+              "p95": 0.34500000000000003
+            },
+            "exposure_sim_sec": 122.39100000000433,
+            "exposure_wall_sec": 137.3990233989992,
+            "processed": {
+              "count": 230,
+              "first_source_ns": 73902000000,
+              "last_source_ns": 221400000000,
+              "source_span_sim_hz": 1.552563424588808,
+              "wall_hz": 1.270646857683098
+            },
+            "processed_per_exposure_sim_sec": 1.8792231454926578,
+            "processed_per_exposure_wall_sec": 1.6739565850631462
+          }
+        },
+        "source_context_identity": "63c5a679dcef98aef4a7da2707b3782937031fc6c1fd53eb9c42bdf57fda762e",
+        "source_safety_protocol_version": 2,
+        "warmup_sim_sec": 7.0,
+        "first_clock_ns": 66525000000,
+        "last_clock_ns": 222963000000,
+        "arrival_age_sim_sec": {
+          "count": 296,
+          "maximum": 0.40800000000000003,
+          "median": 0.29400000000000004,
+          "minimum": 0.23700000000000002,
+          "p95": 0.35100000000000003
+        },
+        "rejection_records": [
+
+        ],
+        "limitation": "Preserve actual NONPASS/A4false: final AMCL stale after mission ends during longer stationary collection. Motion source sub-contract is narrower than full collector/acceptance pass."
+      },
+      "all_required_checks_pass": false,
+      "mission_pass": false
+    }
+  ],
+  "faster_trigger_counterfactual_sparse_comparison": {
+    "source_ns": 140502000000,
+    "scope": "Same closed source; old180 is counterfactual and does not reproduce the new live360 policy",
+    "sparse180": {
+      "finite": 135,
+      "support": 54,
+      "median_m": 0.1836396062,
+      "p90_m": 0.2099999953
+    },
+    "actual360": {
+      "finite": 269,
+      "support": 107,
+      "median_m": 0.2099999953,
+      "p90_m": 0.2099999953
+    },
+    "native_physical360": {
+      "support": 114,
+      "median_m": 0.0599999987,
+      "p90_m": 0.089999998
+    },
+    "conclusion": "Additional distinct real rays expose an above-limit median hidden by alternate-ray sampling at this source; sufficient support is not the failure."
+  },
+  "prior_evidence": {
+    "translation_noise_failed": "docs/translation-noise-live-validation.md",
+    "sampling_review": "docs/scan-ray-sampling.md",
+    "earlier_retained_world_alpha4_only_adverse_xy_max_m": 0.39065
+  },
+  "commands": [
+    "ruby /tmp/cse180-prepare-full-rays-analysis.rb trial-01 20261202-full-rays-01",
+    "ruby /tmp/cse180-prepare-full-rays-analysis.rb trial-01 20261202-full-rays-normal-rate-01",
+    "For each generated directory: ruby scan-driver.rb; ruby motion-driver.rb; ruby refine.rb; ruby audit.rb (only finalized bags)",
+    "ruby /tmp/cse180-freeze-full-rays-evidence.rb"
+  ],
+  "limitations": [
+    "No completed view or return-home witness; both required two-repeat declarations halted after first failure.",
+    "No nonempty camera detections, person accuracy, warehouse coverage or full mission acceptance demonstrated.",
+    "Physics desired target1.25 is not measured actual processing/real-time rate. Its readback reports actual RTF0 at query; do not use that field as achieved motion rate.",
+    "Fresh worlds and trajectories differ. Recurrent normal-rate failure is not isolated causal proof about physics, alpha3 or alpha4.",
+    "Native base-pose/physical endpoint diagnostics are offline only; never supplied to runtime localization, detections or goals.",
+    "Recorded source-time interpolation uses actual bracketing poses. Event-time diagnostics cannot establish exact controller-current-pose stamps when not logged.",
+    "Native physical endpoints fit the trigger scan more closely, but neither native/map comparison alone proves a particular AMCL noise optimum.",
+    "All actual failed/partial collector flags preserved. Exact RGB joins and sub-contracts never override overall failure.",
+    "Only closed SQLite was read. Replay performance was not benchmarked."
+  ],
+  "mission_pass": false,
+  "profile_adopted": false,
+  "all_required_checks_pass": false,
+  "person_accuracy_pass_claimed": false,
+  "production_changes_by_analysis": false,
+  "source_and_artifact_hashes": [
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/validation-tools/decode-scan-motion.rb",
+      "bytes": 3839,
+      "sha256": "8a67d3a67cdebb5e2249d65ac70b03faf3160027a0a48883f689e28c83917b4c"
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/validation-tools/offline-bag-cdr.rb",
+      "bytes": 3179,
+      "sha256": "159fa8ce8d68a6d23b6c70b34b2ad1656156d547195816a9ce28ecd6da220ec6"
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/validation-tools/pair-scan-motion-all-rays.rb",
+      "bytes": 5820,
+      "sha256": "577813e20b96a787c94d104ce8414200451584cbb272f75811bb753b00db6f11"
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/validation-tools/pair-scan-motion.rb",
+      "bytes": 5721,
+      "sha256": "55273ab9981e5121d2d1b61e770c8c56c6b933aec66449e822860ab0e4843741"
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/validation-tools/scan-motion-quality.cpp",
+      "bytes": 3302,
+      "sha256": "fc80264a3be4ac5d9abc2891b1fb2ef887363c20fb5addc3d3ea6f347cde31c9"
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/search/include/search/localization_quality.hpp",
+      "bytes": 1905,
+      "sha256": "f49b461e450e8ea4cbf3660dc5e4e5b877c1c518bfb428e749c9100c64fb1ce2"
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/search/src/localization_quality.cpp",
+      "bytes": 5280,
+      "sha256": "6fff006adc1ed578a42edeb32e233f680818077d7f5c5d47e619947a0bf2ff0f"
+    },
+    {
+      "path": "/tmp/cse180-freeze-full-rays-evidence.rb",
+      "bytes": 10038,
+      "sha256": "e0b452c8c7ad74f8cc1397cc48baca3b611054f34778d92047fab00e3a8f7d8f"
+    },
+    {
+      "path": "/tmp/cse180-full-rays-01-trial-01-offline/analysis/comparison.json",
+      "bytes": 108686,
+      "sha256": "ac4b78378335901436e3956636e04e57546834e2130bb400b1e082b6c54b499a"
+    },
+    {
+      "path": "/tmp/cse180-full-rays-01-trial-01-offline/analysis/expected-observations.json",
+      "bytes": 17526,
+      "sha256": "2b72a62baf3165034816720b269cb30dead8daf3844b4a7b2468dcafd413340a"
+    },
+    {
+      "path": "/tmp/cse180-full-rays-01-trial-01-offline/analysis/metrics-full.json",
+      "bytes": 40520,
+      "sha256": "91f32174e03a8233dbfdb5dd5f5b7dcad3851e12c9a83ce4a7a9a783aa6ddd00"
+    },
+    {
+      "path": "/tmp/cse180-full-rays-01-trial-01-offline/analysis/metrics-local8.json",
+      "bytes": 40582,
+      "sha256": "d666fdccd1a6176fce463d36a33264ad1e3d82546215a1d07175bf756c24b0cf"
+    },
+    {
+      "path": "/tmp/cse180-full-rays-01-trial-01-offline/analysis/selected-sources.json",
+      "bytes": 680,
+      "sha256": "f97dc86e03479160f88bf6057b6441971e9b83a3c3133a827bb088a68fe521d8"
+    },
+    {
+      "path": "/tmp/cse180-full-rays-01-trial-01-offline/audit.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-full-rays-01-trial-01-offline/audit.json",
+      "bytes": 205198,
+      "sha256": "2755fd8ce62073551a9db8e28335a5888e3f5840ccdfd5f42bf53414fac6f9e7"
+    },
+    {
+      "path": "/tmp/cse180-full-rays-01-trial-01-offline/audit.rb",
+      "bytes": 9488,
+      "sha256": "b72c5c2e0aa6420799a1e184209d13f970382b1ac66bf7163aafa758fd765268"
+    },
+    {
+      "path": "/tmp/cse180-full-rays-01-trial-01-offline/detector-log-through-camera-tail.txt",
+      "bytes": 272190,
+      "sha256": "1372ef238ae12bc897797b6fb4db9b449bbc6c81a3668579a0299c61d2d95eb1"
+    },
+    {
+      "path": "/tmp/cse180-full-rays-01-trial-01-offline/motion-driver.rb",
+      "bytes": 9515,
+      "sha256": "ea747ec733f2ef09eae0dfb7d9e87f7be5a257e1c40094a42cd20619432a3a8a"
+    },
+    {
+      "path": "/tmp/cse180-full-rays-01-trial-01-offline/motion.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-full-rays-01-trial-01-offline/motion/refined.json",
+      "bytes": 34940,
+      "sha256": "cfb510f52a30a41f1ff34c2f76de2c008d697da517f2d637a8896e9e855cec12"
+    },
+    {
+      "path": "/tmp/cse180-full-rays-01-trial-01-offline/motion/trial-01/analysis.json",
+      "bytes": 174706,
+      "sha256": "80955c14799a54952edfd4ab4f7e5b2762c6215c9fbef445d8b94ae22921a35f"
+    },
+    {
+      "path": "/tmp/cse180-full-rays-01-trial-01-offline/refine.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-full-rays-01-trial-01-offline/refine.rb",
+      "bytes": 4212,
+      "sha256": "735f8a7833f76d36072c91813ab998634d21cc49c4bac268189d2bf40545832d"
+    },
+    {
+      "path": "/tmp/cse180-full-rays-01-trial-01-offline/scan-driver.rb",
+      "bytes": 11903,
+      "sha256": "d2befb143e06594c53453056b3cf23aa8abbad5b77852c56492bdc1028766da4"
+    },
+    {
+      "path": "/tmp/cse180-full-rays-01-trial-01-offline/scan.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-full-rays-01-trial-01-offline/status.json",
+      "bytes": 1191,
+      "sha256": "97c8f6da2d9dcdaee1b2c61258c7f38adf694efc6c572dbb2277c6fdb1a3d9ff"
+    },
+    {
+      "path": "/tmp/cse180-full-rays-normal-rate-01-trial-01-offline/analysis/comparison.json",
+      "bytes": 104663,
+      "sha256": "d519c2477507b0004982e35e2d96ce5e15909b6da3c98f75f9aef521f9d5f8c5"
+    },
+    {
+      "path": "/tmp/cse180-full-rays-normal-rate-01-trial-01-offline/analysis/expected-observations.json",
+      "bytes": 16722,
+      "sha256": "0c742932b15521549915c78837cfca6683209bd9e449c21974cf09c2374bbda2"
+    },
+    {
+      "path": "/tmp/cse180-full-rays-normal-rate-01-trial-01-offline/analysis/metrics-full.json",
+      "bytes": 38837,
+      "sha256": "4694b36289b93c86e900b45b491dc3f1d361400bd80339ae985a6e6b16543e19"
+    },
+    {
+      "path": "/tmp/cse180-full-rays-normal-rate-01-trial-01-offline/analysis/metrics-local8.json",
+      "bytes": 38901,
+      "sha256": "85ae8a2859d1f7d45b1014b2fd9f8c1c965b890a92f6feb234a4da84cd8b2117"
+    },
+    {
+      "path": "/tmp/cse180-full-rays-normal-rate-01-trial-01-offline/analysis/selected-sources.json",
+      "bytes": 658,
+      "sha256": "8a11207c915c9b38c05e3b43391e931ec5ccdc3824472f11d1d4d558da0c51b5"
+    },
+    {
+      "path": "/tmp/cse180-full-rays-normal-rate-01-trial-01-offline/audit.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-full-rays-normal-rate-01-trial-01-offline/audit.json",
+      "bytes": 181379,
+      "sha256": "7052ae032865d9e63e0d524377fe59fb49911c5a42d22e3b7f07c7d244d51cf2"
+    },
+    {
+      "path": "/tmp/cse180-full-rays-normal-rate-01-trial-01-offline/audit.rb",
+      "bytes": 9512,
+      "sha256": "74e4db119124dd45312d6d73f59c80d3ca8e39944f4728b8d01e6842713b1eca"
+    },
+    {
+      "path": "/tmp/cse180-full-rays-normal-rate-01-trial-01-offline/detector-log-through-camera-tail.txt",
+      "bytes": 230399,
+      "sha256": "dc638fc074f2da4e6b32ecb2dc231aa7fcb107d208c8bb63892107960d876c36"
+    },
+    {
+      "path": "/tmp/cse180-full-rays-normal-rate-01-trial-01-offline/motion-driver.rb",
+      "bytes": 9539,
+      "sha256": "c1f7246c0208874220ab155f732f26baabb1ecf2d565a93e9c4ea7154c45fa43"
+    },
+    {
+      "path": "/tmp/cse180-full-rays-normal-rate-01-trial-01-offline/motion.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-full-rays-normal-rate-01-trial-01-offline/motion/refined.json",
+      "bytes": 31096,
+      "sha256": "423bc0a980a8fcd9259c9a04e9132a152822e53ff59a13adfbcbb874a9727ff4"
+    },
+    {
+      "path": "/tmp/cse180-full-rays-normal-rate-01-trial-01-offline/motion/trial-01/analysis.json",
+      "bytes": 166786,
+      "sha256": "ec34a35f5d1f9709a780d2c4d01dc8b59462549fad7af1a101a8e3853b29af57"
+    },
+    {
+      "path": "/tmp/cse180-full-rays-normal-rate-01-trial-01-offline/refine.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-full-rays-normal-rate-01-trial-01-offline/refine.rb",
+      "bytes": 4224,
+      "sha256": "db83c782973fd32ca8c0336b7efd348a8d2f357660f2649719d314df0cd665a5"
+    },
+    {
+      "path": "/tmp/cse180-full-rays-normal-rate-01-trial-01-offline/scan-driver.rb",
+      "bytes": 11927,
+      "sha256": "b0023ca8ce0ffd83155bf183d424325a11358e2492b0d29ec11ff5afff9548e7"
+    },
+    {
+      "path": "/tmp/cse180-full-rays-normal-rate-01-trial-01-offline/scan.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-full-rays-normal-rate-01-trial-01-offline/status.json",
+      "bytes": 1185,
+      "sha256": "8258a30974bcdc5e701ef1bfff1aa42f3a0f95a915c9f0804520738aa5016f4d"
+    },
+    {
+      "path": "/tmp/cse180-full-rays-trial-01-offline/trigger180/local8.json",
+      "bytes": 2431988,
+      "sha256": "3fb81594ec82346424b19f3c22172f72af0fc9e6f9612438b3606295968f509c"
+    },
+    {
+      "path": "/tmp/cse180-full-rays-trial-01-offline/trigger180/metrics.json",
+      "bytes": 50391,
+      "sha256": "f3a2f705e59677627523b84ec8c9f772a12a15d53a117463d9cfb86b7afc12d6"
+    },
+    {
+      "path": "/tmp/cse180-full-rays-trial-01-offline/trigger360/local8.json",
+      "bytes": 4806222,
+      "sha256": "5664cf7a8785e5ebe5df5472eed587330c22ededd8a794c3390b2ad78533507d"
+    },
+    {
+      "path": "/tmp/cse180-full-rays-trial-01-offline/trigger360/metrics.json",
+      "bytes": 50814,
+      "sha256": "95c26b1b1e10fa0551c0882f101ecdaaaf5da5040f872c6f5795f78ed02b6b5c"
+    },
+    {
+      "path": "/tmp/cse180-prepare-full-rays-analysis.rb",
+      "bytes": 4535,
+      "sha256": "132a0363c22e10590e9ef1e6ee83691652c84a7f861fdaa9865f5bbb9e8eafc7"
+    },
+    {
+      "path": "/tmp/cse180-scan-motion-quality",
+      "bytes": 231016,
+      "sha256": "fbdc085762a4d0cf44670dea02b28cfce4d671353fff3a6fde37b7c22af1a0bf"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-full-rays-01/build-driver.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-full-rays-01/build.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-full-rays-01/build.log",
+      "bytes": 163,
+      "sha256": "92c99642b36085bd7f5d0e91a0ed690b3b7237e7de0d3e27244e3ed33c75db18"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-full-rays-01/deployed-binaries.json",
+      "bytes": 1635,
+      "sha256": "6e7e1066c78c79de6a805a180400621d5b570797870f2268ac2dd238affa21e2"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-full-rays-01/detector-tests.log",
+      "bytes": 50,
+      "sha256": "4ccd88de7b5eefbc8d7250d6f3e74c0956d34f9678406007c8025ea01835cbc3"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-full-rays-01/package-tests.exit",
+      "bytes": 6,
+      "sha256": "a17138988e1387532b5cb0bd7a23f18a11d537123873e67154dada3c6359e53e"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-full-rays-01/physics/before.json",
+      "bytes": 327,
+      "sha256": "5a4acdb839aef104443be22e8bb9f75404dcf142fc4d90e1a84b36b1c12afa4a"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-full-rays-01/physics/before.pb",
+      "bytes": 156491,
+      "sha256": "b805e8980766b2cee85bc3534957ebb34b74090ea8100822c9b2489cc374ee36"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-full-rays-01/physics/candidate-ack.txt",
+      "bytes": 12,
+      "sha256": "46eeeedc969f106320d874ff0cb0c5c1ea169952665865f64b8f5318d626c8a3"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-full-rays-01/physics/candidate-request.txt",
+      "bytes": 77,
+      "sha256": "60d2e14c8d655aadda76a77dcd768c6933989b4d4cd7a4517c703fda923ffac6"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-full-rays-01/physics/candidate.json",
+      "bytes": 328,
+      "sha256": "ff5b7b25cd0501a415196e5a96251aede600c21a06d9e96a2916e4f14d793f41"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-full-rays-01/physics/candidate.pb",
+      "bytes": 156193,
+      "sha256": "2bc4daaf472fbcb444bcfe2e144088a0308ef6b212913c4facc4030877ba8963"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-full-rays-01/physics/restore-ack.txt",
+      "bytes": 12,
+      "sha256": "46eeeedc969f106320d874ff0cb0c5c1ea169952665865f64b8f5318d626c8a3"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-full-rays-01/physics/restore-request.txt",
+      "bytes": 76,
+      "sha256": "2601d3041169167d32a2f9bb30ddc16277fd6e06864b1342f35c775c0c7dd820"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-full-rays-01/physics/restored.json",
+      "bytes": 329,
+      "sha256": "087f9d4957e1553df9be658b12a7aa81e1d4318bd83bd6eab08bda607dc54347"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-full-rays-01/physics/restored.pb",
+      "bytes": 156276,
+      "sha256": "d7655586084d8d702dd159762be394ab45442f61b74ab8178ce5d4df5f5a0e09"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-full-rays-01/protocol.json",
+      "bytes": 1395,
+      "sha256": "5ca04647db8945c9939e05212526a7e883312e5b7fdecfaa43787af8a6ff6256"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-full-rays-01/repeat-driver.exit",
+      "bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-full-rays-01/repeat-trials.sh",
+      "bytes": 913,
+      "sha256": "8448af8367303effd99a4d208452cf1b9feb15361275a1b7d442d8232424c3df"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-full-rays-01/restoration-monitor.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-full-rays-01/restoration-monitor.sh",
+      "bytes": 2232,
+      "sha256": "f21b5aea5e4749ba21e8b5efc964ecebc37dd3d79ee69e99af6abfaf3f685838"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-full-rays-01/run-trial.sh",
+      "bytes": 7863,
+      "sha256": "6fe5253af86d81f5cac523714020ea15b4a20de9709f06e106c6c955421094e0"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-full-rays-01/search-tests.log",
+      "bytes": 52,
+      "sha256": "1400bc3c567b62d1285c1d6cc3acd692115f4499b1bbb8bd679176da13286ff2"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-full-rays-01/source-identity.txt",
+      "bytes": 65,
+      "sha256": "e976a9ce9d784df920cf0de67922dff2330edd96707750530f1ec2951a1218e4"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-full-rays-01/trial-01/amcl-before.yaml",
+      "bytes": 1872,
+      "sha256": "a263767d87fa3adca1c55be21f7a52f02ab16e7f7b101b27d4a4c55e9ae8c23f"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-full-rays-01/trial-01/behavior-before.yaml",
+      "bytes": 1647,
+      "sha256": "18e92a8deaa63adc73f7ce78e75d6c885ec97270273f4a95601952aa306cc936"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-full-rays-01/trial-01/camera.exit",
+      "bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-full-rays-01/trial-01/camera/frames.jsonl",
+      "bytes": 125960,
+      "sha256": "9e5710a92dcf2f505f2a4eaf637de808e68a8aa6f97b284f9b17558369393c00"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-full-rays-01/trial-01/camera/manifest.json",
+      "bytes": 4109,
+      "sha256": "f37b3eaeef5e37a6c40bc26365d5ce54302320600d7c14277e8b48310d10f077"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-full-rays-01/trial-01/controller-after.yaml",
+      "bytes": 3793,
+      "sha256": "0f083e8643242b4df078b49955aee755729434d9b387aa2c105ad2bd95024ba0"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-full-rays-01/trial-01/controller-before.yaml",
+      "bytes": 3793,
+      "sha256": "0f083e8643242b4df078b49955aee755729434d9b387aa2c105ad2bd95024ba0"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-full-rays-01/trial-01/driver.exit",
+      "bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-full-rays-01/trial-01/goal-checker-runtime.json",
+      "bytes": 1693,
+      "sha256": "ecab2ffa36fad3fde2927e7e058f643406873cc6b9fb688c1fb15bdec3e10e31"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-full-rays-01/trial-01/lifecycle_manager_localization-before.yaml",
+      "bytes": 712,
+      "sha256": "144a0d0b097925c04325b3dafa6af2ddf36f181440a72069db3fa80c08bcb47d"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-full-rays-01/trial-01/lifecycle_manager_navigation-before.yaml",
+      "bytes": 902,
+      "sha256": "9b6628250594a6e73be93a24640e588af9a613e258181925391eea96c9d9f973"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-full-rays-01/trial-01/mission.exit",
+      "bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-full-rays-01/trial-01/mission.json",
+      "bytes": 17637,
+      "sha256": "9dc6a22957bf77c587602b0f37f1421453205cff3ff017ebdfd9010ba8063baf"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-full-rays-01/trial-01/mission.json.action-0-0.json",
+      "bytes": 490,
+      "sha256": "344dc9b920768186df11bdd934750185b8a785e6cb1ab1a217da7e2efec890af"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-full-rays-01/trial-01/mission.json.events.jsonl",
+      "bytes": 21226,
+      "sha256": "c58637fdbe80024111d3bb98fb0619a38d5eac37b9add1be8144c6107bd601b0"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-full-rays-01/trial-01/native-poses.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-full-rays-01/trial-01/native-poses.jsonl",
+      "bytes": 2510472,
+      "sha256": "9893f9fa9a0b269db0021c90f58d8a1ebb2fbb35870c656b13fb65ead38249cf"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-full-rays-01/trial-01/native-poses.meta.json",
+      "bytes": 2218,
+      "sha256": "974ddac16556580ef842bfc6844299e492fabe578b963f117f3f25fd1330eb4e"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-full-rays-01/trial-01/parameter-restoration-check.json",
+      "bytes": 1428,
+      "sha256": "f9dc2d11d1ac5f31d7b6bd4db2f7eb8d2adcd743675461593c49360c0b587e1b"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-full-rays-01/trial-01/protocol.json",
+      "bytes": 1395,
+      "sha256": "5ca04647db8945c9939e05212526a7e883312e5b7fdecfaa43787af8a6ff6256"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-full-rays-01/trial-01/raw-bag/metadata.yaml",
+      "bytes": 8630,
+      "sha256": "70048398f34bf30bd2dda36b5ea1d41f4ee58f93e4272653086d96c6c0a48974"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-full-rays-01/trial-01/raw-bag/raw-bag_0.db3",
+      "bytes": 13705216,
+      "sha256": "afe8cefd746d5c984405b7c9e2c82a18aaa90dc5604ff8c513becf14100cee24"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-full-rays-01/trial-01/recorder.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-full-rays-01/trial-01/source-identity.txt",
+      "bytes": 65,
+      "sha256": "e976a9ce9d784df920cf0de67922dff2330edd96707750530f1ec2951a1218e4"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-full-rays-01/trial-01/source-safety-v2.exit",
+      "bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-full-rays-01/trial-01/source-safety-v2.json",
+      "bytes": 569112,
+      "sha256": "5bd809761cd761c6b8d96c1d268739b3109f2c0ce7a73f0e925d3d62584fc2bb"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-full-rays-normal-rate-01/physics/before.json",
+      "bytes": 328,
+      "sha256": "0da653e1aa4f02ac5dcb85e5bbc2f604441f0d0656c18759bffa51bdff5e5a8b"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-full-rays-normal-rate-01/physics/before.pb",
+      "bytes": 156216,
+      "sha256": "4748dc1ca5120cc16e4f6698e43d66afe4b0aaccb2eefde40eb3c62355b12a30"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-full-rays-normal-rate-01/protocol.json",
+      "bytes": 1395,
+      "sha256": "12ab1dd3bae9370739d4cd88e1faa0b7431cbf66a551ecfaae9aa0debeea0246"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-full-rays-normal-rate-01/repeat-driver.exit",
+      "bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-full-rays-normal-rate-01/repeat-trials.sh",
+      "bytes": 990,
+      "sha256": "2e7e11d4c3853109c6c1b765dedbe31707a536b2b874e8ea02a8c44391446594"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-full-rays-normal-rate-01/restoration-monitor.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-full-rays-normal-rate-01/restoration-monitor.sh",
+      "bytes": 2244,
+      "sha256": "d7e0bb34437aaa86916f0df2331b5a46cbc2b72854288c3eb4c8846b29acfb5a"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-full-rays-normal-rate-01/run-trial.sh",
+      "bytes": 7899,
+      "sha256": "2dad57829f5399fe55c5edd8d274f47f675a125f2a450151b35462029de19083"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-full-rays-normal-rate-01/source-identity.txt",
+      "bytes": 65,
+      "sha256": "e976a9ce9d784df920cf0de67922dff2330edd96707750530f1ec2951a1218e4"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-full-rays-normal-rate-01/source-warehouse-profile.yaml",
+      "bytes": 12262,
+      "sha256": "6662311c0336c8d486fe42de0b6e1e5c5fda68de87c2c39f0c7aaefa2278dc30"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-full-rays-normal-rate-01/trial-01/amcl-before.yaml",
+      "bytes": 1872,
+      "sha256": "a263767d87fa3adca1c55be21f7a52f02ab16e7f7b101b27d4a4c55e9ae8c23f"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-full-rays-normal-rate-01/trial-01/behavior-before.yaml",
+      "bytes": 1647,
+      "sha256": "18e92a8deaa63adc73f7ce78e75d6c885ec97270273f4a95601952aa306cc936"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-full-rays-normal-rate-01/trial-01/camera.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-full-rays-normal-rate-01/trial-01/camera/frames.jsonl",
+      "bytes": 112820,
+      "sha256": "ed2e38c759e865ad69f56fb02abb42c8d942f81b996eb69a4e251a90ad82576f"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-full-rays-normal-rate-01/trial-01/camera/manifest.json",
+      "bytes": 4021,
+      "sha256": "58c0b1f4158768833ea4b3932ca405398a2e9a948dbc06b568869d9adc1f3f02"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-full-rays-normal-rate-01/trial-01/controller-after.yaml",
+      "bytes": 3793,
+      "sha256": "0f083e8643242b4df078b49955aee755729434d9b387aa2c105ad2bd95024ba0"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-full-rays-normal-rate-01/trial-01/controller-before.yaml",
+      "bytes": 3793,
+      "sha256": "0f083e8643242b4df078b49955aee755729434d9b387aa2c105ad2bd95024ba0"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-full-rays-normal-rate-01/trial-01/driver.exit",
+      "bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-full-rays-normal-rate-01/trial-01/goal-checker-runtime.json",
+      "bytes": 1693,
+      "sha256": "fd975f5abacbb5fe4c970579b5d0f58bb6b6b68bb86366ec6548609b00b83fa7"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-full-rays-normal-rate-01/trial-01/lifecycle_manager_localization-before.yaml",
+      "bytes": 712,
+      "sha256": "144a0d0b097925c04325b3dafa6af2ddf36f181440a72069db3fa80c08bcb47d"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-full-rays-normal-rate-01/trial-01/lifecycle_manager_navigation-before.yaml",
+      "bytes": 902,
+      "sha256": "9b6628250594a6e73be93a24640e588af9a613e258181925391eea96c9d9f973"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-full-rays-normal-rate-01/trial-01/mission.exit",
+      "bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-full-rays-normal-rate-01/trial-01/mission.json",
+      "bytes": 17050,
+      "sha256": "3c701889b7d33219d8e92874461a6523bb5ce8b011ba802b62a37f381aaf6e8e"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-full-rays-normal-rate-01/trial-01/mission.json.action-0-0.json",
+      "bytes": 490,
+      "sha256": "0f547d8f715ae54b66ba494cac6c932a6f83cc8cafd359e54cda46772daabe3c"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-full-rays-normal-rate-01/trial-01/mission.json.events.jsonl",
+      "bytes": 20788,
+      "sha256": "a5269125388c7322c08cfba944ed888f73e5b59f0f8e6096bf5afb5c49161a31"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-full-rays-normal-rate-01/trial-01/native-poses.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-full-rays-normal-rate-01/trial-01/native-poses.jsonl",
+      "bytes": 2417806,
+      "sha256": "b189b2782ded2caa5e2a214ff55a8ca2599734c7e91c7d443af8cbcdc6b1760b"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-full-rays-normal-rate-01/trial-01/native-poses.meta.json",
+      "bytes": 2243,
+      "sha256": "e2a49a094f6c127b1525e92658c580235ef71d95e66b153a4b517cfe678e3b4e"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-full-rays-normal-rate-01/trial-01/parameter-restoration-check.json",
+      "bytes": 1428,
+      "sha256": "963ad20eb04f367a69e163462f430192d737968aae276bbf9d4fe2846e77c242"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-full-rays-normal-rate-01/trial-01/protocol.json",
+      "bytes": 1395,
+      "sha256": "12ab1dd3bae9370739d4cd88e1faa0b7431cbf66a551ecfaae9aa0debeea0246"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-full-rays-normal-rate-01/trial-01/raw-bag/metadata.yaml",
+      "bytes": 8630,
+      "sha256": "78246ebc5b1182da717c429163704cb0cd084819c35b7999da88f2d4d0d86ae9"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-full-rays-normal-rate-01/trial-01/raw-bag/raw-bag_0.db3",
+      "bytes": 12128256,
+      "sha256": "48f5b20152b552698f837994c6e30c2d207b47d47045c2e27b650d28fcf644ef"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-full-rays-normal-rate-01/trial-01/recorder.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-full-rays-normal-rate-01/trial-01/source-identity.txt",
+      "bytes": 65,
+      "sha256": "e976a9ce9d784df920cf0de67922dff2330edd96707750530f1ec2951a1218e4"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-full-rays-normal-rate-01/trial-01/source-safety-v2.exit",
+      "bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-full-rays-normal-rate-01/trial-01/source-safety-v2.json",
+      "bytes": 507286,
+      "sha256": "abbb91c1e589d6217d0a88b5fdf485c7aff6660c2fa9089e6c15ad858ea3c746"
+    }
+  ]
+}

@@ -6,9 +6,9 @@ runs and use a new evidence path for each attempt.
 
 | Work | Current observed state |
 | --- | --- |
-| Build and scoped checks | Integrated position-phase policy passed166 search checks and3 detector checks, with no failures and one existing detector skip. A new motion-noise candidate will require a fresh build. |
+| Build and scoped checks | Current normal-rate, full-ray, restored-alpha3 candidate passed166 search checks and3 detector checks, with no failures and one existing detector skip. |
 | Perception | Existing source-time depth/TF, robust ROI and confirmation implementation retained. New source-safety capture verified 110 empty sources during turning/stationarity; positive production corroboration is still required. |
-| Transit, scan, return integration | The single-tight-stop comparison completed8/8 and home (0.0325m/0.0272rad), but the integrated two-stop trial failed8/16 after post-turn map-position changes. All recorders passed and all seven parameters restored. Translational motion-noise calibration is next. Earlier failures/cancellation remain recorded; two consecutive final-source16-view/home passes are still required. |
+| Transit, scan, return integration | Lowering both translation-noise fields reached16/16 but failed home on38-hit support. All-real-ray replay fixes that sampling deficit; later full-ray normal/faster runs failed localization consistency at0/16. The current trial restores original straight-motion uncertainty while keeping lower turn-induced translation noise. Two consecutive final-source16-view/home passes are still required; none claimed. |
 | Full default search | **0 completed**; complete route/person scoring/home evidence pending. |
 | Combined unknown-person/second-home search | **0 completed**; declared five-person full run pending. |
 | Controlled fault scenarios | **3/7 groups observed passing across recorded source versions**: unreachable goal, service/SIGINT cancellation, and the repeated clock interruption with8-view/home recovery. Earlier clock-pause recovery failed and is retained. Final-source corroboration and other groups remain pending. |
@@ -25,9 +25,9 @@ The fresh-start comparison does not establish causality or person accuracy.
 Person confidence, localization rules, view gates and home tolerances remain
 required. See [the observed result](amcl-local-range-live-validation-20261202.md).
 
-Working remaining-time estimate: **8–12 hours**, with low confidence until
+Working remaining-time estimate: **12–18 hours**, with low confidence until
 the short integration route passes. Repeated observed integration failures
-have widened the earlier6–9hour estimate; this is not a countdown.
+have widened the earlier estimates; this is not a countdown.
 The controlled faults and full-route results may reveal further work. The two
 full routes dominate: each has 592 required views and at least 1480 simulated
 seconds of settling/dwell, before travel, turns and retries. Estimated full-run
