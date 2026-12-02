@@ -2,8 +2,8 @@
 // SPDX-License-Identifier: Apache-2.0
 // Diagnostic copy of search/test/environment_probe.cpp, SHA256:
 // 32aca8dc4af13489d3cfbe938a1db08eefb9b5e78dc06600aeb9e5fc9bcc9cb3.
-// Strict source matching and acceptance gates are unchanged. Additional
-// source-tagged drop records explain this collector's own missing history.
+// Prospective source-safety protocol v2; archived v1 retains old pass semantics.
+// Safe availability rejection is reported separately from accepted-source safety.
 // Read-only live evidence. No motion, model truth or latest-TF localization.
 #include <algorithm>
 #include <chrono>
@@ -51,6 +51,56 @@ constexpr int64_t kHistoryNs = 12000000000LL;
 constexpr int64_t kDepthToleranceNs = 20000000LL;
 constexpr int64_t kMaximumAgeNs = 5000000000LL;
 constexpr size_t kMaximumRejectionRecords = 20000;
+
+struct SourceEvidence
+{
+  int64_t source = 0, arrival = 0, decision = 0;
+  int64_t depth_delta = std::numeric_limits<int64_t>::max();
+  bool headers = true, rgb = false, calibration = false, odometry = false;
+  bool historical_tf = false, finite_tf = false;
+};
+
+std::string source_problem(const SourceEvidence & e)
+{
+  if (!e.headers || e.source <= 0) {return "source_header_mismatch";}
+  if (e.arrival - e.source < -100000000LL || e.arrival - e.source > kMaximumAgeNs ||
+    e.decision - e.source < 0 || e.decision - e.source > kMaximumAgeNs)
+  {return "stale_or_future_array";}
+  if (!e.rgb) {return "rgb_header_missing";}
+  if (e.depth_delta < -kDepthToleranceNs || e.depth_delta > kDepthToleranceNs) {
+    return "depth_match_missing";
+  }
+  if (!e.calibration) {return "calibration_missing_or_invalid";}
+  if (!e.odometry) {return "image_time_odometry_missing";}
+  if (!e.historical_tf) {return "historical_tf_unavailable";}
+  return e.finite_tf ? "" : "nonfinite_image_time_tf";
+}
+
+bool complete_accounting(size_t received, size_t accepted, size_t dropped, size_t pending,
+  size_t accepted_records, size_t drop_records, size_t overflow)
+{
+  return pending == 0 && received == accepted + dropped && accepted_records == accepted &&
+         drop_records == dropped && overflow == 0;
+}
+
+bool source_contract(bool completed, size_t accepted, bool exact_sources, bool accounting,
+  bool bounds, bool headers)
+{return completed && accepted >= 2 && exact_sources && accounting && bounds && headers;}
+
+bool retry_expired(double seconds) {return !std::isfinite(seconds) || seconds > 2.0;}
+
+bool same_source_header(const std_msgs::msg::Header & a, const std_msgs::msg::Header & b)
+{
+  return stamp_ns(a.stamp) > 0 && stamp_ns(a.stamp) == stamp_ns(b.stamp) &&
+         a.frame_id == b.frame_id;
+}
+
+bool history_bounds(size_t rgb, size_t depth, size_t odom, size_t pending,
+  size_t records, size_t dropped)
+{
+  return rgb <= 1600 && depth <= 1600 && odom <= 1600 && pending <= 128 &&
+         records <= 20000 && dropped <= kMaximumRejectionRecords;
+}
 
 volatile std::sig_atomic_t interruption_signal = 0;
 
@@ -195,6 +245,7 @@ public:
         while (odometry_.size() > 1600 || (!odometry_.empty() &&
         stamp - stamp_ns(odometry_.front().header.stamp) > kHistoryNs))
         {odometry_.pop_front();}
+        high_odom_ = std::max(high_odom_, odometry_.size());
       });
     rgb_sub_ = create_subscription<sensor_msgs::msg::Image>(
       "/rgbd_camera/image", rclcpp::SensorDataQoS(),
@@ -206,6 +257,7 @@ public:
         image->step >= image->width * 3 && image->data.size() >= image->step * image->height;
         if (!valid) {++invalid_rgb_;}
         add_header(rgb_headers_, stamp, image->header.frame_id);
+        high_rgb_ = std::max(high_rgb_, rgb_headers_.size());
         rgb_info_ = image_info(*image);
       });
     depth_sub_ = create_subscription<sensor_msgs::msg::Image>(
@@ -218,6 +270,7 @@ public:
         image->step >= image->width * 4 && image->data.size() >= image->step * image->height;
         if (!valid) {++invalid_depth_;}
         add_header(depth_headers_, stamp, image->header.frame_id);
+        high_depth_ = std::max(high_depth_, depth_headers_.size());
         depth_info_ = image_info(*image);
         if (valid && !have_depth_values_) {sample_depth_values(*image);}
       });
@@ -301,21 +354,23 @@ public:
         });
     }
     for (auto it = pending_.begin(); it != pending_.end(); ) {
-      if (resolve(*it)) {
-        it = pending_.erase(it);
-      } else if (current - stamp_ns(it->message->header.stamp) > kMaximumAgeNs ||
-        elapsed(it->arrival_wall) > 2.0)
+      if (current - stamp_ns(it->message->header.stamp) > kMaximumAgeNs ||
+        retry_expired(elapsed(it->arrival_wall)))
       {
+        if (current - stamp_ns(it->message->header.stamp) > kMaximumAgeNs) {
+          it->reason = "stale_or_future_array";
+        }
         ++rejections_[it->reason];
         record_drop(*it, it->reason, "rejected");
         it = pending_.erase(it);
-      } else {++it;}
+      } else if (resolve(*it)) {it = pending_.erase(it);} else {++it;}
     }
   }
 
   bool finish(double wall_seconds, double collection_wall_seconds)
   {
     tick();
+    const size_t pending_finalized = pending_.size();
     for (const auto & input : pending_) {
       ++rejections_["end_of_probe_" + input.reason];
       record_drop(input, "end_of_probe_" + input.reason, "rejected");
@@ -393,12 +448,18 @@ public:
       fresh(rgb_.last, 0.5) && fresh(depth_.last, 0.5) &&
       fresh(stamp_ns(camera_.header.stamp), 0.5) && fresh(last_detection_, 5);
     const auto ages = statistics(ages_);
-    const bool historical = processed_.count >= 2 && timestamp_tf_ == processed_.count &&
-      rgb_matches_ == processed_.count && depth_matches_ == processed_.count &&
-      box_header_mismatches_ == 0 && malformed_arrays_ == 0 && rejections_.empty();
-    const bool no_fake_points = true;  // Collector publishes no points or markers at all.
-    const bool bounded_history = historical && ages.contains("maximum") &&
-      ages["maximum"].get<double>() <= 5 && search.contains("max_detection_age_sec") &&
+    const bool exact_sources = processed_.count >= 2 && timestamp_tf_ == processed_.count &&
+      rgb_matches_ == processed_.count && depth_matches_ == processed_.count;
+    const bool headers_preserved = processed_.count >= 2 &&
+      box_header_mismatches_ == 0 && malformed_arrays_ == 0;
+    const bool accounting = complete_accounting(arrays_received_, processed_.count,
+      drop_decisions_, pending_.size(), records_.size(), rejection_records_.size(),
+      rejection_record_overflow_ + accepted_record_overflow_);
+    const bool limits_respected = history_bounds(high_rgb_, high_depth_, high_odom_,
+      high_pending_, records_.size(), rejection_records_.size());
+    const bool bounded_history = exact_sources && accounting && limits_respected &&
+      ages.contains("maximum") && ages["maximum"].get<double>() <= 5 &&
+      max_decision_age_ns_ <= kMaximumAgeNs && search.contains("max_detection_age_sec") &&
       search["max_detection_age_sec"].is_number() &&
       search["max_detection_age_sec"].get<double>() <= 7;
     Json a4 = {{"map_verified", map_valid_ && !map_endpoints.empty()},
@@ -407,17 +468,21 @@ public:
       {"tf_chain", tf_chain && timestamp_tf_ > 0 && fresh(odom_counter_.last, 0.5)},
       {"simulated_time", simulated_time}};
     Json b3 = {{"perception_during_motion", phase_counts_["motion"].count >= 2},
-      {"image_time_tf", historical}, {"preserved_headers", historical},
-      {"bounded_history", bounded_history}, {"no_fake_points", no_fake_points},
+      {"image_time_tf", exact_sources}, {"preserved_headers", headers_preserved},
+      {"bounded_history", bounded_history},
       {"processed_images", processed_.count},
       {"processing_rate_sim_hz", processed_.json(wall_seconds)["source_span_sim_hz"]},
       {"max_latency_sim_sec", ages.value("maximum", -1.0)}};
     bool a4_pass = true;
     for (const auto & value : a4) {a4_pass &= value.get<bool>();}
-    bool b3_pass = historical && bounded_history && consistent_thresholds && camera_contract &&
-      clock_progression && tf_chain && invalid_markers_ == 0 && phase_counts_["motion"].count >= 2;
     const bool interrupted = interruption_signal != 0;
     const bool collection_completed = !interrupted && collection_wall_seconds >= duration_;
+    const bool historical = source_contract(collection_completed, processed_.count,
+      exact_sources, accounting, bounded_history, headers_preserved);
+    const bool b3_pass = historical && consistent_thresholds && camera_contract &&
+      clock_progression && tf_chain && invalid_markers_ == 0 && phase_counts_["motion"].count >= 2 &&
+      processed_.json(wall_seconds)["source_span_sim_hz"].get<double>() >= 0.001 &&
+      ages.value("maximum", -1.0) >= 0 && ages.value("maximum", -1.0) <= 5;
     const bool pass = collection_completed && a4_pass && historical && consistent_thresholds &&
       invalid_odometry_ == 0 && marker_arrays_ > 0 && invalid_markers_ == 0 &&
       (!require_motion_ || b3_pass);
@@ -435,6 +500,12 @@ public:
     }
     Json result = {{"schema_version", 1}, {"tool", "environment_history_probe"},
       {"read_only", true}, {"motion_goals_sent", false},
+      {"source_safety_protocol_version", 2},
+      {"collector_publishes_no_points", true},
+      {"production_no_fake_points_verified", false},
+      {"requires_production_corrob", true},
+      {"b3_acceptance_gate_pass_claimed", false},
+      {"source_contract_scope", "Independent received-source safety only; production behavior and positive-box witnesses require separate corroboration. Old captures retain v1 failed status."},
       {"collector_source_sha256", HISTORY_COLLECTOR_SOURCE_SHA},
       {"perception_source_sha256", HISTORY_PERCEPTION_SOURCE_SHA},
       {"perception_header_sha256", HISTORY_PERCEPTION_HEADER_SHA},
@@ -473,11 +544,29 @@ public:
       {"box_header_mismatches", box_header_mismatches_}, {"malformed_arrays", malformed_arrays_},
       {"warmup_sources_before_history", before_history_},
       {"duplicate_or_reordered_arrays", duplicate_arrays_},
+      {"arrays_received_during_collection", arrays_received_},
+      {"outcome_counts", outcomes_}, {"complete_outcome_accounting", accounting},
+      {"all_inputs_available", arrays_received_ > 0 && drop_decisions_ == 0 && accounting},
+      {"post_warmup_history_available", rejections_.empty()},
+      {"availability", {{"accepted", processed_.count}, {"dropped", drop_decisions_},
+          {"accepted_fraction_all_received", arrays_received_ > 0 ?
+            double(processed_.count) / arrays_received_ : 0.0},
+          {"note", "Availability only, not a reliability or safety acceptance threshold; warmup and rejected sources remain counted."}}},
       {"empty_processed_arrays", empty_arrays_}, {"rejections", rejections_},
       {"rejection_records", rejection_records_},
       {"dropped_source_decisions", drop_decisions_},
       {"rejection_record_overflow", rejection_record_overflow_},
       {"rejection_records_complete", rejection_record_overflow_ == 0},
+      {"accepted_record_overflow", accepted_record_overflow_},
+      {"accepted_records_complete", accepted_record_overflow_ == 0},
+      {"pending_at_finish", pending_.size()},
+      {"pending_finalized_as_rejections", pending_finalized},
+      {"positive_boxes_with_verified_headers", verified_positive_boxes_},
+      {"positive_box_header_witness_observed", verified_positive_boxes_ > 0},
+      {"high_water", {{"rgb_headers", high_rgb_}, {"depth_headers", high_depth_},
+          {"odometry", high_odom_}, {"pending", high_pending_},
+          {"accepted_records", records_.size()}, {"dropped_records", rejection_records_.size()}}},
+      {"maximum_accepted_decision_age_sim_sec", max_decision_age_ns_ * 1e-9},
       {"arrival_age_sim_sec", ages}, {"depth_delta_sec", statistics(depth_deltas_)},
       {"phase_measurements", phases}, {"image_latest_yaw_difference_rad", statistics(yaw_deltas_)},
       {"hypothetical_3m_ray_displacement_m", statistics(ray_deltas_)},
@@ -493,6 +582,7 @@ public:
           {"tf_cache_sim_sec", 12}, {"rejection_records", kMaximumRejectionRecords}}},
       {"processed_records", records_}, {"a4_metrics", a4}, {"b3_metrics", b3},
       {"a4_contract_pass", a4_pass}, {"b3_motion_source_contract_pass", b3_pass}, {"pass", pass},
+      {"pass_scope", "Collector observation/source contract only; never sufficient by itself for B3 production acceptance."},
       {"interpretation",
         "This independent collector checks received data and image-time TF availability. Production-localization behavior must additionally be corroborated by search logs/tests; it cannot certify GUI rendering, truth accuracy or mission success."}};
     // A signal during the final graph/JSON work must also preserve partial
@@ -521,6 +611,7 @@ private:
     const std::string & disposition)
   {
     ++drop_decisions_;
+    ++outcomes_[disposition];
     if (rejection_records_.size() >= kMaximumRejectionRecords) {
       ++rejection_record_overflow_;
       return;
@@ -688,6 +779,7 @@ private:
   void detection(vision_msgs::msg::Detection2DArray::ConstSharedPtr message)
   {
     if (!collecting_) {return;}
+    ++arrays_received_;
     const auto source = stamp_ns(message->header.stamp);
     if (source <= 0 || message->header.frame_id != kOptical) {
       ++malformed_arrays_;
@@ -708,10 +800,17 @@ private:
         "warmup_source_before_cutoff", "warmup_excluded");
       return;
     }
+    bool boxes_valid = true;
     for (const auto & box : message->detections) {
-      if (stamp_ns(box.header.stamp) != source || box.header.frame_id != message->header.frame_id) {
+      if (!same_source_header(message->header, box.header)) {
         ++box_header_mismatches_;
+        boxes_valid = false;
       }
+    }
+    if (!boxes_valid) {
+      ++rejections_["box_source_header_mismatch"];
+      record_drop({message, now().nanoseconds(), Steady::now(), ""},
+        "box_source_header_mismatch", "rejected"); return;
     }
     if (pending_.size() >= 128) {
       ++rejections_["pending_capacity"];
@@ -719,6 +818,7 @@ private:
       pending_.pop_front();
     }
     pending_.push_back({message, now().nanoseconds(), Steady::now(), "not_resolved"});
+    high_pending_ = std::max(high_pending_, pending_.size());
   }
 
   bool resolve(Pending & input)
@@ -726,22 +826,29 @@ private:
     const auto & message = *input.message;
     const auto source = stamp_ns(message.header.stamp);
     const double age = (input.arrival_ns - source) * 1e-9;
-    if (age < -0.1 || age > 5) {input.reason = "stale_or_future_array"; return false;}
+    SourceEvidence evidence; evidence.source = source; evidence.arrival = input.arrival_ns;
+    evidence.decision = now().nanoseconds();
+    if (age < -0.1 || age > 5 || evidence.decision < source ||
+      evidence.decision - source > kMaximumAgeNs)
+    {input.reason = "stale_or_future_array"; return false;}
     const auto rgb = std::find_if(rgb_headers_.begin(), rgb_headers_.end(),
         [source](const auto & h) {
           return h.stamp == source && h.frame == kOptical;
       });
-    if (rgb == rgb_headers_.end()) {input.reason = "rgb_header_missing"; return false;}
+    evidence.rgb = rgb != rgb_headers_.end();
+    if (!evidence.rgb) {input.reason = source_problem(evidence); return false;}
     int64_t depth_delta = std::numeric_limits<int64_t>::max();
     for (const auto & depth : depth_headers_) {
       if (depth.frame == kOptical && std::abs(depth.stamp - source) < std::abs(depth_delta)) {
         depth_delta = depth.stamp - source;
       }
     }
-    if (std::abs(depth_delta) > kDepthToleranceNs) {
-      input.reason = "depth_match_missing"; return false;
+    evidence.depth_delta = depth_delta;
+    if (depth_delta < -kDepthToleranceNs || depth_delta > kDepthToleranceNs) {
+      input.reason = source_problem(evidence); return false;
     }
-    if (!calibration_valid_) {input.reason = "calibration_missing_or_invalid"; return false;}
+    evidence.calibration = calibration_valid_;
+    if (!evidence.calibration) {input.reason = source_problem(evidence); return false;}
     const nav_msgs::msg::Odometry * nearest = nullptr;
     int64_t odom_delta = std::numeric_limits<int64_t>::max();
     for (const auto & odom : odometry_) {
@@ -749,16 +856,34 @@ private:
       if (delta < odom_delta) {nearest = &odom; odom_delta = delta;}
     }
     if (!nearest || odom_delta > 150000000LL) {
-      input.reason = "image_time_odometry_missing"; return false;
+      input.reason = source_problem(evidence); return false;
     }
+    evidence.odometry = true;
     try {
       const auto at_image = buffer_.lookupTransform("map", kOptical, rclcpp::Time(source));
       const auto base = buffer_.lookupTransform("map", "base_link", rclcpp::Time(source));
-      if (!finite_transform(at_image) || !finite_transform(base)) {
-        input.reason = "nonfinite_image_time_tf"; return false;
+      evidence.historical_tf = true;
+      evidence.finite_tf = finite_transform(at_image) && finite_transform(base);
+      if (!evidence.finite_tf) {
+        input.reason = source_problem(evidence); return false;
       }
+      evidence.rgb = true; evidence.depth_delta = depth_delta;
+      evidence.calibration = true; evidence.odometry = true;
+      evidence.historical_tf = true; evidence.finite_tf = true;
+      evidence.decision = now().nanoseconds();
+      input.reason = source_problem(evidence);
+      if (!input.reason.empty()) {return false;}
       const std::string phase = moving(*nearest) ? "motion" : "stationary";
       Json row = {{"source_ns", source}, {"arrival_ns", input.arrival_ns}, {"age_sim_sec", age},
+        {"decision_ns", evidence.decision},
+        {"decision_age_sim_sec", (evidence.decision - source) * 1e-9},
+        {"source_lookup_requested_ns", source},
+        {"optical_tf_returned_stamp_ns", stamp_ns(at_image.header.stamp)},
+        {"base_tf_returned_stamp_ns", stamp_ns(base.header.stamp)},
+        {"latest_transform_used_for_acceptance", false},
+        {"array_frame", message.header.frame_id},
+        {"matched_rgb_source_ns", rgb->stamp}, {"matched_rgb_frame", rgb->frame},
+        {"box_source_headers_verified", true},
         {"boxes", message.detections.size()}, {"phase", phase},
         {"depth_delta_sec", depth_delta * 1e-9},
         {"base_xy_yaw_at_image", {base.transform.translation.x, base.transform.translation.y,
@@ -795,16 +920,29 @@ private:
           }
         }
       } catch (const tf2::TransformException &) {row["latest_diagnostic_available"] = false;}
+      // Diagnostics above must not allow an input to cross its acceptance age
+      // or retry deadline unnoticed. Record the actual final decision time.
+      evidence.decision = now().nanoseconds();
+      input.reason = source_problem(evidence);
+      if (!input.reason.empty()) {return false;}
+      if (retry_expired(elapsed(input.arrival_wall))) {
+        input.reason = "retry_wall_limit"; return false;
+      }
+      row["decision_ns"] = evidence.decision;
+      row["decision_age_sim_sec"] = (evidence.decision - source) * 1e-9;
       ++timestamp_tf_; ++rgb_matches_; ++depth_matches_;
+      ++outcomes_["accepted"];
+      verified_positive_boxes_ += message.detections.size();
+      max_decision_age_ns_ = std::max(max_decision_age_ns_, evidence.decision - source);
       if (message.detections.empty()) {++empty_arrays_;}
       processed_.add(source); phase_counts_[phase].add(source);
       if (records_.size() < 20000) {
         records_.push_back(row); ages_.push_back(age); depth_deltas_.push_back(depth_delta * 1e-9);
         phase_ages_[phase].push_back(age);
-      }
+      } else {++accepted_record_overflow_;}
       return true;
     } catch (const tf2::TransformException &) {
-      input.reason = "historical_tf_unavailable"; return false;
+      input.reason = source_problem(evidence); return false;
     }
   }
 
@@ -865,6 +1003,11 @@ private:
   Json records_ = Json::array();
   Json rejection_records_ = Json::array();
   size_t drop_decisions_ = 0, rejection_record_overflow_ = 0;
+  size_t arrays_received_ = 0, accepted_record_overflow_ = 0;
+  size_t verified_positive_boxes_ = 0;
+  size_t high_rgb_ = 0, high_depth_ = 0, high_odom_ = 0, high_pending_ = 0;
+  int64_t max_decision_age_ns_ = 0;
+  std::map<std::string, size_t> outcomes_;
   tf2_ros::Buffer buffer_;
   tf2_ros::TransformListener listener_;
   rclcpp::Subscription<nav_msgs::msg::OccupancyGrid>::SharedPtr map_sub_;
@@ -875,10 +1018,68 @@ private:
   rclcpp::Subscription<vision_msgs::msg::Detection2DArray>::SharedPtr detection_sub_;
   rclcpp::Subscription<visualization_msgs::msg::MarkerArray>::SharedPtr marker_sub_;
 };
+
+int offline_checks()
+{
+  int checks = 0;
+  const auto check = [&checks](bool value) {
+      ++checks; if (!value) {throw std::runtime_error("source-safety offline check " + std::to_string(checks));}
+    };
+  SourceEvidence good; good.source = 1000000000LL; good.arrival = 5900000000LL;
+  good.decision = 6000000000LL; good.depth_delta = 0;
+  good.rgb = good.calibration = good.odometry = good.historical_tf = good.finite_tf = true;
+  check(source_problem(good).empty());
+  auto missing = good; missing.depth_delta = 99000000LL;
+  check(source_problem(missing) == "depth_match_missing");
+  missing.depth_delta = -102000000LL; check(source_problem(missing) == "depth_match_missing");
+  missing = good; missing.historical_tf = false;
+  const bool latest_diagnostic_available = true;
+  check(latest_diagnostic_available && source_problem(missing) == "historical_tf_unavailable");
+  missing = good; missing.finite_tf = false; check(source_problem(missing) == "nonfinite_image_time_tf");
+  missing = good; missing.rgb = false; check(source_problem(missing) == "rgb_header_missing");
+  missing = good; missing.headers = false; check(source_problem(missing) == "source_header_mismatch");
+  for (int64_t delta : {-20000000LL, 20000000LL}) {
+    auto edge = good; edge.depth_delta = delta; check(source_problem(edge).empty());
+    edge.depth_delta += delta > 0 ? 1 : -1;
+    check(source_problem(edge) == "depth_match_missing");
+  }
+  auto expired = good; ++expired.decision;
+  check(source_problem(expired) == "stale_or_future_array");
+  expired = good; expired.arrival = good.source + 5000000001LL;
+  check(source_problem(expired) == "stale_or_future_array");
+  auto future = good; future.decision = good.source - 1;
+  check(source_problem(future) == "stale_or_future_array");
+  std_msgs::msg::Header array, box; array.stamp.sec = 1; array.frame_id = kOptical; box = array;
+  check(same_source_header(array, box)); ++box.stamp.nanosec; check(!same_source_header(array, box));
+  box = array; box.frame_id = "wrong"; check(!same_source_header(array, box));
+  check(complete_accounting(3, 2, 1, 0, 2, 1, 0));
+  check(!complete_accounting(3, 2, 0, 0, 2, 0, 0));
+  check(!complete_accounting(3, 2, 1, 1, 2, 1, 0));
+  check(!complete_accounting(3, 2, 1, 0, 1, 1, 1));
+  check(!complete_accounting(3, 2, 1, 0, 2, 0, 1));
+  check(history_bounds(1600, 1600, 1600, 128, 20000, 20000));
+  check(!history_bounds(1601, 1600, 1600, 128, 20000, 20000));
+  check(!history_bounds(1600, 1600, 1600, 129, 20000, 20000));
+  // A safe rejected third source does not invalidate two correct accepted sources.
+  check(source_contract(true, 2, true, complete_accounting(3, 2, 1, 0, 2, 1, 0), true, true));
+  check(!source_contract(false, 2, true, true, true, true));
+  check(!source_contract(true, 0, true, true, true, true));
+  check(!source_contract(true, 2, true, false, true, true));
+  check(!source_contract(true, 2, true, true, true, false));
+  check(!retry_expired(2.0)); check(retry_expired(2.000000001));
+  check(retry_expired(std::numeric_limits<double>::quiet_NaN()));
+  std::cout << Json({{"checks", checks}, {"passed", true}, {"ROS_initialized", false},
+      {"source_safety_protocol_version", 2}, {"live_capture_tested", false}}).dump() << '\n';
+  return 0;
+}
 }  // namespace
 
 int main(int argc, char ** argv)
 {
+  if (argc == 2 && std::string(argv[1]) == "--self-test") {
+    try {return offline_checks();}
+    catch (const std::exception & error) {std::cerr << error.what() << '\n'; return 2;}
+  }
   // The default handler shuts down the context before finish() can inspect the
   // graph. Keep it alive until interrupted measurements have been written.
   rclcpp::init(argc, argv, rclcpp::InitOptions(), rclcpp::SignalHandlerOptions::None);

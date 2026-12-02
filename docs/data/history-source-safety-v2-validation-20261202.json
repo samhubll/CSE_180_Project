@@ -1,0 +1,420 @@
+{
+  "schema_version": 1,
+  "kind": "actual_live_history_source_safety_v2_observations",
+  "validation_date_utc": "2026-12-02",
+  "scope": "Independent received-source safety during turning/stationary empty-array inputs; not B3 acceptance, production no-fake-points, positive-box preservation, recognition, localization accuracy or mission success",
+  "broader_acceptance_pass_claimed": false,
+  "predeclared_protocol": {
+    "protocol": "prospective accepted-source safety v2; oldthreecohorts remainfalse",
+    "production_identity": "8d245bfe7bf56b760884ab49a72c17297bce6e738d6b03ce3166b297367ac94c",
+    "collector_source_sha256": "ff7708afb447d5d3ed5afbb2f997cf5a29fd17ce5323d203fa9521558f6b3c02",
+    "collector_binary_sha256": "4e57ffdf66c64a816b7d319d70a5c87a3d0d4829b5a6f5f61c1e37d45cdbbfb2",
+    "duration_wall_sec": 90,
+    "warmup_sim_sec": 7,
+    "require_motion": true,
+    "schedule": "currentlegitimate first transit and subsequentrealMRTP turns; no injected movement, productionSearch/Detector active",
+    "checks": "exactacceptedRGB/array/boxheaders,20msdepth,image-time finiteTF,decisionage<=5sim,retry<=2wall, completeoutcomeaccounting andboundedcontainers; availability/lossesreportedseparately",
+    "does_not_claim": "nofakeproductionpoints,positiveboxwitness,entiremissioncoverage orB3gatePASS fromcollector alone",
+    "corroboration_required": "actualsource-taggedSearchacceptance/rejection andpositive/F4checksremainseparate"
+  },
+  "collector_exit": 0,
+  "observations": {
+    "source_safety_protocol_version": 2,
+    "source_identity": "8d245bfe7bf56b760884ab49a72c17297bce6e738d6b03ce3166b297367ac94c",
+    "source_context_identity": "8d245bfe7bf56b760884ab49a72c17297bce6e738d6b03ce3166b297367ac94c",
+    "pass": true,
+    "pass_scope": "Collector observation/source contract only; never sufficient by itself for B3 production acceptance.",
+    "a4_contract_pass": true,
+    "b3_motion_source_contract_pass": true,
+    "b3_acceptance_gate_pass_claimed": false,
+    "collector_publishes_no_points": true,
+    "production_no_fake_points_verified": false,
+    "requires_production_corrob": true,
+    "positive_box_header_witness_observed": false,
+    "positive_boxes_with_verified_headers": 0,
+    "planned_collection_wall_sec": 90.0,
+    "collection_wall_sec": 90.005820419,
+    "wall_duration_sec": 91.005891007,
+    "warmup_sim_sec": 7.0,
+    "first_clock_ns": 3080832000000,
+    "last_clock_ns": 3143382000000,
+    "collection_completed": true,
+    "interrupted": false,
+    "clock_rewinds": 0,
+    "arrays_received_during_collection": 124,
+    "outcome_counts": {
+      "accepted": 110,
+      "warmup_excluded": 14
+    },
+    "complete_outcome_accounting": true,
+    "availability": {
+      "accepted": 110,
+      "accepted_fraction_all_received": 0.8870967741935484,
+      "dropped": 14,
+      "note": "Availability only, not a reliability or safety acceptance threshold; warmup and rejected sources remain counted."
+    },
+    "all_inputs_available": false,
+    "post_warmup_history_available": true,
+    "rejections": {
+    },
+    "warmup_sources_before_history": 14,
+    "rejection_record_overflow": 0,
+    "accepted_record_overflow": 0,
+    "accepted_records_complete": true,
+    "rejection_records_complete": true,
+    "pending_at_finish": 0,
+    "pending_finalized_as_rejections": 0,
+    "high_water": {
+      "accepted_records": 110,
+      "depth_headers": 121,
+      "dropped_records": 14,
+      "odometry": 334,
+      "pending": 1,
+      "rgb_headers": 121
+    },
+    "arrival_age_sim_sec": {
+      "count": 110,
+      "maximum": 0.36900000000000005,
+      "median": 0.29700000000000004,
+      "minimum": 0.189,
+      "p95": 0.35400000000000004
+    },
+    "maximum_accepted_decision_age_sim_sec": 0.36900000000000005,
+    "depth_delta_sec": {
+      "count": 110,
+      "maximum": 0.0,
+      "median": 0.0,
+      "minimum": 0.0,
+      "p95": 0.0
+    },
+    "phase_measurements": {
+      "motion": {
+        "arrival_age_sim_sec": {
+          "count": 32,
+          "maximum": 0.35400000000000004,
+          "median": 0.306,
+          "minimum": 0.24000000000000002,
+          "p95": 0.336
+        },
+        "exposure_sim_sec": 20.358000000000498,
+        "exposure_wall_sec": 28.962858657999938,
+        "processed": {
+          "count": 32,
+          "first_source_ns": 3090900000000,
+          "last_source_ns": 3137901000000,
+          "source_span_sim_hz": 0.6595604348843641,
+          "wall_hz": 0.35162558869445737
+        },
+        "processed_per_exposure_sim_sec": 1.5718636408291196,
+        "processed_per_exposure_wall_sec": 1.1048633140072022
+      },
+      "stationary": {
+        "arrival_age_sim_sec": {
+          "count": 78,
+          "maximum": 0.36900000000000005,
+          "median": 0.29700000000000004,
+          "minimum": 0.189,
+          "p95": 0.35400000000000004
+        },
+        "exposure_sim_sec": 41.475000000001295,
+        "exposure_wall_sec": 59.80823373400008,
+        "processed": {
+          "count": 78,
+          "first_source_ns": 3087900000000,
+          "last_source_ns": 3142401000000,
+          "source_span_sim_hz": 1.4128181134291113,
+          "wall_hz": 0.8570873724427398
+        },
+        "processed_per_exposure_sim_sec": 1.8806509945749865,
+        "processed_per_exposure_wall_sec": 1.304168257951048
+      }
+    },
+    "b3_metrics": {
+      "bounded_history": true,
+      "image_time_tf": true,
+      "max_latency_sim_sec": 0.36900000000000005,
+      "perception_during_motion": true,
+      "preserved_headers": true,
+      "processed_images": 110,
+      "processing_rate_sim_hz": 1.9999633034256252
+    },
+    "node_parameters": {
+      "/navigator": {
+        "request_sent": true,
+        "values": {
+          "use_sim_time": true
+        }
+      },
+      "/person_detector": {
+        "request_sent": true,
+        "values": {
+          "confidence_threshold": 0.5,
+          "cpu_threads": 1,
+          "inference_size": 640,
+          "max_rate_hz": 2.0,
+          "use_sim_time": true
+        }
+      },
+      "/search": {
+        "request_sent": true,
+        "values": {
+          "depth_tolerance_sec": 0.02,
+          "max_detection_age_sec": 5.0,
+          "min_confidence": 0.5,
+          "use_sim_time": true
+        }
+      }
+    },
+    "thresholds_consistent": true,
+    "streams": {
+      "depth": {
+        "count": 611,
+        "first_source_ns": 3082302000000,
+        "last_source_ns": 3143301000000,
+        "source_span_sim_hz": 10.000163937113722,
+        "wall_hz": 6.713851084134795
+      },
+      "odometry": {
+        "count": 1733,
+        "first_source_ns": 3080829000000,
+        "last_source_ns": 3143361000000,
+        "source_span_sim_hz": 27.69781871681699,
+        "wall_hz": 19.04272328773421
+      },
+      "processed": {
+        "count": 110,
+        "first_source_ns": 3087900000000,
+        "last_source_ns": 3142401000000,
+        "source_span_sim_hz": 1.9999633034256252,
+        "wall_hz": 1.2087129611371972
+      },
+      "rgb": {
+        "count": 632,
+        "first_source_ns": 3080001000000,
+        "last_source_ns": 3143301000000,
+        "source_span_sim_hz": 9.968404423380727,
+        "wall_hz": 6.944605376715533
+      }
+    },
+    "invalid_inputs": {
+      "calibration": 0,
+      "depth": 0,
+      "odometry": 0,
+      "rgb": 0
+    },
+    "box_header_mismatches": 0,
+    "malformed_arrays": 0,
+    "invalid_markers": 0,
+    "limits": {
+      "array_retry_wall_sec": 2,
+      "final_drain_wall_sec": 1,
+      "header_history_sim_sec": 12,
+      "header_samples_per_stream": 1600,
+      "marker_ids": 1024,
+      "odometry_samples": 1600,
+      "pending_arrays": 128,
+      "recorded_array_samples": 20000,
+      "rejection_records": 20000,
+      "tf_cache_sim_sec": 12
+    },
+    "image_latest_yaw_difference_rad": {
+      "count": 110,
+      "maximum": 0.18836548551437726,
+      "median": 0.0,
+      "minimum": 0.0,
+      "p95": 0.15832699985717733
+    }
+  },
+  "independent_offline_integrity_checks": {
+    "accepted_rows_checked": 110,
+    "warmup_rows_checked": 14,
+    "exact_stored_RGB_array_requested_and_returned_TF_stamps": true,
+    "finite_source_time_poses_and_unit_quaternions": true,
+    "distinct_increasing_accepted_sources": true,
+    "latest_transform_used_for_acceptance": false,
+    "all_accepted_arrays_empty": true,
+    "all_depth_offsets_zero": true,
+    "arrival_and_decision_age_arithmetic_verified": true,
+    "source_interval_sim_sec": [
+      3087.9,
+      3142.4010000000003
+    ],
+    "decision_age_minimum_sim_sec": 0.189,
+    "decision_age_maximum_sim_sec": 0.36900000000000005,
+    "turning_source_count": 32,
+    "translation_source_count": 0,
+    "maximum_absolute_angular_speed_radps": 0.5999999994371104,
+    "maximum_linear_speed_mps": 6.898185726337639e-12,
+    "raw_sensor_RGB_or_depth_bag_replayed_for_this_check": false
+  },
+  "offline_build_and_checks": {
+    "exits": {
+      "configure": 0,
+      "build": 0,
+      "self-test": 0
+    },
+    "self_test": {
+      "ROS_initialized": false,
+      "checks": 33,
+      "live_capture_tested": false,
+      "passed": true,
+      "source_safety_protocol_version": 2
+    },
+    "pre_live_manifest": {
+      "path": "/tmp/cse180-history-source-safety-v2/offline-validation.json",
+      "bytes": 3887,
+      "sha256": "6a35ec1ac03320956aab44721893af3d955c1f861e3f39478616f0bebce1c8b7"
+    },
+    "pre_live_guide_hash_note": "The pre-live manifest pins the guide version before its authorized live-result update; current guide is separately hashed below."
+  },
+  "frozen_code_artifacts": [
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/validation-tools/environment_history_probe.cpp",
+      "bytes": 56510,
+      "sha256": "ff7708afb447d5d3ed5afbb2f997cf5a29fd17ce5323d203fa9521558f6b3c02"
+    },
+    {
+      "path": "/tmp/cse180-history-source-safety-v2/build/environment_history_probe",
+      "bytes": 26785992,
+      "sha256": "4e57ffdf66c64a816b7d319d70a5c87a3d0d4829b5a6f5f61c1e37d45cdbbfb2"
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/validation-tools/archive/environment_history_probe-3429496cd612499283d5c0efb1b8720080c324866298cf7fc83973bac9b9e52c.cpp",
+      "bytes": 45319,
+      "sha256": "3429496cd612499283d5c0efb1b8720080c324866298cf7fc83973bac9b9e52c"
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/search/src/perception.cpp",
+      "bytes": 12314,
+      "sha256": "a9f1c2bc4977bdf6c95c587f7260efa0723dfe7e7d11ce43556409af3f28a28a"
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/search/include/search/perception.hpp",
+      "bytes": 3377,
+      "sha256": "7058ddb780c9cca8ba620fec2a1e5264e6c9c7ef23ff7cd7b5595013b5a5e701"
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/validation-tools/CMakeLists.txt",
+      "bytes": 8137,
+      "sha256": "7f7fcc2e1182a30e0e1a73baf53cf2345d025017963f9f8371d0f038ef780a26"
+    }
+  ],
+  "build_and_check_artifacts": [
+    {
+      "path": "/tmp/cse180-history-source-safety-v2/configure.log",
+      "bytes": 3622,
+      "sha256": "e74db5b25bc3a28f472b4ac803e79436481e84e1f9eec7086e188892ab4c64d2"
+    },
+    {
+      "path": "/tmp/cse180-history-source-safety-v2/configure.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-history-source-safety-v2/build.log",
+      "bytes": 438,
+      "sha256": "377fef69820aa2b3795c0838bd628e36bdddd564a3301345b51795f875d2765b"
+    },
+    {
+      "path": "/tmp/cse180-history-source-safety-v2/build.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-history-source-safety-v2/self-test.json",
+      "bytes": 115,
+      "sha256": "d083543eeef693596b120231c40e2d0b4bfa473462bd4f8aa1a6f4f19950aea2"
+    },
+    {
+      "path": "/tmp/cse180-history-source-safety-v2/self-test.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/cse180-history-source-safety-v2/self-test.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    }
+  ],
+  "actual_live_artifacts": [
+    {
+      "path": "/tmp/cse180-validation/20261202-position-spin-live01/source-safety-v2-01/protocol.json",
+      "bytes": 987,
+      "sha256": "7a555296ab215f9db2ac8b9efcfa0522d9774d4b04d27c64013084610a46d1bd"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-position-spin-live01/source-safety-v2-01/run.sh",
+      "bytes": 555,
+      "sha256": "471d32027f454cd148deb157a74c5d85fe65e1488ce4864c75bdd593b92cec64"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-position-spin-live01/source-safety-v2-01/collector.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-position-spin-live01/source-safety-v2-01/source-poses.json",
+      "bytes": 213890,
+      "sha256": "b8c4b336d3aed0a00e617c9313eae062a8e2ea93585540936102468080a5c315"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-position-spin-live01/source-safety-v2-01/source-poses.log",
+      "bytes": 213890,
+      "sha256": "b8c4b336d3aed0a00e617c9313eae062a8e2ea93585540936102468080a5c315"
+    }
+  ],
+  "documentation_artifacts": [
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/history-source-safety-validation.md",
+      "bytes": 5890,
+      "sha256": "7d25b2cf545408937d8fdf4cb14840899918ba5fc4ae18129a5994244badb355"
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/validation-tools/history-source-safety.md",
+      "bytes": 6793,
+      "sha256": "26e8684780d0a61eff110670a1e78ef1d8f734155541032c1bac678363d4c343"
+    }
+  ],
+  "offline_verifier": {
+    "path": "/tmp/cse180-history-source-safety-v2/verify-live-v2.rb",
+    "bytes": 10043,
+    "sha256": "9ef7efb09b1ba69197d2ba59699ec21a1c2f043544b0ca661e0c5985c287ad72"
+  },
+  "historical_failed_cohorts_preserved": [
+    {
+      "path": "/tmp/cse180-validation/20261202-local-scan-live01/source-poses.json",
+      "sha256": "5dbef39e8244f0cb2f8e476ae30e0c42ce8fb2dccbf39474eb73beff9a89f166",
+      "pass": false,
+      "b3_motion_source_contract_pass": false,
+      "hash_unchanged": true
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-local-scan-live01/source-followup/source-poses.json",
+      "sha256": "6a40be105f72ff1dd4b978cb915f5557237932269d58de21902297232dc67ccd",
+      "pass": false,
+      "b3_motion_source_contract_pass": false,
+      "hash_unchanged": true
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-local-scan-live01/source-followup02/source-poses.json",
+      "sha256": "487d60a9d2cc5d8c526d58fd0fb2207e5f793b983f288fa6c48c4c7042800cdf",
+      "pass": false,
+      "b3_motion_source_contract_pass": false,
+      "hash_unchanged": true
+    }
+  ],
+  "remaining_unverified": [
+    "translational-motion processed sources in this cohort",
+    "positive-box header witnesses",
+    "production source-tagged acceptance/rejection and no-fake-points corroboration",
+    "new-protocol live unavailable-history rejection path",
+    "B3 full acceptance gate",
+    "full mission and person scoring"
+  ],
+  "documentation_preparation": {
+    "ROS_or_Gazebo_runtime_run": false,
+    "build_run": false,
+    "production_or_collector_code_changed": false,
+    "existing_failed_cohorts_rewritten": false
+  }
+}
