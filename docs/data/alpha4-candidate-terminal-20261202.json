@@ -1,0 +1,105 @@
+{
+  "kind": "failed_one_field_alpha4_candidate",
+  "source_identity": "06284cad86348ff62c78e28615c2f5504ac0d9989ca44d680953108ff2ce9571",
+  "configuration_change": {
+    "alpha4": {
+      "before": 0.2,
+      "after": 0.001
+    }
+  },
+  "mission": {
+    "status": "failed",
+    "reason": "achieved_pose_gate_failed",
+    "views_completed": 8,
+    "views_required": 16,
+    "wall_duration": 205.75375656,
+    "stopped": true,
+    "cleanup": {
+      "cancellation_responses_received": true,
+      "nav2_parameters_restored": true,
+      "worker_reaped": true
+    },
+    "home_recorded": true,
+    "home_navigation_action_succeeded": false
+  },
+  "second_repetition": "not run: first required trial failed",
+  "final_gate": {
+    "xy_error_m": 0.03822090339443776,
+    "yaw_error_rad": 0.1891735319887591,
+    "xy_limit_m": 0.05,
+    "yaw_limit_rad": 0.17453292519943295
+  },
+  "conclusion": "not validated; restore alpha4 .2 before testing the independently observed Spin braking issue",
+  "artifacts": [
+    {
+      "path": "/tmp/cse180-validation/20261202-alpha4-candidate-01/protocol.json",
+      "bytes": 673,
+      "sha256": "796f56a2bb15a80570abcc519c702d4acbed3085b1ee027d064a452eca4ab38a"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-alpha4-candidate-01/build.log",
+      "bytes": 159,
+      "sha256": "7781b67e5b3c85279a54f78314462710a35e6457bdf662d249fa5476b5ac370a"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-alpha4-candidate-01/build.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-alpha4-candidate-01/package-tests.exit",
+      "bytes": 6,
+      "sha256": "a17138988e1387532b5cb0bd7a23f18a11d537123873e67154dada3c6359e53e"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-alpha4-candidate-01/search-tests.log",
+      "bytes": 52,
+      "sha256": "d2b83cffb183a00b07178b7c98f2b96f8407af88f0a013a4a2c175aaec53fbaa"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-alpha4-candidate-01/detector-tests.log",
+      "bytes": 50,
+      "sha256": "4ccd88de7b5eefbc8d7250d6f3e74c0956d34f9678406007c8025ea01835cbc3"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-alpha4-candidate-01/parameter-change-check.json",
+      "bytes": 118,
+      "sha256": "22b9b1a0ede0d88b5b1a215640a84bdbff1a87af65e9b9e6112196bbd1b90c24"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-alpha4-candidate-01/trial-01/mission.json",
+      "bytes": 93849,
+      "sha256": "afe2da70cabe17e3169531da7ba4ac3e629b74372f6598520acdc2af0e9a23cb"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-alpha4-candidate-01/trial-01/mission.json.events.jsonl",
+      "bytes": 73033,
+      "sha256": "5bd7f39a87ac3df05f3156f798493b34ebd6a7ca2e6ae6ace72d7c6217d126da"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-alpha4-candidate-01/trial-01/driver.exit",
+      "bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-alpha4-candidate-01/trial-01/camera/manifest.json",
+      "bytes": 3514,
+      "sha256": "ffc20c95f7c7ca17bf4c4e09e7a7ff509369e5774796457b771580849773a410"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-alpha4-candidate-01/trial-01/native-poses.meta.json",
+      "bytes": 2206,
+      "sha256": "98bfb68e8b8622af388e7fac5c7637191867a45f91585b14edd2233b72e91b12"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-alpha4-candidate-01/trial-01/source-safety-v2.json",
+      "bytes": 560736,
+      "sha256": "aa555f25de772c35e5385224de05a3f48df944344df5b053cee51ddf7af4793f"
+    },
+    {
+      "path": "/tmp/cse180-alpha4-trial01-offline/candidate-warehouse-profile.yaml",
+      "bytes": 11938,
+      "sha256": "46be00f1ece99fd8d67e9472244d6fbe399f2abfa103143371b0f214ea01f866"
+    }
+  ]
+}
