@@ -6,12 +6,12 @@ runs and use a new evidence path for each attempt.
 
 | Work | Current observed state |
 | --- | --- |
-| Build and scoped checks | Candidate6bafff53 built and passed217 Search checks and3 detector checks, zero failures/errors and one existing detector skip. It changes only AMCL's laser domain12→20m, supported by the measured map-objective comparison. Fresh live qualification is running. |
+| Build and scoped checks | Candidate6bafff53 built and passed217 Search checks and3 detector checks, zero failures/errors and one existing detector skip. It changes only AMCL's laser domain12→20m, supported by the measured map-objective comparison. Its first live qualification failed0/16 at bounded localization recovery; trial2 did not start. See [the closed failure packet](amcl-range20-short-failure-20261202.md). |
 | Perception | Source-time C++ implementation retained. This hour's side-on fixture missed; frontal fixture produced real finite localizations/stableID0 and a visible green RViz marker. Exact numerical/source-flag audit is being finalized; no full-mission claim. |
-| Transit, scan, return integration | Candidate55edf217 internally completed16/16 and map-home return in605.656wall seconds, but independent credited-image position error reached0.548607m, above the declared0.25m qualification limit. Camera capture also missed one pre-mission RGB source after its declared warmup and remains partial. The repeat correctly stopped before trial2. Earlier713 successes and northern failure remain historical. Current localization accuracy is unresolved. |
+| Transit, scan, return integration | Candidate55edf217 internally completed16/16 and map-home return in605.656wall seconds, but independent credited-image position error reached0.548607m, above the declared0.25m qualification limit. Camera capture also missed one pre-mission RGB source after its declared warmup and remains partial. The repeat correctly stopped before trial2. Earlier713 successes and northern failure remain historical. Current candidate6b then failed0/16 during bounded localization recovery: source-time bias remained about0.18m while the unchanged scan residual median stayed0.21m. Current localization reliability is unresolved. |
 | Full default search | **0 completed**; complete route/person scoring/home evidence pending. |
 | Combined unknown-person/second-home search | **0 completed**; declared five-person full run pending. |
-| Controlled fault scenarios | Historical713 **F1 passed** with8-view/home recovery; its credited-image native error reached0.284697m. That diagnostic is retained. Fault groups need current55edf217 evidence; earlier source results remain historical. |
+| Controlled fault scenarios | Historical713 **F1 passed** with8-view/home recovery; its credited-image native error reached0.284697m. That diagnostic is retained. Fault groups need current6bafff53 evidence; earlier source results remain historical. |
 | Obstacle and close-pair scenarios | Required observed checks pending. |
 | Coverage | Current74-stop geometry retains3496 nominal misses/3.1464m² and unresolved continuous/3D/recognition scope. The exterior-domain review accounts for10 cells conditionally; it does not change the generic denominator or establish complete coverage. Actual E7 fixture views are pending. The84-stop proposal remains unadopted. |
 | Final PDF | Required actual full-mission table and final rendered PDF pending. |
@@ -32,8 +32,8 @@ The controlled faults and full-route results may reveal further work. The two
 full routes dominate: each has 592 required views and at least 1480 simulated
 seconds of settling/dwell, before travel, turns and retries. Estimated full-run
 time is a planning allowance, not a measured mission result. Update the estimate
-after the first actual full route. Two short runs now take approximately8 minutes
-each, including transit and home return. Extrapolation to74 stops is uncertain:
+after the first actual full route. The historical713 short runs took approximately8 minutes
+each, including transit and home return; later candidates failed qualification. Extrapolation to74 stops is uncertain:
 allow several hours per full mission, followed by scoring and a fresh extracted
 workspace build. Fault and E7 checks come first and can reveal required fixes.
 
@@ -48,3 +48,10 @@ To reduce repeated long runs, the already-declared combined scenario shares
 one full mission across added-person and second-home checks. Independent
 preparation runs in parallel; robot motion has one owner. Completed units are
 committed and pushed to `origin/main`.
+
+The next live step is a bounded standalone two-Spin diagnostic on the stopped
+range20 world, recording actual particle clouds, scans and odometry. It tests
+whether rotational observations can improve the observed posterior; it is
+not a mission, view-credit or recovery PASS. Its first harness attempt failed
+before motion because an embedded Ruby sleep literal was invalid; that empty
+prearm attempt is preserved and the corrected harness uses a new output path.
