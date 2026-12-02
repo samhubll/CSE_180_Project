@@ -231,6 +231,49 @@
       "id": "observed-demo",
       "kind": "required_observation",
       "status": "pending"
+    },
+    {
+      "id": "close-pair-frontal-separated-v2",
+      "kind": "diagnostic",
+      "status": "locked_pending_run",
+      "declared_before_live_pair_test_utc": "2026-12-02T19:54:36Z",
+      "description": "Prospectively declared physically separated frontal close-pair limitation diagnostic, before any live pair trial. Two original male source bodies at0.55m root spacing are nonpenetrating; source-body separation and actual recognition/localization/merging are separate checks. This diagnostic cannot replace any required added-person success scenario.",
+      "truth": [
+        {
+          "id": "close-v2-a",
+          "model": "e7_close_pair_v2_a_20261202",
+          "x": -5.0,
+          "y": -9.0,
+          "z": 0.0,
+          "yaw": -1.5707963267948966
+        },
+        {
+          "id": "close-v2-b",
+          "model": "e7_close_pair_v2_b_20261202",
+          "x": -4.45,
+          "y": -9.0,
+          "z": 0.0,
+          "yaw": -1.5707963267948966
+        }
+      ],
+      "replaces_diagnostic_scenario_id": "close-pair",
+      "original_definition_retained_UNRUN": true,
+      "original_source_pair_positive_interpenetration_proved": true,
+      "geometry_evidence": "docs/data/close-pair-v2-pretest-geometry-20261202.json",
+      "source_template_model_sdf": "/root/.gz/fuel/fuel.gazebosim.org/openrobotics/models/malevisitoronphone/2/model.sdf",
+      "source_template_model_sdf_sha256": "c2da242d84552b6383e084a4022bfe14ba9561fbf3f80f789249ecf3a8329447",
+      "source_collision_obj_sha256": "feded16115d772d51b75be16941e5ee376cd92bf1aee6b84f4d21fac4dc47878",
+      "root_separation_m": 0.55,
+      "mutual_collision_separation_lower_bound_m": 0.048778999999999684,
+      "required_merge_radius_m_unchanged": 0.6,
+      "actual_two_NN_boxes_and_valid_ROI_map_points_within_merge_radius_required_to_attribute_merge": true,
+      "single_NN_box_or_occlusion_is_not_observed_merge": true,
+      "one_to_one_scoring_and_misses_extras_required": true,
+      "production_person_truth_input_forbidden": true,
+      "live_fixture_or_detection_or_merge_result_claimed": false,
+      "inherits": "default-world",
+      "all_other_owned_fixture_people_must_be_removed_before_test": true,
+      "default_misses_from_one_stop_remain_explicit_diagnostic_misses": true
     }
   ],
   "validation_protocol_version": 2,

@@ -167,7 +167,7 @@
       "group": "E",
       "required": true,
       "kind": "diagnostic",
-      "scenario_id": "close-pair",
+      "scenario_id": "close-pair-frontal-separated-v2",
       "title": "Close-pair merge diagnostic actually measured and limitations reported"
     },
     {

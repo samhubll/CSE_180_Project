@@ -1,0 +1,211 @@
+{
+  "scope": "Prospective source-body geometry and diagnostic metadata amendment before any live close-pair trial; not E6 execution or acceptance",
+  "declared_before_live_pair_test_utc": "2026-12-02T19:54:36Z",
+  "new_scenario_id": "close-pair-frontal-separated-v2",
+  "old_scenario_preserved_UNRUN": {
+    "id": "close-pair",
+    "kind": "diagnostic",
+    "status": "locked_pending_run",
+    "description": "Two added people separated by 0.4 m in an open aisle. Report recognition, distinct tracks and one-to-one errors. The mandated 0.6 m merge rule may merge them; this diagnostic cannot replace a required added-person success scenario.",
+    "truth": [
+      {
+        "id": "close-a",
+        "model": "Validation close A",
+        "x": -5.0,
+        "y": -9.0,
+        "z": 0.0,
+        "yaw": 0.0
+      },
+      {
+        "id": "close-b",
+        "model": "Validation close B",
+        "x": -5.0,
+        "y": -8.6,
+        "z": 0.0,
+        "yaw": 0.0
+      }
+    ]
+  },
+  "old_source_pair_SAT": {
+    "body_projection": [
+      8.797784,
+      9.299005
+    ],
+    "fixed_projection": [
+      8.397784,
+      8.899004999999999
+    ],
+    "maximum_separating_projection_gap_m": -0.1012209999999989,
+    "separating_axis": [
+      0.0,
+      -1.0,
+      0.0
+    ],
+    "strictly_disjoint": false
+  },
+  "old_source_pair_positive_interior_witness": {
+    "all_twelve_unit_halfspace_margins_m": [
+      0.44900499999999965,
+      0.19153160474814435,
+      0.052215999999999596,
+      0.17163682637420852,
+      0.9,
+      0.8423188569387381,
+      0.0490049999999993,
+      0.19153160474814435,
+      0.45221599999999995,
+      0.17163682637420852,
+      0.9,
+      0.8423188569387381
+    ],
+    "minimum_margin_m": 0.0490049999999993,
+    "point_world": [
+      -4.9,
+      -8.85,
+      0.9
+    ],
+    "strictly_inside_both_exact_convex_source_bodies": true
+  },
+  "new_pair_root_separation_m": 0.55,
+  "new_pair_mutual_source_body_separation": {
+    "body_projection": [
+      4.797784000000001,
+      5.299005000000001
+    ],
+    "fixed_projection": [
+      4.247784000000001,
+      4.749005000000001
+    ],
+    "maximum_separating_projection_gap_m": 0.048778999999999684,
+    "separating_axis": [
+      -1.0,
+      -6.123233995736766e-17,
+      0.0
+    ],
+    "strictly_disjoint": true
+  },
+  "new_exact_source_body_fixed_scene_checks": [
+    {
+      "all_primitive_separation_certified": true,
+      "inside_closed_mesh_rayA": false,
+      "inside_closed_mesh_rayB": false,
+      "mesh_broadphase_triangles": 0,
+      "nearest_box_name": "shelf_big_2/shelf_big_chassi_collision",
+      "nearest_box_projection_gap_m": 1.7477840000000002,
+      "no_penetration_against_frozen_geometry": true,
+      "root": [
+        -5.0,
+        -9.0,
+        0.0
+      ],
+      "scenario": "close-v2-a",
+      "yaw_rad": -1.5707963267948966
+    },
+    {
+      "all_primitive_separation_certified": true,
+      "inside_closed_mesh_rayA": false,
+      "inside_closed_mesh_rayB": false,
+      "mesh_broadphase_triangles": 0,
+      "nearest_box_name": "shelf_big_2/shelf_big_chassi_collision",
+      "nearest_box_projection_gap_m": 1.1977840000000004,
+      "no_penetration_against_frozen_geometry": true,
+      "root": [
+        -4.45,
+        -9.0,
+        0.0
+      ],
+      "scenario": "close-v2-b",
+      "yaw_rad": -1.5707963267948966
+    },
+    {
+      "all_primitive_separation_certified": true,
+      "inside_closed_mesh_rayA": false,
+      "inside_closed_mesh_rayB": false,
+      "mesh_broadphase_triangles": 0,
+      "nearest_box_name": "shelf_big_1/shelf_big_chassi_collision",
+      "nearest_box_projection_gap_m": 2.45,
+      "no_penetration_against_frozen_geometry": true,
+      "root": [
+        2.3,
+        -15.8,
+        0.5
+      ],
+      "scenario": "temporary-obstacle",
+      "yaw_rad": 0.0
+    }
+  ],
+  "body_shape_scope": "Exact closed convex8vertex/6quad male source collision OBJ, original SDF transforms; not a universal human or visual-silhouette guarantee",
+  "offline_geometry_checks_passed": 10,
+  "no_live_ROS_Gazebo_calls_or_fixture_creation": true,
+  "main_required_added_person_scenarios_unchanged": true,
+  "acceptance_metadata_only_E6_scenario_id_changed": true,
+  "required_merge_distance_m_unchanged": 0.6,
+  "actual_two_NN_boxes_and_valid_ROI_points_within_0_6_required_for_observed_merge": true,
+  "actual_recognition_localization_merge_and_one_to_one_scoring_UNRUN": true,
+  "full_capture_catalog_sha256_now_requires_new_freeze_copy": "7ca0a8a1a20f68889e0c1b23a2bf92f873249ed04456e0d3666a813f35f56a76",
+  "input_artifacts": [
+    {
+      "path": "/tmp/cse180-e5-e6-prep-20261202/source-body-check.cpp",
+      "bytes": 9265,
+      "sha256": "ac9cc66b03641626bdce5acb8752b7596794272e414db5597f10cc4823f276e8"
+    },
+    {
+      "path": "/tmp/cse180-e5-e6-prep-20261202/geometry-final/result.json",
+      "bytes": 70548,
+      "sha256": "1ccf86bbcab92031a3e0b2cee7d62b017ae1d8c0c22aee4c5fa6add97d0a68fd"
+    },
+    {
+      "path": "/tmp/cse180-e5-e6-prep-20261202/self-test.json",
+      "bytes": 63,
+      "sha256": "24dece1a453ea954faf7c6e7d5807830c11f0eb8ee4f1d2b774e980bbdcdc308"
+    },
+    {
+      "path": "/tmp/cse180-boundary-packaged/source-world-scene.json",
+      "bytes": 27126,
+      "sha256": "91bd5cc669b9798f1cc0f2c49d812bb6cccd18b839ab9de65bbc1a3c26eb9f96"
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/coverage-tools/body-occupancy.cpp",
+      "bytes": 17291,
+      "sha256": "34aaac747510d680597466998003ad6a30e2c2cefa625c7df5b1e589cae29480"
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/coverage-boundary-tools/geometry.hpp",
+      "bytes": 10816,
+      "sha256": "802ff54ed8366b6bfb35871c1bcbe14bc316ef4f1b8eca8b37bb3bdc023a43ac"
+    },
+    {
+      "path": "/root/.gz/fuel/fuel.gazebosim.org/openrobotics/models/malevisitoronphone/2/model.sdf",
+      "bytes": 858,
+      "sha256": "c2da242d84552b6383e084a4022bfe14ba9561fbf3f80f789249ecf3a8329447"
+    },
+    {
+      "path": "/root/.gz/fuel/fuel.gazebosim.org/openrobotics/models/malevisitoronphone/2/meshes/MaleVisitorStatic_Col.obj",
+      "bytes": 982,
+      "sha256": "feded16115d772d51b75be16941e5ee376cd92bf1aee6b84f4d21fac4dc47878"
+    }
+  ],
+  "new_scenario_inherits_default_world_for_all_four_present_people": true,
+  "all_other_owned_fixture_people_must_be_removed_before_test": true,
+  "default_misses_remain_explicit_diagnostic_misses": true,
+  "preparation_checks_passed": 25,
+  "synthetic_fixture_planner_checks_passed": 13,
+  "helper_preparation_parent_source_identity": "7132444e9f3256c3976f0610ae8d735dba16d157ffecf75ad1bda66f0b705f9d",
+  "subsequent_root_candidate_edit_requires_runtime_wrapper_rebase": true,
+  "runtime_wrappers_ready_for_new_candidate": false,
+  "all_manual_root_flags_false": true,
+  "helper_manifest": {
+    "path": "/tmp/cse180-e5-e6-prep-20261202/manifest.json",
+    "sha256": "1ee5571486b390a10333f1fb7d76f3dba4debd3e512fb4fb1cf038c68931ef08"
+  },
+  "durable_helper_archive": {
+    "archive_path": "/MRTP/CSE180/src/CSE_180_Project/setup-logs/resumed-20261202/cse180-e5-e6-pretest-helpers-20261202.tgz",
+    "bytes": 233056,
+    "sha256": "aa8f43b6441c08db9533bbfa17c7414c46274b68411939a20759246e2d700280",
+    "regular_members": 46,
+    "all_payload_hashes_verified": true,
+    "no_symlinks_absolute_or_parent_paths": true,
+    "live_runtime_and_ownership_ledgers_excluded": true
+  },
+  "this_preparation_changed_only_docs_and_tmp_not_production_source": true
+}
