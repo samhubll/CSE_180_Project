@@ -1,0 +1,1501 @@
+{
+  "schema_version": 1,
+  "date_utc": "2026-12-02",
+  "scope": "Actual closed source55 stationary sensor/map finite-grid observability diagnostic, with held-out native scoring only after candidates/outputs sealed",
+  "source_identity": "55edf2177e9f10bccf0ea700bde423ba3507473a791e6a9cb1cea7f0bbac8501",
+  "live_R20_or_particle_filter_replay_performed": false,
+  "production_pose_or_parameter_changed_by_analysis": false,
+  "acceptance_PASS_claimed": false,
+  "full_mission_or_reliability_claimed": false,
+  "protocol": {
+    "scope": "Prospective finite objective diagnostic, not PF/posterior/localization or acceptance proof",
+    "source_identity": "55edf2177e9f10bccf0ea700bde423ba3507473a791e6a9cb1cea7f0bbac8501",
+    "selection": "Five temporal quantiles of exact AMCL-source timestamps with both real source-odom brackets within50ms and XYspeed<=.01/yawrate<=.02; no native pose, error or score used for selection.",
+    "eligible_stationary_AMCL_sources": 17,
+    "selected": [
+      {
+        "source_ns": 177801000000,
+        "mean_xy_yaw": [
+          0.6291164101993153,
+          -16.056566278388047,
+          1.5851905671308548
+        ],
+        "AMCL_covariance": [
+          0.00017932752943800034,
+          -1.2560173313858058e-05,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -1.2560173313858058e-05,
+          0.00026817996831596247,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0015740700846715394
+        ],
+        "source_state": "turning",
+        "odom_source_bracket_ns": [
+          177768000000,
+          177804000000
+        ],
+        "actual_bracket_twists": [
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      {
+        "source_ns": 243000000000,
+        "mean_xy_yaw": [
+          0.6407987247984246,
+          -16.059000704159907,
+          -1.4994902783121171
+        ],
+        "AMCL_covariance": [
+          0.00018861982206541672,
+          0.00010894189358268136,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.00010894189358268136,
+          0.0003036576094928023,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.00159491011579283
+        ],
+        "source_state": "collecting_views",
+        "odom_source_bracket_ns": [
+          242964000000,
+          243000000000
+        ],
+        "actual_bracket_twists": [
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      {
+        "source_ns": 403902000000,
+        "mean_xy_yaw": [
+          3.8826127328786417,
+          -15.671069872674416,
+          0.8207708784713441
+        ],
+        "AMCL_covariance": [
+          0.0002382553765265527,
+          0.00020121939066086725,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.00020121939066086725,
+          0.0028179950106164142,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.001538732133181401
+        ],
+        "source_state": "turning",
+        "odom_source_bracket_ns": [
+          403884000000,
+          403920000000
+        ],
+        "actual_bracket_twists": [
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      {
+        "source_ns": 476502000000,
+        "mean_xy_yaw": [
+          3.8448876156683993,
+          -15.663589504960264,
+          1.5985024320380699
+        ],
+        "AMCL_covariance": [
+          0.00040851635262662,
+          0.0004144867790429885,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0004144867790429885,
+          0.0023609110580764536,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0015782089129195063
+        ],
+        "source_state": "settling",
+        "odom_source_bracket_ns": [
+          476496000000,
+          476532000000
+        ],
+        "actual_bracket_twists": [
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      {
+        "source_ns": 626502000000,
+        "mean_xy_yaw": [
+          2.1883548501159953,
+          -21.0929719414976,
+          1.7829098664553424
+        ],
+        "AMCL_covariance": [
+          0.00021041500178231587,
+          0.0002613096241077528,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0002613096241006474,
+          0.0014090003696765052,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0013929134716038766
+        ],
+        "source_state": "turning",
+        "odom_source_bracket_ns": [
+          626472000000,
+          626508000000
+        ],
+        "actual_bracket_twists": [
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        ]
+      }
+    ],
+    "grid": {
+      "xy_radius_m": 0.75,
+      "xy_step_m": 0.025,
+      "yaw_offsets_rad": [
+        -0.02,
+        -0.01,
+        0,
+        0.01,
+        0.02
+      ],
+      "Hessian_xy_step_m": 0.05
+    },
+    "current_profile": {
+      "range_m": 12,
+      "max_beams": 180,
+      "sigma_hit": 0.2,
+      "z_hit": 0.5,
+      "z_rand": 0.5,
+      "max_occ_dist": 2.0,
+      "laser_translation_xy": [
+        -0.04,
+        0.0
+      ],
+      "laser_mount_yaw": 1.5707963267948966
+    },
+    "directional_diagnostic_not_an_acceptance_criterion": {
+      "weak_if_secondary_pose_0_25m_away_at_least_0_99_peak_score": true,
+      "or_if_positive_negative_Hessian_eigenvalue_ratio_at_most": 0.1,
+      "numeric_eigenvalues_and_any_nonconcavity_retained": true
+    },
+    "prospective_R20_comparison_if_R12_weak": "Same sources/map/grid/beam sampling/model/parameters, range20 only (including its changed z_rand/range_max term); no live adoption or truth-based candidate selection.",
+    "native_truth_not_in_sensor_evaluator_input": true
+  },
+  "before_native_seal": {
+    "scope": "Exact sensor-only inputs, grid/model/selection and outputs sealed before native postscore; no truth used to choose candidates",
+    "files": {
+      "/tmp/cse180-amcl-current55-objective-20261202/selection-before-native.json": "fb2aeb3c9b9ed66c9a7594779aa806cf12e0e20fc826c64a9669aa98aff01ad7",
+      "/tmp/cse180-amcl-current55-objective-20261202/sensor-only-input.json": "e057c348f2a3e68d494aa45a13d22a35daad496e3d4705ccfa7d6b0d385ccccf",
+      "/tmp/cse180-amcl-current55-objective-20261202/objective.cpp": "f6ec67f0f922bf77cbe7e9734a9e801f4551739a4932fc3876ff87b38eb28881",
+      "/tmp/cse180-amcl-current55-objective-20261202/objective": "e9044a258dad353900b2de853bee7d7fa7fef83a8cd9025122612092f3dfb069",
+      "/tmp/cse180-amcl-current55-objective-20261202/R12-before-native.json": "a3d7e9b29d69acd9fe706bdd506ad203b13207a770c74c18ee69b751cf95f0af",
+      "/tmp/cse180-amcl-current55-objective-20261202/R20-decision-before-native.json": "e3f727053733c91d68559edab735cafe535bf448eeb2ed2d0434014c44466939",
+      "/tmp/cse180-amcl-current55-objective-20261202/R20-before-native.json": "27d63b330c70f911a81edd61548fd77a4d2d4eaf029eae5d12b859ae32e8d2a1"
+    }
+  },
+  "R20_decision_before_native": {
+    "scope": "R20 comparison decision from sensor-only R12 objective before native postscore",
+    "R12_output_sha256": "a3d7e9b29d69acd9fe706bdd506ad203b13207a770c74c18ee69b751cf95f0af",
+    "criterion_predeclared_in": "selection-before-native.json",
+    "R12_weak_sources": [
+      177801000000,
+      243000000000,
+      403902000000,
+      476502000000,
+      626502000000
+    ],
+    "compare_R20": true,
+    "native_pose_or_error_read_for_decision": false
+  },
+  "pure_Cpp_scalar_checks": {
+    "prior_reference_context": "Existing685-verified olderLF scalar/input checks; currentC++ independently reproduces5olderR12 scores/beamcounts, not685newtests",
+    "checks_passed": 5,
+    "maximum_absolute_difference": 2.842170943040401e-14,
+    "links_only_installed_map_library_and_standard_Cpp": true,
+    "ROS_initialized": false,
+    "exact_stationary_raw_scan_CDR_crosscheck": true
+  },
+  "records": [
+    {
+      "source_ns": 177801000000,
+      "source_state": "turning",
+      "used_beams_R12_R20": [
+        139,
+        146
+      ],
+      "AMCL_mean_xy_yaw": [
+        0.6291164101993153,
+        -16.056566278388047,
+        1.5851905671308548
+      ],
+      "sensor_only_best_R12": {
+        "best_pose": [
+          0.6541164101993153,
+          -16.256566278388046,
+          1.5851905671308548
+        ],
+        "best_offset": [
+          0.025,
+          -0.2,
+          0.0
+        ],
+        "best_score": 22.973837925011058,
+        "mean_score": 22.566007589295623,
+        "secondary_to_best_ratio": 0.9923429581178583,
+        "near_peak_99pct_XY_envelope": [
+          [
+            0.6541164101993153,
+            0.6791164101993153
+          ],
+          [
+            -16.456566278388046,
+            -15.306566278388047
+          ]
+        ],
+        "best_XY_curvature": {
+          "eigenvalues": [
+            0.49292643688235316,
+            36.149600069040574
+          ],
+          "matrix": [
+            [
+              36.14917804733707,
+              0.1226691161029725
+            ],
+            [
+              0.1226691161029725,
+              0.49334845858586174
+            ]
+          ],
+          "positive_curvature": true,
+          "scope": "Finite difference negative XY Hessian normalized by score; NOT Fisher information/covariance, field is quantized",
+          "step_m": 0.05,
+          "weak_direction_xy": [
+            0.0034403052654982027,
+            -0.9999940821323294
+          ],
+          "weak_to_strong_ratio": 0.01363573693598087
+        },
+        "best_on_XY_boundary": false,
+        "best_on_yaw_boundary": false
+      },
+      "sensor_only_best_R20": {
+        "best_pose": [
+          0.6541164101993153,
+          -16.306566278388047,
+          1.5851905671308548
+        ],
+        "best_offset": [
+          0.025,
+          -0.25,
+          0.0
+        ],
+        "best_score": 22.007680128921365,
+        "mean_score": 21.401931478815875,
+        "secondary_to_best_ratio": 0.9851036567052954,
+        "near_peak_99pct_XY_envelope": [
+          [
+            0.6541164101993153,
+            0.6791164101993153
+          ],
+          [
+            -16.381566278388046,
+            -16.206566278388046
+          ]
+        ],
+        "best_XY_curvature": {
+          "eigenvalues": [
+            1.9172192939774462,
+            35.899066144894114
+          ],
+          "matrix": [
+            [
+              35.89864972734087,
+              -0.11895572334665486
+            ],
+            [
+              -0.11895572334665486,
+              1.9176357115306955
+            ]
+          ],
+          "positive_curvature": true,
+          "scope": "Finite difference negative XY Hessian normalized by score; NOT Fisher information/covariance, field is quantized",
+          "step_m": 0.05,
+          "weak_direction_xy": [
+            -0.0035005882029883278,
+            -0.999993872922346
+          ],
+          "weak_to_strong_ratio": 0.05340582638666021
+        },
+        "best_on_XY_boundary": false,
+        "best_on_yaw_boundary": false
+      },
+      "near_peak99_Y_width_m_R12_R20": [
+        1.1499999999999986,
+        0.1750000000000007
+      ],
+      "held_out_native": {
+        "actual_AMCL_mean_XY_error_m": 0.26173270859293796,
+        "actual_AMCL_mean_yaw_error_rad": 0.0005293563300603488,
+        "sampled_grid_best_XY_error_m_R12_R20": [
+          0.07546956800858079,
+          0.04576618850440686
+        ],
+        "maximum_source_bracket_ns": 18000000,
+        "native_objective_scores_R12_R20": [
+          21.948252637388382,
+          21.01812500172229
+        ]
+      },
+      "additional_R20_rays_at_heldout_native": {
+        "count": 7,
+        "within_0_2m": 7,
+        "median_distance_m": 0.0,
+        "maximum_distance_m": 0.08999999612569809,
+        "map_distance_cap_m": 2,
+        "actual_ray_indices": [
+          248,
+          266,
+          268,
+          270,
+          272,
+          274,
+          276
+        ]
+      }
+    },
+    {
+      "source_ns": 243000000000,
+      "source_state": "collecting_views",
+      "used_beams_R12_R20": [
+        140,
+        155
+      ],
+      "AMCL_mean_xy_yaw": [
+        0.6407987247984246,
+        -16.059000704159907,
+        -1.4994902783121171
+      ],
+      "sensor_only_best_R12": {
+        "best_pose": [
+          0.6657987247984246,
+          -16.259000704159906,
+          -1.4994902783121171
+        ],
+        "best_offset": [
+          0.025,
+          -0.2,
+          0.0
+        ],
+        "best_score": 23.111104491538097,
+        "mean_score": 22.86884491969839,
+        "secondary_to_best_ratio": 0.9928055592028161,
+        "near_peak_99pct_XY_envelope": [
+          [
+            0.6407987247984246,
+            0.6657987247984246
+          ],
+          [
+            -16.459000704159905,
+            -15.309000704159907
+          ]
+        ],
+        "best_XY_curvature": {
+          "eigenvalues": [
+            0.25216133558481246,
+            50.446852227449966
+          ],
+          "matrix": [
+            [
+              50.44600484475754,
+              -0.2062362583443318
+            ],
+            [
+              -0.2062362583443318,
+              0.25300871827723836
+            ]
+          ],
+          "positive_curvature": true,
+          "scope": "Finite difference negative XY Hessian normalized by score; NOT Fisher information/covariance, field is quantized",
+          "step_m": 0.05,
+          "weak_direction_xy": [
+            -0.00410876121625194,
+            -0.9999915590050087
+          ],
+          "weak_to_strong_ratio": 0.004998554408268953
+        },
+        "best_on_XY_boundary": false,
+        "best_on_yaw_boundary": false
+      },
+      "sensor_only_best_R20": {
+        "best_pose": [
+          0.6657987247984246,
+          -16.309000704159907,
+          -1.4994902783121171
+        ],
+        "best_offset": [
+          0.025,
+          -0.25,
+          0.0
+        ],
+        "best_score": 22.136795476198557,
+        "mean_score": 21.77350268312057,
+        "secondary_to_best_ratio": 0.9867877960533847,
+        "near_peak_99pct_XY_envelope": [
+          [
+            0.6407987247984246,
+            0.6657987247984246
+          ],
+          [
+            -16.359000704159907,
+            -16.209000704159905
+          ]
+        ],
+        "best_XY_curvature": {
+          "eigenvalues": [
+            3.0412703384176965,
+            48.70509888530343
+          ],
+          "matrix": [
+            [
+              48.70401496120296,
+              0.2224746039219284
+            ],
+            [
+              0.2224746039219284,
+              3.0423542625181677
+            ]
+          ],
+          "positive_curvature": true,
+          "scope": "Finite difference negative XY Hessian normalized by score; NOT Fisher information/covariance, field is quantized",
+          "step_m": 0.05,
+          "weak_direction_xy": [
+            0.004872067268401139,
+            -0.9999881314098343
+          ],
+          "weak_to_strong_ratio": 0.062442545195927894
+        },
+        "best_on_XY_boundary": false,
+        "best_on_yaw_boundary": false
+      },
+      "near_peak99_Y_width_m_R12_R20": [
+        1.1499999999999986,
+        0.15000000000000213
+      ],
+      "held_out_native": {
+        "actual_AMCL_mean_XY_error_m": 0.2600767049347551,
+        "actual_AMCL_mean_yaw_error_rad": 0.000691325302935919,
+        "sampled_grid_best_XY_error_m_R12_R20": [
+          0.08085382098082913,
+          0.05671411267189452
+        ],
+        "maximum_source_bracket_ns": 18000000,
+        "native_objective_scores_R12_R20": [
+          22.1012893807919,
+          21.19385238983191
+        ]
+      },
+      "additional_R20_rays_at_heldout_native": {
+        "count": 15,
+        "within_0_2m": 7,
+        "median_distance_m": 0.75,
+        "maximum_distance_m": 2.0,
+        "map_distance_cap_m": 2,
+        "actual_ray_indices": [
+          66,
+          68,
+          70,
+          72,
+          74,
+          76,
+          78,
+          80,
+          82,
+          84,
+          86,
+          88,
+          90,
+          92,
+          94
+        ]
+      }
+    },
+    {
+      "source_ns": 403902000000,
+      "source_state": "turning",
+      "used_beams_R12_R20": [
+        142,
+        149
+      ],
+      "AMCL_mean_xy_yaw": [
+        3.8826127328786417,
+        -15.671069872674416,
+        0.8207708784713441
+      ],
+      "sensor_only_best_R12": {
+        "best_pose": [
+          3.857612732878642,
+          -16.071069872674414,
+          0.8207708784713441
+        ],
+        "best_offset": [
+          -0.025,
+          -0.4,
+          0.0
+        ],
+        "best_score": 23.4612642429155,
+        "mean_score": 22.986038697048514,
+        "secondary_to_best_ratio": 0.991228475896691,
+        "near_peak_99pct_XY_envelope": [
+          [
+            3.857612732878642,
+            3.8826127328786417
+          ],
+          [
+            -16.271069872674417,
+            -14.921069872674416
+          ]
+        ],
+        "best_XY_curvature": {
+          "eigenvalues": [
+            0.7294630397582971,
+            42.78869930787059
+          ],
+          "matrix": [
+            [
+              42.788447515762385,
+              -0.10290831049983751
+            ],
+            [
+              -0.10290831049983751,
+              0.7297148318664927
+            ]
+          ],
+          "positive_curvature": true,
+          "scope": "Finite difference negative XY Hessian normalized by score; NOT Fisher information/covariance, field is quantized",
+          "step_m": 0.05,
+          "weak_direction_xy": [
+            -0.002446754331938159,
+            -0.9999970066921395
+          ],
+          "weak_to_strong_ratio": 0.01704803024064158
+        },
+        "best_on_XY_boundary": false,
+        "best_on_yaw_boundary": false
+      },
+      "sensor_only_best_R20": {
+        "best_pose": [
+          3.857612732878642,
+          -16.121069872674415,
+          0.8207708784713441
+        ],
+        "best_offset": [
+          -0.025,
+          -0.45,
+          0.0
+        ],
+        "best_score": 22.45638098357336,
+        "mean_score": 21.643643538636116,
+        "secondary_to_best_ratio": 0.9896990827114487,
+        "near_peak_99pct_XY_envelope": [
+          [
+            3.857612732878642,
+            3.8826127328786417
+          ],
+          [
+            -16.196069872674414,
+            -15.896069872674415
+          ]
+        ],
+        "best_XY_curvature": {
+          "eigenvalues": [
+            2.041739217086967,
+            42.091330700308205
+          ],
+          "matrix": [
+            [
+              42.09073205795968,
+              -0.15483870036385294
+            ],
+            [
+              -0.15483870036385294,
+              2.0423378594354924
+            ]
+          ],
+          "positive_curvature": true,
+          "scope": "Finite difference negative XY Hessian normalized by score; NOT Fisher information/covariance, field is quantized",
+          "step_m": 0.05,
+          "weak_direction_xy": [
+            -0.003866203171373689,
+            -0.9999925262085901
+          ],
+          "weak_to_strong_ratio": 0.04850735728989477
+        },
+        "best_on_XY_boundary": false,
+        "best_on_yaw_boundary": false
+      },
+      "near_peak99_Y_width_m_R12_R20": [
+        1.3500000000000014,
+        0.29999999999999893
+      ],
+      "held_out_native": {
+        "actual_AMCL_mean_XY_error_m": 0.45339427597683946,
+        "actual_AMCL_mean_yaw_error_rad": 0.0028101746951447737,
+        "sampled_grid_best_XY_error_m_R12_R20": [
+          0.06688530051084246,
+          0.04699499193146432
+        ],
+        "maximum_source_bracket_ns": 15000000,
+        "native_objective_scores_R12_R20": [
+          22.238020494188845,
+          21.30854950047967
+        ]
+      },
+      "additional_R20_rays_at_heldout_native": {
+        "count": 7,
+        "within_0_2m": 7,
+        "median_distance_m": 0.0,
+        "maximum_distance_m": 0.029999999329447746,
+        "map_distance_cap_m": 2,
+        "actual_ray_indices": [
+          322,
+          324,
+          326,
+          328,
+          330,
+          332,
+          334
+        ]
+      }
+    },
+    {
+      "source_ns": 476502000000,
+      "source_state": "settling",
+      "used_beams_R12_R20": [
+        140,
+        149
+      ],
+      "AMCL_mean_xy_yaw": [
+        3.8448876156683993,
+        -15.663589504960264,
+        1.5985024320380699
+      ],
+      "sensor_only_best_R12": {
+        "best_pose": [
+          3.8198876156683994,
+          -16.188589504960262,
+          1.6085024320380699
+        ],
+        "best_offset": [
+          -0.025,
+          -0.525,
+          0.01
+        ],
+        "best_score": 23.167027208274746,
+        "mean_score": 21.992613109036682,
+        "secondary_to_best_ratio": 0.9946314952562044,
+        "near_peak_99pct_XY_envelope": [
+          [
+            3.8198876156683994,
+            3.8198876156683994
+          ],
+          [
+            -16.388589504960265,
+            -14.913589504960264
+          ]
+        ],
+        "best_XY_curvature": {
+          "eigenvalues": [
+            1.4154990607571776,
+            43.27052476527571
+          ],
+          "matrix": [
+            [
+              43.27049280912757,
+              -0.03657218042086169
+            ],
+            [
+              -0.03657218042086169,
+              1.4155310169053192
+            ]
+          ],
+          "positive_curvature": true,
+          "scope": "Finite difference negative XY Hessian normalized by score; NOT Fisher information/covariance, field is quantized",
+          "step_m": 0.05,
+          "weak_direction_xy": [
+            -0.0008737826286480981,
+            -0.9999996182518861
+          ],
+          "weak_to_strong_ratio": 0.03271277777276012
+        },
+        "best_on_XY_boundary": false,
+        "best_on_yaw_boundary": false
+      },
+      "sensor_only_best_R20": {
+        "best_pose": [
+          3.8198876156683994,
+          -16.163589504960264,
+          1.6085024320380699
+        ],
+        "best_offset": [
+          -0.025,
+          -0.5,
+          0.01
+        ],
+        "best_score": 22.46924553186258,
+        "mean_score": 21.1038242261619,
+        "secondary_to_best_ratio": 0.98642659917877,
+        "near_peak_99pct_XY_envelope": [
+          [
+            3.8198876156683994,
+            3.8198876156683994
+          ],
+          [
+            -16.213589504960265,
+            -16.063589504960262
+          ]
+        ],
+        "best_XY_curvature": {
+          "eigenvalues": [
+            2.565337063801959,
+            42.59328805906378
+          ],
+          "matrix": [
+            [
+              42.593171463528854,
+              -0.06831593345402193
+            ],
+            [
+              -0.06831593345402193,
+              2.5654536593368804
+            ]
+          ],
+          "positive_curvature": true,
+          "scope": "Finite difference negative XY Hessian normalized by score; NOT Fisher information/covariance, field is quantized",
+          "step_m": 0.05,
+          "weak_direction_xy": [
+            -0.001706708218950801,
+            -0.999998543572467
+          ],
+          "weak_to_strong_ratio": 0.060228669367920734
+        },
+        "best_on_XY_boundary": false,
+        "best_on_yaw_boundary": false
+      },
+      "near_peak99_Y_width_m_R12_R20": [
+        1.4750000000000014,
+        0.15000000000000213
+      ],
+      "held_out_native": {
+        "actual_AMCL_mean_XY_error_m": 0.5299576372791656,
+        "actual_AMCL_mean_yaw_error_rad": 0.005987879404170338,
+        "sampled_grid_best_XY_error_m_R12_R20": [
+          0.052014454760369644,
+          0.05742061137994707
+        ],
+        "maximum_source_bracket_ns": 18000000,
+        "native_objective_scores_R12_R20": [
+          21.941031107140837,
+          21.31901288917323
+        ]
+      },
+      "additional_R20_rays_at_heldout_native": {
+        "count": 9,
+        "within_0_2m": 9,
+        "median_distance_m": 0.0,
+        "maximum_distance_m": 0.029999999329447746,
+        "map_distance_cap_m": 2,
+        "actual_ray_indices": [
+          262,
+          276,
+          278,
+          280,
+          282,
+          284,
+          286,
+          288,
+          290
+        ]
+      }
+    },
+    {
+      "source_ns": 626502000000,
+      "source_state": "turning",
+      "used_beams_R12_R20": [
+        92,
+        110
+      ],
+      "AMCL_mean_xy_yaw": [
+        2.1883548501159953,
+        -21.0929719414976,
+        1.7829098664553424
+      ],
+      "sensor_only_best_R12": {
+        "best_pose": [
+          2.238354850115995,
+          -21.5929719414976,
+          1.8029098664553425
+        ],
+        "best_offset": [
+          0.05,
+          -0.5,
+          0.02
+        ],
+        "best_score": 15.530458574554059,
+        "mean_score": 13.111080835838226,
+        "secondary_to_best_ratio": 0.91632692259548,
+        "near_peak_99pct_XY_envelope": [
+          [
+            2.238354850115995,
+            2.238354850115995
+          ],
+          [
+            -21.667971941497598,
+            -21.542971941497598
+          ]
+        ],
+        "best_XY_curvature": {
+          "eigenvalues": [
+            4.086753202668632,
+            47.7430303143655
+          ],
+          "matrix": [
+            [
+              47.74027604208853,
+              0.34674729667096593
+            ],
+            [
+              0.34674729667096593,
+              4.089507474945596
+            ]
+          ],
+          "positive_curvature": true,
+          "scope": "Finite difference negative XY Hessian normalized by score; NOT Fisher information/covariance, field is quantized",
+          "step_m": 0.05,
+          "weak_direction_xy": [
+            0.007942918138344976,
+            -0.9999684545281653
+          ],
+          "weak_to_strong_ratio": 0.08559894870014065
+        },
+        "best_on_XY_boundary": false,
+        "best_on_yaw_boundary": true
+      },
+      "sensor_only_best_R20": {
+        "best_pose": [
+          2.238354850115995,
+          -21.5679719414976,
+          1.8029098664553425
+        ],
+        "best_offset": [
+          0.05,
+          -0.47500000000000003,
+          0.02
+        ],
+        "best_score": 16.6627358895716,
+        "mean_score": 13.181474682698939,
+        "secondary_to_best_ratio": 0.8954856557465843,
+        "near_peak_99pct_XY_envelope": [
+          [
+            2.238354850115995,
+            2.238354850115995
+          ],
+          [
+            -21.6429719414976,
+            -21.542971941497598
+          ]
+        ],
+        "best_XY_curvature": {
+          "eigenvalues": [
+            9.078137566680656,
+            52.53597200285098
+          ],
+          "matrix": [
+            [
+              52.52054614900805,
+              -0.8186184980660307
+            ],
+            [
+              -0.8186184980660307,
+              9.09356342052359
+            ]
+          ],
+          "positive_curvature": true,
+          "scope": "Finite difference negative XY Hessian normalized by score; NOT Fisher information/covariance, field is quantized",
+          "step_m": 0.05,
+          "weak_direction_xy": [
+            -0.01884041937119444,
+            -0.9998225035464633
+          ],
+          "weak_to_strong_ratio": 0.17279850777650047
+        },
+        "best_on_XY_boundary": false,
+        "best_on_yaw_boundary": true
+      },
+      "near_peak99_Y_width_m_R12_R20": [
+        0.125,
+        0.10000000000000142
+      ],
+      "held_out_native": {
+        "actual_AMCL_mean_XY_error_m": 0.5574095140315911,
+        "actual_AMCL_mean_yaw_error_rad": 0.018612118565462635,
+        "sampled_grid_best_XY_error_m_R12_R20": [
+          0.08284023787372229,
+          0.10175298144605803
+        ],
+        "maximum_source_bracket_ns": 15000000,
+        "native_objective_scores_R12_R20": [
+          14.488543195173044,
+          15.566990750335124
+        ]
+      },
+      "additional_R20_rays_at_heldout_native": {
+        "count": 18,
+        "within_0_2m": 17,
+        "median_distance_m": 0.029999999329447746,
+        "maximum_distance_m": 2.0,
+        "map_distance_cap_m": 2,
+        "actual_ray_indices": [
+          0,
+          2,
+          152,
+          154,
+          156,
+          158,
+          244,
+          246,
+          258,
+          260,
+          262,
+          264,
+          266,
+          268,
+          270,
+          354,
+          356,
+          358
+        ]
+      }
+    }
+  ],
+  "startup_and_motion_noise_review": {
+    "actual_startup": {
+      "actual_new55_home": {
+        "position_tolerance_m": 0.25,
+        "x": 2.1974338477764532,
+        "y": -21.143419485923946,
+        "yaw": 1.5796296307299011
+      },
+      "prior713_home": {
+        "position_tolerance_m": 0.25,
+        "x": 2.197433847776453,
+        "y": -21.143419485923943,
+        "yaw": 1.5796296307299011
+      },
+      "maximum_home_coordinate_difference": 3.552713678800501e-15,
+      "home_AMCL_covariance_identical": true,
+      "home_XY_covariance_matrix": [
+        [
+          0.008650341739692813,
+          0.004278186710855891
+        ],
+        [
+          0.004278186710855891,
+          0.1942804873315822
+        ]
+      ],
+      "native_at_exact_home_event": [
+        2.1200000155853433,
+        -21.299980402170757
+      ],
+      "initial_map_minus_native_xy_m": [
+        0.07743383219110989,
+        0.15656091624681068
+      ],
+      "scope": "Native scoring only; no prior/seed/pose correction selected. Identical starting filtered mean/covariance does not establish identical subsequent stochastic updates.",
+      "home_marginal_sigma_xy_m": [
+        0.09300721337451635,
+        0.4407726027461124
+      ]
+    },
+    "actual_motion_profile": {
+      "alpha1": 0.2,
+      "alpha2": 0.2,
+      "alpha3": 0.02,
+      "alpha4": 0.001,
+      "alpha5_configured_but_unused_in_DifferentialMotionModel": 0.2,
+      "resample_interval": 1,
+      "min_particles": 500,
+      "max_particles": 2000,
+      "recovery_alpha_slow": 0,
+      "recovery_alpha_fast": 0
+    },
+    "primary_variance_equations": {
+      "rot1": "alpha1*r1_noise^2+alpha2*d^2",
+      "translation": "alpha3*d^2+alpha4*r1_noise^2+alpha4*r2_noise^2",
+      "rot2": "alpha1*r2_noise^2+alpha2*d^2",
+      "noise_angle": "min(|angle_diff(r,0)|,|angle_diff(r,pi)|); rot1=0 fortranslation<.01m",
+      "application": "Zero-mean Gaussian noise subtracted peractualodomdelta atfilter updates; not applied once towholemissiondistance."
+    },
+    "illustrative_formula_values_not_measured_residuals": {
+      "for_pure_0_05m_straight_increment": {
+        "sigma_translation_m": 0.007071067811865476,
+        "sigma_each_rotation_rad": 0.0223606797749979
+      },
+      "for_pure_0_05rad_turn_increment": {
+        "sigma_translation_m": 0.00158113883008419,
+        "sigma_final_rotation_rad": 0.0223606797749979
+      }
+    },
+    "mechanisms_and_limits": [
+      "Motion alphas specify sampling variance, not a deterministic signed pose offset. Noise plus finite-particle weighting/resampling can drift/collapse along a weakly constrained direction, but no alpha cause is established by these grids.",
+      "Normal nonzero startup prior is preserved. Cached Nav2source pf_pdf_gaussian_alloc resets drand48 with incremented static seed; new55/old713 home mean/covariance are nearly identical. No seed changes/cherry-picking recommended.",
+      "With recovery alphas0 andresample_interval1, resampling copies existing poses via naive discrete draws; no Gaussian jitter or random pose injection creates missing hypotheses. No-motion forcing reweights/resamples without new odom motion support.",
+      "PureSpin and1m straight calibration do not establish all mixed-motion error/noise. If drift remains after the single justifiedrange comparison, register actualwell-constrained successive scans inSE2 versus source-time odom before changing noise; reject directional degeneracy."
+    ]
+  },
+  "interpretation": [
+    "AtR12 first4near-peak99percent Yspans1.15..1.475m whileXspans0..0.025m; a scalar lowmedian/P90 endpoint residual can coexist with veryweakY constraint.",
+    "Same-sourceR20 provides moreY curvature and narrowernear-peak regions. The comparison changes BOTH actualvalidbeam inclusion andz_rand/range_max from.5/12to.5/20; do not attributeallgainonlytonewrays.",
+    "Additional long rays are not universally valid: at243s only7of15 within.2m oftheheldout-native nearest-map-obstacle field; eight are poor, median.75m/max2mcap. At626.5s17of18arewithin.2m withone2mcapoutlier.",
+    "Sampled grid modes are generated only around AMCLmeans and are never supplied toTF, initialization, localization, navigation orproduction. HeldoutNative only scores alreadysealed results.",
+    "All10sampledR12/R20gridbest XYerrors arebelow.102m atthese5sources, buttheseare objective optima, NOTparticle-filter estimates or observedcorrectedlocalization.",
+    "The native pose itself doesnot outranktheactualmean in thefirst4R12objective scores; map/model offsets andX sensitivities remain. Do notcalltheobjectiveargmax exacttruth.",
+    "A finitegrid/Hessian ofaquantizedad-hocLFscore is notFisherinformation, a covariance bound, globalunique-mode proof, recognition reliability orwarehouse coverage. Fifthsourcehitsyawgridboundary; preserveunresolvedyawextent.",
+    "Oneprospective laser_max_range12to20 comparison is supported without otherparameterchanges. Preservealpha3.02/alpha4.001, startupprior, physicaltrackcalibration, image-timeTF/depth, retry/ACK, view/home gates; rebuildandfreshvalidatebeforeanyadoption."
+  ],
+  "artifacts": [
+    {
+      "path": "/opt/ros/jazzy/include/nav2_amcl/map/map.hpp",
+      "bytes": 4278,
+      "sha256": "4a52678c51e088b4ccccc32c1176f6698dbc584ee2e789fb227533955a375d7d"
+    },
+    {
+      "path": "/opt/ros/jazzy/lib/libmap_lib.so",
+      "bytes": 18736,
+      "sha256": "0c2debcfcbd955d993047f2bebb26edbf0cdf53d2c83769683c8c1504c28c011"
+    },
+    {
+      "path": "/tmp/cse180-amcl-current55-objective-20261202/R12-before-native.json",
+      "bytes": 72557,
+      "sha256": "a3d7e9b29d69acd9fe706bdd506ad203b13207a770c74c18ee69b751cf95f0af"
+    },
+    {
+      "path": "/tmp/cse180-amcl-current55-objective-20261202/R20-before-native.json",
+      "bytes": 72548,
+      "sha256": "27d63b330c70f911a81edd61548fd77a4d2d4eaf029eae5d12b859ae32e8d2a1"
+    },
+    {
+      "path": "/tmp/cse180-amcl-current55-objective-20261202/R20-decision-before-native.json",
+      "bytes": 441,
+      "sha256": "e3f727053733c91d68559edab735cafe535bf448eeb2ed2d0434014c44466939"
+    },
+    {
+      "path": "/tmp/cse180-amcl-current55-objective-20261202/before-native-seal.json",
+      "bytes": 1161,
+      "sha256": "4abac825c23c2882c4ae80b0c2918b6959d9c2017a7a473cbbfad9dd4a925131"
+    },
+    {
+      "path": "/tmp/cse180-amcl-current55-objective-20261202/compile.log",
+      "bytes": 3329,
+      "sha256": "d4b53edb355715c1e889ec6c7721793240c3631bf66597b25629dccc3216b177"
+    },
+    {
+      "path": "/tmp/cse180-amcl-current55-objective-20261202/decode-selected.rb",
+      "bytes": 2211,
+      "sha256": "23c595b57643cca79bfc351f739ad3663b1596abc9df200468768ee64573584a"
+    },
+    {
+      "path": "/tmp/cse180-amcl-current55-objective-20261202/held-out-native-postscore-input.json",
+      "bytes": 1888,
+      "sha256": "f66b6546489a9d1a0d6a40f69101fcb15602e148cbbb675011c8ca5507f1e078"
+    },
+    {
+      "path": "/tmp/cse180-amcl-current55-objective-20261202/map.json",
+      "bytes": 3660969,
+      "sha256": "c967331749e17cac3bd79a801e362fdde7ad129c0adb2c4fbda9cac28add8edf"
+    },
+    {
+      "path": "/tmp/cse180-amcl-current55-objective-20261202/native-postscore",
+      "bytes": 299760,
+      "sha256": "1502ea3f2d841dc5d434980d2ed9a21259c708684f564c77c7a63f97beefc84e"
+    },
+    {
+      "path": "/tmp/cse180-amcl-current55-objective-20261202/native-postscore.cpp",
+      "bytes": 3865,
+      "sha256": "e763dbbfa281847453bfc5ebb2c7914cb395fb8cc130e69ae2cfefeec1b1e5ab"
+    },
+    {
+      "path": "/tmp/cse180-amcl-current55-objective-20261202/native-postscore.json",
+      "bytes": 37794,
+      "sha256": "b2aef2b3ac66edc1b5aff3e04c482fff9d06f9c9df200a829ea418dbae20e1fe"
+    },
+    {
+      "path": "/tmp/cse180-amcl-current55-objective-20261202/objective",
+      "bytes": 268976,
+      "sha256": "e9044a258dad353900b2de853bee7d7fa7fef83a8cd9025122612092f3dfb069"
+    },
+    {
+      "path": "/tmp/cse180-amcl-current55-objective-20261202/objective.cpp",
+      "bytes": 7345,
+      "sha256": "f6ec67f0f922bf77cbe7e9734a9e801f4551739a4932fc3876ff87b38eb28881"
+    },
+    {
+      "path": "/tmp/cse180-amcl-current55-objective-20261202/postscore-compile.log",
+      "bytes": 5493,
+      "sha256": "077fadda50aa5ea4b03eada1391ca95b169d77d1ed7812171aff94bba2a8adaa"
+    },
+    {
+      "path": "/tmp/cse180-amcl-current55-objective-20261202/postscore-summary.json",
+      "bytes": 5951,
+      "sha256": "c131eef4f5020093d6b4e8971d31df0868a2511e17f9d04a4e798751bc2abd2b"
+    },
+    {
+      "path": "/tmp/cse180-amcl-current55-objective-20261202/prepare-native-postscore.py",
+      "bytes": 2149,
+      "sha256": "e2680903e30136882eb13856def7f4a34cbc5009ee47069ff6c8e193eb4aa181"
+    },
+    {
+      "path": "/tmp/cse180-amcl-current55-objective-20261202/prepare.py",
+      "bytes": 3041,
+      "sha256": "88dbaf11897226c72fe62b6c5f52ce8461995f435281f130e88d424574b365e5"
+    },
+    {
+      "path": "/tmp/cse180-amcl-current55-objective-20261202/scalar-reference-input.json",
+      "bytes": 5377945,
+      "sha256": "c0569fb434e3c856b8b121352691463428b7302e73471c652990981af363861d"
+    },
+    {
+      "path": "/tmp/cse180-amcl-current55-objective-20261202/scalar-reference-result.json",
+      "bytes": 1325,
+      "sha256": "74fe81452c54fe60613701ae0c560bb5a32e224a71ee33977a262a3fab827df9"
+    },
+    {
+      "path": "/tmp/cse180-amcl-current55-objective-20261202/seal-review.py",
+      "bytes": 10359,
+      "sha256": "7403eb4c7928103dae08b44d6e3a1a43dd90943db9a4a5ec6636da1044b1f82f"
+    },
+    {
+      "path": "/tmp/cse180-amcl-current55-objective-20261202/selection-before-native.json",
+      "bytes": 7123,
+      "sha256": "fb2aeb3c9b9ed66c9a7594779aa806cf12e0e20fc826c64a9669aa98aff01ad7"
+    },
+    {
+      "path": "/tmp/cse180-amcl-current55-objective-20261202/sensor-only-input.json",
+      "bytes": 3697488,
+      "sha256": "e057c348f2a3e68d494aa45a13d22a35daad496e3d4705ccfa7d6b0d385ccccf"
+    },
+    {
+      "path": "/tmp/cse180-amcl-current55-objective-20261202/sensor-only-input.sha256",
+      "bytes": 65,
+      "sha256": "7365471c0ade453ece5d31687e2044b5649ada91fc0680dd5bac360a95721d86"
+    },
+    {
+      "path": "/tmp/cse180-amcl-particle-support-review-20261202/include__nav2_amcl__pf__pf.hpp",
+      "bytes": 5554,
+      "sha256": "e3a5f7c84e1ae290faa56ff386ffc151c5c071d52421279bebdec34f1296659a"
+    },
+    {
+      "path": "/tmp/cse180-amcl-particle-support-review-20261202/src__amcl_node.cpp",
+      "bytes": 56258,
+      "sha256": "15afd544e5cbbcb16c09090bb41ebff65cbaa47793d6deb1033a4e1ec61771b7"
+    },
+    {
+      "path": "/tmp/cse180-amcl-particle-support-review-20261202/src__motion_model__differential_motion_model.cpp",
+      "bytes": 3848,
+      "sha256": "3d543e7115a0c52714af2ec7715ce82a0274499b4c8fb062609e23de737c60b0"
+    },
+    {
+      "path": "/tmp/cse180-amcl-particle-support-review-20261202/src__pf__pf.c",
+      "bytes": 16438,
+      "sha256": "6747b6f528bd1e3727ebab79eece7ea52379737127ad4431276901ac88d82b6e"
+    },
+    {
+      "path": "/tmp/cse180-amcl-particle-support-review-20261202/src__pf__pf_kdtree.c",
+      "bytes": 12608,
+      "sha256": "f6ba6a8c0925413f2c362cc484c631e4466191be85d9e5f7638dfc9313bd4c23"
+    },
+    {
+      "path": "/tmp/cse180-amcl-particle-support-review-20261202/src__pf__pf_pdf.c",
+      "bytes": 3871,
+      "sha256": "89a98b1de0baf3e60af7086ce388b0d33bf8f53a8e51e2630cf5bc0720a75724"
+    },
+    {
+      "path": "/tmp/cse180-likelihood-objective-20261202/lf.cpp",
+      "bytes": 4005,
+      "sha256": "84a4542b6891cd665139fcc75dc6b71fa0d2175f167de5c11df463d2f6fe101d"
+    },
+    {
+      "path": "/tmp/cse180-likelihood-objective-20261202/results.json",
+      "bytes": 214912,
+      "sha256": "c89b60007779a3dbe56df1cb6361fb7df74c29957b933fb76df3119d631929b7"
+    },
+    {
+      "path": "/tmp/cse180-likelihood-objective-20261202/verification.json",
+      "bytes": 262,
+      "sha256": "ec44ebbf343134da8f25659d30f993ef5d54e14a8d08c89650b58edf55d888eb"
+    },
+    {
+      "path": "/tmp/cse180-navigation-retry-mission-01-trial-01-offline/analysis/decoded/bag-decoded.json",
+      "bytes": 34007739,
+      "sha256": "40de4b06df3b228f90b09b31914e255a5f74db0f95486b0c0272af02711b7b4e"
+    },
+    {
+      "path": "/tmp/cse180-navigation-retry-mission-01-trial-01-offline/analysis/decoded/bag-grid.json",
+      "bytes": 3660969,
+      "sha256": "c967331749e17cac3bd79a801e362fdde7ad129c0adb2c4fbda9cac28add8edf"
+    },
+    {
+      "path": "/tmp/cse180-navigation-retry-mission-01-trial-01-offline/closed-guards.rb",
+      "bytes": 1354,
+      "sha256": "fc3ebe79ed4a9a11d4de0bda8f9e35422332c06509c91bc6d0c48839ce186493"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-effective-track-mission-01/trial-01/mission.json",
+      "bytes": 171268,
+      "sha256": "f99a141f6727b7f64a7600a8779c78b6bfc77cb1543aea6a14e5c460020cb530"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-effective-track-mission-01/trial-01/mission.json.events.jsonl",
+      "bytes": 164452,
+      "sha256": "554d9799b56827038f09ab68f80741aec36ec471fb154866f447d49b2fe06e82"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-navigation-retry-mission-01/trial-01/amcl-before.yaml",
+      "bytes": 1873,
+      "sha256": "3c9841fb9307aecb9cf74b4bf1d551b87ab472b770a074094e7536a2f2d07129"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-navigation-retry-mission-01/trial-01/mission.json",
+      "bytes": 196765,
+      "sha256": "b32ef724f6762716126796fa52568ad9c6794c793079438ece2c5ca233e64191"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-navigation-retry-mission-01/trial-01/mission.json.events.jsonl",
+      "bytes": 181496,
+      "sha256": "6f99193d8c0f86500ff75f5d06885ef24898cef9fe2d7d52ce8b2a72f0dcb618"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-navigation-retry-mission-01/trial-01/native-poses.jsonl",
+      "bytes": 12514802,
+      "sha256": "fdce49e3909e827ce0cc5914e73bc121b3186c5fbf190cc94220846d92bbc9ce"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-navigation-retry-mission-01/trial-01/native-poses.meta.json",
+      "bytes": 2257,
+      "sha256": "98e0eeaecf566ba25751494e610696ed01826d1c963a229e458fb15fa8c0888a"
+    }
+  ],
+  "metadata_label_clarification": "Home sigma values are square roots of covariance diagonal entries (marginal standard deviations), not principal-axis eigenvalues; numerical values unchanged."
+}
