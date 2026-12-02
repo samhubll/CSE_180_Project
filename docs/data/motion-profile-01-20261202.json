@@ -1,0 +1,1290 @@
+{
+  "scope": "Actual failed two-waypoint smoke and independent physical/odometry diagnostic; no mission/person/full-coverage acceptance",
+  "source_identity": "ff229842901babc627e79cda4578ffb0b0c73c5e4efd60f3491cb5e9eb6168ca",
+  "declaration": {
+    "declared_at_utc": "2026-12-02T00:05:16Z",
+    "source_identity": "ff229842901babc627e79cda4578ffb0b0c73c5e4efd60f3491cb5e9eb6168ca",
+    "baseline_failed_mission": "/tmp/cse180-validation/20261201-goal-angle-01/mission.json",
+    "motion_parameter_changes": [
+      {
+        "node": "controller_server",
+        "name": "FollowPath.ax_max",
+        "before": 3.0,
+        "after": 0.2
+      },
+      {
+        "node": "controller_server",
+        "name": "FollowPath.ax_min",
+        "before": -3.0,
+        "after": -0.2
+      },
+      {
+        "node": "controller_server",
+        "name": "FollowPath.az_max",
+        "before": 3.5,
+        "after": 0.5
+      },
+      {
+        "node": "controller_server",
+        "name": "FollowPath.vx_max",
+        "before": 0.5,
+        "after": 0.35
+      },
+      {
+        "node": "controller_server",
+        "name": "FollowPath.wz_max",
+        "before": 1.9,
+        "after": 0.7
+      },
+      {
+        "node": "behavior_server",
+        "name": "max_rotational_vel",
+        "before": 1.0,
+        "after": 0.6
+      },
+      {
+        "node": "behavior_server",
+        "name": "rotational_acc_lim",
+        "before": 3.2,
+        "after": 0.5
+      },
+      {
+        "node": "velocity_smoother",
+        "name": "max_velocity",
+        "before": [
+          0.5,
+          0.0,
+          2.0
+        ],
+        "after": [
+          0.35,
+          0.0,
+          0.7
+        ]
+      },
+      {
+        "node": "velocity_smoother",
+        "name": "min_velocity",
+        "before": [
+          -0.5,
+          0.0,
+          -2.0
+        ],
+        "after": [
+          -0.35,
+          0.0,
+          -0.7
+        ]
+      },
+      {
+        "node": "velocity_smoother",
+        "name": "max_accel",
+        "before": [
+          2.5,
+          0.0,
+          3.2
+        ],
+        "after": [
+          0.2,
+          0.0,
+          0.5
+        ]
+      },
+      {
+        "node": "velocity_smoother",
+        "name": "max_decel",
+        "before": [
+          -2.5,
+          0.0,
+          -3.2
+        ],
+        "after": [
+          -0.2,
+          0.0,
+          -0.5
+        ]
+      }
+    ],
+    "unchanged_amcl_candidate": {
+      "max_beams": 180,
+      "update_min_d": 0.05,
+      "update_min_a": 0.05,
+      "alpha1": 0.2,
+      "alpha2": 0.2,
+      "alpha3": 0.2,
+      "alpha4": 0.2,
+      "alpha5": 0.2
+    },
+    "physical_diagnostic_criteria": {
+      "maximum_observed_body_tilt_deg": 2.0,
+      "camera_height_interval_m": [
+        0.2,
+        0.3
+      ],
+      "scope": "Measured native subset; does not bound all future motion or replace map/person/view acceptance"
+    },
+    "acceptance_thresholds_relaxed": false,
+    "production_profile_selected": false,
+    "parameters_sha256": "51cc3d8520b4392d40b9a56fc0fde75327888838c706c4194c41b0e7cab0c14a"
+  },
+  "actual_motion_parameter_changes": [
+    {
+      "node": "controller_server",
+      "name": "FollowPath.ax_max",
+      "before": 3.0,
+      "after": 0.2,
+      "observed_before_mission_value": 0.2
+    },
+    {
+      "node": "controller_server",
+      "name": "FollowPath.ax_min",
+      "before": -3.0,
+      "after": -0.2,
+      "observed_before_mission_value": -0.2
+    },
+    {
+      "node": "controller_server",
+      "name": "FollowPath.az_max",
+      "before": 3.5,
+      "after": 0.5,
+      "observed_before_mission_value": 0.5
+    },
+    {
+      "node": "controller_server",
+      "name": "FollowPath.vx_max",
+      "before": 0.5,
+      "after": 0.35,
+      "observed_before_mission_value": 0.35
+    },
+    {
+      "node": "controller_server",
+      "name": "FollowPath.wz_max",
+      "before": 1.9,
+      "after": 0.7,
+      "observed_before_mission_value": 0.7
+    },
+    {
+      "node": "behavior_server",
+      "name": "max_rotational_vel",
+      "before": 1.0,
+      "after": 0.6,
+      "observed_before_mission_value": 0.6
+    },
+    {
+      "node": "behavior_server",
+      "name": "rotational_acc_lim",
+      "before": 3.2,
+      "after": 0.5,
+      "observed_before_mission_value": 0.5
+    },
+    {
+      "node": "velocity_smoother",
+      "name": "max_velocity",
+      "before": [
+        0.5,
+        0.0,
+        2.0
+      ],
+      "after": [
+        0.35,
+        0.0,
+        0.7
+      ],
+      "observed_before_mission_value": [
+        0.35,
+        0.0,
+        0.7
+      ]
+    },
+    {
+      "node": "velocity_smoother",
+      "name": "min_velocity",
+      "before": [
+        -0.5,
+        0.0,
+        -2.0
+      ],
+      "after": [
+        -0.35,
+        0.0,
+        -0.7
+      ],
+      "observed_before_mission_value": [
+        -0.35,
+        0.0,
+        -0.7
+      ]
+    },
+    {
+      "node": "velocity_smoother",
+      "name": "max_accel",
+      "before": [
+        2.5,
+        0.0,
+        3.2
+      ],
+      "after": [
+        0.2,
+        0.0,
+        0.5
+      ],
+      "observed_before_mission_value": [
+        0.2,
+        0.0,
+        0.5
+      ]
+    },
+    {
+      "node": "velocity_smoother",
+      "name": "max_decel",
+      "before": [
+        -2.5,
+        0.0,
+        -3.2
+      ],
+      "after": [
+        -0.2,
+        0.0,
+        -0.5
+      ],
+      "observed_before_mission_value": [
+        -0.2,
+        0.0,
+        -0.5
+      ]
+    }
+  ],
+  "mission": {
+    "status": "failed",
+    "reason": "localization_recovery_wall_timeout",
+    "mode": "smoke",
+    "source_identity": "ff229842901babc627e79cda4578ffb0b0c73c5e4efd60f3491cb5e9eb6168ca",
+    "wall_duration": 441.550026538,
+    "sim_duration": 277.533,
+    "start_sim_ns": 49008000000,
+    "end_sim_ns": 326541000000,
+    "views_completed": 8,
+    "views_required": 16,
+    "waypoints_required": 2,
+    "stopped": true,
+    "cleanup": {
+      "cancellation_responses_received": true,
+      "nav2_parameters_restored": true,
+      "worker_reaped": true
+    },
+    "home_recorded": true,
+    "home_epoch_valid": true,
+    "home_navigation_action_succeeded": false,
+    "return": {
+      "action_result": "unverified",
+      "xy_error": -1.0,
+      "yaw_error": -1.0
+    },
+    "actions": [
+      {
+        "action": "navigate",
+        "heading": 0,
+        "outcome": "aborted",
+        "target": {
+          "position_tolerance_m": 0.25,
+          "x": 0.664999999999999,
+          "y": -16.045,
+          "yaw": 0.0
+        },
+        "wall_sec": 61.948448587,
+        "waypoint": 1
+      },
+      {
+        "action": "navigate",
+        "heading": 0,
+        "outcome": "success",
+        "target": {
+          "position_tolerance_m": 0.25,
+          "x": 0.664999999999999,
+          "y": -16.045,
+          "yaw": 0.0
+        },
+        "wall_sec": 61.605793654,
+        "waypoint": 1
+      },
+      {
+        "action": "spin",
+        "heading": 1,
+        "outcome": "success",
+        "target": {
+          "position_tolerance_m": 0.25,
+          "x": 0.664999999999999,
+          "y": -16.045,
+          "yaw": 0.7853981633974483
+        },
+        "wall_sec": 8.395400079,
+        "waypoint": 1
+      },
+      {
+        "action": "spin",
+        "heading": 2,
+        "outcome": "success",
+        "target": {
+          "position_tolerance_m": 0.25,
+          "x": 0.664999999999999,
+          "y": -16.045,
+          "yaw": 1.5707963267948966
+        },
+        "wall_sec": 7.081112459,
+        "waypoint": 1
+      },
+      {
+        "action": "spin",
+        "heading": 3,
+        "outcome": "success",
+        "target": {
+          "position_tolerance_m": 0.25,
+          "x": 0.664999999999999,
+          "y": -16.045,
+          "yaw": 2.356194490192345
+        },
+        "wall_sec": 6.536577779,
+        "waypoint": 1
+      },
+      {
+        "action": "spin",
+        "heading": 4,
+        "outcome": "success",
+        "target": {
+          "position_tolerance_m": 0.25,
+          "x": 0.664999999999999,
+          "y": -16.045,
+          "yaw": 3.141592653589793
+        },
+        "wall_sec": 6.942633027,
+        "waypoint": 1
+      },
+      {
+        "action": "spin",
+        "heading": 5,
+        "outcome": "success",
+        "target": {
+          "position_tolerance_m": 0.25,
+          "x": 0.664999999999999,
+          "y": -16.045,
+          "yaw": -2.356194490192345
+        },
+        "wall_sec": 6.242268749,
+        "waypoint": 1
+      },
+      {
+        "action": "spin",
+        "heading": 6,
+        "outcome": "success",
+        "target": {
+          "position_tolerance_m": 0.25,
+          "x": 0.664999999999999,
+          "y": -16.045,
+          "yaw": -1.5707963267948966
+        },
+        "wall_sec": 6.645300589,
+        "waypoint": 1
+      },
+      {
+        "action": "spin",
+        "heading": 7,
+        "outcome": "success",
+        "target": {
+          "position_tolerance_m": 0.25,
+          "x": 0.664999999999999,
+          "y": -16.045,
+          "yaw": -0.7853981633974483
+        },
+        "wall_sec": 7.049002973,
+        "waypoint": 1
+      },
+      {
+        "action": "navigate",
+        "heading": 0,
+        "outcome": "localization_uncertainty_pause",
+        "target": {
+          "position_tolerance_m": 0.05,
+          "x": 3.875,
+          "y": -15.655,
+          "yaw": 0.0
+        },
+        "wall_sec": 199.7672367,
+        "waypoint": 2
+      }
+    ],
+    "localization_quality": {
+      "max_median_m": 0.2,
+      "max_p90_m": 0.5,
+      "median_m": 0.029999999329447746,
+      "p90_m": 0.6899999845772982,
+      "source_ns": 324402000000,
+      "support": 115
+    },
+    "localization_recovery": {
+      "count": 1,
+      "observation_cutoff_source_ns": 49008000000,
+      "observations_paused": true,
+      "records": [
+        {
+          "amcl": {
+            "covariance": [
+              0.0015670598811041714,
+              -0.0006651060335727266,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              -0.0006651060335727266,
+              0.029122843130835463,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0016507693199163483
+            ],
+            "source_ns": 306102000000
+          },
+          "attempts_consumed": 1,
+          "began_sim_ns": 306513000000,
+          "began_wall_sec": 409.455982267,
+          "ended_sim_ns": 325011000000,
+          "ended_wall_sec": 439.506587618,
+          "healthy_sources": 0,
+          "home": {
+            "position_tolerance_m": 0.25,
+            "x": 2.1200000000001307,
+            "y": -21.29999999999418,
+            "yaw": 1.5699999999997056
+          },
+          "loss_source_ns": 306402000000,
+          "map_odom_anchor": [
+            -1.3977949610903462,
+            -18.80145524019288,
+            0.8121600168513468
+          ],
+          "nomotion_requests": 10,
+          "outcome": "failed",
+          "people_preserved": [
+
+          ],
+          "reason": "localization_recovery_wall_timeout",
+          "resume_action": "navigate",
+          "resume_state": "traveling",
+          "returning_home": false,
+          "scan_quality": {
+            "age_sim_sec": 0.111,
+            "finite_hits": 156,
+            "known_hits": 115,
+            "median_m": 0.029999999329447746,
+            "p90_m": 0.6394112406775874,
+            "source_ns": 306402000000,
+            "sufficient": true,
+            "support": 115
+          },
+          "target": {
+            "position_tolerance_m": 0.05,
+            "x": 3.875,
+            "y": -15.655,
+            "yaw": 0.0
+          },
+          "trigger": "scan_map_residual_scan_residual_above_readiness_limit"
+        }
+      ],
+      "strict_max_xy_variance": 0.25,
+      "strict_max_yaw_variance": 0.12
+    }
+  },
+  "people_reported": 0,
+  "first_tight_navigate_started": {
+    "action": "navigate",
+    "angle": 0.0,
+    "attempt": 1,
+    "event": "action_started",
+    "sim_ns": 157404000000,
+    "state": "traveling",
+    "target": {
+      "position_tolerance_m": 0.05,
+      "x": 3.875,
+      "y": -15.655,
+      "yaw": 0.0
+    },
+    "wall_elapsed_sec": 209.689009341,
+    "worker_pid": 661621
+  },
+  "hover_diagnostic": {
+    "path": "/tmp/cse180-validation/20261202-motion-01/current-goal-tf-diagnostic02.txt",
+    "source_interval_sim_sec": [
+      253.656,
+      257.832
+    ],
+    "approximate_printed_map_xy_yaw": [
+      3.947,
+      -15.528,
+      -0.403
+    ],
+    "target": {
+      "position_tolerance_m": 0.05,
+      "x": 3.875,
+      "y": -15.655,
+      "yaw": 0.0
+    },
+    "approximate_xy_error_m": 0.146,
+    "approximate_bearing_error_rad": 1.68,
+    "note": "Derived approximately from TF2 text rounded to three decimals, not a native-world error or observed goal arrival"
+  },
+  "analysis": {
+    "analysis_source_sha256": "be60cc856da5d34aedbc02b65f5e2eba9b6ceed9707fafa8eba9cf6cb68af93f",
+    "diagnostic_status": "EXCEEDS_DECLARED_LIMITS",
+    "diagnostic_criteria_met": false,
+    "minimum_motion_qualified": true,
+    "matched_diagnostic_inputs_qualified": true,
+    "all_collector_contracts_pass": false,
+    "contexts_match_manifest": true,
+    "predeclared_manifest": {
+      "alignment": "One initial native-truth / interpolated-odom planar alignment only; never refit later samples",
+      "declared_at_utc": "2026-12-02T00:08:30Z",
+      "diagnostic_criteria": {
+        "amcl_p95_horizontal_m": 0.25,
+        "amcl_p95_yaw_rad": 0.05,
+        "odom_p95_horizontal_m": 0.1,
+        "odom_p95_yaw_rad": 0.05
+      },
+      "duration_wall_sec": 420,
+      "minimum_cumulative_turn_rad": 3.141592653589793,
+      "minimum_measured_odom_path_m": 3.0,
+      "motion": "unchanged compiled first two waypoints, sixteen headings and return to actual localized home",
+      "note": "These are predeclared diagnostic thresholds, not measured results or replacement mission/person acceptance.",
+      "scope": "Independent validation calibration only; truth is never supplied to production",
+      "source_identity": "ff229842901babc627e79cda4578ffb0b0c73c5e4efd60f3491cb5e9eb6168ca"
+    },
+    "threshold_comparisons": {
+      "amcl_p95_horizontal": false,
+      "amcl_p95_yaw": true,
+      "odom_p95_horizontal": false,
+      "odom_p95_yaw": false
+    },
+    "physical_render_pose_observations": {
+      "composed_camera_height_m": {
+        "count": 20101,
+        "maximum": 0.2388452124267382,
+        "mean": 0.2388155901430962,
+        "median": 0.238815866408698,
+        "minimum": 0.2382970550625956,
+        "p95": 0.23881601096015181,
+        "rmse": 0.23881559034053668
+      },
+      "declared_fixed_mount_xyz_m": [
+        -0.0596,
+        0,
+        0.24353
+      ],
+      "exact_native_model": "turtlebot4",
+      "physical_up_tilt_deg": {
+        "count": 20101,
+        "maximum": 0.7201863608867675,
+        "mean": 0.2521981569074608,
+        "median": 0.25199603505387963,
+        "minimum": 0.2292940919929002,
+        "p95": 0.2519962233005132,
+        "rmse": 0.25234496140741475
+      },
+      "root_z_m": {
+        "count": 20101,
+        "maximum": -0.004437927282012923,
+        "mean": -0.004449708195165676,
+        "median": -0.004449648677726319,
+        "minimum": -0.004478880837196829,
+        "p95": -0.004449648576217738,
+        "rmse": 0.004449708276775806
+      },
+      "scope": "Observed native model poses only; assumes declared rigid mount, not virtual TF or every future pose"
+    },
+    "relative_aligned_odometry_error": {
+      "absolute_wrapped_yaw_rad": {
+        "count": 20072,
+        "maximum": 0.4738268050615989,
+        "mean": 0.18759700755779404,
+        "median": 0.10319706049560115,
+        "minimum": 0.0,
+        "p95": 0.4737092104624943,
+        "rmse": 0.26477654855364935
+      },
+      "horizontal_m": {
+        "count": 20072,
+        "maximum": 0.9467001994186791,
+        "mean": 0.29500230979985653,
+        "median": 0.07736383787429353,
+        "minimum": 0.0,
+        "p95": 0.8786798206369734,
+        "rmse": 0.44060910079519616
+      }
+    },
+    "direct_map_world_error_at_processed_images": {
+      "absolute_wrapped_yaw_rad": {
+        "count": 497,
+        "maximum": 0.045547877945781856,
+        "mean": 0.010483746102732937,
+        "median": 0.009481759160871517,
+        "minimum": 1.535466642721417e-09,
+        "p95": 0.03200791928420599,
+        "rmse": 0.013886820813570837
+      },
+      "horizontal_m": {
+        "count": 497,
+        "maximum": 0.403639241653977,
+        "mean": 0.19102076943872978,
+        "median": 0.1616261881067716,
+        "minimum": 7.60554488621764e-06,
+        "p95": 0.3774176453560727,
+        "rmse": 0.22856741902629363
+      }
+    },
+    "native_input": {
+      "input_lines": 20101,
+      "usable_unique_samples": 20101
+    },
+    "odometry_input": {
+      "input_samples": 6979,
+      "usable_unique_samples": 6979
+    },
+    "source_input": {
+      "input_records": 498,
+      "matched_distinct_images": 497
+    },
+    "native_to_odom_matching": {
+      "exact_source_match": 1748,
+      "interpolated": 18324,
+      "missing_upper_bracket": 29,
+      "requested": 20101
+    },
+    "source_to_native_matching": {
+      "exact_source_match": 121,
+      "interpolated": 376,
+      "missing_upper_bracket": 1,
+      "requested": 498
+    },
+    "native_covers_full_odometry_capture": false,
+    "matched_native_trajectory": {
+      "cumulative_absolute_turn_rad": 16.152044875063744,
+      "disconnected_gaps": 0,
+      "first_source_ns": 32703000000,
+      "last_source_ns": 283497000000,
+      "maximum_adjacent_gap_sec": 0.021,
+      "maximum_connected_interval_sec": 0.1,
+      "path_length_m": 11.794872169674079,
+      "samples": 20072,
+      "signed_unwrapped_turn_rad": 10.575110620542555,
+      "source_span_sec": 250.794
+    },
+    "matched_odometry_trajectory": {
+      "cumulative_absolute_turn_rad": 16.878678521008666,
+      "disconnected_gaps": 0,
+      "first_source_ns": 32703000000,
+      "last_source_ns": 283497000000,
+      "maximum_adjacent_gap_sec": 0.021,
+      "maximum_connected_interval_sec": 0.1,
+      "path_length_m": 11.817886331778833,
+      "samples": 20072,
+      "signed_unwrapped_turn_rad": 11.048377249748507,
+      "source_span_sec": 250.794
+    },
+    "native_full_capture_trajectory": {
+      "cumulative_absolute_turn_rad": 16.152406028393386,
+      "disconnected_gaps": 0,
+      "first_source_ns": 32703000000,
+      "last_source_ns": 283920000000,
+      "maximum_adjacent_gap_sec": 0.021,
+      "maximum_connected_interval_sec": 0.1,
+      "path_length_m": 11.794919231558147,
+      "samples": 20101,
+      "signed_unwrapped_turn_rad": 10.575446325531889,
+      "source_span_sec": 251.217
+    },
+    "odometry_full_capture_trajectory": {
+      "cumulative_absolute_turn_rad": 16.878943157300434,
+      "disconnected_gaps": 0,
+      "first_source_ns": 32292000000,
+      "last_source_ns": 283500000000,
+      "maximum_adjacent_gap_sec": 0.036000000000000004,
+      "maximum_connected_interval_sec": 0.1,
+      "path_length_m": 11.818086875015517,
+      "samples": 6979,
+      "signed_unwrapped_turn_rad": 11.048380523614282,
+      "source_span_sec": 251.20800000000003
+    },
+    "alignment": {
+      "fit_count": 1,
+      "method": "One earliest matched pose: yaw difference and translation; no scale fit",
+      "odom_anchor": {
+        "source_ns": 32703000000,
+        "xy_yaw": [
+          6.911094331473924e-12,
+          -1.3316023746213245e-24,
+          -2.9461805034962774e-13
+        ]
+      },
+      "refit_after_anchor": false,
+      "source_ns": 32703000000,
+      "world_anchor": {
+        "source_ns": 32703000000,
+        "xy_yaw": [
+          2.1200000155853433,
+          -21.299980402170757,
+          1.5699999984642088
+        ]
+      },
+      "world_from_odom_xy_yaw": [
+        2.120000015585338,
+        -21.299980402177667,
+        1.5699999984645034
+      ]
+    },
+    "interpolation": {
+      "extrapolation_allowed": false,
+      "maximum_each_bracket_sec": 0.05,
+      "xy": "linear",
+      "yaw": "shortest wrapped arc"
+    },
+    "percentiles": "p95 nearest rank ceil(0.95*n); median midpoint for even n; RMSE over absolute errors"
+  },
+  "analyzer_self_test": {
+    "all_checks_pass": true,
+    "not_simulator_acceptance": true,
+    "self_test_checks": 18
+  },
+  "physical_observed_domain_comparison": {
+    "maximum_body_tilt_deg": 0.7201863608867675,
+    "declared_maximum_body_tilt_deg": 2.0,
+    "camera_height_m": [
+      0.2382970550625956,
+      0.2388452124267382
+    ],
+    "declared_camera_height_m": [
+      0.2,
+      0.3
+    ],
+    "observed_subset_inside_declared_domain": true,
+    "all_future_or_entire_mission_domain_claim": false
+  },
+  "source_contract_420_wall_sec": {
+    "source_context_identity": "ff229842901babc627e79cda4578ffb0b0c73c5e4efd60f3491cb5e9eb6168ca",
+    "collector_source_sha256": "66204d4d30a5f27700f3b6a4a2dbb82d3185ba38a660659856585c29a4027eb6",
+    "pass": false,
+    "a4_contract_pass": true,
+    "b3_motion_source_contract_pass": false,
+    "collection_completed": true,
+    "interrupted": false,
+    "collection_wall_sec": 420.00595173,
+    "planned_collection_wall_sec": 420.0,
+    "warmup_sim_sec": 2.0,
+    "warmup_source_cutoff_ns": 34964000000,
+    "arrival_age_sim_sec": {
+      "count": 498,
+      "maximum": 0.5910000000000001,
+      "median": 0.306,
+      "minimum": 0.162,
+      "p95": 0.384
+    },
+    "a4_metrics": {
+      "amcl_verified": true,
+      "camera_contract": true,
+      "clock_progression": true,
+      "map_verified": true,
+      "simulated_time": true,
+      "tf_chain": true
+    },
+    "b3_metrics": {
+      "bounded_history": false,
+      "image_time_tf": false,
+      "max_latency_sim_sec": 0.5910000000000001,
+      "no_fake_points": true,
+      "perception_during_motion": true,
+      "preserved_headers": false,
+      "processed_images": 498,
+      "processing_rate_sim_hz": 1.9959839357429718
+    },
+    "phase_measurements": {
+      "motion": {
+        "arrival_age_sim_sec": {
+          "count": 275,
+          "maximum": 0.49200000000000005,
+          "median": 0.309,
+          "minimum": 0.162,
+          "p95": 0.387
+        },
+        "exposure_sim_sec": 136.66799999999654,
+        "exposure_wall_sec": 232.61357828400182,
+        "processed": {
+          "count": 275,
+          "first_source_ns": 51402000000,
+          "last_source_ns": 284400000000,
+          "source_span_sim_hz": 1.175975759448579,
+          "wall_hz": 0.6531971853230137
+        },
+        "processed_per_exposure_sim_sec": 2.0121754909708707,
+        "processed_per_exposure_wall_sec": 1.1822181750037304
+      },
+      "stationary": {
+        "arrival_age_sim_sec": {
+          "count": 223,
+          "maximum": 0.5910000000000001,
+          "median": 0.303,
+          "minimum": 0.192,
+          "p95": 0.372
+        },
+        "exposure_sim_sec": 115.1370000000041,
+        "exposure_wall_sec": 185.99388468199908,
+        "processed": {
+          "count": 223,
+          "first_source_ns": 35400000000,
+          "last_source_ns": 283902000000,
+          "source_span_sim_hz": 0.8933529710022454,
+          "wall_hz": 0.529683535734662
+        },
+        "processed_per_exposure_sim_sec": 1.9368230890156255,
+        "processed_per_exposure_wall_sec": 1.1989641507906117
+      }
+    },
+    "empty_processed_arrays": 498,
+    "rejections": {
+      "depth_match_missing": 1
+    },
+    "processed_records_count": 498,
+    "warmup_excluded_record_count": 5,
+    "rejected_records": [
+      {
+        "arrival_ns": 240660000000,
+        "boxes": 0,
+        "decision_ns": 241797000000,
+        "disposition": "rejected",
+        "frame": "oakd_rgb_camera_optical_frame",
+        "history_at_decision": {
+          "depth_headers": 120,
+          "first_clock_ns": 32964000000,
+          "first_received_depth_ns": 32901000000,
+          "first_received_odometry_ns": 32904000000,
+          "first_received_rgb_ns": 33000000000,
+          "nearest_depth": {
+            "delta_ns": 99000000,
+            "frame": "oakd_rgb_camera_optical_frame",
+            "source_ns": 240501000000
+          },
+          "nearest_rgb": {
+            "delta_ns": 0,
+            "frame": "oakd_rgb_camera_optical_frame",
+            "source_ns": 240402000000
+          },
+          "odometry_samples": 334,
+          "retained_depth_first_ns": 229701000000,
+          "retained_depth_last_ns": 241701000000,
+          "retained_odometry_first_ns": 229788000000,
+          "retained_odometry_last_ns": 241776000000,
+          "retained_rgb_first_ns": 229701000000,
+          "retained_rgb_last_ns": 241701000000,
+          "rgb_headers": 121,
+          "warmup_source_cutoff_ns": 34964000000
+        },
+        "image_time_tf_at_decision": {
+          "attempted": true,
+          "available": true,
+          "finite": true,
+          "transform_source_ns": 240402000000
+        },
+        "pending_wall_sec": 2.002416025,
+        "raw_source_nanosec": 402000000,
+        "raw_source_sec": 240,
+        "reason": "depth_match_missing",
+        "source_ns": 240402000000
+      }
+    ],
+    "node_parameters": {
+      "/navigator": {
+        "request_sent": true,
+        "values": {
+          "use_sim_time": true
+        }
+      },
+      "/person_detector": {
+        "request_sent": true,
+        "values": {
+          "confidence_threshold": 0.5,
+          "cpu_threads": 1,
+          "inference_size": 640,
+          "max_rate_hz": 2.0,
+          "use_sim_time": true
+        }
+      },
+      "/search": {
+        "request_sent": true,
+        "values": {
+          "depth_tolerance_sec": 0.02,
+          "max_detection_age_sec": 5.0,
+          "min_confidence": 0.5,
+          "use_sim_time": true
+        }
+      }
+    },
+    "thresholds_consistent": true,
+    "depth_delta_sec": {
+      "count": 498,
+      "maximum": 0.0,
+      "median": 0.0,
+      "minimum": 0.0,
+      "p95": 0.0
+    }
+  },
+  "source_contract_predeclared_90_wall_sec": {
+    "source_context_identity": "ff229842901babc627e79cda4578ffb0b0c73c5e4efd60f3491cb5e9eb6168ca",
+    "collector_source_sha256": "66204d4d30a5f27700f3b6a4a2dbb82d3185ba38a660659856585c29a4027eb6",
+    "pass": true,
+    "a4_contract_pass": true,
+    "b3_motion_source_contract_pass": true,
+    "collection_completed": true,
+    "interrupted": false,
+    "collection_wall_sec": 90.00522424,
+    "planned_collection_wall_sec": 90.0,
+    "warmup_sim_sec": 2.0,
+    "warmup_source_cutoff_ns": 51452000000,
+    "arrival_age_sim_sec": {
+      "count": 67,
+      "maximum": 0.49200000000000005,
+      "median": 0.29100000000000004,
+      "minimum": 0.15000000000000002,
+      "p95": 0.36000000000000004
+    },
+    "a4_metrics": {
+      "amcl_verified": true,
+      "camera_contract": true,
+      "clock_progression": true,
+      "map_verified": true,
+      "simulated_time": true,
+      "tf_chain": true
+    },
+    "b3_metrics": {
+      "bounded_history": true,
+      "image_time_tf": true,
+      "max_latency_sim_sec": 0.49200000000000005,
+      "no_fake_points": true,
+      "perception_during_motion": true,
+      "preserved_headers": true,
+      "processed_images": 67,
+      "processing_rate_sim_hz": 2.0
+    },
+    "phase_measurements": {
+      "motion": {
+        "arrival_age_sim_sec": {
+          "count": 61,
+          "maximum": 0.49200000000000005,
+          "median": 0.29100000000000004,
+          "minimum": 0.15000000000000002,
+          "p95": 0.36000000000000004
+        },
+        "exposure_sim_sec": 31.305000000000934,
+        "exposure_wall_sec": 79.22059883199982,
+        "processed": {
+          "count": 61,
+          "first_source_ns": 51900000000,
+          "last_source_ns": 84900000000,
+          "source_span_sim_hz": 1.8181818181818181,
+          "wall_hz": 0.6702784408305865
+        },
+        "processed_per_exposure_sim_sec": 1.948570515891972,
+        "processed_per_exposure_wall_sec": 0.7700017533237843
+      },
+      "stationary": {
+        "arrival_age_sim_sec": {
+          "count": 6,
+          "maximum": 0.339,
+          "median": 0.276,
+          "minimum": 0.252,
+          "p95": 0.339
+        },
+        "exposure_sim_sec": 4.760999999999997,
+        "exposure_wall_sec": 11.368537003999997,
+        "processed": {
+          "count": 6,
+          "first_source_ns": 70401000000,
+          "last_source_ns": 72900000000,
+          "source_span_sim_hz": 2.000800320128051,
+          "wall_hz": 0.06592902696694293
+        },
+        "processed_per_exposure_sim_sec": 1.2602394454946448,
+        "processed_per_exposure_wall_sec": 0.5277723948023314
+      }
+    },
+    "empty_processed_arrays": 67,
+    "rejections": {
+    },
+    "processed_records_count": 67,
+    "warmup_excluded_record_count": 5,
+    "rejected_records": [
+
+    ],
+    "node_parameters": {
+      "/navigator": {
+        "request_sent": true,
+        "values": {
+          "use_sim_time": true
+        }
+      },
+      "/person_detector": {
+        "request_sent": true,
+        "values": {
+          "confidence_threshold": 0.5,
+          "cpu_threads": 1,
+          "inference_size": 640,
+          "max_rate_hz": 2.0,
+          "use_sim_time": true
+        }
+      },
+      "/search": {
+        "request_sent": true,
+        "values": {
+          "depth_tolerance_sec": 0.02,
+          "max_detection_age_sec": 5.0,
+          "min_confidence": 0.5,
+          "use_sim_time": true
+        }
+      }
+    },
+    "thresholds_consistent": true,
+    "depth_delta_sec": {
+      "count": 67,
+      "maximum": 0.0,
+      "median": 0.0,
+      "minimum": 0.0,
+      "p95": 0.0
+    }
+  },
+  "workload_intervention": {
+    "started_at_utc": "2026-12-02T00:10:49.012104Z",
+    "kind": "cleanup_verified_previous_launch_orphan_GUI_clients",
+    "current_gui_kept": 656482,
+    "current_server_kept": 656626,
+    "orphan_gui_processes": [
+      {
+        "pid": 595829,
+        "argv": [
+          "gz sim -v4 -g"
+        ],
+        "parent_pid": 1,
+        "start_ticks": "5517073",
+        "executable": "/usr/bin/ruby3.2"
+      },
+      {
+        "pid": 628262,
+        "argv": [
+          "gz sim -v4 -g"
+        ],
+        "parent_pid": 1,
+        "start_ticks": "5782861",
+        "executable": "/usr/bin/ruby3.2"
+      },
+      {
+        "pid": 647819,
+        "argv": [
+          "gz sim -v4 -g"
+        ],
+        "parent_pid": 1,
+        "start_ticks": "5927133",
+        "executable": "/usr/bin/ruby3.2"
+      }
+    ],
+    "mission_event_at_intervention": {
+      "age_sim_sec": 0.093,
+      "event": "scan_map_quality",
+      "finite_hits": 135,
+      "known_hits": 122,
+      "median_m": 0.029999999329447746,
+      "p90_m": 0.029999999329447746,
+      "pending": 6,
+      "retried_source_tf": false,
+      "sim_ns": 65295000000,
+      "source_ns": 65202000000,
+      "state": "traveling",
+      "sufficient": true,
+      "support": 122,
+      "wall_elapsed_sec": 55.304573252
+    },
+    "completed_views_at_intervention": 0,
+    "no_controller_sensor_tf_or_motion_parameters_changed": true,
+    "performance_comparison_must_segment_at_intervention": true,
+    "finished_at_utc": "2026-12-02T00:10:52.071060Z",
+    "remaining_owned_GUI_pids": [
+
+    ],
+    "current_GUI_alive": true,
+    "current_server_alive": true
+  },
+  "causal_profile_latency_or_accuracy_improvement_claimed": false,
+  "no_runtime_or_parameter_changes_by_offline_analysis": true,
+  "production_profile_selected": false,
+  "acceptance_thresholds_relaxed": false,
+  "mission_pass_claimed": false,
+  "person_accuracy_claimed": false,
+  "raw_and_tool_hashes": [
+    {
+      "path": "/tmp/cse180-validation/20261202-motion-01/manifest.json",
+      "bytes": 850,
+      "sha256": "f03ab532337d8e2be7893a66da114f670b5165753d44737c78a8b25714e23101"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-motion-01/declaration.json",
+      "bytes": 2588,
+      "sha256": "62e921854fd6bdf57db254a4c10b209d9d02f2707eb90f737a429195294e3062"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-motion-01/params.yaml",
+      "bytes": 11486,
+      "sha256": "51cc3d8520b4392d40b9a56fc0fde75327888838c706c4194c41b0e7cab0c14a"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-motion-01/controller_server-before.yaml",
+      "bytes": 3707,
+      "sha256": "04ed5527e2a7691b1c2d115ab86b64566e9f27acd6f4d8fd075c4480d6231251"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-motion-01/behavior_server-before.yaml",
+      "bytes": 1647,
+      "sha256": "c93e584aa99209882710bcbb40c922d926ab5c6b2dfc5e80f194afeb13cf7a52"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-motion-01/velocity_smoother-before.yaml",
+      "bytes": 891,
+      "sha256": "224ba3d27d07d978045b6e826dbb73e823a2b333a6c8a39c560b10e3461128da"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-motion-01/amcl-before.yaml",
+      "bytes": 1870,
+      "sha256": "b8ccb12fa4877b026ed9d01723b0e0e4ed115918da9589050916b3f6c703493c"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-motion-01/workload-cleanup.json",
+      "bytes": 1498,
+      "sha256": "ca789a1590c90b2d2b0015419bff2afb13f950408dc928878d1dfcbf4b38c5a5"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-motion-01/capture.sh",
+      "bytes": 3584,
+      "sha256": "9af7b8651561d346d3e2c52091298c821f58be19dd7e06f26a979c088f385878"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-motion-01/after-ready.sh",
+      "bytes": 1911,
+      "sha256": "0bd43a50b595fe2948b9fd25b52f987f34f13fd0df91fd774562da1ff4901308"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-motion-01/short-source-declaration.json",
+      "bytes": 441,
+      "sha256": "c576cf344ca71fe67d8afe173c36317fe492e95eb5b0ef9649a4db1e07225b7f"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-motion-01/short-probe.sh",
+      "bytes": 693,
+      "sha256": "38d12d03a00c9349abd5448b6756e6a8808c724570a3b8d7ac0f1eeb8e86b8b6"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-motion-01/short-source-contract.json",
+      "bytes": 93251,
+      "sha256": "ad2818eb059d8e9011ddde28391b8535692f027c8a42b30e7aedcacee4aac2fc"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-motion-01/odometry.json",
+      "bytes": 5077590,
+      "sha256": "3335328f00e10db585940395687f5f0a9e6cbbe3d273efa4c5b1cad903a00ec6"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-motion-01/native-poses.jsonl",
+      "bytes": 298517336,
+      "sha256": "0f2a0e64ac532a9a0903f98ce9f5633f43059cb638bede546361cc220c6e0958"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-motion-01/source-poses.json",
+      "bytes": 575308,
+      "sha256": "5826f361a13585910c930d73113486d58c07fdf474c534b856c65e90413381a8"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-motion-01/mission.json",
+      "bytes": 110628,
+      "sha256": "22b7db90e3c76d711f5447e6e2cb55cf2e8965c96bac1640f0e530bc1c63c2a3"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-motion-01/mission.json.events.jsonl",
+      "bytes": 71605,
+      "sha256": "0751685343074e181d5ee496ce8d06cf89dc3fe4df41cec0799af686458c81d0"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-motion-01/current-goal-tf-diagnostic02.txt",
+      "bytes": 2439,
+      "sha256": "20f200d82b0bf179c8ed62e4fe3f9ab3c9cc391f7b7ddd8e7fe185540bad1436"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-motion-01/analysis-recovery-review.json",
+      "bytes": 29362,
+      "sha256": "40dd9ba536e8d7ceeb9ff035697595d6aa0a8f17e14f283acd8115f1985a7858"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-motion-01/analysis-recovery-review.json.odom.csv",
+      "bytes": 4043934,
+      "sha256": "68eb20473be41a3c884d9c15295ce423993c20e83afa3beec3c9d9581c4a5cb4"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-motion-01/analysis-recovery-review.json.amcl.csv",
+      "bytes": 102937,
+      "sha256": "0f5b2802c89c7cddc9a1151056034e7b8b5f5223b289f79548ee1372cb129b17"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-motion-01/analysis-recovery-review-self-test.json",
+      "bytes": 92,
+      "sha256": "54db9671f7cea7cadf400841f7b9ba4cd308ef7a91887f431cb85bcec78e4ec6"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-motion-01/analysis-recovery-review.log",
+      "bytes": 1361,
+      "sha256": "6fdf7c623e6c1481f7a34133e03d310ab4279b9fd661440e1f462aa0236a0b45"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-motion-01/analysis-recovery-review.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "docs/validation-tools/odometry_analysis.cpp",
+      "bytes": 31302,
+      "sha256": "be60cc856da5d34aedbc02b65f5e2eba9b6ceed9707fafa8eba9cf6cb68af93f"
+    },
+    {
+      "path": "/tmp/cse180-global-package/odometry_analysis",
+      "bytes": 448456,
+      "sha256": "9cf98a9b4191b14ef15a08c946f853a73502bdef942924a06eff386fb2ceceeb"
+    },
+    {
+      "path": "/tmp/cse180-motion01-offline-analysis.sh",
+      "bytes": 615,
+      "sha256": "9efacc6429ff9462052d775ed6411aeb70052b59dcf630ef626f41122395f46d"
+    }
+  ]
+}

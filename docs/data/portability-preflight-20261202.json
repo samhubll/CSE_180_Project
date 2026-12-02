@@ -1,0 +1,204 @@
+{
+  "scope": "Provisional source-build preflight of OLD02d snapshot; NOT actual ZIP/extraction, report verification or G3 acceptance",
+  "source_identity": "02d1e0fd847575a52a67c44b70fc65f7e8df1d12f1ada836c674cd1b37e546a6",
+  "copied_at_utc": "2026-12-01T23:37:40Z",
+  "raw_directory": "/tmp/cse180-portability-preflight-20261201-Mpq1iY",
+  "copied_workspace": "/tmp/cse180-portability-preflight-20261201-Mpq1iY/CSE180",
+  "files_copied": 367,
+  "bytes_copied": 22853274,
+  "packages": [
+    {
+      "path": "src/CSE_180_Project/detector/package.xml",
+      "name": "detector",
+      "sha256": "1c32453912612d8cf493c1f7ec36f14271423eed42aed57496334c9bd3911a82"
+    },
+    {
+      "path": "src/gotogoal/package.xml",
+      "name": "gotogoal",
+      "sha256": "4e17074e9e9a126fd3a801fc878e3a6669750fbd94185ce11110074a82943e3c"
+    },
+    {
+      "path": "src/patrol/package.xml",
+      "name": "patrol",
+      "sha256": "3c8fab16a7acf2e3b5221ee94682933c413a732a876d28486761202aa0812886"
+    },
+    {
+      "path": "src/safedrive/package.xml",
+      "name": "safedrive",
+      "sha256": "511aec14b0a862558c63b961033c949e860f3dc44edbdc25c7d0eff36129794a"
+    },
+    {
+      "path": "src/scout/package.xml",
+      "name": "scout",
+      "sha256": "81bb44923684f0dfca56189cdd3d0d48abdeda99a1648c1fac9e11cab8627f6c"
+    },
+    {
+      "path": "src/CSE_180_Project/search/package.xml",
+      "name": "search",
+      "sha256": "b638fb30355140d754e0ba981ee647e99a02808ebb06625227256e3379c52ec1"
+    }
+  ],
+  "package_names": [
+    "detector",
+    "gotogoal",
+    "patrol",
+    "safedrive",
+    "scout",
+    "search"
+  ],
+  "source_identity_frozen_before_and_after_copy": true,
+  "source_identity_unchanged_after_build": true,
+  "project_build": {
+    "command": "bash scripts/project.sh build",
+    "directory": "/tmp/cse180-portability-preflight-20261201-Mpq1iY/CSE180/src/CSE_180_Project",
+    "exit": 0,
+    "reported_total": "21min 22s",
+    "reported_package_times": {
+      "detector": "25.9s",
+      "search": "20min 52s"
+    },
+    "fresh_copy_without_original_build_install": true
+  },
+  "all_six_build": {
+    "command": "python3 -m colcon build --executor sequential --event-handlers console_direct+",
+    "directory": "/tmp/cse180-portability-preflight-20261201-Mpq1iY/CSE180",
+    "exit": 0,
+    "reported_total": "13min 3s",
+    "reported_package_times": {
+      "detector": "14.4s",
+      "gotogoal": "2min 36s",
+      "patrol": "2min 23s",
+      "safedrive": "2min 53s",
+      "scout": "4min 12s",
+      "search": "44.1s"
+    },
+    "note": "Same isolated workspace: search/detector reuse their own freshly built artifacts from the first phase; no original CSE180 build/install sourced"
+  },
+  "resource_profile": "nice15; sequential colcon; MAKEFLAGS=-j1; CMAKE_BUILD_PARALLEL_LEVEL=1",
+  "cleared_prefixes_recorded_in_both_environments": true,
+  "external_mrtp_setup": "/MRTP/MRTP/install/setup.bash",
+  "ml_environment": "/opt/cse180-project-venv",
+  "final_prefix_audit": {
+    "scope": "Final provisional source-build prefix and compiled identity audit; not ZIP acceptance",
+    "source_identity": "02d1e0fd847575a52a67c44b70fc65f7e8df1d12f1ada836c674cd1b37e546a6",
+    "compile_command_count": 22,
+    "compile_commands_sha256": "74ec238588bd46fb5cdd89f9651abaeef4cd2af9f55ab1c222c8434465094c86",
+    "forbidden_prefixes": [
+      "/MRTP/CSE180/",
+      "/tmp/cse180-build-cache-dec01",
+      "/tmp/cse180-install-cache-dec01"
+    ],
+    "commands_with_original_cse180_prefixes": 0,
+    "built_binary": "/tmp/cse180-portability-preflight-20261201-Mpq1iY/CSE180/install/search/lib/search/search",
+    "built_binary_sha256": "9728e18c514f47c61f85775b596ed9338ebbedf6af0829cc35c1d06fd265261c",
+    "compiled_identity_present": true,
+    "copy_identity_after_build": "02d1e0fd847575a52a67c44b70fc65f7e8df1d12f1ada836c674cd1b37e546a6",
+    "build_exits": [
+      0,
+      0,
+      0
+    ],
+    "pass": true
+  },
+  "source_build_preflight_passed": true,
+  "executed_ros_or_gazebo_nodes": false,
+  "performed_git_actions": false,
+  "modified_original_production_build_or_install": false,
+  "archive_created": false,
+  "actual_zip_extracted": false,
+  "report_verified": false,
+  "g3_acceptance_pass_claimed": false,
+  "final_packaging_acceptance": false,
+  "raw_artifact_hashes": [
+    {
+      "path": "/tmp/cse180-portability-preflight-20261201-Mpq1iY/inventory-copy.rb",
+      "bytes": 3611,
+      "sha256": "49a4c8d87a35decb56887d259a05d7578398a8a1b68a791f6aecac854d4bee6b"
+    },
+    {
+      "path": "/tmp/cse180-portability-preflight-20261201-Mpq1iY/copy.json",
+      "bytes": 2673,
+      "sha256": "eb0cc3f50c91ed62f689a6ffdf652402647cb99dbf60f791c67f06713120b0c7"
+    },
+    {
+      "path": "/tmp/cse180-portability-preflight-20261201-Mpq1iY/copied-files.json",
+      "bytes": 65760,
+      "sha256": "660102d7ed3384d8ed3360892feeff584c315e96357ad4d8a6193a5687435f1d"
+    },
+    {
+      "path": "/tmp/cse180-portability-preflight-20261201-Mpq1iY/copy.log",
+      "bytes": 2282,
+      "sha256": "8fbdb5360b83fe56ba75c2249ef279183ae2ddaadf8217bc6b379d5bee8e03fa"
+    },
+    {
+      "path": "/tmp/cse180-portability-preflight-20261201-Mpq1iY/copy.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-portability-preflight-20261201-Mpq1iY/build-preflight.sh",
+      "bytes": 4820,
+      "sha256": "997ed94e1ee4127aa230ad5a507736725991ddd2172e134551b871a42ddbdd04"
+    },
+    {
+      "path": "/tmp/cse180-portability-preflight-20261201-Mpq1iY/colcon-defaults.yaml",
+      "bytes": 30,
+      "sha256": "e17f4d01644ce15579aa38e32a983e6399a755445a920776041334e87a7b1e99"
+    },
+    {
+      "path": "/tmp/cse180-portability-preflight-20261201-Mpq1iY/project-build-environment.json",
+      "bytes": 2971,
+      "sha256": "299048185354dbc29e6270a55f23d469d548c10f7fd5ba3524c65805af3a2686"
+    },
+    {
+      "path": "/tmp/cse180-portability-preflight-20261201-Mpq1iY/project-build.log",
+      "bytes": 146,
+      "sha256": "f08938a7252b7e61527006ab9cd1ac915b688d9c2d905171863cfec6716559d0"
+    },
+    {
+      "path": "/tmp/cse180-portability-preflight-20261201-Mpq1iY/project-build.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-portability-preflight-20261201-Mpq1iY/all-six-build-environment.json",
+      "bytes": 2816,
+      "sha256": "2ad9329da6a4e206ad3744c59489868d23a64fd1b4697ecfebab44ba9a795617"
+    },
+    {
+      "path": "/tmp/cse180-portability-preflight-20261201-Mpq1iY/all-six-package-list.txt",
+      "bytes": 261,
+      "sha256": "b2f2bbbc4e18552b8e58ac5989dfa1a86ff3228b1f2c00f0d2c91946a48c9efd"
+    },
+    {
+      "path": "/tmp/cse180-portability-preflight-20261201-Mpq1iY/all-six-build.log",
+      "bytes": 27601,
+      "sha256": "9c3dcacae43b2469847ba3dffa0bdd5f7c8e11f0b2a52eb778ad93fb7bbba923"
+    },
+    {
+      "path": "/tmp/cse180-portability-preflight-20261201-Mpq1iY/all-six-build.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-portability-preflight-20261201-Mpq1iY/copied-identity-after-build.txt",
+      "bytes": 65,
+      "sha256": "a897164552a0eda2b7296a549cba23edca630d67df4b63d01e06d63621299c96"
+    },
+    {
+      "path": "/tmp/cse180-portability-preflight-20261201-Mpq1iY/preflight.json",
+      "bytes": 1663,
+      "sha256": "f4a67cca6f9cbada6c6f7c08816064ec345262a13a7d5b9f2194d39130e4b4ed"
+    },
+    {
+      "path": "/tmp/cse180-portability-preflight-20261201-Mpq1iY/compile-prefix-audit.json",
+      "bytes": 894,
+      "sha256": "f4b07615f68e74314f42c5fac4d0cadb3935443f8d73760612796b3deddf7786"
+    },
+    {
+      "path": "/tmp/cse180-portability-preflight-20261201-Mpq1iY/runner.log",
+      "bytes": 1663,
+      "sha256": "f4a67cca6f9cbada6c6f7c08816064ec345262a13a7d5b9f2194d39130e4b4ed"
+    }
+  ]
+}
