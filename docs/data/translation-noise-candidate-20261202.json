@@ -1,0 +1,541 @@
+{
+  "schema_version": 1,
+  "date_utc": "2026-12-02",
+  "scope": "Prospective two-field AMCL translation-noise calibration candidate; no configuration edit, candidate runtime result, fitted noise model or acceptance PASS",
+  "candidate_status_at_preparation": "UNRUN; new source identity and actual effective parameter dump required before trial",
+  "candidate": {
+    "alpha3": {
+      "baseline": 0.2,
+      "proposed": 0.001
+    },
+    "alpha4": {
+      "baseline": 0.2,
+      "proposed": 0.001
+    },
+    "retain_alpha1_alpha2_alpha5": 0.2,
+    "variance_ratio_candidate_to_baseline": 0.005,
+    "sigma_ratio_candidate_to_baseline": 0.07071067811865475,
+    "statistical_fit": false,
+    "native_truth_in_production_or_initialization": false
+  },
+  "model": {
+    "primary_source_url": "https://raw.githubusercontent.com/ros-navigation/navigation2/1.3.12/nav2_amcl/src/motion_model/differential_motion_model.cpp",
+    "downloaded_versioned_source": {
+      "path": "/tmp/cse180-amcl-alpha4-review-20261202/differential_motion_model-1.3.12.cpp",
+      "bytes": 3848,
+      "sha256": "3d543e7115a0c52714af2ec7715ce82a0274499b4c8fb062609e23de737c60b0"
+    },
+    "installed_package": "ros-jazzy-nav2-amcl 1.3.12-1noble.20260615.153115",
+    "binary_source_equivalence_verified": false,
+    "translation_variance": "alpha3*d^2+alpha4*r1_noise^2+alpha4*r2_noise^2",
+    "rotation1_rule": "If translation<.01m, rotation1=0; otherwise bearing minus prior heading",
+    "symmetric_noise_angle": "min(abs(wrap(r)),abs(wrap(r-pi))) for each rotation",
+    "rotation_variances": "alpha1*r1_noise^2+alpha2*d^2 and alpha1*r2_noise^2+alpha2*d^2; unchanged",
+    "alpha5": "Not used by the configured DifferentialMotionModel",
+    "scale_examples": [
+      {
+        "case": "straight",
+        "translation_m": 0.05,
+        "r1_noise_rad": 0,
+        "r2_noise_rad": 0,
+        "baseline_sigma_m": 0.0223606797749979,
+        "candidate_sigma_m": 0.0015811388300841897
+      },
+      {
+        "case": "pure_small_spin",
+        "translation_m": 0,
+        "r1_noise_rad": 0,
+        "r2_noise_rad": 0.05,
+        "baseline_sigma_m": 0.0223606797749979,
+        "candidate_sigma_m": 0.0015811388300841897
+      },
+      {
+        "case": "illustrative_combined_update",
+        "translation_m": 0.05,
+        "r1_noise_rad": 0,
+        "r2_noise_rad": 0.05,
+        "baseline_sigma_m": 0.0316227766016838,
+        "candidate_sigma_m": 0.00223606797749979
+      }
+    ],
+    "scale_examples_are_not_measured_estimate_errors": true
+  },
+  "baseline": {
+    "run": "/tmp/cse180-validation/20261202-position-heading-policy-01/trial-01",
+    "source_identity": "620408873ca9020b97c85ee42b8d2a6168a1b6288c2d6632717a81c0f7a7358c",
+    "mission_status": "failed",
+    "mission_reason": "achieved_pose_gate_failed",
+    "views_completed": 8,
+    "views_required": 16,
+    "recorders_exit": {
+      "native": 0,
+      "bag": 0
+    },
+    "amcl_sources": 733,
+    "paired_amcl_sources": 733,
+    "pair_skips": 0,
+    "method": "Exact recorded AMCL source stamps with <=50ms native/odom TF bracketing, shortest-arc quaternion SLERP/linear translation. Pure rotation<=1e-6m odom translation and>=.05rad yaw; moving windows>=.05m, curved if yaw>=.05rad. Residual vectors expressed in each trajectory initial body frame. Spin map deltas use recorded source-time map<-odom interpolation, while AMCL-window map deltas use directly recorded AMCL base estimates.",
+    "window_statistics": {
+      "near_straight_translation": {
+        "count": 140,
+        "distributions": {
+          "odom_translation_m": {
+            "count": 140,
+            "minimum": 0.05074061392104839,
+            "median": 0.0692451718995917,
+            "p95": 0.07975865291474274,
+            "maximum": 0.0828719316646314,
+            "mean": 0.06732527749900725,
+            "rms": 0.0677723081174395
+          },
+          "native_translation_m": {
+            "count": 140,
+            "minimum": 0.05053083187670612,
+            "median": 0.0691907862275544,
+            "p95": 0.07962147729828768,
+            "maximum": 0.08263598811870461,
+            "mean": 0.06728281680794838,
+            "rms": 0.06772929952208867
+          },
+          "body_translation_vector_residual_m": {
+            "count": 140,
+            "minimum": 3.1725317572010084e-08,
+            "median": 2.341021235491425e-05,
+            "p95": 0.00021691664581033207,
+            "maximum": 0.0003685844762312109,
+            "mean": 4.77132527576592e-05,
+            "rms": 8.565491720616828e-05
+          },
+          "translation_magnitude_residual_m": {
+            "count": 140,
+            "minimum": -1.3693950788262743e-05,
+            "median": 1.3815280383546596e-05,
+            "p95": 0.00021229576817463625,
+            "maximum": 0.0003685505006392614,
+            "mean": 4.2460691058878196e-05,
+            "rms": 8.42647494927737e-05
+          },
+          "signed_yaw_residual_rad": {
+            "count": 140,
+            "minimum": -0.0025960591822433154,
+            "median": 0.00013843451172912413,
+            "p95": 0.0007702954995684255,
+            "maximum": 0.0011208047298256023,
+            "mean": 0.00018385231001064845,
+            "rms": 0.00041952541046004656
+          },
+          "absolute_yaw_residual_rad": {
+            "count": 140,
+            "minimum": 1.7054279971561942e-07,
+            "median": 0.00014702540135633191,
+            "p95": 0.0008004876800205181,
+            "maximum": 0.0025960591822433154,
+            "mean": 0.0002463251033103716,
+            "rms": 0.00041952541046004656
+          },
+          "amcl_map_estimate_translation_m": {
+            "count": 140,
+            "minimum": 0.041503601258586945,
+            "median": 0.06729845088817579,
+            "p95": 0.08217531031305686,
+            "maximum": 0.09238634870226849,
+            "mean": 0.0671196903350346,
+            "rms": 0.0678194612899222
+          },
+          "amcl_native_xy_error_after_m": {
+            "count": 140,
+            "minimum": 0.003665644399422434,
+            "median": 0.07477978639769246,
+            "p95": 0.11230670897209338,
+            "maximum": 0.19444155753914247,
+            "mean": 0.06968695300567934,
+            "rms": 0.07723812684352217
+          }
+        }
+      },
+      "curved_translation": {
+        "count": 6,
+        "distributions": {
+          "odom_translation_m": {
+            "count": 6,
+            "minimum": 0.05257866558305584,
+            "median": 0.057799278173864335,
+            "p95": 0.06510862768840131,
+            "maximum": 0.06510862768840131,
+            "mean": 0.05881471739391308,
+            "rms": 0.05897142184556944
+          },
+          "native_translation_m": {
+            "count": 6,
+            "minimum": 0.05222438033033061,
+            "median": 0.057659572510621884,
+            "p95": 0.06513169434675194,
+            "maximum": 0.06513169434675194,
+            "mean": 0.05861091330050796,
+            "rms": 0.0587744669718108
+          },
+          "body_translation_vector_residual_m": {
+            "count": 6,
+            "minimum": 0.00010227573685705562,
+            "median": 0.00028228493791948204,
+            "p95": 0.00035521580462344196,
+            "maximum": 0.00035521580462344196,
+            "mean": 0.00024368874818236753,
+            "rms": 0.00026475605260974783
+          },
+          "translation_magnitude_residual_m": {
+            "count": 6,
+            "minimum": -2.3066658350626157e-05,
+            "median": 0.0002802329964611619,
+            "p95": 0.0003542852527252324,
+            "maximum": 0.0003542852527252324,
+            "mean": 0.00020380409340512579,
+            "rms": 0.0002572570906497513
+          },
+          "signed_yaw_residual_rad": {
+            "count": 6,
+            "minimum": -0.0036234498666464915,
+            "median": 0.000578734358778258,
+            "p95": 0.0009655355636849425,
+            "maximum": 0.0009655355636849425,
+            "mean": -0.0006306303728302181,
+            "rms": 0.0020405316800860833
+          },
+          "absolute_yaw_residual_rad": {
+            "count": 6,
+            "minimum": 0.0003946141089420374,
+            "median": 0.0008851042606328706,
+            "p95": 0.0036234498666464915,
+            "maximum": 0.0036234498666464915,
+            "mean": 0.0016065227857709706,
+            "rms": 0.0020405316800860833
+          },
+          "amcl_map_estimate_translation_m": {
+            "count": 6,
+            "minimum": 0.04538710837888213,
+            "median": 0.054906307474535884,
+            "p95": 0.058144903561818666,
+            "maximum": 0.058144903561818666,
+            "mean": 0.05320720285073954,
+            "rms": 0.05344055535047102
+          },
+          "amcl_native_xy_error_after_m": {
+            "count": 6,
+            "minimum": 0.04698582309174122,
+            "median": 0.09704121123226075,
+            "p95": 0.13842405802166607,
+            "maximum": 0.13842405802166607,
+            "mean": 0.093563150713318,
+            "rms": 0.10076580892607266
+          }
+        }
+      },
+      "pure_rotation": {
+        "count": 207,
+        "distributions": {
+          "odom_translation_m": {
+            "count": 207,
+            "minimum": 1.790180836524724e-15,
+            "median": 3.573660124903687e-13,
+            "p95": 1.2594748933421205e-12,
+            "maximum": 2.800311773817045e-12,
+            "mean": 4.599110057727222e-13,
+            "rms": 6.206162895687466e-13
+          },
+          "native_translation_m": {
+            "count": 207,
+            "minimum": 6.660359491049806e-06,
+            "median": 1.0108845876902457e-05,
+            "p95": 0.00016374560979162927,
+            "maximum": 0.0003212111949028528,
+            "mean": 3.25877954562628e-05,
+            "rms": 6.688149853775855e-05
+          },
+          "body_translation_vector_residual_m": {
+            "count": 207,
+            "minimum": 6.660359375992438e-06,
+            "median": 1.0108845879162727e-05,
+            "p95": 0.0001637456089506182,
+            "maximum": 0.00032121119390102985,
+            "mean": 3.258779531768542e-05,
+            "rms": 6.688149820845951e-05
+          },
+          "translation_magnitude_residual_m": {
+            "count": 207,
+            "minimum": -0.0003212111938525175,
+            "median": -1.0108845467267049e-05,
+            "p95": -9.127827722693865e-06,
+            "maximum": -6.660359202525419e-06,
+            "mean": -3.258779499635179e-05,
+            "rms": 6.688149813356609e-05
+          },
+          "signed_yaw_residual_rad": {
+            "count": 207,
+            "minimum": -0.005190526014776653,
+            "median": 0.0035902101508926694,
+            "p95": 0.004834228598196323,
+            "maximum": 0.006064339321512956,
+            "mean": 0.00249799299158556,
+            "rms": 0.0036523666593391802
+          },
+          "absolute_yaw_residual_rad": {
+            "count": 207,
+            "minimum": 0.0006864188567363705,
+            "median": 0.0035903441973364203,
+            "p95": 0.004876274398592756,
+            "maximum": 0.006064339321512956,
+            "mean": 0.00357087061464242,
+            "rms": 0.0036523666593391802
+          },
+          "amcl_map_estimate_translation_m": {
+            "count": 207,
+            "minimum": 0.0012128014178901566,
+            "median": 0.009302667513300618,
+            "p95": 0.0418595871291996,
+            "maximum": 0.18235981083966515,
+            "mean": 0.015834557441682558,
+            "rms": 0.029858647129605485
+          },
+          "amcl_native_xy_error_after_m": {
+            "count": 207,
+            "minimum": 0.041647110851813586,
+            "median": 0.10796224570234308,
+            "p95": 0.18637812953255073,
+            "maximum": 0.20735046243500746,
+            "mean": 0.11216477127489527,
+            "rms": 0.12117340003004422
+          }
+        }
+      }
+    },
+    "turn_and_translation_windows": {
+      "definition": "Actual consecutive AMCL updates with odom translation>1um and |yaw|>=.05rad, including updates triggered by rotation before .05m travel; descriptive only",
+      "count": 354,
+      "distributions": {
+        "odom_translation_m": {
+          "count": 354,
+          "minimum": 3.5560830363768845e-05,
+          "median": 0.010329420635490381,
+          "p95": 0.04112692674772114,
+          "maximum": 0.06510862768840131,
+          "mean": 0.01380733849139409,
+          "rms": 0.01832241625516115
+        },
+        "native_translation_m": {
+          "count": 354,
+          "minimum": 1.1466357844789831e-06,
+          "median": 0.010209101168772085,
+          "p95": 0.04109948861767816,
+          "maximum": 0.06513169434675194,
+          "mean": 0.013668602430731739,
+          "rms": 0.018168452574617407
+        },
+        "body_translation_vector_residual_m": {
+          "count": 354,
+          "minimum": 1.5769043655731914e-06,
+          "median": 4.271287743731072e-05,
+          "p95": 0.0004195061022882693,
+          "maximum": 0.0005457647655863138,
+          "mean": 0.00014998202507716504,
+          "rms": 0.0002196447491357237
+        },
+        "absolute_yaw_residual_rad": {
+          "count": 354,
+          "minimum": 1.938627219311151e-07,
+          "median": 0.002966566955573735,
+          "p95": 0.003787471846290913,
+          "maximum": 0.004188298310807345,
+          "mean": 0.002196441018241643,
+          "rms": 0.0026242544450868713
+        },
+        "amcl_map_estimate_translation_m": {
+          "count": 354,
+          "minimum": 0.0003334448869399163,
+          "median": 0.015360976452800707,
+          "p95": 0.053477479471536596,
+          "maximum": 0.21170522569329595,
+          "mean": 0.02153563272369118,
+          "rms": 0.03365416449463816
+        }
+      }
+    },
+    "event_time_spin_gate_pairs": [
+      {
+        "start_event_sim_ns": 350181000000,
+        "gate_event_sim_ns": 358656000000,
+        "native_net_xy_m": 0.0005124681544803818,
+        "map_y_shift_m": 0.12377823810670918,
+        "map_native_xy_error_before_m": 0.07760199052100478,
+        "map_native_xy_error_after_m": 0.07846474207399133,
+        "gate_xy_error_m": 0.11543557846065887,
+        "gate_yaw_error_rad": 0.08993758325342392
+      },
+      {
+        "start_event_sim_ns": 403881000000,
+        "gate_event_sim_ns": 413085000000,
+        "native_net_xy_m": 0.00036577964509113394,
+        "map_y_shift_m": 0.18673369926045247,
+        "map_native_xy_error_before_m": 0.10391939518066876,
+        "map_native_xy_error_after_m": 0.10325190165707693,
+        "gate_xy_error_m": 0.19851410849927192,
+        "gate_yaw_error_rad": 0.07423349855655616
+      }
+    ],
+    "event_pair_timing_limit": "Literal event times, not control-pose source stamps; native interpolated within50ms brackets; no exact gate-query instrumentation",
+    "cohort_image_time_map_native_error": {
+      "xy": {
+        "count": 280,
+        "minimum": 1.295117383069527e-05,
+        "median": 0.14657128701449845,
+        "p95": 0.2581629890523464,
+        "maximum": 0.28291171899261425,
+        "mean": 0.13256069605925452,
+        "rms": 0.15274659685449388
+      },
+      "yaw": {
+        "count": 280,
+        "minimum": 1.535792160112237e-09,
+        "median": 0.006979511322676268,
+        "p95": 0.038213895612959625,
+        "maximum": 0.05931508476201802,
+        "mean": 0.01105049264243084,
+        "rms": 0.01648294361917245
+      }
+    },
+    "cohort_image_time_scope_ns": [
+      76401000000,
+      215901000000
+    ],
+    "cohort_image_time_count": 280,
+    "cohort_scope": "Initial finite source cohort only, not all later tight-spin sources"
+  },
+  "historical_adverse_evidence": {
+    "alpha4_only_retained_state_trial": "Failed with yaw coasting and cohort map/native XY error maximum .390650m; starting error already .090292m; causality not isolated",
+    "earlier_useful_map_correction": "Earlier lifecycle run improved event-time map/native XY error .180508442 to .063601156m during a failed tight Spin; do not suppress useful correction",
+    "references": [
+      {
+        "path": "/MRTP/CSE180/src/CSE_180_Project/docs/alpha4-candidate-validation.md",
+        "bytes": 8066,
+        "sha256": "dc341d95ffcc82ce82ad8a85f3525b9700266bc782faa8ad8f9d608e8f286f07"
+      },
+      {
+        "path": "/MRTP/CSE180/src/CSE_180_Project/docs/alpha4-candidate-terminal.md",
+        "bytes": 1060,
+        "sha256": "3b3b01c8cf7517c414df72f2d42e84cfc606caf8cc18a8c326f86953dabd8516"
+      },
+      {
+        "path": "/MRTP/CSE180/src/CSE_180_Project/docs/amcl-motion-noise-validation.md",
+        "bytes": 6336,
+        "sha256": "041b59560ae8fd74fbf5aec353637d485bfb70b1cc858ff01ab815dba413412d"
+      },
+      {
+        "path": "/MRTP/CSE180/src/CSE_180_Project/docs/data/amcl-motion-noise-validation-20261202.json",
+        "bytes": 22783,
+        "sha256": "a98904c9b45462158cfee896551de2a9d79c471f2b5d6b94e5ea45f997dae574"
+      }
+    ]
+  },
+  "risks": [
+    "Correlated finite body residual windows include deterministic timing, scale/contact and interpolation effects; P95 is not Gaussian sigma or a fitted alpha",
+    "Both alpha3 and alpha4 change together, preventing isolated single-parameter attribution",
+    "Reduced translation proposal can underrepresent slip/curved motion and restrict recovery from wrong initial or accumulated positions",
+    "Alpha1/2 retain angular uncertainty; rotation-to-position coupling and laser weighting/resampling can still move estimates",
+    "Stable map gates alone can pass at physically wrong poses; no causal proof that alpha3/4 caused observed shifts"
+  ],
+  "prospective_protocol_requirements": [
+    "Fresh ordinary course initialization; no native/world-truth seeding or runtime truth feedback",
+    "Predeclare two two-stop16-view/home repetitions, source identity, all effective parameters and failure retention before motion",
+    "Preserve current heading policy, StableGoalChecker/stopped/dwell, scan/laser settings, strict view/home/person gates, source-time TF/depth, retries and deadlines",
+    "Record native plus odom/map source-time comparisons through actual curved transits and every credited view; report phasewise median/P95/max, source counts/gaps and update-size distributions",
+    "Review useful correction, native physical positioning and scan health; quieter map or mission completion alone is insufficient",
+    "Two smoke passes do not prove full74-stop mission, geometry coverage or person accuracy"
+  ],
+  "artifact_refs": [
+    {
+      "path": "/tmp/cse180-validation/20261202-position-heading-policy-01/trial-01/mission.json",
+      "bytes": 131185,
+      "sha256": "e7b89ab811b13d804a30301efe79a363871e1e173176f99e86f646dfd7bff1b2"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-position-heading-policy-01/trial-01/mission.json.events.jsonl",
+      "bytes": 86657,
+      "sha256": "836bb099ab6f5dc651f5eaec4114525abf8ed06298dc2faa277913a229587ba5"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-position-heading-policy-01/trial-01/native-poses.meta.json",
+      "bytes": 2247,
+      "sha256": "61509e9c218efa382ce0157956a1ba26880deb17cdc9602f7a06bf4a0f2ad671"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-position-heading-policy-01/trial-01/native-poses.jsonl",
+      "bytes": 8538582,
+      "sha256": "e0db7685718e1ea5bd01621ef24c54faa2ae24414af595a9c45f34c8c00da7ab"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-position-heading-policy-01/trial-01/raw-bag/raw-bag_0.db3",
+      "bytes": 36532224,
+      "sha256": "bc51fce81bc3efed47911be30ff9662a5067696fc09e674b30f7a821e86c43a0"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-position-heading-policy-01/trial-01/recorder.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/validation-tools/decode-scan-motion.rb",
+      "bytes": 3839,
+      "sha256": "8a67d3a67cdebb5e2249d65ac70b03faf3160027a0a48883f689e28c83917b4c"
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/validation-tools/pair-scan-motion.rb",
+      "bytes": 5721,
+      "sha256": "55273ab9981e5121d2d1b61e770c8c56c6b933aec66449e822860ab0e4843741"
+    },
+    {
+      "path": "/tmp/cse180-position-heading-policy-trial-01-offline/motion-driver.rb",
+      "bytes": 9540,
+      "sha256": "c3e6dd5ac78ee4a09434ac89984e4f2e0219d6977db8fc517f5e63dc5269ddf4"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-position-heading-policy-01/trial-01/source-safety-v2.json",
+      "bytes": 483061,
+      "sha256": "c321d359f2a9cb4cd40d1e99c976a8631916e746743a19be66a79fa9434bcaad"
+    },
+    {
+      "path": "/tmp/cse180-position-heading-policy-trial-01-offline/motion/trial-01/analysis.json",
+      "bytes": 712438,
+      "sha256": "3e25e3b9b570f022af1af0ec78b0bc44f275bc0db83488f7c147b6cb48f45e34"
+    },
+    {
+      "path": "/tmp/cse180-position-heading-policy-trial-01-offline/refine.rb",
+      "bytes": 3978,
+      "sha256": "042957dbae2bbfe9a01833c9b1ecc9518da2ddd5b7ba06cb7acd3ce4ff6c1b0d"
+    },
+    {
+      "path": "/tmp/cse180-position-heading-policy-trial-01-offline/motion/refined.json",
+      "bytes": 62770,
+      "sha256": "daf325b5ece2c640faf589f03a8cc01762e8dad2cce8bb12c6267be65cad3a28"
+    },
+    {
+      "path": "/tmp/cse180-position-heading-policy-trial-01-offline/motion/summary.json",
+      "bytes": 18338,
+      "sha256": "ae355bbcc3578d6e551d117dcddde3f2ec3a80d0b69195ff355a6f2bb7205de7"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-position-heading-policy-01/trial-01/amcl-before.yaml",
+      "bytes": 1868,
+      "sha256": "edd57309f9de6582925ff0b2174b24ce815e120a9997182297d0542a3a792030"
+    }
+  ],
+  "formula_checks": {
+    "cases": 3,
+    "assertions_passed": 3,
+    "scope": "Deterministic sigma-ratio arithmetic only; no stochastic fit or ROS execution"
+  },
+  "preparation": {
+    "core_or_config_changed": false,
+    "ROS_Gazebo_Git_or_original_build_run": false,
+    "SQLite_opened": false,
+    "known_person_positions_used": false
+  }
+}
