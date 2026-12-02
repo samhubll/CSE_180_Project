@@ -1,0 +1,400 @@
+// Copyright 2026 CSE180 student
+// SPDX-License-Identifier: Apache-2.0
+// Validation recording only: no truth input, motion, TF or ROS publications.
+#include <algorithm>
+#include <array>
+#include <chrono>
+#include <cmath>
+#include <csignal>
+#include <deque>
+#include <filesystem>
+#include <fstream>
+#include <iomanip>
+#include <iostream>
+#include <limits>
+#include <map>
+#include <set>
+#include <sstream>
+#include <stdexcept>
+#include <thread>
+#include <fcntl.h>
+#include <unistd.h>
+#include <openssl/sha.h>
+#include "nlohmann/json.hpp"
+#include "rclcpp/rclcpp.hpp"
+#include "sensor_msgs/msg/image.hpp"
+#include "vision_msgs/msg/detection2_d_array.hpp"
+
+namespace
+{
+using Json = nlohmann::json;
+using Image = sensor_msgs::msg::Image;
+using Array = vision_msgs::msg::Detection2DArray;
+using Steady = std::chrono::steady_clock;
+constexpr int64_t kHistoryNs = 8000000000LL;
+constexpr uint64_t kHistoryBytes = 64ULL * 1024 * 1024;
+constexpr std::size_t kHistoryFrames = 160;
+constexpr std::size_t kPendingArrays = 40;
+volatile std::sig_atomic_t interrupted = 0;
+void stop_requested(int signal) {interrupted = signal;}
+int64_t stamp(const std_msgs::msg::Header & header)
+{
+  if (header.stamp.sec < 0 || header.stamp.nanosec >= 1000000000U) {return 0;}
+  return int64_t(header.stamp.sec) * 1000000000LL + header.stamp.nanosec;
+}
+bool valid_header(const std_msgs::msg::Header & h)
+{return stamp(h) > 0 && !h.frame_id.empty() && h.frame_id.size() <= 256;}
+bool same_header(const std_msgs::msg::Header & a, const std_msgs::msg::Header & b)
+{
+  return valid_header(a) && valid_header(b) && stamp(a) == stamp(b) && a.frame_id == b.frame_id;
+}
+bool identity_valid(const std::string & s)
+{
+  return s.size() == 64 && std::all_of(s.begin(), s.end(), [](char c) {
+      return (c >= '0' && c <= '9') || (c >= 'a' && c <= 'f');});
+}
+bool valid_rgb(const Image & image)
+{
+  const uint64_t required = uint64_t(image.step) * image.height;
+  return valid_header(image.header) && image.encoding == "rgb8" && image.width > 0 &&
+         image.height > 0 && image.width <= 4096 && image.height <= 4096 &&
+         image.step >= uint64_t(image.width) * 3 && required == image.data.size() &&
+         required <= 4ULL * 1024 * 1024;
+}
+bool valid_array(const Array & array)
+{
+  if (!valid_header(array.header) || array.detections.size() > 256) {return false;}
+  for (const auto & box : array.detections) {
+    if (!same_header(array.header, box.header) || box.id.size() > 256 ||
+      box.results.empty() || box.results.size() > 16 ||
+      !std::isfinite(box.bbox.center.position.x) || !std::isfinite(box.bbox.center.position.y) ||
+      !std::isfinite(box.bbox.center.theta) ||
+      !std::isfinite(box.bbox.size_x) || !std::isfinite(box.bbox.size_y) ||
+      box.bbox.size_x <= 0 || box.bbox.size_y <= 0) {return false;}
+    for (const auto & result : box.results) {
+      const auto & h = result.hypothesis;
+      if (h.class_id.empty() || h.class_id.size() > 128 ||
+        !std::isfinite(h.score) || h.score < 0 || h.score > 1) {return false;}
+    }
+  }
+  return true;
+}
+bool within_budget(int64_t frames, int64_t bytes, uint64_t next, int64_t maximum, int64_t limit)
+{
+  return frames >= 0 && bytes >= 0 && maximum > 0 && limit > 0 && frames < maximum &&
+         bytes <= limit && next <= uint64_t(limit - bytes);
+}
+std::string terminal_status(const Json & value, const std::string & identity)
+{
+  if (value.at("source_identity") != identity || !value.at("schema_version").is_number_integer() ||
+    value.at("schema_version") != 1) {throw std::runtime_error("mission_identity_or_schema_mismatch");}
+  const auto status = value.at("status").get<std::string>();
+  return status == "completed" || status == "failed" || status == "cancelled" ? status : "";
+}
+std::string recording_status(bool complete, bool signal, bool budget, bool fault, bool drops,
+  int64_t images, bool terminal)
+{
+  if (signal) {return "partial_signal";}
+  if (fault) {return "recording_fault";}
+  if (budget) {return "partial_budget";}
+  if (!complete) {return "partial_waiting_for_mission";}
+  if (drops) {return "partial_inputs";}
+  if (images == 0) {return "complete_without_captured_images";}
+  return terminal ? "complete_after_matching_terminal" : "complete_duration_window";
+}
+std::string sha256(const unsigned char * bytes, std::size_t size)
+{
+  std::array<unsigned char, SHA256_DIGEST_LENGTH> digest;
+  SHA256(bytes, size, digest.data());
+  std::ostringstream out; out << std::hex << std::setfill('0');
+  for (unsigned char value : digest) {out << std::setw(2) << unsigned(value);}
+  return out.str();
+}
+std::vector<unsigned char> ppm(const Image & image)
+{
+  if (!valid_rgb(image)) {throw std::runtime_error("Invalid RGB layout");}
+  const std::string header = "P6\n" + std::to_string(image.width) + " " +
+    std::to_string(image.height) + "\n255\n";
+  std::vector<unsigned char> result(header.begin(), header.end());
+  result.reserve(header.size() + uint64_t(image.width) * image.height * 3);
+  for (uint32_t row = 0; row < image.height; ++row) {
+    const auto first = image.data.begin() + uint64_t(row) * image.step;
+    result.insert(result.end(), first, first + uint64_t(image.width) * 3);
+  }
+  return result;
+}
+void write_new(const std::filesystem::path & path, const unsigned char * data, std::size_t size)
+{
+  const int fd = open(path.c_str(), O_WRONLY | O_CREAT | O_EXCL | O_NOFOLLOW | O_CLOEXEC, 0600);
+  if (fd < 0) {throw std::runtime_error("Cannot create new file: " + path.string());}
+  std::size_t written = 0;
+  while (written < size) {
+    const auto n = write(fd, data + written, size - written);
+    if (n < 0 && errno == EINTR) {continue;}
+    if (n <= 0) {close(fd); throw std::runtime_error("Image write failed");}
+    written += static_cast<std::size_t>(n);
+  }
+  if (close(fd) != 0) {throw std::runtime_error("Image close failed");}
+}
+struct History
+{
+  std::deque<Image::ConstSharedPtr> frames;
+  uint64_t bytes = 0;
+  void trim(int64_t now)
+  {
+    while (!frames.empty() && (frames.size() > kHistoryFrames || bytes > kHistoryBytes ||
+      now - stamp(frames.front()->header) > kHistoryNs))
+    {bytes -= frames.front()->data.size(); frames.pop_front();}
+  }
+  void add(Image::ConstSharedPtr image, int64_t now)
+  {bytes += image->data.size(); frames.push_back(std::move(image)); trim(now);}
+  Image::ConstSharedPtr find(const std_msgs::msg::Header & header) const
+  {
+    for (const auto & image : frames) {if (same_header(header, image->header)) {return image;}}
+    return {};
+  }
+};
+rclcpp::NodeOptions readonly_options()
+{
+  rclcpp::NodeOptions options;
+  options.enable_rosout(false).start_parameter_services(false).start_parameter_event_publisher(false)
+    .parameter_overrides({rclcpp::Parameter("start_type_description_service", false)});
+  return options;
+}
+class Capture : public rclcpp::Node
+{
+public:
+  Capture() : Node("validation_source_image_capture", readonly_options()), began_(Steady::now())
+  {
+    const bool ack = declare_parameter<bool>("acknowledge_validation", false);
+    identity_ = declare_parameter<std::string>("source_identity", "");
+    output_ = declare_parameter<std::string>("output_directory", "");
+    mission_ = declare_parameter<std::string>("mission_result_path", "");
+    duration_ = declare_parameter<double>("duration_wall_sec", 7200);
+    tail_ = declare_parameter<double>("post_mission_tail_wall_sec", 1);
+    maximum_ = declare_parameter<int64_t>("maximum_images", 1000);
+    limit_ = declare_parameter<int64_t>("maximum_capture_bytes", 268435456);
+    const auto rgb = declare_parameter<std::string>("rgb_topic", "/rgbd_camera/image");
+    const auto detections = declare_parameter<std::string>("detections_topic", "/people/detections");
+    capture_empty_ = declare_parameter<bool>("capture_empty_arrays", false);
+    if (!ack || !get_parameter("use_sim_time").as_bool() || !identity_valid(identity_) ||
+      output_.empty() || !std::filesystem::path(output_).is_absolute() ||
+      !std::isfinite(duration_) || duration_ < 3 || duration_ > 21600 ||
+      !std::isfinite(tail_) || tail_ < 0 || tail_ > 10 || maximum_ < 1 || maximum_ > 10000 ||
+      limit_ < 1024 || limit_ > 2147483648LL || rgb.empty() || detections.empty() ||
+      (!mission_.empty() && (!std::filesystem::path(mission_).is_absolute() ||
+      std::filesystem::exists(mission_)))) {throw std::runtime_error("Invalid validation parameters/new paths");}
+    std::filesystem::create_directories(std::filesystem::path(output_).parent_path());
+    if (!std::filesystem::create_directory(output_)) {throw std::runtime_error("Output directory already exists");}
+    std::filesystem::create_directory(std::filesystem::path(output_) / "images");
+    records_.open(std::filesystem::path(output_) / "frames.jsonl");
+    if (!records_) {throw std::runtime_error("Cannot open frames.jsonl");}
+    rgb_sub_ = create_subscription<Image>(rgb, rclcpp::SensorDataQoS(),
+      [this](Image::ConstSharedPtr image) {
+        ++rgb_received_; const auto source = stamp(image->header); const auto current = now().nanoseconds();
+        if (!valid_rgb(*image)) {drop("invalid_rgb", source); return;}
+        if (current <= 0) {++warmup_clock_; return;}
+        if (source <= newest_rgb_ || source > current + 100000000LL || current - source > kHistoryNs) {
+          drop("rgb_duplicate_reordered_or_outside_history", source); return;
+        }
+        newest_rgb_ = source; history_.add(std::move(image), current);
+      });
+    detection_sub_ = create_subscription<Array>(detections, rclcpp::QoS(10).reliable(),
+      [this](Array::ConstSharedPtr array) {
+        ++arrays_received_; const auto source = stamp(array->header); const auto current = now().nanoseconds();
+        if (!valid_array(*array)) {drop("invalid_detection_array_or_box_header", source); return;}
+        if (current <= 0) {++warmup_clock_; return;}
+        if (source <= newest_array_ || source > current + 100000000LL || current - source > kHistoryNs) {
+          drop("detection_duplicate_reordered_or_outside_history", source); return;
+        }
+        newest_array_ = source;
+        if (array->detections.empty()) {++empty_arrays_; if (!capture_empty_) {return;}}
+        else {++nonempty_arrays_;}
+        if (pending_.size() >= kPendingArrays) {drop("pending_capacity", stamp(pending_.front().array->header)); pending_.pop_front();}
+        pending_.push_back({std::move(array), current, wall()});
+      });
+    profile_ = {{"rgb_topic", rgb}, {"detections_topic", detections}, {"history_sim_sec", 8},
+      {"history_maximum_frames", 160}, {"history_maximum_bytes", kHistoryBytes},
+      {"maximum_pending_arrays", kPendingArrays}, {"pending_wall_timeout_sec", 5},
+      {"maximum_images", maximum_}, {"maximum_capture_bytes", limit_},
+      {"duration_wall_sec", duration_}, {"post_mission_tail_wall_sec", tail_},
+      {"capture_empty_arrays", capture_empty_},
+      {"accepted_encoding", "rgb8"}, {"maximum_rgb_payload_bytes", 4194304},
+      {"RGB_matching", "exact nonzero source stamp and frame; no nearest/latest fallback"}};
+    std::cout << "Source-image recorder armed; no motion or publications; " << output_ << std::endl;
+  }
+  bool tick()
+  {
+    const auto current = now().nanoseconds();
+    if (current > last_clock_) {++clock_progressions_; if (!first_clock_) {first_clock_ = current;}}
+    if (last_clock_ > 0 && current < last_clock_) {fault_ = "simulation_clock_rewind";}
+    last_clock_ = current; history_.trim(current);
+    if (!fault_.empty()) {return false;}
+    for (auto it = pending_.begin(); it != pending_.end();) {
+      const auto source = stamp(it->array->header);
+      const auto image = history_.find(it->array->header);
+      if (image && current >= source) {
+        try {save(*image, *it);} catch (const std::exception & error) {fault_ = error.what(); return false;}
+        it = pending_.erase(it);
+      }
+      else if (current - source > kHistoryNs || wall() - it->arrival_wall > 5) {
+        drop("missing_exact_rgb_history", source); it = pending_.erase(it);
+      } else {++it;}
+    }
+    if (!mission_.empty() && !terminal_ && std::filesystem::exists(mission_)) {
+      try {
+        if (std::filesystem::file_size(mission_) > 67108864) {
+          fault_ = "mission_result_exceeds_64MiB"; return false;
+        }
+        Json value; std::ifstream(mission_) >> value;
+        try {mission_terminal_ = terminal_status(value, identity_);}
+        catch (const std::exception & error) {fault_ = error.what();}
+        if (!mission_terminal_.empty()) {terminal_ = true; terminal_wall_ = wall();}
+      } catch (const std::exception &) {
+        if (mission_file_seen_wall_ < 0) {mission_file_seen_wall_ = wall();}
+        ++mission_parse_retries_;
+        if (wall() - mission_file_seen_wall_ > 3) {fault_ = "mission_JSON_unreadable_after_three_wall_seconds";}
+      }
+    }
+    if (!fault_.empty()) {return false;}
+    if (terminal_ && wall() - terminal_wall_ >= tail_) {completed_ = true; end_reason_ = "matching_new_mission_terminal_and_wall_tail"; return false;}
+    if (wall() >= duration_) {completed_ = mission_.empty(); end_reason_ = "wall_duration_reached"; return false;}
+    return true;
+  }
+  int finish()
+  {
+    if (interrupted) {end_reason_ = "interrupted_signal";}
+    else if (!fault_.empty()) {end_reason_ = "recording_fault";}
+    for (const auto & item : pending_) {drop("pending_at_end", stamp(item.array->header));}
+    records_.flush(); records_.close();
+    const bool pass = completed_ && !interrupted && fault_.empty() && !budget_exhausted_ &&
+      drops_.empty() && captured_ > 0 && clock_progressions_ >= 2 && records_.good();
+    Json result = {{"schema_version", 1}, {"tool", "source_image_capture"},
+      {"collector_source_sha256", SOURCE_IMAGE_CAPTURE_SHA}, {"source_context_identity", identity_},
+      {"use_sim_time", true}, {"acknowledge_validation", true}, {"read_only", true},
+      {"truth_or_target_count_input", false}, {"motion_or_publications", false}, {"profile", profile_},
+      {"collection_completed", completed_ && !interrupted}, {"interrupted", bool(interrupted)},
+      {"interruption_signal", int(interrupted)}, {"end_reason", end_reason_}, {"fault", fault_},
+      {"recording_only_pass", pass}, {"recognition_or_reliability_pass_claimed", false},
+      {"recording_status", recording_status(completed_, interrupted != 0, budget_exhausted_,
+          !fault_.empty(), !drops_.empty(), captured_, terminal_)},
+      {"mission_result_path", mission_}, {"matching_mission_terminal_seen", terminal_},
+      {"mission_terminal_status", mission_terminal_}, {"mission_parse_retries", mission_parse_retries_},
+      {"wall_duration_sec", wall()}, {"first_clock_ns", first_clock_}, {"last_clock_ns", last_clock_},
+      {"clock_progressions", clock_progressions_}, {"rgb_received", rgb_received_},
+      {"arrays_received", arrays_received_}, {"empty_arrays", empty_arrays_},
+      {"nonempty_arrays", nonempty_arrays_}, {"captured_images", captured_}, {"capture_bytes", bytes_},
+      {"captured_empty_images", captured_empty_}, {"captured_nonempty_images", captured_ - captured_empty_},
+      {"budget_exhausted", budget_exhausted_}, {"dropped_by_reason", drops_},
+      {"last_drop_source_ns_by_reason", last_drop_source_}, {"clock_warmup_skips", warmup_clock_},
+      {"first_captured_source_ns", first_capture_}, {"last_captured_source_ns", last_capture_},
+      {"hashing", "Per-PPM SHA256 in frames.jsonl; independently run sha256sum frames.jsonl manifest.json images/*.ppm"}};
+    const auto text = result.dump(2) + "\n";
+    write_new(std::filesystem::path(output_) / "manifest.json",
+      reinterpret_cast<const unsigned char *>(text.data()), text.size());
+    std::cout << result.dump() << std::endl; return pass ? 0 : 1;
+  }
+private:
+  struct Pending {Array::ConstSharedPtr array; int64_t arrival_ns; double arrival_wall;};
+  double wall() const {return std::chrono::duration<double>(Steady::now() - began_).count();}
+  void drop(const std::string & reason, int64_t source) {++drops_[reason]; last_drop_source_[reason] = source;}
+  void save(const Image & image, const Pending & item)
+  {
+    const auto source = stamp(item.array->header);
+    if (budget_exhausted_) {drop("capture_frame_or_byte_budget", source); return;}
+    if (captured_sources_.count(source)) {drop("duplicate_captured_source", source); return;}
+    const bool empty = item.array->detections.empty();
+    const auto bytes = ppm(image); const std::string name =
+      std::string("images/source_") + (empty ? "empty_" : "nonempty_") + std::to_string(source) + ".ppm";
+    Json boxes = Json::array();
+    for (const auto & box : item.array->detections) {
+      Json hypotheses = Json::array();
+      for (const auto & result : box.results) {hypotheses.push_back({{"class_id", result.hypothesis.class_id}, {"score", result.hypothesis.score}});}
+      boxes.push_back({{"frame", box.header.frame_id}, {"source_ns", stamp(box.header)},
+        {"center_x", box.bbox.center.position.x}, {"center_y", box.bbox.center.position.y},
+        {"theta", box.bbox.center.theta},
+        {"size_x", box.bbox.size_x}, {"size_y", box.bbox.size_y}, {"hypotheses", hypotheses}});
+    }
+    Json row = {{"source_ns", source}, {"array_source_ns", stamp(item.array->header)},
+      {"source_context_identity", identity_}, {"frame", image.header.frame_id}, {"array_frame", item.array->header.frame_id},
+      {"empty_detection_array", empty}, {"capture_empty_arrays_policy", capture_empty_},
+      {"width", image.width}, {"height", image.height}, {"encoding", image.encoding}, {"step", image.step},
+      {"is_bigendian", image.is_bigendian},
+      {"arrival_clock_ns", item.arrival_ns}, {"arrival_wall_sec", item.arrival_wall},
+      {"arrival_latency_sim_sec", (item.arrival_ns - source) * 1e-9},
+      {"saved_clock_ns", now().nanoseconds()}, {"exact_header_match", true},
+      {"file", name}, {"ppm_sha256", sha256(bytes.data(), bytes.size())}, {"ppm_bytes", bytes.size()}, {"boxes", boxes}};
+    const auto text = row.dump() + "\n";
+    if (!within_budget(captured_, bytes_, bytes.size() + text.size(), maximum_, limit_)) {
+      budget_exhausted_ = true; drop("capture_frame_or_byte_budget", source); return;
+    }
+    write_new(std::filesystem::path(output_) / name, bytes.data(), bytes.size());
+    records_ << text; records_.flush(); if (!records_) {throw std::runtime_error("JSONL write failed");}
+    bytes_ += bytes.size() + text.size(); ++captured_; captured_sources_.insert(source);
+    if (empty) {++captured_empty_;}
+    if (!first_capture_) {first_capture_ = source;} last_capture_ = source;
+  }
+  Steady::time_point began_; History history_; std::deque<Pending> pending_;
+  std::set<int64_t> captured_sources_; std::ofstream records_; Json profile_;
+  std::string identity_, output_, mission_, fault_, end_reason_, mission_terminal_;
+  double duration_ = 7200, tail_ = 1, terminal_wall_ = 0, mission_file_seen_wall_ = -1;
+  int64_t maximum_ = 1000, limit_ = 268435456, captured_ = 0, captured_empty_ = 0, bytes_ = 0;
+  int64_t newest_rgb_ = 0, newest_array_ = 0, first_clock_ = 0, last_clock_ = 0, first_capture_ = 0, last_capture_ = 0;
+  uint64_t rgb_received_ = 0, arrays_received_ = 0, empty_arrays_ = 0, nonempty_arrays_ = 0;
+  uint64_t warmup_clock_ = 0, clock_progressions_ = 0, mission_parse_retries_ = 0;
+  bool completed_ = false, terminal_ = false, budget_exhausted_ = false, capture_empty_ = false;
+  std::map<std::string, uint64_t> drops_; std::map<std::string, int64_t> last_drop_source_;
+  rclcpp::Subscription<Image>::SharedPtr rgb_sub_; rclcpp::Subscription<Array>::SharedPtr detection_sub_;
+};
+int self_test()
+{
+  int checks = 0; const auto check = [&checks](bool value) {++checks; if (!value) {throw std::runtime_error("self-test " + std::to_string(checks));}};
+  auto image = std::make_shared<Image>(); image->header.stamp.sec = 10; image->header.frame_id = "optical";
+  image->encoding = "rgb8"; image->width = 1; image->height = 2; image->step = 4; image->data = {1,2,3,99,4,5,6,98};
+  check(valid_rgb(*image)); const auto data = ppm(*image); check(data.size() == 17 && data[data.size()-1] == 6);
+  check(sha256(reinterpret_cast<const unsigned char *>("abc"), 3) == "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad");
+  History history; history.add(image, 10000000000LL); check(bool(history.find(image->header)));
+  auto wrong = image->header; wrong.stamp.nanosec = 1; check(!history.find(wrong)); wrong = image->header; wrong.frame_id = "other"; check(!history.find(wrong));
+  history.trim(18000000001LL); check(history.frames.empty() && history.bytes == 0);
+  for (int i = 0; i < 161; ++i) {history.add(image, 10000000000LL);}
+  check(history.frames.size() == 160); history.trim(18000000001LL);
+  auto padded = std::make_shared<Image>(*image); padded->height = 1; padded->step = 4194304; padded->data.resize(padded->step);
+  for (int i = 0; i < 17; ++i) {history.add(padded, 10000000000LL);}
+  check(history.bytes == kHistoryBytes && history.frames.size() == 16);
+  auto bad = *image; bad.encoding = "bgr8"; check(!valid_rgb(bad)); bad = *image; bad.data.pop_back(); check(!valid_rgb(bad));
+  wrong = image->header; wrong.stamp.sec = 0; check(!valid_header(wrong)); wrong.stamp.sec = -1; check(!valid_header(wrong));
+  wrong = image->header; wrong.stamp.nanosec = 1000000000U; check(!valid_header(wrong));
+  Array array; array.header = image->header; vision_msgs::msg::Detection2D box; box.header = array.header;
+  box.bbox.size_x = 1; box.bbox.size_y = 1; vision_msgs::msg::ObjectHypothesisWithPose hypothesis;
+  hypothesis.hypothesis.class_id = "person"; hypothesis.hypothesis.score = .5; box.results.push_back(hypothesis); array.detections.push_back(box);
+  check(valid_array(array)); Array empty; empty.header = array.header; check(valid_array(empty));
+  array.detections[0].header.frame_id = "wrong"; check(!valid_array(array)); array.detections[0] = box;
+  array.detections[0].results[0].hypothesis.score = std::numeric_limits<double>::quiet_NaN(); check(!valid_array(array));
+  check(within_budget(0,0,100,1,100)); check(!within_budget(1,0,1,1,100)); check(!within_budget(0,99,2,1,100));
+  check(!within_budget(0,-1,1,1,100)); check(!within_budget(0,101,1,1,100));
+  const std::string id(64, 'a'); Json mission = {{"schema_version", 1}, {"source_identity", id}, {"status", "completed"}};
+  check(terminal_status(mission, id) == "completed"); mission["status"] = "failed"; check(terminal_status(mission, id) == "failed");
+  mission["status"] = "running"; check(terminal_status(mission, id).empty());
+  bool rejected = false; try {terminal_status(mission, std::string(64, 'b'));} catch (...) {rejected = true;} check(rejected);
+  check(recording_status(true, false, true, false, false, 1, true) == "partial_budget");
+  check(recording_status(true, true, false, false, false, 1, true) == "partial_signal");
+  check(recording_status(true, false, false, false, false, 1, true) == "complete_after_matching_terminal");
+  std::cout << Json({{"checks", checks}, {"passed", true}, {"ROS_initialized", false}, {"live_capture_tested", false}}).dump() << std::endl;
+  return 0;
+}
+}  // namespace
+int main(int argc, char ** argv)
+{
+  if (argc == 2 && std::string(argv[1]) == "--self-test") {
+    try {return self_test();} catch (const std::exception & e) {std::cerr << e.what() << '\n'; return 2;}
+  }
+  rclcpp::init(argc, argv, rclcpp::InitOptions(), rclcpp::SignalHandlerOptions::None);
+  std::signal(SIGINT, stop_requested); std::signal(SIGTERM, stop_requested); int result = 2;
+  try {
+    auto capture = std::make_shared<Capture>(); rclcpp::executors::SingleThreadedExecutor executor;
+    executor.add_node(capture);
+    while (rclcpp::ok() && !interrupted && capture->tick()) {executor.spin_some(); std::this_thread::sleep_for(std::chrono::milliseconds(10));}
+    result = capture->finish(); executor.remove_node(capture);
+  } catch (const std::exception & e) {std::cerr << "source_image_capture: " << e.what() << std::endl;}
+  rclcpp::shutdown(); return result;
+}

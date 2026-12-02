@@ -102,6 +102,29 @@ std::string recording_status(bool complete, bool signal, bool budget, bool fault
   if (images == 0) {return "complete_without_captured_images";}
   return terminal ? "complete_after_matching_terminal" : "complete_duration_window";
 }
+struct SourceWarmup
+{
+  double seconds = 7;
+  int64_t first_clock = 0, cutoff = 0, first_excluded = 0, last_excluded = 0;
+  uint64_t excluded = 0, excluded_empty = 0, excluded_nonempty = 0;
+  static bool valid(double value) {return std::isfinite(value) && value >= 0 && value <= 10;}
+  void observe(int64_t current)
+  {
+    if (current <= 0 || first_clock) {return;}
+    if (!valid(seconds)) {throw std::runtime_error("Invalid source warmup");}
+    const auto delay = static_cast<int64_t>(std::llround(seconds * 1000000000.0));
+    if (current > std::numeric_limits<int64_t>::max() - delay) {throw std::runtime_error("Warmup cutoff overflow");}
+    first_clock = current; cutoff = current + delay;
+  }
+  bool exclude(int64_t source, bool empty)
+  {
+    if (first_clock <= 0 || source <= 0 || source >= cutoff) {return false;}
+    if (!excluded) {first_excluded = source;}
+    last_excluded = source; ++excluded;
+    if (empty) {++excluded_empty;} else {++excluded_nonempty;}
+    return true;
+  }
+};
 std::string sha256(const unsigned char * bytes, std::size_t size)
 {
   std::array<unsigned char, SHA256_DIGEST_LENGTH> digest;
@@ -138,16 +161,47 @@ void write_new(const std::filesystem::path & path, const unsigned char * data, s
 }
 struct History
 {
+  enum class Added {in_order, reordered, identical_duplicate, conflict, invalid, future, stale};
   std::deque<Image::ConstSharedPtr> frames;
   uint64_t bytes = 0;
+  int64_t newest = 0;
+  std::map<std::string, uint64_t> evictions;
   void trim(int64_t now)
   {
     while (!frames.empty() && (frames.size() > kHistoryFrames || bytes > kHistoryBytes ||
       now - stamp(frames.front()->header) > kHistoryNs))
-    {bytes -= frames.front()->data.size(); frames.pop_front();}
+    {
+      if (now - stamp(frames.front()->header) > kHistoryNs) {++evictions["age"];}
+      else if (frames.size() > kHistoryFrames) {++evictions["frame_bound"];}
+      else {++evictions["byte_bound"];}
+      bytes -= frames.front()->data.size(); frames.pop_front();
+    }
   }
-  void add(Image::ConstSharedPtr image, int64_t now)
-  {bytes += image->data.size(); frames.push_back(std::move(image)); trim(now);}
+  Added add(Image::ConstSharedPtr image, int64_t now)
+  {
+    if (!image || !valid_rgb(*image) || now <= 0) {return Added::invalid;}
+    const auto source = stamp(image->header);
+    if (source > now + 100000000LL) {return Added::future;}
+    if (now - source > kHistoryNs) {return Added::stale;}
+    trim(now);
+    for (auto it = frames.begin(); it != frames.end(); ++it) {
+      if (!same_header(image->header, (*it)->header)) {continue;}
+      const auto & old = **it;
+      if (old.width == image->width && old.height == image->height &&
+        old.step == image->step && old.encoding == image->encoding &&
+        old.is_bigendian == image->is_bigendian && old.data == image->data)
+      {return Added::identical_duplicate;}
+      // Neither conflicting image is safe to match. Capture fails immediately
+      // after this result, including when an earlier copy was already saved.
+      bytes -= old.data.size(); frames.erase(it); return Added::conflict;
+    }
+    const bool reordered = source < newest;
+    newest = std::max(newest, source);
+    const auto place = std::upper_bound(frames.begin(), frames.end(), source,
+      [](int64_t time, const Image::ConstSharedPtr & old) {return time < stamp(old->header);});
+    bytes += image->data.size(); frames.insert(place, std::move(image)); trim(now);
+    return reordered ? Added::reordered : Added::in_order;
+  }
   Image::ConstSharedPtr find(const std_msgs::msg::Header & header) const
   {
     for (const auto & image : frames) {if (same_header(header, image->header)) {return image;}}
@@ -171,6 +225,7 @@ public:
     output_ = declare_parameter<std::string>("output_directory", "");
     mission_ = declare_parameter<std::string>("mission_result_path", "");
     duration_ = declare_parameter<double>("duration_wall_sec", 7200);
+    warmup_.seconds = declare_parameter<double>("warmup_sim_sec", 7);
     tail_ = declare_parameter<double>("post_mission_tail_wall_sec", 1);
     maximum_ = declare_parameter<int64_t>("maximum_images", 1000);
     limit_ = declare_parameter<int64_t>("maximum_capture_bytes", 268435456);
@@ -179,7 +234,7 @@ public:
     capture_empty_ = declare_parameter<bool>("capture_empty_arrays", false);
     if (!ack || !get_parameter("use_sim_time").as_bool() || !identity_valid(identity_) ||
       output_.empty() || !std::filesystem::path(output_).is_absolute() ||
-      !std::isfinite(duration_) || duration_ < 3 || duration_ > 21600 ||
+      !std::isfinite(duration_) || duration_ < 3 || duration_ > 21600 || !SourceWarmup::valid(warmup_.seconds) ||
       !std::isfinite(tail_) || tail_ < 0 || tail_ > 10 || maximum_ < 1 || maximum_ > 10000 ||
       limit_ < 1024 || limit_ > 2147483648LL || rgb.empty() || detections.empty() ||
       (!mission_.empty() && (!std::filesystem::path(mission_).is_absolute() ||
@@ -192,21 +247,37 @@ public:
     rgb_sub_ = create_subscription<Image>(rgb, rclcpp::SensorDataQoS(),
       [this](Image::ConstSharedPtr image) {
         ++rgb_received_; const auto source = stamp(image->header); const auto current = now().nanoseconds();
-        if (!valid_rgb(*image)) {drop("invalid_rgb", source); return;}
-        if (current <= 0) {++warmup_clock_; return;}
-        if (source <= newest_rgb_ || source > current + 100000000LL || current - source > kHistoryNs) {
-          drop("rgb_duplicate_reordered_or_outside_history", source); return;
+        warmup_.observe(current);
+        if (!valid_rgb(*image)) {drop("invalid_rgb", source); ++rgb_outcomes_["invalid"]; return;}
+        if (current <= 0) {++warmup_clock_; ++rgb_outcomes_["warmup_clock_skip"]; return;}
+        const auto added = history_.add(std::move(image), current);
+        switch (added) {
+          case History::Added::in_order: ++rgb_outcomes_["accepted_in_order"]; break;
+          case History::Added::reordered: ++rgb_outcomes_["accepted_out_of_order"]; break;
+          case History::Added::identical_duplicate: ++rgb_outcomes_["identical_duplicate_ignored"]; break;
+          case History::Added::conflict:
+            ++rgb_outcomes_["conflicting_duplicate_rejected"];
+            drop("rgb_same_header_conflicting_content", source);
+            fault_ = "rgb_same_header_conflicting_content"; break;
+          case History::Added::future:
+            ++rgb_outcomes_["future_rejected"]; drop("rgb_future_beyond_100ms", source); break;
+          case History::Added::stale:
+            ++rgb_outcomes_["stale_rejected"]; drop("rgb_stale_beyond_history", source); break;
+          case History::Added::invalid:
+            ++rgb_outcomes_["invalid"]; drop("invalid_rgb", source); break;
         }
-        newest_rgb_ = source; history_.add(std::move(image), current);
       });
     detection_sub_ = create_subscription<Array>(detections, rclcpp::QoS(10).reliable(),
       [this](Array::ConstSharedPtr array) {
         ++arrays_received_; const auto source = stamp(array->header); const auto current = now().nanoseconds();
+        warmup_.observe(current);
         if (!valid_array(*array)) {drop("invalid_detection_array_or_box_header", source); return;}
         if (current <= 0) {++warmup_clock_; return;}
-        if (source <= newest_array_ || source > current + 100000000LL || current - source > kHistoryNs) {
-          drop("detection_duplicate_reordered_or_outside_history", source); return;
-        }
+        if (warmup_.exclude(source, array->detections.empty())) {return;}
+        if (source > current + 100000000LL) {drop("detection_future_beyond_100ms", source); return;}
+        if (current - source > kHistoryNs) {drop("detection_stale_beyond_history", source); return;}
+        if (source == newest_array_) {drop("detection_duplicate_source", source); return;}
+        if (source < newest_array_) {drop("detection_reordered_source", source); return;}
         newest_array_ = source;
         if (array->detections.empty()) {++empty_arrays_; if (!capture_empty_) {return;}}
         else {++nonempty_arrays_;}
@@ -219,13 +290,19 @@ public:
       {"maximum_images", maximum_}, {"maximum_capture_bytes", limit_},
       {"duration_wall_sec", duration_}, {"post_mission_tail_wall_sec", tail_},
       {"capture_empty_arrays", capture_empty_},
+      {"warmup_sim_sec", warmup_.seconds},
+      {"warmup_policy", "RGB caching active; valid arrays with source < first positive observed clock + warmup excluded"},
       {"accepted_encoding", "rgb8"}, {"maximum_rgb_payload_bytes", 4194304},
-      {"RGB_matching", "exact nonzero source stamp and frame; no nearest/latest fallback"}};
+      {"RGB_matching", "exact nonzero source stamp and frame; no nearest/latest fallback"},
+      {"RGB_cache_order", "sorted source time; unique in-window late arrivals accepted"},
+      {"RGB_duplicate_scope", "retained headers only; identical content ignored, conflicting content fails recording"},
+      {"detection_source_order", "strictly increasing; v1 acceptance policy retained"}};
     std::cout << "Source-image recorder armed; no motion or publications; " << output_ << std::endl;
   }
   bool tick()
   {
     const auto current = now().nanoseconds();
+    warmup_.observe(current);
     if (current > last_clock_) {++clock_progressions_; if (!first_clock_) {first_clock_ = current;}}
     if (last_clock_ > 0 && current < last_clock_) {fault_ = "simulation_clock_rewind";}
     last_clock_ = current; history_.trim(current);
@@ -239,7 +316,12 @@ public:
       }
       else if (current - source > kHistoryNs || wall() - it->arrival_wall > 5) {
         drop("missing_exact_rgb_history", source); it = pending_.erase(it);
-      } else {++it;}
+      } else {
+        // Selected arrays arrive in increasing source order. Wait for the
+        // oldest exact RGB (or its bounded rejection) before writing later
+        // sources, so a late RGB cannot reorder the saved evidence stream.
+        break;
+      }
     }
     if (!mission_.empty() && !terminal_ && std::filesystem::exists(mission_)) {
       try {
@@ -267,9 +349,12 @@ public:
     else if (!fault_.empty()) {end_reason_ = "recording_fault";}
     for (const auto & item : pending_) {drop("pending_at_end", stamp(item.array->header));}
     records_.flush(); records_.close();
+    uint64_t accounted_rgb = 0;
+    for (const auto & item : rgb_outcomes_) {accounted_rgb += item.second;}
     const bool pass = completed_ && !interrupted && fault_.empty() && !budget_exhausted_ &&
-      drops_.empty() && captured_ > 0 && clock_progressions_ >= 2 && records_.good();
-    Json result = {{"schema_version", 1}, {"tool", "source_image_capture"},
+      drops_.empty() && captured_ > 0 && clock_progressions_ >= 2 && records_.good() &&
+      accounted_rgb == rgb_received_;
+    Json result = {{"schema_version", 1}, {"recorder_protocol_version", 3}, {"tool", "source_image_capture"},
       {"collector_source_sha256", SOURCE_IMAGE_CAPTURE_SHA}, {"source_context_identity", identity_},
       {"use_sim_time", true}, {"acknowledge_validation", true}, {"read_only", true},
       {"truth_or_target_count_input", false}, {"motion_or_publications", false}, {"profile", profile_},
@@ -282,10 +367,22 @@ public:
       {"mission_terminal_status", mission_terminal_}, {"mission_parse_retries", mission_parse_retries_},
       {"wall_duration_sec", wall()}, {"first_clock_ns", first_clock_}, {"last_clock_ns", last_clock_},
       {"clock_progressions", clock_progressions_}, {"rgb_received", rgb_received_},
+      {"rgb_dispositions", rgb_outcomes_}, {"rgb_dispositions_accounted", accounted_rgb == rgb_received_},
+      {"rgb_history_retained_frames", history_.frames.size()},
+      {"rgb_history_retained_bytes", history_.bytes}, {"rgb_history_evictions", history_.evictions},
       {"arrays_received", arrays_received_}, {"empty_arrays", empty_arrays_},
       {"nonempty_arrays", nonempty_arrays_}, {"captured_images", captured_}, {"capture_bytes", bytes_},
       {"captured_empty_images", captured_empty_}, {"captured_nonempty_images", captured_ - captured_empty_},
       {"budget_exhausted", budget_exhausted_}, {"dropped_by_reason", drops_},
+      {"warmup_sim_sec", warmup_.seconds}, {"warmup_first_positive_clock_ns", warmup_.first_clock},
+      {"warmup_source_cutoff_ns", warmup_.cutoff}, {"warmup_rgb_caching_active", true},
+      {"warmup_excluded_array_callbacks", warmup_.excluded},
+      {"warmup_excluded_empty_array_callbacks", warmup_.excluded_empty},
+      {"warmup_excluded_nonempty_array_callbacks", warmup_.excluded_nonempty},
+      {"warmup_first_excluded_source_ns", warmup_.first_excluded},
+      {"warmup_last_excluded_source_ns", warmup_.last_excluded},
+      {"warmup_excluded_timestamp_order", "first/last received excluded callbacks, not distinct-image counts"},
+      {"warmup_scope", "Predeclared startup source exclusion only; no post-cutoff missing RGB is excused"},
       {"last_drop_source_ns_by_reason", last_drop_source_}, {"clock_warmup_skips", warmup_clock_},
       {"first_captured_source_ns", first_capture_}, {"last_captured_source_ns", last_capture_},
       {"hashing", "Per-PPM SHA256 in frames.jsonl; independently run sha256sum frames.jsonl manifest.json images/*.ppm"}};
@@ -334,16 +431,17 @@ private:
     if (empty) {++captured_empty_;}
     if (!first_capture_) {first_capture_ = source;} last_capture_ = source;
   }
-  Steady::time_point began_; History history_; std::deque<Pending> pending_;
+  Steady::time_point began_; History history_; SourceWarmup warmup_; std::deque<Pending> pending_;
   std::set<int64_t> captured_sources_; std::ofstream records_; Json profile_;
   std::string identity_, output_, mission_, fault_, end_reason_, mission_terminal_;
   double duration_ = 7200, tail_ = 1, terminal_wall_ = 0, mission_file_seen_wall_ = -1;
   int64_t maximum_ = 1000, limit_ = 268435456, captured_ = 0, captured_empty_ = 0, bytes_ = 0;
-  int64_t newest_rgb_ = 0, newest_array_ = 0, first_clock_ = 0, last_clock_ = 0, first_capture_ = 0, last_capture_ = 0;
+  int64_t newest_array_ = 0, first_clock_ = 0, last_clock_ = 0, first_capture_ = 0, last_capture_ = 0;
   uint64_t rgb_received_ = 0, arrays_received_ = 0, empty_arrays_ = 0, nonempty_arrays_ = 0;
   uint64_t warmup_clock_ = 0, clock_progressions_ = 0, mission_parse_retries_ = 0;
   bool completed_ = false, terminal_ = false, budget_exhausted_ = false, capture_empty_ = false;
   std::map<std::string, uint64_t> drops_; std::map<std::string, int64_t> last_drop_source_;
+  std::map<std::string, uint64_t> rgb_outcomes_;
   rclcpp::Subscription<Image>::SharedPtr rgb_sub_; rclcpp::Subscription<Array>::SharedPtr detection_sub_;
 };
 int self_test()
@@ -356,11 +454,53 @@ int self_test()
   History history; history.add(image, 10000000000LL); check(bool(history.find(image->header)));
   auto wrong = image->header; wrong.stamp.nanosec = 1; check(!history.find(wrong)); wrong = image->header; wrong.frame_id = "other"; check(!history.find(wrong));
   history.trim(18000000001LL); check(history.frames.empty() && history.bytes == 0);
-  for (int i = 0; i < 161; ++i) {history.add(image, 10000000000LL);}
-  check(history.frames.size() == 160); history.trim(18000000001LL);
+  History frame_bound;
+  for (int i = 0; i < 161; ++i) {
+    auto distinct = std::make_shared<Image>(*image); distinct->header.stamp.nanosec = i * 1000000U;
+    frame_bound.add(distinct, 10200000000LL);
+  }
+  check(frame_bound.frames.size() == 160 && frame_bound.evictions["frame_bound"] == 1);
+  check(stamp(frame_bound.frames.front()->header) == 10001000000LL);
   auto padded = std::make_shared<Image>(*image); padded->height = 1; padded->step = 4194304; padded->data.resize(padded->step);
-  for (int i = 0; i < 17; ++i) {history.add(padded, 10000000000LL);}
-  check(history.bytes == kHistoryBytes && history.frames.size() == 16);
+  History byte_bound;
+  for (int i = 0; i < 17; ++i) {
+    auto distinct = std::make_shared<Image>(*padded); distinct->header.stamp.nanosec = i * 1000000U;
+    byte_bound.add(distinct, 10100000000LL);
+  }
+  check(byte_bound.bytes == kHistoryBytes && byte_bound.frames.size() == 16 && byte_bound.evictions["byte_bound"] == 1);
+  History late;
+  auto newer = std::make_shared<Image>(*image); newer->header.stamp.sec = 11;
+  auto delayed = std::make_shared<Image>(*image); delayed->header.stamp.nanosec = 500000000;
+  check(late.add(newer, 11000000000LL) == History::Added::in_order);
+  check(!late.find(delayed->header));
+  check(late.add(delayed, 11100000000LL) == History::Added::reordered);
+  check(late.find(delayed->header) == delayed && late.frames.front() == delayed && late.frames.back() == newer);
+  const auto retained_bytes = late.bytes;
+  check(late.add(std::make_shared<Image>(*delayed), 11100000000LL) == History::Added::identical_duplicate);
+  check(late.frames.size() == 2 && late.bytes == retained_bytes);
+  auto conflict = std::make_shared<Image>(*delayed); conflict->data[0] ^= 1;
+  check(late.add(conflict, 11100000000LL) == History::Added::conflict);
+  check(!late.find(delayed->header) && late.frames.size() == 1 && late.bytes == newer->data.size());
+  History layout_conflict; layout_conflict.add(image, 10000000000LL);
+  auto layout = std::make_shared<Image>(*image); layout->is_bigendian = !layout->is_bigendian;
+  check(layout_conflict.add(layout, 10000000000LL) == History::Added::conflict);
+  History boundary;
+  check(boundary.add(image, 18000000000LL) == History::Added::in_order);
+  check(boundary.add(image, 18000000001LL) == History::Added::stale);
+  auto future = std::make_shared<Image>(*image); future->header.stamp.nanosec = 100000000;
+  check(boundary.add(future, 10000000000LL) == History::Added::in_order);
+  future = std::make_shared<Image>(*future); ++future->header.stamp.nanosec;
+  check(boundary.add(future, 10000000000LL) == History::Added::future);
+  check(boundary.add({}, 10000000000LL) == History::Added::invalid);
+  late.trim(19000000001LL); check(late.frames.empty() && late.bytes == 0 && late.evictions["age"] == 1);
+  History descending;
+  for (int i = 160; i >= 0; --i) {
+    auto distinct = std::make_shared<Image>(*image); distinct->header.stamp.nanosec = i * 1000000U;
+    descending.add(distinct, 10200000000LL);
+  }
+  check(descending.frames.size() == 160 && stamp(descending.frames.front()->header) == 10001000000LL);
+  check(std::is_sorted(descending.frames.begin(), descending.frames.end(),
+    [](const auto & a, const auto & b) {return stamp(a->header) < stamp(b->header);}));
   auto bad = *image; bad.encoding = "bgr8"; check(!valid_rgb(bad)); bad = *image; bad.data.pop_back(); check(!valid_rgb(bad));
   wrong = image->header; wrong.stamp.sec = 0; check(!valid_header(wrong)); wrong.stamp.sec = -1; check(!valid_header(wrong));
   wrong = image->header; wrong.stamp.nanosec = 1000000000U; check(!valid_header(wrong));
@@ -378,6 +518,38 @@ int self_test()
   bool rejected = false; try {terminal_status(mission, std::string(64, 'b'));} catch (...) {rejected = true;} check(rejected);
   check(recording_status(true, false, true, false, false, 1, true) == "partial_budget");
   check(recording_status(true, true, false, false, false, 1, true) == "partial_signal");
+  check(recording_status(false, true, true, false, false, 1, false) == "partial_signal");
+  check(recording_status(true, false, false, true, false, 1, true) == "recording_fault");
+  check(recording_status(true, false, false, false, true, 1, true) == "partial_inputs");
+  check(!within_budget(0,0,std::numeric_limits<uint64_t>::max(),1,100));
+  stop_requested(SIGINT); check(interrupted == SIGINT); interrupted = 0;
+  stop_requested(SIGTERM); check(interrupted == SIGTERM); interrupted = 0;
+  check(SourceWarmup::valid(0) && SourceWarmup::valid(7) && SourceWarmup::valid(10));
+  check(!SourceWarmup::valid(-0.001) && !SourceWarmup::valid(10.001));
+  check(!SourceWarmup::valid(std::numeric_limits<double>::quiet_NaN()) &&
+    !SourceWarmup::valid(std::numeric_limits<double>::infinity()));
+  SourceWarmup startup; startup.observe(0);
+  check(startup.first_clock == 0 && !startup.exclude(1, false));
+  startup.observe(10000000000LL); startup.observe(12000000000LL);
+  check(startup.first_clock == 10000000000LL && startup.cutoff == 17000000000LL);
+  check(startup.exclude(16999999999LL, false));
+  check(!startup.exclude(17000000000LL, false) && !startup.exclude(17000000001LL, false));
+  check(startup.exclude(9900000000LL, true));
+  check(startup.excluded == 2 && startup.excluded_nonempty == 1 && startup.excluded_empty == 1 &&
+    startup.first_excluded == 16999999999LL && startup.last_excluded == 9900000000LL);
+  SourceWarmup zero; zero.seconds = 0; zero.observe(10000000000LL);
+  check(zero.cutoff == zero.first_clock && !zero.exclude(zero.cutoff, false));
+  History during_warmup;
+  auto cached_early = std::make_shared<Image>(*image); cached_early->header.stamp.sec = 15;
+  check(during_warmup.add(cached_early, 15000000000LL) == History::Added::in_order &&
+    during_warmup.find(cached_early->header) && startup.exclude(15000000000LL, false));
+  auto at_cutoff = std::make_shared<Image>(*image); at_cutoff->header.stamp.sec = 17;
+  check(!startup.exclude(stamp(at_cutoff->header), false) && !during_warmup.find(at_cutoff->header));
+  check(during_warmup.add(at_cutoff, 17000000000LL) == History::Added::in_order &&
+    during_warmup.find(at_cutoff->header) == at_cutoff);
+  auto steady_missing = at_cutoff->header; steady_missing.stamp.sec = 18;
+  check(!startup.exclude(stamp(steady_missing), false) && !during_warmup.find(steady_missing));
+  check(recording_status(true, false, false, false, true, 1, true) == "partial_inputs");
   check(recording_status(true, false, false, false, false, 1, true) == "complete_after_matching_terminal");
   std::cout << Json({{"checks", checks}, {"passed", true}, {"ROS_initialized", false}, {"live_capture_tested", false}}).dump() << std::endl;
   return 0;
