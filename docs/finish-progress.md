@@ -54,5 +54,8 @@ completed with all captures closed and actual stopped tails. R8 median improved
 from0.21 to0.18m; selected independent AMCL position errors improved from0.169
 to0.139m. The stronger sensor mode remained outside actual particle support.
 All earlier failed prearms are preserved. A separately declared course-default
-alpha4 comparison is in progress, with original-setting restoration required.
-It is private diagnostic work, not a production change or mission acceptance.
+alpha4 comparison failed its mean-to-likelihood-peak criterion:0.177m exceeded
+0.10m. Particle support and scan residuals improved, but independent position
+error worsened from0.135 to0.156m. The original setting was restored. A new
+stationary likelihood-scoring comparison is being prepared; production remains
+unchanged and no mission acceptance follows from either experiment.

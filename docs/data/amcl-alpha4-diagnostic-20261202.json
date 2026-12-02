@@ -1,0 +1,1352 @@
+{
+  "scope": "FAILED predeclared privatealpha4 diagnostic;9sensorcriteriaPASS/1FAIL; no productionadoption,qualification,fullmission/person/coverage claim",
+  "source_identity": "6bafff53f278b0b4c5132988ef2f34fc0e0870881da8cfef2bd13b923804ea76",
+  "decision": {
+    "declared_utc": "2026-12-02T21:33:01.355804+00:00",
+    "parent_source_identity": "6bafff53f278b0b4c5132988ef2f34fc0e0870881da8cfef2bd13b923804ea76",
+    "scope": "Prospective private runtime diagnostic only; no qualification or production adoption",
+    "decision_basis": "Closed V5 strict R8 recovered .21 to .18 but actual returned cloud maximum X .08778 remains far from previously sensed strong mode. Same fixed two Spin angles; course default alpha4 .2 rather than Native-fitted value.",
+    "acceptance_before_native": {
+      "both_actions_actual_success": true,
+      "all_freshness_and_stop_gates_pass": true,
+      "both_stopped_tail_median_m_max": 0.2,
+      "both_stopped_tail_p90_m_max": 0.5,
+      "both_stopped_tail_support_min": 40,
+      "returned_mean_to_same_scan_sampled_LF_peak_xy_m_max": 0.1,
+      "returned_mean_to_same_scan_sampled_LF_peak_yaw_rad_max": 0.05,
+      "returned_cloud_fraction_within_peak_0_1m_and_0_05rad_min": 0.01,
+      "all_other_AMCL_parameters_unchanged": true,
+      "actual_original_alpha4_restored": 0.001
+    },
+    "independent_native_postscore_only": {
+      "return_stage_xy_error_max_m": 0.25,
+      "no_coordinate_used_for_goals_noise_thresholds_or_stopping": true
+    },
+    "noncausal_limit": "Sequential diagnostics begin with different inherited particle histories; do not claim isolated A/B causality or full mission reliability."
+  },
+  "actual_predeclared_sensor_checks": [
+    {
+      "criterion": "both_actions_actual_success",
+      "actual": [
+        "success",
+        "success"
+      ],
+      "required": true,
+      "pass": true
+    },
+    {
+      "criterion": "all_freshness_and_stop_gates_pass",
+      "actual": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "required": true,
+      "pass": true
+    },
+    {
+      "criterion": "both_stopped_tail_median_m_max",
+      "actual": 0.029999999329447746,
+      "required": 0.2,
+      "pass": true
+    },
+    {
+      "criterion": "both_stopped_tail_p90_m_max",
+      "actual": 0.05999999865889549,
+      "required": 0.5,
+      "pass": true
+    },
+    {
+      "criterion": "both_stopped_tail_support_min",
+      "actual": 134,
+      "required": 40,
+      "pass": true
+    },
+    {
+      "criterion": "returned_mean_to_same_scan_sampled_LF_peak_xy_m_max",
+      "actual": 0.1767766952966376,
+      "required": 0.1,
+      "pass": false
+    },
+    {
+      "criterion": "returned_mean_to_same_scan_sampled_LF_peak_yaw_rad_max",
+      "actual": 0.0,
+      "required": 0.05,
+      "pass": true
+    },
+    {
+      "criterion": "returned_cloud_fraction_within_peak_0_1m_and_0_05rad_min",
+      "actual": 0.17764471057884232,
+      "required": 0.01,
+      "pass": true
+    },
+    {
+      "criterion": "all_other_AMCL_parameters_unchanged",
+      "actual": true,
+      "required": true,
+      "pass": true
+    },
+    {
+      "criterion": "actual_original_alpha4_restored",
+      "actual": 0.001,
+      "required": 0.001,
+      "pass": true
+    }
+  ],
+  "all_predeclared_sensor_criteria_pass": false,
+  "failed_criteria": [
+    "returned_mean_to_same_scan_sampled_LF_peak_xy_m_max"
+  ],
+  "sensor_stage_summaries": [
+    {
+      "phase": "baseline",
+      "source_ns": 2529900000000,
+      "association": {
+        "phase": "baseline",
+        "phase_bounds_ns": [
+          2525796000000,
+          2530872000000
+        ],
+        "phase_gate": "/tmp/cse180-r20-spin-alpha4-default-option-v2-20261202/run-01/baseline-stopped-and-two-nomotion.json",
+        "cloud_header_node_now_ns": 2529963000000,
+        "cloud_receipt_ns": 2529963000000,
+        "actual_AMCL_source_ns": 2529900000000,
+        "AMCL_receipt_ns": 2529963000000,
+        "header_offset_ns": 63000000,
+        "cloud_snapshot_source_time_not_retimed_to_tail_end": true,
+        "cloud_source_semantics": "node.now, not scanheader; exact receipt correlation is chronology not callback-ID proof",
+        "particles": 501
+      },
+      "actual_cloud": {
+        "particles": 501,
+        "exact_unique_pose_support": 141,
+        "largest_duplicate_multiplicity": 19,
+        "weight_min": 0.001996007984031936,
+        "weight_max": 0.001996007984031936,
+        "weight_sum": 1.0,
+        "weights_are_post_resample_uniform_not_likelihood": true,
+        "xy_yaw_bounds": [
+          [
+            0.03157932511222641,
+            -15.512356058600815,
+            -1.619459315905026
+          ],
+          [
+            0.08777646065638785,
+            -15.455538498025556,
+            -1.2971291180055096
+          ]
+        ],
+        "XY_mean": [
+          0.06445742841806265,
+          -15.48018576809641
+        ]
+      },
+      "same_scan_grid": {
+        "AMCL_mean_xy_yaw": [
+          0.06445742841806175,
+          -15.480185768096215,
+          -1.4619329251204067
+        ],
+        "mean_score": 11.356055595984369,
+        "best_score": 22.50597861567628,
+        "best_pose": [
+          0.23945742841806178,
+          -15.505185768096215,
+          -1.4519329251204067
+        ],
+        "best_offset": [
+          0.17500000000000002,
+          -0.025,
+          0.01
+        ],
+        "best_on_XY_boundary": false,
+        "best_on_yaw_boundary": false,
+        "LFP_mean_log_score": -165.70912566602988,
+        "LFP_best_log_score": -125.64777616551773,
+        "LFP_best_pose": [
+          0.23945742841806178,
+          -15.505185768096215,
+          -1.4519329251204067
+        ],
+        "LFP_best_offset": [
+          0.17500000000000002,
+          -0.025,
+          0.01
+        ]
+      },
+      "support_comparison": {
+        "LF_best_over_mean": 1.9818482240994533,
+        "LFP_best_over_mean": 2.5027820161233885e+17,
+        "LF_99pct_absolute_xy_yaw_bounds": [
+          [
+            0.21445742841806176,
+            -15.605185768096215,
+            -1.4519329251204067
+          ],
+          [
+            0.23945742841806178,
+            -15.280185768096215,
+            -1.4519329251204067
+          ]
+        ],
+        "actual_particles_scoring_at_least_99pct_sampled_peak": 0,
+        "actual_cloud_maximum_LF_score": {
+          "pose_xy_yaw": [
+            0.08467946560480409,
+            -15.489101068574831,
+            -1.47105428461041
+          ],
+          "multiplicity": 2,
+          "LF_score": 13.326172571747191,
+          "log_LFP_score": -159.1447409799461
+        },
+        "mean_XY_distance_to_sampled_LF_peak_m": 0.17677669529663698,
+        "mean_yaw_distance_to_sampled_LF_peak_rad": 0.010000000000000009,
+        "minimum_particle_XY_distance_to_sampled_LF_peak_m": 0.1523375465321492,
+        "particles_within_0_1m_and_0_05rad_of_sampled_LF_peak": 0,
+        "fraction_within_0_1m_and_0_05rad_of_sampled_LF_peak": 0.0,
+        "distance_rule_scope": "Predeclared root-decision.json SHA35223400e22faf338b7154f35599fd11bfaa148cc5b739a230e399d510f19d2a numerical .1m/.05rad occupancy rule",
+        "new_truth_coordinate_not_used": true
+      }
+    },
+    {
+      "phase": "after_plus_tail",
+      "source_ns": 2563500000000,
+      "association": {
+        "phase": "after_plus_tail",
+        "phase_bounds_ns": [
+          2558478000000,
+          2576880000000
+        ],
+        "phase_gate": "/tmp/cse180-r20-spin-alpha4-default-option-v2-20261202/run-01/spin-plus-half-pi-ten-sim-stopped-tail.json",
+        "cloud_header_node_now_ns": 2563557000000,
+        "cloud_receipt_ns": 2563557000000,
+        "actual_AMCL_source_ns": 2563500000000,
+        "AMCL_receipt_ns": 2563557000000,
+        "header_offset_ns": 57000000,
+        "cloud_snapshot_source_time_not_retimed_to_tail_end": true,
+        "cloud_source_semantics": "node.now, not scanheader; exact receipt correlation is chronology not callback-ID proof",
+        "particles": 501
+      },
+      "actual_cloud": {
+        "particles": 501,
+        "exact_unique_pose_support": 225,
+        "largest_duplicate_multiplicity": 8,
+        "weight_min": 0.001996007984031936,
+        "weight_max": 0.001996007984031936,
+        "weight_sum": 1.0,
+        "weights_are_post_resample_uniform_not_likelihood": true,
+        "xy_yaw_bounds": [
+          [
+            0.018640410742327,
+            -15.842343432180161,
+            0.01097971450651578
+          ],
+          [
+            0.3825787227655496,
+            -15.440301781768454,
+            0.3213125635296598
+          ]
+        ],
+        "XY_mean": [
+          0.2119394734097049,
+          -15.68153785303796
+        ]
+      },
+      "same_scan_grid": {
+        "AMCL_mean_xy_yaw": [
+          0.21193947340970223,
+          -15.681537853037746,
+          0.16153429329155194
+        ],
+        "mean_score": 21.688155825603893,
+        "best_score": 22.399483320078232,
+        "best_pose": [
+          0.23693947340970223,
+          -15.506537853037745,
+          0.17153429329155195
+        ],
+        "best_offset": [
+          0.025,
+          0.17500000000000002,
+          0.01
+        ],
+        "best_on_XY_boundary": false,
+        "best_on_yaw_boundary": false,
+        "LFP_mean_log_score": -98.56794787905393,
+        "LFP_best_log_score": -96.39466592868023,
+        "LFP_best_pose": [
+          0.23693947340970223,
+          -15.506537853037745,
+          0.17153429329155195
+        ],
+        "LFP_best_offset": [
+          0.025,
+          0.17500000000000002,
+          0.01
+        ]
+      },
+      "support_comparison": {
+        "LF_best_over_mean": 1.0327979704772585,
+        "LFP_best_over_mean": 8.787075514572301,
+        "LF_99pct_absolute_xy_yaw_bounds": [
+          [
+            0.21193947340970223,
+            -15.606537853037747,
+            0.16153429329155194
+          ],
+          [
+            0.23693947340970223,
+            -14.931537853037746,
+            0.17153429329155195
+          ]
+        ],
+        "actual_particles_scoring_at_least_99pct_sampled_peak": 0,
+        "actual_cloud_maximum_LF_score": {
+          "pose_xy_yaw": [
+            0.21173191820040635,
+            -15.622779944195583,
+            0.16415100671088975
+          ],
+          "multiplicity": 1,
+          "LF_score": 22.072365128303154,
+          "log_LFP_score": -97.23937041585634
+        },
+        "mean_XY_distance_to_sampled_LF_peak_m": 0.1767766952966376,
+        "mean_yaw_distance_to_sampled_LF_peak_rad": 0.010000000000000009,
+        "minimum_particle_XY_distance_to_sampled_LF_peak_m": 0.04739485226505254,
+        "particles_within_0_1m_and_0_05rad_of_sampled_LF_peak": 22,
+        "fraction_within_0_1m_and_0_05rad_of_sampled_LF_peak": 0.043912175648702596,
+        "distance_rule_scope": "Predeclared root-decision.json SHA35223400e22faf338b7154f35599fd11bfaa148cc5b739a230e399d510f19d2a numerical .1m/.05rad occupancy rule",
+        "new_truth_coordinate_not_used": true
+      }
+    },
+    {
+      "phase": "returned_tail",
+      "source_ns": 2589801000000,
+      "association": {
+        "phase": "returned_tail",
+        "phase_bounds_ns": [
+          2583918000000,
+          2604240000000
+        ],
+        "phase_gate": "/tmp/cse180-r20-spin-alpha4-default-option-v2-20261202/run-01/spin-minus-half-pi-ten-sim-stopped-tail.json",
+        "cloud_header_node_now_ns": 2589867000000,
+        "cloud_receipt_ns": 2589867000000,
+        "actual_AMCL_source_ns": 2589801000000,
+        "AMCL_receipt_ns": 2589867000000,
+        "header_offset_ns": 66000000,
+        "cloud_snapshot_source_time_not_retimed_to_tail_end": true,
+        "cloud_source_semantics": "node.now, not scanheader; exact receipt correlation is chronology not callback-ID proof",
+        "particles": 501
+      },
+      "actual_cloud": {
+        "particles": 501,
+        "exact_unique_pose_support": 238,
+        "largest_duplicate_multiplicity": 11,
+        "weight_min": 0.001996007984031936,
+        "weight_max": 0.001996007984031936,
+        "weight_sum": 1.0,
+        "weights_are_post_resample_uniform_not_likelihood": true,
+        "xy_yaw_bounds": [
+          [
+            0.10646377484694564,
+            -15.997419507978552,
+            -1.5553109707759465
+          ],
+          [
+            0.35252494847212357,
+            -15.3210998703916,
+            -1.237632389649731
+          ]
+        ],
+        "XY_mean": [
+          0.22584633505516166,
+          -15.683468864127903
+        ]
+      },
+      "same_scan_grid": {
+        "AMCL_mean_xy_yaw": [
+          0.2258463350551586,
+          -15.683468864127686,
+          -1.4485415793626661
+        ],
+        "mean_score": 21.76868307407542,
+        "best_score": 22.403320869014777,
+        "best_pose": [
+          0.25084633505515863,
+          -15.508468864127686,
+          -1.4485415793626661
+        ],
+        "best_offset": [
+          0.025,
+          0.17500000000000002,
+          0.0
+        ],
+        "best_on_XY_boundary": false,
+        "best_on_yaw_boundary": false,
+        "LFP_mean_log_score": -128.00991424882886,
+        "LFP_best_log_score": -125.89481274942626,
+        "LFP_best_pose": [
+          0.25084633505515863,
+          -15.508468864127686,
+          -1.4485415793626661
+        ],
+        "LFP_best_offset": [
+          0.025,
+          0.17500000000000002,
+          0.0
+        ]
+      },
+      "support_comparison": {
+        "LF_best_over_mean": 1.0291537063946306,
+        "LFP_best_over_mean": 8.29042719682391,
+        "LF_99pct_absolute_xy_yaw_bounds": [
+          [
+            0.2258463350551586,
+            -15.583468864127687,
+            -1.4585415793626662
+          ],
+          [
+            0.25084633505515863,
+            -15.283468864127686,
+            -1.4485415793626661
+          ]
+        ],
+        "actual_particles_scoring_at_least_99pct_sampled_peak": 12,
+        "actual_cloud_maximum_LF_score": {
+          "pose_xy_yaw": [
+            0.21617142437567582,
+            -15.452669734312114,
+            -1.4544654711048477
+          ],
+          "multiplicity": 2,
+          "LF_score": 22.312811322020195,
+          "log_LFP_score": -126.10875084075315
+        },
+        "mean_XY_distance_to_sampled_LF_peak_m": 0.1767766952966376,
+        "mean_yaw_distance_to_sampled_LF_peak_rad": 0.0,
+        "minimum_particle_XY_distance_to_sampled_LF_peak_m": 0.021071515275537845,
+        "particles_within_0_1m_and_0_05rad_of_sampled_LF_peak": 89,
+        "fraction_within_0_1m_and_0_05rad_of_sampled_LF_peak": 0.17764471057884232,
+        "distance_rule_scope": "Predeclared root-decision.json SHA35223400e22faf338b7154f35599fd11bfaa148cc5b739a230e399d510f19d2a numerical .1m/.05rad occupancy rule",
+        "new_truth_coordinate_not_used": true
+      }
+    }
+  ],
+  "posthoc_plateau_diagnosis_does_not_change_failed_criterion": {
+    "scope": "POST-HOC sensor-only plateau diagnosis beforeNative; original predeclared point-distance criterion remainsFAILED unchanged",
+    "source_identity": "6bafff53f278b0b4c5132988ef2f34fc0e0870881da8cfef2bd13b923804ea76",
+    "native_read": false,
+    "records": [
+      {
+        "phase": "baseline",
+        "source_ns": 2529900000000,
+        "AMCL_mean_xy_yaw": [
+          0.06445742841806175,
+          -15.480185768096215,
+          -1.4619329251204067
+        ],
+        "LF_peak_xy_yaw": [
+          0.23945742841806178,
+          -15.505185768096215,
+          -1.4519329251204067
+        ],
+        "best_offset": [
+          0.17500000000000002,
+          -0.025,
+          0.01
+        ],
+        "mean_LF_score": 11.356055595984369,
+        "peak_LF_score": 22.50597861567628,
+        "mean_over_peak_LF_score": 0.5045795070681547,
+        "peak_over_mean_LF_score": 1.9818482240994533,
+        "LFP_mean_log_score": -165.70912566602988,
+        "LFP_peak_log_score": -125.64777616551773,
+        "LFP_best_offset": [
+          0.17500000000000002,
+          -0.025,
+          0.01
+        ],
+        "LFP_peak_over_mean_score": 2.5027820161233885e+17,
+        "bands": {
+          "0.99": {
+            "sampled_candidates": 19,
+            "offset_xy_yaw_bounds": [
+              [
+                0.15000000000000002,
+                0.17500000000000002
+              ],
+              [
+                -0.125,
+                0.2
+              ],
+              [
+                0.01,
+                0.01
+              ]
+            ],
+            "absolute_xy_yaw_bounds": [
+              [
+                0.21445742841806176,
+                0.23945742841806178
+              ],
+              [
+                -15.605185768096215,
+                -15.280185768096215
+              ],
+              [
+                -1.4519329251204067,
+                -1.4519329251204067
+              ]
+            ],
+            "Y_envelope_width_m": 0.325,
+            "scope": "Envelope over all retained XYZ/yaw grid offsets; not posterior mass or continuous coverage"
+          },
+          "0.95": {
+            "sampled_candidates": 273,
+            "offset_xy_yaw_bounds": [
+              [
+                0.125,
+                0.2
+              ],
+              [
+                -0.6000000000000001,
+                0.75
+              ],
+              [
+                0.0,
+                0.02
+              ]
+            ],
+            "absolute_xy_yaw_bounds": [
+              [
+                0.18945742841806174,
+                0.26445742841806175
+              ],
+              [
+                -16.080185768096214,
+                -14.730185768096215
+              ],
+              [
+                -1.4619329251204067,
+                -1.4419329251204067
+              ]
+            ],
+            "Y_envelope_width_m": 1.35,
+            "scope": "Envelope over all retained XYZ/yaw grid offsets; not posterior mass or continuous coverage"
+          }
+        }
+      },
+      {
+        "phase": "after_plus_tail",
+        "source_ns": 2563500000000,
+        "AMCL_mean_xy_yaw": [
+          0.21193947340970223,
+          -15.681537853037746,
+          0.16153429329155194
+        ],
+        "LF_peak_xy_yaw": [
+          0.23693947340970223,
+          -15.506537853037745,
+          0.17153429329155195
+        ],
+        "best_offset": [
+          0.025,
+          0.17500000000000002,
+          0.01
+        ],
+        "mean_LF_score": 21.688155825603893,
+        "peak_LF_score": 22.399483320078232,
+        "mean_over_peak_LF_score": 0.9682435757865573,
+        "peak_over_mean_LF_score": 1.0327979704772585,
+        "LFP_mean_log_score": -98.56794787905393,
+        "LFP_peak_log_score": -96.39466592868023,
+        "LFP_best_offset": [
+          0.025,
+          0.17500000000000002,
+          0.01
+        ],
+        "LFP_peak_over_mean_score": 8.787075514572301,
+        "bands": {
+          "0.99": {
+            "sampled_candidates": 38,
+            "offset_xy_yaw_bounds": [
+              [
+                0.0,
+                0.025
+              ],
+              [
+                0.07500000000000001,
+                0.75
+              ],
+              [
+                0.0,
+                0.01
+              ]
+            ],
+            "absolute_xy_yaw_bounds": [
+              [
+                0.21193947340970223,
+                0.23693947340970223
+              ],
+              [
+                -15.606537853037747,
+                -14.931537853037746
+              ],
+              [
+                0.16153429329155194,
+                0.17153429329155195
+              ]
+            ],
+            "Y_envelope_width_m": 0.675,
+            "scope": "Envelope over all retained XYZ/yaw grid offsets; not posterior mass or continuous coverage"
+          },
+          "0.95": {
+            "sampled_candidates": 247,
+            "offset_xy_yaw_bounds": [
+              [
+                -0.025,
+                0.07500000000000001
+              ],
+              [
+                -0.2,
+                0.75
+              ],
+              [
+                -0.01,
+                0.02
+              ]
+            ],
+            "absolute_xy_yaw_bounds": [
+              [
+                0.18693947340970224,
+                0.2869394734097023
+              ],
+              [
+                -15.881537853037745,
+                -14.931537853037746
+              ],
+              [
+                0.15153429329155194,
+                0.18153429329155193
+              ]
+            ],
+            "Y_envelope_width_m": 0.95,
+            "scope": "Envelope over all retained XYZ/yaw grid offsets; not posterior mass or continuous coverage"
+          }
+        }
+      },
+      {
+        "phase": "returned_tail",
+        "source_ns": 2589801000000,
+        "AMCL_mean_xy_yaw": [
+          0.2258463350551586,
+          -15.683468864127686,
+          -1.4485415793626661
+        ],
+        "LF_peak_xy_yaw": [
+          0.25084633505515863,
+          -15.508468864127686,
+          -1.4485415793626661
+        ],
+        "best_offset": [
+          0.025,
+          0.17500000000000002,
+          0.0
+        ],
+        "mean_LF_score": 21.76868307407542,
+        "peak_LF_score": 22.403320869014777,
+        "mean_over_peak_LF_score": 0.9716721552733236,
+        "peak_over_mean_LF_score": 1.0291537063946306,
+        "LFP_mean_log_score": -128.00991424882886,
+        "LFP_peak_log_score": -125.89481274942626,
+        "LFP_best_offset": [
+          0.025,
+          0.17500000000000002,
+          0.0
+        ],
+        "LFP_peak_over_mean_score": 8.29042719682391,
+        "bands": {
+          "0.99": {
+            "sampled_candidates": 28,
+            "offset_xy_yaw_bounds": [
+              [
+                0.0,
+                0.025
+              ],
+              [
+                0.1,
+                0.4
+              ],
+              [
+                -0.01,
+                0.0
+              ]
+            ],
+            "absolute_xy_yaw_bounds": [
+              [
+                0.2258463350551586,
+                0.25084633505515863
+              ],
+              [
+                -15.583468864127687,
+                -15.283468864127686
+              ],
+              [
+                -1.4585415793626662,
+                -1.4485415793626661
+              ]
+            ],
+            "Y_envelope_width_m": 0.30000000000000004,
+            "scope": "Envelope over all retained XYZ/yaw grid offsets; not posterior mass or continuous coverage"
+          },
+          "0.95": {
+            "sampled_candidates": 259,
+            "offset_xy_yaw_bounds": [
+              [
+                -0.025,
+                0.05
+              ],
+              [
+                -0.35000000000000003,
+                0.75
+              ],
+              [
+                -0.01,
+                0.01
+              ]
+            ],
+            "absolute_xy_yaw_bounds": [
+              [
+                0.20084633505515861,
+                0.2758463350551586
+              ],
+              [
+                -16.033468864127688,
+                -14.933468864127686
+              ],
+              [
+                -1.4585415793626662,
+                -1.4385415793626661
+              ]
+            ],
+            "Y_envelope_width_m": 1.1,
+            "scope": "Envelope over all retained XYZ/yaw grid offsets; not posterior mass or continuous coverage"
+          }
+        }
+      }
+    ],
+    "original_sensor_criterion_result_changed": false
+  },
+  "independent_Native_postscore_only": {
+    "scope": "POSTSEAL3eventsource Native validation only; no objective/grid/profile selection fromNative, no missionacceptance",
+    "source_identity": "6bafff53f278b0b4c5132988ef2f34fc0e0870881da8cfef2bd13b923804ea76",
+    "sensor_seal_sha256": "80a626f7349bc9a7a4a17e0af68f9890fe644f2b5c2fb0b9af6909445f0ed478",
+    "sensor_criteria_seal_sha256": "799179b942fee151a43ee1732bb4af7eb65621603b3e5fa5db589a400c881938",
+    "predeclared_sensor_criteria_pass": false,
+    "native_metadata": {
+      "pass": true,
+      "recording_checks_pass": true,
+      "collection_completed": true,
+      "recorded_samples": 9691,
+      "output_sha256": "311de3e04c8ed461a477908986fc6e8096d829620581ee9f6fabe86d9257d45d",
+      "first_source_ns": 2517363000000,
+      "last_source_ns": 2685651000000
+    },
+    "records": [
+      {
+        "phase": "baseline",
+        "source_ns": 2529900000000,
+        "native_xyz_m": [
+          0.18943640807773604,
+          -15.532273251349286,
+          -0.004449648682427323
+        ],
+        "native_yaw_rad": -1.4551971271586688,
+        "native_brackets_ns": [
+          2529897000000,
+          2529912000000
+        ],
+        "actual_AMCL_error": {
+          "signed_xy_m": [
+            -0.12497897965967429,
+            0.052087483253071554
+          ],
+          "XY_error_m": 0.1353988599228675,
+          "yaw_error_rad": -0.006735797961737955
+        },
+        "sealed_LF_peak_error": {
+          "signed_xy_m": [
+            0.05002102034032574,
+            0.0270874832530712
+          ],
+          "XY_error_m": 0.05688439350887635,
+          "yaw_error_rad": 0.003264202038262054
+        },
+        "sealed_LFP_peak_error": {
+          "signed_xy_m": [
+            0.05002102034032574,
+            0.0270874832530712
+          ],
+          "XY_error_m": 0.05688439350887635,
+          "yaw_error_rad": 0.003264202038262054
+        },
+        "nearest_actual_particle_to_native_XY_m": 0.10969728873086339,
+        "actual_cloud_maximum_x_minus_native_x_m": -0.10165994742134819
+      },
+      {
+        "phase": "after_plus_tail",
+        "source_ns": 2563500000000,
+        "native_xyz_m": [
+          0.1899193768319105,
+          -15.532147375252299,
+          -0.004449648667395454
+        ],
+        "native_yaw_rad": 0.16501866492533468,
+        "native_brackets_ns": [
+          2563488000000,
+          2563503000000
+        ],
+        "actual_AMCL_error": {
+          "signed_xy_m": [
+            0.02202009657779172,
+            -0.14939047778544712
+          ],
+          "XY_error_m": 0.15100463405557937,
+          "yaw_error_rad": -0.0034843716337827346
+        },
+        "sealed_LF_peak_error": {
+          "signed_xy_m": [
+            0.047020096577791715,
+            0.025609522214553593
+          ],
+          "XY_error_m": 0.05354191918714321,
+          "yaw_error_rad": 0.006515628366217274
+        },
+        "sealed_LFP_peak_error": {
+          "signed_xy_m": [
+            0.047020096577791715,
+            0.025609522214553593
+          ],
+          "XY_error_m": 0.05354191918714321,
+          "yaw_error_rad": 0.006515628366217274
+        },
+        "nearest_actual_particle_to_native_XY_m": 0.004413491254056017,
+        "actual_cloud_maximum_x_minus_native_x_m": 0.1926593459336391
+      },
+      {
+        "phase": "returned_tail",
+        "source_ns": 2589801000000,
+        "native_xyz_m": [
+          0.18995285059054196,
+          -15.531652544475675,
+          -0.004449648679245235
+        ],
+        "native_yaw_rad": -1.4544619642333803,
+        "native_brackets_ns": [
+          2589795000000,
+          2589813000000
+        ],
+        "actual_AMCL_error": {
+          "signed_xy_m": [
+            0.035893484464616654,
+            -0.1518163196520117
+          ],
+          "XY_error_m": 0.15600172159208203,
+          "yaw_error_rad": 0.005920384870714113
+        },
+        "sealed_LF_peak_error": {
+          "signed_xy_m": [
+            0.060893484464616676,
+            0.02318368034798901
+          ],
+          "XY_error_m": 0.06515749753267266,
+          "yaw_error_rad": 0.005920384870714113
+        },
+        "sealed_LFP_peak_error": {
+          "signed_xy_m": [
+            0.060893484464616676,
+            0.02318368034798901
+          ],
+          "XY_error_m": 0.06515749753267266,
+          "yaw_error_rad": 0.005920384870714113
+        },
+        "nearest_actual_particle_to_native_XY_m": 0.010379515291207607,
+        "actual_cloud_maximum_x_minus_native_x_m": 0.1625720978815816
+      }
+    ],
+    "production_or_acceptance_pass_claimed": false
+  },
+  "closed_observer_camera_parameters": {
+    "scope": "Closed observer/health/parameter-restoration audit ONLY for private alpha4 course-reference twoSpin; no production/full/personaccuracy acceptance",
+    "source_identity": "6bafff53f278b0b4c5132988ef2f34fc0e0870881da8cfef2bd13b923804ea76",
+    "observed_utc": "2026-12-02T21:44:14.870243+00:00",
+    "run": "/tmp/cse180-r20-spin-alpha4-default-option-v2-20261202/run-01",
+    "production_source_unchanged": true,
+    "baseline_active_restored_alpha4": [
+      0.001,
+      0.2,
+      0.001
+    ],
+    "all_other_AMCL_parameters_unchanged": true,
+    "alpha4_reference_from_actual_course_file": true,
+    "actual_restoration_readback_PASS": {
+      "scope": "Actual fullAMCLparameter readback comparison only; doesnot prove PFaccuracy",
+      "phase": "restored",
+      "actual_original_alpha4": 0.001,
+      "actual_alpha4": 0.001,
+      "all_other_parameters_unchanged": true,
+      "pass": true
+    },
+    "source_only_metrics_by_phase": {
+      "baseline": {
+        "scans": 20,
+        "median_m_bounds": [
+          0.17999999597668648,
+          0.17999999597668648
+        ],
+        "p90_m_bounds": [
+          0.20999999530613422,
+          0.23999999463558197
+        ],
+        "support_bounds": [
+          107,
+          107
+        ]
+      },
+      "spin-plus-half-pi": {
+        "scans": 20,
+        "median_m_bounds": [
+          0.029999999329447746,
+          0.029999999329447746
+        ],
+        "p90_m_bounds": [
+          0.05999999865889549,
+          0.05999999865889549
+        ],
+        "support_bounds": [
+          134,
+          134
+        ]
+      },
+      "spin-minus-half-pi": {
+        "scans": 20,
+        "median_m_bounds": [
+          0.0,
+          0.0
+        ],
+        "p90_m_bounds": [
+          0.029999999329447746,
+          0.029999999329447746
+        ],
+        "support_bounds": [
+          228,
+          228
+        ]
+      }
+    },
+    "all_stop_gates": [
+      {
+        "file": "alpha4-active-stopped-proof.json",
+        "actual_continuous_stop_sim_sec": 3.024,
+        "nomotion_ACKs": 0,
+        "future_odom_skipped_no_stop_credit": 1
+      },
+      {
+        "file": "baseline-stopped-and-two-nomotion.json",
+        "actual_continuous_stop_sim_sec": 5.0760000000000005,
+        "nomotion_ACKs": 2,
+        "future_odom_skipped_no_stop_credit": 1
+      },
+      {
+        "file": "spin-minus-half-pi-stopped-and-two-nomotion.json",
+        "actual_continuous_stop_sim_sec": 5.04,
+        "nomotion_ACKs": 2,
+        "future_odom_skipped_no_stop_credit": 1
+      },
+      {
+        "file": "spin-minus-half-pi-ten-sim-stopped-tail.json",
+        "actual_continuous_stop_sim_sec": 10.008000000000001,
+        "nomotion_ACKs": 0,
+        "future_odom_skipped_no_stop_credit": 0
+      },
+      {
+        "file": "spin-plus-half-pi-stopped-and-two-nomotion.json",
+        "actual_continuous_stop_sim_sec": 5.04,
+        "nomotion_ACKs": 2,
+        "future_odom_skipped_no_stop_credit": 4
+      },
+      {
+        "file": "spin-plus-half-pi-ten-sim-stopped-tail.json",
+        "actual_continuous_stop_sim_sec": 10.008000000000001,
+        "nomotion_ACKs": 0,
+        "future_odom_skipped_no_stop_credit": 2
+      }
+    ],
+    "future_skip_counter_scope": "Callback samples across independent gate processes, not claimed globally distinct headers",
+    "all_action_and_stopped_checks": true,
+    "action_receipts": [
+      {
+        "stage": "spin-plus-half-pi",
+        "worker_exit": 0,
+        "worker_status": "success",
+        "accepted": true,
+        "wall_sec": 6.980227508,
+        "sim_sec": 3.4770000000000003,
+        "sim_started_ns": 2555001000000,
+        "sim_finished_ns": 2558478000000,
+        "owned_uuid": "a4676e556762d0817915df1bbef79d81",
+        "goal_source_ns": 2555007000000,
+        "goal_source_minus_worker_started_ns": 6000000,
+        "raw_status_codes": [
+          2,
+          4
+        ],
+        "actual_executing_and_succeeded": true,
+        "post_action_odom_count": 512,
+        "invalid_odom": 0,
+        "nonzero_samples": 9,
+        "gaps_over_300ms": 0,
+        "continuous_latest_stopped_sim_sec": 18.072000000000003,
+        "ten_sim_gate_pass": true,
+        "ten_sim_gate_span": 10.008000000000001,
+        "tail_source_bounds": [
+          2566872000000,
+          2576880000000
+        ]
+      },
+      {
+        "stage": "spin-minus-half-pi",
+        "worker_exit": 0,
+        "worker_status": "success",
+        "accepted": true,
+        "wall_sec": 7.24876624,
+        "sim_sec": 3.3840000000000003,
+        "sim_started_ns": 2580534000000,
+        "sim_finished_ns": 2583918000000,
+        "owned_uuid": "7d8dc70ba100f256f36e7dc90c034cd8",
+        "goal_source_ns": 2580528000000,
+        "goal_source_minus_worker_started_ns": -6000000,
+        "raw_status_codes": [
+          2,
+          4
+        ],
+        "actual_executing_and_succeeded": true,
+        "post_action_odom_count": 565,
+        "invalid_odom": 0,
+        "nonzero_samples": 10,
+        "gaps_over_300ms": 0,
+        "continuous_latest_stopped_sim_sec": 19.944000000000003,
+        "ten_sim_gate_pass": true,
+        "ten_sim_gate_span": 10.008000000000001,
+        "tail_source_bounds": [
+          2594232000000,
+          2604240000000
+        ]
+      }
+    ],
+    "action_association_scope": "Retrospective sole-controller UUID binding allows100ms participant clock delivery difference around worker source interval; actual observed second GoalInfo6ms before worker start. No runtime/freshness/image-TF/stop threshold changed.",
+    "zero_linear_commands": true,
+    "command_count": 192,
+    "camera": {
+      "camera_exit_receipt": 0,
+      "collection_completed": true,
+      "recording_only_pass": true,
+      "interrupted": false,
+      "dropped_by_reason": {},
+      "captured_images": 322,
+      "empty_images": 322,
+      "positive_images": 0,
+      "boxes": 0,
+      "all_frame_box_source_headers_and_PPMs_verified": true
+    },
+    "failed_previous_option_preserved": {
+      "path": "/tmp/cse180-r20-spin-alpha4-default-option-20261202/run-01",
+      "actual_future_odom_ms": 3,
+      "nomotion_ACKs": 1,
+      "Spin_started": false,
+      "profile_before_or_set_file_exists": false,
+      "alpha4_was_never_set": true,
+      "scope": "Observer callback-order failure, not motion-profile result"
+    },
+    "actual_world_readback": {
+      "RSP": {
+        "source_identity": "6bafff53f278b0b4c5132988ef2f34fc0e0870881da8cfef2bd13b923804ea76",
+        "actual_RSP_semantics_verified": true,
+        "use_sim_time": true,
+        "only_plugin_field_changed": true,
+        "effective_track_m": 0.246474077,
+        "actual_description_sha256": "55003d0f91f1c0c8d6e9575589a59f05ec9954c988209da4ee1c01e799cac191"
+      },
+      "fixed_scene_physics": {
+        "source_identity": "6bafff53f278b0b4c5132988ef2f34fc0e0870881da8cfef2bd13b923804ea76",
+        "scope": "Actual read-only generated-world service after closed Spin diagnostics",
+        "physics": {
+          "max_step_size": "0.0030000000000000001",
+          "real_time_update_rate": "1000",
+          "real_time_factor": "1"
+        },
+        "gravity": "0 0 -9.8000000000000007",
+        "all_fixed_course_includes_and_poses_match_previous_review": true,
+        "fixed_include_count": 25,
+        "private_fixtures_present": false,
+        "raw_generated_sdf_sha256": "7ae5d49631d8ebefa9f28aefbf157b9142e5c3db44d117f4058fc3dc2aa330f8",
+        "comparison_excludes_only_robot_pose": true,
+        "parsing_note": "Escaped exactly one unescaped urdf-string token in memory only; raw response/SDF preserved"
+      }
+    },
+    "predeclared_mode_and_Native_criteria_evaluated_here": false,
+    "Native_file_content_read_by_this_audit": false,
+    "observer_health_parameter_checks_pass": true,
+    "inputs": [
+      {
+        "path": "/tmp/cse180-r20-spin-analysis-20261202/alpha4-option-v2-source-only/SENSOR-ONLY-SEALED.json",
+        "bytes": 10194,
+        "sha256": "b0a323212a3d983eb5083c83761acf2251a2ddc62389b2de1791a8e9cab93870"
+      },
+      {
+        "path": "/tmp/cse180-r20-spin-analysis-20261202/alpha4-option-v2-source-only/closed-guard.json",
+        "bytes": 708,
+        "sha256": "54cc76f666335bd95d60f6a9b696016a5b891d355c5fe61d97b27c17433c750b"
+      },
+      {
+        "path": "/tmp/cse180-r20-spin-analysis-20261202/alpha4-option-v2-source-only/source-summary.json",
+        "bytes": 10006,
+        "sha256": "80540dda2d18f4ddef62f8eb965f19cd353e74e2948d8a291f2fb5dcff7ddeba"
+      },
+      {
+        "path": "/tmp/cse180-r20-spin-analysis-20261202/alpha4-option-v2-source-only/source-metrics.json",
+        "bytes": 13723,
+        "sha256": "c8e66f9d37cfc69380d9b6cc04526f1c4b74c86172621796ee2b3aa0b95d8eab"
+      },
+      {
+        "path": "/tmp/cse180-r20-spin-analysis-20261202/alpha4-option-v2-camera-audit.json",
+        "bytes": 69319,
+        "sha256": "796ab041e3c08b127440d8582a6a7d32f85af69c73ff492b63996ceb8f38f234"
+      },
+      {
+        "path": "/tmp/cse180-r20-spin-analysis-20261202/alpha4-option-v2-action-odom-audit.json",
+        "bytes": 3149,
+        "sha256": "b3166e0672af2eba6a5382c276fb371e4765992c31f277dfec7668fee36b328d"
+      },
+      {
+        "path": "/tmp/cse180-r20-spin-alpha4-default-option-v2-20261202/run-01/amcl-profile-before.yaml",
+        "bytes": 1873,
+        "sha256": "c0e87c63a22c070bb04062861886e163f37a350b7ededd40c8ba1f6e4960a7ee"
+      },
+      {
+        "path": "/tmp/cse180-r20-spin-alpha4-default-option-v2-20261202/run-01/amcl-profile-active.yaml",
+        "bytes": 1871,
+        "sha256": "15b4c2406e0f5ffc8490c0fabee15da81d04e322284b0d4abb5cf6bb9ffa6156"
+      },
+      {
+        "path": "/tmp/cse180-r20-spin-alpha4-default-option-v2-20261202/run-01/amcl-profile-restored.yaml",
+        "bytes": 1873,
+        "sha256": "c0e87c63a22c070bb04062861886e163f37a350b7ededd40c8ba1f6e4960a7ee"
+      },
+      {
+        "path": "/tmp/cse180-r20-spin-alpha4-default-option-v2-20261202/run-01/alpha4-restore-check.json",
+        "bytes": 210,
+        "sha256": "10817b2fe59be5c4ac3161f0ba815f1490c3b5fe79e965de02de07927b558515"
+      },
+      {
+        "path": "/tmp/cse180-r20-spin-alpha4-default-option-v2-20261202/preparation.json",
+        "bytes": 5859,
+        "sha256": "8be3b4e88f6095f80dc8da94fd5d04c559d8b502d5fd03db094b512fb8cc87fd"
+      },
+      {
+        "path": "/tmp/cse180-r20-spin-alpha4-default-option-v2-20261202/root-decision.json",
+        "bytes": 1358,
+        "sha256": "35223400e22faf338b7154f35599fd11bfaa148cc5b739a230e399d510f19d2a"
+      },
+      {
+        "path": "/MRTP/MRTP/src/gazeboenvs/params/nav2_params_wh_tb4.yaml",
+        "bytes": 13636,
+        "sha256": "4520b6c8219b77286b351148d659f425eec5c86cf70fb917250b48f71336d008"
+      },
+      {
+        "path": "/MRTP/MRTP/install/gazeboenvs/share/gazeboenvs/params/nav2_params_wh_tb4.yaml",
+        "bytes": 13636,
+        "sha256": "4520b6c8219b77286b351148d659f425eec5c86cf70fb917250b48f71336d008"
+      },
+      {
+        "path": "/opt/ros/jazzy/share/nav2_bringup/params/nav2_params.yaml",
+        "bytes": 14126,
+        "sha256": "299f9002d6dcfbf661e532c99f32dda1766eab3afa3ab71a52378d80e7ef956f"
+      },
+      {
+        "path": "/tmp/cse180-validation/20261202-amcl-r20-mission-01/world-review/actual-robot-description-check.json",
+        "bytes": 329,
+        "sha256": "b92399af1b60363c38810b3e3912e445c23cc71677aa2238902f0aff8d4e27a6"
+      },
+      {
+        "path": "/tmp/cse180-validation/20261202-amcl-r20-mission-01/world-review/physics-and-fixed-scene-check.json",
+        "bytes": 740,
+        "sha256": "9244d9f4ef4b6d3570a09c78949bdf478431f2237627ade1b9afa62410caa38f"
+      },
+      {
+        "path": "/tmp/cse180-validation/20261202-amcl-r20-mission-01/world-review/generated-world.sdf",
+        "bytes": 6975,
+        "sha256": "7ae5d49631d8ebefa9f28aefbf157b9142e5c3db44d117f4058fc3dc2aa330f8"
+      },
+      {
+        "path": "/tmp/cse180-r20-spin-alpha4-default-option-v2-20261202/run-01/alpha4-active-stopped-proof.json",
+        "bytes": 1562,
+        "sha256": "5e42b687ffd6fbbb4ef4876480e98533edf681ec84c097180fdc3ead64132eb0"
+      },
+      {
+        "path": "/tmp/cse180-r20-spin-alpha4-default-option-v2-20261202/run-01/baseline-stopped-and-two-nomotion.json",
+        "bytes": 1967,
+        "sha256": "3252735d2dc5a47bc2a595afc4cd486abaefe998a98a82391b6b1f0a2d2bdb7b"
+      },
+      {
+        "path": "/tmp/cse180-r20-spin-alpha4-default-option-v2-20261202/run-01/spin-minus-half-pi-stopped-and-two-nomotion.json",
+        "bytes": 1914,
+        "sha256": "5040af54b001624d99c1d15cc8eff46ea608056af978700490b4820873ac234b"
+      },
+      {
+        "path": "/tmp/cse180-r20-spin-alpha4-default-option-v2-20261202/run-01/spin-minus-half-pi-ten-sim-stopped-tail.json",
+        "bytes": 1595,
+        "sha256": "bfd5d00a4a30012486d2a558ce265cb436dc5b13bc9dea121d15a8bfb05be55b"
+      },
+      {
+        "path": "/tmp/cse180-r20-spin-alpha4-default-option-v2-20261202/run-01/spin-plus-half-pi-stopped-and-two-nomotion.json",
+        "bytes": 1943,
+        "sha256": "4448d794e227dac15c936164d7e1c26de25e9ebe722b3393dc39b356402b8cab"
+      },
+      {
+        "path": "/tmp/cse180-r20-spin-alpha4-default-option-v2-20261202/run-01/spin-plus-half-pi-ten-sim-stopped-tail.json",
+        "bytes": 1552,
+        "sha256": "c619b4d0425edac212dae144b56f02b9cc2a238ed1b2f4adce8d62ee30585cd1"
+      }
+    ]
+  },
+  "sensor_and_criteria_seal_before_Native": {
+    "scope": "Sensor grid/cloud results AND predeclared FAIL AND plateau diagnosis sealed beforeNative",
+    "native_comparison_performed": false,
+    "artifacts": [
+      {
+        "path": "/tmp/cse180-r20-spin-alpha4-v2-closed-cloud-objective-20261202/before-native-seal.json",
+        "bytes": 3017,
+        "sha256": "80a626f7349bc9a7a4a17e0af68f9890fe644f2b5c2fb0b9af6909445f0ed478"
+      },
+      {
+        "path": "/tmp/cse180-r20-spin-alpha4-v2-closed-cloud-objective-20261202/criteria-before-native.json",
+        "bytes": 7549,
+        "sha256": "7fee508925624dee5de84cfe16a7262f4a8fa02d771c30d35fc5054fee32ec63"
+      },
+      {
+        "path": "/tmp/cse180-r20-spin-alpha4-v2-closed-cloud-objective-20261202/check_predeclared_criteria.py",
+        "bytes": 4784,
+        "sha256": "2bec8c829c916a3b57e614cf164f4be372d8e26d583772125bf842f623df4a6b"
+      },
+      {
+        "path": "/tmp/cse180-r20-spin-alpha4-v2-closed-cloud-objective-20261202/plateau-before-native.json",
+        "bytes": 36278,
+        "sha256": "0ce15eda4c4f663cd0b3ca0216e4ab5adcd514642a850e6d8437abd6a5239bf3"
+      },
+      {
+        "path": "/tmp/cse180-r20-spin-alpha4-v2-closed-cloud-objective-20261202/plateau_before_native.py",
+        "bytes": 2987,
+        "sha256": "50ead4fc701a6719235e4427f27fc52c768eb6153e93f1490f9c419f9a7f2479"
+      }
+    ]
+  },
+  "final_manifest": {
+    "scope": "FINAL privatealpha4v2diagnostic; predeclared sensorFAIL remainsFAIL; no productionadoption/qualification/fullmission claim",
+    "source_identity": "6bafff53f278b0b4c5132988ef2f34fc0e0870881da8cfef2bd13b923804ea76",
+    "all_sensor_artifacts_identical_to_preNative_seal": true,
+    "all_predeclared_sensor_criteria_pass": false,
+    "failed_criteria": [
+      "returned_mean_to_same_scan_sampled_LF_peak_xy_m_max"
+    ],
+    "heldout_return_stage_Native_criterion": {
+      "actual_XY_error_m": 0.15600172159208203,
+      "maximum_m": 0.25,
+      "pass": true,
+      "does_not_override_failed_sensor_criteria": true
+    },
+    "noncausal_limit": "Sequential inherited PF histories differ; not isolated A/B proof",
+    "artifacts": [
+      {
+        "path": "/tmp/cse180-r20-spin-alpha4-v2-closed-cloud-objective-20261202/before-native-seal.json",
+        "bytes": 3017,
+        "sha256": "80a626f7349bc9a7a4a17e0af68f9890fe644f2b5c2fb0b9af6909445f0ed478"
+      },
+      {
+        "path": "/tmp/cse180-r20-spin-alpha4-v2-closed-cloud-objective-20261202/criteria-before-native.json",
+        "bytes": 7549,
+        "sha256": "7fee508925624dee5de84cfe16a7262f4a8fa02d771c30d35fc5054fee32ec63"
+      },
+      {
+        "path": "/tmp/cse180-r20-spin-alpha4-v2-closed-cloud-objective-20261202/plateau-before-native.json",
+        "bytes": 36278,
+        "sha256": "0ce15eda4c4f663cd0b3ca0216e4ab5adcd514642a850e6d8437abd6a5239bf3"
+      },
+      {
+        "path": "/tmp/cse180-r20-spin-alpha4-v2-closed-cloud-objective-20261202/sensor-criteria-before-native-seal.json",
+        "bytes": 1287,
+        "sha256": "799179b942fee151a43ee1732bb4af7eb65621603b3e5fa5db589a400c881938"
+      },
+      {
+        "path": "/tmp/cse180-r20-spin-alpha4-v2-closed-cloud-objective-20261202/support-summary-before-native.json",
+        "bytes": 195300,
+        "sha256": "062c7c568db1164c469e64a52e21feb7e609807e73199cdf065c1ecbcb9ad2d4"
+      },
+      {
+        "path": "/tmp/cse180-r20-spin-alpha4-v2-closed-cloud-objective-20261202/native_postscore.py",
+        "bytes": 2440,
+        "sha256": "f1cc557f33f2ff7b33a51f3c882c055b77747db1756361759d742741f921536c"
+      },
+      {
+        "path": "/tmp/cse180-r20-spin-alpha4-v2-closed-cloud-objective-20261202/native-postscore.json",
+        "bytes": 4280,
+        "sha256": "0b81dfbfa1b19d4db748d765e80e69adb38170f7c6747c865b0079c90de6fc07"
+      }
+    ],
+    "production_or_acceptance_pass_claimed": false
+  },
+  "interpretation_limits": [
+    "Sequential inherited PF histories differ; this is not an isolated A/B comparison of motion-noise parameters.",
+    "The failed point-distance criterion remains failed; broad 95/99%Y sensor envelopes do not retroactively change it.",
+    "Alpha4 adds spatial support during nonzero rotation, while the actual mean changes from X bias to Y bias and its Native error does not improve over this run baseline.",
+    "The LF and LFP objectives agree on sampled peaks in these finite grids; relative sensor scores are not PF posterior probability or calibrated uncertainty.",
+    "Near-peak particle occupancy is measured from the actual postresample snapshot with uniformweights, not prior perbeamweights.",
+    "Cloud headers use node.now and are matched chronologically to same-receipt AMCL; exact scan source comes from AMCLheader, not cloudheader or tailend.",
+    "AllNativecoordinates are independent postseal scoring only; none enters noise selection, goals, stopping, initialization, recovery or sensorgrid centers.",
+    "All322 savedimages are actualempty-only observer evidence; these establish no positive recognition or personlocalization accuracy."
+  ],
+  "artifacts": [
+    {
+      "path": "/tmp/cse180-r20-spin-alpha4-v2-closed-cloud-objective-20261202/final-review-manifest.json",
+      "bytes": 2352,
+      "sha256": "0998e69726aac7b7cef34fa00e1820c3af922b17a427a74740d22ea75e87dc7d"
+    },
+    {
+      "path": "/tmp/cse180-r20-spin-analysis-20261202/alpha4-option-v2-observer-audit.json",
+      "bytes": 12678,
+      "sha256": "b218a0e29a1683d1486724e2ca7ce9b828088ea03151d72de74a733b283a89e6"
+    },
+    {
+      "path": "/tmp/cse180-r20-spin-alpha4-v2-closed-cloud-objective-20261202/criteria-before-native.json",
+      "bytes": 7549,
+      "sha256": "7fee508925624dee5de84cfe16a7262f4a8fa02d771c30d35fc5054fee32ec63"
+    },
+    {
+      "path": "/tmp/cse180-r20-spin-alpha4-v2-closed-cloud-objective-20261202/plateau-before-native.json",
+      "bytes": 36278,
+      "sha256": "0ce15eda4c4f663cd0b3ca0216e4ab5adcd514642a850e6d8437abd6a5239bf3"
+    },
+    {
+      "path": "/tmp/cse180-r20-spin-alpha4-v2-closed-cloud-objective-20261202/native-postscore.json",
+      "bytes": 4280,
+      "sha256": "0b81dfbfa1b19d4db748d765e80e69adb38170f7c6747c865b0079c90de6fc07"
+    }
+  ],
+  "production_or_acceptance_pass_claimed": false
+}
