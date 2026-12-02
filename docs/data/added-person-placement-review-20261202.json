@@ -1,0 +1,209 @@
+{
+  "schema_version": 1,
+  "date_utc": "2026-12-02",
+  "scope": "Offline pointwise collision eligibility of the locked added-person fixtures only; independent validation uses source poses, never production goals or stopping counts",
+  "source_context_identity": "7132444e9f3256c3976f0610ae8d735dba16d157ffecf75ad1bda66f0b705f9d",
+  "production_code_or_catalog_changed": false,
+  "live_API_called": false,
+  "live_placement_verified": false,
+  "render_visibility_or_occlusion_verified": false,
+  "recognition_or_ROI_depth_verified": false,
+  "coverage_or_full_mission_PASS_claimed": false,
+  "all_three_exact_source_body_placements_nonpenetrating": true,
+  "source_model": "Pinned MaleVisitorOnPhone2 source SDF; original convex8-vertex/6-quad MaleVisitorStatic_Col.obj, original visual/phone/materials unchanged; ground z0 contact allowed",
+  "scene": {
+    "primitive_solids": 44,
+    "mesh_triangles": 3192,
+    "closed_mesh_components": 19
+  },
+  "method": "Full convex separating-axis checks for40 source boxes and conservative axis-aligned enclosures of4 vertical cylinders; no warehouse mesh triangle AABB intersects any entire body AABB, and two independent closed-component ray tests reject body containment. This uses exact declared point/root yaw and floating source mesh data, not a whole-cell or yaw-interval certificate.",
+  "checks": {
+    "compile_exit": 0,
+    "analysis_exit": 0,
+    "synthetic_geometry_checks_passed": 10,
+    "frozen_artifact_hashes_verified": 24,
+    "all40_box_and4_cylinder_enclosure_checks_separated_per_case": true,
+    "all_mesh_broadphase_counts_zero": true
+  },
+  "cases": [
+    {
+      "scenario": "ordinary-added",
+      "root": [
+        -5.0,
+        -9.0,
+        0.0
+      ],
+      "yaw_rad": 0.0,
+      "all_primitive_separation_certified": true,
+      "mesh_broadphase_triangles": 0,
+      "inside_closed_mesh_rayA": false,
+      "inside_closed_mesh_rayB": false,
+      "no_penetration_against_frozen_geometry": true,
+      "nearest_box_name": "shelf_big_2/shelf_big_chassi_collision",
+      "nearest_box_projection_gap_m": 1.6090170000000006
+    },
+    {
+      "scenario": "partial-added",
+      "root": [
+        -5.85,
+        9.8,
+        0.0
+      ],
+      "yaw_rad": 0.0,
+      "all_primitive_separation_certified": true,
+      "mesh_broadphase_triangles": 0,
+      "inside_closed_mesh_rayA": false,
+      "inside_closed_mesh_rayB": false,
+      "no_penetration_against_frozen_geometry": true,
+      "nearest_box_name": "shelf_big_3/shelf_big_chassi_collision",
+      "nearest_box_projection_gap_m": 0.009014935872584395
+    },
+    {
+      "scenario": "weak-added",
+      "root": [
+        -13.7,
+        -10.45,
+        0.0
+      ],
+      "yaw_rad": 1.57,
+      "all_primitive_separation_certified": true,
+      "mesh_broadphase_triangles": 0,
+      "inside_closed_mesh_rayA": false,
+      "inside_closed_mesh_rayB": false,
+      "no_penetration_against_frozen_geometry": true,
+      "nearest_box_name": "shelf_big_0/shelf_big_chassi_collision",
+      "nearest_box_projection_gap_m": 3.35072356093416
+    }
+  ],
+  "margin_interpretation": "Each table value is the minimum, over source primitive boxes, of that box/body pair's strongest normalized separating-axis projection gap. It is a separation lower bound, not a measured Euclidean nearest distance or minimum distance to all mesh walls.",
+  "partial_setup_requirement": "The exact partial pose has only0.009014935872584395m primitive separation. Main helper allows1cm position error plus yaw error; that generic verification window alone is too wide to certify this setup. Re-evaluate the exact actual native root/quaternion and unchanged source geometry before interpreting images.",
+  "pending_live_requirements": [
+    "Verify actual resolved source model resources, native model IDs and exact root/quaternions after spawning.",
+    "Recompute partial source-body separation at actual pose; retain invalid/interpenetrating setup as setup failure.",
+    "Inspect actual planned-view source RGB: ordinary full body, partial full head+contiguous upper torso with shelf hiding lower body, weak-pocket actual visibility.",
+    "Measure actual recognition, confidence, registered central-ROI depth support, image-time TF and independently scored person localization.",
+    "Complete the locked combined second-start full mission; no current result substitutes for that run."
+  ],
+  "artifacts": [
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/coverage-boundary-tools/geometry.hpp",
+      "bytes": 10816,
+      "sha256": "802ff54ed8366b6bfb35871c1bcbe14bc316ef4f1b8eca8b37bb3bdc023a43ac"
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/coverage-tools/body-occupancy.cpp",
+      "bytes": 17291,
+      "sha256": "34aaac747510d680597466998003ad6a30e2c2cefa625c7df5b1e589cae29480"
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/scenarios.json",
+      "bytes": 9528,
+      "sha256": "6d3b33a55d50e92b40749de9a3e39376402c1d8a2705c7934c6ad3059737780b"
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/scripts/scenario-fixture.sh",
+      "bytes": 16747,
+      "sha256": "27c12ba30d55b15350fde87b0058c2f3363a406b84f2143c2abae7568d8c1d22"
+    },
+    {
+      "path": "/opt/ros/jazzy/share/nav2_minimal_tb4_sim/worlds/warehouse.sdf",
+      "bytes": 6471,
+      "sha256": "7f778753349e71e2ad9b029ffeb2937e344b156067e91900a2b569ff33c036a7"
+    },
+    {
+      "path": "/root/.gz/fuel/fuel.gazebosim.org/openrobotics/models/malevisitoronphone/2/meshes/MaleVisitor.png",
+      "bytes": 1183491,
+      "sha256": "664169d68e9f792beedb9c5fb90f65f47d3bfb674605f37d54679e3fcb6d3b3d"
+    },
+    {
+      "path": "/root/.gz/fuel/fuel.gazebosim.org/openrobotics/models/malevisitoronphone/2/meshes/MaleVisitorStatic.mtl",
+      "bytes": 449,
+      "sha256": "859499b3eebd371fecb18f4d8d1c6db0630341ab461aa22a566991f841d2b80a"
+    },
+    {
+      "path": "/root/.gz/fuel/fuel.gazebosim.org/openrobotics/models/malevisitoronphone/2/meshes/MaleVisitorStatic.obj",
+      "bytes": 175699,
+      "sha256": "5a5508f4adf0b69df858727b8dbce97fc6e735f35c72da9aaf0fc7b364e20db3"
+    },
+    {
+      "path": "/root/.gz/fuel/fuel.gazebosim.org/openrobotics/models/malevisitoronphone/2/meshes/MaleVisitorStatic_Col.mtl",
+      "bytes": 229,
+      "sha256": "5ea6cd44f150bbb4fff10386acdf556c56113d5d8d79af3b1fff2d6199b32200"
+    },
+    {
+      "path": "/root/.gz/fuel/fuel.gazebosim.org/openrobotics/models/malevisitoronphone/2/meshes/MaleVisitorStatic_Col.obj",
+      "bytes": 982,
+      "sha256": "feded16115d772d51b75be16941e5ee376cd92bf1aee6b84f4d21fac4dc47878"
+    },
+    {
+      "path": "/root/.gz/fuel/fuel.gazebosim.org/openrobotics/models/malevisitoronphone/2/meshes/Phone.png",
+      "bytes": 7571,
+      "sha256": "b60b4b932a7232d5449e846caed572f68c2755e0de3dc09da2e7dc622158bda9"
+    },
+    {
+      "path": "/root/.gz/fuel/fuel.gazebosim.org/openrobotics/models/malevisitoronphone/2/model.config",
+      "bytes": 347,
+      "sha256": "e3c8edaa7c1cb0fd73af43386f83c2571553cfcf1975ca86e0ecb540df6448a2"
+    },
+    {
+      "path": "/root/.gz/fuel/fuel.gazebosim.org/openrobotics/models/malevisitoronphone/2/model.sdf",
+      "bytes": 858,
+      "sha256": "c2da242d84552b6383e084a4022bfe14ba9561fbf3f80f789249ecf3a8329447"
+    },
+    {
+      "path": "/tmp/cse180-boundary-packaged/source-world-scene.json",
+      "bytes": 27126,
+      "sha256": "91bd5cc669b9798f1cc0f2c49d812bb6cccd18b839ab9de65bbc1a3c26eb9f96"
+    },
+    {
+      "path": "/tmp/cse180-e7-placement-collision-20261202/check.cpp",
+      "bytes": 7920,
+      "sha256": "3279f31fe0cb6d657393fbf07595a65e7537dce1b2741706981f7556bd2dc4d1"
+    },
+    {
+      "path": "/tmp/cse180-required-added-body-check-20261202/analysis.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/cse180-required-added-body-check-20261202/analysis.stdout",
+      "bytes": 70017,
+      "sha256": "256eb23bc4d404a443af15da7263f2d1667929bd6bf666baa92d5931b1729283"
+    },
+    {
+      "path": "/tmp/cse180-required-added-body-check-20261202/check",
+      "bytes": 371216,
+      "sha256": "447fe91c14c70ec6480d8651960120b61dc9ab14e9aade1f1dd21d96c909bddf"
+    },
+    {
+      "path": "/tmp/cse180-required-added-body-check-20261202/check.cpp",
+      "bytes": 7967,
+      "sha256": "0a355ed874b4670db60723ab751e7e9f7d825d8f0a62cbb2d62ae72c2b82c1e0"
+    },
+    {
+      "path": "/tmp/cse180-required-added-body-check-20261202/compile.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/cse180-required-added-body-check-20261202/result/mesh-components.json",
+      "bytes": 5100,
+      "sha256": "c46fe6e15161cbbd9f42177e91d7db6005f38714cbaefef3b1d3e94b620b0de9"
+    },
+    {
+      "path": "/tmp/cse180-required-added-body-check-20261202/result/result.json",
+      "bytes": 70017,
+      "sha256": "256eb23bc4d404a443af15da7263f2d1667929bd6bf666baa92d5931b1729283"
+    },
+    {
+      "path": "/tmp/cse180-required-added-body-check-20261202/self-test.json",
+      "bytes": 63,
+      "sha256": "24dece1a453ea954faf7c6e7d5807830c11f0eb8ee4f1d2b774e980bbdcdc308"
+    },
+    {
+      "path": "/tmp/cse180-required-added-body-check-20261202/manifest.json",
+      "bytes": 80499,
+      "sha256": "d9182e847d63c21f3a9e0f06200c9ea56dd4975a8975d1cbc8ccd358c538d5fc"
+    }
+  ]
+}
