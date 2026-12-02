@@ -1,0 +1,4408 @@
+{
+  "schema_version": 1,
+  "scope": "Actual translation-noise candidate completed16views but FAILED before home. Required two mission repetitions not satisfied; credited native criterion pass is narrowly scoped.",
+  "source_identity": "a7faeef7fc6c334fbb19ce0aefdb6e72c05779b88b47214878c5253dc3118eb0",
+  "protocol": {
+    "scope": "prospective fresh-world translational-motion-noise candidate; no causal/calibrated-optimumclaim",
+    "change": {
+      "alpha3": 0.001,
+      "alpha4": 0.001
+    },
+    "unchanged": "alpha1/2/5=.2;alllaserweights/range8;position-headingpolicy7params;innerXY/stop/1simdwell/outergates/deadlines/retries",
+    "repetitions": 2,
+    "world": "fresh ordinary course initial localization then consecutive same-world16view/home runs; no Gazebo truthseed",
+    "native_adoption_guard": {
+      "all_credited_source_base_xy_error_max_m": 0.25,
+      "all_credited_source_base_yaw_error_max_rad": 0.1,
+      "scope": "independent offline validation only; also retain fullcohort andcurved-transiterrors; notpersonaccuracy"
+    },
+    "pass_requires": "both16requiredviews/actualhome/stopped/all7restored; individualraw/native/camera/sourcechecks; actualnativecreditedsourceguard",
+    "failure_policy": "retainallfailed/cancelled outcomes and prioralpha4-only adverseevidence; stoprepetitionsafterfirstfailedmission"
+  },
+  "trial_01": {
+    "result": {
+      "status": "failed",
+      "reason": "scan_map_localization_consistency",
+      "views_completed": 16,
+      "views_required": 16,
+      "wall_duration": 484.806649446,
+      "sim_duration": 393.672,
+      "start_sim_ns": 78684000000,
+      "end_sim_ns": 472356000000,
+      "stopped": true,
+      "cleanup": {
+        "cancellation_responses_received": true,
+        "nav2_parameters_restored": true,
+        "worker_reaped": true
+      },
+      "return": {
+        "action_result": "unverified",
+        "xy_error": -1.0,
+        "yaw_error": -1.0
+      },
+      "home_epoch_valid": true
+    },
+    "exits": {
+      "driver": 1,
+      "mission": 1,
+      "recorder": 0,
+      "native-poses": 0,
+      "camera": 0,
+      "source-safety-v2": 0
+    },
+    "phase_budget": {
+      "action_count": 19,
+      "attempts": {
+        "1": 19
+      },
+      "successful_actions": 18,
+      "expected_heading_alignments": [
+        {
+          "event": "position_arrived_begin_heading_alignment",
+          "required_yaw_tolerance_rad": 0.17453292519943295,
+          "returning_home": false,
+          "sim_ns": 163800000000,
+          "state": "arrival_verification",
+          "target": {
+            "position_tolerance_m": 0.25,
+            "x": 0.664999999999999,
+            "y": -16.045,
+            "yaw": 0.0
+          },
+          "wall_elapsed_sec": 107.205331479,
+          "xy_error_m": 0.0642363329004917,
+          "yaw_error_rad": 2.700122217213682
+        },
+        {
+          "event": "position_arrived_begin_heading_alignment",
+          "required_yaw_tolerance_rad": 0.17453292519943295,
+          "returning_home": false,
+          "sim_ns": 352602000000,
+          "state": "arrival_verification",
+          "target": {
+            "position_tolerance_m": 0.05,
+            "x": 3.875,
+            "y": -15.655,
+            "yaw": 0.0
+          },
+          "wall_elapsed_sec": 338.203309113,
+          "xy_error_m": 0.00741898132576934,
+          "yaw_error_rad": 2.2781810499605912
+        }
+      ],
+      "arrival_gate_failures": [
+
+      ],
+      "view_pose_corrections": [
+
+      ],
+      "policies": [
+        {
+          "event": "nav2_goal_policy",
+          "goal_angle_activation_m": 0.1,
+          "goal_angle_enabled": false,
+          "parameters_count": 7,
+          "path_angle_deactivation_m": 0.1,
+          "progress_radius_m": 0.1,
+          "sim_ns": 78690000000,
+          "state": "traveling",
+          "stateful": false,
+          "target": {
+            "position_tolerance_m": 0.25,
+            "x": 0.664999999999999,
+            "y": -16.045,
+            "yaw": 0.0
+          },
+          "wall_elapsed_sec": 2.411978897,
+          "xy_tolerance_m": 0.1,
+          "yaw_tolerance_rad": 3.2
+        },
+        {
+          "event": "nav2_goal_policy",
+          "goal_angle_activation_m": 0.020000000000000004,
+          "goal_angle_enabled": false,
+          "parameters_count": 7,
+          "path_angle_deactivation_m": 0.020000000000000004,
+          "progress_radius_m": 0.020000000000000004,
+          "sim_ns": 231207000000,
+          "state": "traveling",
+          "stateful": false,
+          "target": {
+            "position_tolerance_m": 0.05,
+            "x": 3.875,
+            "y": -15.655,
+            "yaw": 0.0
+          },
+          "wall_elapsed_sec": 189.705108826,
+          "xy_tolerance_m": 0.020000000000000004,
+          "yaw_tolerance_rad": 3.2
+        },
+        {
+          "event": "nav2_goal_policy",
+          "goal_angle_activation_m": 0.1,
+          "goal_angle_enabled": false,
+          "parameters_count": 7,
+          "path_angle_deactivation_m": 0.1,
+          "progress_radius_m": 0.1,
+          "sim_ns": 425172000000,
+          "state": "returning_home",
+          "stateful": false,
+          "target": {
+            "position_tolerance_m": 0.25,
+            "x": 2.12000000000013,
+            "y": -21.29999999999448,
+            "yaw": 1.569999999999884
+          },
+          "wall_elapsed_sec": 426.20217021,
+          "xy_tolerance_m": 0.1,
+          "yaw_tolerance_rad": 3.2
+        }
+      ],
+      "restoration": {
+        "snapshot": {
+          "event": "nav2_parameters_snapshotted",
+          "goal_angle_activation_m": 0.5,
+          "goal_angle_enabled": true,
+          "parameters_count": 7,
+          "path_angle_deactivation_m": 0.5,
+          "progress_radius_m": 0.5,
+          "sim_ns": 78690000000,
+          "state": "traveling",
+          "stateful": true,
+          "wall_elapsed_sec": 2.411351627,
+          "xy_tolerance": 0.25,
+          "yaw_tolerance": 0.25
+        },
+        "acknowledgement": {
+          "event": "nav2_parameters_restored",
+          "goal_angle_enabled": true,
+          "parameters_count": 7,
+          "sim_ns": 470739000000,
+          "state": "finalizing",
+          "success": true,
+          "wall_elapsed_sec": 482.837549649
+        }
+      }
+    },
+    "actual_parameter_restoration": {
+      "scope": "read-only actual controller parameter dump after terminal cleanup",
+      "source_identity": "a7faeef7fc6c334fbb19ce0aefdb6e72c05779b88b47214878c5253dc3118eb0",
+      "terminal_status": "failed",
+      "cleanup_reported": {
+        "cancellation_responses_received": true,
+        "nav2_parameters_restored": true,
+        "worker_reaped": true
+      },
+      "all_seven_restored": true,
+      "checks": {
+        "general_goal_checker.xy_goal_tolerance": {
+          "expected": 0.25,
+          "actual": 0.25,
+          "matches": true
+        },
+        "general_goal_checker.yaw_goal_tolerance": {
+          "expected": 0.25,
+          "actual": 0.25,
+          "matches": true
+        },
+        "general_goal_checker.stateful": {
+          "expected": true,
+          "actual": true,
+          "matches": true
+        },
+        "progress_checker.required_movement_radius": {
+          "expected": 0.5,
+          "actual": 0.5,
+          "matches": true
+        },
+        "FollowPath.GoalAngleCritic.threshold_to_consider": {
+          "expected": 0.5,
+          "actual": 0.5,
+          "matches": true
+        },
+        "FollowPath.PathAngleCritic.threshold_to_consider": {
+          "expected": 0.5,
+          "actual": 0.5,
+          "matches": true
+        },
+        "FollowPath.GoalAngleCritic.enabled": {
+          "expected": true,
+          "actual": true,
+          "matches": true
+        }
+      },
+      "mission_sha256": "68adaa3f5dcf0c1a98c5ddfb69ee7cbd4186c8847342e4b8e1c91eec8601506c",
+      "dump_sha256": "0f083e8643242b4df078b49955aee755729434d9b387aa2c105ad2bd95024ba0"
+    },
+    "localization_quality": {
+      "excluded_beyond_quality_range": 34,
+      "full_range_diagnostic": {
+        "median_m": 0.08999999798834324,
+        "p90_m": 0.5699999872595072,
+        "support": 53,
+        "used_for_readiness": false
+      },
+      "max_median_m": 0.2,
+      "max_p90_m": 0.5,
+      "median_m": 0.05999999865889549,
+      "p90_m": 0.17999999597668648,
+      "quality_range_m": 8.0,
+      "sensor_range_max_m": 20.0,
+      "source_ns": 470202000000,
+      "support": 38
+    },
+    "localization_recovery": {
+      "count": 0,
+      "observation_cutoff_source_ns": 78684000000,
+      "observations_paused": true,
+      "records": [
+
+      ],
+      "strict_max_xy_variance": 0.25,
+      "strict_max_yaw_variance": 0.12
+    }
+  },
+  "trial_02": {
+    "status": "NOT RUN",
+    "reason": "Declared halt after first failed required mission; no return success or second outcome inferred."
+  },
+  "runtime_goal_plugin": {
+    "owned_world_session": "1034914",
+    "library": "/tmp/cse180-install-cache-dec01/search/lib/libstable_goal_checker.so",
+    "sha256": "43e5231299b183c3d667d86d54808f98e7e72eeb427420cec3d16c39a880a971",
+    "settle_duration_read_only": true,
+    "processes": [
+      {
+        "pid": 1035700,
+        "start_ticks": "8716476",
+        "argv": [
+          "/opt/ros/jazzy/lib/rclcpp_components/component_container_isolated",
+          "--ros-args",
+          "--log-level",
+          "info",
+          "--ros-args",
+          "-r",
+          "__node:=nav2_container",
+          "--params-file",
+          "/MRTP/CSE180/install/search/share/search/config/simulation_lifecycle.yaml",
+          "--params-file",
+          "/tmp/launch_params_2q51n5yr",
+          "--params-file",
+          "/tmp/launch_params_j40fhiw4",
+          "-r",
+          "/tf:=tf",
+          "-r",
+          "/tf_static:=tf_static"
+        ],
+        "mapped_library_lines": [
+          "7575a801a000-7575a801e000 r--p 00000000 00:81 369792                     /tmp/cse180-install-cache-dec01/search/lib/libstable_goal_checker.so\n",
+          "7575a801e000-7575a8024000 r-xp 00004000 00:81 369792                     /tmp/cse180-install-cache-dec01/search/lib/libstable_goal_checker.so\n",
+          "7575a8024000-7575a8026000 r--p 0000a000 00:81 369792                     /tmp/cse180-install-cache-dec01/search/lib/libstable_goal_checker.so\n",
+          "7575a8026000-7575a8027000 r--p 0000b000 00:81 369792                     /tmp/cse180-install-cache-dec01/search/lib/libstable_goal_checker.so\n",
+          "7575a8027000-7575a8028000 rw-p 0000c000 00:81 369792                     /tmp/cse180-install-cache-dec01/search/lib/libstable_goal_checker.so\n"
+        ]
+      }
+    ]
+  },
+  "native_recording": {
+    "acknowledge_gazebo_validation": true,
+    "allowed_absolute_native_ros_clock_delta_ns": 5000000000,
+    "clock_progressions": 79310,
+    "collection_completed": true,
+    "collection_wall_sec": 532.666805969,
+    "collector_binary_sha256": "a37dea4a333244b44e562dacd84c75e184550b04aacd7e9f5d3e5d86cd8cd0b6",
+    "collector_protocol_version": 2,
+    "collector_source_sha256": "e84b8a6e0c76e8f66785c25261ef9fdb0a995e0ae148bc5897290448b257351f",
+    "complete_row_bytes": 9962529,
+    "exact_native_model": "turtlebot4",
+    "fault": "",
+    "first_clock_ns": 37599000000,
+    "first_source_ns": 37599000000,
+    "identical_duplicates_ignored": 0,
+    "interpretation": "Recording integrity only. Native validation truth is never supplied to ROS, localization, goals or detections; no mission or accuracy PASS is inferred.",
+    "interrupted": false,
+    "interruption_signal": 0,
+    "last_clock_ns": 472401000000,
+    "last_source_ns": 472398000000,
+    "malformed_samples": 0,
+    "maximum_absolute_native_ros_clock_delta_ns": 303000000,
+    "maximum_output_bytes": 2147483648,
+    "maximum_samples": 8000000,
+    "maximum_source_gap_ns": 24000000,
+    "messages_without_exact_root": 0,
+    "mission_interval_covered": true,
+    "mission_mode": "smoke",
+    "mission_pass_claimed": false,
+    "mission_result_path": "/tmp/cse180-validation/20261202-translation-noise-01/trial-01/mission.json",
+    "mission_status": "failed",
+    "native_root_id": 136,
+    "native_topic": "/world/warehouse/pose/info",
+    "output_bytes": 9962529,
+    "output_path": "/tmp/cse180-validation/20261202-translation-noise-01/trial-01/native-poses.jsonl",
+    "output_sha256": "c411da7e053c4a62ee554abd2a070cf7d6cd9abb37bb244c223e17e49cbaf574",
+    "pass": true,
+    "planned_collection_wall_sec": 1200.0,
+    "preclock_messages_ignored": 4,
+    "publishes_native_or_ros_data": false,
+    "ready": true,
+    "ready_wall_sec": 0.161163502,
+    "received_messages": 28046,
+    "recorded_samples": 28042,
+    "recording_checks_pass": true,
+    "rejections": {
+    },
+    "schema_version": 1,
+    "sends_motion_or_truth_seed": false,
+    "source_context_identity": "a7faeef7fc6c334fbb19ce0aefdb6e72c05779b88b47214878c5253dc3118eb0",
+    "stop_reason": "matching_mission_terminal_and_native_tail",
+    "tool": "native_pose_capture",
+    "use_sim_time": true
+  },
+  "native_credited_adoption_guard": {
+    "scope": "Predeclared offline credited-image base-pose criterion only, not mission/profile or person acceptance",
+    "credited_views": 16,
+    "credited_image_sources": 55,
+    "all_source_poses_and_camera_joins_verified": true,
+    "maximum_base_xy_error_m": 0.21247445978873764,
+    "maximum_base_yaw_error_rad": 0.024660313781641255,
+    "limits": {
+      "all_credited_source_base_xy_error_max_m": 0.25,
+      "all_credited_source_base_yaw_error_max_rad": 0.1,
+      "scope": "independent offline validation only; also retain fullcohort andcurved-transiterrors; notpersonaccuracy"
+    },
+    "pass": true
+  },
+  "credited_views": {
+    "summary": {
+      "count": 16,
+      "sources": 55,
+      "all_strict_gates_verified": true,
+      "maximum_tight_xy_error_m": 0.048399977202177306,
+      "maximum_heading_error_rad": 0.128017655022551,
+      "maximum_native_xy_error_m": 0.21247445978873764,
+      "maximum_native_yaw_error_rad": 0.024660313781641255
+    },
+    "records": [
+      {
+        "waypoint": 1,
+        "heading": 0,
+        "target": {
+          "position_tolerance_m": 0.25,
+          "x": 0.664999999999999,
+          "y": -16.045,
+          "yaw": 0.0
+        },
+        "stationary_since_ns": 172761000000,
+        "settled_after_ns": 173261000000,
+        "completed_ns": 175296000000,
+        "stationary_through_ns": 175284000000,
+        "sources": [
+          {
+            "source_ns": 173400000000,
+            "map_xyz": [
+              0.6456599654159616,
+              -16.099398092133047,
+              0.0
+            ],
+            "map_yaw": 0.12633444425218576,
+            "base_xy_error_m": 0.030644786379043363,
+            "base_yaw_error_rad": 0.0019269532437737877,
+            "physical_tilt_deg": 0.251996056379808,
+            "file": "images/source_empty_173400000000.ppm",
+            "ppm_sha256": "ab55949e04240a2b0280b74406e49523fdf544aa3bed2edcac412a2b48ee43ee",
+            "ppm_bytes": 230415,
+            "empty_detection_array": true,
+            "target_xy_error_m": 0.05773378010685799,
+            "target_yaw_error_rad": 0.12633444425218576,
+            "linear_speed": 0.0,
+            "angular_speed": 0.0,
+            "native_xyz": [
+              0.660136073086535,
+              -16.07238799700313,
+              -0.00444964868075127
+            ],
+            "native_brackets_ns": [
+              173397000000,
+              173412000000
+            ]
+          },
+          {
+            "source_ns": 173901000000,
+            "map_xyz": [
+              0.6456763339724536,
+              -16.1003878043999,
+              0.0
+            ],
+            "map_yaw": 0.128017655022551,
+            "base_xy_error_m": 0.03151306506044077,
+            "base_yaw_error_rad": 0.0002437424734085536,
+            "physical_tilt_deg": 0.251996056379808,
+            "file": "images/source_empty_173901000000.ppm",
+            "ppm_sha256": "ab55949e04240a2b0280b74406e49523fdf544aa3bed2edcac412a2b48ee43ee",
+            "ppm_bytes": 230415,
+            "empty_detection_array": true,
+            "target_xy_error_m": 0.05866185255330424,
+            "target_yaw_error_rad": 0.128017655022551,
+            "linear_speed": 0.0,
+            "angular_speed": 0.0,
+            "native_xyz": [
+              0.660136073086535,
+              -16.07238799700313,
+              -0.00444964868075127
+            ],
+            "native_brackets_ns": [
+              173901000000,
+              173901000000
+            ]
+          },
+          {
+            "source_ns": 174402000000,
+            "map_xyz": [
+              0.6456763339724532,
+              -16.100387804399897,
+              0.0
+            ],
+            "map_yaw": 0.128017655022551,
+            "base_xy_error_m": 0.031513065060437814,
+            "base_yaw_error_rad": 0.0002437424734085536,
+            "physical_tilt_deg": 0.251996056379808,
+            "file": "images/source_empty_174402000000.ppm",
+            "ppm_sha256": "ab55949e04240a2b0280b74406e49523fdf544aa3bed2edcac412a2b48ee43ee",
+            "ppm_bytes": 230415,
+            "empty_detection_array": true,
+            "target_xy_error_m": 0.05866185255330104,
+            "target_yaw_error_rad": 0.128017655022551,
+            "linear_speed": 0.0,
+            "angular_speed": 0.0,
+            "native_xyz": [
+              0.660136073086535,
+              -16.07238799700313,
+              -0.00444964868075127
+            ],
+            "native_brackets_ns": [
+              174390000000,
+              174411000000
+            ]
+          },
+          {
+            "source_ns": 174900000000,
+            "map_xyz": [
+              0.6456763339724536,
+              -16.1003878043999,
+              0.0
+            ],
+            "map_yaw": 0.128017655022551,
+            "base_xy_error_m": 0.03151306506044077,
+            "base_yaw_error_rad": 0.0002437424734085536,
+            "physical_tilt_deg": 0.251996056379808,
+            "file": "images/source_empty_174900000000.ppm",
+            "ppm_sha256": "ab55949e04240a2b0280b74406e49523fdf544aa3bed2edcac412a2b48ee43ee",
+            "ppm_bytes": 230415,
+            "empty_detection_array": true,
+            "target_xy_error_m": 0.05866185255330424,
+            "target_yaw_error_rad": 0.128017655022551,
+            "linear_speed": 0.0,
+            "angular_speed": 0.0,
+            "native_xyz": [
+              0.660136073086535,
+              -16.07238799700313,
+              -0.00444964868075127
+            ],
+            "native_brackets_ns": [
+              174891000000,
+              174909000000
+            ]
+          }
+        ]
+      },
+      {
+        "waypoint": 1,
+        "heading": 1,
+        "target": {
+          "position_tolerance_m": 0.25,
+          "x": 0.664999999999999,
+          "y": -16.045,
+          "yaw": 0.7853981633974483
+        },
+        "stationary_since_ns": 180717000000,
+        "settled_after_ns": 181217000000,
+        "completed_ns": 183291000000,
+        "stationary_through_ns": 183276000000,
+        "sources": [
+          {
+            "source_ns": 181401000000,
+            "map_xyz": [
+              0.6490879981081641,
+              -16.098764006018612,
+              0.0
+            ],
+            "map_yaw": 0.7847294775698794,
+            "base_xy_error_m": 0.028513108661300506,
+            "base_yaw_error_rad": 0.010342344933870873,
+            "physical_tilt_deg": 0.251996038914097,
+            "file": "images/source_empty_181401000000.ppm",
+            "ppm_sha256": "4c8a2e5b07df28d5995bac9def208dca1f7a8f9a0e454dc0c5c38adb4dbdcba0",
+            "ppm_bytes": 230415,
+            "empty_detection_array": true,
+            "target_xy_error_m": 0.05606924421975884,
+            "target_yaw_error_rad": 0.00066868582756896,
+            "linear_speed": 0.0,
+            "angular_speed": 0.0,
+            "native_xyz": [
+              0.6605076214311594,
+              -16.072637590866663,
+              -0.004449648673309421
+            ],
+            "native_brackets_ns": [
+              181392000000,
+              181410000000
+            ]
+          },
+          {
+            "source_ns": 181902000000,
+            "map_xyz": [
+              0.6490879981081641,
+              -16.098764006018612,
+              0.0
+            ],
+            "map_yaw": 0.7847294775698794,
+            "base_xy_error_m": 0.028513108661300506,
+            "base_yaw_error_rad": 0.010342344933870873,
+            "physical_tilt_deg": 0.251996038914097,
+            "file": "images/source_empty_181902000000.ppm",
+            "ppm_sha256": "4c8a2e5b07df28d5995bac9def208dca1f7a8f9a0e454dc0c5c38adb4dbdcba0",
+            "ppm_bytes": 230415,
+            "empty_detection_array": true,
+            "target_xy_error_m": 0.05606924421975884,
+            "target_yaw_error_rad": 0.00066868582756896,
+            "linear_speed": 0.0,
+            "angular_speed": 0.0,
+            "native_xyz": [
+              0.6605076214311594,
+              -16.072637590866663,
+              -0.004449648673309421
+            ],
+            "native_brackets_ns": [
+              181896000000,
+              181914000000
+            ]
+          },
+          {
+            "source_ns": 182400000000,
+            "map_xyz": [
+              0.6490879981081641,
+              -16.098764006018612,
+              0.0
+            ],
+            "map_yaw": 0.7847294775698794,
+            "base_xy_error_m": 0.028513108661300506,
+            "base_yaw_error_rad": 0.010342344933870873,
+            "physical_tilt_deg": 0.251996038914097,
+            "file": "images/source_empty_182400000000.ppm",
+            "ppm_sha256": "4c8a2e5b07df28d5995bac9def208dca1f7a8f9a0e454dc0c5c38adb4dbdcba0",
+            "ppm_bytes": 230415,
+            "empty_detection_array": true,
+            "target_xy_error_m": 0.05606924421975884,
+            "target_yaw_error_rad": 0.00066868582756896,
+            "linear_speed": 0.0,
+            "angular_speed": 0.0,
+            "native_xyz": [
+              0.6605076214311594,
+              -16.072637590866663,
+              -0.004449648673309421
+            ],
+            "native_brackets_ns": [
+              182400000000,
+              182400000000
+            ]
+          },
+          {
+            "source_ns": 182901000000,
+            "map_xyz": [
+              0.6490879981081641,
+              -16.098764006018612,
+              0.0
+            ],
+            "map_yaw": 0.7847294775698794,
+            "base_xy_error_m": 0.028513108661300506,
+            "base_yaw_error_rad": 0.010342344933870873,
+            "physical_tilt_deg": 0.251996038914097,
+            "file": "images/source_empty_182901000000.ppm",
+            "ppm_sha256": "4c8a2e5b07df28d5995bac9def208dca1f7a8f9a0e454dc0c5c38adb4dbdcba0",
+            "ppm_bytes": 230415,
+            "empty_detection_array": true,
+            "target_xy_error_m": 0.05606924421975884,
+            "target_yaw_error_rad": 0.00066868582756896,
+            "linear_speed": 0.0,
+            "angular_speed": 0.0,
+            "native_xyz": [
+              0.6605076214311594,
+              -16.072637590866663,
+              -0.004449648673309421
+            ],
+            "native_brackets_ns": [
+              182898000000,
+              182916000000
+            ]
+          }
+        ]
+      },
+      {
+        "waypoint": 1,
+        "heading": 2,
+        "target": {
+          "position_tolerance_m": 0.25,
+          "x": 0.664999999999999,
+          "y": -16.045,
+          "yaw": 1.5707963267948966
+        },
+        "stationary_since_ns": 188820000000,
+        "settled_after_ns": 189320000000,
+        "completed_ns": 191388000000,
+        "stationary_through_ns": 191376000000,
+        "sources": [
+          {
+            "source_ns": 189402000000,
+            "map_xyz": [
+              0.6530600706272756,
+              -16.095935384116245,
+              0.0
+            ],
+            "map_yaw": 1.5805921954708484,
+            "base_xy_error_m": 0.023816173990497982,
+            "base_yaw_error_rad": 0.016780164316327673,
+            "physical_tilt_deg": 0.2519960536274689,
+            "file": "images/source_empty_189402000000.ppm",
+            "ppm_sha256": "3bc63cd5e82013ef8571486a2cc4d0206f790ef7f0fba7728691308fcfe70ded",
+            "ppm_bytes": 230415,
+            "empty_detection_array": true,
+            "target_xy_error_m": 0.05231610907258787,
+            "target_yaw_error_rad": 0.009795868675951835,
+            "linear_speed": 0.0,
+            "angular_speed": 0.0,
+            "native_xyz": [
+              0.6604834136246441,
+              -16.073305666435967,
+              -0.004449648679583011
+            ],
+            "native_brackets_ns": [
+              189402000000,
+              189402000000
+            ]
+          },
+          {
+            "source_ns": 189900000000,
+            "map_xyz": [
+              0.6534215908893677,
+              -16.095820793566556,
+              0.0
+            ],
+            "map_yaw": 1.5772376859864592,
+            "base_xy_error_m": 0.02359661607203568,
+            "base_yaw_error_rad": 0.013425654831938473,
+            "physical_tilt_deg": 0.2519960536274689,
+            "file": "images/source_empty_189900000000.ppm",
+            "ppm_sha256": "3bc63cd5e82013ef8571486a2cc4d0206f790ef7f0fba7728691308fcfe70ded",
+            "ppm_bytes": 230415,
+            "empty_detection_array": true,
+            "target_xy_error_m": 0.0521230526376526,
+            "target_yaw_error_rad": 0.006441359191562191,
+            "linear_speed": 0.0,
+            "angular_speed": 0.0,
+            "native_xyz": [
+              0.6604834136246441,
+              -16.073305666435967,
+              -0.004449648679583011
+            ],
+            "native_brackets_ns": [
+              189891000000,
+              189906000000
+            ]
+          },
+          {
+            "source_ns": 190401000000,
+            "map_xyz": [
+              0.6534215908893677,
+              -16.095820793566556,
+              0.0
+            ],
+            "map_yaw": 1.5772376859864592,
+            "base_xy_error_m": 0.02359661607203568,
+            "base_yaw_error_rad": 0.013425654831938473,
+            "physical_tilt_deg": 0.2519960536274689,
+            "file": "images/source_empty_190401000000.ppm",
+            "ppm_sha256": "3bc63cd5e82013ef8571486a2cc4d0206f790ef7f0fba7728691308fcfe70ded",
+            "ppm_bytes": 230415,
+            "empty_detection_array": true,
+            "target_xy_error_m": 0.0521230526376526,
+            "target_yaw_error_rad": 0.006441359191562191,
+            "linear_speed": 0.0,
+            "angular_speed": 0.0,
+            "native_xyz": [
+              0.6604834136246441,
+              -16.073305666435967,
+              -0.004449648679583011
+            ],
+            "native_brackets_ns": [
+              190389000000,
+              190407000000
+            ]
+          },
+          {
+            "source_ns": 190902000000,
+            "map_xyz": [
+              0.6534215908893672,
+              -16.095820793566553,
+              0.0
+            ],
+            "map_yaw": 1.5772376859864592,
+            "base_xy_error_m": 0.023596616072032423,
+            "base_yaw_error_rad": 0.013425654831938473,
+            "physical_tilt_deg": 0.2519960536274689,
+            "file": "images/source_empty_190902000000.ppm",
+            "ppm_sha256": "3bc63cd5e82013ef8571486a2cc4d0206f790ef7f0fba7728691308fcfe70ded",
+            "ppm_bytes": 230415,
+            "empty_detection_array": true,
+            "target_xy_error_m": 0.052123052637649235,
+            "target_yaw_error_rad": 0.006441359191562191,
+            "linear_speed": 0.0,
+            "angular_speed": 0.0,
+            "native_xyz": [
+              0.6604834136246441,
+              -16.073305666435967,
+              -0.004449648679583011
+            ],
+            "native_brackets_ns": [
+              190899000000,
+              190917000000
+            ]
+          }
+        ]
+      },
+      {
+        "waypoint": 1,
+        "heading": 3,
+        "target": {
+          "position_tolerance_m": 0.25,
+          "x": 0.664999999999999,
+          "y": -16.045,
+          "yaw": 2.356194490192345
+        },
+        "stationary_since_ns": 196644000000,
+        "settled_after_ns": 197144000000,
+        "completed_ns": 199170000000,
+        "stationary_through_ns": 199152000000,
+        "sources": [
+          {
+            "source_ns": 197400000000,
+            "map_xyz": [
+              0.6581374945066889,
+              -16.09403856506025,
+              0.0
+            ],
+            "map_yaw": 2.344820871232183,
+            "base_xy_error_m": 0.021190148730192086,
+            "base_yaw_error_rad": 0.00925294261147025,
+            "physical_tilt_deg": 0.2519960390688528,
+            "file": "images/source_empty_197400000000.ppm",
+            "ppm_sha256": "7687f2db8fc82453210a4d7fcbf210749fc4e84a011435d24e12fc6ee61bf46f",
+            "ppm_bytes": 230415,
+            "empty_detection_array": true,
+            "target_xy_error_m": 0.04951640985384325,
+            "target_yaw_error_rad": 0.011373618960161204,
+            "linear_speed": 0.0,
+            "angular_speed": 0.0,
+            "native_xyz": [
+              0.6606552822959388,
+              -16.07299852827663,
+              -0.004449648673381074
+            ],
+            "native_brackets_ns": [
+              197397000000,
+              197415000000
+            ]
+          },
+          {
+            "source_ns": 197901000000,
+            "map_xyz": [
+              0.6581374945066889,
+              -16.09403856506025,
+              0.0
+            ],
+            "map_yaw": 2.344820871232183,
+            "base_xy_error_m": 0.021190148730192086,
+            "base_yaw_error_rad": 0.00925294261147025,
+            "physical_tilt_deg": 0.2519960390688528,
+            "file": "images/source_empty_197901000000.ppm",
+            "ppm_sha256": "7687f2db8fc82453210a4d7fcbf210749fc4e84a011435d24e12fc6ee61bf46f",
+            "ppm_bytes": 230415,
+            "empty_detection_array": true,
+            "target_xy_error_m": 0.04951640985384325,
+            "target_yaw_error_rad": 0.011373618960161204,
+            "linear_speed": 0.0,
+            "angular_speed": 0.0,
+            "native_xyz": [
+              0.6606552822959388,
+              -16.07299852827663,
+              -0.004449648673381074
+            ],
+            "native_brackets_ns": [
+              197892000000,
+              197910000000
+            ]
+          },
+          {
+            "source_ns": 198402000000,
+            "map_xyz": [
+              0.6581374945066885,
+              -16.094038565060245,
+              0.0
+            ],
+            "map_yaw": 2.344820871232183,
+            "base_xy_error_m": 0.021190148730188613,
+            "base_yaw_error_rad": 0.00925294261147025,
+            "physical_tilt_deg": 0.2519960390688528,
+            "file": "images/source_empty_198402000000.ppm",
+            "ppm_sha256": "7687f2db8fc82453210a4d7fcbf210749fc4e84a011435d24e12fc6ee61bf46f",
+            "ppm_bytes": 230415,
+            "empty_detection_array": true,
+            "target_xy_error_m": 0.049516409853839795,
+            "target_yaw_error_rad": 0.011373618960161204,
+            "linear_speed": 0.0,
+            "angular_speed": 0.0,
+            "native_xyz": [
+              0.6606552822959388,
+              -16.07299852827663,
+              -0.004449648673381074
+            ],
+            "native_brackets_ns": [
+              198396000000,
+              198411000000
+            ]
+          }
+        ]
+      },
+      {
+        "waypoint": 1,
+        "heading": 4,
+        "target": {
+          "position_tolerance_m": 0.25,
+          "x": 0.664999999999999,
+          "y": -16.045,
+          "yaw": 3.141592653589793
+        },
+        "stationary_since_ns": 204108000000,
+        "settled_after_ns": 204608000000,
+        "completed_ns": 206691000000,
+        "stationary_through_ns": 206676000000,
+        "sources": [
+          {
+            "source_ns": 204900000000,
+            "map_xyz": [
+              0.6577042109461204,
+              -16.09695402521308,
+              0.0
+            ],
+            "map_yaw": 3.1319898794230583,
+            "base_xy_error_m": 0.024185242095161378,
+            "base_yaw_error_rad": 0.0012032461460385058,
+            "physical_tilt_deg": 0.251996055830208,
+            "file": "images/source_empty_204900000000.ppm",
+            "ppm_sha256": "a25d318ba4538a537015510a7a2d4dceaefdb9cf5ac54d64db51ef9d3ffbb2f4",
+            "ppm_bytes": 230415,
+            "empty_detection_array": true,
+            "target_xy_error_m": 0.05246379012004235,
+            "target_yaw_error_rad": 0.009602774166734829,
+            "linear_speed": 0.0,
+            "angular_speed": 0.0,
+            "native_xyz": [
+              0.6612671443327378,
+              -16.07303266570146,
+              -0.004449648680524957
+            ],
+            "native_brackets_ns": [
+              204885000000,
+              204906000000
+            ]
+          },
+          {
+            "source_ns": 205401000000,
+            "map_xyz": [
+              0.6577008505412401,
+              -16.096951715891542,
+              0.0
+            ],
+            "map_yaw": 3.131952764817066,
+            "base_xy_error_m": 0.024183453297717407,
+            "base_yaw_error_rad": 0.0011661315400464112,
+            "physical_tilt_deg": 0.251996055830208,
+            "file": "images/source_empty_205401000000.ppm",
+            "ppm_sha256": "a25d318ba4538a537015510a7a2d4dceaefdb9cf5ac54d64db51ef9d3ffbb2f4",
+            "ppm_bytes": 230415,
+            "empty_detection_array": true,
+            "target_xy_error_m": 0.05246197067301848,
+            "target_yaw_error_rad": 0.009639888772726925,
+            "linear_speed": 0.0,
+            "angular_speed": 0.0,
+            "native_xyz": [
+              0.6612671443327378,
+              -16.07303266570146,
+              -0.004449648680524957
+            ],
+            "native_brackets_ns": [
+              205392000000,
+              205410000000
+            ]
+          },
+          {
+            "source_ns": 205902000000,
+            "map_xyz": [
+              0.6577008505412401,
+              -16.096951715891542,
+              0.0
+            ],
+            "map_yaw": 3.131952764817066,
+            "base_xy_error_m": 0.024183453297717407,
+            "base_yaw_error_rad": 0.0011661315400464112,
+            "physical_tilt_deg": 0.251996055830208,
+            "file": "images/source_empty_205902000000.ppm",
+            "ppm_sha256": "a25d318ba4538a537015510a7a2d4dceaefdb9cf5ac54d64db51ef9d3ffbb2f4",
+            "ppm_bytes": 230415,
+            "empty_detection_array": true,
+            "target_xy_error_m": 0.05246197067301848,
+            "target_yaw_error_rad": 0.009639888772726925,
+            "linear_speed": 0.0,
+            "angular_speed": 0.0,
+            "native_xyz": [
+              0.6612671443327378,
+              -16.07303266570146,
+              -0.004449648680524957
+            ],
+            "native_brackets_ns": [
+              205887000000,
+              205905000000
+            ]
+          }
+        ]
+      },
+      {
+        "waypoint": 1,
+        "heading": 5,
+        "target": {
+          "position_tolerance_m": 0.25,
+          "x": 0.664999999999999,
+          "y": -16.045,
+          "yaw": -2.356194490192345
+        },
+        "stationary_since_ns": 212403000000,
+        "settled_after_ns": 212903000000,
+        "completed_ns": 214947000000,
+        "stationary_through_ns": 214920000000,
+        "sources": [
+          {
+            "source_ns": 213402000000,
+            "map_xyz": [
+              0.6605353047475921,
+              -16.09737208070444,
+              0.0
+            ],
+            "map_yaw": -2.361357619457753,
+            "base_xy_error_m": 0.02449030378311623,
+            "base_yaw_error_rad": 0.010335665459753951,
+            "physical_tilt_deg": 0.25199603912381285,
+            "file": "images/source_empty_213402000000.ppm",
+            "ppm_sha256": "a7ceb1d457f114863058d53760952befbcea5986715fcc7439681fc0b38f715b",
+            "ppm_bytes": 230415,
+            "empty_detection_array": true,
+            "target_xy_error_m": 0.05256204277812009,
+            "target_yaw_error_rad": 0.005163129265408184,
+            "linear_speed": 0.0,
+            "angular_speed": 0.0,
+            "native_xyz": [
+              0.6609824057746028,
+              -16.072885858454754,
+              -0.004449648673402587
+            ],
+            "native_brackets_ns": [
+              213396000000,
+              213414000000
+            ]
+          },
+          {
+            "source_ns": 213900000000,
+            "map_xyz": [
+              0.6605353047475924,
+              -16.09737208070444,
+              0.0
+            ],
+            "map_yaw": -2.361357619457753,
+            "base_xy_error_m": 0.024490303783116226,
+            "base_yaw_error_rad": 0.010335665459753951,
+            "physical_tilt_deg": 0.25199603912381285,
+            "file": "images/source_empty_213900000000.ppm",
+            "ppm_sha256": "a7ceb1d457f114863058d53760952befbcea5986715fcc7439681fc0b38f715b",
+            "ppm_bytes": 230415,
+            "empty_detection_array": true,
+            "target_xy_error_m": 0.05256204277812007,
+            "target_yaw_error_rad": 0.005163129265408184,
+            "linear_speed": 0.0,
+            "angular_speed": 0.0,
+            "native_xyz": [
+              0.6609824057746028,
+              -16.072885858454754,
+              -0.004449648673402587
+            ],
+            "native_brackets_ns": [
+              213900000000,
+              213900000000
+            ]
+          },
+          {
+            "source_ns": 214401000000,
+            "map_xyz": [
+              0.6605353047475924,
+              -16.09737208070444,
+              0.0
+            ],
+            "map_yaw": -2.361357619457753,
+            "base_xy_error_m": 0.024490303783116226,
+            "base_yaw_error_rad": 0.010335665459753951,
+            "physical_tilt_deg": 0.25199603912381285,
+            "file": "images/source_empty_214401000000.ppm",
+            "ppm_sha256": "a7ceb1d457f114863058d53760952befbcea5986715fcc7439681fc0b38f715b",
+            "ppm_bytes": 230415,
+            "empty_detection_array": true,
+            "target_xy_error_m": 0.05256204277812007,
+            "target_yaw_error_rad": 0.005163129265408184,
+            "linear_speed": 0.0,
+            "angular_speed": 0.0,
+            "native_xyz": [
+              0.6609824057746028,
+              -16.072885858454754,
+              -0.004449648673402587
+            ],
+            "native_brackets_ns": [
+              214389000000,
+              214407000000
+            ]
+          }
+        ]
+      },
+      {
+        "waypoint": 1,
+        "heading": 6,
+        "target": {
+          "position_tolerance_m": 0.25,
+          "x": 0.664999999999999,
+          "y": -16.045,
+          "yaw": -1.5707963267948966
+        },
+        "stationary_since_ns": 220422000000,
+        "settled_after_ns": 220922000000,
+        "completed_ns": 222987000000,
+        "stationary_through_ns": 222948000000,
+        "sources": [
+          {
+            "source_ns": 221400000000,
+            "map_xyz": [
+              0.6584865970576583,
+              -16.09888834341539,
+              0.0
+            ],
+            "map_yaw": -1.5728602622871217,
+            "base_xy_error_m": 0.026950847181524122,
+            "base_yaw_error_rad": 0.007667876329550128,
+            "physical_tilt_deg": 0.25199605741103126,
+            "file": "images/source_empty_221400000000.ppm",
+            "ppm_sha256": "f628b6d34b33d84caf073507fd87b023211c2933bc9a885f14bb723979fc0b7a",
+            "ppm_bytes": 230415,
+            "empty_detection_array": true,
+            "target_xy_error_m": 0.05428054876236992,
+            "target_yaw_error_rad": 0.002063935492224944,
+            "linear_speed": 0.0,
+            "angular_speed": 0.0,
+            "native_xyz": [
+              0.6609838138397145,
+              -16.072053439425524,
+              -0.004449648681205121
+            ],
+            "native_brackets_ns": [
+              221397000000,
+              221409000000
+            ]
+          },
+          {
+            "source_ns": 221901000000,
+            "map_xyz": [
+              0.6584865970576583,
+              -16.09888834341539,
+              0.0
+            ],
+            "map_yaw": -1.5728602622871217,
+            "base_xy_error_m": 0.026950847181524122,
+            "base_yaw_error_rad": 0.007667876329550128,
+            "physical_tilt_deg": 0.25199605741103126,
+            "file": "images/source_empty_221901000000.ppm",
+            "ppm_sha256": "f628b6d34b33d84caf073507fd87b023211c2933bc9a885f14bb723979fc0b7a",
+            "ppm_bytes": 230415,
+            "empty_detection_array": true,
+            "target_xy_error_m": 0.05428054876236992,
+            "target_yaw_error_rad": 0.002063935492224944,
+            "linear_speed": 0.0,
+            "angular_speed": 0.0,
+            "native_xyz": [
+              0.6609838138397145,
+              -16.072053439425524,
+              -0.004449648681205121
+            ],
+            "native_brackets_ns": [
+              221892000000,
+              221910000000
+            ]
+          },
+          {
+            "source_ns": 222402000000,
+            "map_xyz": [
+              0.6584865970576581,
+              -16.09888834341539,
+              0.0
+            ],
+            "map_yaw": -1.5728602622871217,
+            "base_xy_error_m": 0.026950847181524143,
+            "base_yaw_error_rad": 0.007667876329550128,
+            "physical_tilt_deg": 0.25199605741103126,
+            "file": "images/source_empty_222402000000.ppm",
+            "ppm_sha256": "f628b6d34b33d84caf073507fd87b023211c2933bc9a885f14bb723979fc0b7a",
+            "ppm_bytes": 230415,
+            "empty_detection_array": true,
+            "target_xy_error_m": 0.05428054876236995,
+            "target_yaw_error_rad": 0.002063935492224944,
+            "linear_speed": 0.0,
+            "angular_speed": 0.0,
+            "native_xyz": [
+              0.6609838138397145,
+              -16.072053439425524,
+              -0.004449648681205121
+            ],
+            "native_brackets_ns": [
+              222393000000,
+              222408000000
+            ]
+          }
+        ]
+      },
+      {
+        "waypoint": 1,
+        "heading": 7,
+        "target": {
+          "position_tolerance_m": 0.25,
+          "x": 0.664999999999999,
+          "y": -16.045,
+          "yaw": -0.7853981633974483
+        },
+        "stationary_since_ns": 228627000000,
+        "settled_after_ns": 229127000000,
+        "completed_ns": 231201000000,
+        "stationary_through_ns": 231192000000,
+        "sources": [
+          {
+            "source_ns": 229401000000,
+            "map_xyz": [
+              0.6619694772459486,
+              -16.098902851900114,
+              0.0
+            ],
+            "map_yaw": -0.7828804693966717,
+            "base_xy_error_m": 0.026586475258932526,
+            "base_yaw_error_rad": 0.012119963057779293,
+            "physical_tilt_deg": 0.2519960390847623,
+            "file": "images/source_empty_229401000000.ppm",
+            "ppm_sha256": "d56665961daaf25add62c9f30bf30f521a441aaf37abe1cd104e1d815443e7ef",
+            "ppm_bytes": 230415,
+            "empty_detection_array": true,
+            "target_xy_error_m": 0.053987975616133624,
+            "target_yaw_error_rad": 0.0025176940007767263,
+            "linear_speed": 0.0,
+            "angular_speed": 0.0,
+            "native_xyz": [
+              0.6608318929401604,
+              -16.072340725316554,
+              -0.004449648673387945
+            ],
+            "native_brackets_ns": [
+              229395000000,
+              229413000000
+            ]
+          },
+          {
+            "source_ns": 229902000000,
+            "map_xyz": [
+              0.6619674031045686,
+              -16.098914594467942,
+              0.0
+            ],
+            "map_yaw": -0.7828665615532491,
+            "base_xy_error_m": 0.026598118448652962,
+            "base_yaw_error_rad": 0.012133870901201882,
+            "physical_tilt_deg": 0.2519960390847623,
+            "file": "images/source_empty_229902000000.ppm",
+            "ppm_sha256": "d56665961daaf25add62c9f30bf30f521a441aaf37abe1cd104e1d815443e7ef",
+            "ppm_bytes": 230415,
+            "empty_detection_array": true,
+            "target_xy_error_m": 0.05399981611610033,
+            "target_yaw_error_rad": 0.002531601844199205,
+            "linear_speed": 0.0,
+            "angular_speed": 0.0,
+            "native_xyz": [
+              0.6608318929401604,
+              -16.072340725316554,
+              -0.004449648673387945
+            ],
+            "native_brackets_ns": [
+              229893000000,
+              229911000000
+            ]
+          },
+          {
+            "source_ns": 230400000000,
+            "map_xyz": [
+              0.6619674031045686,
+              -16.098914594467942,
+              0.0
+            ],
+            "map_yaw": -0.7828665615532491,
+            "base_xy_error_m": 0.026598118448652962,
+            "base_yaw_error_rad": 0.012133870901201771,
+            "physical_tilt_deg": 0.2519960390847623,
+            "file": "images/source_empty_230400000000.ppm",
+            "ppm_sha256": "d56665961daaf25add62c9f30bf30f521a441aaf37abe1cd104e1d815443e7ef",
+            "ppm_bytes": 230415,
+            "empty_detection_array": true,
+            "target_xy_error_m": 0.05399981611610033,
+            "target_yaw_error_rad": 0.002531601844199205,
+            "linear_speed": 0.0,
+            "angular_speed": 0.0,
+            "native_xyz": [
+              0.6608318929401604,
+              -16.072340725316554,
+              -0.004449648673387945
+            ],
+            "native_brackets_ns": [
+              230397000000,
+              230412000000
+            ]
+          }
+        ]
+      },
+      {
+        "waypoint": 2,
+        "heading": 0,
+        "target": {
+          "position_tolerance_m": 0.05,
+          "x": 3.875,
+          "y": -15.655,
+          "yaw": 0.0
+        },
+        "stationary_since_ns": 360846000000,
+        "settled_after_ns": 361346000000,
+        "completed_ns": 363393000000,
+        "stationary_through_ns": 363384000000,
+        "sources": [
+          {
+            "source_ns": 361401000000,
+            "map_xyz": [
+              3.874293577490953,
+              -15.649301664202225,
+              0.0
+            ],
+            "map_yaw": -0.03282009628587309,
+            "base_xy_error_m": 0.21247445978873764,
+            "base_yaw_error_rad": 0.024660313781641255,
+            "physical_tilt_deg": 0.2519960563682375,
+            "file": "images/source_empty_361401000000.ppm",
+            "ppm_sha256": "cd13309a1bbda44ca8aab269ff9f71357f12e132e302dc8d9d9687a041dd6e24",
+            "ppm_bytes": 230415,
+            "empty_detection_array": true,
+            "target_xy_error_m": 0.005741956428386018,
+            "target_yaw_error_rad": 0.03282009628587309,
+            "linear_speed": 0.0,
+            "angular_speed": 0.0,
+            "native_xyz": [
+              3.677229830102065,
+              -15.728745200928408,
+              -0.004449648680758538
+            ],
+            "native_brackets_ns": [
+              361389000000,
+              361404000000
+            ]
+          },
+          {
+            "source_ns": 361902000000,
+            "map_xyz": [
+              3.8736886771178103,
+              -15.649044609120468,
+              0.0
+            ],
+            "map_yaw": -0.04032504214399271,
+            "base_xy_error_m": 0.21201005378352214,
+            "base_yaw_error_rad": 0.017155367923521632,
+            "physical_tilt_deg": 0.2519960563682375,
+            "file": "images/source_empty_361902000000.ppm",
+            "ppm_sha256": "cd13309a1bbda44ca8aab269ff9f71357f12e132e302dc8d9d9687a041dd6e24",
+            "ppm_bytes": 230415,
+            "empty_detection_array": true,
+            "target_xy_error_m": 0.006098052822775649,
+            "target_yaw_error_rad": 0.04032504214399271,
+            "linear_speed": 0.0,
+            "angular_speed": 0.0,
+            "native_xyz": [
+              3.677229830102065,
+              -15.728745200928408,
+              -0.004449648680758538
+            ],
+            "native_brackets_ns": [
+              361899000000,
+              361914000000
+            ]
+          },
+          {
+            "source_ns": 362400000000,
+            "map_xyz": [
+              3.8736886771178103,
+              -15.649044609120468,
+              0.0
+            ],
+            "map_yaw": -0.04032504214399271,
+            "base_xy_error_m": 0.21201005378352214,
+            "base_yaw_error_rad": 0.017155367923521632,
+            "physical_tilt_deg": 0.2519960563682375,
+            "file": "images/source_empty_362400000000.ppm",
+            "ppm_sha256": "cd13309a1bbda44ca8aab269ff9f71357f12e132e302dc8d9d9687a041dd6e24",
+            "ppm_bytes": 230415,
+            "empty_detection_array": true,
+            "target_xy_error_m": 0.006098052822775649,
+            "target_yaw_error_rad": 0.04032504214399271,
+            "linear_speed": 0.0,
+            "angular_speed": 0.0,
+            "native_xyz": [
+              3.677229830102065,
+              -15.728745200928408,
+              -0.004449648680758538
+            ],
+            "native_brackets_ns": [
+              362391000000,
+              362409000000
+            ]
+          },
+          {
+            "source_ns": 362901000000,
+            "map_xyz": [
+              3.8736886771178103,
+              -15.649044609120468,
+              0.0
+            ],
+            "map_yaw": -0.04032504214399271,
+            "base_xy_error_m": 0.21201005378352214,
+            "base_yaw_error_rad": 0.017155367923521632,
+            "physical_tilt_deg": 0.2519960563682375,
+            "file": "images/source_empty_362901000000.ppm",
+            "ppm_sha256": "cd13309a1bbda44ca8aab269ff9f71357f12e132e302dc8d9d9687a041dd6e24",
+            "ppm_bytes": 230415,
+            "empty_detection_array": true,
+            "target_xy_error_m": 0.006098052822775649,
+            "target_yaw_error_rad": 0.04032504214399271,
+            "linear_speed": 0.0,
+            "angular_speed": 0.0,
+            "native_xyz": [
+              3.677229830102065,
+              -15.728745200928408,
+              -0.004449648680758538
+            ],
+            "native_brackets_ns": [
+              362898000000,
+              362916000000
+            ]
+          }
+        ]
+      },
+      {
+        "waypoint": 2,
+        "heading": 1,
+        "target": {
+          "position_tolerance_m": 0.05,
+          "x": 3.875,
+          "y": -15.655,
+          "yaw": 0.7853981633974483
+        },
+        "stationary_since_ns": 368916000000,
+        "settled_after_ns": 369416000000,
+        "completed_ns": 371499000000,
+        "stationary_through_ns": 371484000000,
+        "sources": [
+          {
+            "source_ns": 369900000000,
+            "map_xyz": [
+              3.8693658850862294,
+              -15.644928888336313,
+              0.0
+            ],
+            "map_yaw": 0.7674698310456758,
+            "base_xy_error_m": 0.20937823527370245,
+            "base_yaw_error_rad": 0.0181891256167811,
+            "physical_tilt_deg": 0.2519960385033433,
+            "file": "images/source_empty_369900000000.ppm",
+            "ppm_sha256": "68f3fe2db1c58914b0ac01595500b6a39921e79eb293d58820096eef5a93a90f",
+            "ppm_bytes": 230415,
+            "empty_detection_array": true,
+            "target_xy_error_m": 0.011539954116200363,
+            "target_yaw_error_rad": 0.017928332351772384,
+            "linear_speed": 0.0,
+            "angular_speed": 0.0,
+            "native_xyz": [
+              3.677566919178665,
+              -15.728907469433631,
+              -0.0044496486731375505
+            ],
+            "native_brackets_ns": [
+              369894000000,
+              369909000000
+            ]
+          },
+          {
+            "source_ns": 370401000000,
+            "map_xyz": [
+              3.8693658850862294,
+              -15.644928888336313,
+              0.0
+            ],
+            "map_yaw": 0.7674698310456758,
+            "base_xy_error_m": 0.20937823527370245,
+            "base_yaw_error_rad": 0.0181891256167811,
+            "physical_tilt_deg": 0.2519960385033433,
+            "file": "images/source_empty_370401000000.ppm",
+            "ppm_sha256": "68f3fe2db1c58914b0ac01595500b6a39921e79eb293d58820096eef5a93a90f",
+            "ppm_bytes": 230415,
+            "empty_detection_array": true,
+            "target_xy_error_m": 0.011539954116200363,
+            "target_yaw_error_rad": 0.017928332351772384,
+            "linear_speed": 0.0,
+            "angular_speed": 0.0,
+            "native_xyz": [
+              3.677566919178665,
+              -15.728907469433631,
+              -0.0044496486731375505
+            ],
+            "native_brackets_ns": [
+              370389000000,
+              370407000000
+            ]
+          },
+          {
+            "source_ns": 370902000000,
+            "map_xyz": [
+              3.8693658850862294,
+              -15.644928888336313,
+              0.0
+            ],
+            "map_yaw": 0.7674698310456758,
+            "base_xy_error_m": 0.20937823527370245,
+            "base_yaw_error_rad": 0.0181891256167811,
+            "physical_tilt_deg": 0.2519960385033433,
+            "file": "images/source_empty_370902000000.ppm",
+            "ppm_sha256": "68f3fe2db1c58914b0ac01595500b6a39921e79eb293d58820096eef5a93a90f",
+            "ppm_bytes": 230415,
+            "empty_detection_array": true,
+            "target_xy_error_m": 0.011539954116200363,
+            "target_yaw_error_rad": 0.017928332351772384,
+            "linear_speed": 0.0,
+            "angular_speed": 0.0,
+            "native_xyz": [
+              3.677566919178665,
+              -15.728907469433631,
+              -0.0044496486731375505
+            ],
+            "native_brackets_ns": [
+              370899000000,
+              370917000000
+            ]
+          }
+        ]
+      },
+      {
+        "waypoint": 2,
+        "heading": 2,
+        "target": {
+          "position_tolerance_m": 0.05,
+          "x": 3.875,
+          "y": -15.655,
+          "yaw": 1.5707963267948966
+        },
+        "stationary_since_ns": 376884000000,
+        "settled_after_ns": 377384000000,
+        "completed_ns": 379422000000,
+        "stationary_through_ns": 379404000000,
+        "sources": [
+          {
+            "source_ns": 377400000000,
+            "map_xyz": [
+              3.8626468905475972,
+              -15.639694733714647,
+              0.0
+            ],
+            "map_yaw": 1.5584483971454683,
+            "base_xy_error_m": 0.2057400029580273,
+            "base_yaw_error_rad": 0.021176693356949047,
+            "physical_tilt_deg": 0.25199606215928616,
+            "file": "images/source_empty_377400000000.ppm",
+            "ppm_sha256": "8a69a8dfd04a3c4a29ea673c7f614f4f5e51b82ce74114fb005063e6208d65e0",
+            "ppm_bytes": 230415,
+            "empty_detection_array": true,
+            "target_xy_error_m": 0.019668515175492837,
+            "target_yaw_error_rad": 0.012347929649428213,
+            "linear_speed": 0.0,
+            "angular_speed": 0.0,
+            "native_xyz": [
+              3.6775407496498507,
+              -15.729498215936177,
+              -0.0044496486832275835
+            ],
+            "native_brackets_ns": [
+              377391000000,
+              377409000000
+            ]
+          },
+          {
+            "source_ns": 377901000000,
+            "map_xyz": [
+              3.8622268762086716,
+              -15.640182795695157,
+              0.0
+            ],
+            "map_yaw": 1.5548582439877072,
+            "base_xy_error_m": 0.2051492374739199,
+            "base_yaw_error_rad": 0.017586540199187928,
+            "physical_tilt_deg": 0.25199606215928616,
+            "file": "images/source_empty_377901000000.ppm",
+            "ppm_sha256": "8a69a8dfd04a3c4a29ea673c7f614f4f5e51b82ce74114fb005063e6208d65e0",
+            "ppm_bytes": 230415,
+            "empty_detection_array": true,
+            "target_xy_error_m": 0.019562776766094223,
+            "target_yaw_error_rad": 0.015938082807189335,
+            "linear_speed": 0.0,
+            "angular_speed": 0.0,
+            "native_xyz": [
+              3.6775407496498507,
+              -15.729498215936177,
+              -0.0044496486832275835
+            ],
+            "native_brackets_ns": [
+              377889000000,
+              377907000000
+            ]
+          },
+          {
+            "source_ns": 378402000000,
+            "map_xyz": [
+              3.8622268762086716,
+              -15.640182795695154,
+              0.0
+            ],
+            "map_yaw": 1.5548582439877072,
+            "base_xy_error_m": 0.20514923747392141,
+            "base_yaw_error_rad": 0.017586540199187928,
+            "physical_tilt_deg": 0.25199606215928616,
+            "file": "images/source_empty_378402000000.ppm",
+            "ppm_sha256": "8a69a8dfd04a3c4a29ea673c7f614f4f5e51b82ce74114fb005063e6208d65e0",
+            "ppm_bytes": 230415,
+            "empty_detection_array": true,
+            "target_xy_error_m": 0.019562776766096916,
+            "target_yaw_error_rad": 0.015938082807189335,
+            "linear_speed": 0.0,
+            "angular_speed": 0.0,
+            "native_xyz": [
+              3.6775407496498507,
+              -15.729498215936177,
+              -0.0044496486832275835
+            ],
+            "native_brackets_ns": [
+              378390000000,
+              378408000000
+            ]
+          },
+          {
+            "source_ns": 378900000000,
+            "map_xyz": [
+              3.8622268762086716,
+              -15.640182795695157,
+              0.0
+            ],
+            "map_yaw": 1.5548582439877072,
+            "base_xy_error_m": 0.2051492374739199,
+            "base_yaw_error_rad": 0.017586540199187928,
+            "physical_tilt_deg": 0.25199606215928616,
+            "file": "images/source_empty_378900000000.ppm",
+            "ppm_sha256": "8a69a8dfd04a3c4a29ea673c7f614f4f5e51b82ce74114fb005063e6208d65e0",
+            "ppm_bytes": 230415,
+            "empty_detection_array": true,
+            "target_xy_error_m": 0.019562776766094223,
+            "target_yaw_error_rad": 0.015938082807189335,
+            "linear_speed": 0.0,
+            "angular_speed": 0.0,
+            "native_xyz": [
+              3.6775407496498507,
+              -15.729498215936177,
+              -0.0044496486832275835
+            ],
+            "native_brackets_ns": [
+              378894000000,
+              378906000000
+            ]
+          }
+        ]
+      },
+      {
+        "waypoint": 2,
+        "heading": 3,
+        "target": {
+          "position_tolerance_m": 0.05,
+          "x": 3.875,
+          "y": -15.655,
+          "yaw": 2.356194490192345
+        },
+        "stationary_since_ns": 384849000000,
+        "settled_after_ns": 385349000000,
+        "completed_ns": 387390000000,
+        "stationary_through_ns": 387360000000,
+        "sources": [
+          {
+            "source_ns": 385401000000,
+            "map_xyz": [
+              3.8580633233868924,
+              -15.640352683941352,
+              0.0
+            ],
+            "map_yaw": 2.341588521585476,
+            "base_xy_error_m": 0.20102445307982006,
+            "base_yaw_error_rad": 0.022186559075294543,
+            "physical_tilt_deg": 0.251996038446937,
+            "file": "images/source_empty_385401000000.ppm",
+            "ppm_sha256": "4e02bb11e01256d6b70e529c29d6ce0c3c93581419f1613311f5cd28ea5c87ca",
+            "ppm_bytes": 230415,
+            "empty_detection_array": true,
+            "target_xy_error_m": 0.02239184857082834,
+            "target_yaw_error_rad": 0.014605968606868911,
+            "linear_speed": 0.0,
+            "angular_speed": 0.0,
+            "native_xyz": [
+              3.677718642386278,
+              -15.72915936595812,
+              -0.004449648673109475
+            ],
+            "native_brackets_ns": [
+              385392000000,
+              385410000000
+            ]
+          },
+          {
+            "source_ns": 385902000000,
+            "map_xyz": [
+              3.8578102496269597,
+              -15.639954882181037,
+              0.0
+            ],
+            "map_yaw": 2.3357970195783397,
+            "base_xy_error_m": 0.20097369709608226,
+            "base_yaw_error_rad": 0.016395057068157914,
+            "physical_tilt_deg": 0.251996038446937,
+            "file": "images/source_empty_385902000000.ppm",
+            "ppm_sha256": "4e02bb11e01256d6b70e529c29d6ce0c3c93581419f1613311f5cd28ea5c87ca",
+            "ppm_bytes": 230415,
+            "empty_detection_array": true,
+            "target_xy_error_m": 0.02284388513528065,
+            "target_yaw_error_rad": 0.020397470614005098,
+            "linear_speed": 0.0,
+            "angular_speed": 0.0,
+            "native_xyz": [
+              3.677718642386278,
+              -15.72915936595812,
+              -0.004449648673109475
+            ],
+            "native_brackets_ns": [
+              385890000000,
+              385911000000
+            ]
+          },
+          {
+            "source_ns": 386400000000,
+            "map_xyz": [
+              3.8578102496269597,
+              -15.639954882181037,
+              0.0
+            ],
+            "map_yaw": 2.3357970195783397,
+            "base_xy_error_m": 0.20097369709608226,
+            "base_yaw_error_rad": 0.01639505706815836,
+            "physical_tilt_deg": 0.251996038446937,
+            "file": "images/source_empty_386400000000.ppm",
+            "ppm_sha256": "4e02bb11e01256d6b70e529c29d6ce0c3c93581419f1613311f5cd28ea5c87ca",
+            "ppm_bytes": 230415,
+            "empty_detection_array": true,
+            "target_xy_error_m": 0.02284388513528065,
+            "target_yaw_error_rad": 0.020397470614005098,
+            "linear_speed": 0.0,
+            "angular_speed": 0.0,
+            "native_xyz": [
+              3.677718642386278,
+              -15.72915936595812,
+              -0.004449648673109475
+            ],
+            "native_brackets_ns": [
+              386397000000,
+              386406000000
+            ]
+          },
+          {
+            "source_ns": 386901000000,
+            "map_xyz": [
+              3.8578102496269597,
+              -15.639954882181037,
+              0.0
+            ],
+            "map_yaw": 2.3357970195783397,
+            "base_xy_error_m": 0.20097369709608226,
+            "base_yaw_error_rad": 0.01639505706815836,
+            "physical_tilt_deg": 0.251996038446937,
+            "file": "images/source_empty_386901000000.ppm",
+            "ppm_sha256": "4e02bb11e01256d6b70e529c29d6ce0c3c93581419f1613311f5cd28ea5c87ca",
+            "ppm_bytes": 230415,
+            "empty_detection_array": true,
+            "target_xy_error_m": 0.02284388513528065,
+            "target_yaw_error_rad": 0.020397470614005098,
+            "linear_speed": 0.0,
+            "angular_speed": 0.0,
+            "native_xyz": [
+              3.677718642386278,
+              -15.72915936595812,
+              -0.004449648673109475
+            ],
+            "native_brackets_ns": [
+              386889000000,
+              386907000000
+            ]
+          }
+        ]
+      },
+      {
+        "waypoint": 2,
+        "heading": 4,
+        "target": {
+          "position_tolerance_m": 0.05,
+          "x": 3.875,
+          "y": -15.655,
+          "yaw": 3.141592653589793
+        },
+        "stationary_since_ns": 392964000000,
+        "settled_after_ns": 393464000000,
+        "completed_ns": 395508000000,
+        "stationary_through_ns": 395496000000,
+        "sources": [
+          {
+            "source_ns": 393900000000,
+            "map_xyz": [
+              3.852597911857087,
+              -15.636456344069579,
+              0.0
+            ],
+            "map_yaw": 3.1235018665610315,
+            "base_xy_error_m": 0.1971867039214348,
+            "base_yaw_error_rad": 0.004156105077066652,
+            "physical_tilt_deg": 0.25199606029787763,
+            "file": "images/source_empty_393900000000.ppm",
+            "ppm_sha256": "e1a0aa36dbc8d9bace22b88d13648874ad6f3b5e6aaa46f1b03e8c78b44a4bd5",
+            "ppm_bytes": 230415,
+            "empty_detection_array": true,
+            "target_xy_error_m": 0.029081277971035917,
+            "target_yaw_error_rad": 0.018090787028761657,
+            "linear_speed": 0.0,
+            "angular_speed": 0.0,
+            "native_xyz": [
+              3.678559966457453,
+              -15.729156882171974,
+              -0.004449648682434146
+            ],
+            "native_brackets_ns": [
+              393897000000,
+              393915000000
+            ]
+          },
+          {
+            "source_ns": 394401000000,
+            "map_xyz": [
+              3.852597911857087,
+              -15.636456344069579,
+              0.0
+            ],
+            "map_yaw": 3.1235018665610315,
+            "base_xy_error_m": 0.1971867039214348,
+            "base_yaw_error_rad": 0.004156105077066652,
+            "physical_tilt_deg": 0.25199606029787763,
+            "file": "images/source_empty_394401000000.ppm",
+            "ppm_sha256": "e1a0aa36dbc8d9bace22b88d13648874ad6f3b5e6aaa46f1b03e8c78b44a4bd5",
+            "ppm_bytes": 230415,
+            "empty_detection_array": true,
+            "target_xy_error_m": 0.029081277971035917,
+            "target_yaw_error_rad": 0.018090787028761657,
+            "linear_speed": 0.0,
+            "angular_speed": 0.0,
+            "native_xyz": [
+              3.678559966457453,
+              -15.729156882171974,
+              -0.004449648682434146
+            ],
+            "native_brackets_ns": [
+              394401000000,
+              394401000000
+            ]
+          },
+          {
+            "source_ns": 394902000000,
+            "map_xyz": [
+              3.852597911857087,
+              -15.636456344069575,
+              0.0
+            ],
+            "map_yaw": 3.1235018665610315,
+            "base_xy_error_m": 0.1971867039214365,
+            "base_yaw_error_rad": 0.004156105077066652,
+            "physical_tilt_deg": 0.25199606029787763,
+            "file": "images/source_empty_394902000000.ppm",
+            "ppm_sha256": "e1a0aa36dbc8d9bace22b88d13648874ad6f3b5e6aaa46f1b03e8c78b44a4bd5",
+            "ppm_bytes": 230415,
+            "empty_detection_array": true,
+            "target_xy_error_m": 0.029081277971038183,
+            "target_yaw_error_rad": 0.018090787028761657,
+            "linear_speed": 0.0,
+            "angular_speed": 0.0,
+            "native_xyz": [
+              3.678559966457453,
+              -15.729156882171974,
+              -0.004449648682434146
+            ],
+            "native_brackets_ns": [
+              394887000000,
+              394905000000
+            ]
+          }
+        ]
+      },
+      {
+        "waypoint": 2,
+        "heading": 5,
+        "target": {
+          "position_tolerance_m": 0.05,
+          "x": 3.875,
+          "y": -15.655,
+          "yaw": -2.356194490192345
+        },
+        "stationary_since_ns": 401196000000,
+        "settled_after_ns": 401696000000,
+        "completed_ns": 403722000000,
+        "stationary_through_ns": 403704000000,
+        "sources": [
+          {
+            "source_ns": 401901000000,
+            "map_xyz": [
+              3.8471130309332047,
+              -15.633163239998265,
+              0.0
+            ],
+            "map_yaw": -2.3491925212249747,
+            "base_xy_error_m": 0.19416690259409627,
+            "base_yaw_error_rad": 0.01991164371865395,
+            "physical_tilt_deg": 0.2519960388750465,
+            "file": "images/source_empty_401901000000.ppm",
+            "ppm_sha256": "0f3d7978635c0e2530115ec12104cb4bea1853aebde0ae26579005acc6e65c85",
+            "ppm_bytes": 230415,
+            "empty_detection_array": true,
+            "target_xy_error_m": 0.035419304497770226,
+            "target_yaw_error_rad": 0.0070019689673701535,
+            "linear_speed": 0.0,
+            "angular_speed": 0.0,
+            "native_xyz": [
+              3.6782321274929606,
+              -15.72897569490989,
+              -0.0044496486732961355
+            ],
+            "native_brackets_ns": [
+              401901000000,
+              401901000000
+            ]
+          },
+          {
+            "source_ns": 402402000000,
+            "map_xyz": [
+              3.846151492904101,
+              -15.632678414479646,
+              0.0
+            ],
+            "map_yaw": -2.346697334902024,
+            "base_xy_error_m": 0.19357189749119366,
+            "base_yaw_error_rad": 0.022406830041604042,
+            "physical_tilt_deg": 0.2519960388750465,
+            "file": "images/source_empty_402402000000.ppm",
+            "ppm_sha256": "0f3d7978635c0e2530115ec12104cb4bea1853aebde0ae26579005acc6e65c85",
+            "ppm_bytes": 230415,
+            "empty_detection_array": true,
+            "target_xy_error_m": 0.03647587616226106,
+            "target_yaw_error_rad": 0.009497155290320691,
+            "linear_speed": 0.0,
+            "angular_speed": 0.0,
+            "native_xyz": [
+              3.6782321274929606,
+              -15.72897569490989,
+              -0.0044496486732961355
+            ],
+            "native_brackets_ns": [
+              402387000000,
+              402405000000
+            ]
+          },
+          {
+            "source_ns": 402900000000,
+            "map_xyz": [
+              3.8461514929041014,
+              -15.63267841447965,
+              0.0
+            ],
+            "map_yaw": -2.346697334902024,
+            "base_xy_error_m": 0.19357189749119227,
+            "base_yaw_error_rad": 0.02240683004160449,
+            "physical_tilt_deg": 0.2519960388750465,
+            "file": "images/source_empty_402900000000.ppm",
+            "ppm_sha256": "0f3d7978635c0e2530115ec12104cb4bea1853aebde0ae26579005acc6e65c85",
+            "ppm_bytes": 230415,
+            "empty_detection_array": true,
+            "target_xy_error_m": 0.03647587616225854,
+            "target_yaw_error_rad": 0.009497155290320691,
+            "linear_speed": 0.0,
+            "angular_speed": 0.0,
+            "native_xyz": [
+              3.6782321274929606,
+              -15.72897569490989,
+              -0.0044496486732961355
+            ],
+            "native_brackets_ns": [
+              402888000000,
+              402906000000
+            ]
+          }
+        ]
+      },
+      {
+        "waypoint": 2,
+        "heading": 6,
+        "target": {
+          "position_tolerance_m": 0.05,
+          "x": 3.875,
+          "y": -15.655,
+          "yaw": -1.5707963267948966
+        },
+        "stationary_since_ns": 409395000000,
+        "settled_after_ns": 409895000000,
+        "completed_ns": 411948000000,
+        "stationary_through_ns": 411912000000,
+        "sources": [
+          {
+            "source_ns": 409902000000,
+            "map_xyz": [
+              3.8390338864811664,
+              -15.633511420791951,
+              0.0
+            ],
+            "map_yaw": -1.5862693830100019,
+            "base_xy_error_m": 0.18664320614639215,
+            "base_yaw_error_rad": 0.01581879254965335,
+            "physical_tilt_deg": 0.25199605793170493,
+            "file": "images/source_empty_409902000000.ppm",
+            "ppm_sha256": "6e500783b352fd646b03ac77cf2172219b4013b33a6e99b4540e9f78f76e6d75",
+            "ppm_bytes": 230415,
+            "empty_detection_array": true,
+            "target_xy_error_m": 0.041896543509342084,
+            "target_yaw_error_rad": 0.015473056215105085,
+            "linear_speed": 0.0,
+            "angular_speed": 0.0,
+            "native_xyz": [
+              3.678245144965422,
+              -15.728288353652156,
+              -0.0044496486814239984
+            ],
+            "native_brackets_ns": [
+              409893000000,
+              409914000000
+            ]
+          },
+          {
+            "source_ns": 410400000000,
+            "map_xyz": [
+              3.8391380266931963,
+              -15.633196649180107,
+              0.0
+            ],
+            "map_yaw": -1.5849704688047566,
+            "base_xy_error_m": 0.18689288817412783,
+            "base_yaw_error_rad": 0.017117706754898654,
+            "physical_tilt_deg": 0.25199605793170493,
+            "file": "images/source_empty_410400000000.ppm",
+            "ppm_sha256": "6e500783b352fd646b03ac77cf2172219b4013b33a6e99b4540e9f78f76e6d75",
+            "ppm_bytes": 230415,
+            "empty_detection_array": true,
+            "target_xy_error_m": 0.041969837221905094,
+            "target_yaw_error_rad": 0.014174142009860002,
+            "linear_speed": 0.0,
+            "angular_speed": 0.0,
+            "native_xyz": [
+              3.678245144965422,
+              -15.728288353652156,
+              -0.0044496486814239984
+            ],
+            "native_brackets_ns": [
+              410385000000,
+              410406000000
+            ]
+          },
+          {
+            "source_ns": 410901000000,
+            "map_xyz": [
+              3.8391380266931963,
+              -15.633196649180107,
+              0.0
+            ],
+            "map_yaw": -1.5849704688047566,
+            "base_xy_error_m": 0.18689288817412783,
+            "base_yaw_error_rad": 0.017117706754898654,
+            "physical_tilt_deg": 0.25199605793170493,
+            "file": "images/source_empty_410901000000.ppm",
+            "ppm_sha256": "6e500783b352fd646b03ac77cf2172219b4013b33a6e99b4540e9f78f76e6d75",
+            "ppm_bytes": 230415,
+            "empty_detection_array": true,
+            "target_xy_error_m": 0.041969837221905094,
+            "target_yaw_error_rad": 0.014174142009860002,
+            "linear_speed": 0.0,
+            "angular_speed": 0.0,
+            "native_xyz": [
+              3.678245144965422,
+              -15.728288353652156,
+              -0.0044496486814239984
+            ],
+            "native_brackets_ns": [
+              410886000000,
+              410904000000
+            ]
+          },
+          {
+            "source_ns": 411402000000,
+            "map_xyz": [
+              3.8391380266931954,
+              -15.633196649180107,
+              0.0
+            ],
+            "map_yaw": -1.5849704688047566,
+            "base_xy_error_m": 0.18689288817412705,
+            "base_yaw_error_rad": 0.017117706754898654,
+            "physical_tilt_deg": 0.25199605793170493,
+            "file": "images/source_empty_411402000000.ppm",
+            "ppm_sha256": "6e500783b352fd646b03ac77cf2172219b4013b33a6e99b4540e9f78f76e6d75",
+            "ppm_bytes": 230415,
+            "empty_detection_array": true,
+            "target_xy_error_m": 0.04196983722190585,
+            "target_yaw_error_rad": 0.014174142009860002,
+            "linear_speed": 0.0,
+            "angular_speed": 0.0,
+            "native_xyz": [
+              3.678245144965422,
+              -15.728288353652156,
+              -0.0044496486814239984
+            ],
+            "native_brackets_ns": [
+              411396000000,
+              411408000000
+            ]
+          }
+        ]
+      },
+      {
+        "waypoint": 2,
+        "heading": 7,
+        "target": {
+          "position_tolerance_m": 0.05,
+          "x": 3.875,
+          "y": -15.655,
+          "yaw": -0.7853981633974483
+        },
+        "stationary_since_ns": 417606000000,
+        "settled_after_ns": 418106000000,
+        "completed_ns": 420135000000,
+        "stationary_through_ns": 420120000000,
+        "sources": [
+          {
+            "source_ns": 418401000000,
+            "map_xyz": [
+              3.8308498882402198,
+              -15.635167566342725,
+              0.0
+            ],
+            "map_yaw": -0.7719606767400954,
+            "base_xy_error_m": 0.17902258452195866,
+            "base_yaw_error_rad": 0.022481377771136568,
+            "physical_tilt_deg": 0.25199603899942963,
+            "file": "images/source_empty_418401000000.ppm",
+            "ppm_sha256": "9a6b13ef38c2b954334b2927e93e8923f2ae3ec6195bb813ef347f8f4f8411b6",
+            "ppm_bytes": 230415,
+            "empty_detection_array": true,
+            "target_xy_error_m": 0.048399977202177306,
+            "target_yaw_error_rad": 0.013437486657352893,
+            "linear_speed": 0.0,
+            "angular_speed": 0.0,
+            "native_xyz": [
+              3.6781145350925453,
+              -15.728553848353398,
+              -0.004449648673348911
+            ],
+            "native_brackets_ns": [
+              418392000000,
+              418413000000
+            ]
+          },
+          {
+            "source_ns": 418902000000,
+            "map_xyz": [
+              3.8308498882402207,
+              -15.635167566342723,
+              0.0
+            ],
+            "map_yaw": -0.7719606767400954,
+            "base_xy_error_m": 0.17902258452196035,
+            "base_yaw_error_rad": 0.022481377771136568,
+            "physical_tilt_deg": 0.25199603899942963,
+            "file": "images/source_empty_418902000000.ppm",
+            "ppm_sha256": "9a6b13ef38c2b954334b2927e93e8923f2ae3ec6195bb813ef347f8f4f8411b6",
+            "ppm_bytes": 230415,
+            "empty_detection_array": true,
+            "target_xy_error_m": 0.04839997720217722,
+            "target_yaw_error_rad": 0.013437486657352893,
+            "linear_speed": 0.0,
+            "angular_speed": 0.0,
+            "native_xyz": [
+              3.6781145350925453,
+              -15.728553848353398,
+              -0.004449648673348911
+            ],
+            "native_brackets_ns": [
+              418899000000,
+              418917000000
+            ]
+          },
+          {
+            "source_ns": 419400000000,
+            "map_xyz": [
+              3.8308498882402198,
+              -15.635167566342725,
+              0.0
+            ],
+            "map_yaw": -0.7719606767400954,
+            "base_xy_error_m": 0.17902258452195866,
+            "base_yaw_error_rad": 0.022481377771136568,
+            "physical_tilt_deg": 0.25199603899942963,
+            "file": "images/source_empty_419400000000.ppm",
+            "ppm_sha256": "9a6b13ef38c2b954334b2927e93e8923f2ae3ec6195bb813ef347f8f4f8411b6",
+            "ppm_bytes": 230415,
+            "empty_detection_array": true,
+            "target_xy_error_m": 0.048399977202177306,
+            "target_yaw_error_rad": 0.013437486657352893,
+            "linear_speed": 0.0,
+            "angular_speed": 0.0,
+            "native_xyz": [
+              3.6781145350925453,
+              -15.728553848353398,
+              -0.004449648673348911
+            ],
+            "native_brackets_ns": [
+              419388000000,
+              419403000000
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "source_contract": {
+    "pass": true,
+    "pass_scope": "Collector observation/source contract only; never sufficient by itself for B3 production acceptance.",
+    "a4_contract_pass": true,
+    "b3_motion_source_contract_pass": true,
+    "b3_acceptance_gate_pass_claimed": false,
+    "collection_completed": true,
+    "outcome_counts": {
+      "accepted": 273,
+      "warmup_excluded": 15
+    },
+    "rejections": {
+    },
+    "b3_metrics": {
+      "bounded_history": true,
+      "image_time_tf": true,
+      "max_latency_sim_sec": 0.543,
+      "perception_during_motion": true,
+      "preserved_headers": true,
+      "processed_images": 273,
+      "processing_rate_sim_hz": 2.0000147059904854
+    },
+    "arrival_age_sim_sec": {
+      "count": 273,
+      "maximum": 0.543,
+      "median": 0.312,
+      "minimum": 0.23700000000000002,
+      "p95": 0.381
+    },
+    "phase_measurements": {
+      "motion": {
+        "arrival_age_sim_sec": {
+          "count": 183,
+          "maximum": 0.543,
+          "median": 0.312,
+          "minimum": 0.23700000000000002,
+          "p95": 0.381
+        },
+        "exposure_sim_sec": 91.84500000000318,
+        "exposure_wall_sec": 112.46834620700017,
+        "processed": {
+          "count": 183,
+          "first_source_ns": 82401000000,
+          "last_source_ns": 203901000000,
+          "source_span_sim_hz": 1.4979423868312758,
+          "wall_hz": 1.010946919598388
+        },
+        "processed_per_exposure_sim_sec": 1.992487342805745,
+        "processed_per_exposure_wall_sec": 1.6271244858814315
+      },
+      "stationary": {
+        "arrival_age_sim_sec": {
+          "count": 90,
+          "maximum": 0.396,
+          "median": 0.309,
+          "minimum": 0.24600000000000002,
+          "p95": 0.372
+        },
+        "exposure_sim_sec": 51.71700000000167,
+        "exposure_wall_sec": 64.49040776100018,
+        "processed": {
+          "count": 90,
+          "first_source_ns": 72402000000,
+          "last_source_ns": 208401000000,
+          "source_span_sim_hz": 0.654416576592475,
+          "wall_hz": 0.4971870096385515
+        },
+        "processed_per_exposure_sim_sec": 1.7402401531410774,
+        "processed_per_exposure_wall_sec": 1.3955563800051896
+      }
+    },
+    "positive_box_header_witness_observed": false,
+    "timestamp_tf_success": 273,
+    "production_no_fake_points_verified": false
+  },
+  "accepted_source_native": {
+    "count": 273,
+    "scope_ns": [
+      72402000000,
+      208401000000
+    ],
+    "errors": {
+      "xy": {
+        "count": 273,
+        "minimum": 1.3996470712198734e-05,
+        "median": 0.037097460547204295,
+        "p95": 0.060457770676669645,
+        "maximum": 0.07955570842896129,
+        "mean": 0.03373521258434589,
+        "rms": 0.03769469691508941
+      },
+      "yaw": {
+        "count": 273,
+        "minimum": 1.5356751426054416e-09,
+        "median": 0.00895528279502722,
+        "p95": 0.03639095973384387,
+        "maximum": 0.04968249932751623,
+        "mean": 0.010950263245038361,
+        "rms": 0.015195747001474703
+      }
+    },
+    "classification": {
+      "count": 273,
+      "collector_phases": {
+        "stationary": 90,
+        "motion": 183
+      },
+      "odom_classes": {
+        "stationary": 90,
+        "translation_with_or_without_turn": 99,
+        "in_place_turn": 84
+      },
+      "native_classes": {
+        "stationary": 89,
+        "translation_with_or_without_turn": 97,
+        "in_place_turn": 87
+      },
+      "maximum_native_xy_error_m": 0.07955570842896129,
+      "maximum_native_yaw_error_rad": 0.04968249932751623,
+      "maximum_physical_tilt_deg": 0.2519963353681989
+    },
+    "scope_limit": "273 accepted sources72.402..208.401sim precede the tight/home phases. Full credited-view and whole-run AMCL/native diagnostics retained separately."
+  },
+  "camera": {
+    "manifest": {
+      "acknowledge_validation": true,
+      "arrays_received": 832,
+      "budget_exhausted": false,
+      "capture_bytes": 189733384,
+      "captured_empty_images": 821,
+      "captured_images": 821,
+      "captured_nonempty_images": 0,
+      "clock_progressions": 46097,
+      "clock_warmup_skips": 0,
+      "collection_completed": true,
+      "collector_source_sha256": "ee75e17bf1f6d0ce271bc31298eeb427a6503f46bc834716e15107a4b7d858a8",
+      "dropped_by_reason": {
+      },
+      "empty_arrays": 821,
+      "end_reason": "matching_new_mission_terminal_and_wall_tail",
+      "fault": "",
+      "first_captured_source_ns": 62400000000,
+      "first_clock_ns": 55023000000,
+      "future_rgb_decisions": {
+        "promoted_in_order": 1
+      },
+      "future_rgb_deferred_received": 1,
+      "future_rgb_outcomes_accounted": true,
+      "future_rgb_pending_at_finish": 0,
+      "future_rgb_retained_after_finalization": 0,
+      "hashing": "Per-PPM SHA256 in frames.jsonl; independently run sha256sum frames.jsonl manifest.json images/*.ppm",
+      "interrupted": false,
+      "interruption_signal": 0,
+      "last_captured_source_ns": 472401000000,
+      "last_clock_ns": 473142000000,
+      "last_drop_source_ns_by_reason": {
+      },
+      "matching_mission_terminal_seen": true,
+      "mission_parse_retries": 0,
+      "mission_result_path": "/tmp/cse180-validation/20261202-translation-noise-01/trial-01/mission.json",
+      "mission_terminal_status": "failed",
+      "motion_or_publications": false,
+      "nonempty_arrays": 0,
+      "profile": {
+        "RGB_cache_order": "sorted source time; unique in-window late arrivals accepted",
+        "RGB_duplicate_scope": "retained headers only; identical content ignored, conflicting content fails recording",
+        "RGB_future_policy": "quarantine >100ms future until local clock >= source; no matching before release; reject after >5 wall seconds",
+        "RGB_matching": "exact nonzero source stamp and frame; no nearest/latest fallback",
+        "RGB_shared_cache_caps": "ready plus quarantined RGB:160 frames/64MiB;8simsec ready history unchanged",
+        "accepted_encoding": "rgb8",
+        "capture_empty_arrays": true,
+        "detection_source_order": "strictly increasing; v1 acceptance policy retained",
+        "detections_topic": "/people/detections",
+        "duration_wall_sec": 1200.0,
+        "history_maximum_bytes": 67108864,
+        "history_maximum_frames": 160,
+        "history_sim_sec": 8,
+        "maximum_capture_bytes": 1073741824,
+        "maximum_images": 5000,
+        "maximum_pending_arrays": 40,
+        "maximum_rgb_payload_bytes": 4194304,
+        "pending_wall_timeout_sec": 5,
+        "post_mission_tail_wall_sec": 1.0,
+        "rgb_topic": "/rgbd_camera/image",
+        "warmup_policy": "RGB caching active; valid arrays with source < first positive observed clock + warmup excluded",
+        "warmup_sim_sec": 7.0
+      },
+      "read_only": true,
+      "recognition_or_reliability_pass_claimed": false,
+      "recorder_protocol_version": 4,
+      "recording_only_pass": true,
+      "recording_status": "complete_after_matching_terminal",
+      "rgb_dispositions": {
+        "accepted_in_order": 4175,
+        "deferred_waiting_for_clock": 1
+      },
+      "rgb_dispositions_accounted": true,
+      "rgb_history_evictions": {
+        "age": 4097
+      },
+      "rgb_history_retained_bytes": 18201600,
+      "rgb_history_retained_frames": 79,
+      "rgb_received": 4176,
+      "rgb_shared_high_water_bytes": 18892800,
+      "rgb_shared_high_water_frames": 82,
+      "schema_version": 1,
+      "source_context_identity": "a7faeef7fc6c334fbb19ce0aefdb6e72c05779b88b47214878c5253dc3118eb0",
+      "tool": "source_image_capture",
+      "truth_or_target_count_input": false,
+      "use_sim_time": true,
+      "wall_duration_sec": 512.709504623,
+      "warmup_excluded_array_callbacks": 11,
+      "warmup_excluded_empty_array_callbacks": 11,
+      "warmup_excluded_nonempty_array_callbacks": 0,
+      "warmup_excluded_timestamp_order": "first/last received excluded callbacks, not distinct-image counts",
+      "warmup_first_excluded_source_ns": 56802000000,
+      "warmup_first_positive_clock_ns": 55023000000,
+      "warmup_last_excluded_source_ns": 61902000000,
+      "warmup_rgb_caching_active": true,
+      "warmup_scope": "Predeclared startup source exclusion only; no post-cutoff missing RGB is excused",
+      "warmup_sim_sec": 7.0,
+      "warmup_source_cutoff_ns": 62023000000
+    },
+    "exit_code": 0,
+    "verified_ppms": 821,
+    "all_credited_sources_joined": true,
+    "mission_processed_distinct_sources": 692,
+    "mission_processed_sources_missing_camera": [
+
+    ],
+    "all_mission_processed_sources_joined": true,
+    "detector_performance_sources_in_capture_interval": 821,
+    "detector_performance_sources_without_ppm": [
+
+    ],
+    "home_recorded_pose_source_ns": 78660000000,
+    "missing_detector_sources_all_before_home": true,
+    "limitation": "Retain actual camera manifest status and exit; exact image joins are a separate diagnostic and never override a partial recorder outcome."
+  },
+  "actual_180_scan_replay": {
+    "summary": {
+      "paired_source_count": 80,
+      "expected_observation_counts": {
+        "local": 81,
+        "full_sensor": 81
+      },
+      "exact_observation_counts": {
+        "local": 81,
+        "full_sensor": 81
+      },
+      "mismatch_count": 0,
+      "minimum_local_support": 38,
+      "maximum_local_support": 126,
+      "minimum_full_support": 53,
+      "state_transitions": {
+        "healthy->healthy": 74,
+        "rejected->healthy": 5,
+        "rejected->unsupported": 1
+      },
+      "maximum_native_xy_error_m": 0.22458962093694326,
+      "maximum_native_yaw_error_rad": 0.05760580210991151,
+      "maximum_physical_tilt_deg": 0.25199632541755657,
+      "local_rejected_sources": [
+        470202000000
+      ]
+    },
+    "all_recorded_metric_containers_exact": true,
+    "source_count": 80,
+    "logged_metric_containers": 162,
+    "full_result_path": "/tmp/cse180-translation-noise-trial-01-offline/analysis/comparison.json"
+  },
+  "actual_trigger_and_stopped_tail": {
+    "scope": "Closed finalized raw scan tail, actual source-time TF and nearest recorded odom velocity; no activeSQLite/live calls",
+    "rows": [
+      {
+        "source_ns": 469500000000,
+        "support": 41,
+        "median_m": 0.029999999329447746,
+        "p90_m": 0.08999999798834324,
+        "sufficient": true,
+        "strict_healthy": true,
+        "odom_source_ns": 469512000000,
+        "twist": [
+          -0.04543797746065318,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -0.29746617018450905
+        ],
+        "xy_error_m": 0.10967892993967115,
+        "yaw_error_rad": 0.04135491484430709
+      },
+      {
+        "source_ns": 469602000000,
+        "support": 41,
+        "median_m": 0.029999999329447746,
+        "p90_m": 0.08999999798834324,
+        "sufficient": true,
+        "strict_healthy": true,
+        "odom_source_ns": 469584000000,
+        "twist": [
+          -0.04588563218413574,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -0.2973329895702373
+        ],
+        "xy_error_m": 0.10975345673876762,
+        "yaw_error_rad": 0.04319216766088818
+      },
+      {
+        "source_ns": 469701000000,
+        "support": 39,
+        "median_m": 0.029999999329447746,
+        "p90_m": 0.11999999731779099,
+        "sufficient": false,
+        "strict_healthy": false,
+        "odom_source_ns": 469692000000,
+        "twist": [
+          -0.04542298167766745,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -0.29780690609146004
+        ],
+        "xy_error_m": 0.11837477312206054,
+        "yaw_error_rad": 0.04489825626452105
+      },
+      {
+        "source_ns": 469800000000,
+        "support": 40,
+        "median_m": 0.029999999329447746,
+        "p90_m": 0.14999999664723873,
+        "sufficient": true,
+        "strict_healthy": true,
+        "odom_source_ns": 469800000000,
+        "twist": [
+          -0.045635677872427984,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -0.2991508239372653
+        ],
+        "xy_error_m": 0.11836312627020576,
+        "yaw_error_rad": 0.046682158997730205
+      },
+      {
+        "source_ns": 469902000000,
+        "support": 42,
+        "median_m": 0.05999999865889549,
+        "p90_m": 0.14999999664723873,
+        "sufficient": true,
+        "strict_healthy": true,
+        "odom_source_ns": 469908000000,
+        "twist": [
+          -0.045171479880679044,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -0.2995467418245812
+        ],
+        "xy_error_m": 0.13070430718344225,
+        "yaw_error_rad": 0.05229611116668532
+      },
+      {
+        "source_ns": 470001000000,
+        "support": 38,
+        "median_m": 0.05999999865889549,
+        "p90_m": 0.15727921709811404,
+        "sufficient": false,
+        "strict_healthy": false,
+        "odom_source_ns": 470016000000,
+        "twist": [
+          -0.044933754943995055,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -0.3004465097650407
+        ],
+        "xy_error_m": 0.13060675132934924,
+        "yaw_error_rad": 0.054028748627272805
+      },
+      {
+        "source_ns": 470100000000,
+        "support": 36,
+        "median_m": 0.05999999865889549,
+        "p90_m": 0.17999999597668648,
+        "sufficient": false,
+        "strict_healthy": false,
+        "odom_source_ns": 470088000000,
+        "twist": [
+          -0.043902480597779465,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -0.30030420666894975
+        ],
+        "xy_error_m": 0.14474380534576442,
+        "yaw_error_rad": 0.0569248347008422
+      },
+      {
+        "source_ns": 470202000000,
+        "support": 38,
+        "median_m": 0.05999999865889549,
+        "p90_m": 0.17999999597668648,
+        "sufficient": false,
+        "strict_healthy": false,
+        "odom_source_ns": 470196000000,
+        "twist": [
+          -0.043506089592249,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -0.3023160988613898
+        ],
+        "xy_error_m": 0.14499729288101115,
+        "yaw_error_rad": 0.05760580210991151
+      },
+      {
+        "source_ns": 470301000000,
+        "support": 36,
+        "median_m": 0.05999999865889549,
+        "p90_m": 0.20999999530613422,
+        "sufficient": false,
+        "strict_healthy": false,
+        "odom_source_ns": 470304000000,
+        "twist": [
+          -0.04227348230063654,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -0.30501116758122854
+        ],
+        "xy_error_m": 0.16044209929913314,
+        "yaw_error_rad": 0.06168357760940867
+      },
+      {
+        "source_ns": 470400000000,
+        "support": 37,
+        "median_m": 0.05999999865889549,
+        "p90_m": 0.17999999597668648,
+        "sufficient": false,
+        "strict_healthy": false,
+        "odom_source_ns": 470412000000,
+        "twist": [
+          -0.041634799904658834,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -0.30634730106033625
+        ],
+        "xy_error_m": 0.16034892255085195,
+        "yaw_error_rad": 0.06175011383376861
+      },
+      {
+        "source_ns": 470502000000,
+        "support": 37,
+        "median_m": 0.05999999865889549,
+        "p90_m": 0.20999999530613422,
+        "sufficient": false,
+        "strict_healthy": false,
+        "odom_source_ns": 470484000000,
+        "twist": [
+          -0.04047285801777415,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -0.3063457930655263
+        ],
+        "xy_error_m": 0.17521996664641878,
+        "yaw_error_rad": 0.06360871584190653
+      },
+      {
+        "source_ns": 470601000000,
+        "support": 38,
+        "median_m": 0.066213201955616,
+        "p90_m": 0.17999999597668648,
+        "sufficient": false,
+        "strict_healthy": false,
+        "odom_source_ns": 470592000000,
+        "twist": [
+          -0.04038984402085315,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -0.3067497903624999
+        ],
+        "xy_error_m": 0.17498911944260073,
+        "yaw_error_rad": 0.06362148954142244
+      },
+      {
+        "source_ns": 470700000000,
+        "support": 38,
+        "median_m": 0.08121320162033988,
+        "p90_m": 0.20999999530613422,
+        "sufficient": false,
+        "strict_healthy": false,
+        "odom_source_ns": 470700000000,
+        "twist": [
+          -0.027205069620113893,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -0.2881614632150095
+        ],
+        "xy_error_m": 0.18647166440314078,
+        "yaw_error_rad": 0.0680193175746857
+      },
+      {
+        "source_ns": 470802000000,
+        "support": 36,
+        "median_m": 0.05999999865889549,
+        "p90_m": 0.23999999463558197,
+        "sufficient": false,
+        "strict_healthy": false,
+        "odom_source_ns": 470808000000,
+        "twist": [
+          -0.022832628257004235,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -0.15856146288418024
+        ],
+        "xy_error_m": 0.1868308507452325,
+        "yaw_error_rad": 0.06783958769968867
+      },
+      {
+        "source_ns": 470901000000,
+        "support": 35,
+        "median_m": 0.08999999798834324,
+        "p90_m": 0.21213202961444383,
+        "sufficient": false,
+        "strict_healthy": false,
+        "odom_source_ns": 470916000000,
+        "twist": [
+          -0.010454380591736387,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -0.19815132319974044
+        ],
+        "xy_error_m": 0.20029331584670085,
+        "yaw_error_rad": 0.0682433152074915
+      },
+      {
+        "source_ns": 471000000000,
+        "support": 35,
+        "median_m": 0.08999999798834324,
+        "p90_m": 0.20999999530613422,
+        "sufficient": false,
+        "strict_healthy": false,
+        "odom_source_ns": 470988000000,
+        "twist": [
+          -1.1842378929335004e-12,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -0.12606006681471432
+        ],
+        "xy_error_m": 0.20042055354009017,
+        "yaw_error_rad": 0.06789623936824585
+      },
+      {
+        "source_ns": 471102000000,
+        "support": 34,
+        "median_m": 0.08999999798834324,
+        "p90_m": 0.20999999530613422,
+        "sufficient": false,
+        "strict_healthy": false,
+        "odom_source_ns": 471096000000,
+        "twist": [
+          -1.3026616822268502e-12,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -0.02249999942660095
+        ],
+        "xy_error_m": 0.21588229754076038,
+        "yaw_error_rad": 0.07198810650390186
+      },
+      {
+        "source_ns": 471201000000,
+        "support": 35,
+        "median_m": 0.08999999798834324,
+        "p90_m": 0.20999999530613422,
+        "sufficient": false,
+        "strict_healthy": false,
+        "odom_source_ns": 471204000000,
+        "twist": [
+          -1.6579330501069005e-12,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -0.040792012842949275
+        ],
+        "xy_error_m": 0.21588262631868596,
+        "yaw_error_rad": 0.07209924369724828
+      },
+      {
+        "source_ns": 471300000000,
+        "support": 36,
+        "median_m": 0.08999999798834324,
+        "p90_m": 0.20999999530613422,
+        "sufficient": false,
+        "strict_healthy": false,
+        "odom_source_ns": 471312000000,
+        "twist": [
+          -2.3684757858670003e-13,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -0.001092013355341656
+        ],
+        "xy_error_m": 0.23135234545294642,
+        "yaw_error_rad": 0.07379148101551225
+      },
+      {
+        "source_ns": 471402000000,
+        "support": 36,
+        "median_m": 0.08999999798834324,
+        "p90_m": 0.20999999530613422,
+        "sufficient": false,
+        "strict_healthy": false,
+        "odom_source_ns": 471384000000,
+        "twist": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "xy_error_m": 0.2318191350876309,
+        "yaw_error_rad": 0.0738758397737378
+      },
+      {
+        "source_ns": 471501000000,
+        "support": 35,
+        "median_m": 0.08999999798834324,
+        "p90_m": 0.20999999530613422,
+        "sufficient": false,
+        "strict_healthy": false,
+        "odom_source_ns": 471492000000,
+        "twist": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "xy_error_m": 0.24711569685057141,
+        "yaw_error_rad": 0.07568154193646892
+      },
+      {
+        "source_ns": 471600000000,
+        "support": 35,
+        "median_m": 0.08999999798834324,
+        "p90_m": 0.20999999530613422,
+        "sufficient": false,
+        "strict_healthy": false,
+        "odom_source_ns": 471600000000,
+        "twist": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "xy_error_m": 0.2472702707352245,
+        "yaw_error_rad": 0.07569977249866255
+      },
+      {
+        "source_ns": 471702000000,
+        "support": 35,
+        "median_m": 0.11999999731779099,
+        "p90_m": 0.20999999530613422,
+        "sufficient": false,
+        "strict_healthy": false,
+        "odom_source_ns": 471708000000,
+        "twist": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "xy_error_m": 0.26092959530936927,
+        "yaw_error_rad": 0.07697464270428078
+      },
+      {
+        "source_ns": 471801000000,
+        "support": 35,
+        "median_m": 0.11999999731779099,
+        "p90_m": 0.20999999530613422,
+        "sufficient": false,
+        "strict_healthy": false,
+        "odom_source_ns": 471816000000,
+        "twist": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "xy_error_m": 0.2609295898775295,
+        "yaw_error_rad": 0.07697463396879245
+      },
+      {
+        "source_ns": 471900000000,
+        "support": 35,
+        "median_m": 0.11999999731779099,
+        "p90_m": 0.20999999530613422,
+        "sufficient": false,
+        "strict_healthy": false,
+        "odom_source_ns": 471888000000,
+        "twist": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "xy_error_m": 0.2609295898775295,
+        "yaw_error_rad": 0.07697463396879245
+      },
+      {
+        "source_ns": 472002000000,
+        "support": 35,
+        "median_m": 0.11999999731779099,
+        "p90_m": 0.20999999530613422,
+        "sufficient": false,
+        "strict_healthy": false,
+        "odom_source_ns": 471996000000,
+        "twist": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "xy_error_m": 0.2609295898775295,
+        "yaw_error_rad": 0.07697463396879245
+      },
+      {
+        "source_ns": 472101000000,
+        "support": 35,
+        "median_m": 0.11999999731779099,
+        "p90_m": 0.20999999530613422,
+        "sufficient": false,
+        "strict_healthy": false,
+        "odom_source_ns": 472104000000,
+        "twist": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "xy_error_m": 0.2609295898775295,
+        "yaw_error_rad": 0.07697463396879245
+      },
+      {
+        "source_ns": 472200000000,
+        "support": 35,
+        "median_m": 0.11999999731779099,
+        "p90_m": 0.20999999530613422,
+        "sufficient": false,
+        "strict_healthy": false,
+        "odom_source_ns": 472212000000,
+        "twist": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "xy_error_m": 0.2628261752102956,
+        "yaw_error_rad": 0.07861891370571204
+      },
+      {
+        "source_ns": 472302000000,
+        "support": 35,
+        "median_m": 0.11999999731779099,
+        "p90_m": 0.20999999530613422,
+        "sufficient": false,
+        "strict_healthy": false,
+        "odom_source_ns": 472284000000,
+        "twist": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "xy_error_m": 0.2628455838263542,
+        "yaw_error_rad": 0.07863569207037457
+      }
+    ],
+    "first_healthy_after_trigger": null,
+    "strict_healthy_after_stop": [
+
+    ]
+  },
+  "trigger_home_diagnostics": {
+    "scope": "Closed source-time trigger/home diagnostics only; no home-success or recovery claim",
+    "source_ns": 470202000000,
+    "home_record": {
+      "amcl": {
+        "covariance": [
+          -6.483702463810914e-14,
+          2.0818902157770935e-12,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          2.0818902157770935e-12,
+          -3.3026026358129457e-11,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          8.193445921733823e-14
+        ],
+        "x": 2.1200000000001338,
+        "y": -21.299999999994522
+      },
+      "event": "home_recorded",
+      "home": {
+        "position_tolerance_m": 0.25,
+        "x": 2.12000000000013,
+        "y": -21.29999999999448,
+        "yaw": 1.569999999999884
+      },
+      "pose_source_ns": 78660000000,
+      "sim_ns": 78684000000,
+      "state": "recording_home",
+      "wall_elapsed_sec": 2.405993511
+    },
+    "native_at_recorded_home": {
+      "xyz": [
+        2.1200000155853433,
+        -21.299980402170757,
+        -0.004449700243967509
+      ],
+      "q": [
+        0.0015535958472446896,
+        -0.0015548335486142593,
+        0.7068234731646715,
+        0.7073865609523626
+      ],
+      "yaw": 1.5699999984642088,
+      "brackets_ns": [
+        78660000000,
+        78660000000
+      ]
+    },
+    "map_pose_at_trigger": {
+      "xyz": [
+        1.4504230386022092,
+        -22.19396288896961,
+        0.0
+      ],
+      "yaw": 2.349020181231084
+    },
+    "native_pose_at_trigger": {
+      "xyz": [
+        1.5293701172631944,
+        -22.315583502821532,
+        -0.004449648711907073
+      ],
+      "q": [
+        0.0020522566538495814,
+        -0.0007900584550650655,
+        0.9332322004678087,
+        0.3592670650926355
+      ],
+      "brackets_ns": [
+        470202000000,
+        470202000000
+      ]
+    },
+    "map_home_xy_error_m": 1.1169167176202692,
+    "map_home_yaw_error_rad": 0.7790201812311999,
+    "native_xy_to_recorded_map_home_m": 1.1748419083418464,
+    "native_xy_to_initial_native_home_m": 1.1748588574137324,
+    "native_yaw_to_initial_native_home_rad": 0.8366259848767865
+  },
+  "prospective_all_real_rays": {
+    "scope": "PROSPECTIVE CLOSED replay only; original production180 sampling remains the actual FAILED trial. No future mission/return/accuracy PASS.",
+    "source_helper": "/MRTP/CSE180/src/CSE_180_Project/docs/validation-tools/pair-scan-motion-all-rays.rb",
+    "helper_sha256": "577813e20b96a787c94d104ce8414200451584cbb272f75811bb753b00db6f11",
+    "original_helper_sha256": "55273ab9981e5121d2d1b61e770c8c56c6b933aec66449e822860ab0e4843741",
+    "raw_rays_per_scan": 360,
+    "evaluated_stride": 1,
+    "duplicate_or_invented_ray_indexes": false,
+    "logged_source_count": 80,
+    "old_strict_healthy": 79,
+    "new_strict_healthy": 80,
+    "new_failures": [
+
+    ],
+    "new_minimum_support": 77,
+    "new_maximum_median_m": 0.14999999664723873,
+    "new_maximum_p90_m": 0.3299999926239252,
+    "dense_tail_sources": 29,
+    "dense_tail_all_strict_healthy": true,
+    "dense_tail_stationary_healthy": 10,
+    "thresholds": {
+      "range_m": 8,
+      "median_m": 0.2,
+      "p90_m": 0.5,
+      "minimum_support": 40
+    },
+    "performance_measured": false,
+    "new_live_execution_claimed": false
+  },
+  "motion_diagnostics": {
+    "paired_amcl_sources": 910,
+    "skips": [
+
+    ],
+    "all_window_stats": {
+      "near_straight_translation": {
+        "count": 242,
+        "distributions": {
+          "odom_translation_m": {
+            "count": 242,
+            "minimum": 0.050107027199891414,
+            "median": 0.06583324195158174,
+            "p95": 0.07531970019478362,
+            "maximum": 0.08364490120119991,
+            "mean": 0.06439748515312926,
+            "rms": 0.06478071166877722
+          },
+          "native_translation_m": {
+            "count": 242,
+            "minimum": 0.05007475706262605,
+            "median": 0.06581502905021716,
+            "p95": 0.07529670127805109,
+            "maximum": 0.08359901695455121,
+            "mean": 0.06436126163099884,
+            "rms": 0.06474548599191358
+          },
+          "body_translation_vector_residual_m": {
+            "count": 242,
+            "minimum": 3.503547061209979e-07,
+            "median": 2.050756902411418e-05,
+            "p95": 0.00017315378061987077,
+            "maximum": 0.0003124176777956445,
+            "mean": 4.008430692706085e-05,
+            "rms": 6.909990726078104e-05
+          },
+          "translation_magnitude_residual_m": {
+            "count": 242,
+            "minimum": -1.4889315245431023e-05,
+            "median": 1.8406477389223963e-05,
+            "p95": 0.0001731486450627373,
+            "maximum": 0.00031241766856193037,
+            "mean": 3.6223522130426563e-05,
+            "rms": 6.78930141767859e-05
+          },
+          "signed_yaw_residual_rad": {
+            "count": 242,
+            "minimum": -0.0008725224979615476,
+            "median": 6.387524861156332e-06,
+            "p95": 0.0006351688244275593,
+            "maximum": 0.0026816798523093613,
+            "mean": 9.953956743643677e-05,
+            "rms": 0.0003680993530325883
+          },
+          "absolute_yaw_residual_rad": {
+            "count": 242,
+            "minimum": 8.053643421645008e-08,
+            "median": 0.00010059241567617018,
+            "p95": 0.0007900696373757121,
+            "maximum": 0.0026816798523093613,
+            "mean": 0.00019728949239522552,
+            "rms": 0.0003680993530325883
+          },
+          "amcl_map_estimate_translation_m": {
+            "count": 242,
+            "minimum": 0.048574182675695306,
+            "median": 0.06537523773069209,
+            "p95": 0.07500964165938366,
+            "maximum": 0.08277267772608957,
+            "mean": 0.06445911641165702,
+            "rms": 0.06484381520503626
+          },
+          "amcl_native_xy_error_after_m": {
+            "count": 242,
+            "minimum": 0.00032911161446183123,
+            "median": 0.04924666835521236,
+            "p95": 0.1650426271727836,
+            "maximum": 0.17926442261016043,
+            "mean": 0.079006399927652,
+            "rms": 0.09409277075057529
+          }
+        }
+      },
+      "curved_translation": {
+        "count": 12,
+        "distributions": {
+          "odom_translation_m": {
+            "count": 12,
+            "minimum": 0.05157790077739466,
+            "median": 0.055641027347491406,
+            "p95": 0.06354248849879462,
+            "maximum": 0.06354248849879462,
+            "mean": 0.056285350752340396,
+            "rms": 0.05643699638979327
+          },
+          "native_translation_m": {
+            "count": 12,
+            "minimum": 0.05127401476201719,
+            "median": 0.05528069701652855,
+            "p95": 0.06333659578862694,
+            "maximum": 0.06333659578862694,
+            "mean": 0.05599037422375483,
+            "rms": 0.056148496337765
+          },
+          "body_translation_vector_residual_m": {
+            "count": 12,
+            "minimum": 9.752207802576642e-05,
+            "median": 0.00032019677761180554,
+            "p95": 0.0004247190561504592,
+            "maximum": 0.0004247190561504592,
+            "mean": 0.00030561018184564656,
+            "rms": 0.00031901414179296415
+          },
+          "translation_magnitude_residual_m": {
+            "count": 12,
+            "minimum": -8.872747594902697e-06,
+            "median": 0.00031904133869174386,
+            "p95": 0.00042471334957749907,
+            "maximum": 0.00042471334957749907,
+            "mean": 0.0002949765285855585,
+            "rms": 0.0003164937989770044
+          },
+          "signed_yaw_residual_rad": {
+            "count": 12,
+            "minimum": -0.0018003174525482793,
+            "median": -5.550950271937527e-06,
+            "p95": 0.0033261613554089256,
+            "maximum": 0.0033261613554089256,
+            "mean": 0.00028006656778655284,
+            "rms": 0.0012817983945926882
+          },
+          "absolute_yaw_residual_rad": {
+            "count": 12,
+            "minimum": 5.2914340838983165e-06,
+            "median": 0.000711659739236481,
+            "p95": 0.0033261613554089256,
+            "maximum": 0.0033261613554089256,
+            "mean": 0.0009094356995979583,
+            "rms": 0.0012817983945926882
+          },
+          "amcl_map_estimate_translation_m": {
+            "count": 12,
+            "minimum": 0.04945866318250193,
+            "median": 0.056015671650274775,
+            "p95": 0.06365803419127598,
+            "maximum": 0.06365803419127598,
+            "mean": 0.05636882491367232,
+            "rms": 0.05653151369574088
+          },
+          "amcl_native_xy_error_after_m": {
+            "count": 12,
+            "minimum": 0.045513847167542996,
+            "median": 0.05822535669956854,
+            "p95": 0.17499285467740316,
+            "maximum": 0.17499285467740316,
+            "mean": 0.0888108229823099,
+            "rms": 0.10064367127479361
+          }
+        }
+      },
+      "smaller_or_nomotion_update": {
+        "count": 397,
+        "distributions": {
+          "odom_translation_m": {
+            "count": 397,
+            "minimum": 9.339080995124634e-15,
+            "median": 0.008114980602375468,
+            "p95": 0.034811526864747595,
+            "maximum": 0.04961680935494404,
+            "mean": 0.010779248548056763,
+            "rms": 0.014956391035434714
+          },
+          "native_translation_m": {
+            "count": 397,
+            "minimum": 0.0,
+            "median": 0.007894083063072151,
+            "p95": 0.03462628779025836,
+            "maximum": 0.04927712099226758,
+            "mean": 0.010662383857193631,
+            "rms": 0.014813233310308604
+          },
+          "body_translation_vector_residual_m": {
+            "count": 397,
+            "minimum": 5.10702591327572e-14,
+            "median": 3.4722350948783886e-05,
+            "p95": 0.000439835806914799,
+            "maximum": 0.0005613131106889698,
+            "mean": 0.0001333913380633426,
+            "rms": 0.0002087842828975081
+          },
+          "translation_magnitude_residual_m": {
+            "count": 397,
+            "minimum": -0.00024130922926314524,
+            "median": 1.7737527675231292e-05,
+            "p95": 0.0004397797241819396,
+            "maximum": 0.0005610829015446992,
+            "mean": 0.00011686469086313388,
+            "rms": 0.0002080974001712391
+          },
+          "signed_yaw_residual_rad": {
+            "count": 397,
+            "minimum": -0.003941195346755855,
+            "median": -0.00010904097488895204,
+            "p95": 0.003626925749264931,
+            "maximum": 0.004351465680653588,
+            "mean": -0.0004665971766759208,
+            "rms": 0.002581210804501955
+          },
+          "absolute_yaw_residual_rad": {
+            "count": 397,
+            "minimum": 5.423630744516572e-08,
+            "median": 0.0029658554771193613,
+            "p95": 0.0036845011245452697,
+            "maximum": 0.004351465680653588,
+            "mean": 0.00214247719946852,
+            "rms": 0.002581210804501955
+          },
+          "amcl_map_estimate_translation_m": {
+            "count": 397,
+            "minimum": 0.0001736698269618649,
+            "median": 0.007689007438734422,
+            "p95": 0.03645151387849124,
+            "maximum": 0.05211286668582583,
+            "mean": 0.011185701019042472,
+            "rms": 0.015429554234123025
+          },
+          "amcl_native_xy_error_after_m": {
+            "count": 397,
+            "minimum": 0.021180956291403694,
+            "median": 0.12407568985751488,
+            "p95": 0.2167627435911576,
+            "maximum": 0.2628450311132994,
+            "mean": 0.1134328801891483,
+            "rms": 0.1298145719020464
+          }
+        }
+      },
+      "pure_rotation": {
+        "count": 258,
+        "distributions": {
+          "odom_translation_m": {
+            "count": 258,
+            "minimum": 2.220446049250313e-16,
+            "median": 3.7434278835554123e-13,
+            "p95": 1.2703050559052249e-12,
+            "maximum": 2.7732517541382666e-12,
+            "mean": 4.816461787812722e-13,
+            "rms": 6.40756918797822e-13
+          },
+          "native_translation_m": {
+            "count": 258,
+            "minimum": 5.733915940693206e-06,
+            "median": 1.0112759924199572e-05,
+            "p95": 0.00021726312658174038,
+            "maximum": 0.0003800734326458212,
+            "mean": 3.923884553097654e-05,
+            "rms": 7.834056714515214e-05
+          },
+          "body_translation_vector_residual_m": {
+            "count": 258,
+            "minimum": 5.733915620184328e-06,
+            "median": 1.0112759925806163e-05,
+            "p95": 0.00021726312558447913,
+            "maximum": 0.000380073431387231,
+            "mean": 3.923884538308943e-05,
+            "rms": 7.834056683383227e-05
+          },
+          "translation_magnitude_residual_m": {
+            "count": 258,
+            "minimum": -0.000380073431363525,
+            "median": -1.011275956508293e-05,
+            "p95": -8.421578003938712e-06,
+            "maximum": -5.733915617901747e-06,
+            "mean": -3.923884504933036e-05,
+            "rms": 7.83405667587696e-05
+          },
+          "signed_yaw_residual_rad": {
+            "count": 258,
+            "minimum": -0.005300683947041752,
+            "median": 0.0034184051617336397,
+            "p95": 0.005265716074971172,
+            "maximum": 0.005909697811113224,
+            "mean": 0.002271691705948988,
+            "rms": 0.0035934055675462917
+          },
+          "absolute_yaw_residual_rad": {
+            "count": 258,
+            "minimum": 0.0007144430716770066,
+            "median": 0.003590229526960337,
+            "p95": 0.005300683947041752,
+            "maximum": 0.005909697811113224,
+            "mean": 0.003499308523187073,
+            "rms": 0.0035934055675462917
+          },
+          "amcl_map_estimate_translation_m": {
+            "count": 258,
+            "minimum": 5.783505177914636e-05,
+            "median": 0.0006770879053402855,
+            "p95": 0.0015395640245343587,
+            "maximum": 0.0025816249940284375,
+            "mean": 0.0007574449747717512,
+            "rms": 0.0008704679882294314
+          },
+          "amcl_native_xy_error_after_m": {
+            "count": 258,
+            "minimum": 0.018928173862969026,
+            "median": 0.036009281093396794,
+            "p95": 0.2134287059535294,
+            "maximum": 0.21491027292740403,
+            "mean": 0.11360374648650995,
+            "rms": 0.143651812592381
+          }
+        }
+      }
+    },
+    "turning_translation_windows": {
+      "definition": "Actual consecutive AMCL updates with odom translation>1um and |yaw|>=.05rad, including updates triggered by rotation before .05m travel; descriptive only",
+      "count": 373,
+      "distributions": {
+        "odom_translation_m": {
+          "count": 373,
+          "minimum": 8.263255296148342e-06,
+          "median": 0.008713138231303888,
+          "p95": 0.0423885800711904,
+          "maximum": 0.06354248849879462,
+          "mean": 0.01269417608965484,
+          "rms": 0.018047026296410733
+        },
+        "native_translation_m": {
+          "count": 373,
+          "minimum": 1.3273690808749036e-05,
+          "median": 0.008601177353636509,
+          "p95": 0.04202239580974391,
+          "maximum": 0.06333659578862694,
+          "mean": 0.012562848437316284,
+          "rms": 0.017894921951813823
+        },
+        "body_translation_vector_residual_m": {
+          "count": 373,
+          "minimum": 6.386496571589522e-07,
+          "median": 3.8075920120307946e-05,
+          "p95": 0.0004408934905880796,
+          "maximum": 0.0005613131106889698,
+          "mean": 0.000143665713460416,
+          "rms": 0.00021899950724106558
+        },
+        "absolute_yaw_residual_rad": {
+          "count": 373,
+          "minimum": 5.423630744516572e-08,
+          "median": 0.003013148181405058,
+          "p95": 0.0037003485861212266,
+          "maximum": 0.004351465680653588,
+          "mean": 0.002247332131433589,
+          "rms": 0.0026568420620875473
+        },
+        "amcl_map_estimate_translation_m": {
+          "count": 373,
+          "minimum": 0.0001736698269618649,
+          "median": 0.00835963901565528,
+          "p95": 0.0419551794834823,
+          "maximum": 0.06365803419127598,
+          "mean": 0.013083313577495467,
+          "rms": 0.01843710974665367
+        }
+      }
+    },
+    "odom_pure_whole_spins": {
+      "native_translation_m": {
+        "count": 16,
+        "minimum": 0.0002834866352412152,
+        "median": 0.00043839391785299925,
+        "p95": 0.0008413256753425763,
+        "maximum": 0.0008413256753425763,
+        "mean": 0.0004988295943292608,
+        "rms": 0.0005292610065938137
+      },
+      "odom_translation_m": {
+        "count": 16,
+        "minimum": 3.260845554196043e-12,
+        "median": 6.372564830609186e-12,
+        "p95": 6.843012409214234e-12,
+        "maximum": 6.843012409214234e-12,
+        "mean": 5.7160397054933474e-12,
+        "rms": 5.818091211940312e-12
+      },
+      "map_translation_m": {
+        "count": 16,
+        "minimum": 0.0015233528837911793,
+        "median": 0.0035495124396328235,
+        "p95": 0.00959183022788094,
+        "maximum": 0.00959183022788094,
+        "mean": 0.004101214755785843,
+        "rms": 0.004611810646600562
+      },
+      "yaw_scale_odom_over_native": {
+        "count": 16,
+        "minimum": 1.052755568479012,
+        "median": 1.058384959237168,
+        "p95": 1.0614479266488395,
+        "maximum": 1.0614479266488395,
+        "mean": 1.0572552878617587,
+        "rms": 1.0572584683911592
+      }
+    },
+    "other_spins": [
+
+    ],
+    "method": "Consecutive actual AMCL source stamps with bounded native/odom interpolation; overlapping correlated observations, not a fitted stochastic model."
+  },
+  "prior_adverse_evidence": {
+    "document": "docs/alpha4-candidate-validation.md",
+    "source_identity": "06284cad86348ff62c78e28615c2f5504ac0d9989ca44d680953108ff2ce9571",
+    "observed_accepted_source_xy_max_m": 0.3906504730443128,
+    "outcome": "failed8/16; alpha4-only dynamic change on retained particles; remains adverse",
+    "comparison_limit": "Different fresh/retained initializations, two changed fields and trajectories do not isolate causal effects or establish an optimum."
+  },
+  "commands": [
+    "ruby /tmp/cse180-prepare-translation-noise-analysis.rb trial-01",
+    "bash /tmp/cse180-translation-noise-trial-01-offline/run.sh",
+    "ruby /tmp/cse180-translation-noise-trial-01-offline/tail.rb",
+    "ruby /tmp/cse180-translation-noise-trial-01-offline/home-trigger.rb"
+  ],
+  "limitations": [
+    "Home failed on insufficient known-hit support38, not excessive residual; current policy did not attempt recovery. Reported stopped/cleanup remain actual but do not establish home success.",
+    "Observed stationary180-ray tail remained below40; the available0.9sim stationary span cannot establish how later legitimate updates would behave.",
+    "360-ray replay changes measurement density and quantile inputs while preserving numeric thresholds; it is explicitly prospective, not a relabelled old-run or future live success.",
+    "Credited native max.25m/.1rad criterion passes over55real sources; source/transit errors outside that cohort remain visible and person accuracy is unmeasured.",
+    "All821 saved detection arrays empty. No positive confirmation, recognition reliability, false-negative rate or person-localization accuracy claim.",
+    "Source-v2 and camera/native recording passes are collector scopes, not B3 production or mission acceptance."
+  ],
+  "mission_pass": false,
+  "profile_adopted": false,
+  "all_required_checks_pass": false,
+  "person_accuracy_pass_claimed": false,
+  "production_changes_by_analysis": false,
+  "source_and_artifact_hashes": [
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/validation-tools/decode-scan-motion.rb",
+      "bytes": 3839,
+      "sha256": "8a67d3a67cdebb5e2249d65ac70b03faf3160027a0a48883f689e28c83917b4c"
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/validation-tools/offline-bag-cdr.rb",
+      "bytes": 3179,
+      "sha256": "159fa8ce8d68a6d23b6c70b34b2ad1656156d547195816a9ce28ecd6da220ec6"
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/validation-tools/pair-scan-motion-all-rays.rb",
+      "bytes": 5820,
+      "sha256": "577813e20b96a787c94d104ce8414200451584cbb272f75811bb753b00db6f11"
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/validation-tools/pair-scan-motion.rb",
+      "bytes": 5721,
+      "sha256": "55273ab9981e5121d2d1b61e770c8c56c6b933aec66449e822860ab0e4843741"
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/validation-tools/scan-motion-quality.cpp",
+      "bytes": 3302,
+      "sha256": "fc80264a3be4ac5d9abc2891b1fb2ef887363c20fb5addc3d3ea6f347cde31c9"
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/search/include/search/localization_quality.hpp",
+      "bytes": 1905,
+      "sha256": "f49b461e450e8ea4cbf3660dc5e4e5b877c1c518bfb428e749c9100c64fb1ce2"
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/search/src/localization_quality.cpp",
+      "bytes": 5280,
+      "sha256": "6fff006adc1ed578a42edeb32e233f680818077d7f5c5d47e619947a0bf2ff0f"
+    },
+    {
+      "path": "/tmp/cse180-prepare-translation-noise-analysis.rb",
+      "bytes": 2997,
+      "sha256": "047d30df55621c552e95ed1fab5d03efc39b1e5329035a9cdba0ff9842b93ba6"
+    },
+    {
+      "path": "/tmp/cse180-scan-motion-quality",
+      "bytes": 231016,
+      "sha256": "fbdc085762a4d0cf44670dea02b28cfce4d671353fff3a6fde37b7c22af1a0bf"
+    },
+    {
+      "path": "/tmp/cse180-translation-noise-trial-01-offline/all360/decoded/paired-geometry.json",
+      "bytes": 13906015,
+      "sha256": "e65af8377c2aedc9481db0ca8c2abb9feeaec8210915b44633859e6d14c9a8fa"
+    },
+    {
+      "path": "/tmp/cse180-translation-noise-trial-01-offline/all360/metrics-full.json",
+      "bytes": 135405,
+      "sha256": "9e81a02d4a92ad9da688beab6282ec5e423be72d4e167db3e948a79d545ec109"
+    },
+    {
+      "path": "/tmp/cse180-translation-noise-trial-01-offline/all360/pair.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/cse180-translation-noise-trial-01-offline/analysis/comparison.json",
+      "bytes": 345440,
+      "sha256": "d9056da2165df993a258f26d76a732e76f3515180359f5c820e7b4c7951c51ff"
+    },
+    {
+      "path": "/tmp/cse180-translation-noise-trial-01-offline/analysis/decode.log",
+      "bytes": 854740,
+      "sha256": "de87fa0047e730e3774fff887f0db309220470e85b96bfadfc6931b37296546e"
+    },
+    {
+      "path": "/tmp/cse180-translation-noise-trial-01-offline/analysis/decoded/bag-decoded.json",
+      "bytes": 25408426,
+      "sha256": "93ceeb04c7539d153816d955678e5324fad69ed14f7eac9aa3708dc67044b0d1"
+    },
+    {
+      "path": "/tmp/cse180-translation-noise-trial-01-offline/analysis/expected-observations.json",
+      "bytes": 66690,
+      "sha256": "8f32e7c81bf514c2a341610eb5ebad1249015f78b1a7382f90cfd3701b81b127"
+    },
+    {
+      "path": "/tmp/cse180-translation-noise-trial-01-offline/analysis/metrics-full.json",
+      "bytes": 134450,
+      "sha256": "bca86230faa3873a617d62b1984bffcb679e9be07e31885fcc8c1686decf0a28"
+    },
+    {
+      "path": "/tmp/cse180-translation-noise-trial-01-offline/analysis/metrics-full.log",
+      "bytes": 39,
+      "sha256": "603afba40e04c998ed49bce51eda747fe3a15c9631a40810e799e5719c25c90f"
+    },
+    {
+      "path": "/tmp/cse180-translation-noise-trial-01-offline/analysis/metrics-local8.log",
+      "bytes": 39,
+      "sha256": "603afba40e04c998ed49bce51eda747fe3a15c9631a40810e799e5719c25c90f"
+    },
+    {
+      "path": "/tmp/cse180-translation-noise-trial-01-offline/analysis/pair.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/cse180-translation-noise-trial-01-offline/analysis/selected-sources.json",
+      "bytes": 1683,
+      "sha256": "a2eb139331e063dc9bcb9588f2f1639fa2fb77afcdb2a0d6e45f7d5bac83209d"
+    },
+    {
+      "path": "/tmp/cse180-translation-noise-trial-01-offline/audit.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-translation-noise-trial-01-offline/audit.json",
+      "bytes": 374539,
+      "sha256": "df173e5e96038342fb0d8ef3e2091bcbcfd63e5831e8677d2a250bc27a7f8fe5"
+    },
+    {
+      "path": "/tmp/cse180-translation-noise-trial-01-offline/audit.log",
+      "bytes": 968,
+      "sha256": "c01858dabbcb1d2dd37f7acfa79794d779b29945f8b3e2686ee53476cc5e8221"
+    },
+    {
+      "path": "/tmp/cse180-translation-noise-trial-01-offline/audit.rb",
+      "bytes": 9045,
+      "sha256": "9ba04f3834b2572e1de3f0d35019dadabf36242f8e5048eea04c7c373c3e844a"
+    },
+    {
+      "path": "/tmp/cse180-translation-noise-trial-01-offline/detector-log-through-camera-tail.txt",
+      "bytes": 745921,
+      "sha256": "bed3183fa3e0a893ba3fc2c6ef0b89203271326e54f1467f1b6d28dbdd5fbcb7"
+    },
+    {
+      "path": "/tmp/cse180-translation-noise-trial-01-offline/home-trigger.json",
+      "bytes": 2244,
+      "sha256": "23dab095758858ac943e33d5c2782940e56c30126467867b482a4ae2c0ffea11"
+    },
+    {
+      "path": "/tmp/cse180-translation-noise-trial-01-offline/home-trigger.rb",
+      "bytes": 1657,
+      "sha256": "a0d716de65f2d26c2003fa5541c4e257444eaf0d16711c548de6864733fabe82"
+    },
+    {
+      "path": "/tmp/cse180-translation-noise-trial-01-offline/motion-driver.rb",
+      "bytes": 9528,
+      "sha256": "b9cd883e66c58155a357a7a0a0e4e6eb9f938d6ab45c9a0aaad4adafc84f2fb4"
+    },
+    {
+      "path": "/tmp/cse180-translation-noise-trial-01-offline/motion.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-translation-noise-trial-01-offline/motion.log",
+      "bytes": 9291,
+      "sha256": "b8dc9e417ecb6c01c3e9f098507144da862044438dbca876a0091f9b5e40d004"
+    },
+    {
+      "path": "/tmp/cse180-translation-noise-trial-01-offline/motion/refined.json",
+      "bytes": 57779,
+      "sha256": "cdf49b74b0bc9f2f7caa31f8d89ed35715bb8bdfa42aeb00f167cb1469205370"
+    },
+    {
+      "path": "/tmp/cse180-translation-noise-trial-01-offline/motion/summary.json",
+      "bytes": 17571,
+      "sha256": "8d2850490da4826bcf636c9669191c45c4e3f148ce007a203740c12689358ba3"
+    },
+    {
+      "path": "/tmp/cse180-translation-noise-trial-01-offline/motion/trial-01/analysis.json",
+      "bytes": 874196,
+      "sha256": "a7700ae645b420a9ceba683913565f90527d2faf1183c767e9f437c9999deaca"
+    },
+    {
+      "path": "/tmp/cse180-translation-noise-trial-01-offline/motion/trial-01/decode.log",
+      "bytes": 858468,
+      "sha256": "7be1c04a3b15ec3460dd56774fc80130a3ad89d9421f8527cdbc01279dd2ddaf"
+    },
+    {
+      "path": "/tmp/cse180-translation-noise-trial-01-offline/pair-all-real-rays.rb",
+      "bytes": 5820,
+      "sha256": "577813e20b96a787c94d104ce8414200451584cbb272f75811bb753b00db6f11"
+    },
+    {
+      "path": "/tmp/cse180-translation-noise-trial-01-offline/refine.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-translation-noise-trial-01-offline/refine.log",
+      "bytes": 2845,
+      "sha256": "b8d1b118f64e7108be953bfc7ce991b73cf0ac2dc579542272f804e4d8378109"
+    },
+    {
+      "path": "/tmp/cse180-translation-noise-trial-01-offline/refine.rb",
+      "bytes": 3972,
+      "sha256": "ddd393a3f2729d7e6d27d2bdd963b6edf0e606634a8d0be96885a7db9e5e240a"
+    },
+    {
+      "path": "/tmp/cse180-translation-noise-trial-01-offline/run.sh",
+      "bytes": 892,
+      "sha256": "3b56c4d6ee39c1b82fe46b0ee5df800e0fe3c5894757cc13dfcb48b412d32a42"
+    },
+    {
+      "path": "/tmp/cse180-translation-noise-trial-01-offline/scan-driver.rb",
+      "bytes": 11898,
+      "sha256": "6bf8e78d4b79fab6501860cdb3f643aa48fb16cfd4b830923c1ef6904374ba9b"
+    },
+    {
+      "path": "/tmp/cse180-translation-noise-trial-01-offline/scan.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-translation-noise-trial-01-offline/scan.log",
+      "bytes": 1394,
+      "sha256": "6dcbdd778788d06082a77b07ff0425edb2b698a44b5a9d7dc7eea5370166c4c7"
+    },
+    {
+      "path": "/tmp/cse180-translation-noise-trial-01-offline/status.json",
+      "bytes": 929,
+      "sha256": "40fef4c28fbdb9aa10d4877ac1c2121b9d2c9ac1bfcb30152cfa9a2f474a6bf3"
+    },
+    {
+      "path": "/tmp/cse180-translation-noise-trial-01-offline/tail-summary.log",
+      "bytes": 8791,
+      "sha256": "e2cbe3c0b274ebacec12b75abf9cc9fe670627f1b4b003db09c5380a52fb98b9"
+    },
+    {
+      "path": "/tmp/cse180-translation-noise-trial-01-offline/tail.rb",
+      "bytes": 2674,
+      "sha256": "b5877917836554ce01b54841852024f27a550e200f8f0d0ae01da6c5402e09e3"
+    },
+    {
+      "path": "/tmp/cse180-translation-noise-trial-01-offline/tail/decode.log",
+      "bytes": 17233,
+      "sha256": "14ae35aaceda2428edb86e2b19c209dea4f026d6f5aa2cfdee34342510925565"
+    },
+    {
+      "path": "/tmp/cse180-translation-noise-trial-01-offline/tail/evaluate.log",
+      "bytes": 39,
+      "sha256": "c7fcd21f174a6156488963e0b9b83aed94b5605e971b8309faea9313601d4513"
+    },
+    {
+      "path": "/tmp/cse180-translation-noise-trial-01-offline/tail/metrics.json",
+      "bytes": 48694,
+      "sha256": "f0c397cc9b1cb565c60f9033cf21a9d69642e62bd1a460f2f9f21816ba75cf19"
+    },
+    {
+      "path": "/tmp/cse180-translation-noise-trial-01-offline/tail/pair.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/cse180-translation-noise-trial-01-offline/tail/summary.json",
+      "bytes": 13194,
+      "sha256": "44b964e923bf377a8ce73b4cd358a2206e5d7796c729ab296fcfd99912f3ace1"
+    },
+    {
+      "path": "/tmp/cse180-translation-noise-trial-01-offline/tail360/decoded/paired-geometry.json",
+      "bytes": 3509689,
+      "sha256": "0c9c42c4e35ce1c744691e832af6d0e2126789d91d70273836eab773c34c135c"
+    },
+    {
+      "path": "/tmp/cse180-translation-noise-trial-01-offline/tail360/metrics.json",
+      "bytes": 48698,
+      "sha256": "ec381fc9c6e3646663521d8ef7004182731f12a60845ad58b040aa9fd163ed51"
+    },
+    {
+      "path": "/tmp/cse180-translation-noise-trial-01-offline/tail360/pair.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/cse180-translation-noise-trial-01-offline/waiting-status.json",
+      "bytes": 251,
+      "sha256": "a5f00c42b9b35592b04e42e22cc0de3e37c458b6545523dd50ea002fc49b6aa9"
+    },
+    {
+      "path": "/tmp/cse180-translation-noise-trial-01-offline/write-evidence.rb",
+      "bytes": 9784,
+      "sha256": "74a91d40d8bfadab44f08e15352edf76970d31888e75d348b448fa98b23446a9"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-translation-noise-01/build-and-tests.sh",
+      "bytes": 1265,
+      "sha256": "ddd03e5d8692e4458ca4765a17f659550e6610ab86e47e040517904cddfb9f19"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-translation-noise-01/build-driver.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-translation-noise-01/build.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-translation-noise-01/build.log",
+      "bytes": 138,
+      "sha256": "ab704916d7dd7d3a9ddbfd15927985f568272f38bf5f343e55ed43ef5a11feaa"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-translation-noise-01/deployed-binaries.json",
+      "bytes": 1675,
+      "sha256": "3bfc51104c5e07ab0939830b20da017794777dfb248e894066edb30a7de77c79"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-translation-noise-01/deployed-binaries/0-search",
+      "bytes": 5613552,
+      "sha256": "52d14b8df7ba0f488c43fc8255d88b3753f0beb22214dfc98243b623a147f215"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-translation-noise-01/deployed-binaries/1-navigator_worker",
+      "bytes": 11814216,
+      "sha256": "bb3991e2ac6c752012aaeafc16fc88fbb2dc4aff7432bf173307f82b94108d04"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-translation-noise-01/deployed-binaries/2-libstable_goal_checker.so",
+      "bytes": 65264,
+      "sha256": "43e5231299b183c3d667d86d54808f98e7e72eeb427420cec3d16c39a880a971"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-translation-noise-01/deployed-binaries/3-stable_goal_checker_plugin.xml",
+      "bytes": 267,
+      "sha256": "a47e06c6742a2a970406e624a06e0b92763041bde4e01ff65b4e724d64b6b10b"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-translation-noise-01/deployed-binaries/4-search",
+      "bytes": 44,
+      "sha256": "be9386578f5559edc8e6c9d8f1074b1d5a27dd38463ec68092a61e5ffcb4ca0b"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-translation-noise-01/detector-owner.exit",
+      "bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-translation-noise-01/detector-tests.log",
+      "bytes": 50,
+      "sha256": "4ccd88de7b5eefbc8d7250d6f3e74c0956d34f9678406007c8025ea01835cbc3"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-translation-noise-01/package-tests.exit",
+      "bytes": 6,
+      "sha256": "a17138988e1387532b5cb0bd7a23f18a11d537123873e67154dada3c6359e53e"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-translation-noise-01/package-tests.log",
+      "bytes": 36056,
+      "sha256": "c7464de0a9aedf4c3151edc5ff6bcf0908304370ffba8b78fa8590667dc80dbb"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-translation-noise-01/previous-world-stop.json",
+      "bytes": 427,
+      "sha256": "81a2fbb19f14f9646562ba6105246ac6f35f087f189e789f94868e0e341369d4"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-translation-noise-01/protocol.json",
+      "bytes": 996,
+      "sha256": "6a51fa9405a820400c621b08933b251dd54e22749fed1ffe80dbac7160f31ba7"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-translation-noise-01/repeat-driver.exit",
+      "bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-translation-noise-01/repeat-trials.sh",
+      "bytes": 721,
+      "sha256": "971f0dceb61c7ca035fae4c72f5edbf5b74c2eacd9810ae9fab766eb3e09b571"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-translation-noise-01/restoration-monitor.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-translation-noise-01/restoration-monitor.sh",
+      "bytes": 2240,
+      "sha256": "5bd54eb01f0a017ecec69837a30b0882ab40bdce2d864c9f1c6f60aaf26e32d5"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-translation-noise-01/run-trial.sh",
+      "bytes": 7895,
+      "sha256": "fbefa68b61837b932612f9ce7bd5d95fb1ed42c80269199f162dcc8e6c888f85"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-translation-noise-01/search-tests.log",
+      "bytes": 52,
+      "sha256": "1400bc3c567b62d1285c1d6cc3acd692115f4499b1bbb8bd679176da13286ff2"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-translation-noise-01/source-identity.txt",
+      "bytes": 65,
+      "sha256": "43327b717f7fd21524943af8cc9949f62d89b65b8a9b8be90b45c5962c322d21"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-translation-noise-01/source-warehouse-profile.yaml",
+      "bytes": 12262,
+      "sha256": "6662311c0336c8d486fe42de0b6e1e5c5fda68de87c2c39f0c7aaefa2278dc30"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-translation-noise-01/start-repetitions.sh",
+      "bytes": 384,
+      "sha256": "a482519c9c65595fb418027fec26aa073a14a6f16ec7d4055884f239670c751f"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-translation-noise-01/trial-01/amcl-before.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-translation-noise-01/trial-01/amcl-before.yaml",
+      "bytes": 1872,
+      "sha256": "a263767d87fa3adca1c55be21f7a52f02ab16e7f7b101b27d4a4c55e9ae8c23f"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-translation-noise-01/trial-01/bag-qos.yaml",
+      "bytes": 192,
+      "sha256": "8138ca6831a047520c7099b273c554adfed898a7d0cc369bc906b1a4417093a0"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-translation-noise-01/trial-01/behavior-before.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-translation-noise-01/trial-01/behavior-before.yaml",
+      "bytes": 1647,
+      "sha256": "18e92a8deaa63adc73f7ce78e75d6c885ec97270273f4a95601952aa306cc936"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-translation-noise-01/trial-01/camera.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-translation-noise-01/trial-01/camera.log",
+      "bytes": 3785,
+      "sha256": "35f178f7a309416d140fef20c47b4d85713dd373ecbf525a1bb641c715e0e6ad"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-translation-noise-01/trial-01/camera/frames.jsonl",
+      "bytes": 562669,
+      "sha256": "1d6f08e826d46299d425c1ed81517ecd9939e0300ef567dc8e9da0c69c79e1ce"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-translation-noise-01/trial-01/camera/manifest.json",
+      "bytes": 4089,
+      "sha256": "0876365a37b760a0b292b76ff22b5a146a47e77f2b66e881b6f6b94e02e14a34"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-translation-noise-01/trial-01/controller-after.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-translation-noise-01/trial-01/controller-after.yaml",
+      "bytes": 3793,
+      "sha256": "0f083e8643242b4df078b49955aee755729434d9b387aa2c105ad2bd95024ba0"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-translation-noise-01/trial-01/controller-before.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-translation-noise-01/trial-01/controller-before.yaml",
+      "bytes": 3793,
+      "sha256": "0f083e8643242b4df078b49955aee755729434d9b387aa2c105ad2bd95024ba0"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-translation-noise-01/trial-01/driver.exit",
+      "bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-translation-noise-01/trial-01/driver.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-translation-noise-01/trial-01/existing-search.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-translation-noise-01/trial-01/goal-checker-runtime.json",
+      "bytes": 1693,
+      "sha256": "dea3d647d9a221d5facf6dce00ad2882eefdd1df6c4f93e9b17f91e8dc613929"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-translation-noise-01/trial-01/lifecycle_manager_localization-before.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-translation-noise-01/trial-01/lifecycle_manager_localization-before.yaml",
+      "bytes": 712,
+      "sha256": "144a0d0b097925c04325b3dafa6af2ddf36f181440a72069db3fa80c08bcb47d"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-translation-noise-01/trial-01/lifecycle_manager_navigation-before.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-translation-noise-01/trial-01/lifecycle_manager_navigation-before.yaml",
+      "bytes": 902,
+      "sha256": "9b6628250594a6e73be93a24640e588af9a613e258181925391eea96c9d9f973"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-translation-noise-01/trial-01/mission.exit",
+      "bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-translation-noise-01/trial-01/mission.json",
+      "bytes": 166653,
+      "sha256": "68adaa3f5dcf0c1a98c5ddfb69ee7cbd4186c8847342e4b8e1c91eec8601506c"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-translation-noise-01/trial-01/mission.json.action-0-0.json",
+      "bytes": 545,
+      "sha256": "38afd3c2e8e9fc7598f94ac3c94e4adfd5d5e8b42b1238e6a34624c89676c952"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-translation-noise-01/trial-01/mission.json.action-1-0.json",
+      "bytes": 540,
+      "sha256": "43de0e61617fe2674c480bd09cddc5efb4b2360f96a312b487956be6cc705c82"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-translation-noise-01/trial-01/mission.json.action-10-0.json",
+      "bytes": 539,
+      "sha256": "e718ea01c7ef5d1b7ce4fd128f1374f33e385423ecbb190c49d01f9e048fbe56"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-translation-noise-01/trial-01/mission.json.action-11-0.json",
+      "bytes": 552,
+      "sha256": "f080f95373741cacd2e6d96ffec34ef527296a3ca22b99c81633430352b00531"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-translation-noise-01/trial-01/mission.json.action-12-0.json",
+      "bytes": 552,
+      "sha256": "b286b8769151091849511e1827c832f090d5a0fda7eeeee7ffed8fa30816edb6"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-translation-noise-01/trial-01/mission.json.action-13-0.json",
+      "bytes": 554,
+      "sha256": "d00c1c52b0c54c09f16b3a35e2c3e6a07fd731f3a796b2d233bd5df213b5984c"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-translation-noise-01/trial-01/mission.json.action-14-0.json",
+      "bytes": 553,
+      "sha256": "bd1925b16fbfaef74ec2e4b817d75343381f8e7db3433fa56127add30db853e9"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-translation-noise-01/trial-01/mission.json.action-15-0.json",
+      "bytes": 540,
+      "sha256": "b2e9b9b4efde1bacf349168ab08ab4ea5391182f8d26df5b74f0d12ff42e022b"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-translation-noise-01/trial-01/mission.json.action-16-0.json",
+      "bytes": 540,
+      "sha256": "511e3b8ab1c7ec41e9b102f842d72cf7587ed5313edb4bb22ad3af87bf8a1ded"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-translation-noise-01/trial-01/mission.json.action-17-0.json",
+      "bytes": 541,
+      "sha256": "09e1dfd9fa164496c4b1be9f69ebbd94f325cf9208820630c5df00c1166f4d4c"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-translation-noise-01/trial-01/mission.json.action-18-0.json",
+      "bytes": 491,
+      "sha256": "0904855b03ee643df50feee6e706e7f6637a7408e8934af3cac0927fef071b9c"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-translation-noise-01/trial-01/mission.json.action-2-0.json",
+      "bytes": 554,
+      "sha256": "500717c286aac5c3718f4a917a3ab4df4c8b1560ca5c2ceed7f9b5e04696c0da"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-translation-noise-01/trial-01/mission.json.action-3-0.json",
+      "bytes": 540,
+      "sha256": "34494e258a1b3d8ca648bb44fb57b496c9b90d57d0aed1456c36fcffb5d4b62c"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-translation-noise-01/trial-01/mission.json.action-4-0.json",
+      "bytes": 540,
+      "sha256": "3977b5ff8669f9772b043087260a3f5c28193f2030273f43d29967ae6e579ad4"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-translation-noise-01/trial-01/mission.json.action-5-0.json",
+      "bytes": 538,
+      "sha256": "d36179254a07b5e20edaeaae0185fcaa84c173e91f5d58c4e018aad9441ccc76"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-translation-noise-01/trial-01/mission.json.action-6-0.json",
+      "bytes": 538,
+      "sha256": "d5ec04c259db5079cce0f4d7a7572d350b4e2c0538ae5c406f6083cbff1f1f51"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-translation-noise-01/trial-01/mission.json.action-7-0.json",
+      "bytes": 541,
+      "sha256": "b6cad08c30453b4afc0f0650b8a1eaaec3144908f15cdd11cd05dbd7bf1bc94c"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-translation-noise-01/trial-01/mission.json.action-8-0.json",
+      "bytes": 553,
+      "sha256": "a1a14bd77c22db6bb4cee319adb95b99999c701f44efe5df440a885a8bdd8ac8"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-translation-noise-01/trial-01/mission.json.action-9-0.json",
+      "bytes": 548,
+      "sha256": "b5968f97a1fbb5d653946f44262d491b2c842cd447ca4c3e89eb6153556fc926"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-translation-noise-01/trial-01/mission.json.detector-parameters-1.yaml",
+      "bytes": 361,
+      "sha256": "a4ce950f78d0871ddb3c1340c3972ff2bf4298a61736c7353ebdc787d3929d95"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-translation-noise-01/trial-01/mission.json.detector-parameters-1.yaml.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-translation-noise-01/trial-01/mission.json.detector-profile.json",
+      "bytes": 546,
+      "sha256": "5313cd274bfdbd545845be494f2a6f9c7a8a9a11a762b2b10f81c46d59f29754"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-translation-noise-01/trial-01/mission.json.events.jsonl",
+      "bytes": 129452,
+      "sha256": "88433cee3f5ee6f87fbc719b7bde78a9a0b23806e3327c20aef8f30bf49e8ebb"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-translation-noise-01/trial-01/mission.json.mission.log",
+      "bytes": 159950,
+      "sha256": "d8480a37bfefbe02cbf11c14c9e3d7677417da6a51b680d7006655711eefd0cc"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-translation-noise-01/trial-01/native-poses.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-translation-noise-01/trial-01/native-poses.jsonl",
+      "bytes": 9962529,
+      "sha256": "c411da7e053c4a62ee554abd2a070cf7d6cd9abb37bb244c223e17e49cbaf574"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-translation-noise-01/trial-01/native-poses.log",
+      "bytes": 135,
+      "sha256": "578fa0d7ffe489d42def59819872ce4f97d36d8ff4af9c8ee877a091f60302a9"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-translation-noise-01/trial-01/native-poses.meta.json",
+      "bytes": 2235,
+      "sha256": "d98320209ad9960f6404fa0d1c6115828b7cedf565f706bb7de82a22bfb145bc"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-translation-noise-01/trial-01/nomotion-1.log",
+      "bytes": 141,
+      "sha256": "0b775d0f881e623e6d39156d6aa0a3ef9cc3b1cc319213825a1c340ac0e68daf"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-translation-noise-01/trial-01/nomotion-2.log",
+      "bytes": 98,
+      "sha256": "aeed3fb39da3d7f0dadd11c9c5007e4a00805532d4c81383fa02ac0b73789dab"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-translation-noise-01/trial-01/nomotion-3.log",
+      "bytes": 141,
+      "sha256": "0b775d0f881e623e6d39156d6aa0a3ef9cc3b1cc319213825a1c340ac0e68daf"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-translation-noise-01/trial-01/nomotion-4.log",
+      "bytes": 141,
+      "sha256": "0b775d0f881e623e6d39156d6aa0a3ef9cc3b1cc319213825a1c340ac0e68daf"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-translation-noise-01/trial-01/parameter-restoration-check.json",
+      "bytes": 1428,
+      "sha256": "f629101df1442d024f4181a0865a280acc8ca4ce37022bf77dd57cb7ff8ef3b9"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-translation-noise-01/trial-01/protocol.json",
+      "bytes": 996,
+      "sha256": "6a51fa9405a820400c621b08933b251dd54e22749fed1ffe80dbac7160f31ba7"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-translation-noise-01/trial-01/raw-bag/metadata.yaml",
+      "bytes": 8171,
+      "sha256": "108b321933ec795a833ea483ec18a80debb5640bba5cd777efc489356daefe2f"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-translation-noise-01/trial-01/raw-bag/raw-bag_0.db3",
+      "bytes": 41799680,
+      "sha256": "efff725b58c55676c4939e981c9f0c7e96442d862708948569ad950a07d7488c"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-translation-noise-01/trial-01/recorder.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-translation-noise-01/trial-01/recorder.log",
+      "bytes": 2320,
+      "sha256": "b216116c9e03455272eb98489782cbdecfd910a2edaaa8610c42f1108ced337a"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-translation-noise-01/trial-01/settle-duration-descriptor.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-translation-noise-01/trial-01/settle-duration-descriptor.txt",
+      "bytes": 176,
+      "sha256": "9a562068e702a90ac86d4b9fbc28c15e3f149bceed8d7d0088afa9d23a14c444"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-translation-noise-01/trial-01/source-identity.txt",
+      "bytes": 65,
+      "sha256": "43327b717f7fd21524943af8cc9949f62d89b65b8a9b8be90b45c5962c322d21"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-translation-noise-01/trial-01/source-safety-v2.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-translation-noise-01/trial-01/source-safety-v2.json",
+      "bytes": 476785,
+      "sha256": "20f57692efd3a8f207adc9242e1ee6745b26b75780f337d46a91136ca578fa65"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-translation-noise-01/trial-01/source-safety-v2.log",
+      "bytes": 476785,
+      "sha256": "20f57692efd3a8f207adc9242e1ee6745b26b75780f337d46a91136ca578fa65"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-translation-noise-01/trial-01/wrapper.log",
+      "bytes": 1034,
+      "sha256": "c1a7ab41dc4271c2277d0e4e5bceb78bfa480f8003f59074c675db5dfbb67653"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-translation-noise-01/trial-02/bag-qos.yaml",
+      "bytes": 192,
+      "sha256": "8138ca6831a047520c7099b273c554adfed898a7d0cc369bc906b1a4417093a0"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-translation-noise-01/trial-02/protocol.json",
+      "bytes": 996,
+      "sha256": "6a51fa9405a820400c621b08933b251dd54e22749fed1ffe80dbac7160f31ba7"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-translation-noise-01/trial-02/source-identity.txt",
+      "bytes": 65,
+      "sha256": "43327b717f7fd21524943af8cc9949f62d89b65b8a9b8be90b45c5962c322d21"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-translation-noise-01/warehouse-owner.exit",
+      "bytes": 4,
+      "sha256": "9d9b18720961e9b4689fd763b85e7b6f36160ccd3a8a1c9ddc5103bb0f66c396"
+    }
+  ]
+}
