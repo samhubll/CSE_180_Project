@@ -6,9 +6,9 @@ runs and use a new evidence path for each attempt.
 
 | Work | Current observed state |
 | --- | --- |
-| Build and scoped checks | Latest braking candidate build passed: 143 search tests; 3 detector checks, one existing skip; no failures. A focused goal-stability plugin is now being implemented and needs a fresh build. |
+| Build and scoped checks | Integrated position-phase policy passed166 search checks and3 detector checks, with no failures and one existing detector skip. A new motion-noise candidate will require a fresh build. |
 | Perception | Existing source-time depth/TF, robust ROI and confirmation implementation retained. New source-safety capture verified 110 empty sources during turning/stationarity; positive production corroboration is still required. |
-| Transit, scan, return integration | AMCL8 previously completed16/16; later trials failed11/16 and8/16. Lower Spin minimum speed reduced observed stopping rotation, but its trial still failed8/16 after transient position success followed by a map correction. A continuous pose/stopped dwell check is being implemented. Each failed first repetition halted the declared second trial. Whole-project acceptance remains incomplete. |
+| Transit, scan, return integration | The single-tight-stop comparison completed8/8 and home (0.0325m/0.0272rad), but the integrated two-stop trial failed8/16 after post-turn map-position changes. All recorders passed and all seven parameters restored. Translational motion-noise calibration is next. Earlier failures/cancellation remain recorded; two consecutive final-source16-view/home passes are still required. |
 | Full default search | **0 completed**; complete route/person scoring/home evidence pending. |
 | Combined unknown-person/second-home search | **0 completed**; declared five-person full run pending. |
 | Controlled fault scenarios | **3/7 groups observed passing across recorded source versions**: unreachable goal, service/SIGINT cancellation, and the repeated clock interruption with8-view/home recovery. Earlier clock-pause recovery failed and is retained. Final-source corroboration and other groups remain pending. |

@@ -61,7 +61,7 @@ NavigationGoalPolicy navigation_goal_policy(double position_tolerance_m)
   if (xy <= 0) {
     throw std::invalid_argument("Navigation XY tolerance underflowed");
   }
-  return {xy, kPositionOnlyNavigationYawToleranceRad, std::min(0.10, xy), xy, xy, false};
+  return {xy, kPositionOnlyNavigationYawToleranceRad, std::min(0.10, xy), xy, xy, false, false};
 }
 
 ViewEvidence::ViewEvidence(const ViewPolicy & policy)

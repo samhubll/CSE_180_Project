@@ -244,6 +244,8 @@ Controller::Controller(
       {"nav2_path_and_goal_heading_transition_matches_inner_xy", true},
       {"navigation_position_then_spin", true},
       {"nav2_position_phase_yaw_tolerance_rad", navigation_goal_policy(0.25).yaw_tolerance_rad},
+      {"nav2_position_phase_goal_angle_critic_enabled",
+        navigation_goal_policy(0.25).goal_angle_enabled},
       {"max_amcl_yaw_variance", covariance_yaw_}, {"settle_sim_sec", 0.5},
       {"dwell_sim_sec", 2.0}, {"required_distinct_images", 2},
       {"max_linear_speed_mps", 0.02}, {"max_angular_speed_rps", 0.03},
@@ -895,26 +897,27 @@ void Controller::navigate(const search_coverage::Waypoint & target, bool home)
       "general_goal_checker.yaw_goal_tolerance", "general_goal_checker.stateful",
       "progress_checker.required_movement_radius",
       "FollowPath.GoalAngleCritic.threshold_to_consider",
-      "FollowPath.PathAngleCritic.threshold_to_consider"};
+      "FollowPath.PathAngleCritic.threshold_to_consider", "FollowPath.GoalAngleCritic.enabled"};
     get_parameter_client_->async_send_request(get_request,
       [this, generation](rclcpp::Client<rcl_interfaces::srv::GetParameters>::SharedFuture future) {
         if (done_ || !configuring_ || generation != navigation_configuration_generation_) {return;}
         const auto response = future.get();
-        if (response->values.size() != 6 ||
+        if (response->values.size() != 7 ||
         response->values[0].type != rcl_interfaces::msg::ParameterType::PARAMETER_DOUBLE ||
         response->values[1].type != rcl_interfaces::msg::ParameterType::PARAMETER_DOUBLE ||
         response->values[2].type != rcl_interfaces::msg::ParameterType::PARAMETER_BOOL ||
         response->values[3].type != rcl_interfaces::msg::ParameterType::PARAMETER_DOUBLE ||
         response->values[4].type != rcl_interfaces::msg::ParameterType::PARAMETER_DOUBLE ||
-        response->values[5].type != rcl_interfaces::msg::ParameterType::PARAMETER_DOUBLE)
+        response->values[5].type != rcl_interfaces::msg::ParameterType::PARAMETER_DOUBLE ||
+        response->values[6].type != rcl_interfaces::msg::ParameterType::PARAMETER_BOOL)
         {
           fail("cannot_snapshot_nav2_goal_tolerances"); return;
         }
-        const std::array<std::string, 6> names = {"general_goal_checker.xy_goal_tolerance",
+        const std::array<std::string, 7> names = {"general_goal_checker.xy_goal_tolerance",
           "general_goal_checker.yaw_goal_tolerance", "general_goal_checker.stateful",
           "progress_checker.required_movement_radius",
           "FollowPath.GoalAngleCritic.threshold_to_consider",
-          "FollowPath.PathAngleCritic.threshold_to_consider"};
+          "FollowPath.PathAngleCritic.threshold_to_consider", "FollowPath.GoalAngleCritic.enabled"};
         for (std::size_t i = 0; i < response->values.size(); ++i) {
           rcl_interfaces::msg::Parameter parameter;
           parameter.name = names[i];
@@ -927,7 +930,8 @@ void Controller::navigate(const search_coverage::Waypoint & target, bool home)
           {"stateful", response->values[2].bool_value},
           {"progress_radius_m", response->values[3].double_value},
           {"goal_angle_activation_m", response->values[4].double_value},
-          {"path_angle_deactivation_m", response->values[5].double_value}});
+          {"path_angle_deactivation_m", response->values[5].double_value},
+          {"goal_angle_enabled", response->values[6].bool_value}, {"parameters_count", 7}});
         navigate(target_, returning_);
       });
     return;
@@ -963,18 +967,24 @@ void Controller::navigate(const search_coverage::Waypoint & target, bool home)
   request->parameters.push_back(rclcpp::Parameter(
     "FollowPath.PathAngleCritic.threshold_to_consider",
     policy.path_angle_deactivation_m).to_parameter_msg());
+  // This phase reaches position; final heading is aligned by MRTP Spin.
+  // Keep the paired radii and all critic weights unchanged, and restore the
+  // original enabled value (including an originally false value) on cleanup.
+  request->parameters.push_back(rclcpp::Parameter(
+    "FollowPath.GoalAngleCritic.enabled", policy.goal_angle_enabled).to_parameter_msg());
   event("nav2_goal_policy", {{"xy_tolerance_m", policy.xy_tolerance_m},
       {"yaw_tolerance_rad", policy.yaw_tolerance_rad}, {"stateful", policy.stateful},
       {"progress_radius_m", policy.progress_radius_m},
       {"goal_angle_activation_m", policy.goal_angle_activation_m},
       {"path_angle_deactivation_m", policy.path_angle_deactivation_m},
+      {"goal_angle_enabled", policy.goal_angle_enabled}, {"parameters_count", 7},
       {"target", pose_json(target)}});
   parameter_client_->async_send_request(request,
     [this, generation](rclcpp::Client<rcl_interfaces::srv::SetParameters>::SharedFuture future) {
       if (done_ || !configuring_ || generation != navigation_configuration_generation_) {return;}
       configuring_ = false;
       const auto response = future.get();
-      if (response->results.size() != 6 ||
+      if (response->results.size() != 7 ||
       !std::all_of(response->results.begin(), response->results.end(),
       [](const auto & r) {return r.successful;}))
       {
@@ -1463,10 +1473,13 @@ void Controller::cleanup_tick()
       parameter_client_->async_send_request(request,
         [this](rclcpp::Client<rcl_interfaces::srv::SetParameters>::SharedFuture future) {
           const auto response = future.get();
-          restore_acknowledged_ = response->results.size() == original_parameters_.size() &&
+          restore_acknowledged_ = original_parameters_.size() == 7 &&
+          response->results.size() == 7 &&
           std::all_of(response->results.begin(), response->results.end(),
           [](const auto & r) {return r.successful;});
-          event("nav2_parameters_restored", {{"success", restore_acknowledged_}});
+          event("nav2_parameters_restored", {{"success", restore_acknowledged_},
+            {"parameters_count", original_parameters_.size()},
+            {"goal_angle_enabled", original_parameters_.at(6).value.bool_value}});
         });
     }
   }

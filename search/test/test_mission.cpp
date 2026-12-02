@@ -200,6 +200,20 @@ TEST(MissionNavigation, InnerGoalsReserveRoomWithinOrdinaryTightAndPocketGates)
   EXPECT_NEAR(home.xy_tolerance_m, 0.10, 1e-12);
 }
 
+TEST(MissionNavigation, PositionOnlyNavigationDoesNotScoreFinalHeading)
+{
+  for (double outer_gate : {0.25, 0.05, 0.03}) {
+    const auto policy = sm::navigation_goal_policy(outer_gate);
+    EXPECT_FALSE(policy.goal_angle_enabled);
+    EXPECT_FALSE(policy.stateful);
+    EXPECT_DOUBLE_EQ(policy.yaw_tolerance_rad, sm::kPositionOnlyNavigationYawToleranceRad);
+    EXPECT_DOUBLE_EQ(policy.goal_angle_activation_m, policy.path_angle_deactivation_m);
+    EXPECT_DOUBLE_EQ(policy.goal_angle_activation_m, policy.xy_tolerance_m);
+    EXPECT_DOUBLE_EQ(policy.progress_radius_m, policy.xy_tolerance_m);
+    EXPECT_LT(policy.xy_tolerance_m, outer_gate);
+  }
+}
+
 TEST(MissionNavigation, ObservedLateXYDriftNoLongerStartsAtTheInnerGoalBoundary)
 {
   const auto policy = sm::navigation_goal_policy(0.05);

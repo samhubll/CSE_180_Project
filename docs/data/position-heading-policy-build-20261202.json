@@ -1,0 +1,277 @@
+{
+  "schema_version": 1,
+  "date_utc": "2026-12-02",
+  "scope": "Integrated seven-parameter position-navigation policy source/build evidence; runtime repetitions and restoration acceptance pending at packet creation",
+  "source_identity": "620408873ca9020b97c85ee42b8d2a6168a1b6288c2d6632717a81c0f7a7358c",
+  "run_directory": "/tmp/cse180-validation/20261202-position-heading-policy-01",
+  "build": {
+    "command": "CMAKE_BUILD_PARALLEL_LEVEL=2 bash scripts/project.sh build",
+    "exit": 0,
+    "driver_exit": 0,
+    "package_test_command": "AMENT_CPPCHECK_ALLOW_SLOW_VERSIONS=1 python3 -m colcon test --packages-select search detector --return-code-on-test-failure --event-handlers console_direct+",
+    "package_test_exit": 0,
+    "search_test_result_exit": 0,
+    "detector_test_result_exit": 0,
+    "search": {
+      "tests": 166,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0
+    },
+    "detector": {
+      "tests": 3,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 1,
+      "skip_status": "existing skip; not counted as a passed test"
+    }
+  },
+  "policy": {
+    "parameters": [
+      {
+        "name": "general_goal_checker.xy_goal_tolerance",
+        "required_snapshot_type": "DOUBLE",
+        "position_navigation_value": "min(0.10, 0.4 * outer_position_tolerance_m)"
+      },
+      {
+        "name": "general_goal_checker.yaw_goal_tolerance",
+        "required_snapshot_type": "DOUBLE",
+        "position_navigation_value": 3.2
+      },
+      {
+        "name": "general_goal_checker.stateful",
+        "required_snapshot_type": "BOOL",
+        "position_navigation_value": false
+      },
+      {
+        "name": "progress_checker.required_movement_radius",
+        "required_snapshot_type": "DOUBLE",
+        "position_navigation_value": "inner XY tolerance"
+      },
+      {
+        "name": "FollowPath.GoalAngleCritic.threshold_to_consider",
+        "required_snapshot_type": "DOUBLE",
+        "position_navigation_value": "inner XY tolerance"
+      },
+      {
+        "name": "FollowPath.PathAngleCritic.threshold_to_consider",
+        "required_snapshot_type": "DOUBLE",
+        "position_navigation_value": "inner XY tolerance"
+      },
+      {
+        "name": "FollowPath.GoalAngleCritic.enabled",
+        "required_snapshot_type": "BOOL",
+        "position_navigation_value": false
+      }
+    ],
+    "exact_snapshot_set_restore_count": 7,
+    "restore": "Original typed vector including originally true OR false GoalAngleCritic.enabled; seven successful SetParameters acknowledgements required",
+    "scope_detail": "Configured for GoToPose position navigation/corrections/home position; MRTP Spin handles final heading; original vector restored during mission cleanup",
+    "events": [
+      "nav2_parameters_snapshotted",
+      "nav2_goal_policy",
+      "nav2_parameters_restored"
+    ],
+    "goal_angle_enabled_and_count_in_all_three_events": true,
+    "source_review": "Exact seven-value/type snapshot guards, seven-success apply/restore guards and original-value restoration reviewed; not a live service-response test",
+    "unchanged": [
+      "Inner XY min(0.10,0.4*outer)",
+      "Paired GoalAngle/PathAngle radii and critic weights",
+      "Position GoToPose yaw tolerance3.2rad; separate MRTP Spin",
+      "Stopped thresholds0.01m/s,0.02rad/s",
+      "StableGoalChecker continuous1.0simsec criterion and bounded carryover",
+      "Outer waypoint/view/home gates",
+      "Existing action deadlines, progress time allowance and retries",
+      "Route and perception/source-image depth/TF-time matching"
+    ]
+  },
+  "preintegration_pure_checks": {
+    "directory": "/tmp/cse180-position-goal-angle-candidate-20261202",
+    "tests": 51,
+    "errors": 0,
+    "failures": 0,
+    "scope": "Pure mission implementation/policy tests, no ROS; candidate Controller translation unit was not compiled by this standalone test",
+    "historical_status": "TMP patch was unapplied in its own manifest; parent later applied exact four candidate files before this prescribed build",
+    "artifacts": [
+      {
+        "path": "/tmp/cse180-position-goal-angle-candidate-20261202/manifest.json",
+        "bytes": 5353,
+        "sha256": "048455d262128d9b3e7beaede4094933f5509cf8914965cf9861d6fed197777a"
+      },
+      {
+        "path": "/tmp/cse180-position-goal-angle-candidate-20261202/position-goal-angle.patch",
+        "bytes": 8204,
+        "sha256": "0f4580e31674b9556a3b0a3532c59672e081485e9f1da47e7b94c406137f302f"
+      },
+      {
+        "path": "/tmp/cse180-position-goal-angle-candidate-20261202/results.xml",
+        "bytes": 16433,
+        "sha256": "10994aba0530318dbdbe319d0c043b38141e7a05f84c1ae9f0eca2645c710090"
+      },
+      {
+        "path": "/tmp/cse180-position-goal-angle-candidate-20261202/tests.log",
+        "bytes": 9868,
+        "sha256": "adc2a1c092ebea648c5348e5e53da3a4821ff98d5ed7a2923296797d054f9081"
+      },
+      {
+        "path": "/tmp/cse180-position-goal-angle-candidate-20261202/format-check.log",
+        "bytes": 526,
+        "sha256": "f2f3d4b93b1b5b6df19f260c1390d958a5e1d475380655dd382141a673f36a16"
+      }
+    ]
+  },
+  "deployed_artifacts": [
+    {
+      "path": "/MRTP/CSE180/install/search/lib/search/search",
+      "snapshot": "/tmp/cse180-validation/20261202-position-heading-policy-01/deployed-binaries/0-search",
+      "bytes": 5613552,
+      "sha256": "2248580b02561bf575030127ee28c6d57b6fb35e1191e65749baf9912d87bf12"
+    },
+    {
+      "path": "/MRTP/CSE180/install/search/lib/search/navigator_worker",
+      "snapshot": "/tmp/cse180-validation/20261202-position-heading-policy-01/deployed-binaries/1-navigator_worker",
+      "bytes": 11814216,
+      "sha256": "bb3991e2ac6c752012aaeafc16fc88fbb2dc4aff7432bf173307f82b94108d04"
+    },
+    {
+      "path": "/MRTP/CSE180/install/search/lib/libstable_goal_checker.so",
+      "snapshot": "/tmp/cse180-validation/20261202-position-heading-policy-01/deployed-binaries/2-libstable_goal_checker.so",
+      "bytes": 65264,
+      "sha256": "43e5231299b183c3d667d86d54808f98e7e72eeb427420cec3d16c39a880a971"
+    },
+    {
+      "path": "/MRTP/CSE180/install/search/share/search/stable_goal_checker_plugin.xml",
+      "snapshot": "/tmp/cse180-validation/20261202-position-heading-policy-01/deployed-binaries/3-stable_goal_checker_plugin.xml",
+      "bytes": 267,
+      "sha256": "a47e06c6742a2a970406e624a06e0b92763041bde4e01ff65b4e724d64b6b10b"
+    },
+    {
+      "path": "/MRTP/CSE180/install/search/share/ament_index/resource_index/nav2_core__pluginlib__plugin/search",
+      "snapshot": "/tmp/cse180-validation/20261202-position-heading-policy-01/deployed-binaries/4-search",
+      "bytes": 44,
+      "sha256": "be9386578f5559edc8e6c9d8f1074b1d5a27dd38463ec68092a61e5ffcb4ca0b"
+    }
+  ],
+  "source_artifacts": [
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/search/include/search/mission.hpp",
+      "bytes": 8902,
+      "sha256": "30d33d213fec2c1d6d9e67d008fe1f43ae3868b6352ca564ff7238e6ee39ce60"
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/search/src/mission.cpp",
+      "bytes": 17224,
+      "sha256": "647e7571d3d9dfbe7cf9d936fb4d663836431d76ddf99ba9a52f3c9d3f0a18a7"
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/search/src/mission_controller.cpp",
+      "bytes": 78015,
+      "sha256": "da1d3b77e23410414f3502e4cef1d287cd583b592a5396d5858698f3fb11d730"
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/search/test/test_mission.cpp",
+      "bytes": 48260,
+      "sha256": "0759f8b54694260deb46a1c60f0c0ca347dce9195f34ec7c8ceb158aad1f1659"
+    }
+  ],
+  "raw_build_artifacts": [
+    {
+      "path": "/tmp/cse180-validation/20261202-position-heading-policy-01/source-identity.txt",
+      "bytes": 65,
+      "sha256": "178aea4162410abf24928bbc451f9a664b85e95f40d3a1f91bcaa321e24d0bcf"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-position-heading-policy-01/build-and-tests.sh",
+      "bytes": 1271,
+      "sha256": "1e1d6c070ce7b518474d389e56fd83b26ebb2950a0dd7e95be3a5bb0a450dc27"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-position-heading-policy-01/build.log",
+      "bytes": 159,
+      "sha256": "b9c7426f9026e78e465a7344230201c7d73fa6cc44abd4d7b24ccc7fe40d8d4e"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-position-heading-policy-01/build.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-position-heading-policy-01/build-driver.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-position-heading-policy-01/package-tests.log",
+      "bytes": 36057,
+      "sha256": "b189840e3fe9cde80778e87dde4dcf014e1697adc258cf0e54e7465202043545"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-position-heading-policy-01/package-tests.exit",
+      "bytes": 6,
+      "sha256": "a17138988e1387532b5cb0bd7a23f18a11d537123873e67154dada3c6359e53e"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-position-heading-policy-01/search-tests.log",
+      "bytes": 52,
+      "sha256": "1400bc3c567b62d1285c1d6cc3acd692115f4499b1bbb8bd679176da13286ff2"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-position-heading-policy-01/detector-tests.log",
+      "bytes": 50,
+      "sha256": "4ccd88de7b5eefbc8d7250d6f3e74c0956d34f9678406007c8025ea01835cbc3"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-position-heading-policy-01/protocol.json",
+      "bytes": 859,
+      "sha256": "612e2d5b96a7a38620204dd7f8b50204923c5428ab2061691b2ac2a25aeebb32"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-position-heading-policy-01/deployed-binaries.json",
+      "bytes": 1705,
+      "sha256": "b372383dce107fdef108c0c5f4f7620bc5df04fce42b85f0abf436958c147e58"
+    }
+  ],
+  "external_comparison": {
+    "source_identity": "b87712607f9690e899caf841473e235290dee5682f6d7ace67d0311f5a1abcdd",
+    "scope": "Earlier external one-field runtime comparison; six-parameter production snapshot scope, not new seventh-bool restoration validation",
+    "views_completed": 8,
+    "views_required": 8,
+    "home_verified": true,
+    "wall_duration_sec": 177.401337118,
+    "home_xy_error_m": 0.03252129471033777,
+    "home_yaw_error_rad": 0.027162577696940637,
+    "first_navigation_timed_out": true,
+    "external_enabled_restored_to_true": true,
+    "causal_or_independent_repeat_claimed": false,
+    "references": [
+      {
+        "path": "/MRTP/CSE180/src/CSE_180_Project/docs/goal-angle-comparison.md",
+        "bytes": 6431,
+        "sha256": "d6cbb83eadd6989d5c2ef6abcc4c9ed5d9154cb235788492bda6677ba665183b"
+      },
+      {
+        "path": "/MRTP/CSE180/src/CSE_180_Project/docs/data/goal-angle-comparison-20261202.json",
+        "bytes": 72641,
+        "sha256": "218192fe6a4629ae2439dd3a6b260aaf3bb7a302469a3bc5c98e254a55204000"
+      }
+    ]
+  },
+  "acceptance_at_packet_creation": {
+    "two_required_16_view_home_runs": "PENDING",
+    "seven_parameter_actual_apply_restore_verification": "PENDING",
+    "originally_false_restoration_live_witness": "UNRUN; source preserves exact snapshot bool",
+    "full_mission": "PENDING; no claim from this build packet",
+    "person_accuracy_or_coverage": "NOT CLAIMED"
+  },
+  "recording_policy": "Only stable build artifacts and immutable deployed snapshots hashed; no running trial/world/detector log hashed; no active SQLite access",
+  "protocol": {
+    "scope": "prospective integrated position-phase heading-cost policy",
+    "change": "snapshot seventh GoalAngleCritic.enabled, disable only during positionNavigate, restore original withotherparameters",
+    "unchanged": "StableGoalChecker1simsec/stopped.01m/s,.02rad/s,innerXY.02 at.05tightpoint,actualouter.05/10deg,home.25/.1rad,twoattempts,240/45/20wall bounds,source-timeperception",
+    "repetitions": 2,
+    "world": "fresh ordinary course launch then consecutive same-world two-stop16view/home repetitions; actuallocalizedhome eachrun; no truthseed",
+    "recorders": "nativev2/camerav4/source-safetyv2; finalized SQLiteonly",
+    "pass_requires": "both16requiredqualifiedviews,actualhome/stopped/allparameterrestore andrecorderintegrity; no fullroute/personcoverageclaim",
+    "failure_policy": "retainoutcomes; stoprepetitionsafterfirstfailedrequiredtrial"
+  }
+}

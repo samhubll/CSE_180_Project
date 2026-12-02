@@ -75,6 +75,7 @@ struct NavigationGoalPolicy
   double goal_angle_activation_m;
   double path_angle_deactivation_m;
   bool stateful;
+  bool goal_angle_enabled;
 };
 
 inline constexpr double kPositionOnlyNavigationYawToleranceRad = 3.2;
@@ -85,6 +86,8 @@ inline constexpr double kPositionOnlyNavigationYawToleranceRad = 3.2;
 // Reserve inner XY room, keep centimeter progress meaningful, and recheck XY
 // without extending the progress deadline. Goal/path angle critics share that
 // same inner transition radius so approach guidance has no distance gap.
+// Final-heading scoring is disabled during position navigation; MRTP Spin owns
+// final alignment. The original enabled value is restored with the other fields.
 NavigationGoalPolicy navigation_goal_policy(double position_tolerance_m);
 
 // The caller supplies map<-base and odometry AT the source timestamp for
