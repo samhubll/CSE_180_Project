@@ -77,15 +77,15 @@ struct NavigationGoalPolicy
   bool stateful;
 };
 
-// Inner Nav2 tolerances reserve space inside the unchanged mission pose gate.
-// Recheck XY while aligning yaw; centimeter corrections must also count as
-// progress without extending the controller's existing progress deadline.
-// For a differential-drive base, defer final-yaw scoring until position is
-// inside the same inner goal; early yaw scoring can oppose lateral correction.
-// Keep heading-to-position guidance until that same radius, so there is no
-// unsteered region between approach orientation and final orientation.
-NavigationGoalPolicy navigation_goal_policy(
-  double position_tolerance_m, double yaw_tolerance_rad);
+inline constexpr double kPositionOnlyNavigationYawToleranceRad = 3.2;
+
+// GoToPose handles position only; the controller then uses MRTP Spin to align
+// the unchanged view/home heading gates. Nav2's 3.2 rad allowance exceeds pi
+// and permits every normalized heading; it is not view or home acceptance.
+// Reserve inner XY room, keep centimeter progress meaningful, and recheck XY
+// without extending the progress deadline. Goal/path angle critics share that
+// same inner transition radius so approach guidance has no distance gap.
+NavigationGoalPolicy navigation_goal_policy(double position_tolerance_m);
 
 // The caller supplies map<-base and odometry AT the source timestamp for
 // observe(). No transform lookup or arrival-pose substitution occurs here.

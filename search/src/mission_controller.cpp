@@ -242,7 +242,8 @@ Controller::Controller(
       {"nav2_xy_tolerance_cap_m", 0.10},
       {"nav2_progress_radius_matches_inner_xy", true},
       {"nav2_path_and_goal_heading_transition_matches_inner_xy", true},
-      {"home_nav2_yaw_tolerance_rad", std::min(0.10, return_yaw_ * 0.5)},
+      {"navigation_position_then_spin", true},
+      {"nav2_position_phase_yaw_tolerance_rad", navigation_goal_policy(0.25).yaw_tolerance_rad},
       {"max_amcl_yaw_variance", covariance_yaw_}, {"settle_sim_sec", 0.5},
       {"dwell_sim_sec", 2.0}, {"required_distinct_images", 2},
       {"max_linear_speed_mps", 0.02}, {"max_angular_speed_rps", 0.03},
@@ -931,16 +932,16 @@ void Controller::navigate(const search_coverage::Waypoint & target, bool home)
       });
     return;
   }
-  const auto policy = navigation_goal_policy(target.position_tolerance_m,
-    returning_ ? std::min(0.10, return_yaw_ * 0.5) : 0.10);
+  const auto policy = navigation_goal_policy(target.position_tolerance_m);
   auto request = std::make_shared<rcl_interfaces::srv::SetParameters::Request>();
   request->parameters.push_back(rclcpp::Parameter(
     "general_goal_checker.xy_goal_tolerance", policy.xy_tolerance_m).
     to_parameter_msg());
   request->parameters.push_back(rclcpp::Parameter(
     "general_goal_checker.yaw_goal_tolerance", policy.yaw_tolerance_rad).to_parameter_msg());
-  // Stateful SimpleGoalChecker latches xy before its final turn. Keep checking
-  // both coordinates at completion and leave margin for stationary AMCL updates.
+  // This action reaches position. A separate MRTP Spin aligns the required
+  // heading, with strict mission XY/yaw checks after both actions. Keep this
+  // position goal unlatched and leave room for stationary AMCL updates.
   request->parameters.push_back(rclcpp::Parameter(
     "general_goal_checker.stateful", policy.stateful).to_parameter_msg());
   // The course's 0.5 m progress radius cannot recognize centimetre corrections.
@@ -1257,8 +1258,26 @@ void Controller::tick()
   if (state_ == "arrival_verification") {
     const double xy = std::hypot(current.x - target_.x, current.y - target_.y);
     const double yaw = angle_error(current.yaw, target_.yaw);
+    const double yaw_limit = returning_ ? return_yaw_ :
+      search_coverage::kMaximumHeadingErrorRad;
+    if (action_mode_ == "navigate" && xy <= target_.position_tolerance_m && yaw > yaw_limit) {
+      // Navigation's position-only goal is not a completed view/home return.
+      // Stop first, then use the collision-checked MRTP Spin for final heading.
+      // This is the expected second phase, so it consumes no retry by itself.
+      stop_publisher_->publish(geometry_msgs::msg::Twist());
+      if (!stopped()) {
+        if (elapsed(state_wall_) > 5.0) {fail("robot_not_stopped_after_position_action");}
+        return;
+      }
+      event("position_arrived_begin_heading_alignment", {{"xy_error_m", xy},
+          {"yaw_error_rad", yaw}, {"required_yaw_tolerance_rad", yaw_limit},
+          {"target", pose_json(target_)}, {"returning_home", returning_}});
+      state("turning");
+      launch_worker("spin", search_coverage::wrap_angle(target_.yaw - current.yaw));
+      return;
+    }
     if (xy > target_.position_tolerance_m ||
-      yaw > (returning_ ? return_yaw_ : search_coverage::kMaximumHeadingErrorRad))
+      yaw > yaw_limit)
     {
       if (elapsed(state_wall_) < 1.0) {return;}
       event("arrival_gate_failed", {{"xy_error_m", xy}, {"yaw_error_rad", yaw},

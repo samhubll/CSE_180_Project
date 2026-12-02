@@ -177,6 +177,14 @@ watchdogs and independent Nav2 cancellation/process cleanup, with at most two
 attempts. It distinguishes rejected, aborted, cancelled and timed-out actions.
 Computed paths do not count as executed arrivals.
 
+Travel uses a position-only Nav2 goal, followed when needed by a separate
+MRTP `Spin` to the required heading. The position action uses the existing
+inner xy margin and a 3.2 rad yaw allowance. Actual view/home acceptance still
+requires the declared xy/yaw gates, stopped motion and fresh source-time
+evidence. Normal heading alignment has its own bounded action; failures and
+pose corrections retain the shared retry budget. This sequence needs fresh
+live validation after the retained coupled-goal failure.
+
 A view requires the waypoint's actual xy gate (0.25 m ordinary, 0.05 m for
 tight goals and 0.03 m at the bounded pocket viewpoint), yaw error at most
 10°, linear speed at most 0.02 m/s and

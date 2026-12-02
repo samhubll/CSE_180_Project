@@ -1,0 +1,106 @@
+{
+  "kind": "position_then_MRTPSpin_candidate_build",
+  "source_identity": "8d245bfe7bf56b760884ab49a72c17297bce6e738d6b03ce3166b297367ac94c",
+  "build_command": "CMAKE_BUILD_PARALLEL_LEVEL=2 bash scripts/project.sh build",
+  "build_exit": 0,
+  "check_exits": [
+    0,
+    0,
+    0
+  ],
+  "search_summary": "Summary: 142 tests, 0 errors, 0 failures, 0 skipped",
+  "detector_summary": "Summary: 3 tests, 0 errors, 0 failures, 1 skipped",
+  "live_trial_status": "new two-stop trial starting separately; live intervention success unverified",
+  "artifacts": [
+    {
+      "path": "/tmp/cse180-validation/20261202-position-spin-01/build-and-tests.sh",
+      "sha256": "88f2e427115eac618e296ecbe20bf6bc96ea0af9f6b1ba68b1d2659f998a6104",
+      "bytes": 1261
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-position-spin-01/build-driver.exit",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "bytes": 2
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-position-spin-01/build.exit",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "bytes": 2
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-position-spin-01/build.log",
+      "sha256": "3bbaf721637a9a53e06c1aa83d578aff4e86ad0bcbbcb6b9b534e0340a5ff97e",
+      "bytes": 270
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-position-spin-01/detector-pytest.xml",
+      "sha256": "3a498e65fbfdf196bb139801fb9c6191dd28d58fb1ad9de57d852cd05f308d77",
+      "bytes": 733
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-position-spin-01/detector-tests.log",
+      "sha256": "4ccd88de7b5eefbc8d7250d6f3e74c0956d34f9678406007c8025ea01835cbc3",
+      "bytes": 50
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-position-spin-01/package-tests.exit",
+      "sha256": "a17138988e1387532b5cb0bd7a23f18a11d537123873e67154dada3c6359e53e",
+      "bytes": 6
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-position-spin-01/package-tests.log",
+      "sha256": "4a8ee88d0d555167f31c4ba45b0c161dcd1dd4443b9296b07b25317562891bec",
+      "bytes": 31731
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-position-spin-01/search-test-results/search/cppcheck.xunit.xml",
+      "sha256": "c74777446a8dc7b28cc77032405ef07668aef214400a9bd1821bcf62806d8fa0",
+      "bytes": 2895
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-position-spin-01/search-test-results/search/lint_cmake.xunit.xml",
+      "sha256": "6a9b914e1fa701a6c94a2f721b6fb06b60ff2bd907538a22cd3592cf6c48cfb8",
+      "bytes": 280
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-position-spin-01/search-test-results/search/test_coverage_plan.gtest.xml",
+      "sha256": "4d5be5a0494507f93986467fa0627e595f0ad6a31e03577c99a4283645233e0b",
+      "bytes": 3824
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-position-spin-01/search-test-results/search/test_localization_quality.gtest.xml",
+      "sha256": "7d43c375260d303790edad6f87e18d4041efffe7256ac7e544f3ab40d4f6551d",
+      "bytes": 3459
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-position-spin-01/search-test-results/search/test_mission.gtest.xml",
+      "sha256": "5e7d62103619104755b3b0df9f98dc6979e8b64831d3d9fdd290bbec3ff7ad05",
+      "bytes": 15101
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-position-spin-01/search-test-results/search/test_perception.gtest.xml",
+      "sha256": "ee74aaf6f9f16fb606d2b6193358e7e93a90332211c0295d34f8bd54256fb977",
+      "bytes": 5867
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-position-spin-01/search-test-results/search/uncrustify.xunit.xml",
+      "sha256": "c7db3a8a10fed93dc80646c6548eb17a1e0c33dabe923f20993be48a1b456a54",
+      "bytes": 2930
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-position-spin-01/search-test-results/search/xmllint.xunit.xml",
+      "sha256": "7fc1a15e03e7c50904a61e682a356ba769f38ad67860c9be99dc52166348dd6c",
+      "bytes": 268
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-position-spin-01/search-tests.log",
+      "sha256": "79a7fade85653138d093a04fff3a36432f34b7b08d20e864c9b480a240af5d92",
+      "bytes": 52
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-position-spin-01/source-identity.txt",
+      "sha256": "ed6fc7c424746d29c3ada74e420d2ff84363ac0c681f46a83a0e10caf5c1ef87",
+      "bytes": 65
+    }
+  ]
+}

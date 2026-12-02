@@ -179,24 +179,30 @@ TEST(MissionLocalization, InvalidTransformBaseAndOverflowReturnUnboundedCorrecti
 
 TEST(MissionNavigation, InnerGoalsReserveRoomWithinOrdinaryTightAndPocketGates)
 {
+  EXPECT_DOUBLE_EQ(sm::kPositionOnlyNavigationYawToleranceRad, 3.2);
+  const double pi = 3.14159265358979323846;
+  EXPECT_GT(sm::kPositionOnlyNavigationYawToleranceRad, pi);
   for (const auto & sample : {std::array<double, 2>{0.25, 0.10}, {0.05, 0.020},
       {0.03, 0.012}})
   {
-    const auto policy = sm::navigation_goal_policy(sample[0], 0.10);
+    const auto policy = sm::navigation_goal_policy(sample[0]);
     EXPECT_NEAR(policy.xy_tolerance_m, sample[1], 1e-12);
     EXPECT_NEAR(policy.progress_radius_m, sample[1], 1e-12);
     EXPECT_LT(policy.xy_tolerance_m, sample[0]);
-    EXPECT_DOUBLE_EQ(policy.yaw_tolerance_rad, 0.10);
+    EXPECT_DOUBLE_EQ(policy.yaw_tolerance_rad, sm::kPositionOnlyNavigationYawToleranceRad);
     EXPECT_FALSE(policy.stateful);
+    for (const double heading : {-4 * pi, -pi, -2.384342, 0.0, 2.384342, pi, 4 * pi}) {
+      EXPECT_LT(sm::angle_error(heading, 0), policy.yaw_tolerance_rad);
+    }
   }
-  const auto home = sm::navigation_goal_policy(0.25, 0.05);
-  EXPECT_DOUBLE_EQ(home.yaw_tolerance_rad, 0.05);
+  const auto home = sm::navigation_goal_policy(0.25);
+  EXPECT_DOUBLE_EQ(home.yaw_tolerance_rad, sm::kPositionOnlyNavigationYawToleranceRad);
   EXPECT_NEAR(home.xy_tolerance_m, 0.10, 1e-12);
 }
 
 TEST(MissionNavigation, ObservedLateXYDriftNoLongerStartsAtTheInnerGoalBoundary)
 {
-  const auto policy = sm::navigation_goal_policy(0.05, 0.10);
+  const auto policy = sm::navigation_goal_policy(0.05);
   // Smoke10's successful corrective arrival later crossed the mission gate.
   // This replays its radial increase, not a bound on future localization error.
   const double arrival_error = 0.03431188918699901;
@@ -212,9 +218,9 @@ TEST(MissionNavigation, ObservedLateXYDriftNoLongerStartsAtTheInnerGoalBoundary)
   EXPECT_LT(correction_distance, 0.5);
 }
 
-TEST(MissionNavigation, FinalYawDoesNotOpposeObservedLateralCorrection)
+TEST(MissionNavigation, HistoricalCriticDomainsRemainInsidePositionOnlyInnerGoal)
 {
-  const auto tight = sm::navigation_goal_policy(0.05, 0.10);
+  const auto tight = sm::navigation_goal_policy(0.05);
   // Fresh laser-profile trial02's post-spin correction was 0.21625 m from
   // target with only 0.08049 rad yaw error, then Navigate aborted. This checks
   // the critic's activation condition, not a simulated MPPI convergence proof.
@@ -222,35 +228,34 @@ TEST(MissionNavigation, FinalYawDoesNotOpposeObservedLateralCorrection)
   EXPECT_LT(observed_distance, 0.5);  // Course final-yaw scoring was active.
   EXPECT_GT(observed_distance, tight.goal_angle_activation_m);
   EXPECT_LT(0.010, tight.goal_angle_activation_m);
-  // A tight view must not leave an activation radius too small for home:
-  // inside home's XY goal, final-yaw scoring must become available again.
-  const auto home = sm::navigation_goal_policy(0.25, 0.05);
+  // The same inner distance rule applies to home. Heading acceptance now
+  // belongs to the separate alignment step, not this position-only action.
+  const auto home = sm::navigation_goal_policy(0.25);
   EXPECT_DOUBLE_EQ(home.goal_angle_activation_m, home.xy_tolerance_m);
   EXPECT_GT(home.goal_angle_activation_m, tight.goal_angle_activation_m);
   EXPECT_LT(0.08, home.goal_angle_activation_m);
 }
 
-TEST(MissionNavigation, RejectsInvalidInputsAndPreservesTheRequestedYawTolerance)
+TEST(MissionNavigation, RejectsInvalidPositionInputsAndKeepsFixedNavigationYawAllowance)
 {
   const double nan = std::numeric_limits<double>::quiet_NaN();
   const double inf = std::numeric_limits<double>::infinity();
   for (double value : {0.0, -0.01, nan, inf, -inf}) {
-    EXPECT_THROW(sm::navigation_goal_policy(value, 0.10), std::invalid_argument);
-    EXPECT_THROW(sm::navigation_goal_policy(0.05, value), std::invalid_argument);
+    EXPECT_THROW(sm::navigation_goal_policy(value), std::invalid_argument);
   }
   EXPECT_THROW(sm::navigation_goal_policy(
-      std::numeric_limits<double>::denorm_min(), 0.10), std::invalid_argument);
-  const auto small = sm::navigation_goal_policy(0.01, 0.001);
+      std::numeric_limits<double>::denorm_min()), std::invalid_argument);
+  const auto small = sm::navigation_goal_policy(0.01);
   EXPECT_GT(small.xy_tolerance_m, 0);
-  EXPECT_DOUBLE_EQ(small.yaw_tolerance_rad, 0.001);
-  const auto capped = sm::navigation_goal_policy(std::numeric_limits<double>::max(), 0.10);
+  EXPECT_DOUBLE_EQ(small.yaw_tolerance_rad, sm::kPositionOnlyNavigationYawToleranceRad);
+  const auto capped = sm::navigation_goal_policy(std::numeric_limits<double>::max());
   EXPECT_DOUBLE_EQ(capped.xy_tolerance_m, 0.10);
   EXPECT_DOUBLE_EQ(capped.progress_radius_m, 0.10);
 }
 
 TEST(MissionNavigation, PositionHeadingRemainsAvailableAtTheObservedHover)
 {
-  const auto policy = sm::navigation_goal_policy(0.05, 0.10);
+  const auto policy = sm::navigation_goal_policy(0.05);
   // Motion01's diagnostic TF samples: position was outside both possible
   // 2/3 cm inner goals, with the target almost perpendicular to the base.
   const double distance = std::hypot(3.875 - 3.947, -15.655 + 15.528);
@@ -263,7 +268,7 @@ TEST(MissionNavigation, PositionHeadingRemainsAvailableAtTheObservedHover)
   EXPECT_GT(distance, policy.path_angle_deactivation_m);
   EXPECT_GT(distance, policy.goal_angle_activation_m);
   for (const double outer_gate : {0.25, 0.05, 0.03}) {
-    const auto item = sm::navigation_goal_policy(outer_gate, 0.10);
+    const auto item = sm::navigation_goal_policy(outer_gate);
     EXPECT_DOUBLE_EQ(item.path_angle_deactivation_m, item.goal_angle_activation_m);
     EXPECT_DOUBLE_EQ(item.path_angle_deactivation_m, item.xy_tolerance_m);
   }
@@ -654,6 +659,43 @@ TEST(MissionView, EmptyProcessedImagesCountAfterSettlingAndDwell)
   EXPECT_TRUE(view.complete(3500000000LL));
 }
 
+TEST(MissionView, PositionOnlyArrivalAtWrongHeadingNeedsAlignmentBeforeCredit)
+{
+  const auto navigation = sm::navigation_goal_policy(0.05);
+  const sm::ViewPolicy view_policy;
+  EXPECT_NEAR(view_policy.heading_tolerance_rad, 3.14159265358979323846 / 18, 1e-15);
+  // Historical first inner-XY arrival had these error magnitudes. Reuse them
+  // at arbitrary test coordinates; this is not a navigation/spin replay.
+  constexpr double xy_error = 0.015935, wrong_yaw = 2.384342;
+  EXPECT_LT(xy_error, navigation.xy_tolerance_m);
+  EXPECT_LT(sm::angle_error(wrong_yaw, 0), navigation.yaw_tolerance_rad);
+  EXPECT_GT(sm::angle_error(wrong_yaw, 0), view_policy.heading_tolerance_rad);
+  const auto at_position = [](int64_t stamp, double yaw) {
+      auto sample = pose(stamp, yaw);
+      sample.x += xy_error;
+      return sample;
+    };
+
+  sm::ViewEvidence view;
+  view.begin({2, 3, 0, 0.05}, second);
+  EXPECT_FALSE(view.update(second, at_position(second, wrong_yaw)));
+  EXPECT_EQ(view.last_reason(), "heading_gate");
+  EXPECT_FALSE(view.observe(second, at_position(second, wrong_yaw), second));
+  EXPECT_EQ(view.images(), 0U);
+  EXPECT_FALSE(view.complete(2 * second));
+
+  // Only after alignment may the unchanged settling, image and dwell gates
+  // accumulate credit. No prior position-action success supplies that credit.
+  for (int64_t stamp = 2 * second; stamp <= 4500000000LL; stamp += 100000000LL) {
+    ASSERT_TRUE(view.update(stamp, at_position(stamp, 0)));
+    if (stamp == 2600000000LL || stamp == 3100000000LL) {
+      EXPECT_TRUE(view.observe(stamp, at_position(stamp, 0), stamp));
+    }
+  }
+  EXPECT_EQ(view.images(), 2U);
+  EXPECT_TRUE(view.complete(4500000000LL));
+}
+
 TEST(MissionView, DuplicateOldAndTransitImagesNeverEarnCredit)
 {
   sm::ViewEvidence view;
@@ -959,6 +1001,26 @@ TEST(MissionCompletion, FailedHomeActionCannotPassEvenAtPerfectHomeCoordinates)
   std::string reason;
   EXPECT_FALSE(sm::can_complete(evidence, &reason));
   EXPECT_EQ(reason, "home_action_not_succeeded");
+}
+
+TEST(MissionCompletion, PositionOnlyHomeArrivalDoesNotRelaxFinalYawAcceptance)
+{
+  auto evidence = successful_return();
+  const auto navigation = sm::navigation_goal_policy(evidence.home_xy_tolerance_m);
+  evidence.home_xy_error_m = navigation.xy_tolerance_m / 2;
+  evidence.home_yaw_error_rad = 2.384342;
+  EXPECT_LT(evidence.home_xy_error_m, navigation.xy_tolerance_m);
+  EXPECT_LT(evidence.home_yaw_error_rad, navigation.yaw_tolerance_rad);
+  EXPECT_DOUBLE_EQ(evidence.home_yaw_tolerance_rad, 0.10);
+  std::string reason;
+  EXPECT_FALSE(sm::can_complete(evidence, &reason));
+  EXPECT_EQ(reason, "home_yaw_gate");
+  evidence.home_yaw_error_rad = 0.100001;
+  EXPECT_FALSE(sm::can_complete(evidence, &reason));
+  EXPECT_EQ(reason, "home_yaw_gate");
+  evidence.home_yaw_error_rad = 0.10;
+  EXPECT_TRUE(sm::can_complete(evidence, &reason));
+  EXPECT_TRUE(reason.empty());
 }
 
 TEST(MissionCompletion, RequiresRecordedHomeAndCompatibleLocalizationEpoch)
