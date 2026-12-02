@@ -1,0 +1,85 @@
+{
+  "scope": "Actual durable ignored archive verification only; failed/partial qualification evidence stays failed/partial",
+  "archive": "/MRTP/CSE180/src/CSE_180_Project/setup-logs/resumed-20261202/cse180-closed-55-r20-qualifications-and-tools-20261202.tgz",
+  "archive_bytes": 151537642,
+  "archive_sha256": "093e59ca4e41e651fb79b5e23389193114c015c429536793061e4526b99c8350",
+  "archive_regular_members_verified": 1830,
+  "payload_files_verified": 1824,
+  "payload_bytes_verified": 640194640,
+  "archive_metadata_files": 6,
+  "gzip_integrity_verified": true,
+  "member_set_exact": true,
+  "all_decompressed_member_sizes_and_SHA256_verified": true,
+  "all_original_payloads_unchanged_after_archive": true,
+  "closure_before_and_after_pass": true,
+  "saved_exact_tokens_verified_before": 13,
+  "bare_PID_absences_verified_before": 11,
+  "selected_writable_FDs_before_and_after": 0,
+  "SQLite_or_live_ROS_Gazebo_opened": false,
+  "active_world_detector_or_Spin_v4_v5_included": false,
+  "final_project_or_mission_qualification_PASS_claimed": false,
+  "selection": {
+    "path": "/tmp/cse180-closed-55-r20-archive-20261202/selection.json",
+    "bytes": 28130,
+    "sha256": "98e6e9bde457ead0965a191770b37befb72b9210f962b5acaf094e2f55f59be8"
+  },
+  "payload_manifest": {
+    "path": "/tmp/cse180-closed-55-r20-archive-20261202/payload-manifest.json",
+    "bytes": 771869,
+    "sha256": "56f08553d897d4f189baa887178810fee7de134d06287183aa6f79b7e0e1779c"
+  },
+  "closure_before": {
+    "path": "/tmp/cse180-closed-55-r20-archive-20261202/closure-before.json",
+    "bytes": 6000,
+    "sha256": "d03b7d73fb907e16c8a7bd84dc3f582f6d30e625b9ee7f627e8394db4e1327aa"
+  },
+  "closure_after": {
+    "path": "/tmp/cse180-closed-55-r20-archive-20261202/closure-after.json",
+    "bytes": 6000,
+    "sha256": "c6a86ce0a895bbc55d9897ad1e87409a4b26e97ab61a09d933424b442f8322ac"
+  },
+  "recorded_utc": "2026-12-02T21:29:43.524368+00:00",
+  "archive_repository_relative_path": "setup-logs/resumed-20261202/cse180-closed-55-r20-qualifications-and-tools-20261202.tgz",
+  "current_source_identity_after_archive": "6bafff53f278b0b4c5132988ef2f34fc0e0870881da8cfef2bd13b923804ea76",
+  "source_identity_changed_by_archiving": false,
+  "preserved_raw_outcomes": [
+    {
+      "root": "/tmp/cse180-validation/20261202-navigation-retry-mission-01/trial-01",
+      "source_identity": "55edf2177e9f10bccf0ea700bde423ba3507473a791e6a9cb1cea7f0bbac8501",
+      "status": "completed",
+      "reason": "all_required_views_and_home_verified",
+      "views_completed": 16,
+      "views_required": 16,
+      "actual_exit_files": {
+        "source-safety-v2.exit": "0",
+        "driver.exit": "0",
+        "recorder.exit": "0",
+        "mission.exit": "0",
+        "native-poses.exit": "0",
+        "camera.exit": "1"
+      },
+      "source_history_exit_present": true,
+      "qualification_PASS_claimed": false
+    },
+    {
+      "root": "/tmp/cse180-validation/20261202-amcl-r20-mission-01/trial-01",
+      "source_identity": "6bafff53f278b0b4c5132988ef2f34fc0e0870881da8cfef2bd13b923804ea76",
+      "status": "failed",
+      "reason": "localization_recovery_wall_timeout",
+      "views_completed": 0,
+      "views_required": 16,
+      "actual_exit_files": {
+        "driver.exit": "125",
+        "recorder.exit": "0",
+        "mission.exit": "1",
+        "native-poses.exit": "0",
+        "camera.exit": "0"
+      },
+      "source_history_exit_present": false,
+      "qualification_PASS_claimed": false
+    }
+  ],
+  "public_support_brief_finalized_after_inventory": "docs/amcl-range20-particle-support-20261202.md and its data JSON remain repository files; their underlying sealed objective/cloud/source tools ARE archived",
+  "stationary_V5_raw66PPM_capture_included": false,
+  "archiving_was_not_a_new_robot_test": true
+}
