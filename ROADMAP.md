@@ -161,8 +161,12 @@ Target: December 2 to 7. Dependency: milestone 4.
 - [ ] Test repeated views, two people closer than 0.6 m, stale/missing input,
   unavailable TF and an unreachable waypoint.
 - [ ] Check that repeated boxes from one image do not inflate observation counts.
-- [ ] Observe at least one failure and explain its actual cause. For example,
-  test whether the merge rule combines close people; report that only if observed.
+- [x] Observe at least one failure and explain its supported cause/limits.
+  The range20 short mission failed0/16 at bounded localization recovery;
+  later actual particles omitted a better sensor-fitting pose region.
+  [Closed evidence](docs/amcl-range20-particle-support-20261202.md) separates
+  the observed support limitation from unproven causes of its earlier loss.
+  Close-person merging still requires its own observed diagnostic.
 - [ ] Fix concrete failures and repeat the relevant end-to-end cases.
 
 Acceptance: keep reproducible scenario descriptions and measured results.

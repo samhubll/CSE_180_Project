@@ -1,0 +1,200 @@
+{
+  "scope": "Isolated build/pure checks only; portable shell never executed againstROS/Gazebo; no production change or live diagnostic success",
+  "observed_at_utc": "2026-12-02T23:08:20.109325+00:00",
+  "source_identity_before_and_after": "6bafff53f278b0b4c5132988ef2f34fc0e0870881da8cfef2bd13b923804ea76",
+  "production_identity_patterns": "search/**/* detector/**/* scripts/**/* requirements-detector.txt; docs excluded",
+  "build_directory": "/tmp/cse180-tracked-spin-diagnostic-20261202",
+  "configure_options": {
+    "CMAKE_BUILD_TYPE": "Release",
+    "SPIN_DIAGNOSTIC_LOW_MEMORY": true
+  },
+  "all_four_ROS_executable_build_exits": 0,
+  "ctest": {
+    "tests": 4,
+    "failures": 0,
+    "ROS_initialized": false,
+    "future_odom_checks": 11,
+    "backup_parameter_checks": 16,
+    "cancel_label_checks": 10,
+    "camera_policy_result": {
+      "ROS_initialized": false,
+      "checks": 279,
+      "live_capture_tested": false,
+      "passed": true
+    }
+  },
+  "offline_wrapper_checks": {
+    "checks": [
+      {
+        "scope": "EmbeddedRubySyntax",
+        "name": "OWNER",
+        "exit": 0
+      },
+      {
+        "scope": "EmbeddedRubySyntax",
+        "name": "PROTOCOL",
+        "exit": 0
+      },
+      {
+        "scope": "EmbeddedRubySyntax",
+        "name": "PARAMETERS",
+        "exit": 0
+      },
+      {
+        "scope": "EmbeddedRubySyntax",
+        "name": "ARM",
+        "exit": 0
+      },
+      {
+        "scope": "EmbeddedRubySyntax",
+        "name": "READY",
+        "exit": 0
+      },
+      {
+        "scope": "ActualClosedReadbackCheck",
+        "name": "before",
+        "exit": 0
+      },
+      {
+        "scope": "ActualClosedReadbackCheck",
+        "name": "active",
+        "exit": 0
+      },
+      {
+        "scope": "ActualClosedReadbackCheck",
+        "name": "restored",
+        "exit": 0
+      },
+      {
+        "scope": "NoROSArgumentRefusal",
+        "arguments": [],
+        "exit": 2
+      },
+      {
+        "scope": "NoROSArgumentRefusal",
+        "arguments": [
+          "--bad-flag"
+        ],
+        "exit": 2
+      },
+      {
+        "scope": "NoROSArgumentRefusal",
+        "arguments": [
+          "--gazebo-two-spin"
+        ],
+        "exit": 2
+      }
+    ],
+    "live_executed": false
+  },
+  "shell_syntax_exit": 0,
+  "help_exit": 0,
+  "portable_live_execution": false,
+  "byte_identical_historical_ELF_claimed": false,
+  "source_files": [
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/validation-tools/spin-diagnostic/CMakeLists.txt",
+      "bytes": 2546,
+      "sha256": "5f8ced00f3e96e2b949b8afb9d767e865317b5696562b424c95f4b45b10e0386"
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/validation-tools/spin-diagnostic/README.md",
+      "bytes": 7861,
+      "sha256": "1277b70d8204342a43040e1ab0062883c98ba9bba9a13b0ee815453de735cbe2"
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/validation-tools/spin-diagnostic/backup_parameters.hpp",
+      "bytes": 285,
+      "sha256": "2286ae2afcf99ae8911cf67f744f70a74e3c93f40a48f779b8f78b8974889e6b"
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/validation-tools/spin-diagnostic/cancel_action.hpp",
+      "bytes": 326,
+      "sha256": "319111f2d90e8bf1e2e5265e19677f694b36da144930069a59d0ac0a09daaafd"
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/validation-tools/spin-diagnostic/cancel_backup.cpp",
+      "bytes": 3395,
+      "sha256": "b90a77a4c10c7bca8057eb564e735862e51880a48a631b738ccd82b5193465b8"
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/validation-tools/spin-diagnostic/future_odom.hpp",
+      "bytes": 361,
+      "sha256": "3290b053240059d9264a12d65a21c0379e9b1490418cc8dac9e4099234654d2f"
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/validation-tools/spin-diagnostic/navigator_worker.cpp",
+      "bytes": 9314,
+      "sha256": "054ad58644ec2db042afb7147ab118bba1b4a8fa4227ca46a7d28d4d6e15359a"
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/validation-tools/spin-diagnostic/run.sh",
+      "bytes": 12775,
+      "sha256": "565583e2b70197edab16b22532b6ea8bbfd042692acba8e5508a27c85b6afb80"
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/validation-tools/spin-diagnostic/stationary_gate.cpp",
+      "bytes": 10449,
+      "sha256": "3c9381bea73646c7af9c0ef4311a984a122d1576e18dd35a88a3040d0092ff1d"
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/validation-tools/spin-diagnostic/test_backup_parameters.cpp",
+      "bytes": 933,
+      "sha256": "ae121ffb55336b6ec6458f9e3d38f12b956766c719c7675d299d937147e34f4c"
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/validation-tools/spin-diagnostic/test_cancel_action.cpp",
+      "bytes": 833,
+      "sha256": "e7a21d5a9045df14971e76590eb25e28b5e4492cd3453e7e7fe3a893148baa63"
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/validation-tools/spin-diagnostic/test_future_odom.cpp",
+      "bytes": 1130,
+      "sha256": "1197dbfbcecf14b8ca77bc72525c994d48e536efff68383c4796e75ce4768c00"
+    }
+  ],
+  "canonical_camera_source": {
+    "path": "/MRTP/CSE180/src/CSE_180_Project/docs/validation-tools/source_image_capture_v5.cpp",
+    "bytes": 49200,
+    "sha256": "2dd50ca11623a0669b6a11deae69bfe6d6b3186d2b858e4ed142f6195eb7998f"
+  },
+  "built_executables": [
+    {
+      "path": "/tmp/cse180-tracked-spin-diagnostic-20261202/stationary_gate",
+      "bytes": 20240096,
+      "sha256": "d8d7db553eb0088a373089f1df48d07d8b92934a125ae7df3eb684cccb106deb"
+    },
+    {
+      "path": "/tmp/cse180-tracked-spin-diagnostic-20261202/navigator_worker",
+      "bytes": 12787344,
+      "sha256": "a9582c349f76601114cb5579ef57a0c685892508a11e29fca9314ed04918fade"
+    },
+    {
+      "path": "/tmp/cse180-tracked-spin-diagnostic-20261202/cancel_backup",
+      "bytes": 1872392,
+      "sha256": "3e1f657e516b53615233fb1cccde42423c78fadca2db0d06fd3452d3ee57251d"
+    },
+    {
+      "path": "/tmp/cse180-tracked-spin-diagnostic-20261202/source_image_capture_v5",
+      "bytes": 9577640,
+      "sha256": "f01cb9b80396e6e4b5fc290f704e3912ceac8b32ff6574df355f0917451527bd"
+    }
+  ],
+  "logs": [
+    {
+      "path": "/tmp/cse180-tracked-spin-diagnostic-build-20261202.log",
+      "bytes": 2998,
+      "sha256": "7491aeb73c723feb64a66572fd332b57b691ab7820eba5e6bd8780a6b7704d2c"
+    },
+    {
+      "path": "/tmp/cse180-tracked-spin-diagnostic-ros-build-20261202.log",
+      "bytes": 482,
+      "sha256": "9622c9a127085af6519f174f4ab366f42346cb9f56f4ddb24c0e4d861cb4a692"
+    },
+    {
+      "path": "/tmp/cse180-tracked-spin-diagnostic-camera-build-20261202.log",
+      "bytes": 2362,
+      "sha256": "1336c3b8c0fe358c3006c5ad64ea8b67f75147b86b90f386201c9e5e56667f7a"
+    }
+  ]
+}
