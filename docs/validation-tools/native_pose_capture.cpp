@@ -145,7 +145,7 @@ MissionInterval mission_interval(const Json & j, const std::string & identity, i
   }
   MissionInterval result{j.at("start_sim_ns").get<int64_t>(), j.at("end_sim_ns").get<int64_t>(),
     j.at("status").get<std::string>(), j.at("mode").get<std::string>()};
-  if ((result.status != "completed" && result.status != "failed") ||
+  if ((result.status != "completed" && result.status != "failed" && result.status != "cancelled") ||
     (result.mode != "full" && result.mode != "smoke") || result.start < armed_source || result.end <= result.start)
   {throw std::runtime_error("invalid_or_stale_mission_interval");}
   return result;
@@ -238,7 +238,7 @@ public:
       get_clock()->get_clock_type() == RCL_ROS_TIME && get_clock()->ros_time_is_active() &&
       (mission_.empty() || interval_covered);
     const auto raw_sha = sha256_file(output_);
-    Json result = {{"schema_version", 1}, {"tool", "native_pose_capture"},
+    Json result = {{"schema_version", 1}, {"collector_protocol_version", 2}, {"tool", "native_pose_capture"},
       {"collector_source_sha256", NATIVE_POSE_CAPTURE_SOURCE_SHA}, {"collector_binary_sha256", binary_sha_},
       {"source_context_identity", identity_}, {"acknowledge_gazebo_validation", true}, {"use_sim_time", true},
       {"native_topic", kTopic}, {"exact_native_model", "turtlebot4"}, {"native_root_id", history_.last ? history_.last->id : 0},
@@ -348,6 +348,29 @@ int self_test()
   changed = pose; changed.source += 36000000; check(history.accept(changed) && history.maximum_gap == 36000000, "forward source gap");
   const std::string cid(64, 'a'); Json terminal = {{"schema_version", 1}, {"source_identity", cid}, {"start_sim_ns", 20}, {"end_sim_ns", 40}, {"status", "failed"}, {"mode", "smoke"}};
   check(mission_interval(terminal, cid, 10).status == "failed", "failed mission still recordable");
+  auto cancellation = terminal; cancellation["status"] = "cancelled";
+  check(mission_interval(cancellation, cid, 10).status == "cancelled", "cancelled smoke recording interval");
+  cancellation["mode"] = "full";
+  check(mission_interval(cancellation, cid, 10).mode == "full", "cancelled full recording interval");
+  check(mission_interval(cancellation, cid, 20).start == 20, "cancelled start exactly at armed boundary");
+  bad([&]() {mission_interval(cancellation, std::string(64, 'b'), 10);}, "cancelled wrong source rejected");
+  bad([&]() {mission_interval(cancellation, cid, 30);}, "cancelled stale interval rejected");
+  auto invalid_cancel = cancellation; invalid_cancel["end_sim_ns"] = 20;
+  bad([&]() {mission_interval(invalid_cancel, cid, 10);}, "cancelled zero duration rejected");
+  invalid_cancel = cancellation; invalid_cancel["end_sim_ns"] = 19;
+  bad([&]() {mission_interval(invalid_cancel, cid, 10);}, "cancelled backward interval rejected");
+  invalid_cancel = cancellation; invalid_cancel["mode"] = "unsupported";
+  bad([&]() {mission_interval(invalid_cancel, cid, 10);}, "cancelled bad mode rejected");
+  invalid_cancel = cancellation; invalid_cancel["start_sim_ns"] = 20.5;
+  bad([&]() {mission_interval(invalid_cancel, cid, 10);}, "cancelled fractional start rejected");
+  invalid_cancel = cancellation; invalid_cancel["end_sim_ns"] = 40.5;
+  bad([&]() {mission_interval(invalid_cancel, cid, 10);}, "cancelled fractional end rejected");
+  invalid_cancel = cancellation; invalid_cancel["schema_version"] = 2;
+  bad([&]() {mission_interval(invalid_cancel, cid, 10);}, "cancelled unknown schema rejected");
+  invalid_cancel = cancellation; invalid_cancel["status"] = "running";
+  bad([&]() {mission_interval(invalid_cancel, cid, 10);}, "nonterminal running status rejected");
+  invalid_cancel = cancellation; invalid_cancel["status"] = "canceled";
+  bad([&]() {mission_interval(invalid_cancel, cid, 10);}, "unrecognized spelling rejected");
   bad([&]() {mission_interval(terminal, std::string(64, 'b'), 10);}, "wrong mission source");
   bad([&]() {mission_interval(terminal, cid, 30);}, "stale mission interval");
   terminal["end_sim_ns"] = 19; bad([&]() {mission_interval(terminal, cid, 10);}, "backward mission interval");
@@ -366,7 +389,7 @@ int self_test()
   check(sha256_file(file) == "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
     "actual output SHA256");
   std::filesystem::remove_all(directory);
-  std::cout << Json({{"self_test_checks", checks}, {"all_checks_pass", true}, {"no_ros_or_native_transport_initialized", true}, {"not_simulator_acceptance", true}}).dump(2) << std::endl;
+  std::cout << Json({{"collector_protocol_version", 2}, {"self_test_checks", checks}, {"all_checks_pass", true}, {"no_ros_or_native_transport_initialized", true}, {"not_simulator_acceptance", true}}).dump(2) << std::endl;
   return 0;
 }
 }  // namespace

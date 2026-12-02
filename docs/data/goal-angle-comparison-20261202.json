@@ -1,0 +1,2171 @@
+{
+  "schema_version": 1,
+  "date_utc": "2026-12-02",
+  "scope": "Closed one-field runtime diagnostic comparison; no16/full/profile/reliability/person/independentcausal acceptance claim",
+  "source_identity": "b87712607f9690e899caf841473e235290dee5682f6d7ace67d0311f5a1abcdd",
+  "controlled_field": "FollowPath.GoalAngleCritic.enabled",
+  "actual_runtime_before_enabled": false,
+  "actual_runtime_after_enabled": true,
+  "restored_exit": 0,
+  "controller_dump_differences": {
+    "/controller_server.ros__parameters.FollowPath.GoalAngleCritic.enabled": {
+      "before": false,
+      "after": true
+    }
+  },
+  "production_profile_promoted_by_this_analysis": false,
+  "full_mission_PASS_claimed": false,
+  "required16view_smoke_PASS_claimed": false,
+  "person_accuracy_PASS_claimed": false,
+  "unchanged_criteria": {
+    "inner_xy_m": 0.02,
+    "trans_stopped_mps": 0.01,
+    "rot_stopped_radps": 0.02,
+    "continuous_stable_sim_sec": 1,
+    "outer_tight_xy_m": 0.05,
+    "view_yaw_deg": 10,
+    "settle_sim_sec": 0.5,
+    "dwell_sim_sec": 2,
+    "minimum_distinct_images": 2,
+    "max_attempts": 2,
+    "goal_wall_timeout_sec": 60,
+    "source_time_perception": "unchanged"
+  },
+  "comparison_run": {
+    "path": "/tmp/cse180-validation/20261202-goal-angle-disabled-diag-01",
+    "predeclared_protocol": {
+      "scope": "prospective controlled runtime critic comparison; not finalprofile/full acceptance",
+      "source_identity": "b87712607f9690e899caf841473e235290dee5682f6d7ace67d0311f5a1abcdd",
+      "change": "temporarily FollowPath.GoalAngleCritic.enabled true→false; restore true afterward",
+      "unchanged": "innerXY.02,stopped.01/.02,continuous1simdwell,allouterview/homegates,retries2,source-timeperception",
+      "route_index": 1,
+      "waypoints": 1,
+      "goal_wall_timeout_sec": 60,
+      "baseline": "same-source previousonepointdiagnosticfailed0/8 two60walltimeouts; state/PFhistoryretained so notindependentcausaltrial",
+      "measurement": "wholeclosedbag+nativev2 untilactualterminal; no activeSQLiteaccess",
+      "pass_claimed": false
+    },
+    "mission": {
+      "status": "completed",
+      "reason": "all_required_views_and_home_verified",
+      "start_sim_ns": 1320717000000,
+      "end_sim_ns": 1469064000000,
+      "wall_duration": 177.401337118,
+      "sim_duration": 148.347,
+      "views_completed": 8,
+      "views_required": 8,
+      "home_recorded": true,
+      "home_epoch_valid": true,
+      "home_navigation_action_succeeded": true,
+      "return": {
+        "action_result": "success",
+        "xy_error": 0.03252129471033777,
+        "yaw_error": 0.027162577696940637
+      },
+      "stopped": true,
+      "cleanup": {
+        "cancellation_responses_received": true,
+        "nav2_parameters_restored": true,
+        "worker_reaped": true
+      },
+      "actions": [
+        {
+          "action": "navigate",
+          "heading": 0,
+          "outcome": "timeout",
+          "target": {
+            "position_tolerance_m": 0.05,
+            "x": 3.875,
+            "y": -15.655,
+            "yaw": 0.0
+          },
+          "wall_sec": 60.016095375,
+          "waypoint": 1
+        },
+        {
+          "action": "navigate",
+          "heading": 0,
+          "outcome": "success",
+          "target": {
+            "position_tolerance_m": 0.05,
+            "x": 3.875,
+            "y": -15.655,
+            "yaw": 0.0
+          },
+          "wall_sec": 8.867326029,
+          "waypoint": 1
+        },
+        {
+          "action": "spin",
+          "heading": 0,
+          "outcome": "success",
+          "target": {
+            "position_tolerance_m": 0.05,
+            "x": 3.875,
+            "y": -15.655,
+            "yaw": 0.0
+          },
+          "wall_sec": 8.895355913,
+          "waypoint": 1
+        },
+        {
+          "action": "spin",
+          "heading": 1,
+          "outcome": "success",
+          "target": {
+            "position_tolerance_m": 0.05,
+            "x": 3.875,
+            "y": -15.655,
+            "yaw": 0.7853981633974483
+          },
+          "wall_sec": 6.750145425,
+          "waypoint": 1
+        },
+        {
+          "action": "spin",
+          "heading": 2,
+          "outcome": "success",
+          "target": {
+            "position_tolerance_m": 0.05,
+            "x": 3.875,
+            "y": -15.655,
+            "yaw": 1.5707963267948966
+          },
+          "wall_sec": 6.549990287,
+          "waypoint": 1
+        },
+        {
+          "action": "spin",
+          "heading": 3,
+          "outcome": "success",
+          "target": {
+            "position_tolerance_m": 0.05,
+            "x": 3.875,
+            "y": -15.655,
+            "yaw": 2.356194490192345
+          },
+          "wall_sec": 6.545017694,
+          "waypoint": 1
+        },
+        {
+          "action": "spin",
+          "heading": 4,
+          "outcome": "success",
+          "target": {
+            "position_tolerance_m": 0.05,
+            "x": 3.875,
+            "y": -15.655,
+            "yaw": 3.141592653589793
+          },
+          "wall_sec": 6.50066989,
+          "waypoint": 1
+        },
+        {
+          "action": "spin",
+          "heading": 5,
+          "outcome": "success",
+          "target": {
+            "position_tolerance_m": 0.05,
+            "x": 3.875,
+            "y": -15.655,
+            "yaw": -2.356194490192345
+          },
+          "wall_sec": 6.593235337,
+          "waypoint": 1
+        },
+        {
+          "action": "spin",
+          "heading": 6,
+          "outcome": "success",
+          "target": {
+            "position_tolerance_m": 0.05,
+            "x": 3.875,
+            "y": -15.655,
+            "yaw": -1.5707963267948966
+          },
+          "wall_sec": 6.602296794,
+          "waypoint": 1
+        },
+        {
+          "action": "spin",
+          "heading": 7,
+          "outcome": "success",
+          "target": {
+            "position_tolerance_m": 0.05,
+            "x": 3.875,
+            "y": -15.655,
+            "yaw": -0.7853981633974483
+          },
+          "wall_sec": 6.449217804,
+          "waypoint": 1
+        },
+        {
+          "action": "navigate",
+          "heading": 0,
+          "outcome": "success",
+          "target": {
+            "position_tolerance_m": 0.25,
+            "x": 3.845824942947649,
+            "y": -15.719769947281296,
+            "yaw": 0.5479794452966595
+          },
+          "wall_sec": 10.270774675,
+          "waypoint": 2
+        },
+        {
+          "action": "spin",
+          "heading": 0,
+          "outcome": "success",
+          "target": {
+            "position_tolerance_m": 0.25,
+            "x": 3.845824942947649,
+            "y": -15.719769947281296,
+            "yaw": 0.5479794452966595
+          },
+          "wall_sec": 7.700010492,
+          "waypoint": 2
+        }
+      ]
+    },
+    "exits": {
+      "driver": 0,
+      "mission": 0,
+      "recorder": 0,
+      "native": 0,
+      "restore-enabled": 0
+    },
+    "tight_attempts": [
+      {
+        "start_event": {
+          "action": "navigate",
+          "angle": 0.0,
+          "attempt": 1,
+          "event": "action_started",
+          "sim_ns": 1320750000000,
+          "state": "traveling",
+          "target": {
+            "position_tolerance_m": 0.05,
+            "x": 3.875,
+            "y": -15.655,
+            "yaw": 0.0
+          },
+          "wall_elapsed_sec": 1.840954092,
+          "worker_pid": 1005221
+        },
+        "end_event": {
+          "action": "navigate",
+          "event": "action_timeout",
+          "sim_ns": 1370529000000,
+          "state": "traveling",
+          "wall_elapsed_sec": 61.856375491,
+          "wall_limit_sec": 60.0
+        },
+        "criteria": {
+          "samples": 1383,
+          "source_span_ns": [
+            1320768000000,
+            1370520000000
+          ],
+          "distance_m": {
+            "count": 1383,
+            "minimum": 0.00790636328477872,
+            "median": 0.03938027189249334,
+            "p95": 0.07723875438611756,
+            "maximum": 0.1372765039196827
+          },
+          "v_mps": {
+            "count": 1383,
+            "minimum": 0.0,
+            "median": 0.007592636151739403,
+            "p95": 0.036309874424548624,
+            "maximum": 0.054805044077236666
+          },
+          "w_radps": {
+            "count": 1383,
+            "minimum": 0.0,
+            "median": 0.03663197409818382,
+            "p95": 0.09820283155052732,
+            "maximum": 0.11374989105349298
+          },
+          "inner": {
+            "count": 185,
+            "fraction": 0.13376717281272596,
+            "max_contiguous": {
+              "first_ns": 1336860000000,
+              "last_ns": 1339884000000,
+              "duration_sim_sec": 3.024,
+              "samples": 85
+            }
+          },
+          "narrow_stop": {
+            "count": 210,
+            "fraction": 0.15184381778741865,
+            "max_contiguous": {
+              "first_ns": 1320768000000,
+              "last_ns": 1324764000000,
+              "duration_sim_sec": 3.9960000000000004,
+              "samples": 112
+            }
+          },
+          "inner_narrow": {
+            "count": 0,
+            "fraction": 0.0,
+            "max_contiguous": null
+          },
+          "outer_search": {
+            "count": 202,
+            "fraction": 0.146059291395517,
+            "max_contiguous": {
+              "first_ns": 1354392000000,
+              "last_ns": 1359288000000,
+              "duration_sim_sec": 4.896,
+              "samples": 137
+            }
+          }
+        },
+        "native_comparison": {
+          "paired_sources": 1383,
+          "map_native_xy_error_m": {
+            "count": 1383,
+            "minimum": 0.05267416738211181,
+            "median": 0.0663465572547003,
+            "p95": 0.2180953255058849,
+            "maximum": 0.22308200295248753
+          },
+          "native_target_xy_m": {
+            "count": 1383,
+            "minimum": 0.07572562011735207,
+            "median": 0.08862403722698753,
+            "p95": 0.1673516324867193,
+            "maximum": 0.16995707970837706
+          },
+          "last_source": {
+            "source_ns": 1370520000000,
+            "map_xy": [
+              3.8612993170687173,
+              -15.675613326905122
+            ],
+            "map_yaw": 1.6676731974825825,
+            "distance_m": 0.024751120356076583,
+            "v": 1.9945347921416578e-05,
+            "w": 0.03514856796981046,
+            "native": {
+              "xyz": [
+                3.8051663799607947,
+                -15.698388159885576,
+                -0.004449648713868643
+              ],
+              "q": [
+                0.0016361149261908455,
+                -0.0014693801163408416,
+                0.7439981589100911,
+                0.6681780478199033
+              ],
+              "brackets_ns": [
+                1370517000000,
+                1370529000000
+              ]
+            },
+            "map_native_error_m": 0.060577220517696234
+          }
+        }
+      },
+      {
+        "start_event": {
+          "action": "navigate",
+          "angle": 0.0,
+          "attempt": 2,
+          "event": "action_started",
+          "sim_ns": 1371498000000,
+          "state": "traveling",
+          "target": {
+            "position_tolerance_m": 0.05,
+            "x": 3.875,
+            "y": -15.655,
+            "yaw": 0.0
+          },
+          "wall_elapsed_sec": 62.936073652,
+          "worker_pid": 1006068
+        },
+        "end_event": {
+          "action": "navigate",
+          "event": "action_result",
+          "exit_status": 0,
+          "path": "/tmp/cse180-validation/20261202-goal-angle-disabled-diag-01/mission.json.action-1-1.json",
+          "result": {
+            "accepted": true,
+            "clock_startup": {
+              "clock_type": 1,
+              "dedicated_clock_thread": true,
+              "first_positive_wall_sec": 0.939958164,
+              "last_source_ns": 1374660000000,
+              "last_update_age_wall_sec": 7.9472e-05,
+              "minimum_discovery_wall_sec": 3.0,
+              "progressions": 182,
+              "publisher_count": 1,
+              "rewinds": 0,
+              "ros_time_active": true,
+              "wall_sec": 3.001422715
+            },
+            "mode": "navigate",
+            "requested_fastdds_builtin_transports": "UDPv4",
+            "simulated_sec": 3.7830000000000004,
+            "status": "success",
+            "wall_sec": 8.094668443
+          },
+          "sim_ns": 1378581000000,
+          "state": "traveling",
+          "wall_elapsed_sec": 71.802969125
+        },
+        "criteria": {
+          "samples": 196,
+          "source_span_ns": [
+            1371528000000,
+            1378548000000
+          ],
+          "distance_m": {
+            "count": 196,
+            "minimum": 0.017413128634338255,
+            "median": 0.021816699610717843,
+            "p95": 0.021946414173865603,
+            "maximum": 0.021946414173865603
+          },
+          "v_mps": {
+            "count": 196,
+            "minimum": 0.0,
+            "median": 0.00028160281111411223,
+            "p95": 0.005340383008641444,
+            "maximum": 0.0057002659825518736
+          },
+          "w_radps": {
+            "count": 196,
+            "minimum": 0.0,
+            "median": 4.9741405971088876e-05,
+            "p95": 0.003853390331665668,
+            "maximum": 0.004784242270574615
+          },
+          "inner": {
+            "count": 33,
+            "fraction": 0.1683673469387755,
+            "max_contiguous": {
+              "first_ns": 1377396000000,
+              "last_ns": 1378548000000,
+              "duration_sim_sec": 1.1520000000000001,
+              "samples": 33
+            }
+          },
+          "narrow_stop": {
+            "count": 196,
+            "fraction": 1.0,
+            "max_contiguous": {
+              "first_ns": 1371528000000,
+              "last_ns": 1378548000000,
+              "duration_sim_sec": 7.0200000000000005,
+              "samples": 196
+            }
+          },
+          "inner_narrow": {
+            "count": 33,
+            "fraction": 0.1683673469387755,
+            "max_contiguous": {
+              "first_ns": 1377396000000,
+              "last_ns": 1378548000000,
+              "duration_sim_sec": 1.1520000000000001,
+              "samples": 33
+            }
+          },
+          "outer_search": {
+            "count": 196,
+            "fraction": 1.0,
+            "max_contiguous": {
+              "first_ns": 1371528000000,
+              "last_ns": 1378548000000,
+              "duration_sim_sec": 7.0200000000000005,
+              "samples": 196
+            }
+          }
+        },
+        "native_comparison": {
+          "paired_sources": 196,
+          "map_native_xy_error_m": {
+            "count": 196,
+            "minimum": 0.06132607077510134,
+            "median": 0.061327650744920845,
+            "p95": 0.0614032119754197,
+            "maximum": 0.06141571754072441
+          },
+          "native_target_xy_m": {
+            "count": 196,
+            "minimum": 0.07882787177737886,
+            "median": 0.08211443824676071,
+            "p95": 0.08219913662280934,
+            "maximum": 0.08219913662280934
+          },
+          "last_source": {
+            "source_ns": 1378548000000,
+            "map_xy": [
+              3.859304678122421,
+              -15.662541479960538
+            ],
+            "map_yaw": 1.661855493561886,
+            "distance_m": 0.017413128634338255,
+            "v": 0.0,
+            "w": 0.0,
+            "native": {
+              "xyz": [
+                3.804270387586953,
+                -15.689801656524525,
+                -0.0044496486727847746
+              ],
+              "q": [
+                0.0016316332159272793,
+                -0.0014743538687364709,
+                0.7419604541796505,
+                0.6704400409337478
+              ],
+              "brackets_ns": [
+                1378545000000,
+                1378554000000
+              ]
+            },
+            "map_native_error_m": 0.06141571754072441
+          }
+        }
+      }
+    ],
+    "credited_source_summary": {
+      "sources": 28,
+      "distinct_sources": 28,
+      "base_map_native_xy_error_m": {
+        "count": 28,
+        "minimum": 0.04881377413856242,
+        "median": 0.06099079815028894,
+        "p95": 0.07074382727508902,
+        "maximum": 0.07077216932269033
+      },
+      "base_map_native_yaw_error_rad": {
+        "count": 28,
+        "minimum": 0.0004031711660019699,
+        "median": 0.010509730163885012,
+        "p95": 0.016664925836161526,
+        "maximum": 0.016736397829153038
+      },
+      "scope": "Robotbase source-time localization error, NOTperson-position accuracy or RGB visibility proof",
+      "all_recorded_view_pose_motion_settle_dwell_image_count_gates_checked": true
+    },
+    "credited_views": [
+      {
+        "waypoint": 1,
+        "heading": 0,
+        "target": {
+          "position_tolerance_m": 0.05,
+          "x": 3.875,
+          "y": -15.655,
+          "yaw": 0.0
+        },
+        "sources": [
+          {
+            "source_ns": 1386900000000,
+            "map_xy": [
+              3.8643797072548267,
+              -15.684542506928352
+            ],
+            "map_yaw": 0.05507484757567145,
+            "native": {
+              "xyz": [
+                3.8036180027306967,
+                -15.689823863035604,
+                -0.004449648683615482
+              ],
+              "q": [
+                5.8739479350547226e-05,
+                -0.0021982940954052535,
+                0.02671091381576318,
+                0.9996407810488078
+              ],
+              "brackets_ns": [
+                1386897000000,
+                1386915000000
+              ]
+            },
+            "map_native_error_m": 0.06099079815028894,
+            "map_native_yaw_error_rad": 0.0016465361797639438,
+            "target_xy_error_m": 0.03139347597200657,
+            "target_yaw_error_rad": 0.05507484757567145
+          },
+          {
+            "source_ns": 1387401000000,
+            "map_xy": [
+              3.864379707254825,
+              -15.684542506928354
+            ],
+            "map_yaw": 0.05507484757567145,
+            "native": {
+              "xyz": [
+                3.8036180027306967,
+                -15.689823863035604,
+                -0.004449648683615482
+              ],
+              "q": [
+                5.8739479350547226e-05,
+                -0.0021982940954052535,
+                0.02671091381576318,
+                0.9996407810488078
+              ],
+              "brackets_ns": [
+                1387389000000,
+                1387404000000
+              ]
+            },
+            "map_native_error_m": 0.06099079815028702,
+            "map_native_yaw_error_rad": 0.0016465361797639438,
+            "target_xy_error_m": 0.031393475972008845,
+            "target_yaw_error_rad": 0.05507484757567145
+          },
+          {
+            "source_ns": 1387902000000,
+            "map_xy": [
+              3.8643797072548267,
+              -15.684542506928352
+            ],
+            "map_yaw": 0.05507484757567145,
+            "native": {
+              "xyz": [
+                3.8036180027306967,
+                -15.689823863035604,
+                -0.004449648683615482
+              ],
+              "q": [
+                5.8739479350547226e-05,
+                -0.0021982940954052535,
+                0.02671091381576318,
+                0.9996407810488078
+              ],
+              "brackets_ns": [
+                1387893000000,
+                1387905000000
+              ]
+            },
+            "map_native_error_m": 0.06099079815028894,
+            "map_native_yaw_error_rad": 0.0016465361797639438,
+            "target_xy_error_m": 0.03139347597200657,
+            "target_yaw_error_rad": 0.05507484757567145
+          },
+          {
+            "source_ns": 1388400000000,
+            "map_xy": [
+              3.8643797072548267,
+              -15.684542506928352
+            ],
+            "map_yaw": 0.05507484757567145,
+            "native": {
+              "xyz": [
+                3.8036180027306967,
+                -15.689823863035604,
+                -0.004449648683615482
+              ],
+              "q": [
+                5.8739479350547226e-05,
+                -0.0021982940954052535,
+                0.02671091381576318,
+                0.9996407810488078
+              ],
+              "brackets_ns": [
+                1388391000000,
+                1388409000000
+              ]
+            },
+            "map_native_error_m": 0.06099079815028894,
+            "map_native_yaw_error_rad": 0.0016465361797639438,
+            "target_xy_error_m": 0.03139347597200657,
+            "target_yaw_error_rad": 0.05507484757567145
+          }
+        ]
+      },
+      {
+        "waypoint": 1,
+        "heading": 1,
+        "target": {
+          "position_tolerance_m": 0.05,
+          "x": 3.875,
+          "y": -15.655,
+          "yaw": 0.7853981633974483
+        },
+        "sources": [
+          {
+            "source_ns": 1395402000000,
+            "map_xy": [
+              3.852557075977363,
+              -15.685537393620987
+            ],
+            "map_yaw": 0.7794456810045576,
+            "native": {
+              "xyz": [
+                3.8039500519525467,
+                -15.690025350962761,
+                -0.004449648673272045
+              ],
+              "q": [
+                0.0008247996179161253,
+                -0.0020385416148003916,
+                0.37506509717258024,
+                0.9269958667311295
+              ],
+              "brackets_ns": [
+                1395393000000,
+                1395411000000
+              ]
+            },
+            "map_native_error_m": 0.04881377413856331,
+            "map_native_yaw_error_rad": 0.010509730163885012,
+            "target_xy_error_m": 0.037897457010318804,
+            "target_yaw_error_rad": 0.005952482392890701
+          },
+          {
+            "source_ns": 1395900000000,
+            "map_xy": [
+              3.852557075977362,
+              -15.685537393620987
+            ],
+            "map_yaw": 0.7794456810045576,
+            "native": {
+              "xyz": [
+                3.8039500519525467,
+                -15.690025350962761,
+                -0.004449648673272045
+              ],
+              "q": [
+                0.0008247996179161253,
+                -0.0020385416148003916,
+                0.37506509717258024,
+                0.9269958667311295
+              ],
+              "brackets_ns": [
+                1395885000000,
+                1395903000000
+              ]
+            },
+            "map_native_error_m": 0.04881377413856242,
+            "map_native_yaw_error_rad": 0.010509730163885012,
+            "target_xy_error_m": 0.037897457010319324,
+            "target_yaw_error_rad": 0.005952482392890701
+          },
+          {
+            "source_ns": 1396401000000,
+            "map_xy": [
+              3.852557075977362,
+              -15.685537393620987
+            ],
+            "map_yaw": 0.7794456810045576,
+            "native": {
+              "xyz": [
+                3.8039500519525467,
+                -15.690025350962761,
+                -0.004449648673272045
+              ],
+              "q": [
+                0.0008247996179161253,
+                -0.0020385416148003916,
+                0.37506509717258024,
+                0.9269958667311295
+              ],
+              "brackets_ns": [
+                1396395000000,
+                1396407000000
+              ]
+            },
+            "map_native_error_m": 0.04881377413856242,
+            "map_native_yaw_error_rad": 0.010509730163885012,
+            "target_xy_error_m": 0.037897457010319324,
+            "target_yaw_error_rad": 0.005952482392890701
+          },
+          {
+            "source_ns": 1396902000000,
+            "map_xy": [
+              3.852557075977362,
+              -15.685537393620987
+            ],
+            "map_yaw": 0.7794456810045576,
+            "native": {
+              "xyz": [
+                3.8039500519525467,
+                -15.690025350962761,
+                -0.004449648673272045
+              ],
+              "q": [
+                0.0008247996179161253,
+                -0.0020385416148003916,
+                0.37506509717258024,
+                0.9269958667311295
+              ],
+              "brackets_ns": [
+                1396902000000,
+                1396902000000
+              ]
+            },
+            "map_native_error_m": 0.04881377413856242,
+            "map_native_yaw_error_rad": 0.010509730163885012,
+            "target_xy_error_m": 0.037897457010319324,
+            "target_yaw_error_rad": 0.005952482392890701
+          }
+        ]
+      },
+      {
+        "waypoint": 1,
+        "heading": 2,
+        "target": {
+          "position_tolerance_m": 0.05,
+          "x": 3.875,
+          "y": -15.655,
+          "yaw": 1.5707963267948966
+        },
+        "sources": [
+          {
+            "source_ns": 1403400000000,
+            "map_xy": [
+              3.855280059919571,
+              -15.692426716246072
+            ],
+            "map_yaw": 1.5655937773902648,
+            "native": {
+              "xyz": [
+                3.8039312315648757,
+                -15.690743688818682,
+                -0.004449648681398452
+              ],
+              "q": [
+                0.0015452741324922749,
+                -0.0015646325165171247,
+                0.7026899042746712,
+                0.711492840781548
+              ],
+              "brackets_ns": [
+                1403391000000,
+                1403409000000
+              ]
+            },
+            "map_native_error_m": 0.05137640270319948,
+            "map_native_yaw_error_rad": 0.007246793288821829,
+            "target_xy_error_m": 0.042304079303770566,
+            "target_yaw_error_rad": 0.005202549404631718
+          },
+          {
+            "source_ns": 1403901000000,
+            "map_xy": [
+              3.8539500127470827,
+              -15.688348729047984
+            ],
+            "map_yaw": 1.558750155267445,
+            "native": {
+              "xyz": [
+                3.8039312315648757,
+                -15.690743688818682,
+                -0.004449648681398452
+              ],
+              "q": [
+                0.0015452741324922749,
+                -0.0015646325165171247,
+                0.7026899042746712,
+                0.711492840781548
+              ],
+              "brackets_ns": [
+                1403889000000,
+                1403904000000
+              ]
+            },
+            "map_native_error_m": 0.05007608514307771,
+            "map_native_yaw_error_rad": 0.0004031711660019699,
+            "target_xy_error_m": 0.03943652738849968,
+            "target_yaw_error_rad": 0.012046171527451577
+          },
+          {
+            "source_ns": 1404402000000,
+            "map_xy": [
+              3.8539500127470827,
+              -15.688348729047984
+            ],
+            "map_yaw": 1.558750155267445,
+            "native": {
+              "xyz": [
+                3.8039312315648757,
+                -15.690743688818682,
+                -0.004449648681398452
+              ],
+              "q": [
+                0.0015452741324922749,
+                -0.0015646325165171247,
+                0.7026899042746712,
+                0.711492840781548
+              ],
+              "brackets_ns": [
+                1404390000000,
+                1404405000000
+              ]
+            },
+            "map_native_error_m": 0.05007608514307771,
+            "map_native_yaw_error_rad": 0.0004031711660019699,
+            "target_xy_error_m": 0.03943652738849968,
+            "target_yaw_error_rad": 0.012046171527451577
+          },
+          {
+            "source_ns": 1404900000000,
+            "map_xy": [
+              3.8539500127470827,
+              -15.688348729047984
+            ],
+            "map_yaw": 1.558750155267445,
+            "native": {
+              "xyz": [
+                3.8039312315648757,
+                -15.690743688818682,
+                -0.004449648681398452
+              ],
+              "q": [
+                0.0015452741324922749,
+                -0.0015646325165171247,
+                0.7026899042746712,
+                0.711492840781548
+              ],
+              "brackets_ns": [
+                1404897000000,
+                1404915000000
+              ]
+            },
+            "map_native_error_m": 0.05007608514307771,
+            "map_native_yaw_error_rad": 0.0004031711660019699,
+            "target_xy_error_m": 0.03943652738849968,
+            "target_yaw_error_rad": 0.012046171527451577
+          }
+        ]
+      },
+      {
+        "waypoint": 1,
+        "heading": 3,
+        "target": {
+          "position_tolerance_m": 0.05,
+          "x": 3.875,
+          "y": -15.655,
+          "yaw": 2.356194490192345
+        },
+        "sources": [
+          {
+            "source_ns": 1411902000000,
+            "map_xy": [
+              3.8612809326759354,
+              -15.651816929314105
+            ],
+            "map_yaw": 2.368953920724167,
+            "native": {
+              "xyz": [
+                3.8040557979547693,
+                -15.690492362636864,
+                -0.004449648673374576
+              ],
+              "q": [
+                0.0020311723358583385,
+                -0.0008427842406753003,
+                0.9236447906800499,
+                0.38324334919639846
+              ],
+              "brackets_ns": [
+                1411893000000,
+                1411911000000
+              ]
+            },
+            "map_native_error_m": 0.069068843819473,
+            "map_native_yaw_error_rad": 0.013973688562636699,
+            "target_xy_error_m": 0.014083492011344944,
+            "target_yaw_error_rad": 0.012759430531822158
+          },
+          {
+            "source_ns": 1412400000000,
+            "map_xy": [
+              3.862896589455289,
+              -15.655061268360871
+            ],
+            "map_yaw": 2.3642092031018658,
+            "native": {
+              "xyz": [
+                3.8040557979547693,
+                -15.690492362636864,
+                -0.004449648673374576
+              ],
+              "q": [
+                0.0020311723358583385,
+                -0.0008427842406753003,
+                0.9236447906800499,
+                0.38324334919639846
+              ],
+              "brackets_ns": [
+                1412397000000,
+                1412412000000
+              ]
+            },
+            "map_native_error_m": 0.068684795886731,
+            "map_native_yaw_error_rad": 0.00922897094033548,
+            "target_xy_error_m": 0.012103565616208397,
+            "target_yaw_error_rad": 0.008014712909520938
+          },
+          {
+            "source_ns": 1412901000000,
+            "map_xy": [
+              3.8629124362605047,
+              -15.655094946384349
+            ],
+            "map_yaw": 2.3641607876159236,
+            "native": {
+              "xyz": [
+                3.8040557979547693,
+                -15.690492362636864,
+                -0.004449648673374576
+              ],
+              "q": [
+                0.0020311723358583385,
+                -0.0008427842406753003,
+                0.9236447906800499,
+                0.38324334919639846
+              ],
+              "brackets_ns": [
+                1412898000000,
+                1412916000000
+              ]
+            },
+            "map_native_error_m": 0.06868100865600299,
+            "map_native_yaw_error_rad": 0.009180555454393335,
+            "target_xy_error_m": 0.012087936630056504,
+            "target_yaw_error_rad": 0.007966297423578794
+          }
+        ]
+      },
+      {
+        "waypoint": 1,
+        "heading": 4,
+        "target": {
+          "position_tolerance_m": 0.05,
+          "x": 3.875,
+          "y": -15.655,
+          "yaw": 3.141592653589793
+        },
+        "sources": [
+          {
+            "source_ns": 1419900000000,
+            "map_xy": [
+              3.859703230983193,
+              -15.658466110217242
+            ],
+            "map_yaw": -3.1209814274724166,
+            "native": {
+              "xyz": [
+                3.8047306187590086,
+                -15.69052656342316,
+                -0.004449648678252391
+              ],
+              "q": [
+                0.0021990664429665245,
+                7.31798806687639e-06,
+                0.9999920450538157,
+                -0.003327744328225646
+              ],
+              "brackets_ns": [
+                1419894000000,
+                1419912000000
+              ]
+            },
+            "map_native_error_m": 0.06363851628156843,
+            "map_native_yaw_error_rad": 0.013955709084234602,
+            "target_xy_error_m": 0.015684548523678267,
+            "target_yaw_error_rad": 0.020611226117376338
+          },
+          {
+            "source_ns": 1420401000000,
+            "map_xy": [
+              3.8655380099555634,
+              -15.654316604482164
+            ],
+            "map_yaw": -3.118200738727498,
+            "native": {
+              "xyz": [
+                3.8047306187590086,
+                -15.69052656342316,
+                -0.004449648678252391
+              ],
+              "q": [
+                0.0021990664429665245,
+                7.317988066876389e-06,
+                0.9999920450538157,
+                -0.003327744328225646
+              ],
+              "brackets_ns": [
+                1420398000000,
+                1420416000000
+              ]
+            },
+            "map_native_error_m": 0.07077216932269033,
+            "map_native_yaw_error_rad": 0.016736397829153038,
+            "target_xy_error_m": 0.009486637182627749,
+            "target_yaw_error_rad": 0.02339191486229477
+          },
+          {
+            "source_ns": 1420902000000,
+            "map_xy": [
+              3.8655223151376212,
+              -15.65434564650639
+            ],
+            "map_yaw": -3.1182722107204897,
+            "native": {
+              "xyz": [
+                3.8047306187590086,
+                -15.69052656342316,
+                -0.004449648678252391
+              ],
+              "q": [
+                0.0021990664429665245,
+                7.317988066876389e-06,
+                0.9999920450538157,
+                -0.003327744328225646
+              ],
+              "brackets_ns": [
+                1420893000000,
+                1420911000000
+              ]
+            },
+            "map_native_error_m": 0.07074382727508902,
+            "map_native_yaw_error_rad": 0.016664925836161526,
+            "target_xy_error_m": 0.009500246778119045,
+            "target_yaw_error_rad": 0.023320442869304146
+          },
+          {
+            "source_ns": 1421400000000,
+            "map_xy": [
+              3.8618139131548883,
+              -15.657880353895639
+            ],
+            "map_yaw": -3.1232354033362633,
+            "native": {
+              "xyz": [
+                3.8047306187590086,
+                -15.69052656342316,
+                -0.004449648678252391
+              ],
+              "q": [
+                0.0021990664429665245,
+                7.317988066876388e-06,
+                0.9999920450538157,
+                -0.003327744328225646
+              ],
+              "brackets_ns": [
+                1421385000000,
+                1421406000000
+              ]
+            },
+            "map_native_error_m": 0.06575923886117864,
+            "map_native_yaw_error_rad": 0.011701733220387922,
+            "target_xy_error_m": 0.013497011700778496,
+            "target_yaw_error_rad": 0.0183572502535301
+          }
+        ]
+      },
+      {
+        "waypoint": 1,
+        "heading": 5,
+        "target": {
+          "position_tolerance_m": 0.05,
+          "x": 3.875,
+          "y": -15.655,
+          "yaw": -2.356194490192345
+        },
+        "sources": [
+          {
+            "source_ns": 1428402000000,
+            "map_xy": [
+              3.8552870418270313,
+              -15.64607759993686
+            ],
+            "map_yaw": -2.3617933169605787,
+            "native": {
+              "xyz": [
+                3.8043963220545964,
+                -15.690342138414897,
+                -0.004449648673214468
+              ],
+              "q": [
+                0.0020400464460243544,
+                0.0008210705314904822,
+                0.9276801655461022,
+                -0.37336935399954413
+              ],
+              "brackets_ns": [
+                1428390000000,
+                1428408000000
+              ]
+            },
+            "map_native_error_m": 0.06744786672408655,
+            "map_native_yaw_error_rad": 0.014520612540800837,
+            "target_xy_error_m": 0.02163815941377489,
+            "target_yaw_error_rad": 0.005598826768233867
+          },
+          {
+            "source_ns": 1428900000000,
+            "map_xy": [
+              3.8552216016754537,
+              -15.645072034906391
+            ],
+            "map_yaw": -2.3624579885719164,
+            "native": {
+              "xyz": [
+                3.8043963220545964,
+                -15.690342138414897,
+                -0.004449648673214468
+              ],
+              "q": [
+                0.0020400464460243544,
+                0.0008210705314904822,
+                0.9276801655461022,
+                -0.37336935399954413
+              ],
+              "brackets_ns": [
+                1428891000000,
+                1428909000000
+              ]
+            },
+            "map_native_error_m": 0.06806314215644989,
+            "map_native_yaw_error_rad": 0.013855940929463184,
+            "target_xy_error_m": 0.02213028538415883,
+            "target_yaw_error_rad": 0.0062634983795715185
+          },
+          {
+            "source_ns": 1429401000000,
+            "map_xy": [
+              3.8552216016754546,
+              -15.645072034906391
+            ],
+            "map_yaw": -2.3624579885719164,
+            "native": {
+              "xyz": [
+                3.8043963220545964,
+                -15.690342138414897,
+                -0.004449648673214468
+              ],
+              "q": [
+                0.0020400464460243544,
+                0.0008210705314904822,
+                0.9276801655461022,
+                -0.37336935399954413
+              ],
+              "brackets_ns": [
+                1429401000000,
+                1429401000000
+              ]
+            },
+            "map_native_error_m": 0.06806314215645055,
+            "map_native_yaw_error_rad": 0.013855940929463184,
+            "target_xy_error_m": 0.022130285384158035,
+            "target_yaw_error_rad": 0.0062634983795715185
+          }
+        ]
+      },
+      {
+        "waypoint": 1,
+        "heading": 6,
+        "target": {
+          "position_tolerance_m": 0.05,
+          "x": 3.875,
+          "y": -15.655,
+          "yaw": -1.5707963267948966
+        },
+        "sources": [
+          {
+            "source_ns": 1436901000000,
+            "map_xy": [
+              3.8625316904884217,
+              -15.650577214564104
+            ],
+            "map_yaw": -1.573900832815465,
+            "native": {
+              "xyz": [
+                3.804412292788477,
+                -15.689586065484097,
+                -0.004449648682087904
+              ],
+              "q": [
+                -0.0015688480751718497,
+                -0.0015409941061861469,
+                -0.7134097970736101,
+                0.700743623226264
+              ],
+              "brackets_ns": [
+                1436889000000,
+                1436907000000
+              ]
+            },
+            "map_native_error_m": 0.06999682020708202,
+            "map_native_yaw_error_rad": 0.014808451621133978,
+            "target_xy_error_m": 0.013229503886710405,
+            "target_yaw_error_rad": 0.0031045060205683317
+          },
+          {
+            "source_ns": 1437402000000,
+            "map_xy": [
+              3.8625598336117437,
+              -15.650649667141264
+            ],
+            "map_yaw": -1.5738898486842914,
+            "native": {
+              "xyz": [
+                3.804412292788477,
+                -15.689586065484097,
+                -0.004449648682087904
+              ],
+              "q": [
+                -0.0015688480751718497,
+                -0.0015409941061861469,
+                -0.7134097970736101,
+                0.700743623226264
+              ],
+              "brackets_ns": [
+                1437402000000,
+                1437402000000
+              ]
+            },
+            "map_native_error_m": 0.06997985152674413,
+            "map_native_yaw_error_rad": 0.014819435752307486,
+            "target_xy_error_m": 0.013178889776809347,
+            "target_yaw_error_rad": 0.0030935218893948235
+          },
+          {
+            "source_ns": 1437900000000,
+            "map_xy": [
+              3.862559833611744,
+              -15.650649667141263
+            ],
+            "map_yaw": -1.5738898486842914,
+            "native": {
+              "xyz": [
+                3.804412292788477,
+                -15.689586065484097,
+                -0.004449648682087904
+              ],
+              "q": [
+                -0.0015688480751718497,
+                -0.0015409941061861469,
+                -0.7134097970736101,
+                0.700743623226264
+              ],
+              "brackets_ns": [
+                1437891000000,
+                1437909000000
+              ]
+            },
+            "map_native_error_m": 0.06997985152674549,
+            "map_native_yaw_error_rad": 0.014819435752307486,
+            "target_xy_error_m": 0.013178889776809513,
+            "target_yaw_error_rad": 0.0030935218893948235
+          }
+        ]
+      },
+      {
+        "waypoint": 1,
+        "heading": 7,
+        "target": {
+          "position_tolerance_m": 0.05,
+          "x": 3.875,
+          "y": -15.655,
+          "yaw": -0.7853981633974483
+        },
+        "sources": [
+          {
+            "source_ns": 1445400000000,
+            "map_xy": [
+              3.844009460795422,
+              -15.657287680309913
+            ],
+            "map_yaw": -0.7645328068616383,
+            "native": {
+              "xyz": [
+                3.8042291506114103,
+                -15.689915074410457,
+                -0.004449648673401902
+              ],
+              "q": [
+                -0.0008315082250130802,
+                -0.0020358144337143105,
+                -0.3781157538897338,
+                0.9257557133034944
+              ],
+              "brackets_ns": [
+                1445394000000,
+                1445412000000
+              ]
+            },
+            "map_native_error_m": 0.05144919750713705,
+            "map_native_yaw_error_rad": 0.01098935660075695,
+            "target_xy_error_m": 0.031074861244917113,
+            "target_yaw_error_rad": 0.02086535653581001
+          },
+          {
+            "source_ns": 1445901000000,
+            "map_xy": [
+              3.844009460795422,
+              -15.657287680309913
+            ],
+            "map_yaw": -0.7645328068616383,
+            "native": {
+              "xyz": [
+                3.8042291506114103,
+                -15.689915074410457,
+                -0.004449648673401902
+              ],
+              "q": [
+                -0.0008315082250130803,
+                -0.0020358144337143105,
+                -0.3781157538897338,
+                0.9257557133034944
+              ],
+              "brackets_ns": [
+                1445892000000,
+                1445910000000
+              ]
+            },
+            "map_native_error_m": 0.05144919750713705,
+            "map_native_yaw_error_rad": 0.01098935660075695,
+            "target_xy_error_m": 0.031074861244917113,
+            "target_yaw_error_rad": 0.02086535653581001
+          },
+          {
+            "source_ns": 1446402000000,
+            "map_xy": [
+              3.844009460795422,
+              -15.657287680309913
+            ],
+            "map_yaw": -0.7645328068616383,
+            "native": {
+              "xyz": [
+                3.8042291506114103,
+                -15.689915074410457,
+                -0.004449648673401902
+              ],
+              "q": [
+                -0.0008315082250130803,
+                -0.0020358144337143105,
+                -0.3781157538897338,
+                0.9257557133034944
+              ],
+              "brackets_ns": [
+                1446402000000,
+                1446402000000
+              ]
+            },
+            "map_native_error_m": 0.05144919750713705,
+            "map_native_yaw_error_rad": 0.01098935660075695,
+            "target_xy_error_m": 0.031074861244917113,
+            "target_yaw_error_rad": 0.02086535653581001
+          }
+        ]
+      }
+    ],
+    "native_v2_metadata": {
+      "acknowledge_gazebo_validation": true,
+      "allowed_absolute_native_ros_clock_delta_ns": 5000000000,
+      "clock_progressions": 31453,
+      "collection_completed": true,
+      "collection_wall_sec": 207.985165467,
+      "collector_binary_sha256": "a37dea4a333244b44e562dacd84c75e184550b04aacd7e9f5d3e5d86cd8cd0b6",
+      "collector_protocol_version": 2,
+      "collector_source_sha256": "e84b8a6e0c76e8f66785c25261ef9fdb0a995e0ae148bc5897290448b257351f",
+      "complete_row_bytes": 3892035,
+      "exact_native_model": "turtlebot4",
+      "fault": "",
+      "first_clock_ns": 1295163000000,
+      "first_source_ns": 1295172000000,
+      "identical_duplicates_ignored": 0,
+      "interpretation": "Recording integrity only. Native validation truth is never supplied to ROS, localization, goals or detections; no mission or accuracy PASS is inferred.",
+      "interrupted": false,
+      "interruption_signal": 0,
+      "last_clock_ns": 1469070000000,
+      "last_source_ns": 1469067000000,
+      "malformed_samples": 0,
+      "maximum_absolute_native_ros_clock_delta_ns": 18000000,
+      "maximum_output_bytes": 2147483648,
+      "maximum_samples": 8000000,
+      "maximum_source_gap_ns": 21000000,
+      "messages_without_exact_root": 0,
+      "mission_interval_covered": true,
+      "mission_mode": "smoke",
+      "mission_pass_claimed": false,
+      "mission_result_path": "/tmp/cse180-validation/20261202-goal-angle-disabled-diag-01/mission.json",
+      "mission_status": "completed",
+      "native_root_id": 136,
+      "native_topic": "/world/warehouse/pose/info",
+      "output_bytes": 3892035,
+      "output_path": "/tmp/cse180-validation/20261202-goal-angle-disabled-diag-01/native-poses.jsonl",
+      "output_sha256": "b2e5b2cab1238f618f770f6cd7f7a9aa507935c702ae7646b5e5acf37d037289",
+      "pass": true,
+      "planned_collection_wall_sec": 600.0,
+      "preclock_messages_ignored": 127,
+      "publishes_native_or_ros_data": false,
+      "ready": true,
+      "ready_wall_sec": 2.45085049,
+      "received_messages": 11029,
+      "recorded_samples": 10902,
+      "recording_checks_pass": true,
+      "rejections": {
+      },
+      "schema_version": 1,
+      "sends_motion_or_truth_seed": false,
+      "source_context_identity": "b87712607f9690e899caf841473e235290dee5682f6d7ace67d0311f5a1abcdd",
+      "stop_reason": "matching_mission_terminal_and_native_tail",
+      "tool": "native_pose_capture",
+      "use_sim_time": true
+    },
+    "native_independent_audit": {
+      "rows_verified": 10902,
+      "source_span_ns": [
+        1295172000000,
+        1469067000000
+      ],
+      "maximum_source_gap_ns": 21000000,
+      "raw_bytes_and_hash_verified": true,
+      "finite_unit_geometry_and_strict_times_verified": true
+    },
+    "native_cancelled_terminal_live_witness_observed": false,
+    "whole_bag_integrity_check": [
+      "ok"
+    ],
+    "unbracketed_odometry_sources_excluded": [
+      1299492000000,
+      1299528000000,
+      1299564000000,
+      1299600000000,
+      1299636000000,
+      1299672000000,
+      1299708000000,
+      1299744000000,
+      1299780000000,
+      1299816000000,
+      1299852000000,
+      1299888000000,
+      1299924000000,
+      1299960000000,
+      1299996000000,
+      1300032000000,
+      1300068000000,
+      1300104000000,
+      1300140000000,
+      1300176000000,
+      1300212000000,
+      1300248000000,
+      1300284000000,
+      1300320000000,
+      1300356000000,
+      1300392000000,
+      1300428000000,
+      1300464000000,
+      1300500000000,
+      1300536000000,
+      1300572000000,
+      1300608000000,
+      1300644000000,
+      1300680000000,
+      1300716000000,
+      1300752000000,
+      1300788000000
+    ],
+    "stop_cleanup_scope": "Search reported stopped/cleanup; no independent action-stop collector used"
+  },
+  "enabled_closed_baseline": {
+    "path": "/tmp/cse180-validation/20261202-goal-convergence-diag-01",
+    "mission": {
+      "status": "failed",
+      "reason": "action_navigate_timeout",
+      "start_sim_ns": 871275000000,
+      "end_sim_ns": 973191000000,
+      "wall_duration": 124.954906298,
+      "sim_duration": 101.91600000000001,
+      "views_completed": 0,
+      "views_required": 8,
+      "stopped": true,
+      "cleanup": {
+        "cancellation_responses_received": true,
+        "nav2_parameters_restored": true,
+        "worker_reaped": true
+      },
+      "actions": [
+        {
+          "action": "navigate",
+          "heading": 0,
+          "outcome": "timeout",
+          "target": {
+            "position_tolerance_m": 0.05,
+            "x": 3.875,
+            "y": -15.655,
+            "yaw": 0.0
+          },
+          "wall_sec": 60.01933893,
+          "waypoint": 1
+        },
+        {
+          "action": "navigate",
+          "heading": 0,
+          "outcome": "timeout",
+          "target": {
+            "position_tolerance_m": 0.05,
+            "x": 3.875,
+            "y": -15.655,
+            "yaw": 0.0
+          },
+          "wall_sec": 60.005218811,
+          "waypoint": 1
+        }
+      ]
+    },
+    "predeclared_protocol": {
+      "scope": "prospective bounded one-tight-stop convergence diagnostic; NOT required16view/full acceptance",
+      "source_identity": "b87712607f9690e899caf841473e235290dee5682f6d7ace67d0311f5a1abcdd",
+      "route_index": 1,
+      "waypoints": 1,
+      "goal_wall_timeout_sec": 60,
+      "max_attempts": 2,
+      "view_wall_timeout_sec": 20,
+      "declared_gate_parameters": "unchanged StableGoalChecker/.02 innerXY/.01m/s/.02rad/s/1simsec; all normal outergates unchanged",
+      "recording": "25wallsec dedicated ROSbag afteractualactionstarted; close/stop writer before ANY SQLite reading; event timing partialdiagnostic notfullrecording",
+      "reason": "priortrialcancelledafterliveSQLitequerylikelytriggeredwriterlockfailure; retainedoriginal",
+      "pass_claimed": false
+    },
+    "recording_deviation": {
+      "declared_wall_seconds": 25,
+      "observed_log_start_recording_epoch": "1796202273.438952744",
+      "observed_log_recording_stopped_epoch": "1796202370.668005583",
+      "observed_log_duration_wall_sec": 97.229052839,
+      "metadata_recorded_span_sim_sec": 77.973,
+      "termination": "Initial25wallSIGINT didnotfinalize; rootverifiedargv/starttoken and sentgracefulTERM; recorderexit0,metadatawritten,PIDgone beforeANYSQLread"
+    },
+    "source_time_criteria": {
+      "valid_paired_sources": 2125,
+      "source_span_ns": [
+        879336000000,
+        955800000000
+      ],
+      "skipped_sources_without_map_brackets": 18,
+      "distance_m": [
+        0.005361720692653294,
+        0.1683787909393133
+      ],
+      "v_mps": [
+        0.0,
+        0.04928448273921286
+      ],
+      "w_radps": [
+        0.0,
+        0.27569957611419166
+      ],
+      "inner_xy": {
+        "count": 171,
+        "fraction": 0.08047058823529411,
+        "max_run": {
+          "first_ns": 936648000000,
+          "last_ns": 941292000000,
+          "duration_sim_sec": 4.644,
+          "samples": 130
+        }
+      },
+      "narrow_stopped": {
+        "count": 476,
+        "fraction": 0.224,
+        "max_run": {
+          "first_ns": 920376000000,
+          "last_ns": 925344000000,
+          "duration_sim_sec": 4.968,
+          "samples": 139
+        }
+      },
+      "inner_and_narrow": {
+        "count": 24,
+        "fraction": 0.011294117647058824,
+        "max_run": {
+          "first_ns": 937116000000,
+          "last_ns": 937512000000,
+          "duration_sim_sec": 0.396,
+          "samples": 12
+        }
+      },
+      "outer_xy": {
+        "count": 745,
+        "fraction": 0.35058823529411764,
+        "max_run": {
+          "first_ns": 932652000000,
+          "last_ns": 943164000000,
+          "duration_sim_sec": 10.512,
+          "samples": 293
+        }
+      },
+      "search_stopped": {
+        "count": 776,
+        "fraction": 0.36517647058823527,
+        "max_run": {
+          "first_ns": 879336000000,
+          "last_ns": 887760000000,
+          "duration_sim_sec": 8.424000000000001,
+          "samples": 235
+        }
+      },
+      "outer_and_search": {
+        "count": 318,
+        "fraction": 0.1496470588235294,
+        "max_run": {
+          "first_ns": 879336000000,
+          "last_ns": 887328000000,
+          "duration_sim_sec": 7.992000000000001,
+          "samples": 223
+        }
+      },
+      "outer_and_narrow": {
+        "count": 252,
+        "fraction": 0.11858823529411765,
+        "max_run": {
+          "first_ns": 883404000000,
+          "last_ns": 887328000000,
+          "duration_sim_sec": 3.9240000000000004,
+          "samples": 110
+        }
+      },
+      "inner_and_search": {
+        "count": 53,
+        "fraction": 0.024941176470588234,
+        "max_run": {
+          "first_ns": 904284000000,
+          "last_ns": 905364000000,
+          "duration_sim_sec": 1.08,
+          "samples": 31
+        }
+      },
+      "rotation_above_narrow_outside_inner": 1410,
+      "rotation_above_narrow_inside_inner": 130,
+      "inside_inner_stop_failure_breakdown": {
+        "inside": 171,
+        "qualified": 24,
+        "w_only": 105,
+        "v_only": 17,
+        "both": 25
+      }
+    },
+    "observed_source_interval_ns": [
+      879336000000,
+      955800000000
+    ],
+    "source_scope_limits": [
+      "One-tight-stop diagnostic failed0/8 two60wallNavigate attempts; NOTrequired16/fullmission orprofile acceptance",
+      "Bag doesnotcovercomplete diagnosticmission: startsaftermissionstart andendsbeforeterminal",
+      "XY/speed occupancy comparison omits finalviewyaw/settle/dwell/distinctimages and isNOTviewacceptance",
+      "Map/odom interpolation atodometrysourcestamps isnotexactNav2goal-checkerqueryinstrumentation",
+      "No nativeposeaccuracy orcriticcostcausal attribution",
+      "18earlyodometrysources lackmap brackets andarenotextrapolated"
+    ]
+  },
+  "separate_recorder_failure_cohort": {
+    "path": "/tmp/cse180-validation/20261202-stable-goal-02/trial-01",
+    "recorder_exit": "134",
+    "original_outcomes_reclassified": false,
+    "repaired_by_later_runs": false,
+    "scope": "Earlier cancelled16viewrun/database-locked recorderfailure and nativev1failure remain separate; see docs/stable-goal-live-validation.md"
+  },
+  "method": {
+    "database_opening": "Only after recorderexit0 and correspondingPIDgone; readonlySQLite",
+    "map_reconstruction": "Interpolate both recorded map<-odom source brackets; compose odometry at own source time. Not exactgoal-checkerquery instrumentation.",
+    "native_pairing": "Exactsource timestamp interpolation with50msmaximum bracketing; quaternion shortestarcSLERP andlinearXYZ",
+    "statistics": "Median is lower sortedmiddle; P95 nearest-rank",
+    "source_view_checks": "Recorded mapXY/yaw, nonnegativefinite stoppedspeeds, source3DTFunit/finite, settle/dwell and matchingdistinct source lists; no independentRGB/depthbytes inthisbag"
+  },
+  "limitations": [
+    "Sameworld/robot/PFhistory anddifferentactualstartingstates; correlated sequentialruns, notindependent causaltrial",
+    "First disabledNavigate stilltimedout; laterretry success alone doesnot establish a profile",
+    "Controllerparameter/action resets andlocalization evolution areother state differences",
+    "Mapframegate success doesnotprove native0.02/0.05maccuracy; lastsuccessfulNavsource native-targetdistance.078827872m vsmapdistance.017413129m",
+    "28source-nativeerrors are robotbase localization only, notpersonaccuracy orRGBvisibility",
+    "Enabledbaseline bag77.973simspan/97.229wall recorddeviation doesnotcoverwholefailedmission",
+    "Nativev2completed-path recording isnotcancelledterminal validation",
+    "Oldrecorder/nativefailureflags remainfalse; no retrospective repair"
+  ],
+  "raw_comparison_artifacts": [
+    {
+      "path": "/tmp/cse180-validation/20261202-goal-angle-disabled-diag-01/controller-after.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-goal-angle-disabled-diag-01/controller-after.yaml",
+      "bytes": 3793,
+      "sha256": "0f083e8643242b4df078b49955aee755729434d9b387aa2c105ad2bd95024ba0"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-goal-angle-disabled-diag-01/controller-before.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-goal-angle-disabled-diag-01/controller-before.yaml",
+      "bytes": 3794,
+      "sha256": "3e4af7aca0bf9b0c2209153151e5fb90155c28ad1a2cc5f7def80a64ee84e6bc"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-goal-angle-disabled-diag-01/driver.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-goal-angle-disabled-diag-01/driver.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-goal-angle-disabled-diag-01/enabled-before.txt",
+      "bytes": 23,
+      "sha256": "ce2b1a5018dc8fb72a72ab8e96335de61991f45bc0626cf4efcdb6bb8dad8f5a"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-goal-angle-disabled-diag-01/existing-search.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-goal-angle-disabled-diag-01/mission.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-goal-angle-disabled-diag-01/mission.json",
+      "bytes": 75135,
+      "sha256": "99825fe3cb193100f231bbfe866e6e64950d857c75805e18367b185fb8396dbc"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-goal-angle-disabled-diag-01/mission.json.action-0-0.json",
+      "bytes": 492,
+      "sha256": "9ac5a5ff0a6e561b5a870695427ac94b3d1b43db5b62964520bdb8a413871eb3"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-goal-angle-disabled-diag-01/mission.json.action-1-1.json",
+      "bytes": 558,
+      "sha256": "c3cb4e775ca760406dc0da7dfd134ef0b85cd2120fc419c35d850e527974c332"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-goal-angle-disabled-diag-01/mission.json.action-10-0.json",
+      "bytes": 544,
+      "sha256": "c5ea33af8424c255d7eac75bdd2412ff4d0fe467b51c0bba65bde9add9e098ee"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-goal-angle-disabled-diag-01/mission.json.action-11-0.json",
+      "bytes": 554,
+      "sha256": "df755e713f9fc7c7ac8dbd8d6cc6e115143c6526c624a225b1a3687d322ea1d3"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-goal-angle-disabled-diag-01/mission.json.action-2-1.json",
+      "bytes": 540,
+      "sha256": "4be7dc210975e29198164b93cbc11b76d5328cccb2be9901da40358ccc8d426e"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-goal-angle-disabled-diag-01/mission.json.action-3-0.json",
+      "bytes": 540,
+      "sha256": "ca9eca3f129ba128778f67c2760af646bfdf7f96469b955d3e6b4b47490e1b6a"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-goal-angle-disabled-diag-01/mission.json.action-4-0.json",
+      "bytes": 541,
+      "sha256": "8f1b34604984850124732e394451c4671e4b9b1233204b0e09a096bf8984943e"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-goal-angle-disabled-diag-01/mission.json.action-5-0.json",
+      "bytes": 541,
+      "sha256": "768f1cb5d83d102fef77170e81f06f9297a70f3937758e435eb96f493742143b"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-goal-angle-disabled-diag-01/mission.json.action-6-0.json",
+      "bytes": 540,
+      "sha256": "d13f027003e2a929e346d4a20bede5b45a752e022d870ca5b970d1b06ae41c74"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-goal-angle-disabled-diag-01/mission.json.action-7-0.json",
+      "bytes": 541,
+      "sha256": "a0e549d272d3c88399fe0865705a9d3bd7c79ca4d00b197a834678c33b522160"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-goal-angle-disabled-diag-01/mission.json.action-8-0.json",
+      "bytes": 541,
+      "sha256": "9ed6efee486395add0828eff6ca4b88c51659b7642774ee1dbac8e1b9e3efb30"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-goal-angle-disabled-diag-01/mission.json.action-9-0.json",
+      "bytes": 539,
+      "sha256": "40c498b2aaeb051dd8286e7586f7b66f11d26adbeae64e6a027b73c61fb6b239"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-goal-angle-disabled-diag-01/mission.json.detector-parameters-1.yaml",
+      "bytes": 361,
+      "sha256": "a4ce950f78d0871ddb3c1340c3972ff2bf4298a61736c7353ebdc787d3929d95"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-goal-angle-disabled-diag-01/mission.json.detector-parameters-1.yaml.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-goal-angle-disabled-diag-01/mission.json.detector-profile.json",
+      "bytes": 546,
+      "sha256": "5313cd274bfdbd545845be494f2a6f9c7a8a9a11a762b2b10f81c46d59f29754"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-goal-angle-disabled-diag-01/mission.json.events.jsonl",
+      "bytes": 65874,
+      "sha256": "ee82bcdb0c91276b4fac4cf8e324a9722410601dd646457b3ee761b53062f7e0"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-goal-angle-disabled-diag-01/mission.json.mission.log",
+      "bytes": 77571,
+      "sha256": "d2438c4352c2fedaa594decdacfb8a1f6c568f018d1a651c69c7d06a9b3b8826"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-goal-angle-disabled-diag-01/native-poses.jsonl",
+      "bytes": 3892035,
+      "sha256": "b2e5b2cab1238f618f770f6cd7f7a9aa507935c702ae7646b5e5acf37d037289"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-goal-angle-disabled-diag-01/native-poses.meta.json",
+      "bytes": 2239,
+      "sha256": "c63221cba1b26d84838ae83b73ec58665269cd8ee134c9d3ae662f7fbe18bf5b"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-goal-angle-disabled-diag-01/native.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-goal-angle-disabled-diag-01/native.log",
+      "bytes": 135,
+      "sha256": "e3a1d00c3dcbe01c6ca9e65f0fea2e902e2efe6beca148a8b6f6cf85ded81fb0"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-goal-angle-disabled-diag-01/native.pid",
+      "bytes": 8,
+      "sha256": "b887ef26a66c69e8d31043632df221a4803382a20d5bfad79afc6ba508929518"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-goal-angle-disabled-diag-01/nomotion.log",
+      "bytes": 98,
+      "sha256": "aeed3fb39da3d7f0dadd11c9c5007e4a00805532d4c81383fa02ac0b73789dab"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-goal-angle-disabled-diag-01/protocol.json",
+      "bytes": 724,
+      "sha256": "e7e05ff5fb8d45c2ad9ddadd8a4a5eca4052dbf84f777c8c14690c5cdbf60923"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-goal-angle-disabled-diag-01/raw-bag/metadata.yaml",
+      "bytes": 6205,
+      "sha256": "d26f991d1dd635b55fbacd696f58a3f1ad0ee81570449f32f996a69786d20b0f"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-goal-angle-disabled-diag-01/raw-bag/raw-bag_0.db3",
+      "bytes": 15630336,
+      "sha256": "22e955375e4c16409b07c9708191a55c74714e6a6fe88f8d77139afad11f1569"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-goal-angle-disabled-diag-01/recorder.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-goal-angle-disabled-diag-01/recorder.log",
+      "bytes": 2264,
+      "sha256": "d54cb8e8b83f8a85e73be290371b1289d7eb156e29840d73c867b51bca82203f"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-goal-angle-disabled-diag-01/recorder.pid",
+      "bytes": 8,
+      "sha256": "2405c2a5a47542315324333b6409cb9856ba68382a2354b921c00c7fbbed572a"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-goal-angle-disabled-diag-01/restore-enabled.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-goal-angle-disabled-diag-01/restore-enabled.log",
+      "bytes": 25,
+      "sha256": "84faa647db364aa046e3cc9c6360efef085aba3f491306faa643f1eb8dbf1e4b"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-goal-angle-disabled-diag-01/run.sh",
+      "bytes": 3311,
+      "sha256": "1c903811cc170a2aee47f504e12b03483171cd5f415c2ae0a3a5272e88c18fac"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-goal-angle-disabled-diag-01/set-disabled.log",
+      "bytes": 25,
+      "sha256": "84faa647db364aa046e3cc9c6360efef085aba3f491306faa643f1eb8dbf1e4b"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-goal-angle-disabled-diag-01/wrapper.log",
+      "bytes": 1039,
+      "sha256": "ec30e28527b5d17f2a965ca29b371b37586fc5fa5770a49f140e1619b371c73e"
+    }
+  ],
+  "raw_baseline_artifacts": [
+    {
+      "path": "/tmp/cse180-validation/20261202-goal-convergence-diag-01/protocol.json",
+      "bytes": 745,
+      "sha256": "8a82a313115dbb8f4101a93b0359c57b88b5b1d3e2f4f81e0660c6b0215ae922"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-goal-convergence-diag-01/run.sh",
+      "bytes": 1678,
+      "sha256": "75f5f41f134f2e08472e5073d3130424f8bcb77e7036892947ab88223f9dddd1"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-goal-convergence-diag-01/mission.json",
+      "bytes": 31782,
+      "sha256": "b7d81bf5e4eed6be48437731af9b3853259bf0ef845ff1c8a32481df3be11f97"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-goal-convergence-diag-01/mission.json.events.jsonl",
+      "bytes": 16131,
+      "sha256": "c17f165bc10c1ae7b0589ff673b9c960201a3e0d22af601541a2e47e7e44a47e"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-goal-convergence-diag-01/mission.exit",
+      "bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-goal-convergence-diag-01/recorder.log",
+      "bytes": 2139,
+      "sha256": "69acd0402424e38b6f6e4d5008ca76962205b7f1640a98a140196e41493fb322"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-goal-convergence-diag-01/recorder.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-goal-convergence-diag-01/recorder.pid",
+      "bytes": 7,
+      "sha256": "d9291ec27795646b1ef3bee9ac800d1d7bde1a4d80f2069b3978bc12dd784794"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-goal-convergence-diag-01/recorder-term-request.json",
+      "bytes": 796,
+      "sha256": "18c033b63de8564e51baece31b1d558beaa85cca8eb12e424ca72b608aae10a9"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-goal-convergence-diag-01/closed-diagnostic/metadata.yaml",
+      "bytes": 6875,
+      "sha256": "747757d8542e7cc667dbcdc664811f2171f620540e6ea6b03e3d7209c1029535"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-goal-convergence-diag-01/closed-diagnostic/closed-diagnostic_0.db3",
+      "bytes": 4009984,
+      "sha256": "2db609807a26f1ab7b0a6918c62e58b69cc756ee9b66b98320e7a20b76218a39"
+    }
+  ],
+  "separate_failure_artifacts": [
+    {
+      "path": "/tmp/cse180-validation/20261202-stable-goal-02/trial-01/mission.json",
+      "bytes": 177021,
+      "sha256": "55b18cbc3e5c4d873a3f58bb3725a0d930a21a347f41e8f5de912d910fd14d4d"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-stable-goal-02/trial-01/recorder.exit",
+      "bytes": 4,
+      "sha256": "e726b440cc164001999e718b51780d80314709efe06e7857282377be9111127b"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-stable-goal-02/trial-01/recorder.log",
+      "bytes": 2141,
+      "sha256": "095a85f78287798528b9112716267528cf95067414a6fded76992957246f2947"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-stable-goal-02/trial-01/native-poses.meta.json",
+      "bytes": 2230,
+      "sha256": "be4d99c843f71eda37fbd13e97f56a847f92afec3efb5b7849850982db2621e3"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-stable-goal-02/trial-01/native-poses.exit",
+      "bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    }
+  ],
+  "offline_artifacts": [
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/validation-tools/native_pose_capture.cpp",
+      "bytes": 26001,
+      "sha256": "e84b8a6e0c76e8f66785c25261ef9fdb0a995e0ae148bc5897290448b257351f"
+    },
+    {
+      "path": "/tmp/cse180-native-capture-v2-20261202/build/native_pose_capture",
+      "bytes": 2657896,
+      "sha256": "a37dea4a333244b44e562dacd84c75e184550b04aacd7e9f5d3e5d86cd8cd0b6"
+    },
+    {
+      "path": "/tmp/cse180-goal-angle-comparison-20261202/analyze.rb",
+      "bytes": 8304,
+      "sha256": "56558e1bbef57f7dd76861e4e9d284a3e2fd2fc3c3b199808bcb22affc383491"
+    },
+    {
+      "path": "/tmp/cse180-goal-angle-comparison-20261202/finalize-analysis.rb",
+      "bytes": 812,
+      "sha256": "9153459c278f7fbfab52e38dc4da3732833ef4e92bedb44f988943c40cb1aaf2"
+    },
+    {
+      "path": "/tmp/cse180-goal-angle-comparison-20261202/analysis.json",
+      "bytes": 4562121,
+      "sha256": "11d20e4eaa67f692b8f8821061bf1a7f6d35eec54c8e3e21acd1e1dbaf69d737"
+    },
+    {
+      "path": "/tmp/cse180-goal-angle-comparison-20261202/record-evidence.rb",
+      "bytes": 8766,
+      "sha256": "71d384592efcdc2a2cb97c70e2a217cdee236c373d273b6c402d6b46e0790011"
+    },
+    {
+      "path": "/tmp/cse180-closed-goal-convergence-analysis-20261202/analyze.rb",
+      "bytes": 4030,
+      "sha256": "07878dc1c5da043f576ece620aa2ee976ed205f653f755c8c0557fe6ef9dd5c3"
+    },
+    {
+      "path": "/tmp/cse180-closed-goal-convergence-analysis-20261202/analysis.json",
+      "bytes": 1256357,
+      "sha256": "6044ecc976fe16a55614fe948b9837e027c5631304aa60acc676beee4a9ca671"
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/validation-tools/offline-bag-cdr.rb",
+      "bytes": 3179,
+      "sha256": "159fa8ce8d68a6d23b6c70b34b2ad1656156d547195816a9ce28ecd6da220ec6"
+    },
+    {
+      "path": "/tmp/cse180-native-capture-v2-20261202/offline-evidence.json",
+      "bytes": 8227,
+      "sha256": "738c3fce03d539f9c3b393e87ee5e766f53e2a43002bb6fa2919f53c76037fe2"
+    },
+    {
+      "path": "/tmp/cse180-native-capture-v2-20261202/self-test.json",
+      "bytes": 177,
+      "sha256": "f217e8f144cbf43866e8b25a5cbd7675d89bca1b53741adb938fe483c87d7b5a"
+    }
+  ],
+  "reproduction": {
+    "exact_reproduction_checked": true,
+    "exact_analysis_sha256": "11d20e4eaa67f692b8f8821061bf1a7f6d35eec54c8e3e21acd1e1dbaf69d737",
+    "exact_reproduced_analysis_sha256": "11d20e4eaa67f692b8f8821061bf1a7f6d35eec54c8e3e21acd1e1dbaf69d737",
+    "commands": [
+      "ruby /tmp/cse180-goal-angle-comparison-20261202/analyze.rb > /tmp/NEW_COMPARISON_ANALYSIS.json",
+      "ruby /tmp/cse180-goal-angle-comparison-20261202/finalize-analysis.rb /tmp/NEW_COMPARISON_ANALYSIS.json"
+    ],
+    "scope": "Offline closed-input readers only, never initializes ROS or moves robot"
+  },
+  "documentation": {
+    "path": "/MRTP/CSE180/src/CSE_180_Project/docs/goal-angle-comparison.md",
+    "bytes": 6431,
+    "sha256": "d6cbb83eadd6989d5c2ef6abcc4c9ed5d9154cb235788492bda6677ba665183b"
+  },
+  "preparation": {
+    "production_code_configuration_edits": false,
+    "ROS_Gazebo_build_Git_called": false,
+    "active_SQLite_reads": false
+  }
+}
