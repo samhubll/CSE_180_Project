@@ -1,0 +1,8 @@
+{
+  "scope": "Historical broad73 continuous certificate comparison tables retained before current74 publication",
+  "header_sha256": "ec604d31a2a2b1fe589a0e2278a8a895b48ea9981034e40b6fd591776a18c56b",
+  "artifacts": {
+    "docs/assets/coverage-continuous2d-certificate-losses-baseline73-broad.csv": "bb129615de39228e1c8384d77405657ec0319471613f703cd844a9b5bdfd2fa9",
+    "docs/assets/coverage-continuous2d-certificate-gains-baseline73-broad.csv": "d1b92afac8c83629ece48940fb8d3b1c85806a2a03f700190f283c6cc7cdd3e3"
+  }
+}

@@ -1,0 +1,120 @@
+{
+  "E7_pass_claimed": false,
+  "actual_detector_roi_verified": false,
+  "all_body_orientations_verified": false,
+  "base_xy_yaw": [
+    5.525,
+    0.245,
+    0.7853981633974483
+  ],
+  "camera_height_interval_m": [
+    0.2,
+    0.3
+  ],
+  "full_coverage": false,
+  "maximum_visual_xy_radius_m": 0.3589161881177833,
+  "production_xy_gate_m": 0.25,
+  "recognition_verified": false,
+  "records": [
+    {
+      "continuous_calibrated_framing": true,
+      "continuous_fixed_collision_los": true,
+      "height_band_m": [
+        0.4,
+        1.3
+      ],
+      "source_xy_disk_m": 0.25,
+      "target_root_square_half_m": 0.0
+    },
+    {
+      "continuous_calibrated_framing": true,
+      "continuous_fixed_collision_los": true,
+      "height_band_m": [
+        0.4,
+        1.3
+      ],
+      "source_xy_disk_m": 0.25,
+      "target_root_square_half_m": 0.015
+    },
+    {
+      "continuous_calibrated_framing": true,
+      "continuous_fixed_collision_los": true,
+      "height_band_m": [
+        0.4,
+        1.3
+      ],
+      "source_xy_disk_m": 0.5,
+      "target_root_square_half_m": 0.0
+    },
+    {
+      "continuous_calibrated_framing": true,
+      "continuous_fixed_collision_los": true,
+      "height_band_m": [
+        0.4,
+        1.3
+      ],
+      "source_xy_disk_m": 0.5,
+      "target_root_square_half_m": 0.015
+    },
+    {
+      "continuous_calibrated_framing": true,
+      "continuous_fixed_collision_los": true,
+      "height_band_m": [
+        0.02,
+        1.75
+      ],
+      "source_xy_disk_m": 0.25,
+      "target_root_square_half_m": 0.0
+    },
+    {
+      "continuous_calibrated_framing": true,
+      "continuous_fixed_collision_los": true,
+      "height_band_m": [
+        0.02,
+        1.75
+      ],
+      "source_xy_disk_m": 0.25,
+      "target_root_square_half_m": 0.015
+    },
+    {
+      "continuous_calibrated_framing": true,
+      "continuous_fixed_collision_los": true,
+      "height_band_m": [
+        0.02,
+        1.75
+      ],
+      "source_xy_disk_m": 0.5,
+      "target_root_square_half_m": 0.0
+    },
+    {
+      "continuous_calibrated_framing": true,
+      "continuous_fixed_collision_los": true,
+      "height_band_m": [
+        0.02,
+        1.75
+      ],
+      "source_xy_disk_m": 0.5,
+      "target_root_square_half_m": 0.015
+    }
+  ],
+  "residual_rotation_bound_deg": 2,
+  "route_stops": 74,
+  "scope": "Declared source-body geometry validation at the current broad stop",
+  "source_heading_bound_deg": 10,
+  "source_visual_vertices": 1289,
+  "valid_roi_depth_support_verified": false,
+  "validation_body_root_xyz": [
+    8.495,
+    4.055,
+    0.0
+  ],
+  "validation_body_yaw_rad": -1.5707963267948966,
+  "waypoint": 6,
+  "coverage_header_sha256": "eef3f912a685eebd3a47612b3f5fe7a6c7d1c1579729643fd449b1acd422409b",
+  "validation_pose_source": "Geometry-derived diagnostic root/orientation supplied to offline checker; no spawned pose or production input claimed",
+  "fixed_scene_sha256": "91bd5cc669b9798f1cc0f2c49d812bb6cccd18b839ab9de65bbc1a3c26eb9f96",
+  "source_visual_sha256": "5a5508f4adf0b69df858727b8dbce97fc6e735f35c72da9aaf0fc7b364e20db3",
+  "source_sha256": {
+    "docs/coverage-tools/broad-viewpoint-check.cpp": "9e91c7c584e4e92a51e28e03cacec2bce6d0f60082fd7db17eaeb34e4e03c3b9"
+  }
+}

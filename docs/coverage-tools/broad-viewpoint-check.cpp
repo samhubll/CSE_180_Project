@@ -6,8 +6,8 @@
 
 int main(int argc, char ** argv)
 {
-  if (argc != 7) {
-    std::cerr << "broad_viewpoint SCENE.json VISUAL.obj OUTDIR BODY_ROOT_X BODY_ROOT_Y BODY_YAW\n";
+  if (argc != 7 && argc != 8) {
+    std::cerr << "broad_viewpoint SCENE.json VISUAL.obj OUTDIR BODY_ROOT_X BODY_ROOT_Y BODY_YAW [WAYPOINT]\n";
     return 2;
   }
   try {
@@ -41,8 +41,11 @@ int main(int argc, char ** argv)
       throw std::runtime_error("Declared visual framing cylinder does not enclose input");
     }
     target_xy = hull(target_xy);
-    if (sc::warehouse_waypoints().size() < 4) {throw std::runtime_error("Missing broad stop");}
-    const auto waypoint = sc::warehouse_waypoints()[3];
+    const std::size_t waypoint_number = argc == 8 ? std::stoul(argv[7]) : 4;
+    if (waypoint_number == 0 || waypoint_number > sc::warehouse_waypoints().size()) {
+      throw std::runtime_error("Missing requested validation stop");
+    }
+    const auto waypoint = sc::warehouse_waypoints()[waypoint_number - 1];
     View view;
     view.x = waypoint.x; view.y = waypoint.y; view.yaw = waypoint.yaw;
     view.gate = waypoint.position_tolerance_m;
@@ -80,7 +83,7 @@ int main(int argc, char ** argv)
     }
     const json result = {{"scope",
       "Declared source-body geometry validation at the current broad stop"},
-      {"route_stops", sc::warehouse_waypoints().size()}, {"waypoint", 4},
+      {"route_stops", sc::warehouse_waypoints().size()}, {"waypoint", waypoint_number},
       {"base_xy_yaw", {view.x, view.y, view.yaw}},
       {"production_xy_gate_m", waypoint.position_tolerance_m},
       {"validation_body_root_xyz", {root.x, root.y, root.z}}, {"validation_body_yaw_rad", body_yaw},

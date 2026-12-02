@@ -1,14 +1,22 @@
-# Current broad 73 replacement: improved nominal coverage, explicit robust losses
+# Historical broad73 replacement: nominal improvement, explicit robust losses
 
-The current header SHA256 is
+This historical header SHA256 is
 `ec604d31a2a2b1fe589a0e2278a8a895b48ea9981034e40b6fd591776a18c56b`.
 Stop 4 is `(3.575,-4.0)`, first yaw π, ordinary xy gate 0.25 m. The former
 stop 4 becomes 5; the former tight stop 5 `(5.525,.245)` is removed. The route
 remains 73 stops/584 views; stops 1–3 and 6–73 are unchanged. This refinement
 uses fixed warehouse/map geometry independently of actual person positions.
-The [annotated map](../assets/coverage-plan.png),
-[scoped asset record](../assets/coverage-route-assets-reproduction.json) and
-[aggregate checks](../assets/coverage-reproduction-checks.json) pin the new header.
+The [archived annotated map](../assets/coverage-plan-baseline73-broad.png),
+[scoped asset record](../assets/coverage-route-assets-reproduction-baseline73-broad.json) and
+[aggregate checks](../assets/coverage-reproduction-checks-baseline73-broad.json) pin the new header.
+
+The current route is documented in [restored-viewpoint.md](restored-viewpoint.md).
+Its 74th view restores these historical 44 certificate losses; this historical
+record and its JSON hashes remain unchanged. To reproduce this predecessor
+with the commands below, put `-Idocs/coverage-tools/baseline73-broad` before
+`-Isearch/include` for each current-route compile and use the archived broad73
+gap/sensitivity/map inputs. The old publisher overwrites current artifact names;
+use an isolated source copy when reproducing this historical publication.
 
 The prior tight 73 header and exact artifacts remain
 `baseline73-shelfedge-xy03`; the [archive manifest](../assets/coverage-archive-baseline73-shelfedge-xy03.json)
@@ -35,7 +43,7 @@ from all 3496 current native gaps.
 
 The new stop has exact nominal clearance 1.395 m and accepted-disk lower bound
 1.145 m. The route has 36 gates of 0.05 m, one of 0.03 m (stop 50), and 36 of 0.25 m.
-The74-row [leg table](../assets/coverage-route-legs.csv) includes the offline
+The 74-row [leg table](../assets/coverage-route-legs-baseline73-broad.csv) includes the offline
 ordering seed and closure. Grid legs are not Nav 2 paths or actual movement.
 No new live planning or mission PASS is asserted here.
 
@@ -45,7 +53,7 @@ There are **44 lost certificates and one gained**, leaving **38,236 unproved
 squares**, including 35,185 current nominal-visible centers. These are failures
 of a sufficient continuous bound, not observations of missed people. The
 [global comparison](../data/coverage-global-audit-broad73.json) retains input
-hashes and raw-table hashes; the [loss table](../assets/coverage-continuous2d-certificate-losses.csv)
+hashes and raw-table hashes; the [loss table](../assets/coverage-continuous2d-certificate-losses-baseline73-broad.csv)
 retains every loss. Losses lie atx 8.225–8.555, y 4.055–4.175 m, with exact map
 clearance 0.045–0.171026 m, outside the 0.45 m robot-center component. They remain
 in the full-floor denominator.

@@ -1,9 +1,12 @@
 # Proposed shelf-edge camera diagnostic — not yet run
 
 The original nominal pixel prediction below belongs to the former tight73
-stop 5. The current route uses broad stop 4; its separate
+stop 5. The broad73 predecessor used broad stop 4; its separate
 [geometry validation record](data/geometry-broad-viewpoint-validation.json)
-and [audit](coverage-tools/broad-viewpoint.md) retain the current header hash.
+and [audit](coverage-tools/broad-viewpoint.md) retain that historical header hash.
+The current74 route retains broad stop 4 and adds ordinary stop 6; its
+[separate validation](data/geometry-restored74-view-validation.json) pins
+header `eef3f912a685eebd3a47612b3f5fe7a6c7d1c1579729643fd449b1acd422409b`.
 The body pose remains validation metadata, never production input. Neither
 prediction is actual RGB/depth/detector evidence; the live diagnostic is still
 unrun.
@@ -22,7 +25,7 @@ sampled -12° to +2° yaw interval; that finite negative test does not prove
 all-yaw impossibility.
 
 The viewpoint was independently selected from fixed warehouse geometry before
-any actual placement: current **stop 5**, base **(5.525,0.245)**, heading **5**
+any actual placement: former tight73 **stop 5**, base **(5.525,0.245)**, heading **5**
 (225°). Using the source visual OBJ, nominal pitch 0, camera map height
 0.24353 m and the recorded 320×240 intrinsics predicts a box approximately
 **u=193.535–206.558, v=76.195–127.327**. Its central half is
@@ -56,3 +59,44 @@ half. These are mesh vertices, not pixels. Upper-band clearance therefore
 cannot substitute for measured central-ROI depth support, and neither band
 establishes actual YOLO box shape, recognition or localization. The fixture
 and image/depth checks above remain unperformed.
+
+## Restored74 eastern geometry diagnostic, also not run live
+
+The geometry-derived standing-prism roots **(8.495,4.055,0)** and
+**(8.525,4.055,0)** at yaw **−π/2** have fixed-scene separation lower bounds
+0.031418 m. Subtracting a complete native-cell translation radius
+√2×0.015 m and the declared prism's maximum XY rotation displacement for
+±1° leaves a positive 0.002289614 m bound. Thus both entire closed root
+squares, for that orientation interval and source collider at ground z0,
+are physically feasible in this fixed collision model. Their union is
+x[8.480,8.540], y[4.040,4.070], area 0.0018 m². These are validation-body
+placements, not measured people or universal human dimensions. The native
+feasibility exploration remains outside Git; the published current view
+certificate below uses the first root at the single yaw −π/2.
+
+Current stop 6 was chosen using the fixed-map certificate-loss cluster,
+independently of a simulator fixture. At its first heading π/4, the
+[current visual-envelope result](data/geometry-restored74-view-validation.json)
+reports clear swept fixed-collision LOS and calibrated framing for both
+z[0.4,1.3] and z[0.02,1.75] at that first root/orientation. It tests source
+XY disks 0.25 and 0.50 m, ±10° yaw, camera height[0.20,0.30], residual
+rotation≤2°, and target-root half-squares 0 and0.015 m. All eight cases pass
+both conditional geometry checks. All-body-yaw, actual ROI-depth and
+recognition flags remain false. The two feasible body cells do not explain
+all remaining global floor, and this result is not E7 PASS.
+
+Reproduce this particular validation result after compiling the portable
+checker and extracting the fixed scene as in the
+[restored74 audit](coverage-tools/restored-viewpoint.md):
+
+```bash
+"$restored_run/body-view-tool" "$restored_run/scene.json" \
+ /root/.gz/fuel/fuel.gazebosim.org/openrobotics/models/malevisitoronphone/2/meshes/MaleVisitorStatic.obj \
+ "$restored_run/body-view" 8.495 4.055 -1.5707963267948966 6
+```
+
+The source visual OBJ hash is pinned in the result. No new fixture was
+spawned, no required scoring scenario was edited, and no actual camera,
+depth or recognition check was performed for this diagnostic. A later live
+test still needs native model-pose/nonpenetration checks and the independent
+image/depth/TF evidence described above.

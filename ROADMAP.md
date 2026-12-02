@@ -109,7 +109,7 @@ sensor reach to choose the route, not knowledge of where default people stand.
 Measurement and planning deliverables are recorded in
 [detector-range.md](docs/detector-range.md) and
 [coverage-plan.md](docs/coverage-plan.md). Full coverage acceptance remains
-**unproven**: the current 73-stop plan uses independently measured 2.7–8 m
+**unproven**: the current 74-stop plan uses independently measured 2.7–8 m
 radial range and a separate 2.611 m optical-depth minimum. It has approximately
 99.7542% native-grid known-free visibility, leaving 3.1464 m² edge-floor gaps. Each
 coarse safe target has a fixed viewpoint/heading passing 27 pose/yaw probes;
@@ -146,7 +146,7 @@ Acceptance: a complete default-world mission reaches its phases in order,
 perception remains live during movement, navigation failures are handled,
 and the robot returns to its actual recorded home within 0.25 m xy and
 0.10 rad yaw, with successful actions, stopped motion and verified cleanup.
-The full compiled route has 73 stops and 584 required views. Record achieved
+The full compiled route has 74 stops and 592 required views. Record achieved
 view evidence, actual home error and task results. Use Nav2 for motion and
 obstacle avoidance; a smoke subset or planned path does not satisfy acceptance.
 

@@ -1,0 +1,113 @@
+{
+  "kind": "historical_baseline73_broad_archive",
+  "header_path": "docs/coverage-tools/baseline73-broad/search/coverage_plan.hpp",
+  "header_sha256": "ec604d31a2a2b1fe589a0e2278a8a895b48ea9981034e40b6fd591776a18c56b",
+  "scope": "Exact bytes of immediate previous current artifacts archived before the route74 addition; no new runtime claim. Strong-safe, pose-sensitivity and general reproduction-check artifacts are preserved here before their separate reruns.",
+  "artifacts": [
+    {
+      "current_path": "docs/assets/coverage-plan.svg",
+      "historical_path": "docs/assets/coverage-plan-baseline73-broad.svg",
+      "sha256": "710475bb1013136e1242a16bf39da725e05eb979100e1047435a3ee482f07b0d"
+    },
+    {
+      "current_path": "docs/assets/coverage-plan.png",
+      "historical_path": "docs/assets/coverage-plan-baseline73-broad.png",
+      "sha256": "b9bb1381de57e6737d0355e3d237bd47cab5b5a42896557f511aea75f9e6c469"
+    },
+    {
+      "current_path": "docs/assets/coverage-metrics.json",
+      "historical_path": "docs/assets/coverage-metrics-baseline73-broad.json",
+      "sha256": "75513104a641a247959d38c98964c7ec0813939150a7a3b28c354b7e73f0f6d9"
+    },
+    {
+      "current_path": "docs/assets/coverage-coarse-metrics.json",
+      "historical_path": "docs/assets/coverage-coarse-metrics-baseline73-broad.json",
+      "sha256": "fd4daa96d26d0af0c7ced0e32211d81b4563d2f2e37f66f0e11c6b448109b64d"
+    },
+    {
+      "current_path": "docs/assets/coverage-route-details.json",
+      "historical_path": "docs/assets/coverage-route-details-baseline73-broad.json",
+      "sha256": "6c12094aa236b413f93064c73bffb3dde28a7e17aedd54dc90c0696862a94852"
+    },
+    {
+      "current_path": "docs/assets/coverage-route-legs.csv",
+      "historical_path": "docs/assets/coverage-route-legs-baseline73-broad.csv",
+      "sha256": "2a7e5ed5f7033bfae433373c36bd21a7aab5404731794edab5f7c3aef4d843c9"
+    },
+    {
+      "current_path": "docs/assets/coverage-gap-clearance-histogram.csv",
+      "historical_path": "docs/assets/coverage-gap-clearance-histogram-baseline73-broad.csv",
+      "sha256": "fa5fcf88e7e147d1f52d46bd4bd2a1a664ede648bffe4a65df127bb55b5f9544"
+    },
+    {
+      "current_path": "docs/assets/coverage-refinement-pool.csv",
+      "historical_path": "docs/assets/coverage-refinement-pool-baseline73-broad.csv",
+      "sha256": "91bf343358c23908401e7e26e22afcfb38bfb7d54376dac16b30733eee5b3b03"
+    },
+    {
+      "current_path": "docs/assets/coverage-validation.txt",
+      "historical_path": "docs/assets/coverage-validation-baseline73-broad.txt",
+      "sha256": "cda06a0eb864cdd9f40481892e30abcd183ad82a7fe80c0ecf1161cfa535111f"
+    },
+    {
+      "current_path": "docs/assets/coverage-gaps.csv",
+      "historical_path": "docs/assets/coverage-gaps-baseline73-broad.csv",
+      "sha256": "e5a4253c6f335b15df1a859ff06576252e6d5cc8b5d45e58752ddf22000075f4"
+    },
+    {
+      "current_path": "docs/assets/coverage-fine-gaps.csv",
+      "historical_path": "docs/assets/coverage-fine-gaps-baseline73-broad.csv",
+      "sha256": "590193ae69aded7862d9904492d2fdfb90c8bdcf649eb5a4b40dd99524d72cc5"
+    },
+    {
+      "current_path": "docs/assets/coverage-waypoints.csv",
+      "historical_path": "docs/assets/coverage-waypoints-baseline73-broad.csv",
+      "sha256": "de4afec3dc7753fa16fe50ee562f5a7fced3111803e8b41dd02d73feea047a16"
+    },
+    {
+      "current_path": "docs/assets/coverage-fine-waypoints.csv",
+      "historical_path": "docs/assets/coverage-fine-waypoints-baseline73-broad.csv",
+      "sha256": "de4afec3dc7753fa16fe50ee562f5a7fced3111803e8b41dd02d73feea047a16"
+    },
+    {
+      "current_path": "docs/assets/coverage-goal-disks.csv",
+      "historical_path": "docs/assets/coverage-goal-disks-baseline73-broad.csv",
+      "sha256": "6b056676ff67842423bf8b997e3e48f2288cd81ae66cec7ec6ee6c49fa9bcb40"
+    },
+    {
+      "current_path": "docs/assets/coverage-comparison.csv",
+      "historical_path": "docs/assets/coverage-comparison-baseline73-broad.csv",
+      "sha256": "c64467e6c3409204fd418aa7ac0b2233a27b4d430667a00462931406cc6cbe25"
+    },
+    {
+      "current_path": "docs/assets/coverage-route-assets-reproduction.json",
+      "historical_path": "docs/assets/coverage-route-assets-reproduction-baseline73-broad.json",
+      "sha256": "d0f3f503b00847f8961c00fa19dcd0d39937d2427a093b3effa0d1988cf33fee"
+    },
+    {
+      "current_path": "docs/assets/coverage-strong-safe-gaps.csv",
+      "historical_path": "docs/assets/coverage-strong-safe-gaps-baseline73-broad.csv",
+      "sha256": "cb03905210ef403d5021af75b767701695f8c5af291c6e9e66d32ff3ad28e818"
+    },
+    {
+      "current_path": "docs/assets/coverage-strong-safe-witnesses.csv",
+      "historical_path": "docs/assets/coverage-strong-safe-witnesses-baseline73-broad.csv",
+      "sha256": "17917a613194359b9e682e37f5099073956b83c44f6b9b7abe26c20923c92134"
+    },
+    {
+      "current_path": "docs/assets/coverage-strong-safe-summary.json",
+      "historical_path": "docs/assets/coverage-strong-safe-summary-baseline73-broad.json",
+      "sha256": "08d8fc7523dd2894e6147c50a6433419c6127286ec369fc1ba20482c0eebf033"
+    },
+    {
+      "current_path": "docs/assets/coverage-pose-sensitivity.csv",
+      "historical_path": "docs/assets/coverage-pose-sensitivity-baseline73-broad.csv",
+      "sha256": "9524555e221fa35dd915a4588b649b5a33092719d5def789d3df21d41c6c7e8e"
+    },
+    {
+      "current_path": "docs/assets/coverage-reproduction-checks.json",
+      "historical_path": "docs/assets/coverage-reproduction-checks-baseline73-broad.json",
+      "sha256": "4b63a499945df87e78f075cc50b178d193faab6d75ddcaf1361153aa97e5d0df"
+    }
+  ]
+}

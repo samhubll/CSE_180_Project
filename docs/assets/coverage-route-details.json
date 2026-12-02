@@ -1,18 +1,18 @@
 {
   "critical_0_03": 1,
-  "four_connected_travel_before_return_m": 387.12,
+  "four_connected_travel_before_return_m": 388.32,
   "minimum_conservative_nominal_m": 0.4587867965644027,
   "nominal_seed_return_m": 0.78,
-  "ordinary_0_25": 36,
+  "ordinary_0_25": 37,
   "source_is_geometry_only": true,
   "tight_0_05": 36,
-  "total_nominal_grid_travel_m": 387.9,
-  "waypoints": 73,
+  "total_nominal_grid_travel_m": 389.09999999999997,
+  "waypoints": 74,
   "coverage_input_sha256": {
-    "search/include/search/coverage_plan.hpp": "ec604d31a2a2b1fe589a0e2278a8a895b48ea9981034e40b6fd591776a18c56b",
+    "search/include/search/coverage_plan.hpp": "eef3f912a685eebd3a47612b3f5fe7a6c7d1c1579729643fd449b1acd422409b",
     "search/test/coverage_map.cpp": "236abaa549c1cbcdb0c7b14c3878cffac959523226fe8ec03b36b750167720f1",
     "docs/coverage-tools/route-details.cpp": "bdae129d08b4bd5323b449dca3969d527b31bd439445eaa8dad70914d78182eb",
-    "docs/coverage-tools/route-assets-record.rb": "70cdf022854db67886d9ab1f4424f35667dada82c8bc6d2ce25c91d0a506126e"
+    "docs/coverage-tools/route-assets-record.rb": "f05d9ff3009697039e25dda6f21300f661bfee6854bd347fea2234aefd0ac995"
   },
   "map_sha256": "934ce2ca1feacc2216b68142349c6ebb3e46cc7c76fd80a9c2d2a6fb85ba7ff7"
 }

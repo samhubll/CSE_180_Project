@@ -43,8 +43,8 @@ inline bool in_view(double bearing, double heading, double fov = kHorizontalFovR
 }
 
 // Fixed-map geometry only; exact-pose sampled visibility is not execution proof.
-// The 73-stop route retains all baseline72/min2.7 native visible floor.
-// A shelf-edge addition addresses a model-feasible gap in the source-world audit.
+// The 74-stop route retains all broad73 native visible floor.
+// The ordinary northeast view restores 44 continuous 2D cell certificates.
 // New near-range trials support radial >=2.7 m and optical depth >=2.611 m.
 // Low-clearance edge gaps remain; see docs/coverage-plan.md.
 inline const std::vector<Waypoint> & warehouse_waypoints()
@@ -55,6 +55,7 @@ inline const std::vector<Waypoint> & warehouse_waypoints()
     {3.5, -11.5, 3.1419999999999999, 0.25},
     {3.575, -4.0, 3.141592653589793, 0.25},
     {2.8250000000000002, -1.5549999999999999, 0, 0.050000000000000003},
+    {5.525, 0.245, 0.7853981633974483, 0.25},
     {4.9249999999999998, 4.5949999999999998, 0.58904862254808599, 0.050000000000000003},
     {6.5, 5.5, 0.27800000000000002, 0.25},
     {0.875, 5.7949999999999999, 0, 0.050000000000000003},

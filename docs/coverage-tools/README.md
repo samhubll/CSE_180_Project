@@ -26,7 +26,7 @@ Keep generated output outside the source tree. The examples use:
 mkdir -p /tmp/cse180-coverage-proof-repro
 ```
 
-## Retained common-error counterexamples: 70 versus current 73 stops
+## Retained common-error counterexamples: 70 versus current 74 stops
 
 `pose-counterexamples.cpp` evaluates the reachable safe target grid at 0.15 m.
 It tests the center and eight position directions at each waypoint's own xy
@@ -46,14 +46,14 @@ g++ -std=c++17 -O3 -Wall -Wextra -Wpedantic \
   > /tmp/cse180-coverage-proof-repro/counter70-summary.txt
 
 g++ -std=c++17 -O3 -Wall -Wextra -Wpedantic -Isearch/include \
-  docs/coverage-tools/pose-counterexamples.cpp -o /tmp/coverage_counter73
-/tmp/coverage_counter73 /opt/ros/jazzy/share/nav2_bringup/maps/warehouse.pgm \
-  /tmp/cse180-coverage-proof-repro/counter73 \
-  > /tmp/cse180-coverage-proof-repro/counter73-summary.txt
+  docs/coverage-tools/pose-counterexamples.cpp -o /tmp/coverage_counter74
+/tmp/coverage_counter74 /opt/ros/jazzy/share/nav2_bringup/maps/warehouse.pgm \
+  /tmp/cse180-coverage-proof-repro/counter74 \
+  > /tmp/cse180-coverage-proof-repro/counter74-summary.txt
 ```
 
 Expected: the 70-stop fixture has a worst-case 14-sample safe gap and 22
-unique counterexample targets; the current 73-stop route has zero safe misses
+unique counterexample targets; the current 74-stop route has zero safe misses
 in all 27 cases. The retained baseline is
 [coverage-safe-counterexamples-baseline70.csv](../assets/coverage-safe-counterexamples-baseline70.csv).
 Output names end in `-counterexamples.csv`; a header-only result means no
@@ -76,15 +76,15 @@ g++ -std=c++17 -O3 -Wall -Wextra -Wpedantic \
   > /tmp/cse180-coverage-proof-repro/fixed71-summary.txt
 
 g++ -std=c++17 -O3 -Wall -Wextra -Wpedantic -Isearch/include \
-  docs/coverage-tools/fixed-witness-audit.cpp -o /tmp/coverage_fixed73
-/tmp/coverage_fixed73 /opt/ros/jazzy/share/nav2_bringup/maps/warehouse.pgm \
-  /tmp/cse180-coverage-proof-repro/fixed73 \
-  > /tmp/cse180-coverage-proof-repro/fixed73-summary.txt
+  docs/coverage-tools/fixed-witness-audit.cpp -o /tmp/coverage_fixed74
+/tmp/coverage_fixed74 /opt/ros/jazzy/share/nav2_bringup/maps/warehouse.pgm \
+  /tmp/cse180-coverage-proof-repro/fixed74 \
+  > /tmp/cse180-coverage-proof-repro/fixed74-summary.txt
 ```
 
 Expected: the 71-stop fixture covers 46,223/46,231 safe targets and leaves
 [eight west-aisle counterexamples](../assets/coverage-strong-safe-counterexamples-baseline71.csv).
-The current 73-stop route covers 46,231/46,231. Outputs are `-gaps.csv` and
+The current 74-stop route covers 46,231/46,231. Outputs are `-gaps.csv` and
 `-witnesses.csv`; the current committed
 [summary](../assets/coverage-strong-safe-summary.json),
 [gaps](../assets/coverage-strong-safe-gaps.csv) and
@@ -97,8 +97,10 @@ The immediate predecessor's 72-stop header is retained at
 historical route without editing production. Its original 3,512 native gaps,
 map, metrics and proof record have explicit `-baseline72` asset filenames.
 The historical tight73 native audit gained three points and retained 3,509
-gaps. The current broad73 replacement gains 13 more nominal centers, retains
-3,496 gaps, and has explicit continuous-certificate losses described below.
+gaps. The broad73 predecessor gained 13 more nominal centers and retained 3,496 gaps,
+but lost 44 continuous certificates. The current restored74 route retains
+all broad73 views and repairs those 44 losses with one ordinary-gate view;
+the 3,496 generic nominal gaps remain.
 
 ## Southern counterexample view
 
@@ -189,12 +191,13 @@ mkdir -p /tmp/cse180-coverage-proof-repro/details
   /tmp/cse180-coverage-proof-repro/details
 ```
 
-Expected current results: 73 stops; 36 xy gates of 0.05 m, one of 0.03 m and
-36 of 0.25 m; minimum conservative nominal goal clearance 0.458786797 m;
-387.120 m grid travel before nominal return plus 0.780 m to the ordering seed.
+Expected current results: 74 stops; 36 xy gates of 0.05 m, one of 0.03 m and
+37 of 0.25 m; minimum conservative nominal goal clearance 0.458786797 m;
+388.320 m grid travel before nominal return plus 0.780 m to the ordering seed.
 The broad stop 4 has exact nominal clearance 1.395 m; its complete 0.25 m
-disk has exact clearance at least 1.145 m. The former tight stop 5 is retained
-only in the baseline73-shelfedge-xy03 header and artifacts. The original
+disk has exact clearance at least 1.145 m. The restored ordinary stop 6 at `(5.525,0.245)`, first yaw π/4, has exact
+nominal clearance 1.695 m and accepted-disk lower bound 1.445 m. Its former
+tight/zero-phase version is retained in baseline73-shelfedge-xy03 artifacts. The original
 0.05 m gate and its affected assets remain explicit `-baseline73-xy05`
 artifacts; no coordinates or intended headings changed. These
 distances are offline four-connected grid lengths, not observed travel,
@@ -225,6 +228,8 @@ Portable C++/Ruby sources, dependencies, commands, pinned virtual-TF producer
 sources and concise hashed results are linked there. This docs-only audit
 does not alter the frozen route, issue E7 PASS or remove original map gaps.
 
-The [current broad73 audit](broad-viewpoint.md) records 44 lost and one gained
-continuous 2D certificate, despite nominal improvement. Historical body/global
+The [historical broad73 audit](broad-viewpoint.md) records 44 lost and one gained
+continuous 2D certificate despite nominal improvement. The
+[current restored74 audit](restored-viewpoint.md) records zero losses and
+44 gains versus broad73, leaving 38,192 cells unproved by the continuous test. Historical body/global
 3D records retain their original header hashes and are not current-route proofs.

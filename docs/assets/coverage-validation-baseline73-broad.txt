@@ -1,0 +1,16 @@
+Offline broad73 route-asset regeneration; no ROS, simulator or person-position inputs.
+Coverage header SHA256: ec604d31a2a2b1fe589a0e2278a8a895b48ea9981034e40b6fd591776a18c56b
+Map SHA256: 934ce2ca1feacc2216b68142349c6ebb3e46cc7c76fd80a9c2d2a6fb85ba7ff7
+Route: 73 stops / 584 planned views; nominal goals passed the map check.
+Coarse: 56818/56912 known-free; 46231/46231 safe; gap area 2.115 m2.
+Native: 1418796/1422292 known-free; 1156916/1156916 safe; 3496 gaps, 3.1464 m2.
+Versus prior shelf-edge73: 13 gained and 0 lost native target centers.
+Maximum exact native-gap clearance: 0.106066017178 m. This does not prove a gap unoccupiable.
+Coarse gap bytes unchanged from prior shelf-edge73: true.
+Grid travel: 387.12 m before offline seed return + 0.78 m return = 387.9 m.
+Index zero in route-legs.csv is the offline ordering seed; production records actual home. Grid distances omit within-cell connector lengths and turning costs.
+Arrival gates: 36 at 0.05 m, 1 at 0.03 m, 36 at 0.25 m.
+Current map, route CSVs, residuals, histogram, goal disks, route legs and comparison are pinned by coverage-route-assets-reproduction.json.
+The previous current histogram was already stale (3512 native bins versus 3509 prior-route gaps); its exact bytes and unverified provenance remain archived.
+Fixed/common/global/body audits are separate. These nominal finite map figures do not prove complete coverage, recognition, localization, executed travel/scans or return home.
+full_coverage remains false; actual_execution_verified remains false.

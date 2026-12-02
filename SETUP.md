@@ -110,7 +110,7 @@ results and checks the detector's actual settings. It starts a detector only
 if absent, and cleans up only the detector/processes that it owns.
 
 ```bash
-# Full compiled route: 73 stops, eight headings each, 584 required views.
+# Full compiled route: 74 stops, eight headings each, 592 required views.
 bash scripts/project.sh mission full /tmp/cse180-validation/default-run-01/result.json
 
 # Separate, later integration subset; never run both commands concurrently.
@@ -134,14 +134,14 @@ a separate usable optical-axis depth of at least **2.611 m**, and FOV 1.25 rad.
 The [annotated map and coverage record](docs/coverage-plan.md) retain all edge
 floor and remaining gaps. Nominal native-grid visibility is approximately
 99.7542% of all known-free floor, with **3.1464 m²** of edge-floor gaps; all
-nominal safe-floor cell centers are visible. The 73-stop plan also passes the documented 27-point
+nominal safe-floor cell centers are visible. The 74-stop plan also passes the documented 27-point
 pose/yaw probes with a fixed viewpoint/heading witness per coarse safe target.
 Finite probes do not certify every possible pose, full-body visibility or
 recognition; neither those percentages nor finding default people prove a
 complete warehouse search.
 
 Allow a sustained full run. Settling/dwell alone is
-`73 × 8 × (0.5 + 2.0) = 1460` simulated seconds, before travel, turning,
+`74 × 8 × (0.5 + 2.0) = 1480` simulated seconds, before travel, turning,
 retries, delayed-image drain and return. A two-stop smoke run cannot stand in
 for this route. Actual mission time must be recorded.
 

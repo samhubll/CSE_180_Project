@@ -1,8 +1,8 @@
 {
-  "kind": "offline_broad73_reproduction",
+  "kind": "offline_restored74_reproduction",
   "runtime_source_identity": null,
   "coverage_input_sha256": {
-    "search/include/search/coverage_plan.hpp": "ec604d31a2a2b1fe589a0e2278a8a895b48ea9981034e40b6fd591776a18c56b",
+    "search/include/search/coverage_plan.hpp": "eef3f912a685eebd3a47612b3f5fe7a6c7d1c1579729643fd449b1acd422409b",
     "search/test/coverage_map.cpp": "236abaa549c1cbcdb0c7b14c3878cffac959523226fe8ec03b36b750167720f1",
     "search/test/test_coverage_plan.cpp": "4843fa1d319943836a2df2033da3f961a0ec9b3ed635acb7f096b40799b2cef0",
     "docs/coverage-tools/fixed-witness-audit.cpp": "727e43af2331e5f832d37dab994a381b2daac2343dd33f114da302c407441b01",
@@ -15,13 +15,13 @@
     "docs/coverage-tools/global-cell-envelope.hpp": "08474ffdd0946802f85c6fecbde4e49232b11ce29450799c5ba14359bf4500fb",
     "docs/coverage-boundary-tools/geometry.hpp": "802ff54ed8366b6bfb35871c1bcbe14bc316ef4f1b8eca8b37bb3bdc023a43ac",
     "docs/coverage-tools/route-details.cpp": "bdae129d08b4bd5323b449dca3969d527b31bd439445eaa8dad70914d78182eb",
-    "docs/coverage-tools/broad-viewpoint-check.cpp": "0e0ec2194aa41b6a52a4323a5567bfcf4de1f4e67255a49568f6495c2acf0374",
-    "docs/coverage-tools/publish-broad-route-audit.rb": "2b5b270c012fca1600d35348707400a324a505159361bd5f866a3870ed127f48"
+    "docs/coverage-tools/broad-viewpoint-check.cpp": "9e91c7c584e4e92a51e28e03cacec2bce6d0f60082fd7db17eaeb34e4e03c3b9",
+    "docs/coverage-tools/publish-restored74-audit.rb": "6aeb6439f8fe3eff66408a3fe7d7c9ed580ca9d77e6d1732d81826967581b310"
   },
   "map_sha256": "934ce2ca1feacc2216b68142349c6ebb3e46cc7c76fd80a9c2d2a6fb85ba7ff7",
   "source_identity_scope": "Component hashes only; no workspace build or live mission validated by this offline unit",
   "nominal": {
-    "waypoints": 73,
+    "waypoints": 74,
     "minimum_range_m": 2.7,
     "maximum_range_m": 8,
     "minimum_optical_depth_m": 2.611,
@@ -38,10 +38,10 @@
     },
     "full_coverage": false,
     "coverage_input_sha256": {
-      "search/include/search/coverage_plan.hpp": "ec604d31a2a2b1fe589a0e2278a8a895b48ea9981034e40b6fd591776a18c56b",
+      "search/include/search/coverage_plan.hpp": "eef3f912a685eebd3a47612b3f5fe7a6c7d1c1579729643fd449b1acd422409b",
       "search/test/coverage_map.cpp": "236abaa549c1cbcdb0c7b14c3878cffac959523226fe8ec03b36b750167720f1",
       "docs/coverage-tools/route-details.cpp": "bdae129d08b4bd5323b449dca3969d527b31bd439445eaa8dad70914d78182eb",
-      "docs/coverage-tools/route-assets-record.rb": "70cdf022854db67886d9ab1f4424f35667dada82c8bc6d2ce25c91d0a506126e"
+      "docs/coverage-tools/route-assets-record.rb": "f05d9ff3009697039e25dda6f21300f661bfee6854bd347fea2234aefd0ac995"
     },
     "map_sha256": "934ce2ca1feacc2216b68142349c6ebb3e46cc7c76fd80a9c2d2a6fb85ba7ff7"
   },
@@ -50,7 +50,7 @@
     "waypoints": 73,
     "map_sha256": "934ce2ca1feacc2216b68142349c6ebb3e46cc7c76fd80a9c2d2a6fb85ba7ff7",
     "coverage_input_sha256": {
-      "search/include/search/coverage_plan.hpp": "ec604d31a2a2b1fe589a0e2278a8a895b48ea9981034e40b6fd591776a18c56b",
+      "search/include/search/coverage_plan.hpp": "eef3f912a685eebd3a47612b3f5fe7a6c7d1c1579729643fd449b1acd422409b",
       "search/test/coverage_map.cpp": "236abaa549c1cbcdb0c7b14c3878cffac959523226fe8ec03b36b750167720f1",
       "search/test/test_coverage_plan.cpp": "4843fa1d319943836a2df2033da3f961a0ec9b3ed635acb7f096b40799b2cef0",
       "docs/coverage-tools/fixed-witness-audit.cpp": "727e43af2331e5f832d37dab994a381b2daac2343dd33f114da302c407441b01",
@@ -63,8 +63,8 @@
       "docs/coverage-tools/global-cell-envelope.hpp": "08474ffdd0946802f85c6fecbde4e49232b11ce29450799c5ba14359bf4500fb",
       "docs/coverage-boundary-tools/geometry.hpp": "802ff54ed8366b6bfb35871c1bcbe14bc316ef4f1b8eca8b37bb3bdc023a43ac",
       "docs/coverage-tools/route-details.cpp": "bdae129d08b4bd5323b449dca3969d527b31bd439445eaa8dad70914d78182eb",
-      "docs/coverage-tools/broad-viewpoint-check.cpp": "0e0ec2194aa41b6a52a4323a5567bfcf4de1f4e67255a49568f6495c2acf0374",
-      "docs/coverage-tools/publish-broad-route-audit.rb": "2b5b270c012fca1600d35348707400a324a505159361bd5f866a3870ed127f48"
+      "docs/coverage-tools/broad-viewpoint-check.cpp": "9e91c7c584e4e92a51e28e03cacec2bce6d0f60082fd7db17eaeb34e4e03c3b9",
+      "docs/coverage-tools/publish-restored74-audit.rb": "6aeb6439f8fe3eff66408a3fe7d7c9ed580ca9d77e6d1732d81826967581b310"
     },
     "sample_spacing_m": 0.15,
     "sampled_safe_targets": 46231,
@@ -214,22 +214,22 @@
     "disabled": 0
   },
   "global_continuous_2d": {
-    "record": "docs/data/coverage-global-audit-broad73.json",
-    "sha256": "3fb641eb0b2fc1695c12e51e90191ab4f008620daa2ab3d82433173eb87ce2aa",
-    "lost_certificates": 44,
-    "gained_certificates": 1
+    "record": "docs/data/coverage-global-audit-restored74.json",
+    "sha256": "442d71ff655b5feee36913ddd9a906eb79cf673c535a085ae493e0ab41000344",
+    "lost_certificates": 0,
+    "gained_certificates": 44
   },
   "prior_subset_regression": {
-    "record": "docs/data/coverage-broad73-subset-joint.json",
-    "sha256": "453ac5010564d6abafe376c32f5d93ee956938b8437d1aca17b9835b4eee164a"
+    "record": "docs/data/coverage-restored74-subset-joint.json",
+    "sha256": "e66b687cd055d22bcb313b39e2a18d2253f6d8ae9ec4af9fd809e5b60ac65b7a"
   },
   "source_body_view_geometry_validation": {
-    "record": "docs/data/geometry-broad-viewpoint-validation.json",
-    "sha256": "9ab8843479bec8c79c839b7748514a4cb7d19a42c55cf07c2c07c6615830a4ad"
+    "record": "docs/data/geometry-restored74-view-validation.json",
+    "sha256": "011fcf9b03540b4243d4e0691dc0fbc93b6063682db36f766ed20679b76f8dd0"
   },
   "route_asset_record": {
     "path": "docs/assets/coverage-route-assets-reproduction.json",
-    "sha256": "d0f3f503b00847f8961c00fa19dcd0d39937d2427a093b3effa0d1988cf33fee"
+    "sha256": "e3ea5703b61dddc9d21895f4c0f06525113b76f2c11a0c7229c02f8fd6aece69"
   },
   "nominal_no_loss_is_not_robust_no_loss": true,
   "actual_execution_verified": false,

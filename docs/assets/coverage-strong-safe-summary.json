@@ -3,7 +3,7 @@
   "waypoints": 73,
   "map_sha256": "934ce2ca1feacc2216b68142349c6ebb3e46cc7c76fd80a9c2d2a6fb85ba7ff7",
   "coverage_input_sha256": {
-    "search/include/search/coverage_plan.hpp": "ec604d31a2a2b1fe589a0e2278a8a895b48ea9981034e40b6fd591776a18c56b",
+    "search/include/search/coverage_plan.hpp": "eef3f912a685eebd3a47612b3f5fe7a6c7d1c1579729643fd449b1acd422409b",
     "search/test/coverage_map.cpp": "236abaa549c1cbcdb0c7b14c3878cffac959523226fe8ec03b36b750167720f1",
     "search/test/test_coverage_plan.cpp": "4843fa1d319943836a2df2033da3f961a0ec9b3ed635acb7f096b40799b2cef0",
     "docs/coverage-tools/fixed-witness-audit.cpp": "727e43af2331e5f832d37dab994a381b2daac2343dd33f114da302c407441b01",
@@ -16,8 +16,8 @@
     "docs/coverage-tools/global-cell-envelope.hpp": "08474ffdd0946802f85c6fecbde4e49232b11ce29450799c5ba14359bf4500fb",
     "docs/coverage-boundary-tools/geometry.hpp": "802ff54ed8366b6bfb35871c1bcbe14bc316ef4f1b8eca8b37bb3bdc023a43ac",
     "docs/coverage-tools/route-details.cpp": "bdae129d08b4bd5323b449dca3969d527b31bd439445eaa8dad70914d78182eb",
-    "docs/coverage-tools/broad-viewpoint-check.cpp": "0e0ec2194aa41b6a52a4323a5567bfcf4de1f4e67255a49568f6495c2acf0374",
-    "docs/coverage-tools/publish-broad-route-audit.rb": "2b5b270c012fca1600d35348707400a324a505159361bd5f866a3870ed127f48"
+    "docs/coverage-tools/broad-viewpoint-check.cpp": "9e91c7c584e4e92a51e28e03cacec2bce6d0f60082fd7db17eaeb34e4e03c3b9",
+    "docs/coverage-tools/publish-restored74-audit.rb": "6aeb6439f8fe3eff66408a3fe7d7c9ed580ca9d77e6d1732d81826967581b310"
   },
   "sample_spacing_m": 0.15,
   "sampled_safe_targets": 46231,
