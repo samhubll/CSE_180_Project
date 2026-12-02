@@ -1,0 +1,507 @@
+{
+  "schema_version": 1,
+  "status": "E7_PENDING",
+  "scope": "Fixed-source warehouse building-domain explanation for ten whole native cells and conditional source-body accounting for current nominal gap subset only",
+  "full_coverage": false,
+  "E7_pass_claimed": false,
+  "known_person_positions_used": false,
+  "route_or_production_source_changed_by_review": false,
+  "route": {
+    "stops": 74,
+    "views": 592,
+    "header_sha256": "eef3f912a685eebd3a47612b3f5fe7a6c7d1c1579729643fd449b1acd422409b"
+  },
+  "generic_nominal_metric_unchanged": {
+    "missed_native_cells": 3496,
+    "sampled_gap_area_m2": 3.1464,
+    "all_cells_remain_in_denominator": true
+  },
+  "nominal_conditional_accounting": {
+    "existing_continuous_2D_fixed_LOS_cells": 445,
+    "MaleVisitorOnPhone_wholecell_all_yaw_collision_cells": 3041,
+    "MaleVisitorOnPhone_wholecell_building_exterior_cells": 10,
+    "casual_female_wholecell_all_yaw_collision_cells": 3051,
+    "arbitrary_human_or_visual_silhouette_certificate": false
+  },
+  "building_boundary_proof": {
+    "E7_pass_claimed": false,
+    "all_north_coplanar_face_y_m": [
+      24.94999885559082,
+      24.950000762939453,
+      25.0
+    ],
+    "cells": [
+      {
+        "center_xy_m": [
+          -7.105,
+          25.115
+        ],
+        "closed_root_square_xy_m": [
+          [
+            -7.12,
+            -7.090000000000001
+          ],
+          [
+            25.099999999999998,
+            25.13
+          ]
+        ],
+        "minimum_north_building_separation_m": 0.09999999999999787
+      },
+      {
+        "center_xy_m": [
+          -7.075,
+          25.115
+        ],
+        "closed_root_square_xy_m": [
+          [
+            -7.09,
+            -7.0600000000000005
+          ],
+          [
+            25.099999999999998,
+            25.13
+          ]
+        ],
+        "minimum_north_building_separation_m": 0.09999999999999787
+      },
+      {
+        "center_xy_m": [
+          -7.015,
+          25.115
+        ],
+        "closed_root_square_xy_m": [
+          [
+            -7.029999999999999,
+            -7.0
+          ],
+          [
+            25.099999999999998,
+            25.13
+          ]
+        ],
+        "minimum_north_building_separation_m": 0.09999999999999787
+      },
+      {
+        "center_xy_m": [
+          -6.865,
+          25.115
+        ],
+        "closed_root_square_xy_m": [
+          [
+            -6.88,
+            -6.8500000000000005
+          ],
+          [
+            25.099999999999998,
+            25.13
+          ]
+        ],
+        "minimum_north_building_separation_m": 0.09999999999999787
+      },
+      {
+        "center_xy_m": [
+          -6.835,
+          25.115
+        ],
+        "closed_root_square_xy_m": [
+          [
+            -6.85,
+            -6.82
+          ],
+          [
+            25.099999999999998,
+            25.13
+          ]
+        ],
+        "minimum_north_building_separation_m": 0.09999999999999787
+      },
+      {
+        "center_xy_m": [
+          -6.805,
+          25.115
+        ],
+        "closed_root_square_xy_m": [
+          [
+            -6.819999999999999,
+            -6.79
+          ],
+          [
+            25.099999999999998,
+            25.13
+          ]
+        ],
+        "minimum_north_building_separation_m": 0.09999999999999787
+      },
+      {
+        "center_xy_m": [
+          -6.775,
+          25.115
+        ],
+        "closed_root_square_xy_m": [
+          [
+            -6.79,
+            -6.760000000000001
+          ],
+          [
+            25.099999999999998,
+            25.13
+          ]
+        ],
+        "minimum_north_building_separation_m": 0.09999999999999787
+      },
+      {
+        "center_xy_m": [
+          -6.745,
+          25.115
+        ],
+        "closed_root_square_xy_m": [
+          [
+            -6.76,
+            -6.73
+          ],
+          [
+            25.099999999999998,
+            25.13
+          ]
+        ],
+        "minimum_north_building_separation_m": 0.09999999999999787
+      },
+      {
+        "center_xy_m": [
+          -6.715,
+          25.115
+        ],
+        "closed_root_square_xy_m": [
+          [
+            -6.7299999999999995,
+            -6.7
+          ],
+          [
+            25.099999999999998,
+            25.13
+          ]
+        ],
+        "minimum_north_building_separation_m": 0.09999999999999787
+      },
+      {
+        "center_xy_m": [
+          -6.685,
+          25.115
+        ],
+        "closed_root_square_xy_m": [
+          [
+            -6.699999999999999,
+            -6.67
+          ],
+          [
+            25.099999999999998,
+            25.13
+          ]
+        ],
+        "minimum_north_building_separation_m": 0.09999999999999787
+      }
+    ],
+    "classification": "OUTSIDE_WAREHOUSE_BUILDING_INTERIOR_DOMAIN",
+    "closed_edge_components": 19,
+    "domain_excluded_cell_count": 10,
+    "full_coverage": false,
+    "generic_map_gap_area_m2_unchanged": 3.1464,
+    "local_wall_prism": {
+      "boundary_triangles_overlapping_closed_prism": 0,
+      "continuous_solid_prism_proven": true,
+      "interior_membership_two_directions": [
+        true,
+        true
+      ],
+      "maximum": [
+        -6.206487710955922,
+        24.987500190734863,
+        1.755403
+      ],
+      "minimum": [
+        -7.583512289044078,
+        24.96250057220459,
+        -0.0
+      ]
+    },
+    "north_wall_inner_outer_y_m": [
+      24.950000762939453,
+      25.0
+    ],
+    "offline_checks_passed": 12,
+    "scope": "Exact fixed-source warehouse mesh building envelope and continuous local wall; source male body only for crossing argument; not all-world ground exclusion or E7PASS",
+    "source_body": {
+      "anchor_halfspace_margin_m": 0.04112928246835024,
+      "anchor_inside_for_every_yaw": true,
+      "anchor_local_xyz": [
+        0.0,
+        0.0,
+        1.7
+      ],
+      "xy_enclosing_radius_m": 0.4535122890440787,
+      "z_bounds_m": [
+        -0.0,
+        1.745403
+      ]
+    },
+    "warehouse_collision_mesh_world_bounds": [
+      [
+        -15.0,
+        -25.0,
+        -0.0014310836791992243
+      ],
+      [
+        15.0,
+        25.0,
+        12.498570823669434
+      ]
+    ],
+    "warehouse_mesh_triangle_count": 3192,
+    "whole_body_crossing_argument": "Every collision-free source male rooted anywhere in these closed cells, atgroundz0 andanyyaw, has an exterior interior-body anchor atrootXY/z1.7. Its entire convexbody fits localwallprism XZbounds. Any bodypoint inwardofnorthwallinnerplane would connecttoanchor through certifiedsolidwall, implyingpenetration. Thus an eligiblebody cannot enterwarehouseinterior there.",
+    "whole_cell_building_exterior_minimum_gap_m": 0.09999999999999787
+  },
+  "observed_offline_checks": {
+    "passed": 12,
+    "failed": 0,
+    "independent_repeat_result_byte_identical": true,
+    "first_attempt_failure_preserved": true,
+    "numeric_scope": "Double precision against sourcefloat STL values; not formal exact-rational arithmetic"
+  },
+  "physical_outdoor_ground": {
+    "separate_world_ground_plane_remains_real": true,
+    "ground_absence_or_SLAM_error_claimed": false,
+    "exclusion_domain": "Warehouse building interior, not all world ground"
+  },
+  "remaining": {
+    "all_known_free_continuous_unproved_cells": 38192,
+    "previously_nominal_visible_in_that_unproved_set": 35141,
+    "complete_all_floor_3D_geometry_analysis": false,
+    "visual_occluders_and_render_asset_interpretation_reconciled": false,
+    "all_body_yaw_domains_explained": false,
+    "central_ROI_depth_support_verified": false,
+    "actual_geometry_selected_female_and_male_fixture_checks": "PENDING",
+    "full_execution_and_native_accuracy_checks": "PENDING",
+    "unexplained_reachable_open_area_zero_proved": false
+  },
+  "actual_validation_notes": {
+    "existing_planned_views_first": true,
+    "eastern_current_stop_label": 56,
+    "eastern_current_stop_zero_based_index": 55,
+    "older_stop55_label_is_erratum": true,
+    "per_qualified_stopped_view_limit": {
+      "distinct_processed_images": 20,
+      "wall_sec": 30
+    },
+    "required_evidence": [
+      "actual nonpenetrating source-body placement",
+      "all empty/nonempty real RGB detections and confidence",
+      "registered depth/CameraInfo",
+      "central ROI valid support and rejection reasons",
+      "image-time TF",
+      "native scoring independent of production"
+    ],
+    "finite_examples_are_not_whole_domain_proof": true
+  },
+  "archive_status": "Long raw/helper bundles retained in named /tmp paths; later workspace inclusion still required",
+  "artifacts": [
+    {
+      "role": "frozen boundary proof manifest",
+      "path": "/tmp/cse180-e7-north-boundary-20261202/manifest.json",
+      "bytes": 4824,
+      "sha256": "c85d71faab6049e146c745d64f0c5b0a9dc57aea9b41e635257106626aa67a6f"
+    },
+    {
+      "role": "independent identical repeat",
+      "path": "/tmp/cse180-e7-north-boundary-20261202/proof-03/result.json",
+      "bytes": 5145,
+      "sha256": "c4488cc0a0f2bcd87caf3a213a14c135c80db7a684e177961bebd963bbd18447"
+    },
+    {
+      "role": "frozen current gap join manifest",
+      "path": "/tmp/cse180-e7-review-20261202/manifest.json",
+      "bytes": 1206,
+      "sha256": "72e33798ffef3fbc251378e156caa59fc7452052c7348558722677d49a8e0f91"
+    },
+    {
+      "role": "current nominal/global/body join",
+      "path": "/tmp/cse180-e7-review-20261202/summary.json",
+      "bytes": 9322,
+      "sha256": "4fe1ce9511b13ed9d781f11ce37673ad7ce58958f03d6504254cb918a685d1c7"
+    },
+    {
+      "role": "gap joining helper",
+      "path": "/tmp/cse180-e7-review-20261202/review.py",
+      "bytes": 4601,
+      "sha256": "e5fe4ca49afe18b2b9217a0acd499704ffd3a1ceca1da855b0b6ae9dd604a3eb"
+    },
+    {
+      "role": "boundary proof dependency/output",
+      "path": "/tmp/cse180-e7-north-boundary-20261202/README.md",
+      "bytes": 8225,
+      "sha256": "5d626815886516097a1dfb60dd8fb2e343cbc7e27dcd092d715ca67b639cce7e"
+    },
+    {
+      "role": "boundary proof dependency/output",
+      "path": "/tmp/cse180-e7-north-boundary-20261202/prove-v2.cpp",
+      "bytes": 5279,
+      "sha256": "b5bfcd02c5a86892ec06f5fd12b646b3e9bcfcde12b11d8e201789479007aace"
+    },
+    {
+      "role": "boundary proof dependency/output",
+      "path": "/tmp/cse180-e7-north-boundary-20261202/prove-v2",
+      "bytes": 363448,
+      "sha256": "dd19534f881bb56264e9c46664fb99f4ce06371106bf5e30ba54addae266435f"
+    },
+    {
+      "role": "boundary proof dependency/output",
+      "path": "/tmp/cse180-e7-north-boundary-20261202/compile-v2.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "role": "boundary proof dependency/output",
+      "path": "/tmp/cse180-e7-north-boundary-20261202/proof-v2.log",
+      "bytes": 5145,
+      "sha256": "c4488cc0a0f2bcd87caf3a213a14c135c80db7a684e177961bebd963bbd18447"
+    },
+    {
+      "role": "boundary proof dependency/output",
+      "path": "/tmp/cse180-e7-north-boundary-20261202/proof-02/result.json",
+      "bytes": 5145,
+      "sha256": "c4488cc0a0f2bcd87caf3a213a14c135c80db7a684e177961bebd963bbd18447"
+    },
+    {
+      "role": "boundary proof dependency/output",
+      "path": "/tmp/cse180-e7-north-boundary-20261202/proof-02/mesh-components.json",
+      "bytes": 5100,
+      "sha256": "c46fe6e15161cbbd9f42177e91d7db6005f38714cbaefef3b1d3e94b620b0de9"
+    },
+    {
+      "role": "boundary proof dependency/output",
+      "path": "/tmp/cse180-e7-north-boundary-20261202/prove-attempt1.cpp",
+      "bytes": 5184,
+      "sha256": "033fba841004f24c234ed6f85f789b86d927cec03e80dfb0cf8c020206e25484"
+    },
+    {
+      "role": "boundary proof dependency/output",
+      "path": "/tmp/cse180-e7-north-boundary-20261202/compile.log",
+      "bytes": 886,
+      "sha256": "b54a38bfb75a3a8d951c54ec902edb7229ed0ceb393626109eba2ec4e4c866c9"
+    },
+    {
+      "role": "boundary proof dependency/output",
+      "path": "/tmp/cse180-e7-north-boundary-20261202/proof.log",
+      "bytes": 29,
+      "sha256": "15c501a0150695d75e0363b0bc5876c058ba4ff44ea29a4fd356350f6bdc125a"
+    },
+    {
+      "role": "boundary proof dependency/output",
+      "path": "/tmp/cse180-boundary-packaged/source-world-scene.json",
+      "bytes": 27126,
+      "sha256": "91bd5cc669b9798f1cc0f2c49d812bb6cccd18b839ab9de65bbc1a3c26eb9f96"
+    },
+    {
+      "role": "boundary proof dependency/output",
+      "path": "/tmp/cse180-e7-review-20261202/nominal-unexcluded-MaleVisitorOnPhone.csv",
+      "bytes": 233,
+      "sha256": "e5bb19927d9efe15fc7461c55cf0cf159ce18894dcca687f2019ed1313914ed6"
+    },
+    {
+      "role": "boundary proof dependency/output",
+      "path": "/root/.gz/fuel/fuel.gazebosim.org/openrobotics/models/warehouse/5/model.sdf",
+      "bytes": 1499,
+      "sha256": "8a2a1e3cf36d53d676841455c3d244a616230a584f81f6327542063c32973c24"
+    },
+    {
+      "role": "boundary proof dependency/output",
+      "path": "/root/.gz/fuel/fuel.gazebosim.org/openrobotics/models/warehouse/5/meshes/warehouse_colision.stl",
+      "bytes": 159684,
+      "sha256": "78fa7f71edc7ec8347e647ca29a0f347036f8a9c253e502e74f8fc6e1180e0e8"
+    },
+    {
+      "role": "boundary proof dependency/output",
+      "path": "/root/.gz/fuel/fuel.gazebosim.org/openrobotics/models/malevisitoronphone/2/model.sdf",
+      "bytes": 858,
+      "sha256": "c2da242d84552b6383e084a4022bfe14ba9561fbf3f80f789249ecf3a8329447"
+    },
+    {
+      "role": "boundary proof dependency/output",
+      "path": "/root/.gz/fuel/fuel.gazebosim.org/openrobotics/models/malevisitoronphone/2/meshes/MaleVisitorStatic_Col.obj",
+      "bytes": 982,
+      "sha256": "feded16115d772d51b75be16941e5ee376cd92bf1aee6b84f4d21fac4dc47878"
+    },
+    {
+      "role": "boundary proof dependency/output",
+      "path": "/opt/ros/jazzy/share/nav2_minimal_tb4_sim/worlds/warehouse.sdf",
+      "bytes": 6471,
+      "sha256": "7f778753349e71e2ad9b029ffeb2937e344b156067e91900a2b569ff33c036a7"
+    },
+    {
+      "role": "boundary proof dependency/output",
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/coverage-tools/body-occupancy.cpp",
+      "bytes": 17291,
+      "sha256": "34aaac747510d680597466998003ad6a30e2c2cefa625c7df5b1e589cae29480"
+    },
+    {
+      "role": "boundary proof dependency/output",
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/coverage-boundary-tools/geometry.hpp",
+      "bytes": 10816,
+      "sha256": "802ff54ed8366b6bfb35871c1bcbe14bc316ef4f1b8eca8b37bb3bdc023a43ac"
+    },
+    {
+      "role": "boundary proof dependency/output",
+      "path": "/MRTP/CSE180/src/CSE_180_Project/README.md",
+      "bytes": 7792,
+      "sha256": "f96b74b5c930280ae48a53a93b5fca438a69450b54fa6cecb7fd2daf4e3f62c9"
+    },
+    {
+      "role": "boundary proof dependency/output",
+      "path": "/MRTP/CSE180/src/CSE_180_Project/search/include/search/coverage_plan.hpp",
+      "bytes": 6240,
+      "sha256": "eef3f912a685eebd3a47612b3f5fe7a6c7d1c1579729643fd449b1acd422409b"
+    },
+    {
+      "role": "current gap join input",
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/assets/coverage-fine-gaps.csv",
+      "bytes": 191963,
+      "sha256": "590193ae69aded7862d9904492d2fdfb90c8bdcf649eb5a4b40dd99524d72cc5"
+    },
+    {
+      "role": "current gap join input",
+      "path": "/tmp/cse180-restored74/global-run/unproved.csv",
+      "bytes": 1388652,
+      "sha256": "671c87cec1b428c84f1fe6dde7d2d09db3bdc15e9692607bf6c652eef3857e77"
+    },
+    {
+      "role": "current gap join input",
+      "path": "/tmp/cse180-restored74/candidate-policies-root-upper/summary.json",
+      "bytes": 7488,
+      "sha256": "5953ccf2ffe2e9cb0e3d61a166d4182238c741b866dc73f96e5ea3557b0ffc3e"
+    },
+    {
+      "role": "current gap join input",
+      "path": "/tmp/cse180-restored74/blockers/body-all/merge-summary.json",
+      "bytes": 1729,
+      "sha256": "fceb6c6b2c47211aa6041a44ab555fd9c63d64547db5e2a997e0e084071b79b9"
+    },
+    {
+      "role": "current gap join input",
+      "path": "/tmp/cse180-e7-placement-collision-20261202/result/result.json",
+      "bytes": 47205,
+      "sha256": "a62426e34c6d76a8f6be214ca0e7da15b69575c1cbb6a2d5c4f64c66a59e8f78"
+    },
+    {
+      "role": "current gap join input",
+      "path": "/tmp/cse180-e7-practical-plan-20261202/plan.json",
+      "bytes": 4823,
+      "sha256": "ac06a7f308a5ec3647a9f885615224ef867053b3fcf906552741aa14685edac4"
+    },
+    {
+      "role": "declared exact source body geometry",
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/assets/coverage-body-source-summary.json",
+      "bytes": 5642,
+      "sha256": "f6b1f0aae099f743684305fc523031703fc38904c97bf3967137bc357ed67571"
+    }
+  ]
+}
