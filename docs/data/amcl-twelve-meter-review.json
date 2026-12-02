@@ -1,0 +1,485 @@
+{
+  "schema_version": 1,
+  "date_utc": "2026-12-02",
+  "scope": "Offline model/range review plus separately identified subsequent failed12m trial; no profile/mission/accuracy adoption PASS",
+  "offline_source_identity": "5e03ea676027f67002297c8239e2cab52196f4bfde96e3c0992305ca7b4739d0",
+  "physical_bands": {
+    "near_0to8": {
+      "selected_scan_sources": 104,
+      "actual_finite_rays": 24236,
+      "known_support_total": 13299,
+      "maximum_per_source_median_m": 0.05999999865889549,
+      "maximum_per_source_p90_m": 0.08999999798834324
+    },
+    "band_8to10": {
+      "selected_scan_sources": 104,
+      "actual_finite_rays": 1175,
+      "known_support_total": 613,
+      "maximum_per_source_median_m": 0.07499999832361937,
+      "maximum_per_source_p90_m": 0.11999999731779099
+    },
+    "band_10to12": {
+      "selected_scan_sources": 104,
+      "actual_finite_rays": 789,
+      "known_support_total": 462,
+      "maximum_per_source_median_m": 0.08999999798834324,
+      "maximum_per_source_p90_m": 0.14999999664723873
+    },
+    "band_12to16": {
+      "selected_scan_sources": 104,
+      "actual_finite_rays": 1841,
+      "known_support_total": 1586,
+      "maximum_per_source_median_m": 1.3071320051392863,
+      "maximum_per_source_p90_m": 2.741543228047239
+    },
+    "band_16to20": {
+      "selected_scan_sources": 104,
+      "actual_finite_rays": 649,
+      "known_support_total": 582,
+      "maximum_per_source_median_m": 3.0,
+      "maximum_per_source_p90_m": 3.0
+    },
+    "cumulative_0to10": {
+      "selected_scan_sources": 104,
+      "actual_finite_rays": 25411,
+      "known_support_total": 13912,
+      "maximum_per_source_median_m": 0.05999999865889549,
+      "maximum_per_source_p90_m": 0.08999999798834324
+    },
+    "cumulative_0to12": {
+      "selected_scan_sources": 104,
+      "actual_finite_rays": 26200,
+      "known_support_total": 14374,
+      "maximum_per_source_median_m": 0.05999999865889549,
+      "maximum_per_source_p90_m": 0.08999999798834324
+    },
+    "cumulative_0to16": {
+      "selected_scan_sources": 104,
+      "actual_finite_rays": 28041,
+      "known_support_total": 15960,
+      "maximum_per_source_median_m": 0.08999999798834324,
+      "maximum_per_source_p90_m": 1.409999968484044
+    },
+    "cumulative_0to20": {
+      "selected_scan_sources": 104,
+      "actual_finite_rays": 28690,
+      "known_support_total": 16542,
+      "maximum_per_source_median_m": 0.07242640525233651,
+      "maximum_per_source_p90_m": 1.1399999745190144
+    }
+  },
+  "physical_band_method": "104retained exact source scans, all360real indices, nativephysical endpoints vs CSEknown-map chamfer; unknown/off-map excluded; lowerexclusive/upperinclusive bands; not AMCLweights/PF",
+  "objective_grid": {
+    "xy_offset_m": [
+      -0.4,
+      0.4
+    ],
+    "xy_step_m": 0.025,
+    "yaw_offset_rad": [
+      -0.08,
+      0.08
+    ],
+    "yaw_step_rad": 0.02,
+    "poses_per_source": 9801
+  },
+  "objective_exact_AMCL_source_matches": 22,
+  "objective_selected_scan_sources_total": 104,
+  "objective_method": {
+    "field": "Exact installed libmap_lib.so map_update_cspace(2m), packed5byte Cell and upstreamMAP rounding",
+    "beam_selection": "Both current max_beams180 choose same180rawindices0,2,...358 from360; <=sensor_min mappedtomax then ignored, nonfinite/maxrange ignored",
+    "models": {
+      "LF": "1+sum(pz^3)",
+      "LF_prob": "sum(log(pz)); no beam skip; exp monotone, no underflow introduced"
+    },
+    "parameters": {
+      "z_hit": 0.5,
+      "z_rand": 0.5,
+      "sigma_hit": 0.2,
+      "max_beams": 180,
+      "map_max_occ_dist": 2.0,
+      "ranges_m": [
+        8,
+        10,
+        12,
+        16,
+        20
+      ]
+    },
+    "candidate_generation": "Fixed offsets around actual source-matched AMCLmeans ONLY; native appended solelyfor score, excludedfromgrid argmax",
+    "unknown": "AMCLusesdistancefieldeveninunknowncells; no separateunknown-cell rejection; offmapmaxdist2m",
+    "best_unknown_fraction_max_R8_R12": 0.15037593984962405,
+    "best_offmap_fraction_max_R8_R12": 0,
+    "no_PF_replay": "No motion prior, particlecloud, resampling, beam-skip, dynamicobjects or runtime convergence simulation"
+  },
+  "baseline_exact_mean_native_XY_error_m": {
+    "median": 0.12890246833822733,
+    "p95": 0.4161077249220101,
+    "maximum": 0.4417136829286365
+  },
+  "objective_summaries": [
+    {
+      "R_m": 8,
+      "model": "LF",
+      "best_native_xy_error_m": {
+        "count": 22,
+        "median": 0.0662863002958735,
+        "p95": 0.08486282165745651,
+        "max": 0.08886483770072749
+      },
+      "best_native_yaw_error_rad": {
+        "count": 22,
+        "median": 0.003067457451384925,
+        "p95": 0.008634510183840854,
+        "max": 0.010003831707393829
+      },
+      "improved_vs_mean": 20,
+      "native_outranks_mean": 6,
+      "boundary_xy": 1,
+      "boundary_yaw": 1,
+      "beams_range": [
+        65,
+        134
+      ]
+    },
+    {
+      "R_m": 8,
+      "model": "LF_prob",
+      "best_native_xy_error_m": {
+        "count": 22,
+        "median": 0.06530092178936828,
+        "p95": 0.08465360268655397,
+        "max": 0.08886483770072749
+      },
+      "best_native_yaw_error_rad": {
+        "count": 22,
+        "median": 0.003067457451384925,
+        "p95": 0.008634510183840854,
+        "max": 0.010003831707393829
+      },
+      "improved_vs_mean": 20,
+      "native_outranks_mean": 7,
+      "boundary_xy": 1,
+      "boundary_yaw": 1,
+      "beams_range": [
+        65,
+        134
+      ]
+    },
+    {
+      "R_m": 10,
+      "model": "LF",
+      "best_native_xy_error_m": {
+        "count": 22,
+        "median": 0.0634289437675135,
+        "p95": 0.08316068153016103,
+        "max": 0.08886483770072749
+      },
+      "best_native_yaw_error_rad": {
+        "count": 22,
+        "median": 0.003067457451384925,
+        "p95": 0.008634510183840854,
+        "max": 0.010003831707393829
+      },
+      "improved_vs_mean": 20,
+      "native_outranks_mean": 7,
+      "boundary_xy": 1,
+      "boundary_yaw": 1,
+      "beams_range": [
+        74,
+        140
+      ]
+    },
+    {
+      "R_m": 10,
+      "model": "LF_prob",
+      "best_native_xy_error_m": {
+        "count": 22,
+        "median": 0.0634289437675135,
+        "p95": 0.07912617901255067,
+        "max": 0.08886483770072749
+      },
+      "best_native_yaw_error_rad": {
+        "count": 22,
+        "median": 0.003067457451384925,
+        "p95": 0.008634510183840854,
+        "max": 0.010003831707393829
+      },
+      "improved_vs_mean": 20,
+      "native_outranks_mean": 7,
+      "boundary_xy": 1,
+      "boundary_yaw": 1,
+      "beams_range": [
+        74,
+        140
+      ]
+    },
+    {
+      "R_m": 12,
+      "model": "LF",
+      "best_native_xy_error_m": {
+        "count": 22,
+        "median": 0.06530092178936828,
+        "p95": 0.07912617901255067,
+        "max": 0.08886483770072749
+      },
+      "best_native_yaw_error_rad": {
+        "count": 22,
+        "median": 0.003067457451384925,
+        "p95": 0.008634510183840854,
+        "max": 0.010003831707393829
+      },
+      "improved_vs_mean": 20,
+      "native_outranks_mean": 8,
+      "boundary_xy": 1,
+      "boundary_yaw": 1,
+      "beams_range": [
+        79,
+        144
+      ]
+    },
+    {
+      "R_m": 12,
+      "model": "LF_prob",
+      "best_native_xy_error_m": {
+        "count": 22,
+        "median": 0.06530092178936828,
+        "p95": 0.07912617901255067,
+        "max": 0.08886483770072749
+      },
+      "best_native_yaw_error_rad": {
+        "count": 22,
+        "median": 0.003067457451384925,
+        "p95": 0.008634510183840854,
+        "max": 0.010003831707393829
+      },
+      "improved_vs_mean": 20,
+      "native_outranks_mean": 8,
+      "boundary_xy": 1,
+      "boundary_yaw": 1,
+      "beams_range": [
+        79,
+        144
+      ]
+    },
+    {
+      "R_m": 16,
+      "model": "LF",
+      "best_native_xy_error_m": {
+        "count": 22,
+        "median": 0.06676998277063195,
+        "p95": 0.08117538636127404,
+        "max": 0.09111899927365993
+      },
+      "best_native_yaw_error_rad": {
+        "count": 22,
+        "median": 0.003067457451384925,
+        "p95": 0.008634510183840854,
+        "max": 0.010003831707393829
+      },
+      "improved_vs_mean": 20,
+      "native_outranks_mean": 9,
+      "boundary_xy": 1,
+      "boundary_yaw": 1,
+      "beams_range": [
+        92,
+        152
+      ]
+    },
+    {
+      "R_m": 16,
+      "model": "LF_prob",
+      "best_native_xy_error_m": {
+        "count": 22,
+        "median": 0.06676998277063195,
+        "p95": 0.090627055115615,
+        "max": 0.11325079418499077
+      },
+      "best_native_yaw_error_rad": {
+        "count": 22,
+        "median": 0.003067457451384925,
+        "p95": 0.008634510183840854,
+        "max": 0.010003831707393829
+      },
+      "improved_vs_mean": 20,
+      "native_outranks_mean": 9,
+      "boundary_xy": 0,
+      "boundary_yaw": 1,
+      "beams_range": [
+        92,
+        152
+      ]
+    },
+    {
+      "R_m": 20,
+      "model": "LF",
+      "best_native_xy_error_m": {
+        "count": 22,
+        "median": 0.06530092178936828,
+        "p95": 0.07913505091102145,
+        "max": 0.08128011611276148
+      },
+      "best_native_yaw_error_rad": {
+        "count": 22,
+        "median": 0.003067457451384925,
+        "p95": 0.008634510183840854,
+        "max": 0.010003831707393829
+      },
+      "improved_vs_mean": 20,
+      "native_outranks_mean": 9,
+      "boundary_xy": 1,
+      "boundary_yaw": 1,
+      "beams_range": [
+        100,
+        155
+      ]
+    },
+    {
+      "R_m": 20,
+      "model": "LF_prob",
+      "best_native_xy_error_m": {
+        "count": 22,
+        "median": 0.0662863002958735,
+        "p95": 0.1048585582806243,
+        "max": 0.11325079418499077
+      },
+      "best_native_yaw_error_rad": {
+        "count": 22,
+        "median": 0.003067457451384925,
+        "p95": 0.008634510183840854,
+        "max": 0.010003831707393829
+      },
+      "improved_vs_mean": 20,
+      "native_outranks_mean": 9,
+      "boundary_xy": 1,
+      "boundary_yaw": 1,
+      "beams_range": [
+        100,
+        155
+      ]
+    }
+  ],
+  "independent_verification": {
+    "independent_scalar_checks": "5actual selected bestposes/sources + exactbeamcounts; standard math loop versus NumPybatch",
+    "checks_passed": 685,
+    "failures": 0,
+    "scope": "Likelihood equations/grid/inputs only; no ROS/PF or nativecandidate generation"
+  },
+  "offline_conclusion": "No material preferred-pose improvement from LF_prob vsLF;12m candidatephysicallysupported and modestLFtailimprovement, notstatisticallyselectedoptimum or convergenceprediction; >12m badphysicalbands andLF_prob worsenedtails",
+  "subsequent_actual_12m_trial": {
+    "path": "/tmp/cse180-validation/20261202-hour-range12-01/trial-01",
+    "source_identity": "d7a069b7a8c2c703fc39720d019685d9112e17e747b225e27687180854cbdd2b",
+    "status": "failed",
+    "reason": "localization_recovery_wall_timeout",
+    "views_completed": 0,
+    "views_required": 16,
+    "wall_duration_sec": 100.802255877,
+    "stopped": true,
+    "cleanup": {
+      "cancellation_responses_received": true,
+      "nav2_parameters_restored": true,
+      "worker_reaped": true
+    },
+    "credited_native_guard": "UNVERIFIED:0creditedviews, notvacuousPASS",
+    "supports_adoption": false,
+    "scope": "Fresh finite integrationrun, not same-state controlledcomparison; separate closed replay/native analysis pending atreviewpublication"
+  },
+  "unchanged_Search_or_camera_range_m": 8,
+  "production_change_by_documentation_agent": false,
+  "native_truth_runtime_input": false,
+  "primary_sources": [
+    "https://raw.githubusercontent.com/ros-navigation/navigation2/1.3.12/nav2_amcl/src/sensors/laser/likelihood_field_model.cpp",
+    "https://raw.githubusercontent.com/ros-navigation/navigation2/1.3.12/nav2_amcl/src/sensors/laser/likelihood_field_model_prob.cpp"
+  ],
+  "artifacts": [
+    {
+      "path": "/tmp/cse180-likelihood-objective-20261202/analyze.py",
+      "bytes": 6681,
+      "sha256": "574d07844e2534ac62828f6220d4624c54e703d7ebb96f9e1258d00ffc2d4003"
+    },
+    {
+      "path": "/tmp/cse180-likelihood-objective-20261202/verify.py",
+      "bytes": 2731,
+      "sha256": "e3628563a71340765a5364ed4015105662ec74acf05a345c5ffaad16602711f6"
+    },
+    {
+      "path": "/tmp/cse180-likelihood-objective-20261202/results.json",
+      "bytes": 214912,
+      "sha256": "c89b60007779a3dbe56df1cb6361fb7df74c29957b933fb76df3119d631929b7"
+    },
+    {
+      "path": "/tmp/cse180-likelihood-objective-20261202/verification.json",
+      "bytes": 262,
+      "sha256": "ec44ebbf343134da8f25659d30f993ef5d54e14a8d08c89650b58edf55d888eb"
+    },
+    {
+      "path": "/tmp/cse180-likelihood-objective-20261202/exact-installed-distances.npy",
+      "bytes": 6736304,
+      "sha256": "59cd8fbef6594d2892e4ecd7245b8c91b4b3723f507cb7cfebf432ee8346d312"
+    },
+    {
+      "path": "/tmp/cse180-likelihood-objective-20261202/lf.cpp",
+      "bytes": 4005,
+      "sha256": "84a4542b6891cd665139fcc75dc6b71fa0d2175f167de5c11df463d2f6fe101d"
+    },
+    {
+      "path": "/tmp/cse180-likelihood-objective-20261202/lfprob.cpp",
+      "bytes": 7364,
+      "sha256": "0b6e3a7dd37be04c5d0dd170ddc8d796c5e564195c8ae5a484ad2d7dd1468a2a"
+    },
+    {
+      "path": "/tmp/cse180-likelihood-objective-20261202/amcl_node.cpp",
+      "bytes": 56258,
+      "sha256": "15afd544e5cbbcb16c09090bb41ebff65cbaa47793d6deb1033a4e1ec61771b7"
+    },
+    {
+      "path": "/tmp/cse180-likelihood-objective-20261202/map_cspace.cpp",
+      "bytes": 5354,
+      "sha256": "e77abdeb1f20750de8d0a09027fe71479dba164970570773249bea41292a48ee"
+    },
+    {
+      "path": "/opt/ros/jazzy/lib/libmap_lib.so",
+      "bytes": 18736,
+      "sha256": "0c2debcfcbd955d993047f2bebb26edbf0cdf53d2c83769683c8c1504c28c011"
+    },
+    {
+      "path": "/tmp/cse180-amcl-range-band-review-20261202/manifest.json",
+      "bytes": 4131,
+      "sha256": "8be4d79884d504b62a35927fa8c269c2ddecbc552272c47f034e871b205a10bf"
+    },
+    {
+      "path": "/tmp/cse180-amcl-range-band-review-20261202/range-band-summary.json",
+      "bytes": 6065903,
+      "sha256": "2b1ac89e7807805c211ea365bf142670f5ec51c06d9c55f46a2a993055d5d4f7"
+    },
+    {
+      "path": "/tmp/cse180-amcl-range-band-review-20261202/range-metrics.json",
+      "bytes": 1544668,
+      "sha256": "bdf3021efeed9e12eae45b42cab518c60031bebd8cdb68a38c90ce7131caf982"
+    },
+    {
+      "path": "/tmp/cse180-amcl-range-band-review-20261202/range-bands.py",
+      "bytes": 3648,
+      "sha256": "fc83b0374db3d80aaa4dc54c05c3db9ee0c6203ddc4ea9e5d243304849c37c91"
+    },
+    {
+      "path": "/tmp/cse180-amcl-range-band-review-20261202/filtered-real-endpoints.json",
+      "bytes": 42353795,
+      "sha256": "4ab747bd7e2090e354b91b95947ac893c991461af476c464d06d5512580829fa"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-hour-range12-01/trial-01/mission.json",
+      "bytes": 17099,
+      "sha256": "1408b2118b1baa57564fff922663b4760cded46a334549edb34336669a4f41d8"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-hour-range12-01/trial-01/mission.exit",
+      "bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-hour-range12-01/trial-01/amcl-before.yaml",
+      "bytes": 1872,
+      "sha256": "35b8bd709773373a4e588d05fff78d8f5c9ecf72896b1c88e3005dec3d31617f"
+    }
+  ]
+}
