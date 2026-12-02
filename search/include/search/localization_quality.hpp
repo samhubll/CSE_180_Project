@@ -13,6 +13,11 @@ namespace search_localization
 
 inline constexpr double kMaximumResidualDistanceM = 3.0;
 
+// Restrict scan/map health rays to both the sensor interval and the declared
+// quality domain. Endpoints are inclusive; malformed or nonfinite inputs fail.
+bool in_scan_quality_range(
+  double range, double sensor_min_m, double sensor_max_m, double quality_max_m);
+
 struct Grid
 {
   uint32_t width = 0;

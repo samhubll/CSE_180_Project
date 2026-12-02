@@ -142,7 +142,9 @@ private:
   Clock::time_point health_bad_wall_, view_pose_bad_wall_;
   bool health_bad_ = false, view_pose_bad_ = false;
   std::unique_ptr<search_localization::DistanceField> map_distance_;
-  search_localization::QualityMetrics map_quality_;
+  search_localization::QualityMetrics map_quality_, full_scan_quality_;
+  double quality_range_m_ = 8.0, sensor_range_max_m_ = 0;
+  std::size_t quality_range_excluded_hits_ = 0;
   int64_t quality_ns_ = 0, last_quality_log_ns_ = 0;
   struct PendingScan
   {

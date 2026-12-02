@@ -65,7 +65,7 @@ bash scripts/project.sh warehouse
 bash scripts/project.sh rviz
 ```
 
-The warehouse helper reuses an existing course launch. A new launch uses
+The warehouse helper refuses a duplicate course launch. A new launch uses
 `use_rviz:=False use_sim_time:=true`; RViz runs as a separate process with
 `search/config/people.rviz`. This separation matters: the course's included
 RViz process can shut down the entire world when RViz exits. A config hot-load
@@ -160,6 +160,10 @@ Readiness accepts covariance roundoff down to -1e-9 but rejects substantive
 negative/high/nonfinite covariance. At least 40 known finite laser hits must
 have median map residual at most 0.20 m and p90 at most 0.50 m. Unknown hits
 are recorded, not used as residuals; no minimum known-hit fraction is imposed.
+The scan-health domain is finite returns up to `scan_quality_range_m=8.0` m
+within the actual sensor bounds. Full-range residuals remain separate logged
+diagnostics and do not drive readiness. This explicitly changed domain needs
+fresh live validation; its numeric residual/support thresholds are unchanged.
 Small covariance and scan agreement are useful diagnostics, not truth accuracy
 proof. Pose jumps/clock rewinds explicitly invalidate incompatible epochs,
 quarantine perception state and prevent successful completion. Production

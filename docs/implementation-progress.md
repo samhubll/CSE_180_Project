@@ -1,6 +1,6 @@
 # Implementation and retained integration failures
 
-Status at the December 1, 2026 documentation update, **before final runtime
+Status at the current resumed documentation update, **before final runtime
 acceptance**. The mission implementation is present; a complete default-world
 search, scored unknown placements, verified home return, final PDF layout and
 submission ZIP/extracted build have not yet been certified. The report has an
@@ -9,8 +9,8 @@ editable source, not a completed report-acceptance result.
 ## Implemented behavior
 
 The default `search`/`mission_mode=perception` remains stationary. Explicit
-`full` mode executes the compiled 73-stop route with eight headings per stop
-(584 required views); `smoke` uses an explicitly labeled subset. The C++
+`full` mode executes the compiled 74-stop route with eight headings per stop
+(592 required views); `smoke` uses an explicitly labeled subset. The C++
 controller records its actual localized home before movement, supervises a
 separate MRTP Navigator process per action, checks actual action/arrival
 outcomes, validates source-time stationary scan evidence, drains eligible

@@ -13,6 +13,18 @@
 namespace search_localization
 {
 
+bool in_scan_quality_range(
+  double range, double sensor_min_m, double sensor_max_m, double quality_max_m)
+{
+  if (!std::isfinite(range) || !std::isfinite(sensor_min_m) ||
+    !std::isfinite(sensor_max_m) || !std::isfinite(quality_max_m) ||
+    range <= 0 || sensor_min_m < 0 || sensor_max_m < sensor_min_m || quality_max_m <= 0)
+  {
+    return false;
+  }
+  return range >= sensor_min_m && range <= std::min(sensor_max_m, quality_max_m);
+}
+
 DistanceField::DistanceField(const Grid & grid)
 : grid_(grid)
 {

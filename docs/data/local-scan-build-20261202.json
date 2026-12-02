@@ -1,0 +1,111 @@
+{
+  "kind": "candidate_local_scan_domain_build",
+  "source_identity": "eca1de31229d857e7ee6a51a07cd76660405b264be172704ef4be599ddf1c7a2",
+  "build_command": "CMAKE_BUILD_PARALLEL_LEVEL=2 bash scripts/project.sh build",
+  "build_exit": 0,
+  "scoped_check_exits": [
+    0,
+    0,
+    0
+  ],
+  "search_summary": "Summary: 140 tests, 0 errors, 0 failures, 0 skipped",
+  "detector_summary": "Summary: 3 tests, 0 errors, 0 failures, 1 skipped",
+  "range_helper_checks": {
+    "isolated_tests": 11,
+    "passed": 11,
+    "scope": "range predicates and synthetic near/far endpoint regression; not live accuracy"
+  },
+  "live_status": "new two-stop trial armed separately; no result claimed here",
+  "artifacts": [
+    {
+      "path": "/tmp/cse180-validation/20261202-local-scan-01/build-and-tests.sh",
+      "sha256": "4991ec037edcfa2dfc3935551661eb8b8d32e8c2ae083a5d222266f379a9dd9b",
+      "bytes": 1258
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-local-scan-01/build-driver.exit",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "bytes": 2
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-local-scan-01/build.exit",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "bytes": 2
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-local-scan-01/build.log",
+      "sha256": "3a1f372bec87d5fbe1c6bb67554a7682717454d7490601afce8ef6bf5d21e9ec",
+      "bytes": 270
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-local-scan-01/detector-pytest.xml",
+      "sha256": "6e85da1b2c476ef2afffd45bba64ae04e76dab8c94e4ddf8962498c9deb82167",
+      "bytes": 733
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-local-scan-01/detector-tests.log",
+      "sha256": "4ccd88de7b5eefbc8d7250d6f3e74c0956d34f9678406007c8025ea01835cbc3",
+      "bytes": 50
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-local-scan-01/package-tests.exit",
+      "sha256": "a17138988e1387532b5cb0bd7a23f18a11d537123873e67154dada3c6359e53e",
+      "bytes": 6
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-local-scan-01/package-tests.log",
+      "sha256": "571f15845dbfadff4fd24c0141f7ee3e83ba4b00e085a67ba6c0f5682ae2f444",
+      "bytes": 31356
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-local-scan-01/search-test-results/search/cppcheck.xunit.xml",
+      "sha256": "62c59c2b43192bec3891ec68ac5580239f8b6d54bd918a4d5185e364fad9362a",
+      "bytes": 2895
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-local-scan-01/search-test-results/search/lint_cmake.xunit.xml",
+      "sha256": "b800d38aaa90b0b2584ce557a0e22b05f610d594e06e714519352d43bcca973b",
+      "bytes": 280
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-local-scan-01/search-test-results/search/test_coverage_plan.gtest.xml",
+      "sha256": "039595e71aba714be3927980a0cd94c54ffb8d71fc76cabc706931f72b096da6",
+      "bytes": 3830
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-local-scan-01/search-test-results/search/test_localization_quality.gtest.xml",
+      "sha256": "8128050ee472fee738f50243688a7c95106f9e0af0c94e75ec0b1265b8a1b54f",
+      "bytes": 3459
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-local-scan-01/search-test-results/search/test_mission.gtest.xml",
+      "sha256": "653197bc34f391e528a199424dd994e4df97a7f75c18133a8f45cc9ae6570130",
+      "bytes": 14528
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-local-scan-01/search-test-results/search/test_perception.gtest.xml",
+      "sha256": "7158f6925f33476a05bd15489833828fbed9c77f340dbbe8869c86cfa6f66d6a",
+      "bytes": 5864
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-local-scan-01/search-test-results/search/uncrustify.xunit.xml",
+      "sha256": "e411dbbb6498299cd2cab91259a0a094846b3620a888ca2edeef57a334ec7bd9",
+      "bytes": 2930
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-local-scan-01/search-test-results/search/xmllint.xunit.xml",
+      "sha256": "688f9d0cf59124af8121ae2d44576d2f81fdff9519f966c1bf6382d8a1b96f59",
+      "bytes": 268
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-local-scan-01/search-tests.log",
+      "sha256": "b39aed71050599604879740ee78a77975eb42478249a495ba59f70f57de4579b",
+      "bytes": 52
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-local-scan-01/source-identity.txt",
+      "sha256": "03450bdbcf35250b5667c93b021e3279ed4e777f11a0b72a8de786bf9c459b5f",
+      "bytes": 65
+    }
+  ]
+}

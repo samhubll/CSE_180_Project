@@ -128,19 +128,24 @@ Controller::Controller(
   covariance_yaw_ = node_.declare_parameter<double>("max_amcl_yaw_variance", 0.12);
   quality_median_limit_ = node_.declare_parameter<double>("max_scan_map_median_m", 0.20);
   quality_p90_limit_ = node_.declare_parameter<double>("max_scan_map_p90_m", 0.50);
+  // Evaluate local map consistency over the measured operating range. Keep
+  // farther finite returns as a separate diagnostic: replay showed that
+  // distant scene/map disagreement can reject an accurately localized base.
+  quality_range_m_ = node_.declare_parameter<double>(
+    "scan_quality_range_m", search_coverage::kUsableRangeM);
   max_attempts_ = node_.declare_parameter<int>("max_action_attempts", 2);
   for (double value : {startup_timeout_, goal_timeout_, spin_timeout_, view_timeout_,
       clock_timeout_, return_xy_, return_yaw_, covariance_xy_, covariance_yaw_,
-      quality_median_limit_, quality_p90_limit_})
+      quality_median_limit_, quality_p90_limit_, quality_range_m_})
   {
     if (!std::isfinite(value) || value <= 0) {
       throw std::runtime_error("Mission deadlines/tolerances must be finite and positive");
     }
   }
-  if (max_attempts_ < 1 || max_attempts_ > 3 || return_xy_ > 0.25 ||
+  if (quality_range_m_ > 30.0 || max_attempts_ < 1 || max_attempts_ > 3 || return_xy_ > 0.25 ||
     return_yaw_ > 0.10)
   {
-    throw std::runtime_error("Invalid bounded action budget or loose home tolerances");
+    throw std::runtime_error("Invalid scan range/action budget or loose home tolerances");
   }
   char executable[4096];
   const auto length = readlink("/proc/self/exe", executable, sizeof(executable) - 1);
@@ -243,6 +248,8 @@ Controller::Controller(
       {"max_linear_speed_mps", 0.02}, {"max_angular_speed_rps", 0.03},
       {"localization_jump_xy_m", 0.5}, {"localization_jump_yaw_rad", 0.35},
       {"localization_jump_reference", "same_fresh_odom_base_point"},
+      {"scan_quality_range_m", quality_range_m_},
+      {"full_scan_residuals_retained_as_diagnostic_only", true},
       {"covariance_recovery", {{"wall_timeout_sec", 30.0}, {"maximum_per_view", 1},
           {"eligibility_max_xy_variance", 1.0}, {"eligibility_max_yaw_variance", 0.48},
           {"healthy_source_updates", 3}, {"healthy_source_span_sim_sec", 1.0},
@@ -683,19 +690,28 @@ void Controller::process_scans(int64_t now_ns)
       pending_scans_.erase(pending_scans_.begin() + static_cast<std::ptrdiff_t>(cursor - 1));
       continue;
     }
-    std::vector<search_localization::Hit> hits;
+    std::vector<search_localization::Hit> hits, full_hits;
     const std::size_t stride = std::max<std::size_t>(1, scan.ranges.size() / 180);
     for (std::size_t i = 0; i < scan.ranges.size(); i += stride) {
       const double range = scan.ranges[i];
-      if (!std::isfinite(range) || range < std::max(0.1f, scan.range_min) ||
-        range > std::min(30.0f, scan.range_max)) {continue;}
+      const double minimum = std::max(0.1f, scan.range_min);
+      if (!search_localization::in_scan_quality_range(
+          range, minimum, scan.range_max, 30.0)) {continue;}
       const double angle = scan.angle_min + i * scan.angle_increment;
       geometry_msgs::msg::PointStamped ray, mapped;
       ray.point.x = range * std::cos(angle); ray.point.y = range * std::sin(angle);
       tf2::doTransform(ray, mapped, transform);
-      hits.push_back({mapped.point.x, mapped.point.y});
+      full_hits.push_back({mapped.point.x, mapped.point.y});
+      if (search_localization::in_scan_quality_range(
+          range, minimum, scan.range_max, quality_range_m_))
+      {
+        hits.push_back(full_hits.back());
+      }
     }
     map_quality_ = map_distance_->evaluate(hits);
+    full_scan_quality_ = map_distance_->evaluate(full_hits);
+    sensor_range_max_m_ = scan.range_max;
+    quality_range_excluded_hits_ = full_hits.size() - hits.size();
     quality_ns_ = source;
     ++scans_processed_;
     const bool retried = pending.waiting_for_tf;
@@ -705,6 +721,11 @@ void Controller::process_scans(int64_t now_ns)
       event("scan_map_quality", {{"source_ns", source}, {"support", map_quality_.support},
           {"finite_hits", map_quality_.finite_hits}, {"known_hits", map_quality_.known_hits},
           {"median_m", map_quality_.median_m}, {"p90_m", map_quality_.p90_m},
+          {"quality_range_m", quality_range_m_}, {"sensor_range_max_m", sensor_range_max_m_},
+          {"excluded_beyond_quality_range", quality_range_excluded_hits_},
+          {"full_range_diagnostic", {{"used_for_readiness", false},
+              {"support", full_scan_quality_.support},
+              {"median_m", full_scan_quality_.median_m}, {"p90_m", full_scan_quality_.p90_m}}},
           {"sufficient", map_quality_.sufficient}, {"retried_source_tf", retried},
           {"age_sim_sec", (now_ns - source) * 1e-9}, {"pending", pending_scans_.size()}});
     }
@@ -1565,7 +1586,12 @@ void Controller::write_result(const std::string & status, const std::string & re
         {"nav2_parameters_restored", restore_acknowledged_}}},
     {"localization_quality", {{"source_ns", quality_ns_}, {"support", map_quality_.support},
         {"median_m", map_quality_.median_m}, {"p90_m", map_quality_.p90_m},
-        {"max_median_m", quality_median_limit_}, {"max_p90_m", quality_p90_limit_}}},
+        {"max_median_m", quality_median_limit_}, {"max_p90_m", quality_p90_limit_},
+        {"quality_range_m", quality_range_m_}, {"sensor_range_max_m", sensor_range_max_m_},
+        {"excluded_beyond_quality_range", quality_range_excluded_hits_},
+        {"full_range_diagnostic", {{"used_for_readiness", false},
+            {"support", full_scan_quality_.support}, {"median_m", full_scan_quality_.median_m},
+            {"p90_m", full_scan_quality_.p90_m}}}}},
     {"localization_recovery", {{"count", localization_recoveries_total_},
         {"records", localization_recovery_records_},
         {"observation_cutoff_source_ns", observation_fence_.cutoff_ns()},
