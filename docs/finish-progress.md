@@ -8,7 +8,7 @@ runs and use a new evidence path for each attempt.
 | --- | --- |
 | Build and scoped checks | Candidate8a1913b4 changes only the likelihood model after a passing bounded stationary comparison. Fresh prescribed build/scoped checks passed217 Search tests and3 detector tests with one existing skip. Full acceptance remains7/34 PASS,27 not passed. [Receipt](amcl-lfp-candidate.md). |
 | Perception | Source-time C++ implementation retained. This hour's side-on fixture missed; frontal fixture produced real finite localizations/stableID0 and a visible green RViz marker. Exact numerical/source-flag audit is being finalized; no full-mission claim. |
-| Transit, scan, return integration | Candidate55edf217 internally completed16/16 and map-home return in605.656wall seconds, but independent credited-image position error reached0.548607m, above the declared0.25m qualification limit. Camera capture also missed one pre-mission RGB source after its declared warmup and remains partial. The repeat correctly stopped before trial2. Earlier713 successes and northern failure remain historical. Current candidate6b then failed0/16 during bounded localization recovery: source-time bias remained about0.18m while the unchanged scan residual median stayed0.21m. Current localization reliability is unresolved. |
+| Transit, scan, return integration | Current8a completed both16-view/home missions with stopped cleanup/all captures closed. Qualification passed trial1 (credited Native maximum0.097425m) and failed trial2 (0.330539m >0.25m). Repeatability is unresolved; E7/fault/full starts remain held. Earlier713/55/6b runs stay historical. |
 | Full default search | **0 completed**; complete route/person scoring/home evidence pending. |
 | Combined unknown-person/second-home search | **0 completed**; declared five-person full run pending. |
 | Controlled fault scenarios | Historical713 **F1 passed** with8-view/home recovery; its credited-image native error reached0.284697m. That diagnostic is retained. Fault groups need current8a1913b4 evidence; earlier source results remain historical. |
@@ -59,5 +59,7 @@ alpha4 comparison failed its mean-to-likelihood-peak criterion:0.177m exceeded
 error worsened from0.135 to0.156m. The original setting was restored. The new
 stationary likelihood-scoring comparison passed8/8 sensor checks and its
 independent pose guard (0.158→0.038m). Candidate8a1913b4 changes only the
-likelihood model and passed fresh automated checks; fresh-world qualification
-is next. No full-mission acceptance follows from these bounded experiments.
+likelihood model and passed fresh automated checks. Both fresh-world short
+missions completed16/home, but trial2 failed independent credited-image
+accuracy (0.330539m >0.25m); only trial1 qualified. No full-mission acceptance
+follows, and all earlier failures remain recorded.

@@ -26,3 +26,14 @@ Next: launch a fresh normal Gazebo world, verify actual source/profile and
 sensor inputs, then complete two16-view transit/scan/home qualification runs.
 Full routes, positive-person/fault/coverage checks, final PDF and final ZIP
 remain required. [Build receipt](data/amcl-lfp-candidate-20261202.json).
+
+The actual two-short repetition has now closed. Both internally completed
+16/16 and home, with all six exits0, stopped cleanup and restored parameters.
+Trial1 qualified: credited-source Native xy/yaw maxima0.097425m/0.004055rad.
+Trial2 **failed** its unchanged0.25m credited-source limit: maximum0.330539m
+(yaw0.004372rad). Trial2 map-home return was0.066313m/0.052999rad; return
+success does not override its accuracy failure. Only1/2 runs qualified.
+The second failure is concentrated at waypoint2 and mainly positive map-Y
+bias. Source/header/TF/PPM checks passed; the cause of the tight biased filter
+is being investigated from closed recordings. E7, faults and full missions
+remain unstarted on this candidate; no source threshold was relaxed.
