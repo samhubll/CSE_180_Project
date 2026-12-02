@@ -1,0 +1,32 @@
+# Local scan integration trial, 2 December 2026
+
+The fresh two-stop trial at source identity `eca1de31229d857e7ee6a51a07cd76660405b264be172704ef4be599ddf1c7a2` **failed at 13/16 views** after 498.006 wall seconds (`action_navigate_aborted`). Home return was unverified. The robot stopped and cancellation acknowledgement, parameter restoration and worker reaping were all recorded true. This is a failed smoke trial, not full warehouse, person accuracy or return-home acceptance.
+
+The predeclared change selected scan hits within 8 m for readiness, retaining support 40, median ≤ 0.20 m and P90 ≤ 0.50 m. The recorded sensor maximum was 20 m; the full sensor residual stayed diagnostic. Four legitimate no-motion AMCL updates preceded motion. The actual stopped, legitimately navigated start was used without teleport or truth initialization. The complete protocol, commands and source hashes are in [the evidence JSON](data/local-scan-live-validation-20261202.json); raw files remain under `/tmp/cse180-validation/20261202-local-scan-live01`.
+
+The offline decoder waited for the finalized mission, raw-recorder exit 0 and native-recording completion before opening SQLite. All 64 distinct logged scan sources were paired with recorded source-time TF and map data. All 64 local observations and all 64 nested full sensor observations reproduced their recorded values, with zero mismatches (numeric comparison tolerance 1e−12). Local support ranged 69–131, every local residual passed the existing numerical gate, and the mission recorded zero scan localization recoveries. Full sensor diagnostics classified 63 sources healthy and one rejected. At 1930.002 sim seconds that source had full P90 0.863970 m/support 84, versus local P90 0.060000 m/support 69.
+
+Native truth was used only for offline diagnostics. Across those 64 logged sources, maximum map/native base XY error was 0.410916 m, yaw error 0.042955 rad and total body tilt 0.252097°. At the largest XY-error source, 2105.202 sim seconds, local P90 was 0.030000 m and full P90 0.060000 m. Healthy scan residuals therefore do not certify map or person accuracy. These maxima describe the logged source cohort, not every trajectory or image sample. The native recorder's integrity result passed and covered the failed mission; that is a recording result.
+
+All three separately declared source-contract windows completed, and **all retained A4=true/B3=false**. Detector confidence and search minimum confidence remained 0.50, depth matching tolerance 0.020 s, and image-time TF was required. Every accepted processed array was empty, so these windows contain no positive person confirmation or accuracy measurement.
+
+| Window | Planned wall time / warmup sim time | Matched empty arrays | Processed source rate | Latency median /P95 /max (sim s) | Original strict rejection |
+| --- | --- | --- | --- | --- | --- |
+| Main | 180 s / 2 s | 214 | 2.000 Hz | .303 / .381 / .495 | Historical TF unavailable at 1904.901 s; collector's earliest TF 1904.902 s |
+| Followup01 | 90 s / 7 s | 93 | 1.978 Hz | .321 / .420 / .468 | Missing depth match at 2103.402 s; nearest received depth +99 ms |
+| Followup02 | 90 s / 7 s | 107 | 1.981 Hz | .306 / .369 / .513 | Missing depth match at 2230.902 s; nearest received depth −102 ms |
+
+The first rejected source preceded production mission start 1924.386 s, but fell after its declared collector warmup and remains a failed cohort. The later depth gaps occurred well after their declared warmups. These are independent receiver-history observations; the bag did not record RGB/depth, so it cannot distinguish publisher losses, receiver losses or production receipt. Source records retain the actual rejection reason, receipt and decision times. No failure was excluded to manufacture a passing window. The final source window also continued after mission termination; it is not a full-mission source contract.
+
+Dense convergence analysis used every actual recorded `/odom` source sample (36 ms intervals) and linearly interpolated recorded map←odom translation with shortest-angle yaw, without extrapolation. The largest map←odom source bracket was 102 ms. This reconstructs historical source-time map/base poses; it does not instrument the Nav2 internal live goal checker.
+
+| Navigate | Logged supervisor interval (sim s) | First XY≤.020m source, error and yaw error | First joint XY/yaw≤.10rad | Result |
+| --- | --- | --- | --- | --- |
+| Tight transit, action 8 | 2014.335–2161.614 | 2075.457: .015935 m, 2.384342 rad; vx .015887 m/s, wz −.112751 rad/s | 2161.389 (85.932 sim s later) | Succeeded after 231.641 wall s |
+| Corrective heading 5, action 14 attempt 2 | 2198.367–2232.177 | 2224.533: .018101 m, 1.668901 rad; vx .019349 m/s, wz −.096956 rad/s | None in 939 recorded samples | Aborted after 56.059 wall s |
+
+The tight transit had 339 earlier samples inside XY while outside yaw, in five sampled episodes spanning 0, 0, 1.368, 5.364 and 5.292 sim seconds; minimum XY error was 0.001024 m. The corrective Navigate had 170 such samples in episodes 2.124, 3.024, .612 and .216 sim seconds, and minimum XY error 0.010404 m. Thus sampled XY did reach the inner region before the joint condition; those visits were intermittent and moving. They do not prove that separating position navigation from final Spin would succeed or preserve XY through turning. Supervisor intervals include worker clock discovery and result collection; sampled first entry is not a continuous-time crossing.
+
+Commands used for the retained offline results were `ruby /tmp/cse180-local-scan-live01-offline/driver.rb` and `ruby /tmp/cse180-local-scan-live01-convergence.rb`. Both are non-overwriting one-run drivers, with source hashes and exact input/output paths saved in the evidence JSON. The first invokes the repository CDR decoder, pairing tool and unchanged prebuilt DistanceField replay executable; neither driver executes ROS/Gazebo or supplies truth to production. The completed scan comparison is preserved at `/tmp/cse180-local-scan-live01-offline/analysis/comparison.json`, and dense convergence at `/tmp/cse180-local-scan-live01-convergence.json`.
+
+The next task is a bounded, predeclared navigation experiment that preserves strict view/home pose, stopped-source dwell and perception gates. A successful complete mission, positive person validation, report, workspace ZIP/extraction and final acceptance still require their own evidence.

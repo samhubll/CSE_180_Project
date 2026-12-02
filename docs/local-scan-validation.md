@@ -41,5 +41,11 @@ stopped motion and cleanup. Real detector outputs, raw scan/TF recording and
 independent native robot-pose capture are armed before motion. Four legitimate
 no-motion AMCL updates supply no pose and are recorded before starting.
 
-This run is in progress. No live result, final-profile selection, person
-accuracy, full-route support or coverage PASS is claimed by this build record.
+The run failed after **13/16 views**, with `action_navigate_aborted` during a
+tight-pose correction; home return remained unverified. It stopped with all
+cleanup flags true. All 64 logged local/full scan pairs replay exactly, with
+local support 69–131 and no scan-health recoveries. All three independent
+source cohorts retained their original B3 failures. See the
+[complete live record](local-scan-live-validation-20261202.md). This does not
+select a final profile or establish person accuracy, full-route support or
+coverage. A separate position-then-spin change requires new live validation.
