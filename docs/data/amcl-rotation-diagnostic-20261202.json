@@ -1,0 +1,435 @@
+{
+  "scope": "Actual closed source6b R20/.001alpha4 two-fixedSpin standalone diagnostic only; no mission/view/home/person/full-coverage or overall acceptance PASS",
+  "source_identity": "6bafff53f278b0b4c5132988ef2f34fc0e0870881da8cfef2bd13b923804ea76",
+  "run": "/tmp/cse180-r20-spin-diagnostic-v5-20261202/run-01",
+  "observed_at_utc": "2026-12-02T21:36:44.159048+00:00",
+  "source_or_production_parameters_changed": false,
+  "runtime_profile": {
+    "AMCL_laser_max_range_m": 20,
+    "alpha3": 0.02,
+    "alpha4": 0.001,
+    "resample_interval": 1,
+    "recovery_alphas": [
+      0,
+      0
+    ],
+    "max_beams": 180,
+    "sigma_hit": 0.2,
+    "z_hit": 0.5,
+    "z_rand": 0.5
+  },
+  "motion_protocol": {
+    "fixed_spin_angles_rad": [
+      1.5707963267948966,
+      -1.5707963267948966
+    ],
+    "maximum_worker_wall_sec": 60,
+    "before_and_after_each_spin_nomotion_requests": 2,
+    "actual_stop_minimum_sim_sec_before_update_requests": 3,
+    "after_each_spin_stopped_tail_minimum_sim_sec": 10,
+    "actual_tail_sim_sec": [
+      10.008000000000001,
+      10.008000000000001
+    ],
+    "no_initialpose_or_truth_goals": true,
+    "sim_time": true
+  },
+  "closure": {
+    "driver_exit": 0,
+    "recorder_exit": 0,
+    "native_exit": 0,
+    "camera_exit": 0,
+    "capture_PIDs_absent": true,
+    "no_raw_write_FDs": true,
+    "native_complete": true,
+    "native_interrupted": false,
+    "native_raw_output_sha256_verified": true
+  },
+  "preSpin_attempt_failures_preserved": [
+    {
+      "version": "v1",
+      "reason": "Embedded Ruby sleep .1 syntax rejected; before native/camera/Spin",
+      "driver_exit": 1,
+      "bag_exit": 143,
+      "Spin_worker_started": false,
+      "path": "/tmp/cse180-r20-spin-diagnostic-20261202/run-01"
+    },
+    {
+      "version": "v2",
+      "reason": "Raw9 prearm missed hidden Spin status without include-hidden-topics; before native/camera/Spin",
+      "driver_exit": 1,
+      "bag_exit": 0,
+      "Spin_worker_started": false,
+      "path": "/tmp/cse180-r20-spin-diagnostic-v2-20261202/run-01"
+    },
+    {
+      "version": "v3",
+      "reason": "RGBbest-effort observer age .501 > unchanged .5 bound after one no-motionACK; before Spin",
+      "driver_exit": 1,
+      "bag_exit": 0,
+      "Spin_worker_started": false,
+      "path": "/tmp/cse180-r20-spin-diagnostic-v3-20261202/run-01",
+      "native_exit": 1,
+      "camera_exit": 1
+    },
+    {
+      "version": "v4",
+      "reason": "Depthbest-effort observer age .501 > unchanged .5 bound after two no-motionACKs; before Spin",
+      "driver_exit": 1,
+      "bag_exit": 0,
+      "Spin_worker_started": false,
+      "path": "/tmp/cse180-r20-spin-diagnostic-v4-20261202/run-01",
+      "native_exit": 1,
+      "camera_exit": 1
+    }
+  ],
+  "stages": [
+    {
+      "phase": "baseline",
+      "R8_last2sim_scan_count": 20,
+      "R8_median_m_bounds": [
+        0.20999999530613422,
+        0.20999999530613422
+      ],
+      "R8_p90_m_bounds": [
+        0.29999999329447746,
+        0.29999999329447746
+      ],
+      "R8_support_bounds": [
+        108,
+        108
+      ],
+      "AMCL_cloud_selected_scan_source_ns": 2001300000000,
+      "actual_cloud_particles": 501,
+      "exact_unique_poses": 81,
+      "cloud_x_bounds_m": [
+        -0.030204598592300017,
+        0.042583474152490405
+      ],
+      "cloud_weight_min_max": [
+        0.001996007984031936,
+        0.001996007984031936
+      ],
+      "AMCL_xy_yaw_variances": [
+        0.0001438980848649283,
+        0.009110951480749918,
+        0.0025823660540420035
+      ],
+      "mean_XY_distance_to_sampled_LF_peak_m": 0.20155644370746378,
+      "closest_particle_XY_distance_to_sampled_LF_peak_m": 0.1902215331913657,
+      "particles_within_0_1m_and_0_05rad_of_sampled_peak": 0,
+      "particles_scoring_99pct_sampled_LF_peak": 0,
+      "heldout_AMCL_native_XY_error_m": 0.16895160374803925,
+      "heldout_AMCL_native_signed_yaw_error_rad": -0.017190168939631878,
+      "heldout_sampled_LFpeak_native_XY_error_m": 0.048097473813928426,
+      "native_bracket_ns": [
+        2001291000000,
+        2001309000000
+      ]
+    },
+    {
+      "phase": "after_plus_tail",
+      "R8_last2sim_scan_count": 20,
+      "R8_median_m_bounds": [
+        0.17999999597668648,
+        0.17999999597668648
+      ],
+      "R8_p90_m_bounds": [
+        0.29999999329447746,
+        0.29999999329447746
+      ],
+      "R8_support_bounds": [
+        107,
+        107
+      ],
+      "AMCL_cloud_selected_scan_source_ns": 2014401000000,
+      "actual_cloud_particles": 501,
+      "exact_unique_poses": 305,
+      "cloud_x_bounds_m": [
+        0.0103899832191223,
+        0.07229547005452526
+      ],
+      "cloud_weight_min_max": [
+        0.001996007984031936,
+        0.001996007984031936
+      ],
+      "AMCL_xy_yaw_variances": [
+        9.977239345520584e-05,
+        0.0004788987661470401,
+        0.00476306838728502
+      ],
+      "mean_XY_distance_to_sampled_LF_peak_m": 0.20155644370746378,
+      "closest_particle_XY_distance_to_sampled_LF_peak_m": 0.1711410926417406,
+      "particles_within_0_1m_and_0_05rad_of_sampled_peak": 0,
+      "particles_scoring_99pct_sampled_LF_peak": 0,
+      "heldout_AMCL_native_XY_error_m": 0.15726813368975767,
+      "heldout_AMCL_native_signed_yaw_error_rad": -0.019736899497490745,
+      "heldout_sampled_LFpeak_native_XY_error_m": 0.059432903840587,
+      "native_bracket_ns": [
+        2014398000000,
+        2014416000000
+      ]
+    },
+    {
+      "phase": "returned_tail",
+      "R8_last2sim_scan_count": 20,
+      "R8_median_m_bounds": [
+        0.17999999597668648,
+        0.17999999597668648
+      ],
+      "R8_p90_m_bounds": [
+        0.23999999463558197,
+        0.23999999463558197
+      ],
+      "R8_support_bounds": [
+        107,
+        107
+      ],
+      "AMCL_cloud_selected_scan_source_ns": 2040801000000,
+      "actual_cloud_particles": 501,
+      "exact_unique_poses": 271,
+      "cloud_x_bounds_m": [
+        0.03157932511222641,
+        0.08777646065638785
+      ],
+      "cloud_weight_min_max": [
+        0.001996007984031936,
+        0.001996007984031936
+      ],
+      "AMCL_xy_yaw_variances": [
+        0.00020139054187839076,
+        0.0001140616891461832,
+        0.0031399994053887006
+      ],
+      "mean_XY_distance_to_sampled_LF_peak_m": 0.18200274723201318,
+      "closest_particle_XY_distance_to_sampled_LF_peak_m": 0.15255854216506887,
+      "particles_within_0_1m_and_0_05rad_of_sampled_peak": 0,
+      "particles_scoring_99pct_sampled_LF_peak": 0,
+      "heldout_AMCL_native_XY_error_m": 0.13947009485454062,
+      "heldout_AMCL_native_signed_yaw_error_rad": -0.007594901413631172,
+      "heldout_sampled_LFpeak_native_XY_error_m": 0.04622045778472536,
+      "native_bracket_ns": [
+        2040801000000,
+        2040801000000
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "stage": "spin-plus-half-pi",
+      "worker_exit": 0,
+      "worker_status": "success",
+      "accepted": true,
+      "wall_sec": 7.702209229,
+      "sim_sec": 3.3720000000000003,
+      "sim_started_ns": 2005890000000,
+      "sim_finished_ns": 2009262000000,
+      "owned_uuid": "03fd19a7c6ffdb19ac50b51bc9c4ddd8",
+      "raw_status_codes": [
+        2,
+        4
+      ],
+      "actual_executing_and_succeeded": true,
+      "post_action_odom_count": 532,
+      "invalid_odom": 0,
+      "nonzero_samples": 9,
+      "gaps_over_300ms": 0,
+      "continuous_latest_stopped_sim_sec": 18.792,
+      "ten_sim_gate_pass": true,
+      "ten_sim_gate_span": 10.008000000000001,
+      "tail_source_bounds": [
+        2018376000000,
+        2028384000000
+      ]
+    },
+    {
+      "stage": "spin-minus-half-pi",
+      "worker_exit": 0,
+      "worker_status": "success",
+      "accepted": true,
+      "wall_sec": 7.108906076,
+      "sim_sec": 3.423,
+      "sim_started_ns": 2031633000000,
+      "sim_finished_ns": 2035056000000,
+      "owned_uuid": "a98069ee0d67a597cee6c39cdf81f372",
+      "raw_status_codes": [
+        2,
+        4
+      ],
+      "actual_executing_and_succeeded": true,
+      "post_action_odom_count": 489,
+      "invalid_odom": 0,
+      "nonzero_samples": 8,
+      "gaps_over_300ms": 0,
+      "continuous_latest_stopped_sim_sec": 17.28,
+      "ten_sim_gate_pass": true,
+      "ten_sim_gate_span": 10.008000000000001,
+      "tail_source_bounds": [
+        2042640000000,
+        2052648000000
+      ]
+    }
+  ],
+  "commands": {
+    "command_samples": 202,
+    "maximum_abs_linear_command_component": 0.0,
+    "maximum_abs_angular_z_command": 0.6,
+    "translation_commands_observed": false,
+    "distinct_owned_goal_uuids": 2,
+    "all_action_and_stopped_checks": true
+  },
+  "camera": {
+    "camera_exit_receipt": 0,
+    "collection_completed": true,
+    "recording_only_pass": true,
+    "interrupted": false,
+    "end_reason": "wall_duration_reached",
+    "dropped_by_reason": {},
+    "captured_images": 320,
+    "distinct_sources": 320,
+    "empty_images": 320,
+    "positive_images": 0,
+    "boxes": 0,
+    "all_frame_box_source_headers_and_PPMs_verified": true
+  },
+  "sensor_objective": {
+    "selection": "Last actual particle cloud within each independently declared successfulbaseline/Spinfinish-to-tail window; AMCL matchesexact cloudreceipt; exact scan usesAMCLheader. NoNative selection.",
+    "grid": {
+      "xy_radius_m": 0.75,
+      "xy_step_m": 0.025,
+      "yaw_radius_rad": 0.15,
+      "yaw_step_rad": 0.01,
+      "candidate_count_per_source": 115351
+    },
+    "independent_scalar_checks": 12,
+    "sensor_seal_before_Native": true,
+    "strongmode_support_rules_scope": "Retrospective sensor-only diagnostic comparison, not a predeclared V5 acceptance criterion",
+    "LF_LFP_distinction": "same source rays/range/modelcomponents; LF1+sum(pz^3),LFPexp(sum(log pz)); only LF is actual production model",
+    "uniform_cloud_weights": "Postresample1/N, not raw likelihoods",
+    "cloud_stamp": "node.now; correlated to scan-stamped AMCL by recorded chronology/receipt, not exact header or callback-ID proof"
+  },
+  "limitations": [
+    "R8residual improving .21 to.18 is scan/map health only; unsupported higher-scoring PFmode remains",
+    "Three selected AMCL/cloud updates are not a live mission or all-scans accuracy bound",
+    "Native only used after sensor/input seals; sampled objective peaks never sent to TF/robot",
+    "320empty sourceimages provide no positive personrecognition/localization witness",
+    "TwoSpin diagnostic doesnot change earlier failed0/16 mission or establish returnhome/fullcoverage"
+  ],
+  "inputs": [
+    {
+      "path": "/tmp/cse180-r20-spin-analysis-20261202/v5-source-only/SENSOR-ONLY-SEALED.json",
+      "bytes": 10140,
+      "sha256": "ecc37eab802d7bdb040159e84b73a3081ff3a6be2a91ed0785eedda6145136a2"
+    },
+    {
+      "path": "/tmp/cse180-r20-spin-analysis-20261202/v5-source-only/closed-guard.json",
+      "bytes": 708,
+      "sha256": "f5ebefa9c1e548c741ce05509999483a2293691f6513fc966a67199713f10f9d"
+    },
+    {
+      "path": "/tmp/cse180-r20-spin-analysis-20261202/v5-source-only/source-summary.json",
+      "bytes": 9788,
+      "sha256": "21f8638cdf338d58b14a84a16e5f7a8f16da098da717645c10242c7407b1071a"
+    },
+    {
+      "path": "/tmp/cse180-r20-spin-analysis-20261202/v5-source-only/source-metrics.json",
+      "bytes": 14003,
+      "sha256": "293fd7b6cba9563dc8b3498b6704748b99ca2fa3e53e88de7a26e25e5260a9e6"
+    },
+    {
+      "path": "/tmp/cse180-r20-spin-analysis-20261202/v5-camera-audit.json",
+      "bytes": 68881,
+      "sha256": "dcb30ed4d15374d07ba0aadf74ece0becf706136a333722fe3241878cff638b2"
+    },
+    {
+      "path": "/tmp/cse180-r20-spin-analysis-20261202/v5-action-odom-audit.json",
+      "bytes": 2629,
+      "sha256": "f9cc511d2a26b81ada693f00c185d6ce53a82b9c7b06978d367a45307b1b5e29"
+    },
+    {
+      "path": "/tmp/cse180-r20-spin-v5-closed-cloud-objective-20261202/final-review-manifest.json",
+      "bytes": 1952,
+      "sha256": "c66d7201f121570608aa5e0a8a05ea15b3086d53ee1521c81e404027447fd857"
+    },
+    {
+      "path": "/tmp/cse180-r20-spin-v5-closed-cloud-objective-20261202/before-native-seal.json",
+      "bytes": 2927,
+      "sha256": "75467b7292dad2ac2f5a46245f50103789be16c7e6d314c133dc69ca369231d2"
+    },
+    {
+      "path": "/tmp/cse180-r20-spin-v5-closed-cloud-objective-20261202/support-summary-before-native.json",
+      "bytes": 210562,
+      "sha256": "fd271f14ed9919ba8aa41cadd071d37dea5be6519b12d7b077f7364eda25effa"
+    },
+    {
+      "path": "/tmp/cse180-r20-spin-v5-closed-cloud-objective-20261202/native-postscore.json",
+      "bytes": 4139,
+      "sha256": "c2ab5557417905a357df536598b5df05040f7bc0fb6840c1cb53d49d60e1622b"
+    },
+    {
+      "path": "/tmp/cse180-r20-spin-v5-closed-cloud-objective-20261202/selection-before-native.json",
+      "bytes": 2882,
+      "sha256": "75f5c7d7f9a627f7737335ca4af5acbb489c014fbc85c12f5a54677b71af874e"
+    },
+    {
+      "path": "/tmp/cse180-r20-spin-diagnostic-v5-20261202/run-01/native-poses.meta.json",
+      "bytes": 2139,
+      "sha256": "4df3b9ad2ff58c432d8b719db7627a0f84384431c0963c290f237cee7069fe1e"
+    },
+    {
+      "path": "/tmp/cse180-r20-spin-diagnostic-v5-20261202/run-01/camera/manifest.json",
+      "bytes": 5201,
+      "sha256": "6953c638b625883437ce27fdd155c4ce3bdeb6b40bb61b258828028581776475"
+    },
+    {
+      "path": "/tmp/cse180-r20-spin-diagnostic-v5-20261202/run-01/camera/frames.jsonl",
+      "bytes": 221559,
+      "sha256": "af67d26208864de1ad14f2cf96807953eefe43dbd07b8377fe23fdc9a35b811d"
+    },
+    {
+      "path": "/tmp/cse180-r20-spin-diagnostic-v5-20261202/run-01/protocol.json",
+      "bytes": 1993,
+      "sha256": "9cd947c0639d743ad453ebbf1c70b42438bb677f429247051dee670027810f9d"
+    },
+    {
+      "path": "/tmp/cse180-r20-spin-diagnostic-20261202/run-01/driver.exit",
+      "bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "path": "/tmp/cse180-r20-spin-diagnostic-20261202/run-01/abort-bag.exit",
+      "bytes": 4,
+      "sha256": "9d9b18720961e9b4689fd763b85e7b6f36160ccd3a8a1c9ddc5103bb0f66c396"
+    },
+    {
+      "path": "/tmp/cse180-r20-spin-diagnostic-v2-20261202/run-01/driver.exit",
+      "bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "path": "/tmp/cse180-r20-spin-diagnostic-v2-20261202/run-01/abort-bag.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-r20-spin-diagnostic-v3-20261202/run-01/driver.exit",
+      "bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "path": "/tmp/cse180-r20-spin-diagnostic-v3-20261202/run-01/abort-bag.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-r20-spin-diagnostic-v4-20261202/run-01/driver.exit",
+      "bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "path": "/tmp/cse180-r20-spin-diagnostic-v4-20261202/run-01/abort-bag.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    }
+  ]
+}

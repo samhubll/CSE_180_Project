@@ -49,9 +49,10 @@ one full mission across added-person and second-home checks. Independent
 preparation runs in parallel; robot motion has one owner. Completed units are
 committed and pushed to `origin/main`.
 
-The next live step is a bounded standalone two-Spin diagnostic on the stopped
-range20 world, recording actual particle clouds, scans and odometry. It tests
-whether rotational observations can improve the observed posterior; it is
-not a mission, view-credit or recovery PASS. Its first harness attempt failed
-before motion because an embedded Ruby sleep literal was invalid; that empty
-prearm attempt is preserved and the corrected harness uses a new output path.
+The bounded [two-Spin diagnostic](amcl-rotation-diagnostic-20261202.md)
+completed with all captures closed and actual stopped tails. R8 median improved
+from0.21 to0.18m; selected independent AMCL position errors improved from0.169
+to0.139m. The stronger sensor mode remained outside actual particle support.
+All earlier failed prearms are preserved. A separately declared course-default
+alpha4 comparison is in progress, with original-setting restoration required.
+It is private diagnostic work, not a production change or mission acceptance.
