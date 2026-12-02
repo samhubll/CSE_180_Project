@@ -239,6 +239,7 @@ Controller::Controller(
       {"action_acceptance_wall_timeout_sec", 15.0},
       {"nav2_goal_stateful", false},
       {"nav2_xy_tolerance_fraction", 0.4},
+      {"nav2_retry_xy_tolerance_fraction", 0.8},
       {"nav2_xy_tolerance_cap_m", 0.10},
       {"nav2_progress_radius_matches_inner_xy", true},
       {"nav2_path_and_goal_heading_transition_matches_inner_xy", true},
@@ -959,7 +960,7 @@ void Controller::navigate(const search_coverage::Waypoint & target, bool home)
       });
     return;
   }
-  const auto policy = navigation_goal_policy(target.position_tolerance_m);
+  const auto policy = navigation_goal_policy(target.position_tolerance_m, navigation_retry_);
   auto request = std::make_shared<rcl_interfaces::srv::SetParameters::Request>();
   request->parameters.push_back(rclcpp::Parameter(
     "general_goal_checker.xy_goal_tolerance", policy.xy_tolerance_m).
@@ -995,7 +996,8 @@ void Controller::navigate(const search_coverage::Waypoint & target, bool home)
   // original enabled value (including an originally false value) on cleanup.
   request->parameters.push_back(rclcpp::Parameter(
     "FollowPath.GoalAngleCritic.enabled", policy.goal_angle_enabled).to_parameter_msg());
-  event("nav2_goal_policy", {{"xy_tolerance_m", policy.xy_tolerance_m},
+  event("nav2_goal_policy", {{"navigation_retry", navigation_retry_},
+      {"xy_tolerance_m", policy.xy_tolerance_m},
       {"yaw_tolerance_rad", policy.yaw_tolerance_rad}, {"stateful", policy.stateful},
       {"progress_radius_m", policy.progress_radius_m},
       {"goal_angle_activation_m", policy.goal_angle_activation_m},
@@ -1131,6 +1133,10 @@ void Controller::poll_worker()
 
 void Controller::action_finished(const std::string & outcome)
 {
+  // Spin failures and localization retries do not relax a fresh Navigate.
+  // Reset after Navigate succeeds, so a later drift correction starts with
+  // the original inner margin and must still earn fresh image-time credit.
+  if (action_mode_ == "navigate") {navigation_retry_ = outcome != "success";}
   if (action_mode_ == "navigate") {resume_heading_budget("navigate_terminal_" + outcome);}
   if (action_mode_ == "spin") {
     // Failed/partial segments also require a new stopped control source before

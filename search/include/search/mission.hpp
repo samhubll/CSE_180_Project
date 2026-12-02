@@ -88,7 +88,9 @@ inline constexpr double kPositionOnlyNavigationYawToleranceRad = 3.2;
 // same inner transition radius so approach guidance has no distance gap.
 // Final-heading scoring is disabled during position navigation; MRTP Spin owns
 // final alignment. The original enabled value is restored with the other fields.
-NavigationGoalPolicy navigation_goal_policy(double position_tolerance_m);
+// A failed Navigate may retry closer to the outer acceptance boundary. This
+// changes Nav2's control target only; image-time scan/home gates stay strict.
+NavigationGoalPolicy navigation_goal_policy(double position_tolerance_m, bool retry = false);
 
 // The caller supplies map<-base and odometry AT the source timestamp for
 // observe(). No transform lookup or arrival-pose substitution occurs here.

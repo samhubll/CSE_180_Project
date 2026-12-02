@@ -6,17 +6,17 @@ runs and use a new evidence path for each attempt.
 
 | Work | Current observed state |
 | --- | --- |
-| Build and scoped checks | Current source7132444e built and passed216 search checks and3 detector checks, no failures/errors and one existing detector skip. |
+| Build and scoped checks | Candidate55edf217 built and passed217 Search checks and3 detector checks, zero failures/errors and one existing detector skip. Fresh live qualification is pending. |
 | Perception | Source-time C++ implementation retained. This hour's side-on fixture missed; frontal fixture produced real finite localizations/stableID0 and a visible green RViz marker. Exact numerical/source-flag audit is being finalized; no full-mission claim. |
-| Transit, scan, return integration | Source7132444e completed two consecutive16-view missions and recorded-home returns in484.555/453.207wall seconds. Independent credited-image map/native errors peaked at0.186283/0.176182m, within the predeclared0.25m guard; both restored all7 parameters and stopped. These short runs do not establish full-route accuracy. |
+| Transit, scan, return integration | Historical7132444e completed two16-view/home trials, then its northern long-view diagnostic failed0/8. Closed poses exposed a stopped3.3–3.8cm window outside its internal2cm Nav2 goal; a separate planner-ack timeout ended the retry. Candidate55edf217 keeps the first approach and strict scan gates, changes only failed-Navigate retry precision and BT acknowledgement budget. Candidate live results remain pending. |
 | Full default search | **0 completed**; complete route/person scoring/home evidence pending. |
 | Combined unknown-person/second-home search | **0 completed**; declared five-person full run pending. |
-| Controlled fault scenarios | Current713 **F1 passed**: two actual unreachable-goal aborts, explicit failed0/8 result, independently stopped cleanup, then8-view/home recovery and actual7-parameter restoration. Recovery credited-image native error reached0.284697m; this is retained as a pose diagnostic. Other final-source fault groups remain pending; earlier source cancellation/clock results remain historical. |
+| Controlled fault scenarios | Historical713 **F1 passed** with8-view/home recovery; its credited-image native error reached0.284697m. That diagnostic is retained. Fault groups need current55edf217 evidence; earlier source results remain historical. |
 | Obstacle and close-pair scenarios | Required observed checks pending. |
 | Coverage | Current74-stop geometry retains3496 nominal misses/3.1464m² and unresolved continuous/3D/recognition scope. The exterior-domain review accounts for10 cells conditionally; it does not change the generic denominator or establish complete coverage. Actual E7 fixture views are pending. The84-stop proposal remains unadopted. |
 | Final PDF | Required actual full-mission table and final rendered PDF pending. |
 | Whole-workspace ZIP | Six-package UNFINISHED checkpoint ZIP verified; separate extracted build passed all6 packages in21m32s atd7a069b7. Final PDF/submission G3 remain pending. |
-| Final acceptance | Final acceptance remainsINCOMPLETE. The last strict audit was8/34PASS at earlier sourced7a069b7; that result is stale for7132444e. Source713 scoped checks passed, but the complete final-source runtime matrix has not been rerun. |
+| Final acceptance | Candidate55edf217 automated mode passed, with7/34 gates PASS and27 required checks not passed. Overall acceptance remainsINCOMPLETE; automated-mode exit0 does not certify the required live observations. |
 
 The historical **AMCL8 candidate** passed one short mission, following retained failures;
 the subsequent tight-stop failure means repeatability is not established.

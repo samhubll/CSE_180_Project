@@ -52,14 +52,14 @@ PoseCorrection map_correction_delta(
   return {translation, yaw};
 }
 
-NavigationGoalPolicy navigation_goal_policy(double position_tolerance_m)
+NavigationGoalPolicy navigation_goal_policy(double position_tolerance_m, bool retry)
 {
   if (!std::isfinite(position_tolerance_m) || position_tolerance_m <= 0) {
     throw std::invalid_argument("Navigation position tolerance must be finite and positive");
   }
-  const double xy = std::min(0.10, position_tolerance_m * 0.4);
-  if (xy <= 0) {
-    throw std::invalid_argument("Navigation XY tolerance underflowed");
+  const double xy = std::min(0.10, position_tolerance_m * (retry ? 0.8 : 0.4));
+  if (xy <= 0 || xy >= position_tolerance_m) {
+    throw std::invalid_argument("Navigation XY tolerance has no positive inner margin");
   }
   return {xy, kPositionOnlyNavigationYawToleranceRad, std::min(0.10, xy), xy, xy, false, false};
 }

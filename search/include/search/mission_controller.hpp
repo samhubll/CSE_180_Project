@@ -115,6 +115,7 @@ private:
   bool returning_ = false, configuring_ = false, frozen_ = false, done_ = false;
   bool home_epoch_valid_ = true, have_map_odom_ = false;
   bool home_action_succeeded_ = false;
+  bool navigation_retry_ = false;
   bool localization_recovering_ = false;
   bool localization_stopped_ready_ = false;
   int64_t localization_healthy_source_floor_ns_ = 0;

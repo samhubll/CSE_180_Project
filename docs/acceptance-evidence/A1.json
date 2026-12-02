@@ -2,19 +2,19 @@
   "schema_version": 1,
   "gate_id": "A1",
   "status": "PASS",
-  "source_identity": "d7a069b7a8c2c703fc39720d019685d9112e17e747b225e27687180854cbdd2b",
-  "source_commit": "c9eee668adf01134eb5428fdb3801e063a9867d6",
+  "source_identity": "55edf2177e9f10bccf0ea700bde423ba3507473a791e6a9cb1cea7f0bbac8501",
+  "source_commit": "20ad4995a76a8dc6f19827bfb8da07680a463679",
   "scenario_id": "build-tests",
-  "observed_at_utc": "2026-12-02T13:16:23.810272Z",
+  "observed_at_utc": "2026-12-02T20:09:03.709753Z",
   "summary": "Documented build exit 0",
   "evidence": [
     {
-      "path": "/tmp/cse180-validation/20261202-hour-closeout/acceptance/build.log",
-      "sha256": "7e12960702e3c0667caed28fe0bc788df80da28b8df0a529d6cb1fe8dd52b866",
-      "bytes": 138
+      "path": "/tmp/cse180-validation/20261202-navigation-retry-01/automated-acceptance/build.log",
+      "sha256": "7546edcfa5c290994dca2d33f6ee30d0a6c9b80d1097d5e46c8f3a04e9e0c10e",
+      "bytes": 206
     },
     {
-      "path": "/tmp/cse180-validation/20261202-hour-closeout/acceptance/command-results.json",
+      "path": "/tmp/cse180-validation/20261202-navigation-retry-01/automated-acceptance/command-results.json",
       "sha256": "ebbb3817f52bbb41b8af2bfdd8ab8226f062cc50ae7fa4b0525f92cbc8cdbb12",
       "bytes": 127
     }

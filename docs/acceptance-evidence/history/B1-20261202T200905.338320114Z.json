@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "gate_id": "B1",
+  "status": "PASS",
+  "source_identity": "d7a069b7a8c2c703fc39720d019685d9112e17e747b225e27687180854cbdd2b",
+  "source_commit": "c9eee668adf01134eb5428fdb3801e063a9867d6",
+  "scenario_id": "build-tests",
+  "observed_at_utc": "2026-12-02T13:16:27.170169Z",
+  "summary": "Fresh scoped checks; test_perception XML present. 187 cases, 0 failures, 0 errors, 1 explicit skips.",
+  "evidence": [
+    {
+      "path": "/tmp/cse180-validation/20261202-hour-closeout/acceptance/package-tests.log",
+      "sha256": "12067709198359b7e9549dd37c888885e9b54e7b8ff93829d2a9ac1c616d85d0",
+      "bytes": 40397
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-hour-closeout/acceptance/search-tests.log",
+      "sha256": "1e430fd0e41c714ef6308f365bc4ac8573858b2b12cde280fcba45ea5fa4d2b9",
+      "bytes": 52
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-hour-closeout/acceptance/detector-tests.log",
+      "sha256": "4ccd88de7b5eefbc8d7250d6f3e74c0956d34f9678406007c8025ea01835cbc3",
+      "bytes": 50
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-hour-closeout/acceptance/command-results.json",
+      "sha256": "ebbb3817f52bbb41b8af2bfdd8ab8226f062cc50ae7fa4b0525f92cbc8cdbb12",
+      "bytes": 127
+    },
+    {
+      "path": "/MRTP/CSE180/build/search/test_results/search/test_perception.gtest.xml",
+      "sha256": "6efa9ad9b48a49605720c51fd9b06d90317734af7854ff7a961e972a5b47861c",
+      "bytes": 5864
+    }
+  ],
+  "metrics": {
+    "tests": 187,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 1,
+    "build": 0,
+    "env": 0,
+    "test": 0,
+    "search": 0,
+    "detector": 0,
+    "install": 0,
+    "source_identity_unchanged": true
+  }
+}

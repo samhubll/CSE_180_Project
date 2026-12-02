@@ -2,40 +2,40 @@
   "schema_version": 1,
   "gate_id": "C3",
   "status": "PASS",
-  "source_identity": "d7a069b7a8c2c703fc39720d019685d9112e17e747b225e27687180854cbdd2b",
-  "source_commit": "c9eee668adf01134eb5428fdb3801e063a9867d6",
+  "source_identity": "55edf2177e9f10bccf0ea700bde423ba3507473a791e6a9cb1cea7f0bbac8501",
+  "source_commit": "20ad4995a76a8dc6f19827bfb8da07680a463679",
   "scenario_id": "build-tests",
-  "observed_at_utc": "2026-12-02T13:16:31.987152Z",
-  "summary": "Fresh scoped checks; test_mission XML present. 187 cases, 0 failures, 0 errors, 1 explicit skips.",
+  "observed_at_utc": "2026-12-02T20:09:07.396094Z",
+  "summary": "Fresh scoped checks; test_mission XML present. 220 cases, 0 failures, 0 errors, 1 explicit skips.",
   "evidence": [
     {
-      "path": "/tmp/cse180-validation/20261202-hour-closeout/acceptance/package-tests.log",
-      "sha256": "12067709198359b7e9549dd37c888885e9b54e7b8ff93829d2a9ac1c616d85d0",
-      "bytes": 40397
+      "path": "/tmp/cse180-validation/20261202-navigation-retry-01/automated-acceptance/package-tests.log",
+      "sha256": "b750be8cba44c3ea3ff3c6b90725baaf39aacbf77c0f8c5be38a774ff31007e1",
+      "bytes": 46413
     },
     {
-      "path": "/tmp/cse180-validation/20261202-hour-closeout/acceptance/search-tests.log",
-      "sha256": "1e430fd0e41c714ef6308f365bc4ac8573858b2b12cde280fcba45ea5fa4d2b9",
+      "path": "/tmp/cse180-validation/20261202-navigation-retry-01/automated-acceptance/search-tests.log",
+      "sha256": "b5cd1878fce7586e686b6b229d529a244de67f73c2b804730d632905ef09dca5",
       "bytes": 52
     },
     {
-      "path": "/tmp/cse180-validation/20261202-hour-closeout/acceptance/detector-tests.log",
+      "path": "/tmp/cse180-validation/20261202-navigation-retry-01/automated-acceptance/detector-tests.log",
       "sha256": "4ccd88de7b5eefbc8d7250d6f3e74c0956d34f9678406007c8025ea01835cbc3",
       "bytes": 50
     },
     {
-      "path": "/tmp/cse180-validation/20261202-hour-closeout/acceptance/command-results.json",
+      "path": "/tmp/cse180-validation/20261202-navigation-retry-01/automated-acceptance/command-results.json",
       "sha256": "ebbb3817f52bbb41b8af2bfdd8ab8226f062cc50ae7fa4b0525f92cbc8cdbb12",
       "bytes": 127
     },
     {
       "path": "/MRTP/CSE180/build/search/test_results/search/test_mission.gtest.xml",
-      "sha256": "cf81ce86d8864abb6a5f00b3524d1f8f5c41c8eff3a1dcb1709a40cd088a9148",
-      "bytes": 15371
+      "sha256": "32078be8dbb286b788873e79d93e60f27e461c4c706168bc3a85f4dedea7f0ac",
+      "bytes": 15648
     }
   ],
   "metrics": {
-    "tests": 187,
+    "tests": 220,
     "failures": 0,
     "errors": 0,
     "skipped": 1,

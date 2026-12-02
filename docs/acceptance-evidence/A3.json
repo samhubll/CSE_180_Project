@@ -2,16 +2,16 @@
   "schema_version": 1,
   "gate_id": "A3",
   "status": "PASS",
-  "source_identity": "d7a069b7a8c2c703fc39720d019685d9112e17e747b225e27687180854cbdd2b",
-  "source_commit": "c9eee668adf01134eb5428fdb3801e063a9867d6",
+  "source_identity": "55edf2177e9f10bccf0ea700bde423ba3507473a791e6a9cb1cea7f0bbac8501",
+  "source_commit": "20ad4995a76a8dc6f19827bfb8da07680a463679",
   "scenario_id": "build-tests",
-  "observed_at_utc": "2026-12-02T13:16:33.377200Z",
+  "observed_at_utc": "2026-12-02T20:09:07.984366Z",
   "summary": "Installed resource/model check exit 0",
   "evidence": [
     {
-      "path": "/tmp/cse180-validation/20261202-hour-closeout/acceptance/installed-resources.log",
-      "sha256": "0d8106a6857263e1f94c66ca6285b0ea562ce2abed72e91350c9ec807a410c5c",
-      "bytes": 415
+      "path": "/tmp/cse180-validation/20261202-navigation-retry-01/automated-acceptance/installed-resources.log",
+      "sha256": "5cf8e058c9d1cd0abbdf6dbb7a8981693de0657a95c1caafa1b5968851157db5",
+      "bytes": 447
     }
   ],
   "metrics": {

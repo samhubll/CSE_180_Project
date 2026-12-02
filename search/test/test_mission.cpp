@@ -214,6 +214,46 @@ TEST(MissionNavigation, PositionOnlyNavigationDoesNotScoreFinalHeading)
   }
 }
 
+TEST(MissionNavigation, RetryAdmitsTheObservedStoppedWindowButPreservesStrictViewCredit)
+{
+  const auto first = sm::navigation_goal_policy(0.05);
+  const auto retry = sm::navigation_goal_policy(0.05, true);
+  // North03 had a 4.068 sim-second stopped window with these radial bounds.
+  // This checks policy feasibility, not counterfactual controller success.
+  constexpr double observed_minimum = 0.032663;
+  constexpr double observed_maximum = 0.037688;
+  EXPECT_GT(observed_minimum, first.xy_tolerance_m);
+  EXPECT_LT(observed_maximum, retry.xy_tolerance_m);
+  EXPECT_LT(retry.xy_tolerance_m, 0.05);
+  EXPECT_DOUBLE_EQ(retry.progress_radius_m, retry.xy_tolerance_m);
+  EXPECT_DOUBLE_EQ(retry.goal_angle_activation_m, retry.path_angle_deactivation_m);
+  EXPECT_DOUBLE_EQ(sm::navigation_goal_policy(0.25, true).xy_tolerance_m, 0.10);
+
+  sm::ViewEvidence view;
+  view.begin({2, 3, 0, 0.05}, second);
+  auto actual = pose(second);
+  actual.x += observed_maximum;
+  for (auto stamp = second; stamp <= 2 * second; stamp += 100000000LL) {
+    actual.source_ns = stamp;
+    ASSERT_TRUE(view.update(stamp, actual));
+  }
+  actual.source_ns = 1600000000LL;
+  ASSERT_TRUE(view.observe(actual.source_ns, actual, 2 * second));
+  actual.source_ns = 1800000000LL;
+  ASSERT_TRUE(view.observe(actual.source_ns, actual, 2 * second));
+  ASSERT_EQ(view.images(), 2U);
+  EXPECT_FALSE(view.complete(2 * second));
+
+  // The earlier measured radial drift remains a risk for the wider retry.
+  // It must erase credit, rather than turn a successful Navigate into a scan.
+  actual.source_ns = 2100000000LL;
+  actual.x += 0.05006503074488753 - 0.03431188918699901;
+  ASSERT_FALSE(view.update(actual.source_ns, actual));
+  EXPECT_EQ(view.last_reason(), "position_gate");
+  EXPECT_EQ(view.images(), 0U);
+  EXPECT_FALSE(view.complete(actual.source_ns));
+}
+
 TEST(MissionNavigation, ObservedLateXYDriftNoLongerStartsAtTheInnerGoalBoundary)
 {
   const auto policy = sm::navigation_goal_policy(0.05);
@@ -256,9 +296,12 @@ TEST(MissionNavigation, RejectsInvalidPositionInputsAndKeepsFixedNavigationYawAl
   const double inf = std::numeric_limits<double>::infinity();
   for (double value : {0.0, -0.01, nan, inf, -inf}) {
     EXPECT_THROW(sm::navigation_goal_policy(value), std::invalid_argument);
+    EXPECT_THROW(sm::navigation_goal_policy(value, true), std::invalid_argument);
   }
   EXPECT_THROW(sm::navigation_goal_policy(
       std::numeric_limits<double>::denorm_min()), std::invalid_argument);
+  EXPECT_THROW(sm::navigation_goal_policy(
+      std::numeric_limits<double>::denorm_min(), true), std::invalid_argument);
   const auto small = sm::navigation_goal_policy(0.01);
   EXPECT_GT(small.xy_tolerance_m, 0);
   EXPECT_DOUBLE_EQ(small.yaw_tolerance_rad, sm::kPositionOnlyNavigationYawToleranceRad);
