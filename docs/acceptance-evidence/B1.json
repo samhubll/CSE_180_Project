@@ -2,35 +2,35 @@
   "schema_version": 1,
   "gate_id": "B1",
   "status": "PASS",
-  "source_identity": "55edf2177e9f10bccf0ea700bde423ba3507473a791e6a9cb1cea7f0bbac8501",
-  "source_commit": "20ad4995a76a8dc6f19827bfb8da07680a463679",
+  "source_identity": "6bafff53f278b0b4c5132988ef2f34fc0e0870881da8cfef2bd13b923804ea76",
+  "source_commit": "0a8b42155d7b9c56dea3852cbd08549271e19acc",
   "scenario_id": "build-tests",
-  "observed_at_utc": "2026-12-02T20:09:05.287116Z",
+  "observed_at_utc": "2026-12-02T20:51:55.287215Z",
   "summary": "Fresh scoped checks; test_perception XML present. 220 cases, 0 failures, 0 errors, 1 explicit skips.",
   "evidence": [
     {
-      "path": "/tmp/cse180-validation/20261202-navigation-retry-01/automated-acceptance/package-tests.log",
-      "sha256": "b750be8cba44c3ea3ff3c6b90725baaf39aacbf77c0f8c5be38a774ff31007e1",
-      "bytes": 46413
+      "path": "/tmp/cse180-validation/20261202-amcl-r20-01/automated-acceptance/package-tests.log",
+      "sha256": "68dc7a31d90174522cc4aff8ae7aa8c40f59bf98c8ce9dec9efd5fed71bb9b72",
+      "bytes": 46439
     },
     {
-      "path": "/tmp/cse180-validation/20261202-navigation-retry-01/automated-acceptance/search-tests.log",
+      "path": "/tmp/cse180-validation/20261202-amcl-r20-01/automated-acceptance/search-tests.log",
       "sha256": "b5cd1878fce7586e686b6b229d529a244de67f73c2b804730d632905ef09dca5",
       "bytes": 52
     },
     {
-      "path": "/tmp/cse180-validation/20261202-navigation-retry-01/automated-acceptance/detector-tests.log",
+      "path": "/tmp/cse180-validation/20261202-amcl-r20-01/automated-acceptance/detector-tests.log",
       "sha256": "4ccd88de7b5eefbc8d7250d6f3e74c0956d34f9678406007c8025ea01835cbc3",
       "bytes": 50
     },
     {
-      "path": "/tmp/cse180-validation/20261202-navigation-retry-01/automated-acceptance/command-results.json",
+      "path": "/tmp/cse180-validation/20261202-amcl-r20-01/automated-acceptance/command-results.json",
       "sha256": "ebbb3817f52bbb41b8af2bfdd8ab8226f062cc50ae7fa4b0525f92cbc8cdbb12",
       "bytes": 127
     },
     {
       "path": "/MRTP/CSE180/build/search/test_results/search/test_perception.gtest.xml",
-      "sha256": "0dd35ca5f7c86e2fd93569ba2ed46eaf00045e1110cf6cfc1565108cc2b55e4b",
+      "sha256": "04cbe20e1ea3a3daf2ff15ac1ecba10eee3824c8157307d115cc6d83514b6076",
       "bytes": 5864
     }
   ],

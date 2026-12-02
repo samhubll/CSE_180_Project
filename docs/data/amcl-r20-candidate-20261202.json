@@ -1,0 +1,77 @@
+{
+  "source_identity": "6bafff53f278b0b4c5132988ef2f34fc0e0870881da8cfef2bd13b923804ea76",
+  "change": "Only AMCL laser_max_range12\u219220 plus explanatory comment; other production code/settings unchanged",
+  "sensor_only_rationale": "docs/data/amcl-current-domain-observability-20261202.json",
+  "commands": [
+    "bash scripts/acceptance.sh --automated --output-dir /tmp/cse180-validation/20261202-amcl-r20-01/automated-acceptance"
+  ],
+  "results": {
+    "build_exit": 0,
+    "automated_exit": 0,
+    "search_tests": 217,
+    "search_failures": 0,
+    "detector_tests": 3,
+    "detector_failures": 0,
+    "detector_skips": 1,
+    "required_not_passed": 27,
+    "fresh_live_qualification_pass": false,
+    "full_mission_pass": false
+  },
+  "artifacts": [
+    {
+      "path": "/tmp/cse180-validation/20261202-amcl-r20-01/warehouse-candidate.yaml",
+      "bytes": 12596,
+      "sha256": "f2d3a851fdf293eec0c8ede87bc4d3c31edc5f455c49878d5c50d1ba45d0f4a9"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-amcl-r20-01/source-identity.txt",
+      "bytes": 65,
+      "sha256": "7b8834d9b0646be2c94097dad407f5268d5a8f377d9a5339d29fd54bd04b8542"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-amcl-r20-01/build-driver.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-amcl-r20-01/automated-acceptance/build.log",
+      "bytes": 186,
+      "sha256": "ec4c3469a9326482d3105009c0ab53037eb373dd4a4e55dd8aef88012647595d"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-amcl-r20-01/automated-acceptance/package-tests.log",
+      "bytes": 46439,
+      "sha256": "68dc7a31d90174522cc4aff8ae7aa8c40f59bf98c8ce9dec9efd5fed71bb9b72"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-amcl-r20-01/automated-acceptance/search-tests.log",
+      "bytes": 52,
+      "sha256": "b5cd1878fce7586e686b6b229d529a244de67f73c2b804730d632905ef09dca5"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-amcl-r20-01/automated-acceptance/detector-tests.log",
+      "bytes": 50,
+      "sha256": "4ccd88de7b5eefbc8d7250d6f3e74c0956d34f9678406007c8025ea01835cbc3"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-amcl-r20-01/automated-acceptance/installed-resources.log",
+      "bytes": 447,
+      "sha256": "5cf8e058c9d1cd0abbdf6dbb7a8981693de0657a95c1caafa1b5968851157db5"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-amcl-r20-01/automated-acceptance/command-results.json",
+      "bytes": 127,
+      "sha256": "ebbb3817f52bbb41b8af2bfdd8ab8226f062cc50ae7fa4b0525f92cbc8cdbb12"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-amcl-r20-01/automated-acceptance/acceptance.json",
+      "bytes": 32112,
+      "sha256": "d8ccd9526e754753207ed3171dc8ed34ea189672c291d6ccfbf096c742eb76cc"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-amcl-r20-01/automated-acceptance/acceptance.md",
+      "bytes": 11421,
+      "sha256": "96ff48b15a1b475022728e9bec8c38dbe8a02e3e029a896d0bd5c2ca76c9510d"
+    }
+  ]
+}

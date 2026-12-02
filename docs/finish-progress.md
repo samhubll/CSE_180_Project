@@ -6,7 +6,7 @@ runs and use a new evidence path for each attempt.
 
 | Work | Current observed state |
 | --- | --- |
-| Build and scoped checks | Candidate55edf217 built and passed217 Search checks and3 detector checks, zero failures/errors and one existing detector skip. Its first live qualification failed; no second trial started. |
+| Build and scoped checks | Candidate6bafff53 built and passed217 Search checks and3 detector checks, zero failures/errors and one existing detector skip. It changes only AMCL's laser domain12→20m, supported by the measured map-objective comparison. Fresh live qualification is running. |
 | Perception | Source-time C++ implementation retained. This hour's side-on fixture missed; frontal fixture produced real finite localizations/stableID0 and a visible green RViz marker. Exact numerical/source-flag audit is being finalized; no full-mission claim. |
 | Transit, scan, return integration | Candidate55edf217 internally completed16/16 and map-home return in605.656wall seconds, but independent credited-image position error reached0.548607m, above the declared0.25m qualification limit. Camera capture also missed one pre-mission RGB source after its declared warmup and remains partial. The repeat correctly stopped before trial2. Earlier713 successes and northern failure remain historical. Current localization accuracy is unresolved. |
 | Full default search | **0 completed**; complete route/person scoring/home evidence pending. |
@@ -16,7 +16,7 @@ runs and use a new evidence path for each attempt.
 | Coverage | Current74-stop geometry retains3496 nominal misses/3.1464m² and unresolved continuous/3D/recognition scope. The exterior-domain review accounts for10 cells conditionally; it does not change the generic denominator or establish complete coverage. Actual E7 fixture views are pending. The84-stop proposal remains unadopted. |
 | Final PDF | Required actual full-mission table and final rendered PDF pending. |
 | Whole-workspace ZIP | Six-package UNFINISHED checkpoint ZIP verified; separate extracted build passed all6 packages in21m32s atd7a069b7. Final PDF/submission G3 remain pending. |
-| Final acceptance | Candidate55edf217 automated mode passed, with7/34 gates PASS and27 required checks not passed. Overall acceptance remainsINCOMPLETE; automated-mode exit0 does not certify the required live observations. |
+| Final acceptance | Candidate6bafff53 automated mode passed, with7/34 gates PASS and27 required checks not passed. Overall acceptance remainsINCOMPLETE; automated-mode exit0 does not certify the required live observations. |
 
 The historical **AMCL8 candidate** passed one short mission, following retained failures;
 the subsequent tight-stop failure means repeatability is not established.

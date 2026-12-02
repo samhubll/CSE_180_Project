@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "gate_id": "A1",
+  "status": "PASS",
+  "source_identity": "55edf2177e9f10bccf0ea700bde423ba3507473a791e6a9cb1cea7f0bbac8501",
+  "source_commit": "20ad4995a76a8dc6f19827bfb8da07680a463679",
+  "scenario_id": "build-tests",
+  "observed_at_utc": "2026-12-02T20:09:03.709753Z",
+  "summary": "Documented build exit 0",
+  "evidence": [
+    {
+      "path": "/tmp/cse180-validation/20261202-navigation-retry-01/automated-acceptance/build.log",
+      "sha256": "7546edcfa5c290994dca2d33f6ee30d0a6c9b80d1097d5e46c8f3a04e9e0c10e",
+      "bytes": 206
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-navigation-retry-01/automated-acceptance/command-results.json",
+      "sha256": "ebbb3817f52bbb41b8af2bfdd8ab8226f062cc50ae7fa4b0525f92cbc8cdbb12",
+      "bytes": 127
+    }
+  ],
+  "metrics": {
+    "build": 0,
+    "env": 0,
+    "test": 0,
+    "search": 0,
+    "detector": 0,
+    "install": 0,
+    "source_identity_unchanged": true
+  }
+}
