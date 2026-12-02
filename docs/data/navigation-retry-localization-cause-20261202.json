@@ -1,0 +1,711 @@
+{
+  "schema_version": 1,
+  "scope": "CLOSED causal validation scores for failed first candidate55 qualification; no parameter fitting, ROS publication, repair or acceptance claim",
+  "source_identity": "55edf2177e9f10bccf0ea700bde423ba3507473a791e6a9cb1cea7f0bbac8501",
+  "recorded_home_reference": {
+    "source_ns": 87408000000,
+    "native_xyz_m": [
+      2.1200000155853433,
+      -21.299980402170757,
+      -0.004449700243967509
+    ],
+    "native_yaw_rad": 1.5699999984642088,
+    "native_brackets_ns": [
+      87405000000,
+      87420000000
+    ],
+    "recorded_odom": {
+      "translation": [
+        6.911086191528753e-12,
+        -1.2588049759599507e-24,
+        0.0
+      ],
+      "rotation_xyzw": [
+        0.0,
+        0.0,
+        -1.3922583046777655e-13,
+        1.0
+      ],
+      "chain": [
+        [
+          "odom",
+          "base_link"
+        ]
+      ],
+      "brackets": [
+        {
+          "parent": "odom",
+          "child": "base_link",
+          "source_brackets_ns": [
+            87408000000,
+            87408000000
+          ],
+          "receipt_ns": [
+            87408000000,
+            87408000000
+          ],
+          "maximum_bracket_ns": 50000000
+        }
+      ],
+      "source_ns": 87408000000,
+      "root_frame": "odom",
+      "latest_or_extrapolation_used": false
+    },
+    "one_reference_frame_alignment_validation_only": {
+      "yaw_rad": 1.5699999984644872,
+      "translation_xy_m": [
+        2.120000015585338,
+        -21.299980402177667
+      ],
+      "optimized_over_trajectory": false,
+      "MUST_NOT_BE_USED_IN_ROS_OR_PARAMETER_FITTING": true
+    }
+  },
+  "initial_actual_direct_AMCL_observation": {
+    "actual_AMCL_header_ns": 86202000000,
+    "difference_from_home_reference_ns": -1206000000,
+    "direct_AMCL_xyz_m": [
+      2.1974338477764475,
+      -21.14341948592394,
+      0.0
+    ],
+    "native_xyz_at_same_header_m": [
+      2.1200000155853433,
+      -21.299980402170757,
+      -0.004449700243967509
+    ],
+    "native_source_brackets_ns": [
+      86190000000,
+      86205000000
+    ],
+    "AMCL_minus_native_xy_m": [
+      0.07743383219110411,
+      0.15656091624681778
+    ],
+    "no_interpolated_or_retimestamped_AMCL_pose": true
+  },
+  "source_time_snapshots": [
+    {
+      "label": "recorded_home_exact_source",
+      "source_ns": 87408000000,
+      "native_xyz_m": [
+        2.1200000155853433,
+        -21.299980402170757,
+        -0.004449700243967509
+      ],
+      "native_yaw_rad": 1.5699999984642088,
+      "native_brackets_ns": [
+        87405000000,
+        87420000000
+      ],
+      "recorded_odom_xyz_m": [
+        6.911086191528753e-12,
+        -1.2588049759599507e-24,
+        0.0
+      ],
+      "recorded_odom_yaw_rad": -2.784516609355531e-13,
+      "source_time_map_xyz_m": [
+        2.197433847776453,
+        -21.143419485923943,
+        0.0
+      ],
+      "source_time_map_yaw_rad": 1.5796296307299011,
+      "source_time_mapodom_brackets": [
+        {
+          "parent": "map",
+          "child": "odom",
+          "source_brackets_ns": [
+            87400000000,
+            87502000000
+          ],
+          "receipt_ns": [
+            86487000000,
+            86589000000
+          ],
+          "maximum_bracket_ns": null
+        },
+        {
+          "parent": "odom",
+          "child": "base_link",
+          "source_brackets_ns": [
+            87408000000,
+            87408000000
+          ],
+          "receipt_ns": [
+            87408000000,
+            87408000000
+          ],
+          "maximum_bracket_ns": 50000000
+        }
+      ],
+      "map_minus_native_xy_m": [
+        0.07743383219110944,
+        0.15656091624681423
+      ],
+      "map_minus_native_xy_norm_m": 0.1746634445550725,
+      "validation_only_aligned_odom_xy_m": [
+        2.1200000155853433,
+        -21.299980402170757
+      ],
+      "aligned_odom_minus_native_xy_m": [
+        0.0,
+        0.0
+      ],
+      "aligned_odom_minus_native_xy_norm_m": 0.0,
+      "aligned_odom_yaw_error_rad": 0.0,
+      "native_tilt_deg": 0.25187149601584974
+    },
+    {
+      "label": "mission_terminal_exact_source",
+      "source_ns": 629967000000,
+      "native_xyz_m": [
+        2.1785812990495943,
+        -21.650486741777545,
+        -0.004449648675070483
+      ],
+      "native_yaw_rad": 1.5519110337892408,
+      "native_brackets_ns": [
+        629964000000,
+        629982000000
+      ],
+      "recorded_odom_xyz_m": [
+        -0.4540443087218868,
+        0.011282386541638177,
+        0.0
+      ],
+      "recorded_odom_yaw_rad": 0.002954449173546902,
+      "source_time_map_xyz_m": [
+        2.185521827894251,
+        -21.097554581642207,
+        0.0
+      ],
+      "source_time_map_yaw_rad": 1.5358155928526573,
+      "source_time_mapodom_brackets": [
+        {
+          "parent": "map",
+          "child": "odom",
+          "source_brackets_ns": [
+            629902000000,
+            630001000000
+          ],
+          "receipt_ns": [
+            628980000000,
+            629076000000
+          ],
+          "maximum_bracket_ns": null
+        },
+        {
+          "parent": "odom",
+          "child": "base_link",
+          "source_brackets_ns": [
+            629964000000,
+            630000000000
+          ],
+          "receipt_ns": [
+            629964000000,
+            630006000000
+          ],
+          "maximum_bracket_ns": 50000000
+        }
+      ],
+      "map_minus_native_xy_m": [
+        0.006940528844656679,
+        0.5529321601353381
+      ],
+      "map_minus_native_xy_norm_m": 0.5529757179592741,
+      "validation_only_aligned_odom_xy_m": [
+        2.108356064312917,
+        -21.754015582452915
+      ],
+      "aligned_odom_minus_native_xy_m": [
+        -0.07022523473667741,
+        -0.10352884067537005
+      ],
+      "aligned_odom_minus_native_xy_norm_m": 0.1250991784361816,
+      "aligned_odom_yaw_error_rad": 0.02104341384879338,
+      "native_tilt_deg": 0.25199604305923856
+    },
+    {
+      "label": "waypoint1_heading0_first_credited",
+      "source_ns": 189402000000,
+      "native_xyz_m": [
+        0.6091721923953726,
+        -16.317301448540547,
+        -0.00444964867279935
+      ],
+      "native_yaw_rad": -0.07086975600043105,
+      "native_brackets_ns": [
+        189387000000,
+        189405000000
+      ],
+      "recorded_odom_xyz_m": [
+        4.9478190937531314,
+        1.5419501657639725,
+        0.0
+      ],
+      "recorded_odom_yaw_rad": -1.658411168961275,
+      "source_time_map_xyz_m": [
+        0.6365867553952405,
+        -16.05497737182185,
+        0.0
+      ],
+      "source_time_map_yaw_rad": -0.06499271814461112,
+      "source_time_mapodom_brackets": [
+        {
+          "parent": "map",
+          "child": "odom",
+          "source_brackets_ns": [
+            189400000000,
+            189502000000
+          ],
+          "receipt_ns": [
+            188463000000,
+            188571000000
+          ],
+          "maximum_bracket_ns": null
+        },
+        {
+          "parent": "odom",
+          "child": "base_link",
+          "source_brackets_ns": [
+            189396000000,
+            189432000000
+          ],
+          "receipt_ns": [
+            189396000000,
+            189429000000
+          ],
+          "maximum_bracket_ns": 50000000
+        }
+      ],
+      "map_minus_native_xy_m": [
+        0.027414562999867886,
+        0.2623240767186985
+      ],
+      "map_minus_native_xy_norm_m": 0.26375268622478776,
+      "validation_only_aligned_odom_xy_m": [
+        0.5819904268282303,
+        -16.35093497875521
+      ],
+      "aligned_odom_minus_native_xy_m": [
+        -0.027181765567142246,
+        -0.03363353021466153
+      ],
+      "aligned_odom_minus_native_xy_norm_m": 0.04324422197297149,
+      "aligned_odom_yaw_error_rad": -0.017541414496356766,
+      "native_tilt_deg": 0.2519960377252253
+    },
+    {
+      "label": "waypoint2_heading0_first_credited",
+      "source_ns": 408402000000,
+      "native_xyz_m": [
+        3.8100820176063657,
+        -16.11876536655984,
+        -0.0044496486769012075
+      ],
+      "native_yaw_rad": -0.017120668149004287,
+      "native_brackets_ns": [
+        408402000000,
+        408402000000
+      ],
+      "recorded_odom_xyz_m": [
+        5.042416438893084,
+        -1.6677483258068577,
+        0.0
+      ],
+      "recorded_odom_yaw_rad": -1.6385182901050153,
+      "source_time_map_xyz_m": [
+        3.880664199724288,
+        -15.67010518707676,
+        0.0
+      ],
+      "source_time_map_yaw_rad": -0.008164853146823147,
+      "source_time_mapodom_brackets": [
+        {
+          "parent": "map",
+          "child": "odom",
+          "source_brackets_ns": [
+            408400000000,
+            408502000000
+          ],
+          "receipt_ns": [
+            407463000000,
+            407565000000
+          ],
+          "maximum_bracket_ns": null
+        },
+        {
+          "parent": "odom",
+          "child": "base_link",
+          "source_brackets_ns": [
+            408384000000,
+            408420000000
+          ],
+          "receipt_ns": [
+            408384000000,
+            408420000000
+          ],
+          "maximum_bracket_ns": 50000000
+        }
+      ],
+      "map_minus_native_xy_m": [
+        0.07058218211792244,
+        0.44866017948307757
+      ],
+      "map_minus_native_xy_norm_m": 0.4541781600719204,
+      "validation_only_aligned_odom_xy_m": [
+        3.7917632312398784,
+        -16.25889363717995
+      ],
+      "aligned_odom_minus_native_xy_m": [
+        -0.018318786366487316,
+        -0.14012827062011013
+      ],
+      "aligned_odom_minus_native_xy_norm_m": 0.1413205935485831,
+      "aligned_odom_yaw_error_rad": -0.05139762349152374,
+      "native_tilt_deg": 0.25199604734322634
+    }
+  ],
+  "signed_error_decomposition": [
+    {
+      "label": "recorded_home_exact_source",
+      "source_ns": 87408000000,
+      "map_minus_native_xy_m": [
+        0.07743383219110944,
+        0.15656091624681423
+      ],
+      "fixed_reference_aligned_odom_minus_native_xy_m": [
+        0.0,
+        0.0
+      ],
+      "initial_map_minus_aligned_odom_xy_m": [
+        0.07743383219110944,
+        0.15656091624681423
+      ],
+      "map_correction_change_from_reference_xy_m": [
+        0.0,
+        0.0
+      ],
+      "decomposition_identity_error_xy_m": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "label": "mission_terminal_exact_source",
+      "source_ns": 629967000000,
+      "map_minus_native_xy_m": [
+        0.006940528844656679,
+        0.5529321601353381
+      ],
+      "fixed_reference_aligned_odom_minus_native_xy_m": [
+        -0.07022523473667741,
+        -0.10352884067537005
+      ],
+      "initial_map_minus_aligned_odom_xy_m": [
+        0.07743383219110944,
+        0.15656091624681423
+      ],
+      "map_correction_change_from_reference_xy_m": [
+        -0.0002680686097753515,
+        0.4999000845638939
+      ],
+      "decomposition_identity_error_xy_m": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "label": "waypoint1_heading0_first_credited",
+      "source_ns": 189402000000,
+      "map_minus_native_xy_m": [
+        0.027414562999867886,
+        0.2623240767186985
+      ],
+      "fixed_reference_aligned_odom_minus_native_xy_m": [
+        -0.027181765567142246,
+        -0.03363353021466153
+      ],
+      "initial_map_minus_aligned_odom_xy_m": [
+        0.07743383219110944,
+        0.15656091624681423
+      ],
+      "map_correction_change_from_reference_xy_m": [
+        -0.02283750362409931,
+        0.1393966906865458
+      ],
+      "decomposition_identity_error_xy_m": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "label": "waypoint2_heading0_first_credited",
+      "source_ns": 408402000000,
+      "map_minus_native_xy_m": [
+        0.07058218211792244,
+        0.44866017948307757
+      ],
+      "fixed_reference_aligned_odom_minus_native_xy_m": [
+        -0.018318786366487316,
+        -0.14012827062011013
+      ],
+      "initial_map_minus_aligned_odom_xy_m": [
+        0.07743383219110944,
+        0.15656091624681423
+      ],
+      "map_correction_change_from_reference_xy_m": [
+        0.011467136293300317,
+        0.43222753385637347
+      ],
+      "decomposition_identity_error_xy_m": [
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "actual_AMCL_transform_tolerance_sec": 1.0,
+  "same_header_AMCL_vs_native_and_source_TF_cohort": {
+    "actual_AMCL_records": 1007,
+    "unverified": [],
+    "statistics": {
+      "direct_AMCL_minus_native_xy_norm_m": {
+        "count": 1007,
+        "median": 0.42728763510223594,
+        "p95": 0.5539460754759474,
+        "maximum": 0.6113217428983313,
+        "minimum": 0.06228459000407092
+      },
+      "map_minus_native_xy_norm_m": {
+        "count": 1007,
+        "median": 0.4267781485613901,
+        "p95": 0.5547434142848092,
+        "maximum": 0.6114881164509931,
+        "minimum": 0.06095874699672212
+      },
+      "source_TF_minus_same_header_AMCL_xy_norm_m": {
+        "count": 1007,
+        "median": 0.004156972380579701,
+        "p95": 0.050042904074328425,
+        "maximum": 0.16699161565062523,
+        "minimum": 4.663444919895212e-05
+      },
+      "aligned_odom_minus_native_xy_norm_m": {
+        "count": 1007,
+        "median": 0.1376615513316833,
+        "p95": 0.17066117314308327,
+        "maximum": 0.17574881780591117,
+        "minimum": 5.485082128417836e-06
+      },
+      "aligned_odom_yaw_error_rad": {
+        "count": 1007,
+        "median": 0.030175707448751088,
+        "p95": 0.06607840722936498,
+        "maximum": 0.09036829529887491,
+        "minimum": 1.5800933428344877e-06
+      },
+      "future_edge_reconstruction_minus_same_header_AMCL_xy_norm_m": {
+        "count": 1007,
+        "median": 4.440892098500626e-15,
+        "p95": 1.0695084443661336e-14,
+        "maximum": 1.5888218580782548e-14,
+        "minimum": 0.0
+      }
+    },
+    "after_last_credited_image_statistics": {
+      "direct_AMCL_minus_native_xy_norm_m": {
+        "count": 261,
+        "median": 0.533631431268383,
+        "p95": 0.5623923324336871,
+        "maximum": 0.6113217428983313,
+        "minimum": 0.4174548095056817
+      },
+      "map_minus_native_xy_norm_m": {
+        "count": 261,
+        "median": 0.5337472554189577,
+        "p95": 0.5611602954193454,
+        "maximum": 0.6114881164509931,
+        "minimum": 0.41781805756983365
+      },
+      "source_TF_minus_same_header_AMCL_xy_norm_m": {
+        "count": 261,
+        "median": 0.005808599459117166,
+        "p95": 0.04770150132083825,
+        "maximum": 0.16699161565062523,
+        "minimum": 0.00032449449034791775
+      },
+      "aligned_odom_minus_native_xy_norm_m": {
+        "count": 261,
+        "median": 0.14453961311432184,
+        "p95": 0.1488504353300794,
+        "maximum": 0.1510333455369829,
+        "minimum": 0.12312980810979805
+      },
+      "aligned_odom_yaw_error_rad": {
+        "count": 261,
+        "median": 0.01703385994078177,
+        "p95": 0.06641596180921461,
+        "maximum": 0.08264714117198962,
+        "minimum": 8.567456197994261e-05
+      }
+    }
+  },
+  "all_actual_odometry_sources": {
+    "paired_actual_odometry_sources": 15064,
+    "unverified": [],
+    "source_span_ns": [
+      87696000000,
+      629964000000
+    ],
+    "maximum_odometry_source_gap_ns": 36000000,
+    "fixed_start_aligned_odom_xy_error_m": {
+      "count": 15064,
+      "minimum": 0.0,
+      "median": 0.13806727979784622,
+      "p95": 0.16379149967410225,
+      "maximum": 0.17575588905884673
+    },
+    "fixed_start_aligned_odom_abs_yaw_error_rad": {
+      "count": 15064,
+      "minimum": 0.0,
+      "median": 0.03205986148649109,
+      "p95": 0.07526405125315694,
+      "maximum": 0.09037506469091561
+    },
+    "native_path_length_sampled_on_same_odom_sources_m": 22.664852088254577,
+    "recorded_odom_path_length_on_same_sources_m": 22.73257831377336
+  },
+  "actual_actions_scored": 27,
+  "native_alignment_boundary": "One rigid XY/yaw frame alignment fixed at the actual recorded-home source is used ONLY to express ODOM and native in common validation coordinates. It is not optimized over a trajectory, not a sensor/model fit and MUST NOT enter ROS or parameter calibration.",
+  "frame_chain_check": "All1007 actual map/odom edges at AMCL source header + configured1s, recomposed with odometry at that actual AMCL header, reproduce direct AMCL means within1.59e-14m. That is a diagnostic identity, not permission to retimestamp production TF.",
+  "findings": [
+    "Initial map/native bias is (+.077434,+.156561)m. Final map/native bias is (+.006941,+.552932)m, while independently scored incremental odometry drift is (-.070225,-.103529)m.",
+    "The final map correction relative to the fixed scored odometry frame changes by(-.000268,+.499900)m beyond the initial map offset; the vector identity is verified in the output.",
+    "At the same actual AMCL headers, direct AMCL errors remain up to.611322m. Source-time TF dating differences are median.004157m/P95.050043m/max.166992m, so dating alone does not explain the sustained approximately.55m error.",
+    "All15064 actual ODOM source scores have maximum drift.175756m and no missing native/odom brackets, below the observed map/native errors. This does not establish zero slip or a particular motion-model parameter.",
+    "These observations locate substantial error in the map-localization posterior/correction, but do not distinguish map model, likelihood, posterior initialization, environment mismatch or filter tuning without further legitimate sensor/map evidence."
+  ],
+  "additional_readiness_metric_note": {
+    "scope": "Existing distance-transform readiness metric at same recorded110sources, not a replay of AMCL likelihood or observability proof",
+    "sources": 110,
+    "virtual_median_better_count": 101,
+    "native_physical_median_better_count": 6,
+    "support_subset_warning": "Only finite endpoints on known map cells are scored; native and virtual support counts can differ. Low medians are not global pose-accuracy proof."
+  },
+  "analysis_exit_codes": {
+    "same_header_and_credited_score": 0,
+    "all_actual_odometry_score": 0,
+    "plot": 0
+  },
+  "production_or_acceptance_pass_claimed": false,
+  "limitations": [
+    "One fixed-start rigid frame alignment is required only to score odometry drift against native in a common validation coordinate frame. It is never published, used to fit a model/parameter or supplied to production.",
+    "Direct AMCL mean and Native are paired at the actual AMCL header, not delayed receipt. Source-time map TF/odom is independently queried at that identical source timestamp.",
+    "The future-dated map/odom edge is composed with odometry at its underlying AMCL measurement time only as a diagnostic of transform dating; it is never substituted for production image-time localization.",
+    "AMCL map/odom has its recorded future-date bracket policy; native and odom brackets remain <=50ms and no extrapolation is allowed.",
+    "Observed associations separate localization/map-posterior error from incremental odometry error; they do not uniquely identify slip, map model, likelihood or motion-model parameters by themselves."
+  ],
+  "artifacts": [
+    {
+      "path": "/tmp/cse180-navigation-retry-causal-20261202/score_only.py",
+      "bytes": 7847,
+      "sha256": "0392a2dd3919468a0aa3ef739bdd8b0cdfd2fe924c8f69443f98ea643cc3439f"
+    },
+    {
+      "path": "/tmp/cse180-navigation-retry-causal-20261202/scores.json",
+      "bytes": 3737972,
+      "sha256": "985629cd1ca3f856e6d826f0e2549424927b4cd5de44e2711af3bec2c8a1a305"
+    },
+    {
+      "path": "/tmp/cse180-navigation-retry-causal-20261202/score-only.log",
+      "bytes": 9927,
+      "sha256": "5447ddf38d131e73fafd31867346ff2ff0ce9fe32b87f5d7b49fa22f5392824a"
+    },
+    {
+      "path": "/tmp/cse180-navigation-retry-causal-20261202/score_all_odometry.py",
+      "bytes": 4494,
+      "sha256": "c328118e7238c29505b9a7534c4c3cc2c5443f6ccaa70902c9e27f57bebf89d7"
+    },
+    {
+      "path": "/tmp/cse180-navigation-retry-causal-20261202/all-odom-scores.json",
+      "bytes": 11248551,
+      "sha256": "f2daa67904d26d0a4c1eed0a985d5ca3ed1b9d99dfe8abd9a2eaa89415ea2ee0"
+    },
+    {
+      "path": "/tmp/cse180-navigation-retry-causal-20261202/all-odom-score.log",
+      "bytes": 848,
+      "sha256": "5ad83c720c9b1a317228f72fa8443de6476c78ea75a11eaaf55c518583d823ec"
+    },
+    {
+      "path": "/tmp/cse180-navigation-retry-causal-20261202/plot_scores.py",
+      "bytes": 2164,
+      "sha256": "67b1899d0f965f5b9bcf9087ebee8098ff39c9a6333b9fa6c27f218fb657f11f"
+    },
+    {
+      "path": "/tmp/cse180-navigation-retry-causal-20261202/localization-causal-scores.png",
+      "bytes": 197794,
+      "sha256": "24cd49c45d3a43b5f1bb05596497857d331e8ef628bfd44fb7c98bdee6219838"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-navigation-retry-mission-01/trial-01/mission.json",
+      "bytes": 196765,
+      "sha256": "b32ef724f6762716126796fa52568ad9c6794c793079438ece2c5ca233e64191"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-navigation-retry-mission-01/trial-01/mission.json.events.jsonl",
+      "bytes": 181496,
+      "sha256": "6f99193d8c0f86500ff75f5d06885ef24898cef9fe2d7d52ce8b2a72f0dcb618"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-navigation-retry-mission-01/trial-01/amcl-before.yaml",
+      "bytes": 1873,
+      "sha256": "3c9841fb9307aecb9cf74b4bf1d551b87ab472b770a074094e7536a2f2d07129"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-navigation-retry-mission-01/trial-01/native-poses.jsonl",
+      "bytes": 12514802,
+      "sha256": "fdce49e3909e827ce0cc5914e73bc121b3186c5fbf190cc94220846d92bbc9ce"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-navigation-retry-mission-01/trial-01/native-poses.meta.json",
+      "bytes": 2257,
+      "sha256": "98e0eeaecf566ba25751494e610696ed01826d1c963a229e458fb15fa8c0888a"
+    },
+    {
+      "path": "/tmp/cse180-navigation-retry-mission-01-trial-01-offline/analysis/decoded/bag-decoded.json",
+      "bytes": 34007739,
+      "sha256": "40de4b06df3b228f90b09b31914e255a5f74db0f95486b0c0272af02711b7b4e"
+    },
+    {
+      "path": "/tmp/cse180-navigation-retry-mission-01-trial-01-offline/tail-tf.json",
+      "bytes": 276060,
+      "sha256": "0f77e442a9fd431bb903c4ed800e9fb08fe78b5c3a23ba605cb709f9219adb75"
+    },
+    {
+      "path": "/tmp/cse180-navigation-retry-mission-01-trial-01-offline/analysis/comparison.json",
+      "bytes": 469700,
+      "sha256": "05611c2f5738fe60613d1b6630d41e0c8f7d124acea66d87a0c5be61164a27a2"
+    },
+    {
+      "path": "/tmp/cse180-navigation-retry-mission-01-trial-01-offline/closed-guards.rb",
+      "bytes": 1354,
+      "sha256": "fc3ebe79ed4a9a11d4de0bda8f9e35422332c06509c91bc6d0c48839ce186493"
+    },
+    {
+      "path": "/tmp/cse180-e7-closed-analysis-20261202/analyze.py",
+      "bytes": 14350,
+      "sha256": "d6b8691aae9eef6d0b56bc84414671af5b62d3e9927f347869ff553a20ba3eea"
+    },
+    {
+      "path": "/tmp/cse180-e7-closed-analysis-20261202/native_geometry.py",
+      "bytes": 9010,
+      "sha256": "392fe635512bdf71bc7ed23ee7f7dd3846fb269eb8beefa098a359043cb1f38b"
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/assets/navigation-retry-localization-cause-20261202.png",
+      "bytes": 197794,
+      "sha256": "24cd49c45d3a43b5f1bb05596497857d331e8ef628bfd44fb7c98bdee6219838"
+    }
+  ],
+  "numeric_plot_visually_inspected": true
+}
