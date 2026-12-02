@@ -1,0 +1,43 @@
+{
+  "scope": "Durable static713 validation-helper whitelist, not raw evidence or final submission",
+  "archive_path": "/MRTP/CSE180/src/CSE_180_Project/setup-logs/resumed-20261202/cse180-static-713-validation-helpers-v2-20261202.tgz",
+  "archive_bytes": 7977450,
+  "archive_sha256": "0871a06fd272875265f36bd1816a3a5fa5431795d32c3461ec939a7a2c853af8",
+  "archive_regular_files": 452,
+  "whitelisted_source_helper_payloads": 448,
+  "compressed_stream_integrity_checked": true,
+  "every_member_read_and_hashed": true,
+  "all_448_whitelist_payload_hashes_match": true,
+  "metadata_payloads_match": true,
+  "no_absolute_or_parent_paths": true,
+  "no_duplicate_paths": true,
+  "no_symlink_or_hardlink_members": true,
+  "no_live_world_detector_F1_bag_or_fixture_ledger_files": true,
+  "archive_includes_E7_prearm_v1_and_corrected_v2": true,
+  "no_ROS_Gazebo_process_control_Git_or_production_edits": true,
+  "final_acceptance_or_coverage_or_full_run_PASS_claimed": false,
+  "whitelist_manifest_sha256": "0ac0ab9d7ef870602d6ca0bcaf93169e165db3c147ccef53a996230d14bda75a",
+  "previous_draft_archive_preserved": "/MRTP/CSE180/src/CSE_180_Project/setup-logs/resumed-20261202/cse180-static-713-validation-helpers-20261202.tgz",
+  "full_validation_receipt": {
+    "path": "/MRTP/CSE180/src/CSE_180_Project/setup-logs/resumed-20261202/cse180-static-713-validation-helpers-v2-20261202.tgz.validation.json",
+    "bytes": 98042,
+    "sha256": "98118f005687da474ca282a27197dec861983303b3692160bfa8be41c2faa637"
+  },
+  "whitelist_manifest": {
+    "path": "/tmp/cse180-static-helper-archive-20261202/whitelist-manifest.json",
+    "bytes": 143040,
+    "sha256": "0ac0ab9d7ef870602d6ca0bcaf93169e165db3c147ccef53a996230d14bda75a"
+  },
+  "fresh_world_recipe": {
+    "path": "/tmp/cse180-static-helper-archive-20261202/FRESH-WORLD-RECIPE.md",
+    "bytes": 6399,
+    "sha256": "9c202c56cd5ad56970643c65cf43f1b23d3483d758292ea2ac2b183892a5d1f9"
+  },
+  "raw_evidence_companion": {
+    "path": "/MRTP/CSE180/src/CSE_180_Project/setup-logs/resumed-20261202/cse180-closed-startup-calibration-shortmissions-713-20261202.tgz",
+    "bytes": 289314375,
+    "sha256": "7429305d1f72c0883d3988f16c88ddca8cb6a60162a5dd9bcb4b15527aac6fb0",
+    "scope": "Previously root-verified closed recordings; not re-read by this helper archive task"
+  },
+  "future_full_world_review_remains_pending": true
+}
