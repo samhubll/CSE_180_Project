@@ -6,9 +6,9 @@ runs and use a new evidence path for each attempt.
 
 | Work | Current observed state |
 | --- | --- |
-| Build and scoped checks | Candidate55edf217 built and passed217 Search checks and3 detector checks, zero failures/errors and one existing detector skip. Fresh live qualification is pending. |
+| Build and scoped checks | Candidate55edf217 built and passed217 Search checks and3 detector checks, zero failures/errors and one existing detector skip. Its first live qualification failed; no second trial started. |
 | Perception | Source-time C++ implementation retained. This hour's side-on fixture missed; frontal fixture produced real finite localizations/stableID0 and a visible green RViz marker. Exact numerical/source-flag audit is being finalized; no full-mission claim. |
-| Transit, scan, return integration | Historical7132444e completed two16-view/home trials, then its northern long-view diagnostic failed0/8. Closed poses exposed a stopped3.3–3.8cm window outside its internal2cm Nav2 goal; a separate planner-ack timeout ended the retry. Candidate55edf217 keeps the first approach and strict scan gates, changes only failed-Navigate retry precision and BT acknowledgement budget. Candidate live results remain pending. |
+| Transit, scan, return integration | Candidate55edf217 internally completed16/16 and map-home return in605.656wall seconds, but independent credited-image position error reached0.548607m, above the declared0.25m qualification limit. Camera capture also missed one pre-mission RGB source after its declared warmup and remains partial. The repeat correctly stopped before trial2. Earlier713 successes and northern failure remain historical. Current localization accuracy is unresolved. |
 | Full default search | **0 completed**; complete route/person scoring/home evidence pending. |
 | Combined unknown-person/second-home search | **0 completed**; declared five-person full run pending. |
 | Controlled fault scenarios | Historical713 **F1 passed** with8-view/home recovery; its credited-image native error reached0.284697m. That diagnostic is retained. Fault groups need current55edf217 evidence; earlier source results remain historical. |

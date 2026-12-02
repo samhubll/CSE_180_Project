@@ -1,0 +1,2350 @@
+{
+  "schema_version": 1,
+  "scope": "FAILED first candidate55 short qualification, despite internal16-view/home completion; second trial correctly never started",
+  "source_identity": "55edf2177e9f10bccf0ea700bde423ba3507473a791e6a9cb1cea7f0bbac8501",
+  "private_E7_f006_not_executed_or_reused": true,
+  "qualification_pass": false,
+  "rejection_reasons": [
+    "CameraV4 partial_inputs/exit1 for one post-warmup missing exact RGB source",
+    "Independent credited-image native XY maximum0.548607m exceeds predeclared0.25m"
+  ],
+  "actual_build": {
+    "search_tests": 217,
+    "detector_tests": 3,
+    "detector_skips": 1,
+    "automated_build_exit": 0,
+    "full_acceptance_pass_claimed": false
+  },
+  "mission": {
+    "mode": "smoke",
+    "status": "completed",
+    "reason": "all_required_views_and_home_verified",
+    "start_sim_ns": 87696000000,
+    "end_sim_ns": 629967000000,
+    "wall_duration": 605.656195963,
+    "sim_duration": 542.2710000000001,
+    "home": {
+      "position_tolerance_m": 0.25,
+      "x": 2.1974338477764532,
+      "y": -21.143419485923946,
+      "yaw": 1.5796296307299011
+    },
+    "return": {
+      "action_result": "success",
+      "xy_error": 0.0512580036358008,
+      "yaw_error": 0.04482380843623379
+    },
+    "stopped": true,
+    "cleanup": {
+      "cancellation_responses_received": true,
+      "nav2_parameters_restored": true,
+      "worker_reaped": true
+    },
+    "views_completed": 16,
+    "views_required": 16,
+    "waypoints_required": 2
+  },
+  "actual_BT_default_server_timeout_ms": 200,
+  "actual_logged_goal_policies": [
+    {
+      "event": "nav2_goal_policy",
+      "goal_angle_activation_m": 0.1,
+      "goal_angle_enabled": false,
+      "navigation_retry": false,
+      "parameters_count": 7,
+      "path_angle_deactivation_m": 0.1,
+      "progress_radius_m": 0.1,
+      "sim_ns": 87852000000,
+      "state": "traveling",
+      "stateful": false,
+      "target": {
+        "position_tolerance_m": 0.25,
+        "x": 0.664999999999999,
+        "y": -16.045,
+        "yaw": 0.0
+      },
+      "wall_elapsed_sec": 2.391931435,
+      "xy_tolerance_m": 0.1,
+      "yaw_tolerance_rad": 3.2
+    },
+    {
+      "event": "nav2_goal_policy",
+      "goal_angle_activation_m": 0.020000000000000004,
+      "goal_angle_enabled": false,
+      "navigation_retry": false,
+      "parameters_count": 7,
+      "path_angle_deactivation_m": 0.020000000000000004,
+      "progress_radius_m": 0.020000000000000004,
+      "sim_ns": 252033000000,
+      "state": "traveling",
+      "stateful": false,
+      "target": {
+        "position_tolerance_m": 0.05,
+        "x": 3.875,
+        "y": -15.655,
+        "yaw": 0.0
+      },
+      "wall_elapsed_sec": 180.304667801,
+      "xy_tolerance_m": 0.020000000000000004,
+      "yaw_tolerance_rad": 3.2
+    },
+    {
+      "event": "nav2_goal_policy",
+      "goal_angle_activation_m": 0.020000000000000004,
+      "goal_angle_enabled": false,
+      "navigation_retry": false,
+      "parameters_count": 7,
+      "path_angle_deactivation_m": 0.020000000000000004,
+      "progress_radius_m": 0.020000000000000004,
+      "sim_ns": 358281000000,
+      "state": "traveling",
+      "stateful": false,
+      "target": {
+        "position_tolerance_m": 0.05,
+        "x": 3.875,
+        "y": -15.655,
+        "yaw": 0.0
+      },
+      "wall_elapsed_sec": 293.106628078,
+      "xy_tolerance_m": 0.020000000000000004,
+      "yaw_tolerance_rad": 3.2
+    },
+    {
+      "event": "nav2_goal_policy",
+      "goal_angle_activation_m": 0.020000000000000004,
+      "goal_angle_enabled": false,
+      "navigation_retry": false,
+      "parameters_count": 7,
+      "path_angle_deactivation_m": 0.020000000000000004,
+      "progress_radius_m": 0.020000000000000004,
+      "sim_ns": 418044000000,
+      "state": "traveling",
+      "stateful": false,
+      "target": {
+        "position_tolerance_m": 0.05,
+        "x": 3.875,
+        "y": -15.655,
+        "yaw": 0.7853981633974483
+      },
+      "wall_elapsed_sec": 356.404600946,
+      "xy_tolerance_m": 0.020000000000000004,
+      "yaw_tolerance_rad": 3.2
+    },
+    {
+      "event": "nav2_goal_policy",
+      "goal_angle_activation_m": 0.1,
+      "goal_angle_enabled": false,
+      "navigation_retry": false,
+      "parameters_count": 7,
+      "path_angle_deactivation_m": 0.1,
+      "progress_radius_m": 0.1,
+      "sim_ns": 526638000000,
+      "state": "returning_home",
+      "stateful": false,
+      "target": {
+        "position_tolerance_m": 0.25,
+        "x": 2.1974338477764532,
+        "y": -21.143419485923946,
+        "yaw": 1.5796296307299011
+      },
+      "wall_elapsed_sec": 491.702002949,
+      "xy_tolerance_m": 0.1,
+      "yaw_tolerance_rad": 3.2
+    }
+  ],
+  "failed_Navigate_retry_policy_exercised": false,
+  "successful_action_counts": {
+    "navigate": 5,
+    "spin": 22
+  },
+  "actual_view_gates": {
+    "views": [
+      {
+        "waypoint": 1,
+        "heading": 0,
+        "distinct_sources": 3,
+        "all_actual_map_source_speed_settle_dwell_TF_gates_verified": true,
+        "all_source_PPM_joins_verified": true
+      },
+      {
+        "waypoint": 1,
+        "heading": 1,
+        "distinct_sources": 4,
+        "all_actual_map_source_speed_settle_dwell_TF_gates_verified": true,
+        "all_source_PPM_joins_verified": true
+      },
+      {
+        "waypoint": 1,
+        "heading": 2,
+        "distinct_sources": 4,
+        "all_actual_map_source_speed_settle_dwell_TF_gates_verified": true,
+        "all_source_PPM_joins_verified": true
+      },
+      {
+        "waypoint": 1,
+        "heading": 3,
+        "distinct_sources": 3,
+        "all_actual_map_source_speed_settle_dwell_TF_gates_verified": true,
+        "all_source_PPM_joins_verified": true
+      },
+      {
+        "waypoint": 1,
+        "heading": 4,
+        "distinct_sources": 4,
+        "all_actual_map_source_speed_settle_dwell_TF_gates_verified": true,
+        "all_source_PPM_joins_verified": true
+      },
+      {
+        "waypoint": 1,
+        "heading": 5,
+        "distinct_sources": 3,
+        "all_actual_map_source_speed_settle_dwell_TF_gates_verified": true,
+        "all_source_PPM_joins_verified": true
+      },
+      {
+        "waypoint": 1,
+        "heading": 6,
+        "distinct_sources": 4,
+        "all_actual_map_source_speed_settle_dwell_TF_gates_verified": true,
+        "all_source_PPM_joins_verified": true
+      },
+      {
+        "waypoint": 1,
+        "heading": 7,
+        "distinct_sources": 3,
+        "all_actual_map_source_speed_settle_dwell_TF_gates_verified": true,
+        "all_source_PPM_joins_verified": true
+      },
+      {
+        "waypoint": 2,
+        "heading": 0,
+        "distinct_sources": 4,
+        "all_actual_map_source_speed_settle_dwell_TF_gates_verified": true,
+        "all_source_PPM_joins_verified": true
+      },
+      {
+        "waypoint": 2,
+        "heading": 1,
+        "distinct_sources": 3,
+        "all_actual_map_source_speed_settle_dwell_TF_gates_verified": true,
+        "all_source_PPM_joins_verified": true
+      },
+      {
+        "waypoint": 2,
+        "heading": 2,
+        "distinct_sources": 4,
+        "all_actual_map_source_speed_settle_dwell_TF_gates_verified": true,
+        "all_source_PPM_joins_verified": true
+      },
+      {
+        "waypoint": 2,
+        "heading": 3,
+        "distinct_sources": 3,
+        "all_actual_map_source_speed_settle_dwell_TF_gates_verified": true,
+        "all_source_PPM_joins_verified": true
+      },
+      {
+        "waypoint": 2,
+        "heading": 4,
+        "distinct_sources": 4,
+        "all_actual_map_source_speed_settle_dwell_TF_gates_verified": true,
+        "all_source_PPM_joins_verified": true
+      },
+      {
+        "waypoint": 2,
+        "heading": 5,
+        "distinct_sources": 4,
+        "all_actual_map_source_speed_settle_dwell_TF_gates_verified": true,
+        "all_source_PPM_joins_verified": true
+      },
+      {
+        "waypoint": 2,
+        "heading": 6,
+        "distinct_sources": 4,
+        "all_actual_map_source_speed_settle_dwell_TF_gates_verified": true,
+        "all_source_PPM_joins_verified": true
+      },
+      {
+        "waypoint": 2,
+        "heading": 7,
+        "distinct_sources": 3,
+        "all_actual_map_source_speed_settle_dwell_TF_gates_verified": true,
+        "all_source_PPM_joins_verified": true
+      }
+    ],
+    "verified_views": 16,
+    "credited_sources": 57,
+    "all_credited_sources_have_exact_PPM": true,
+    "these_gates_do_not_establish_map_physical_accuracy": true
+  },
+  "camera": {
+    "manifest": {
+      "acknowledge_validation": true,
+      "arrays_received": 1139,
+      "budget_exhausted": false,
+      "capture_bytes": 259527166,
+      "captured_empty_images": 1123,
+      "captured_images": 1123,
+      "captured_nonempty_images": 0,
+      "clock_progressions": 57955,
+      "clock_warmup_skips": 1,
+      "collection_completed": true,
+      "collector_source_sha256": "ee75e17bf1f6d0ce271bc31298eeb427a6503f46bc834716e15107a4b7d858a8",
+      "dropped_by_reason": {
+        "missing_exact_rgb_history": 1
+      },
+      "empty_arrays": 1124,
+      "end_reason": "matching_new_mission_terminal_and_wall_tail",
+      "fault": "",
+      "first_captured_source_ns": 68901000000,
+      "first_clock_ns": 61434000000,
+      "future_rgb_decisions": {},
+      "future_rgb_deferred_received": 0,
+      "future_rgb_outcomes_accounted": true,
+      "future_rgb_pending_at_finish": 0,
+      "future_rgb_retained_after_finalization": 0,
+      "hashing": "Per-PPM SHA256 in frames.jsonl; independently run sha256sum frames.jsonl manifest.json images/*.ppm",
+      "interrupted": false,
+      "interruption_signal": 0,
+      "last_captured_source_ns": 630402000000,
+      "last_clock_ns": 630978000000,
+      "last_drop_source_ns_by_reason": {
+        "missing_exact_rgb_history": 81900000000
+      },
+      "matching_mission_terminal_seen": true,
+      "mission_parse_retries": 0,
+      "mission_result_path": "/tmp/cse180-validation/20261202-navigation-retry-mission-01/trial-01/mission.json",
+      "mission_terminal_status": "completed",
+      "motion_or_publications": false,
+      "nonempty_arrays": 0,
+      "profile": {
+        "RGB_cache_order": "sorted source time; unique in-window late arrivals accepted",
+        "RGB_duplicate_scope": "retained headers only; identical content ignored, conflicting content fails recording",
+        "RGB_future_policy": "quarantine >100ms future until local clock >= source; no matching before release; reject after >5 wall seconds",
+        "RGB_matching": "exact nonzero source stamp and frame; no nearest/latest fallback",
+        "RGB_shared_cache_caps": "ready plus quarantined RGB:160 frames/64MiB;8simsec ready history unchanged",
+        "accepted_encoding": "rgb8",
+        "capture_empty_arrays": true,
+        "detection_source_order": "strictly increasing; v1 acceptance policy retained",
+        "detections_topic": "/people/detections",
+        "duration_wall_sec": 1200.0,
+        "history_maximum_bytes": 67108864,
+        "history_maximum_frames": 160,
+        "history_sim_sec": 8,
+        "maximum_capture_bytes": 1073741824,
+        "maximum_images": 5000,
+        "maximum_pending_arrays": 40,
+        "maximum_rgb_payload_bytes": 4194304,
+        "pending_wall_timeout_sec": 5,
+        "post_mission_tail_wall_sec": 1.0,
+        "rgb_topic": "/rgbd_camera/image",
+        "warmup_policy": "RGB caching active; valid arrays with source < first positive observed clock + warmup excluded",
+        "warmup_sim_sec": 7.0
+      },
+      "read_only": true,
+      "recognition_or_reliability_pass_claimed": false,
+      "recorder_protocol_version": 4,
+      "recording_only_pass": false,
+      "recording_status": "partial_inputs",
+      "rgb_dispositions": {
+        "accepted_in_order": 5692,
+        "warmup_clock_skip": 1
+      },
+      "rgb_dispositions_accounted": true,
+      "rgb_history_evictions": {
+        "age": 5612
+      },
+      "rgb_history_retained_bytes": 18432000,
+      "rgb_history_retained_frames": 80,
+      "rgb_received": 5693,
+      "rgb_shared_high_water_bytes": 18432000,
+      "rgb_shared_high_water_frames": 80,
+      "schema_version": 1,
+      "source_context_identity": "55edf2177e9f10bccf0ea700bde423ba3507473a791e6a9cb1cea7f0bbac8501",
+      "tool": "source_image_capture",
+      "truth_or_target_count_input": false,
+      "use_sim_time": true,
+      "wall_duration_sec": 632.923755787,
+      "warmup_excluded_array_callbacks": 15,
+      "warmup_excluded_empty_array_callbacks": 15,
+      "warmup_excluded_nonempty_array_callbacks": 0,
+      "warmup_excluded_timestamp_order": "first/last received excluded callbacks, not distinct-image counts",
+      "warmup_first_excluded_source_ns": 61401000000,
+      "warmup_first_positive_clock_ns": 61434000000,
+      "warmup_last_excluded_source_ns": 68400000000,
+      "warmup_rgb_caching_active": true,
+      "warmup_scope": "Predeclared startup source exclusion only; no post-cutoff missing RGB is excused",
+      "warmup_sim_sec": 7.0,
+      "warmup_source_cutoff_ns": 68434000000
+    },
+    "all_saved_PPMs_verified": {
+      "PPMs_verified": 1123,
+      "empty": 1123,
+      "nonempty": 0,
+      "source_span_ns": [
+        68901000000,
+        630402000000
+      ],
+      "header_source_and_hash_checks_pass": true,
+      "warmup_excluded_callbacks": 15,
+      "recording_only_pass": false
+    },
+    "missing_source_ns": 81900000000,
+    "missing_source_post_declared_warmup": true,
+    "missing_source_before_mission_start": true,
+    "posthoc_warmup_reclassification_performed": false,
+    "cause": "Exact RGB was unavailable to this independent recorder within its declared history/pending policy; underlying delivery cause not established. No capacity/future/time/budget error was recorded.",
+    "source_statistics": {
+      "distinct_images": 1085,
+      "first_source_ns": 87900000000,
+      "last_source_ns": 629901000000,
+      "source_span_rate_sim_hz": 1.9999963099699078,
+      "count_per_whole_mission_wall_sec": 1.7914453896980913,
+      "arrival_age_sim_sec": {
+        "count": 1085,
+        "median": 0.303,
+        "p95": 0.35400000000000004,
+        "maximum": 0.47400000000000003
+      }
+    },
+    "all_arrays_empty": true,
+    "positive_ROI_or_person_accuracy_claimed": false
+  },
+  "Search_processed_arrays": {
+    "distinct_images": 876,
+    "first_source_ns": 88401000000,
+    "last_source_ns": 525900000000,
+    "source_span_rate_sim_hz": 2.00000457143902,
+    "count_per_whole_mission_wall_sec": 1.446365125691731,
+    "arrival_age_sim_sec": {
+      "count": 876,
+      "median": 0.327,
+      "p95": 0.399,
+      "maximum": 4.518000000000001
+    }
+  },
+  "Search_processing_scope": "Records stop after observation drain before return; source-span rate does not claim continuous observation throughout home return.",
+  "source_safety_cohort": {
+    "arrays_received_during_collection": 327,
+    "all_inputs_available": false,
+    "post_warmup_history_available": true,
+    "outcome_counts": {
+      "accepted": 312,
+      "warmup_excluded": 15
+    },
+    "maximum_accepted_decision_age_sim_sec": 0.47400000000000003,
+    "b3_metrics": {
+      "bounded_history": true,
+      "image_time_tf": true,
+      "max_latency_sim_sec": 0.47400000000000003,
+      "perception_during_motion": true,
+      "preserved_headers": true,
+      "processed_images": 312,
+      "processing_rate_sim_hz": 2.000012861819047
+    },
+    "b3_motion_source_contract_pass": true,
+    "b3_acceptance_gate_pass_claimed": false,
+    "positive_box_header_witness_observed": false,
+    "production_no_fake_points_verified": false,
+    "complete_outcome_accounting": true,
+    "rejections": {}
+  },
+  "independent_native": {
+    "recording": {
+      "rows": 35222,
+      "source_span_ns": [
+        38373000000,
+        630024000000
+      ],
+      "max_gap_ns": 24000000,
+      "bytes_and_hash_verified": true,
+      "mission_interval_covered": true
+    },
+    "credited_guard": {
+      "required": ".25m/.1rad nativebaseerrorforcreditedimages",
+      "credited_views": 16,
+      "credited_sources": 57,
+      "status": "FAILED",
+      "PASS": false,
+      "xy_error_m": {
+        "count": 57,
+        "median": 0.4541781600719204,
+        "p95": 0.5478724317502934,
+        "maximum": 0.5486069046932335
+      },
+      "yaw_error_rad": {
+        "count": 57,
+        "median": 0.004519383228704488,
+        "p95": 0.008955815002181141,
+        "maximum": 0.013506557259694851
+      }
+    },
+    "credited_records": [
+      {
+        "source_ns": 189402000000,
+        "waypoint": 1,
+        "heading": 0,
+        "map_xyz": [
+          0.63658675539524,
+          -16.054977371821845,
+          0.0
+        ],
+        "native_xyz": [
+          0.6091721923953726,
+          -16.317301448540547,
+          -0.00444964867279935
+        ],
+        "native_brackets_ns": [
+          189387000000,
+          189405000000
+        ],
+        "xy_error_m": 0.26375268622479126,
+        "yaw_error_rad": 0.005877037855819833
+      },
+      {
+        "source_ns": 189900000000,
+        "waypoint": 1,
+        "heading": 0,
+        "map_xyz": [
+          0.6365867553952405,
+          -16.05497737182185,
+          0.0
+        ],
+        "native_xyz": [
+          0.6091721923953726,
+          -16.317301448540547,
+          -0.00444964867279935
+        ],
+        "native_brackets_ns": [
+          189891000000,
+          189912000000
+        ],
+        "xy_error_m": 0.26375268622478776,
+        "yaw_error_rad": 0.005877037855819833
+      },
+      {
+        "source_ns": 190401000000,
+        "waypoint": 1,
+        "heading": 0,
+        "map_xyz": [
+          0.6365867553952405,
+          -16.05497737182185,
+          0.0
+        ],
+        "native_xyz": [
+          0.6091721923953726,
+          -16.317301448540547,
+          -0.00444964867279935
+        ],
+        "native_brackets_ns": [
+          190401000000,
+          190401000000
+        ],
+        "xy_error_m": 0.26375268622478776,
+        "yaw_error_rad": 0.005877037855819833
+      },
+      {
+        "source_ns": 197901000000,
+        "waypoint": 1,
+        "heading": 1,
+        "map_xyz": [
+          0.6381247033507254,
+          -16.056282288648354,
+          0.0
+        ],
+        "native_xyz": [
+          0.609504381885573,
+          -16.317464286693383,
+          -0.004449648673240061
+        ],
+        "native_brackets_ns": [
+          197895000000,
+          197913000000
+        ],
+        "xy_error_m": 0.26274542603737544,
+        "yaw_error_rad": 0.005439690974747835
+      },
+      {
+        "source_ns": 198402000000,
+        "waypoint": 1,
+        "heading": 1,
+        "map_xyz": [
+          0.6379802630549039,
+          -16.056245794942555,
+          0.0
+        ],
+        "native_xyz": [
+          0.609504381885573,
+          -16.317464286693383,
+          -0.004449648673240061
+        ],
+        "native_brackets_ns": [
+          198387000000,
+          198405000000
+        ],
+        "xy_error_m": 0.26276601043694225,
+        "yaw_error_rad": 0.0046313245238791545
+      },
+      {
+        "source_ns": 198900000000,
+        "waypoint": 1,
+        "heading": 1,
+        "map_xyz": [
+          0.6379802630549043,
+          -16.05624579494256,
+          0.0
+        ],
+        "native_xyz": [
+          0.609504381885573,
+          -16.317464286693383,
+          -0.004449648673240061
+        ],
+        "native_brackets_ns": [
+          198888000000,
+          198903000000
+        ],
+        "xy_error_m": 0.26276601043693876,
+        "yaw_error_rad": 0.0046313245238790435
+      },
+      {
+        "source_ns": 199401000000,
+        "waypoint": 1,
+        "heading": 1,
+        "map_xyz": [
+          0.6379802630549043,
+          -16.05624579494256,
+          0.0
+        ],
+        "native_xyz": [
+          0.609504381885573,
+          -16.317464286693383,
+          -0.004449648673240061
+        ],
+        "native_brackets_ns": [
+          199389000000,
+          199404000000
+        ],
+        "xy_error_m": 0.26276601043693876,
+        "yaw_error_rad": 0.0046313245238790435
+      },
+      {
+        "source_ns": 206901000000,
+        "waypoint": 1,
+        "heading": 2,
+        "map_xyz": [
+          0.6396953610206721,
+          -16.05458893693732,
+          0.0
+        ],
+        "native_xyz": [
+          0.6094516475006596,
+          -16.317944167606715,
+          -0.004449648675630985
+        ],
+        "native_brackets_ns": [
+          206898000000,
+          206913000000
+        ],
+        "xy_error_m": 0.2650861364319343,
+        "yaw_error_rad": 0.0028852156746950186
+      },
+      {
+        "source_ns": 207402000000,
+        "waypoint": 1,
+        "heading": 2,
+        "map_xyz": [
+          0.6396953610206721,
+          -16.05458893693732,
+          0.0
+        ],
+        "native_xyz": [
+          0.6094516475006596,
+          -16.317944167606715,
+          -0.004449648675630985
+        ],
+        "native_brackets_ns": [
+          207402000000,
+          207402000000
+        ],
+        "xy_error_m": 0.2650861364319343,
+        "yaw_error_rad": 0.0028852156746950186
+      },
+      {
+        "source_ns": 207900000000,
+        "waypoint": 1,
+        "heading": 2,
+        "map_xyz": [
+          0.6396953610206721,
+          -16.05458893693732,
+          0.0
+        ],
+        "native_xyz": [
+          0.6094516475006596,
+          -16.317944167606715,
+          -0.004449648675630985
+        ],
+        "native_brackets_ns": [
+          207888000000,
+          207906000000
+        ],
+        "xy_error_m": 0.2650861364319343,
+        "yaw_error_rad": 0.0028852156746950186
+      },
+      {
+        "source_ns": 208401000000,
+        "waypoint": 1,
+        "heading": 2,
+        "map_xyz": [
+          0.6396953610206721,
+          -16.05458893693732,
+          0.0
+        ],
+        "native_xyz": [
+          0.6094516475006596,
+          -16.317944167606715,
+          -0.004449648675630985
+        ],
+        "native_brackets_ns": [
+          208392000000,
+          208410000000
+        ],
+        "xy_error_m": 0.2650861364319343,
+        "yaw_error_rad": 0.0028852156746950186
+      },
+      {
+        "source_ns": 215901000000,
+        "waypoint": 1,
+        "heading": 3,
+        "map_xyz": [
+          0.6377572772224118,
+          -16.053848698279616,
+          0.0
+        ],
+        "native_xyz": [
+          0.6097169515464297,
+          -16.317575237991623,
+          -0.004449648674337577
+        ],
+        "native_brackets_ns": [
+          215901000000,
+          215901000000
+        ],
+        "xy_error_m": 0.2652130230823589,
+        "yaw_error_rad": 0.0009445122722389065
+      },
+      {
+        "source_ns": 216402000000,
+        "waypoint": 1,
+        "heading": 3,
+        "map_xyz": [
+          0.6379723358077471,
+          -16.052962463004356,
+          0.0
+        ],
+        "native_xyz": [
+          0.6097169515464297,
+          -16.317575237991623,
+          -0.004449648674337577
+        ],
+        "native_brackets_ns": [
+          216396000000,
+          216414000000
+        ],
+        "xy_error_m": 0.2661170558724424,
+        "yaw_error_rad": 0.0028789442212930894
+      },
+      {
+        "source_ns": 216900000000,
+        "waypoint": 1,
+        "heading": 3,
+        "map_xyz": [
+          0.6379723358077476,
+          -16.052962463004356,
+          0.0
+        ],
+        "native_xyz": [
+          0.6097169515464297,
+          -16.317575237991623,
+          -0.004449648674337577
+        ],
+        "native_brackets_ns": [
+          216891000000,
+          216909000000
+        ],
+        "xy_error_m": 0.26611705587244244,
+        "yaw_error_rad": 0.0028789442212930894
+      },
+      {
+        "source_ns": 224400000000,
+        "waypoint": 1,
+        "heading": 4,
+        "map_xyz": [
+          0.638903893345143,
+          -16.05546832057192,
+          0.0
+        ],
+        "native_xyz": [
+          0.6098928830382506,
+          -16.31763731676368,
+          -0.004449648671638435
+        ],
+        "native_brackets_ns": [
+          224388000000,
+          224406000000
+        ],
+        "xy_error_m": 0.2637692576537725,
+        "yaw_error_rad": 0.0019867088235190344
+      },
+      {
+        "source_ns": 224901000000,
+        "waypoint": 1,
+        "heading": 4,
+        "map_xyz": [
+          0.6389019063037835,
+          -16.055471420629598,
+          0.0
+        ],
+        "native_xyz": [
+          0.6098928830382506,
+          -16.31763731676368,
+          -0.004449648671638435
+        ],
+        "native_brackets_ns": [
+          224892000000,
+          224910000000
+        ],
+        "xy_error_m": 0.2637659578615226,
+        "yaw_error_rad": 0.0019288991864581106
+      },
+      {
+        "source_ns": 225402000000,
+        "waypoint": 1,
+        "heading": 4,
+        "map_xyz": [
+          0.6396911275849362,
+          -16.055112225870893,
+          0.0
+        ],
+        "native_xyz": [
+          0.6098928830382506,
+          -16.31763731676368,
+          -0.004449648671638435
+        ],
+        "native_brackets_ns": [
+          225390000000,
+          225408000000
+        ],
+        "xy_error_m": 0.26421082250038513,
+        "yaw_error_rad": 0.0014824814511689155
+      },
+      {
+        "source_ns": 225900000000,
+        "waypoint": 1,
+        "heading": 4,
+        "map_xyz": [
+          0.6396911275849366,
+          -16.055112225870893,
+          0.0
+        ],
+        "native_xyz": [
+          0.6098928830382506,
+          -16.31763731676368,
+          -0.004449648671638435
+        ],
+        "native_brackets_ns": [
+          225888000000,
+          225906000000
+        ],
+        "xy_error_m": 0.2642108225003852,
+        "yaw_error_rad": 0.0014824814511689155
+      },
+      {
+        "source_ns": 232902000000,
+        "waypoint": 1,
+        "heading": 5,
+        "map_xyz": [
+          0.6413204020354895,
+          -16.056090541798525,
+          0.0
+        ],
+        "native_xyz": [
+          0.6096156816761239,
+          -16.317469853710953,
+          -0.0044496486739578995
+        ],
+        "native_brackets_ns": [
+          232899000000,
+          232917000000
+        ],
+        "xy_error_m": 0.2632951461551845,
+        "yaw_error_rad": 0.004712610817358076
+      },
+      {
+        "source_ns": 233400000000,
+        "waypoint": 1,
+        "heading": 5,
+        "map_xyz": [
+          0.6413204020354895,
+          -16.05609054179853,
+          0.0
+        ],
+        "native_xyz": [
+          0.6096156816761239,
+          -16.317469853710953,
+          -0.0044496486739578995
+        ],
+        "native_brackets_ns": [
+          233394000000,
+          233412000000
+        ],
+        "xy_error_m": 0.26329514615518096,
+        "yaw_error_rad": 0.004712610817358076
+      },
+      {
+        "source_ns": 233901000000,
+        "waypoint": 1,
+        "heading": 5,
+        "map_xyz": [
+          0.6413204020354895,
+          -16.05609054179853,
+          0.0
+        ],
+        "native_xyz": [
+          0.6096156816761239,
+          -16.317469853710953,
+          -0.0044496486739578995
+        ],
+        "native_brackets_ns": [
+          233895000000,
+          233913000000
+        ],
+        "xy_error_m": 0.26329514615518096,
+        "yaw_error_rad": 0.004712610817358076
+      },
+      {
+        "source_ns": 241401000000,
+        "waypoint": 1,
+        "heading": 6,
+        "map_xyz": [
+          0.6402384293070271,
+          -16.05998629369182,
+          0.0
+        ],
+        "native_xyz": [
+          0.6096817831656576,
+          -16.317209202070302,
+          -0.004449648672924327
+        ],
+        "native_brackets_ns": [
+          241386000000,
+          241404000000
+        ],
+        "xy_error_m": 0.2590315293899433,
+        "yaw_error_rad": 0.002459994450424219
+      },
+      {
+        "source_ns": 241902000000,
+        "waypoint": 1,
+        "heading": 6,
+        "map_xyz": [
+          0.640743096544294,
+          -16.05885574946266,
+          0.0
+        ],
+        "native_xyz": [
+          0.6096817831656576,
+          -16.317209202070302,
+          -0.004449648672924327
+        ],
+        "native_brackets_ns": [
+          241887000000,
+          241905000000
+        ],
+        "xy_error_m": 0.2602139728436882,
+        "yaw_error_rad": 0.0009001315595644765
+      },
+      {
+        "source_ns": 242400000000,
+        "waypoint": 1,
+        "heading": 6,
+        "map_xyz": [
+          0.6407430965442942,
+          -16.05885574946266,
+          0.0
+        ],
+        "native_xyz": [
+          0.6096817831656576,
+          -16.317209202070302,
+          -0.004449648672924327
+        ],
+        "native_brackets_ns": [
+          242394000000,
+          242412000000
+        ],
+        "xy_error_m": 0.26021397284368825,
+        "yaw_error_rad": 0.0009001315595644765
+      },
+      {
+        "source_ns": 242901000000,
+        "waypoint": 1,
+        "heading": 6,
+        "map_xyz": [
+          0.6407430965442944,
+          -16.05885574946266,
+          0.0
+        ],
+        "native_xyz": [
+          0.6096817831656576,
+          -16.317209202070302,
+          -0.004449648672924327
+        ],
+        "native_brackets_ns": [
+          242895000000,
+          242913000000
+        ],
+        "xy_error_m": 0.26021397284368825,
+        "yaw_error_rad": 0.0009001315595644765
+      },
+      {
+        "source_ns": 250401000000,
+        "waypoint": 1,
+        "heading": 7,
+        "map_xyz": [
+          0.641343461711104,
+          -16.05712476494918,
+          0.0
+        ],
+        "native_xyz": [
+          0.6094438580024361,
+          -16.317560252630347,
+          -0.004449648673863994
+        ],
+        "native_brackets_ns": [
+          250389000000,
+          250407000000
+        ],
+        "xy_error_m": 0.26238183618630634,
+        "yaw_error_rad": 0.005204897525860175
+      },
+      {
+        "source_ns": 250902000000,
+        "waypoint": 1,
+        "heading": 7,
+        "map_xyz": [
+          0.641343461711104,
+          -16.05712476494918,
+          0.0
+        ],
+        "native_xyz": [
+          0.6094438580024361,
+          -16.317560252630347,
+          -0.004449648673863994
+        ],
+        "native_brackets_ns": [
+          250887000000,
+          250905000000
+        ],
+        "xy_error_m": 0.26238183618630634,
+        "yaw_error_rad": 0.005204897525860175
+      },
+      {
+        "source_ns": 251400000000,
+        "waypoint": 1,
+        "heading": 7,
+        "map_xyz": [
+          0.6413434617111042,
+          -16.05712476494918,
+          0.0
+        ],
+        "native_xyz": [
+          0.6094438580024361,
+          -16.317560252630347,
+          -0.004449648673863994
+        ],
+        "native_brackets_ns": [
+          251391000000,
+          251409000000
+        ],
+        "xy_error_m": 0.26238183618630634,
+        "yaw_error_rad": 0.005204897525860175
+      },
+      {
+        "source_ns": 408402000000,
+        "waypoint": 2,
+        "heading": 0,
+        "map_xyz": [
+          3.880664199724288,
+          -15.67010518707676,
+          0.0
+        ],
+        "native_xyz": [
+          3.8100820176063657,
+          -16.11876536655984,
+          -0.0044496486769012075
+        ],
+        "native_brackets_ns": [
+          408402000000,
+          408402000000
+        ],
+        "xy_error_m": 0.4541781600719204,
+        "yaw_error_rad": 0.008955815002181141
+      },
+      {
+        "source_ns": 408900000000,
+        "waypoint": 2,
+        "heading": 0,
+        "map_xyz": [
+          3.880664199724288,
+          -15.67010518707676,
+          0.0
+        ],
+        "native_xyz": [
+          3.8100820176063657,
+          -16.11876536655984,
+          -0.0044496486769012075
+        ],
+        "native_brackets_ns": [
+          408885000000,
+          408903000000
+        ],
+        "xy_error_m": 0.4541781600719204,
+        "yaw_error_rad": 0.008955815002181141
+      },
+      {
+        "source_ns": 409401000000,
+        "waypoint": 2,
+        "heading": 0,
+        "map_xyz": [
+          3.880664199724288,
+          -15.67010518707676,
+          0.0
+        ],
+        "native_xyz": [
+          3.8100820176063657,
+          -16.11876536655984,
+          -0.0044496486769012075
+        ],
+        "native_brackets_ns": [
+          409392000000,
+          409410000000
+        ],
+        "xy_error_m": 0.4541781600719204,
+        "yaw_error_rad": 0.008955815002181141
+      },
+      {
+        "source_ns": 409902000000,
+        "waypoint": 2,
+        "heading": 0,
+        "map_xyz": [
+          3.880664199724288,
+          -15.67010518707676,
+          0.0
+        ],
+        "native_xyz": [
+          3.8100820176063657,
+          -16.11876536655984,
+          -0.0044496486769012075
+        ],
+        "native_brackets_ns": [
+          409896000000,
+          409914000000
+        ],
+        "xy_error_m": 0.4541781600719204,
+        "yaw_error_rad": 0.008955815002181141
+      },
+      {
+        "source_ns": 468900000000,
+        "waypoint": 2,
+        "heading": 1,
+        "map_xyz": [
+          3.85292119301174,
+          -15.671279644541098,
+          0.0
+        ],
+        "native_xyz": [
+          3.7678830419515856,
+          -16.18711622146959,
+          -0.004449648673648193
+        ],
+        "native_brackets_ns": [
+          468894000000,
+          468912000000
+        ],
+        "xy_error_m": 0.5227990639175193,
+        "yaw_error_rad": 0.0007098254652712077
+      },
+      {
+        "source_ns": 469401000000,
+        "waypoint": 2,
+        "heading": 1,
+        "map_xyz": [
+          3.85292119301174,
+          -15.671279644541098,
+          0.0
+        ],
+        "native_xyz": [
+          3.7678830419515856,
+          -16.18711622146959,
+          -0.004449648673648193
+        ],
+        "native_brackets_ns": [
+          469398000000,
+          469413000000
+        ],
+        "xy_error_m": 0.5227990639175193,
+        "yaw_error_rad": 0.0007098254652712077
+      },
+      {
+        "source_ns": 469902000000,
+        "waypoint": 2,
+        "heading": 1,
+        "map_xyz": [
+          3.85292119301174,
+          -15.671279644541098,
+          0.0
+        ],
+        "native_xyz": [
+          3.7678830419515856,
+          -16.18711622146959,
+          -0.004449648673648193
+        ],
+        "native_brackets_ns": [
+          469893000000,
+          469911000000
+        ],
+        "xy_error_m": 0.5227990639175193,
+        "yaw_error_rad": 0.0007098254652712077
+      },
+      {
+        "source_ns": 476901000000,
+        "waypoint": 2,
+        "heading": 2,
+        "map_xyz": [
+          3.847194676904819,
+          -15.658064293791975,
+          0.0
+        ],
+        "native_xyz": [
+          3.767877444574371,
+          -16.18792196710483,
+          -0.004449648679066308
+        ],
+        "native_brackets_ns": [
+          476895000000,
+          476910000000
+        ],
+        "xy_error_m": 0.5357614929360596,
+        "yaw_error_rad": 0.0007807680132703165
+      },
+      {
+        "source_ns": 477402000000,
+        "waypoint": 2,
+        "heading": 2,
+        "map_xyz": [
+          3.847150088545093,
+          -15.658170419079807,
+          0.0
+        ],
+        "native_xyz": [
+          3.767877444574371,
+          -16.18792196710483,
+          -0.004449648679066308
+        ],
+        "native_brackets_ns": [
+          477390000000,
+          477408000000
+        ],
+        "xy_error_m": 0.535649936728287,
+        "yaw_error_rad": 0.00064804943645691
+      },
+      {
+        "source_ns": 477900000000,
+        "waypoint": 2,
+        "heading": 2,
+        "map_xyz": [
+          3.8448876156684033,
+          -15.66358950496026,
+          0.0
+        ],
+        "native_xyz": [
+          3.767877444574371,
+          -16.18792196710483,
+          -0.004449648679066308
+        ],
+        "native_brackets_ns": [
+          477900000000,
+          477900000000
+        ],
+        "xy_error_m": 0.5299576372791697,
+        "yaw_error_rad": 0.0059878794041701155
+      },
+      {
+        "source_ns": 478401000000,
+        "waypoint": 2,
+        "heading": 2,
+        "map_xyz": [
+          3.8448876156684033,
+          -15.66358950496026,
+          0.0
+        ],
+        "native_xyz": [
+          3.767877444574371,
+          -16.18792196710483,
+          -0.004449648679066308
+        ],
+        "native_brackets_ns": [
+          478389000000,
+          478407000000
+        ],
+        "xy_error_m": 0.5299576372791697,
+        "yaw_error_rad": 0.0059878794041701155
+      },
+      {
+        "source_ns": 485400000000,
+        "waypoint": 2,
+        "heading": 3,
+        "map_xyz": [
+          3.8438032140235814,
+          -15.666120978684523,
+          0.0
+        ],
+        "native_xyz": [
+          3.768106612926367,
+          -16.187569119582825,
+          -0.004449648674338995
+        ],
+        "native_brackets_ns": [
+          485388000000,
+          485406000000
+        ],
+        "xy_error_m": 0.5269137871264772,
+        "yaw_error_rad": 0.00605928403077316
+      },
+      {
+        "source_ns": 485901000000,
+        "waypoint": 2,
+        "heading": 3,
+        "map_xyz": [
+          3.843724585195112,
+          -15.664684843185,
+          0.0
+        ],
+        "native_xyz": [
+          3.768106612926367,
+          -16.187569119582825,
+          -0.004449648674338995
+        ],
+        "native_brackets_ns": [
+          485892000000,
+          485910000000
+        ],
+        "xy_error_m": 0.5283238062345039,
+        "yaw_error_rad": 0.013506557259694851
+      },
+      {
+        "source_ns": 486402000000,
+        "waypoint": 2,
+        "heading": 3,
+        "map_xyz": [
+          3.8437245851951114,
+          -15.664684843185,
+          0.0
+        ],
+        "native_xyz": [
+          3.768106612926367,
+          -16.187569119582825,
+          -0.004449648674338995
+        ],
+        "native_brackets_ns": [
+          486402000000,
+          486402000000
+        ],
+        "xy_error_m": 0.5283238062345039,
+        "yaw_error_rad": 0.013506557259694851
+      },
+      {
+        "source_ns": 493401000000,
+        "waypoint": 2,
+        "heading": 4,
+        "map_xyz": [
+          3.836489691857436,
+          -15.653729950677318,
+          0.0
+        ],
+        "native_xyz": [
+          3.76851720542805,
+          -16.187631662966457,
+          -0.004449648676244629
+        ],
+        "native_brackets_ns": [
+          493386000000,
+          493404000000
+        ],
+        "xy_error_m": 0.5382112013853545,
+        "yaw_error_rad": 0.004519383228704488
+      },
+      {
+        "source_ns": 493902000000,
+        "waypoint": 2,
+        "heading": 4,
+        "map_xyz": [
+          3.836489691857436,
+          -15.653729950677318,
+          0.0
+        ],
+        "native_xyz": [
+          3.76851720542805,
+          -16.187631662966457,
+          -0.004449648676244629
+        ],
+        "native_brackets_ns": [
+          493893000000,
+          493911000000
+        ],
+        "xy_error_m": 0.5382112013853545,
+        "yaw_error_rad": 0.004519383228704488
+      },
+      {
+        "source_ns": 494400000000,
+        "waypoint": 2,
+        "heading": 4,
+        "map_xyz": [
+          3.836489691857437,
+          -15.653729950677317,
+          0.0
+        ],
+        "native_xyz": [
+          3.76851720542805,
+          -16.187631662966457,
+          -0.004449648676244629
+        ],
+        "native_brackets_ns": [
+          494385000000,
+          494403000000
+        ],
+        "xy_error_m": 0.5382112013853564,
+        "yaw_error_rad": 0.004519383228704488
+      },
+      {
+        "source_ns": 494901000000,
+        "waypoint": 2,
+        "heading": 4,
+        "map_xyz": [
+          3.836489691857436,
+          -15.653729950677318,
+          0.0
+        ],
+        "native_xyz": [
+          3.76851720542805,
+          -16.187631662966457,
+          -0.004449648676244629
+        ],
+        "native_brackets_ns": [
+          494886000000,
+          494904000000
+        ],
+        "xy_error_m": 0.5382112013853545,
+        "yaw_error_rad": 0.004519383228704488
+      },
+      {
+        "source_ns": 501900000000,
+        "waypoint": 2,
+        "heading": 5,
+        "map_xyz": [
+          3.8375562496217324,
+          -15.643260625449741,
+          0.0
+        ],
+        "native_xyz": [
+          3.7682577476146903,
+          -16.187473133112576,
+          -0.004449648673725055
+        ],
+        "native_brackets_ns": [
+          501897000000,
+          501912000000
+        ],
+        "xy_error_m": 0.5486069046932335,
+        "yaw_error_rad": 0.004185766853236572
+      },
+      {
+        "source_ns": 502401000000,
+        "waypoint": 2,
+        "heading": 5,
+        "map_xyz": [
+          3.8372321559511438,
+          -15.643959809939522,
+          0.0
+        ],
+        "native_xyz": [
+          3.7682577476146903,
+          -16.187473133112576,
+          -0.004449648673725055
+        ],
+        "native_brackets_ns": [
+          502398000000,
+          502416000000
+        ],
+        "xy_error_m": 0.5478724317502934,
+        "yaw_error_rad": 0.0025471309853890567
+      },
+      {
+        "source_ns": 502902000000,
+        "waypoint": 2,
+        "heading": 5,
+        "map_xyz": [
+          3.837232155951143,
+          -15.643959809939519,
+          0.0
+        ],
+        "native_xyz": [
+          3.7682577476146903,
+          -16.187473133112576,
+          -0.004449648673725055
+        ],
+        "native_brackets_ns": [
+          502890000000,
+          502908000000
+        ],
+        "xy_error_m": 0.5478724317502969,
+        "yaw_error_rad": 0.0025471309853890567
+      },
+      {
+        "source_ns": 503400000000,
+        "waypoint": 2,
+        "heading": 5,
+        "map_xyz": [
+          3.8372321559511438,
+          -15.643959809939522,
+          0.0
+        ],
+        "native_xyz": [
+          3.7682577476146903,
+          -16.187473133112576,
+          -0.004449648673725055
+        ],
+        "native_brackets_ns": [
+          503397000000,
+          503415000000
+        ],
+        "xy_error_m": 0.5478724317502934,
+        "yaw_error_rad": 0.0025471309853890567
+      },
+      {
+        "source_ns": 510900000000,
+        "waypoint": 2,
+        "heading": 6,
+        "map_xyz": [
+          3.8398922742505546,
+          -15.645307700995975,
+          0.0
+        ],
+        "native_xyz": [
+          3.7683236838707006,
+          -16.187221433625957,
+          -0.004449648672698171
+        ],
+        "native_brackets_ns": [
+          510894000000,
+          510912000000
+        ],
+        "xy_error_m": 0.5466192063419648,
+        "yaw_error_rad": 0.0016178153842443255
+      },
+      {
+        "source_ns": 511401000000,
+        "waypoint": 2,
+        "heading": 6,
+        "map_xyz": [
+          3.8398982822899788,
+          -15.645310139215928,
+          0.0
+        ],
+        "native_xyz": [
+          3.7683236838707006,
+          -16.187221433625957,
+          -0.004449648672698171
+        ],
+        "native_brackets_ns": [
+          511389000000,
+          511410000000
+        ],
+        "xy_error_m": 0.546617575776735,
+        "yaw_error_rad": 0.0016380188193503287
+      },
+      {
+        "source_ns": 511902000000,
+        "waypoint": 2,
+        "heading": 6,
+        "map_xyz": [
+          3.8398982822899788,
+          -15.645310139215928,
+          0.0
+        ],
+        "native_xyz": [
+          3.7683236838707006,
+          -16.187221433625957,
+          -0.004449648672698171
+        ],
+        "native_brackets_ns": [
+          511896000000,
+          511917000000
+        ],
+        "xy_error_m": 0.546617575776735,
+        "yaw_error_rad": 0.0016380188193503287
+      },
+      {
+        "source_ns": 512400000000,
+        "waypoint": 2,
+        "heading": 6,
+        "map_xyz": [
+          3.8398982822899788,
+          -15.645310139215928,
+          0.0
+        ],
+        "native_xyz": [
+          3.7683236838707006,
+          -16.187221433625957,
+          -0.004449648672698171
+        ],
+        "native_brackets_ns": [
+          512388000000,
+          512406000000
+        ],
+        "xy_error_m": 0.546617575776735,
+        "yaw_error_rad": 0.0016380188193503287
+      },
+      {
+        "source_ns": 519900000000,
+        "waypoint": 2,
+        "heading": 7,
+        "map_xyz": [
+          3.8365973075427666,
+          -15.645721467483517,
+          0.0
+        ],
+        "native_xyz": [
+          3.7680894489020895,
+          -16.187570568957508,
+          -0.004449648673742574
+        ],
+        "native_brackets_ns": [
+          519885000000,
+          519903000000
+        ],
+        "xy_error_m": 0.546162773780585,
+        "yaw_error_rad": 0.008046928964655198
+      },
+      {
+        "source_ns": 520401000000,
+        "waypoint": 2,
+        "heading": 7,
+        "map_xyz": [
+          3.8365973075427657,
+          -15.645721467483517,
+          0.0
+        ],
+        "native_xyz": [
+          3.7680894489020895,
+          -16.187570568957508,
+          -0.004449648673742574
+        ],
+        "native_brackets_ns": [
+          520401000000,
+          520401000000
+        ],
+        "xy_error_m": 0.5461627737805849,
+        "yaw_error_rad": 0.008046928964655198
+      },
+      {
+        "source_ns": 520902000000,
+        "waypoint": 2,
+        "heading": 7,
+        "map_xyz": [
+          3.8365973075427657,
+          -15.645721467483517,
+          0.0
+        ],
+        "native_xyz": [
+          3.7680894489020895,
+          -16.187570568957508,
+          -0.004449648673742574
+        ],
+        "native_brackets_ns": [
+          520896000000,
+          520917000000
+        ],
+        "xy_error_m": 0.5461627737805849,
+        "yaw_error_rad": 0.008046928964655198
+      }
+    ],
+    "full_tail_and_home": {
+      "scope": "Source-time TF/native snapshots +all recorded AMCL means; independent diagnostics, not reinterpretation of logged action gates",
+      "home_reference_source_ns": 87408000000,
+      "home_reference_native_xyz": [
+        2.1200000155853433,
+        -21.299980402170757,
+        -0.004449700243967509
+      ],
+      "home_reference_native_yaw_rad": 1.5699999984642088,
+      "home_reference_native_brackets_ns": [
+        87405000000,
+        87420000000
+      ],
+      "logged_return": {
+        "action_result": "success",
+        "xy_error": 0.0512580036358008,
+        "yaw_error": 0.04482380843623379
+      },
+      "logged_home_arrival_events": [
+        {
+          "actual": [
+            2.188354850116709,
+            -21.092971941501823,
+            1.5348058222936674
+          ],
+          "event": "arrival_verified",
+          "returning_home": true,
+          "sim_ns": 628002000000,
+          "state": "arrival_verification",
+          "wall_elapsed_sec": 603.652993385,
+          "xy_error_m": 0.0512580036358008,
+          "yaw_error_rad": 0.04482380843623379
+        }
+      ],
+      "snapshots": [
+        {
+          "label": "recorded_home_pose_source",
+          "source_ns": 87408000000,
+          "map_xyz": [
+            2.197433847776453,
+            -21.143419485923943,
+            0
+          ],
+          "map_yaw_rad": 1.5796296307299011,
+          "native_xyz": [
+            2.1200000155853433,
+            -21.299980402170757,
+            -0.004449700243967509
+          ],
+          "native_yaw_rad": 1.5699999984642088,
+          "native_brackets_ns": [
+            87405000000,
+            87420000000
+          ],
+          "mapodom": {
+            "brackets_ns": [
+              87400000000,
+              87502000000
+            ],
+            "receipt_ns": [
+              86487000000,
+              86589000000
+            ],
+            "maximum_allowed_bracket_ns": null
+          },
+          "odombase": {
+            "brackets_ns": [
+              87408000000,
+              87408000000
+            ],
+            "receipt_ns": [
+              87408000000,
+              87408000000
+            ],
+            "maximum_allowed_bracket_ns": 50000000
+          },
+          "xy_error_m": 0.1746634445550725,
+          "yaw_error_rad": 0.009629632265692356,
+          "map_distance_to_recorded_home_m": 3.580361673049448e-15,
+          "native_distance_to_actual_initial_native_m": 0.0,
+          "native_yaw_difference_from_actual_initial_rad": 0.0
+        },
+        {
+          "label": "mission_terminal_source",
+          "source_ns": 629967000000,
+          "map_xyz": [
+            2.185521827894251,
+            -21.097554581642203,
+            0
+          ],
+          "map_yaw_rad": 1.535815592852657,
+          "native_xyz": [
+            2.1785812990495943,
+            -21.650486741777545,
+            -0.004449648675070483
+          ],
+          "native_yaw_rad": 1.5519110337892408,
+          "native_brackets_ns": [
+            629964000000,
+            629982000000
+          ],
+          "mapodom": {
+            "brackets_ns": [
+              629902000000,
+              630001000000
+            ],
+            "receipt_ns": [
+              628980000000,
+              629076000000
+            ],
+            "maximum_allowed_bracket_ns": null
+          },
+          "odombase": {
+            "brackets_ns": [
+              629964000000,
+              630000000000
+            ],
+            "receipt_ns": [
+              629964000000,
+              630006000000
+            ],
+            "maximum_allowed_bracket_ns": 50000000
+          },
+          "xy_error_m": 0.5529757179592777,
+          "yaw_error_rad": 0.016095440936583882,
+          "map_distance_to_recorded_home_m": 0.04738655571412005,
+          "native_distance_to_actual_initial_native_m": 0.3553680639518246,
+          "native_yaw_difference_from_actual_initial_rad": 0.01808896467496801
+        },
+        {
+          "label": "first_credited_image",
+          "source_ns": 189402000000,
+          "map_xyz": [
+            0.6365867553952405,
+            -16.05497737182185,
+            0
+          ],
+          "map_yaw_rad": -0.06499271814461127,
+          "native_xyz": [
+            0.6091721923953726,
+            -16.317301448540547,
+            -0.00444964867279935
+          ],
+          "native_yaw_rad": -0.07086975600043105,
+          "native_brackets_ns": [
+            189387000000,
+            189405000000
+          ],
+          "mapodom": {
+            "brackets_ns": [
+              189400000000,
+              189502000000
+            ],
+            "receipt_ns": [
+              188463000000,
+              188571000000
+            ],
+            "maximum_allowed_bracket_ns": null
+          },
+          "odombase": {
+            "brackets_ns": [
+              189396000000,
+              189432000000
+            ],
+            "receipt_ns": [
+              189396000000,
+              189429000000
+            ],
+            "maximum_allowed_bracket_ns": 50000000
+          },
+          "xy_error_m": 0.26375268622478776,
+          "yaw_error_rad": 0.005877037855819778,
+          "map_distance_to_recorded_home_m": 5.322451201689191,
+          "native_distance_to_actual_initial_native_m": 5.206696675078584,
+          "native_yaw_difference_from_actual_initial_rad": 1.6408697544646398
+        },
+        {
+          "label": "last_credited_image",
+          "source_ns": 520902000000,
+          "map_xyz": [
+            3.836597307542764,
+            -15.645721467483515,
+            0
+          ],
+          "map_yaw_rad": -0.7161946324442259,
+          "native_xyz": [
+            3.7680894489020895,
+            -16.187570568957508,
+            -0.004449648673742574
+          ],
+          "native_yaw_rad": -0.7242415614088813,
+          "native_brackets_ns": [
+            520896000000,
+            520917000000
+          ],
+          "mapodom": {
+            "brackets_ns": [
+              520900000000,
+              521002000000
+            ],
+            "receipt_ns": [
+              519975000000,
+              520068000000
+            ],
+            "maximum_allowed_bracket_ns": null
+          },
+          "odombase": {
+            "brackets_ns": [
+              520884000000,
+              520920000000
+            ],
+            "receipt_ns": [
+              520887000000,
+              520920000000
+            ],
+            "maximum_allowed_bracket_ns": 50000000
+          },
+          "xy_error_m": 0.5461627737805864,
+          "yaw_error_rad": 0.00804692896465542,
+          "map_distance_to_recorded_home_m": 5.7368580555733555,
+          "native_distance_to_actual_initial_native_m": 5.37149263081928,
+          "native_yaw_difference_from_actual_initial_rad": 2.29424155987309
+        },
+        {
+          "label": "home_arrival_event_time_offline_snapshot_not_logged_control_stamp",
+          "source_ns": 628002000000,
+          "map_xyz": [
+            2.188352618688822,
+            -21.092974860413623,
+            0
+          ],
+          "map_yaw_rad": 1.534854773825762,
+          "native_xyz": [
+            2.1785812990495943,
+            -21.650486741777545,
+            -0.004449648675070483
+          ],
+          "native_yaw_rad": 1.5519110337892408,
+          "native_brackets_ns": [
+            627999000000,
+            628017000000
+          ],
+          "mapodom": {
+            "brackets_ns": [
+              628000000000,
+              628102000000
+            ],
+            "receipt_ns": [
+              627075000000,
+              627183000000
+            ],
+            "maximum_allowed_bracket_ns": null
+          },
+          "odombase": {
+            "brackets_ns": [
+              627984000000,
+              628020000000
+            ],
+            "receipt_ns": [
+              627984000000,
+              628020000000
+            ],
+            "maximum_allowed_bracket_ns": 50000000
+          },
+          "xy_error_m": 0.5575975040738902,
+          "yaw_error_rad": 0.017056259963478704,
+          "map_distance_to_recorded_home_m": 0.051255526186146934,
+          "native_distance_to_actual_initial_native_m": 0.3553680639518246,
+          "native_yaw_difference_from_actual_initial_rad": 0.01808896467496801
+        }
+      ],
+      "all_recorded_AMCL_mean_xy_error_m": {
+        "count": 1012,
+        "median": 0.42714466758134384,
+        "p95": 0.5539460754759474,
+        "maximum": 0.6113217428983313
+      },
+      "AMCL_after_last_credit_through_terminal_xy_error_m": {
+        "count": 261,
+        "median": 0.533631431268383,
+        "p95": 0.5623923324336871,
+        "maximum": 0.6113217428983313
+      },
+      "last_recorded_AMCL": {
+        "source_ns": 627801000000,
+        "map_xyz": [
+          2.1855218278942186,
+          -21.097554581643188,
+          0.0
+        ],
+        "native_xyz": [
+          2.1785802165461985,
+          -21.650489685286615,
+          -0.004449648677214805
+        ],
+        "native_brackets_ns": [
+          627786000000,
+          627804000000
+        ],
+        "reported_covariance_xy_yaw": [
+          0.00019584510431336355,
+          0.0011243186085607704,
+          0.001668224518118996
+        ],
+        "xy_error_m": 0.5529786748232478,
+        "yaw_error_rad": 0.016210652108102463
+      },
+      "mapodom_policy": "Recorded source-time planar interpolation; actual brackets/receipt stamps retained; AMCL future-dates mapodom by1s so no50msbracketlimit applied tothat edge; no latest/extrapolation",
+      "pose_source_vs_event_time": "Home-reference uses logged exactpose_source_ns; terminal and homeevent snapshots are independently requested exact source times, not claims to reproduce the internal latestcontrolsample"
+    },
+    "all_recorded_AMCL_mean_error_m": {
+      "count": 1012,
+      "median": 0.42714466758134384,
+      "p95": 0.5539460754759474,
+      "maximum": 0.6113217428983313
+    },
+    "after_last_credit_through_terminal_error_m": {
+      "count": 261,
+      "median": 0.533631431268383,
+      "p95": 0.5623923324336871,
+      "maximum": 0.6113217428983313
+    },
+    "native_use": "Independent source-bracketed scoring only; never goals, calibration parameter fitting, initialization or runtime repair."
+  },
+  "actual_seven_parameter_comparison": {
+    "general_goal_checker.xy_goal_tolerance": {
+      "before": 0.25,
+      "after": 0.25,
+      "restored": true
+    },
+    "general_goal_checker.yaw_goal_tolerance": {
+      "before": 0.25,
+      "after": 0.25,
+      "restored": true
+    },
+    "general_goal_checker.stateful": {
+      "before": true,
+      "after": true,
+      "restored": true
+    },
+    "progress_checker.required_movement_radius": {
+      "before": 0.5,
+      "after": 0.5,
+      "restored": true
+    },
+    "FollowPath.GoalAngleCritic.threshold_to_consider": {
+      "before": 0.5,
+      "after": 0.5,
+      "restored": true
+    },
+    "FollowPath.PathAngleCritic.threshold_to_consider": {
+      "before": 0.5,
+      "after": 0.5,
+      "restored": true
+    },
+    "FollowPath.GoalAngleCritic.enabled": {
+      "before": true,
+      "after": true,
+      "restored": true
+    }
+  },
+  "restoration_monitor_hashes_verified": true,
+  "scan_metric_replay": {
+    "summary": {
+      "paired_source_count": 110,
+      "expected_observation_counts": {
+        "local": 110,
+        "full_sensor": 110
+      },
+      "exact_observation_counts": {
+        "local": 110,
+        "full_sensor": 110
+      },
+      "mismatch_count": 0,
+      "minimum_local_support": 78,
+      "maximum_local_support": 263,
+      "minimum_full_support": 124,
+      "state_transitions": {
+        "healthy->healthy": 108,
+        "rejected->healthy": 2
+      },
+      "maximum_native_xy_error_m": 0.6114881164509931,
+      "maximum_native_yaw_error_rad": 0.04338141811697138,
+      "maximum_physical_tilt_deg": 0.2519963473581439,
+      "local_rejected_sources": []
+    },
+    "all_logged220_metric_containers_exact": true,
+    "local_health_passing_does_not_prove_native_accuracy": true
+  },
+  "closure": {
+    "actual_exit_codes": {
+      "driver": 0,
+      "mission": 0,
+      "recorder": 0,
+      "native-poses": 0,
+      "camera": 1,
+      "source-safety-v2": 0
+    },
+    "repeat_driver_exit": 125,
+    "independent_scan_replay_exit": 0,
+    "independent_native_PPM_tail_audit_exit": 0,
+    "raw_opened_only_after_final_markers_and_no_owned_writers": true
+  },
+  "second_trial": {
+    "status": "NOT_STARTED",
+    "reason": "repeat stopped on actual camera exit1 before native guard; independent native guard additionally fails",
+    "new_second_bag_opened": false,
+    "waiting_analysis_refusal": {
+      "state": "failed",
+      "error": "Repeat driver ended before this trial closed; no bag opened",
+      "bag_read_guard": "Only finalized recorder0/nativepass/driver-exited inputs may be decoded",
+      "no_ros_native_git_or_build_actions": true
+    }
+  },
+  "remaining_required_checks": {
+    "two_short_qualifications": false,
+    "full_default_mission": false,
+    "combined_unknown_person_mission": false,
+    "E7": false,
+    "report_PDF": false,
+    "final_package": false,
+    "full_acceptance": false
+  },
+  "reproduction": [
+    "bash /tmp/cse180-navigation-retry-mission-01-trial-01-offline/run-audit-after-closed.sh (NEW output required; existing outputs preserved)",
+    "python3 /tmp/cse180-navigation-retry-trial01-failed-packet-20261202.py"
+  ],
+  "artifacts": [
+    {
+      "path": "/tmp/cse180-validation/20261202-navigation-retry-mission-01/trial-01/source-identity.txt",
+      "bytes": 65,
+      "sha256": "366d53a4b79a2bfe1d77f65e7507257824d693f5b70d9092b9ee53ee5fbf1106"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-navigation-retry-mission-01/trial-01/mission.json",
+      "bytes": 196765,
+      "sha256": "b32ef724f6762716126796fa52568ad9c6794c793079438ece2c5ca233e64191"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-navigation-retry-mission-01/trial-01/mission.json.events.jsonl",
+      "bytes": 181496,
+      "sha256": "6f99193d8c0f86500ff75f5d06885ef24898cef9fe2d7d52ce8b2a72f0dcb618"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-navigation-retry-mission-01/trial-01/mission.json.detector-profile.json",
+      "bytes": 546,
+      "sha256": "5313cd274bfdbd545845be494f2a6f9c7a8a9a11a762b2b10f81c46d59f29754"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-navigation-retry-mission-01/trial-01/camera/manifest.json",
+      "bytes": 4133,
+      "sha256": "31f23cce30bfdd6ed8904bfcfd1b9dcd0b1e394b4c46d811ac5237face13c587"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-navigation-retry-mission-01/trial-01/camera/frames.jsonl",
+      "bytes": 771121,
+      "sha256": "d4cc604e672d6df02e412498df6fabef09e53c0fded1f50d681dd51ab0fc170e"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-navigation-retry-mission-01/trial-01/native-poses.jsonl",
+      "bytes": 12514802,
+      "sha256": "fdce49e3909e827ce0cc5914e73bc121b3186c5fbf190cc94220846d92bbc9ce"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-navigation-retry-mission-01/trial-01/native-poses.meta.json",
+      "bytes": 2257,
+      "sha256": "98e0eeaecf566ba25751494e610696ed01826d1c963a229e458fb15fa8c0888a"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-navigation-retry-mission-01/trial-01/source-safety-v2.json",
+      "bytes": 540033,
+      "sha256": "3b59ebd84b7bc772fd2215cf52c364a7837ed8d2376cd941b3d707808db881ac"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-navigation-retry-mission-01/trial-01/controller-before.yaml",
+      "bytes": 3793,
+      "sha256": "0f083e8643242b4df078b49955aee755729434d9b387aa2c105ad2bd95024ba0"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-navigation-retry-mission-01/trial-01/controller-after.yaml",
+      "bytes": 3793,
+      "sha256": "0f083e8643242b4df078b49955aee755729434d9b387aa2c105ad2bd95024ba0"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-navigation-retry-mission-01/trial-01/bt-navigator-before.yaml",
+      "bytes": 1780,
+      "sha256": "2e9582ab7eb2002df34bd52329ea2f0659d69657879d160b807ce41b11567003"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-navigation-retry-mission-01/trial-01/parameter-restoration-check.json",
+      "bytes": 1431,
+      "sha256": "ef52182aaaa3db06c11d4c6525af1e713d791f75c2cbf75ecd941460b945dc0e"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-navigation-retry-mission-01/trial-01/raw-bag/metadata.yaml",
+      "bytes": 8637,
+      "sha256": "3d12d3256bc9c414e8a2c49c3fb0c5f8513c22eb1d8d0f1b49dcc691178e2117"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-navigation-retry-mission-01/trial-01/raw-bag/raw-bag_0.db3",
+      "bytes": 55914496,
+      "sha256": "e3e51c000cbcb6ab4531807dfa9dc00efa6ea195fc8d561f073566732fc74f13"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-navigation-retry-mission-01/trial-01/driver.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-navigation-retry-mission-01/trial-01/mission.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-navigation-retry-mission-01/trial-01/recorder.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-navigation-retry-mission-01/trial-01/native-poses.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-navigation-retry-mission-01/trial-01/camera.exit",
+      "bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-navigation-retry-mission-01/trial-01/source-safety-v2.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-navigation-retry-mission-01/protocol.json",
+      "bytes": 2540,
+      "sha256": "0058bcfb0dec9b4b75f2edc8fbdfb82933902be72a1c9dd4e5e34d45175b2d74"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-navigation-retry-mission-01/repeat-driver.exit",
+      "bytes": 4,
+      "sha256": "a5e45837a2959db847f7e67a915d0ecaddd47f943af2af5fa6453be497faabca"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-navigation-retry-mission-01/repeat-driver.log",
+      "bytes": 251,
+      "sha256": "2a5f084ab297016c02cf8bc908c1d1062d2a54469162f2ef8c72422c25b2d664"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-navigation-retry-mission-01/preparation-freeze.json",
+      "bytes": 5645,
+      "sha256": "c3d8b69b864fddd4e62ef3d81c2b184052b95473f24258bfd4f6678e2b752e61"
+    },
+    {
+      "path": "/tmp/cse180-navigation-retry-mission-01-trial-01-offline/scan-driver.rb",
+      "bytes": 12658,
+      "sha256": "ef8f0fd73553ee1746bab00c3183f91c18c9080832529ee646fcc9a4eaaa614f"
+    },
+    {
+      "path": "/tmp/cse180-navigation-retry-mission-01-trial-01-offline/scan-driver.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-navigation-retry-mission-01-trial-01-offline/status.json",
+      "bytes": 895,
+      "sha256": "3958265a48d5f1c85853906e49147b3a3fffe216419abe47082164ec9f1bfa0e"
+    },
+    {
+      "path": "/tmp/cse180-navigation-retry-mission-01-trial-01-offline/native-camera-audit.py",
+      "bytes": 13339,
+      "sha256": "ba24a2e301a42e0df053d29a406d796c4d3b0be43aeec7647464c5efa95d3ab8"
+    },
+    {
+      "path": "/tmp/cse180-navigation-retry-mission-01-trial-01-offline/native-camera-audit.json",
+      "bytes": 830391,
+      "sha256": "c3f2b56cd65c4468e6643d8cf4bf901a396172826a23ad1c7ffaeded1a1ffae9"
+    },
+    {
+      "path": "/tmp/cse180-navigation-retry-mission-01-trial-01-offline/native-camera-audit.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-navigation-retry-mission-01-trial-01-offline/tail-tf-decoder.rb",
+      "bytes": 1689,
+      "sha256": "2d9a5afc6c87a7e8d172cc3423cb6504f0584bfbcdf342fc54edf2fae928e157"
+    },
+    {
+      "path": "/tmp/cse180-navigation-retry-mission-01-trial-01-offline/tail-tf.json",
+      "bytes": 276060,
+      "sha256": "0f77e442a9fd431bb903c4ed800e9fb08fe78b5c3a23ba605cb709f9219adb75"
+    },
+    {
+      "path": "/tmp/cse180-navigation-retry-mission-01-trial-01-offline/run-audit-after-closed.sh",
+      "bytes": 494,
+      "sha256": "5eb1c97fe4999b173446017bbb04291b99a0a7d8e34eca024dd098c788b0b8d3"
+    },
+    {
+      "path": "/tmp/cse180-navigation-retry-mission-01-trial-01-offline/closed-guards.rb",
+      "bytes": 1354,
+      "sha256": "fc3ebe79ed4a9a11d4de0bda8f9e35422332c06509c91bc6d0c48839ce186493"
+    },
+    {
+      "path": "/tmp/cse180-navigation-retry-mission-01-trial-01-offline/metric-source-reuse.json",
+      "bytes": 2085,
+      "sha256": "5c70155aa754380f03c3c382cd4d96e9e227907cb63f99b4618a1c0e3b6d90f4"
+    },
+    {
+      "path": "/tmp/cse180-navigation-retry-mission-01-trial-01-offline/analysis/comparison.json",
+      "bytes": 469700,
+      "sha256": "05611c2f5738fe60613d1b6630d41e0c8f7d124acea66d87a0c5be61164a27a2"
+    },
+    {
+      "path": "/tmp/cse180-navigation-retry-mission-01-trial-01-offline/analysis/decoded/bag-decoded.json",
+      "bytes": 34007739,
+      "sha256": "40de4b06df3b228f90b09b31914e255a5f74db0f95486b0c0272af02711b7b4e"
+    },
+    {
+      "path": "/tmp/cse180-navigation-retry-mission-01-trial-02-offline/status.json",
+      "bytes": 239,
+      "sha256": "b7b9b787734a5ae1ff78d457092ef61e90a24afbc17de5697eaeabda4d8ff4d9"
+    },
+    {
+      "path": "/tmp/cse180-navigation-retry-mission-01-trial-02-offline/scan-driver.exit",
+      "bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "path": "/tmp/cse180-navigation-retry-trial01-failed-packet-20261202.py",
+      "bytes": 10250,
+      "sha256": "bc09c170b67aa0776dfc8f48a670aed02bc609f02c0b2c1604becc11df5ad486"
+    },
+    {
+      "path": "/tmp/cse180-scan-motion-quality",
+      "bytes": 231016,
+      "sha256": "fbdc085762a4d0cf44670dea02b28cfce4d671353fff3a6fde37b7c22af1a0bf"
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/validation-tools/decode-scan-motion.rb",
+      "bytes": 3839,
+      "sha256": "8a67d3a67cdebb5e2249d65ac70b03faf3160027a0a48883f689e28c83917b4c"
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/validation-tools/offline-bag-cdr.rb",
+      "bytes": 3179,
+      "sha256": "159fa8ce8d68a6d23b6c70b34b2ad1656156d547195816a9ce28ecd6da220ec6"
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/validation-tools/pair-scan-motion-all-rays.rb",
+      "bytes": 5820,
+      "sha256": "577813e20b96a787c94d104ce8414200451584cbb272f75811bb753b00db6f11"
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/validation-tools/scan-motion-quality.cpp",
+      "bytes": 3302,
+      "sha256": "fc80264a3be4ac5d9abc2891b1fb2ef887363c20fb5addc3d3ea6f347cde31c9"
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/search/src/localization_quality.cpp",
+      "bytes": 5280,
+      "sha256": "6fff006adc1ed578a42edeb32e233f680818077d7f5c5d47e619947a0bf2ff0f"
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/search/include/search/localization_quality.hpp",
+      "bytes": 1905,
+      "sha256": "f49b461e450e8ea4cbf3660dc5e4e5b877c1c518bfb428e749c9100c64fb1ce2"
+    }
+  ]
+}
