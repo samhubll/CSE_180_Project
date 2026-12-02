@@ -1,0 +1,633 @@
+{
+  "schema_version": 1,
+  "date_utc": "2026-12-02",
+  "scope": "Actual finalized spin-motion observations plus prospective one-field AMCL alpha4 candidate; no candidate run, fit, causal proof or acceptance PASS",
+  "candidate_status": "UNRUN",
+  "candidate_applied_by_documentation_agent": false,
+  "acceptance_PASS_claimed": false,
+  "known_person_positions_used": false,
+  "source_identity": "3bbdc8bb7c7bcefd1708e40f57619d2bc410dfdedf92ccc5532c93f75fe87769",
+  "run": "/tmp/cse180-validation/20261202-lifecycle-scope-live01",
+  "installed_package": {
+    "name": "ros-jazzy-nav2-amcl",
+    "observed_dpkg_version": "1.3.12-1noble.20260615.153115",
+    "version_command": "dpkg-query -W -f='${Package} ${Version}\\n' ros-jazzy-nav2-amcl",
+    "upstream_tag": "1.3.12",
+    "source_url": "https://raw.githubusercontent.com/ros-navigation/navigation2/1.3.12/nav2_amcl/src/motion_model/differential_motion_model.cpp",
+    "downloaded_source": {
+      "path": "/tmp/cse180-amcl-alpha4-review-20261202/differential_motion_model-1.3.12.cpp",
+      "bytes": 3848,
+      "sha256": "3d543e7115a0c52714af2ec7715ce82a0274499b4c8fb062609e23de737c60b0"
+    },
+    "binary_source_equivalence_verified": false
+  },
+  "exact_model": {
+    "translation_variance": "alpha3*d^2 + alpha4*r1_noise^2 + alpha4*r2_noise^2",
+    "translation_sampling_source_lines_1_based": [
+      85,
+      90
+    ],
+    "first_rotation_for_translation_below_0_01m": 0.0,
+    "rotation_noise_magnitudes": "min(abs(angle_diff(rot,0)),abs(angle_diff(rot,pi)))",
+    "pure_spin_small_angle_translation_sigma_m": "sqrt(alpha4)*abs(delta_yaw)",
+    "translation_applied_along_particle_heading": true,
+    "particle_noise_is_MAP_error": false,
+    "actual_update_angle_may_exceed_threshold": true
+  },
+  "candidate": {
+    "changed_field": "amcl.alpha4",
+    "baseline": 0.2,
+    "proposed": 0.001,
+    "delta_yaw_example_rad": 0.05,
+    "baseline_translation_sigma_m": 0.022360679774997897,
+    "proposed_translation_sigma_m": 0.0015811388300841897,
+    "variance_reduction_factor": 200.0,
+    "sigma_reduction_factor": 14.142135623730951,
+    "measured_optimum": false,
+    "statistical_noise_fit": false,
+    "statistical_lower_bound_claimed": false,
+    "prospective_rationale": "Observed tiny rotation-associated physical translation warrants testing less translation proposal noise while retaining a nonzero conservative candidate; does not establish alpha4 as sole MAP drift cause",
+    "risks": [
+      "Rotation-associated translation uncertainty also reduces during curved travel",
+      "Can underrepresent slip or reduce correction of pre-existing position offset",
+      "Yaw odometry error is not calibrated by changing alpha4",
+      "Laser weighting/resampling and other sources of map motion are not excluded",
+      "Finalspin moved the estimate closer to native truth from0.180508m to0.063601m; reduced noise must not suppress useful localization correction or fake gate precision"
+    ]
+  },
+  "actual_profile": {
+    "alpha1": 0.2,
+    "alpha2": 0.2,
+    "alpha3": 0.2,
+    "alpha4": 0.2,
+    "alpha5": 0.2,
+    "robot_model_type": "nav2_amcl::DifferentialMotionModel",
+    "laser_max_range": 8.0,
+    "laser_min_range": -1.0,
+    "laser_model_type": "likelihood_field",
+    "max_beams": 180,
+    "sigma_hit": 0.2,
+    "z_hit": 0.5,
+    "z_rand": 0.5,
+    "z_short": 0.05,
+    "z_max": 0.05,
+    "do_beamskip": false,
+    "update_min_a": 0.05,
+    "update_min_d": 0.05,
+    "resample_interval": 1,
+    "min_particles": 500,
+    "max_particles": 2000,
+    "use_sim_time": true
+  },
+  "actual_mission": {
+    "status": "failed",
+    "reason": "achieved_pose_gate_failed",
+    "wall_duration": 329.355088637,
+    "sim_duration": 308.697,
+    "views_completed": 11,
+    "views_required": 16,
+    "stopped": true,
+    "cleanup": {
+      "cancellation_responses_received": true,
+      "nav2_parameters_restored": true,
+      "worker_reaped": true
+    },
+    "home_recorded": true,
+    "home_navigation_action_succeeded": false
+  },
+  "measurement_method": {
+    "selection": "All completed spin action source-time envelopes in finalized mission events",
+    "native_source": "Native Gazebo turtlebot4 robot model poses; validation only, not fed into production",
+    "odom_source": "Actual saved /odom CDR positions in read-only SQLite rosbag",
+    "endpoints": "First and last independently timestamped native/odom samples inside each envelope; no interpolation and no exact simultaneous pairing claim",
+    "excursion": "Maximum XY displacement from the first sample of the same stream in the same envelope",
+    "episodes_independent": false,
+    "stochastic_replicates": false,
+    "live_ROS_calls": false,
+    "MAP_to_native_error_estimated_by_gate_table": false
+  },
+  "summary": {
+    "spin_episodes": 13,
+    "minimum_native_net_xy_m": 6.863581362235837e-05,
+    "maximum_native_net_xy_m": 0.0003796194432287804,
+    "maximum_native_excursion_m": 0.0003796194432287804,
+    "maximum_odom_net_xy_m": 7.180508302703875e-12,
+    "maximum_odom_excursion_m": 8.197043722685749e-12,
+    "all_spins_below_0_2mm": false
+  },
+  "actual_spin_intervals": [
+    {
+      "start_ns": 184662000000,
+      "end_ns": 192393000000,
+      "target_yaw": 0.0,
+      "native": {
+        "samples": 459,
+        "first_source_ns": 184671000000,
+        "last_source_ns": 192384000000,
+        "net_xy_m": 0.0001417567246087183,
+        "maximum_displacement_from_first_m": 0.00025805273224481046,
+        "yaw_change_rad": -2.0418893073562665
+      },
+      "odom": {
+        "samples": 214,
+        "first_source_ns": 184695000000,
+        "last_source_ns": 192363000000,
+        "net_xy_m": 2.7310693622823405e-12,
+        "maximum_displacement_from_first_m": 5.382552119732093e-12,
+        "yaw_change_rad": -2.1635651935200895
+      }
+    },
+    {
+      "start_ns": 195414000000,
+      "end_ns": 201363000000,
+      "target_yaw": 0.7853981633974483,
+      "native": {
+        "samples": 340,
+        "first_source_ns": 195417000000,
+        "last_source_ns": 201360000000,
+        "net_xy_m": 0.0001368645987292818,
+        "maximum_displacement_from_first_m": 0.0001368645987292818,
+        "yaw_change_rad": 0.9028042063132629
+      },
+      "odom": {
+        "samples": 166,
+        "first_source_ns": 195423000000,
+        "last_source_ns": 201363000000,
+        "net_xy_m": 4.010247976538902e-12,
+        "maximum_displacement_from_first_m": 4.064925171337016e-12,
+        "yaw_change_rad": 0.9592628027332287
+      }
+    },
+    {
+      "start_ns": 204576000000,
+      "end_ns": 210054000000,
+      "target_yaw": 1.5707963267948966,
+      "native": {
+        "samples": 318,
+        "first_source_ns": 204579000000,
+        "last_source_ns": 210048000000,
+        "net_xy_m": 0.00013726544554082214,
+        "maximum_displacement_from_first_m": 0.00022275391053468827,
+        "yaw_change_rad": 0.6863807042768165
+      },
+      "odom": {
+        "samples": 152,
+        "first_source_ns": 204603000000,
+        "last_source_ns": 210039000000,
+        "net_xy_m": 5.91899611630931e-12,
+        "maximum_displacement_from_first_m": 6.279141352750438e-12,
+        "yaw_change_rad": 0.724155597296736
+      }
+    },
+    {
+      "start_ns": 213267000000,
+      "end_ns": 218754000000,
+      "target_yaw": 2.356194490192345,
+      "native": {
+        "samples": 318,
+        "first_source_ns": 213267000000,
+        "last_source_ns": 218745000000,
+        "net_xy_m": 0.0002160520816223313,
+        "maximum_displacement_from_first_m": 0.0002160520816223313,
+        "yaw_change_rad": 0.6830238450042962
+      },
+      "odom": {
+        "samples": 153,
+        "first_source_ns": 213279000000,
+        "last_source_ns": 218751000000,
+        "net_xy_m": 6.802992854363713e-12,
+        "maximum_displacement_from_first_m": 6.81055102188293e-12,
+        "yaw_change_rad": 0.7255890720614977
+      }
+    },
+    {
+      "start_ns": 221880000000,
+      "end_ns": 227394000000,
+      "target_yaw": 3.141592653589793,
+      "native": {
+        "samples": 315,
+        "first_source_ns": 221889000000,
+        "last_source_ns": 227385000000,
+        "net_xy_m": 0.000144241294855832,
+        "maximum_displacement_from_first_m": 0.0002472143862416184,
+        "yaw_change_rad": 0.7470784339765928
+      },
+      "odom": {
+        "samples": 154,
+        "first_source_ns": 221883000000,
+        "last_source_ns": 227391000000,
+        "net_xy_m": 5.2130406109873275e-12,
+        "maximum_displacement_from_first_m": 6.17596299914558e-12,
+        "yaw_change_rad": 0.7929854808635725
+      }
+    },
+    {
+      "start_ns": 230763000000,
+      "end_ns": 236112000000,
+      "target_yaw": -2.356194490192345,
+      "native": {
+        "samples": 305,
+        "first_source_ns": 230772000000,
+        "last_source_ns": 236106000000,
+        "net_xy_m": 0.00016123209429758876,
+        "maximum_displacement_from_first_m": 0.00016123209429758876,
+        "yaw_change_rad": 0.6725527970094656
+      },
+      "odom": {
+        "samples": 149,
+        "first_source_ns": 230775000000,
+        "last_source_ns": 236103000000,
+        "net_xy_m": 6.383098194954422e-12,
+        "maximum_displacement_from_first_m": 6.394237329057928e-12,
+        "yaw_change_rad": 0.7124411017606452
+      }
+    },
+    {
+      "start_ns": 239280000000,
+      "end_ns": 244725000000,
+      "target_yaw": -1.5707963267948966,
+      "native": {
+        "samples": 313,
+        "first_source_ns": 239283000000,
+        "last_source_ns": 244725000000,
+        "net_xy_m": 0.00018538645436626475,
+        "maximum_displacement_from_first_m": 0.00020744557003473554,
+        "yaw_change_rad": 0.6946741147857602
+      },
+      "odom": {
+        "samples": 151,
+        "first_source_ns": 239307000000,
+        "last_source_ns": 244707000000,
+        "net_xy_m": 5.669712264958506e-12,
+        "maximum_displacement_from_first_m": 6.129265411968033e-12,
+        "yaw_change_rad": 0.7310856224599329
+      }
+    },
+    {
+      "start_ns": 247887000000,
+      "end_ns": 253545000000,
+      "target_yaw": -0.7853981633974483,
+      "native": {
+        "samples": 322,
+        "first_source_ns": 247899000000,
+        "last_source_ns": 253542000000,
+        "net_xy_m": 0.0001966005174481637,
+        "maximum_displacement_from_first_m": 0.0001966005174481637,
+        "yaw_change_rad": 0.7434665600847012
+      },
+      "odom": {
+        "samples": 157,
+        "first_source_ns": 247911000000,
+        "last_source_ns": 253527000000,
+        "net_xy_m": 7.180508302703875e-12,
+        "maximum_displacement_from_first_m": 7.215514173333198e-12,
+        "yaw_change_rad": 0.7842658298466514
+      }
+    },
+    {
+      "start_ns": 328710000000,
+      "end_ns": 336492000000,
+      "target_yaw": 0.0,
+      "native": {
+        "samples": 479,
+        "first_source_ns": 328710000000,
+        "last_source_ns": 336489000000,
+        "net_xy_m": 0.00021994717215069058,
+        "maximum_displacement_from_first_m": 0.00026814698624760884,
+        "yaw_change_rad": -2.0742129625889514
+      },
+      "odom": {
+        "samples": 216,
+        "first_source_ns": 328731000000,
+        "last_source_ns": 336471000000,
+        "net_xy_m": 2.1772992557519038e-12,
+        "maximum_displacement_from_first_m": 5.3858945346709e-12,
+        "yaw_change_rad": -2.1971195336597686
+      }
+    },
+    {
+      "start_ns": 340143000000,
+      "end_ns": 345864000000,
+      "target_yaw": 0.7853981633974483,
+      "native": {
+        "samples": 325,
+        "first_source_ns": 340149000000,
+        "last_source_ns": 345858000000,
+        "net_xy_m": 0.00014198323193979982,
+        "maximum_displacement_from_first_m": 0.00014198323193979982,
+        "yaw_change_rad": 0.8690380228822114
+      },
+      "odom": {
+        "samples": 159,
+        "first_source_ns": 340143000000,
+        "last_source_ns": 345831000000,
+        "net_xy_m": 5.298350592567506e-12,
+        "maximum_displacement_from_first_m": 5.32786342565937e-12,
+        "yaw_change_rad": 0.9146219987173758
+      }
+    },
+    {
+      "start_ns": 348966000000,
+      "end_ns": 354657000000,
+      "target_yaw": 1.5707963267948966,
+      "native": {
+        "samples": 331,
+        "first_source_ns": 348972000000,
+        "last_source_ns": 354657000000,
+        "net_xy_m": 6.863581362235837e-05,
+        "maximum_displacement_from_first_m": 0.00017185086705571778,
+        "yaw_change_rad": 0.720531615054449
+      },
+      "odom": {
+        "samples": 158,
+        "first_source_ns": 348999000000,
+        "last_source_ns": 354651000000,
+        "net_xy_m": 5.379889951807083e-12,
+        "maximum_displacement_from_first_m": 6.340743283385596e-12,
+        "yaw_change_rad": 0.7612723553424428
+      }
+    },
+    {
+      "start_ns": 364929000000,
+      "end_ns": 370536000000,
+      "target_yaw": 2.356194490192345,
+      "native": {
+        "samples": 329,
+        "first_source_ns": 364944000000,
+        "last_source_ns": 370521000000,
+        "net_xy_m": 0.00020287245763305387,
+        "maximum_displacement_from_first_m": 0.00020287245763305387,
+        "yaw_change_rad": 0.7043770081907947
+      },
+      "odom": {
+        "samples": 156,
+        "first_source_ns": 364947000000,
+        "last_source_ns": 370527000000,
+        "net_xy_m": 6.555316311789324e-12,
+        "maximum_displacement_from_first_m": 6.602176246141616e-12,
+        "yaw_change_rad": 0.7482682085586942
+      }
+    },
+    {
+      "start_ns": 451482000000,
+      "end_ns": 459930000000,
+      "target_yaw": 2.356194490192345,
+      "native": {
+        "samples": 476,
+        "first_source_ns": 451494000000,
+        "last_source_ns": 459930000000,
+        "net_xy_m": 0.0003796194432287804,
+        "maximum_displacement_from_first_m": 0.0003796194432287804,
+        "yaw_change_rad": 2.2966106738677334
+      },
+      "odom": {
+        "samples": 235,
+        "first_source_ns": 451491000000,
+        "last_source_ns": 459915000000,
+        "net_xy_m": 5.606018256878617e-12,
+        "maximum_displacement_from_first_m": 8.197043722685749e-12,
+        "yaw_change_rad": 2.437098779964608
+      }
+    }
+  ],
+  "subsequent_strict_MAP_to_target_failures": [
+    {
+      "event": "arrival_gate_failed",
+      "sim_ns": 371523000000,
+      "state": "arrival_verification",
+      "target": {
+        "position_tolerance_m": 0.05,
+        "x": 3.875,
+        "y": -15.655,
+        "yaw": 2.356194490192345
+      },
+      "wall_elapsed_sec": 232.955039679,
+      "xy_error_m": 0.11111959033641422,
+      "yaw_error_rad": 0.13868370816276032
+    },
+    {
+      "event": "arrival_gate_failed",
+      "sim_ns": 460920000000,
+      "state": "arrival_verification",
+      "target": {
+        "position_tolerance_m": 0.05,
+        "x": 3.875,
+        "y": -15.655,
+        "yaw": 2.356194490192345
+      },
+      "wall_elapsed_sec": 327.35208989,
+      "xy_error_m": 0.14925649995615003,
+      "yaw_error_rad": 0.07776339194730664
+    }
+  ],
+  "failure_comparison_limit": "Subsequent gate source time differs from spin endpoints; retained map-to-target failure is not simultaneous map/native error and not attribution to alpha4",
+  "future_protocol": {
+    "status": "UNRUN",
+    "start_condition": "Current root-owned F5 case ends; fresh world and predeclared new candidate identity/effective parameters",
+    "one_field_only": "alpha4 0.2 to 0.001; other alpha values/model/range/laser weights/update settings unchanged",
+    "repetitions": "Predeclare count before execution; repeated two-stop16-view/home missions with actual tight-stop and curved-transit source/native measurements",
+    "unchanged_criteria": {
+      "tight_view_xy_m": 0.05,
+      "view_yaw_rad": 0.17453292519943295,
+      "home_xy_m": 0.25,
+      "home_yaw_rad": 0.1,
+      "source_depth_tolerance_ms": 20,
+      "source_time_TF_required": true,
+      "all_other_mission_perception_scan_health_stopping_cleanup_acceptance_criteria": "unchanged"
+    },
+    "single_smoke_run_proves_repeatability": false,
+    "full_mission_person_accuracy_coverage_claimed": false,
+    "actual_source_native_error_required": true
+  },
+  "raw_inputs": [
+    {
+      "path": "/tmp/cse180-validation/20261202-lifecycle-scope-live01/mission.json.events.jsonl",
+      "bytes": 109256,
+      "sha256": "fafd46b5dc42616dc2bd93b25f5b186a7ef207e2c0c13abce3c19a73cef22316"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-lifecycle-scope-live01/native-poses.jsonl",
+      "bytes": 7364407,
+      "sha256": "3010e9c54c67b2e02a5411cd4a516fa086bf166cef6dd09016cec81b88c1d88c"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-lifecycle-scope-live01/raw-bag/raw-bag_0.db3",
+      "bytes": 34660352,
+      "sha256": "677a52da1a8e5352a9b64963569e9f541d02612124f0602fa8e5d83c826f4c4c"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-lifecycle-scope-live01/amcl-before.yaml",
+      "bytes": 1868,
+      "sha256": "edd57309f9de6582925ff0b2174b24ce815e120a9997182297d0542a3a792030"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-lifecycle-scope-live01/mission.json",
+      "bytes": 142547,
+      "sha256": "37d0b044d05b318e7431a817b4a7ba0109c99f4ab646f1c8105595e034000d69"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-lifecycle-scope-live01/native-poses.meta.json",
+      "bytes": 2190,
+      "sha256": "b75dad43cfbc70fd763f828ce414bf93c07ba0aa9e15926ec6a763eb5a6dfbbb"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-lifecycle-scope-live01/raw-bag/metadata.yaml",
+      "bytes": 8638,
+      "sha256": "57a2d83da9ba8dc888129ceb33e93a1a69196491671cafe69a4c220603b6332d"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-lifecycle-scope-live01/source-identity.txt",
+      "bytes": 65,
+      "sha256": "b3de5a77171a113c2c2b76d4affbbc9131e715ae6e5118b278eee285b09073e1"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-lifecycle-scope-live01/protocol.json",
+      "bytes": 1041,
+      "sha256": "650aaf8f5468a395267492fe72eb334e9fde999632227a2ab12651175b98f8c2"
+    }
+  ],
+  "offline_artifacts": [
+    {
+      "path": "/tmp/cse180-amcl-alpha4-review-20261202/paired-spin.rb",
+      "bytes": 2102,
+      "sha256": "4a51baab57ae43c313f7d4bc8c0d98166151f3d8463ba8a0edfbf43dcd8982d8"
+    },
+    {
+      "path": "/tmp/cse180-amcl-alpha4-review-20261202/paired-spin.json",
+      "bytes": 9946,
+      "sha256": "da1784d9b2a250b947cf945bc83dffa8b80e9875e25b6b8815b01d49ab430202"
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/validation-tools/offline-bag-cdr.rb",
+      "bytes": 3179,
+      "sha256": "159fa8ce8d68a6d23b6c70b34b2ad1656156d547195816a9ce28ecd6da220ec6"
+    }
+  ],
+  "reproduction": {
+    "source_download": "curl --fail --silent --show-error --location https://raw.githubusercontent.com/ros-navigation/navigation2/1.3.12/nav2_amcl/src/motion_model/differential_motion_model.cpp --output /tmp/cse180-amcl-alpha4-review-20261202/differential_motion_model-1.3.12.cpp",
+    "offline_read": "ruby /tmp/cse180-amcl-alpha4-review-20261202/paired-spin.rb > NEW_OUTPUT_JSON_PATH",
+    "runtime_warning": "Reader only opens finalized saved files; it initializes no ROS nodes and publishes nothing"
+  },
+  "documentation": {
+    "path": "/MRTP/CSE180/src/CSE_180_Project/docs/amcl-motion-noise-validation.md",
+    "bytes": 6336,
+    "sha256": "041b59560ae8fd74fbf5aec353637d485bfb70b1cc858ff01ab815dba413412d"
+  },
+  "preparation": {
+    "production_YAML_code_or_existing_docs_edited": false,
+    "ROS_Gazebo_build_or_Git_called": false,
+    "new_repository_files": [
+      "docs/amcl-motion-noise-validation.md",
+      "docs/data/amcl-motion-noise-validation-20261202.json"
+    ]
+  },
+  "actual_native_correction_caveat": {
+    "scope": "Event-time diagnostic with native/odom/map interpolation; actual control-pose source stamp not in event",
+    "before": {
+      "event": {
+        "event": "position_arrived_begin_heading_alignment",
+        "required_yaw_tolerance_rad": 0.17453292519943295,
+        "returning_home": false,
+        "sim_ns": 451482000000,
+        "state": "arrival_verification",
+        "target": {
+          "position_tolerance_m": 0.05,
+          "x": 3.875,
+          "y": -15.655,
+          "yaw": 2.356194490192345
+        },
+        "wall_elapsed_sec": 317.605214229,
+        "xy_error_m": 0.019325776054564966,
+        "yaw_error_rad": 2.3228678948415764
+      },
+      "native": {
+        "xyz": [
+          3.805040000571353,
+          -15.839703431153374,
+          -0.00444964859818718
+        ],
+        "q": [
+          3.93393915128258e-05,
+          -0.0021987245492742875,
+          0.01788901974393007,
+          0.9998375603243609
+        ],
+        "yaw": 0.035780034550806514,
+        "brackets_ns": [
+          451476000000,
+          451494000000
+        ]
+      },
+      "map_base": {
+        "xyz": [
+          3.860688246503335,
+          -15.667986890773465,
+          0
+        ],
+        "yaw": 0.033326595350767985
+      },
+      "map_native_xy_error_m": 0.18050844167337857
+    },
+    "after": {
+      "event": {
+        "event": "arrival_gate_failed",
+        "sim_ns": 460920000000,
+        "state": "arrival_verification",
+        "target": {
+          "position_tolerance_m": 0.05,
+          "x": 3.875,
+          "y": -15.655,
+          "yaw": 2.356194490192345
+        },
+        "wall_elapsed_sec": 327.35208989,
+        "xy_error_m": 0.14925649995615003,
+        "yaw_error_rad": 0.07776339194730664
+      },
+      "native": {
+        "xyz": [
+          3.805011725869766,
+          -15.839250846218228,
+          -0.004449648673703039
+        ],
+        "q": [
+          0.002055562954582876,
+          -0.0007814136569878905,
+          0.934736051730817,
+          0.35533600668707926
+        ],
+        "yaw": 2.4150437979345516,
+        "brackets_ns": [
+          460911000000,
+          460926000000
+        ]
+      },
+      "map_base": {
+        "xyz": [
+          3.85704285198645,
+          -15.802673955008796,
+          0
+        ],
+        "yaw": 2.4339842787565247
+      },
+      "map_native_xy_error_m": 0.0636011560863236
+    },
+    "physical_target_distances_m": [
+      0.19750888334423297,
+      0.19709574538244612
+    ],
+    "interpretation": "The estimate moved toward the native physical pose while map-to-target error worsened. Not all map movement is spurious; reducing alpha4 must not suppress useful correction or merely create apparent gate precision.",
+    "accepted_source_cohort_covers_this_interval": false
+  },
+  "refined_motion_inputs": [
+    {
+      "path": "/tmp/cse180-motion-residuals-20261202/refined.json",
+      "bytes": 164347,
+      "sha256": "c0db28772964df0c519e4233f32211903fc846caeb82be55be850d7f06752ebb"
+    },
+    {
+      "path": "/tmp/cse180-motion-residuals-refine-20261202.rb",
+      "bytes": 3956,
+      "sha256": "4cdbc49462b9a5730894e07ae685a3fcd109085c455ba85a79a2480b728bfee2"
+    }
+  ]
+}
