@@ -1,0 +1,105 @@
+{
+  "kind": "fresh_AMCL_local8_candidate_build",
+  "source_identity": "76fb8a60eaafa19c03fd2fb7bff5104fc38df25e32f666713f16833b68ef6c92",
+  "build_exit": 0,
+  "check_exits": [
+    0,
+    0,
+    0
+  ],
+  "search_summary": "Summary: 142 tests, 0 errors, 0 failures, 0 skipped",
+  "detector_summary": "Summary: 3 tests, 0 errors, 0 failures, 1 skipped",
+  "live_status": "new fresh-world trial in progress; no accuracy or mission PASS claimed",
+  "artifacts": [
+    {
+      "path": "/tmp/cse180-validation/20261202-amcl-local-range-01/build-and-tests.sh",
+      "sha256": "b719535e4c8c2c08316889bca926b5e798555bca28167da621485e910f44c823",
+      "bytes": 1264
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-amcl-local-range-01/source-identity.txt",
+      "sha256": "b63ca754bf810854b4b65943488d6375cf4c8fa3cb90bfd0433dd3119314994d",
+      "bytes": 65
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-amcl-local-range-01/build.log",
+      "sha256": "9a7d19fceafa7c8fd9fafcc0f3d583eecddcb65f0421dab032857c2375757b02",
+      "bytes": 161
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-amcl-local-range-01/build.exit",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "bytes": 2
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-amcl-local-range-01/package-tests.log",
+      "sha256": "1fd7ea6ad32944d573b77b0065cbdd1386f72fd401e0663f599415e3a805489d",
+      "bytes": 31730
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-amcl-local-range-01/package-tests.exit",
+      "sha256": "a17138988e1387532b5cb0bd7a23f18a11d537123873e67154dada3c6359e53e",
+      "bytes": 6
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-amcl-local-range-01/search-tests.log",
+      "sha256": "79a7fade85653138d093a04fff3a36432f34b7b08d20e864c9b480a240af5d92",
+      "bytes": 52
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-amcl-local-range-01/detector-tests.log",
+      "sha256": "4ccd88de7b5eefbc8d7250d6f3e74c0956d34f9678406007c8025ea01835cbc3",
+      "bytes": 50
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-amcl-local-range-01/build-driver.exit",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "bytes": 2
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-amcl-local-range-01/detector-pytest.xml",
+      "sha256": "5b7e1c7c44b9970d3072c785a60322b5461f2d06870d63634f8d0e7c7d969f4a",
+      "bytes": 733
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-amcl-local-range-01/search-test-results/search/cppcheck.xunit.xml",
+      "sha256": "d6e7f6418b4967a65ae7aa364334ff516c2365ab81bdf6e3956a038acc5f6f87",
+      "bytes": 2894
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-amcl-local-range-01/search-test-results/search/lint_cmake.xunit.xml",
+      "sha256": "c31fbebf19150a5ef85dec34da16455aa367616dabed8c1d9730a1864de85eed",
+      "bytes": 280
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-amcl-local-range-01/search-test-results/search/test_coverage_plan.gtest.xml",
+      "sha256": "cd48b3f67203ceed4698d29e2096fc50462bd34e338a4aa1782309551f1d3363",
+      "bytes": 3824
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-amcl-local-range-01/search-test-results/search/test_localization_quality.gtest.xml",
+      "sha256": "fbaaa81c6d134ec55d78c512c3de46f16b9675cfd51978e97240362d91f818cf",
+      "bytes": 3459
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-amcl-local-range-01/search-test-results/search/test_mission.gtest.xml",
+      "sha256": "3329c5627f9b1e84fb38f1073ee075a926195d444d941d3320e69d56809739c7",
+      "bytes": 15095
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-amcl-local-range-01/search-test-results/search/test_perception.gtest.xml",
+      "sha256": "0a756d915fb4a30d908da85cb9f495ba9badffb417531678f6fffdb8c0487305",
+      "bytes": 5867
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-amcl-local-range-01/search-test-results/search/uncrustify.xunit.xml",
+      "sha256": "e5ff774b39af4b0abb30888d1d0ed4877fcdee75f0dbd3bb203a9bbdf61fc3d5",
+      "bytes": 2930
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-amcl-local-range-01/search-test-results/search/xmllint.xunit.xml",
+      "sha256": "435f829d0c5c2137f16c33d38db34ac4fe1a7a55633d52aa4007b751a4625d3d",
+      "bytes": 268
+    }
+  ]
+}
