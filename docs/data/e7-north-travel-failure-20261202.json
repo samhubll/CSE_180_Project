@@ -1,0 +1,789 @@
+{
+  "schema_version": 1,
+  "scope": "Failed private E7 northern travel, setup failures and independently checked stop; no stationary detector/depth/coverage result",
+  "source_identity": "1e4e43911285c8dd2aae7c57b944423ffd6a56f777124f820037a4d39b7ad053",
+  "production_parent_source_identity": "7132444e9f3256c3976f0610ae8d735dba16d157ffecf75ad1bda66f0b705f9d",
+  "recorded_production_commit_before_fix": "6398967",
+  "current_source_may_change_after_this_frozen_failure": true,
+  "scenario": {
+    "source_model": "casual_female",
+    "fixture_native_id": 219,
+    "fixture_requested_root_xyz_m": [
+      -7.045,
+      21.095,
+      0
+    ],
+    "fixture_requested_root_yaw_deg": 177.5,
+    "existing_global_stop": 38,
+    "smoke_start_index": 37,
+    "target": {
+      "position_tolerance_m": 0.05,
+      "x": -3.35,
+      "y": 24.55,
+      "yaw": 0.0
+    },
+    "requested_minimum_images_per_heading": 20,
+    "requested_view_wall_cap_sec": 60,
+    "known_positions_used_only_for_validation": true
+  },
+  "setup_attempts": [
+    {
+      "run": "20261202-e7-north-stop38-01",
+      "result": "PREMOTION_SETUP_FAILURE",
+      "owner_exit": 1,
+      "live_survivors": 0,
+      "cause": "Recorder waited for mission_status and markers before launching their only Search publisher; no Search or robot motion started."
+    },
+    {
+      "run": "20261202-e7-north-stop38-02",
+      "result": "PREMOTION_SETUP_FAILURE",
+      "owner_exit": 127,
+      "live_survivors": 0,
+      "cause": "Captured PATH referenced a removed VSCode ripgrep path; rg was unavailable during profile preflight, before trap/recording/motion. Original failed evidence preserved; existing installed utility was copied to /usr/local/bin before attempt03."
+    }
+  ],
+  "actual_north03": {
+    "status": "failed",
+    "reason": "action_navigate_aborted",
+    "mode": "smoke",
+    "validation_only": true,
+    "views_completed": 0,
+    "views_required": 8,
+    "wall_duration_sec": 385.251815776,
+    "sim_duration_sec": 330.546,
+    "home_return_verified": false,
+    "return_record": {
+      "action_result": "unverified",
+      "xy_error": -1.0,
+      "yaw_error": -1.0
+    },
+    "action_results": [
+      {
+        "action": "navigate",
+        "heading": 0,
+        "outcome": "timeout",
+        "target": {
+          "position_tolerance_m": 0.05,
+          "x": -3.35,
+          "y": 24.55,
+          "yaw": 0.0
+        },
+        "wall_sec": 240.072133208,
+        "waypoint": 1
+      },
+      {
+        "action": "navigate",
+        "heading": 0,
+        "outcome": "aborted",
+        "target": {
+          "position_tolerance_m": 0.05,
+          "x": -3.35,
+          "y": 24.55,
+          "yaw": 0.0
+        },
+        "wall_sec": 139.811231085,
+        "waypoint": 1
+      }
+    ],
+    "cleanup_reported": {
+      "cancellation_responses_received": true,
+      "nav2_parameters_restored": true,
+      "worker_reaped": true
+    },
+    "original_capture_aggregate": {
+      "scope": "Private diagnostic execution/capture checks only; real ROI/image joins/native scoring pending",
+      "checks": {
+        "production_parent_source_unchanged": true,
+        "diagnostic_one_stop_completed": false,
+        "actual_post_terminal_stopped_odometry": false,
+        "actual_seven_parameter_restoration": true,
+        "recorder_exit": true,
+        "native_exit": true,
+        "camera_exit": true,
+        "stopped-odom_exit": true,
+        "native_recording": true,
+        "camera_recording": true,
+        "fourteen_topic_compressed_metadata": true,
+        "owned_children_dead": true
+      },
+      "errors": [
+        {
+          "check": "diagnostic_one_stop_completed",
+          "error": "condition false"
+        },
+        {
+          "check": "actual_post_terminal_stopped_odometry",
+          "error": "condition false"
+        }
+      ],
+      "diagnostic_capture_checks_pass": false,
+      "E7_pass_claimed": false,
+      "production_acceptance_claimed": false,
+      "root_world_and_detector_not_owned_or_stopped_by_driver": true
+    }
+  },
+  "source_pose_diagnosis": {
+    "source_samples": 9182,
+    "unverified_samples": [],
+    "actual_inner_xy_tolerance_m": 0.020000000000000004,
+    "actual_outer_xy_tolerance_m": 0.05,
+    "strict_plugin_stopped_limits_mps_rps": [
+      0.01,
+      0.02
+    ],
+    "mission_stopped_limits_mps_rps": [
+      0.02,
+      0.03
+    ],
+    "maximum_window_sample_gap_ns": 150000000,
+    "attempts": [
+      {
+        "attempt": 1,
+        "start_sim_ns": 2637234000000,
+        "terminal_sim_ns": 2841186000000,
+        "terminal_event": "action_timeout",
+        "source_samples": 5665,
+        "minimum_map_target_xy_error_m": 0.14162242356649646,
+        "maximum_map_native_xy_error_m": 0.27165139668658483,
+        "longest_sampled_window_sim_sec": {
+          "inside_outer_and_mission_stopped": 0,
+          "inside_outer_and_strict_plugin_stopped": 0,
+          "inside_inner_and_strict_plugin_stopped": 0,
+          "outer_only_and_strict_plugin_stopped": 0
+        },
+        "largest_outer_only_strict_stopped_windows": [],
+        "nearest_source_sample": {
+          "source_ns": 2818404000000,
+          "receipt_ns": 2818404000000,
+          "linear_speed_mps": 0.25356566309776934,
+          "angular_speed_rps": 0.11134743493859009,
+          "map_xyz_m": [
+            -3.389374893290203,
+            24.413961297289216,
+            0.0
+          ],
+          "map_yaw_rad": 2.8823531274039547,
+          "map_target_xy_error_m": 0.14162242356649646,
+          "map_target_yaw_error_rad": 2.8823531274039547,
+          "native_xyz_m": [
+            -3.401614330447173,
+            24.233565985421034,
+            -0.00444964852206173
+          ],
+          "native_yaw_rad": 2.888861536346013,
+          "native_brackets_ns": [
+            2818398000000,
+            2818413000000
+          ],
+          "map_native_xy_error_m": 0.18081004498074216,
+          "map_odom_source_brackets": [
+            {
+              "parent": "map",
+              "child": "odom",
+              "source_brackets_ns": [
+                2818402000000,
+                2818501000000
+              ],
+              "receipt_ns": [
+                2817486000000,
+                2817594000000
+              ],
+              "maximum_bracket_ns": null
+            }
+          ]
+        },
+        "last_source_sample": {
+          "source_ns": 2841156000000,
+          "receipt_ns": 2841159000000,
+          "linear_speed_mps": 0.042396320649136975,
+          "angular_speed_rps": 0.036584962055604124,
+          "map_xyz_m": [
+            -4.059267091765044,
+            24.626747834771503,
+            0.0
+          ],
+          "map_yaw_rad": -2.9038501268038135,
+          "map_target_xy_error_m": 0.7134073433901257,
+          "map_target_yaw_error_rad": 2.9038501268038135,
+          "native_xyz_m": [
+            -4.1638185361557465,
+            24.455186640233464,
+            -0.004449651025974658
+          ],
+          "native_yaw_rad": -2.903750368629055,
+          "native_brackets_ns": [
+            2841147000000,
+            2841159000000
+          ],
+          "map_native_xy_error_m": 0.2009085563023667,
+          "map_odom_source_brackets": [
+            {
+              "parent": "map",
+              "child": "odom",
+              "source_brackets_ns": [
+                2841100000000,
+                2841202000000
+              ],
+              "receipt_ns": [
+                2840187000000,
+                2840295000000
+              ],
+              "maximum_bracket_ns": null
+            }
+          ]
+        }
+      },
+      {
+        "attempt": 2,
+        "start_sim_ns": 2842185000000,
+        "terminal_sim_ns": 2965812000000,
+        "terminal_event": "action_result",
+        "source_samples": 3434,
+        "minimum_map_target_xy_error_m": 0.011933408840671128,
+        "maximum_map_native_xy_error_m": 0.33021085842626774,
+        "longest_sampled_window_sim_sec": {
+          "inside_outer_and_mission_stopped": 7.668,
+          "inside_outer_and_strict_plugin_stopped": 4.0680000000000005,
+          "inside_inner_and_strict_plugin_stopped": 0.14400000000000002,
+          "outer_only_and_strict_plugin_stopped": 4.0680000000000005
+        },
+        "largest_outer_only_strict_stopped_windows": [
+          {
+            "first_source_ns": 2924100000000,
+            "last_source_ns": 2928168000000,
+            "sampled_span_sim_sec": 4.0680000000000005,
+            "samples": 114,
+            "max_source_gap_ns": 36000000,
+            "minimum_target_xy_error_m": 0.03266310467502589,
+            "maximum_target_xy_error_m": 0.03768837900102559,
+            "maximum_linear_speed_mps": 0.007672240949574416,
+            "maximum_angular_speed_rps": 0.01843634367464181
+          },
+          {
+            "first_source_ns": 2913300000000,
+            "last_source_ns": 2917260000000,
+            "sampled_span_sim_sec": 3.9600000000000004,
+            "samples": 111,
+            "max_source_gap_ns": 36000000,
+            "minimum_target_xy_error_m": 0.03813575050108225,
+            "maximum_target_xy_error_m": 0.0420069048377728,
+            "maximum_linear_speed_mps": 0.00684089631590723,
+            "maximum_angular_speed_rps": 0.019788633662792838
+          },
+          {
+            "first_source_ns": 2919528000000,
+            "last_source_ns": 2919924000000,
+            "sampled_span_sim_sec": 0.396,
+            "samples": 12,
+            "max_source_gap_ns": 36000000,
+            "minimum_target_xy_error_m": 0.037437911557609276,
+            "maximum_target_xy_error_m": 0.040690574233388774,
+            "maximum_linear_speed_mps": 0.008363563933973714,
+            "maximum_angular_speed_rps": 0.0198863186242345
+          },
+          {
+            "first_source_ns": 2929140000000,
+            "last_source_ns": 2929428000000,
+            "sampled_span_sim_sec": 0.28800000000000003,
+            "samples": 9,
+            "max_source_gap_ns": 36000000,
+            "minimum_target_xy_error_m": 0.038199969589405997,
+            "maximum_target_xy_error_m": 0.03970159739871394,
+            "maximum_linear_speed_mps": 0.0036303096635492693,
+            "maximum_angular_speed_rps": 0.019632494365524538
+          },
+          {
+            "first_source_ns": 2934360000000,
+            "last_source_ns": 2934432000000,
+            "sampled_span_sim_sec": 0.07200000000000001,
+            "samples": 3,
+            "max_source_gap_ns": 36000000,
+            "minimum_target_xy_error_m": 0.040806209706854814,
+            "maximum_target_xy_error_m": 0.040806209706980984,
+            "maximum_linear_speed_mps": 0.00042209425833069264,
+            "maximum_angular_speed_rps": 0.017956801993215258
+          }
+        ],
+        "nearest_source_sample": {
+          "source_ns": 2879892000000,
+          "receipt_ns": 2879892000000,
+          "linear_speed_mps": 0.013183479189630514,
+          "angular_speed_rps": 0.09004284392898484,
+          "map_xyz_m": [
+            -3.343035894859449,
+            24.540309412497173,
+            0.0
+          ],
+          "map_yaw_rad": 1.7908644462575338,
+          "map_target_xy_error_m": 0.011933408840671128,
+          "map_target_yaw_error_rad": 1.7908644462575338,
+          "native_xyz_m": [
+            -3.5382353093240386,
+            24.300461466071525,
+            -0.004449648672011284
+          ],
+          "native_yaw_rad": 1.8041136613584892,
+          "native_brackets_ns": [
+            2879877000000,
+            2879895000000
+          ],
+          "map_native_xy_error_m": 0.30924076188613814,
+          "map_odom_source_brackets": [
+            {
+              "parent": "map",
+              "child": "odom",
+              "source_brackets_ns": [
+                2879800000000,
+                2879902000000
+              ],
+              "receipt_ns": [
+                2878875000000,
+                2879001000000
+              ],
+              "maximum_bracket_ns": null
+            }
+          ]
+        },
+        "last_source_sample": {
+          "source_ns": 2965788000000,
+          "receipt_ns": 2965788000000,
+          "linear_speed_mps": 0.0,
+          "angular_speed_rps": 0.0,
+          "map_xyz_m": [
+            -3.3478856098398175,
+            24.535320728193426,
+            0.0
+          ],
+          "map_yaw_rad": 0.5839383896380336,
+          "map_target_xy_error_m": 0.014830767563439708,
+          "map_target_yaw_error_rad": 0.5839383896380335,
+          "native_xyz_m": [
+            -3.470675954344549,
+            24.396353556496365,
+            -0.004449648561679818
+          ],
+          "native_yaw_rad": 0.592170643738325,
+          "native_brackets_ns": [
+            2965776000000,
+            2965794000000
+          ],
+          "map_native_xy_error_m": 0.18544363972126712,
+          "map_odom_source_brackets": [
+            {
+              "parent": "map",
+              "child": "odom",
+              "source_brackets_ns": [
+                2965702000000,
+                2965801000000
+              ],
+              "receipt_ns": [
+                2964780000000,
+                2964879000000
+              ],
+              "maximum_bracket_ns": null
+            }
+          ]
+        }
+      }
+    ],
+    "policy_inference": "Attempt2 has multi-second stopped source-pose windows inside required outer.05m but outside internal.02m, supporting review of the internal arrival policy. This is sampled source reconstruction, not direct proof of a Nav2 private timer/buffer."
+  },
+  "actual_server_failure": {
+    "event": "compute_path_to_pose goal-request acknowledgment timed out; follow_path canceled; Navigate aborted",
+    "log_unix_sec": 1796241176.765515,
+    "actual_default_server_timeout_msec": 20,
+    "causal_limit": "This observed ACK timeout is distinct from the demonstrated outer-only stopping windows. No measured API request/response latency or proof that the inner goal policy caused the ACK timeout."
+  },
+  "actual_source_capture": {
+    "all_captured": {
+      "distinct_images": 671,
+      "first_source_ns": 2632902000000,
+      "last_source_ns": 2967900000000,
+      "source_span_rate_sim_hz": 2.0000119403697934,
+      "array_arrival_age_sim_sec": {
+        "median": 0.315,
+        "p95": 0.402,
+        "maximum": 0.561
+      }
+    },
+    "exact_mission_interval": {
+      "distinct_images": 661,
+      "first_source_ns": 2637402000000,
+      "last_source_ns": 2967402000000,
+      "source_span_rate_sim_hz": 2.0,
+      "array_arrival_age_sim_sec": {
+        "median": 0.315,
+        "p95": 0.402,
+        "maximum": 0.561
+      }
+    },
+    "all_arrays_empty": true,
+    "real_NN_boxes": 0,
+    "production_observations": 0,
+    "all_raw_RGB_joins_verified": true,
+    "all_raw_array_joins_verified": true,
+    "positive_ROI_depth_checks": 0,
+    "twenty_image_stationary_cohort_observed": false,
+    "interpretation": "Zero NN boxes on unqualified travel images is not a measured target recognition miss or range boundary."
+  },
+  "independent_post_terminal_stop": {
+    "scope": "Independent actual post-terminal stopped odometry only; original aggregate false remains unchanged and failed mission remains failed",
+    "variant_source_identity": "1e4e43911285c8dd2aae7c57b944423ffd6a56f777124f820037a4d39b7ad053",
+    "production_parent_source_identity": "7132444e9f3256c3976f0610ae8d735dba16d157ffecf75ad1bda66f0b705f9d",
+    "checks": {
+      "source_context_matches": true,
+      "actual_collection_completed": true,
+      "collector_reports_pass": true,
+      "use_sim_time": true,
+      "read_only_collector": true,
+      "nonempty": true,
+      "all_valid": true,
+      "strictly_after_terminal": true,
+      "at_least_three_sim_seconds": true,
+      "strict_source_order_and_bounded_gaps": true,
+      "all_finite_unit_quaternions": true,
+      "actual_stopped_twists": true,
+      "arrival_clock_unavailable_zero": true,
+      "bad_headers_zero": true,
+      "clock_rewinds_zero": true,
+      "duplicate_source_stamps_zero": true,
+      "malformed_samples_zero": true,
+      "nonfinite_samples_zero": true,
+      "nonunit_quaternions_zero": true,
+      "overflow_samples_zero": true,
+      "reordered_source_stamps_zero": true
+    },
+    "stop_witness_pass": true,
+    "first_source_ns": 2970216000000,
+    "last_source_ns": 2977920000000,
+    "samples": 215,
+    "sampled_span_sim_sec": 7.704000000000001,
+    "maximum_source_gap_ns": 36000000,
+    "maximum_actual_linear_speed_mps": 0.0,
+    "maximum_actual_yaw_rate_rps": 0.0,
+    "hold_end_sim_ns": 2967735000000,
+    "hold_status": "failed",
+    "original_assessor_key": "source_identity (absent)",
+    "actual_collector_context_key": "source_context_identity",
+    "artifact_hashes": [
+      {
+        "path": "/tmp/cse180-validation/20261202-e7-north-stop38-03/hold.json",
+        "bytes": 97915,
+        "sha256": "574c64f29a708b74048234016a592691403e1b60a21a4b2f5eea3522bc06c546"
+      },
+      {
+        "path": "/tmp/cse180-validation/20261202-e7-north-stop38-03/stopped-odom.json",
+        "bytes": 151898,
+        "sha256": "afb93a4380711e8f4159878e4eaacb4c85d6115b90d1871a8af8146b8963d034"
+      },
+      {
+        "path": "/tmp/cse180-validation/20261202-e7-north-stop38-03/stopped-odom.exit",
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      {
+        "path": "/tmp/cse180-validation/20261202-e7-north-stop38-03/aggregate.json",
+        "bytes": 963,
+        "sha256": "4cf868b86fce4a48f99925d33b241460a7a497eeb3f12677fb6d84fae82bc0ef"
+      }
+    ],
+    "E7_pass_claimed": false
+  },
+  "recording": {
+    "driver_exit": 1,
+    "hold_exit": 1,
+    "recorder_exit": 0,
+    "native_exit": 0,
+    "camera_exit": 0,
+    "stopped_odom_exit": 0,
+    "owned_live_survivors": 0,
+    "closed_analysis_exit": 0,
+    "canonical_FILE_zstd_parts": [
+      {
+        "path": "/tmp/cse180-validation/20261202-e7-north-stop38-03/raw-bag/metadata.yaml",
+        "bytes": 12828,
+        "sha256": "3cca83041615d7fb2aa25e594b6003df228354f88057fe97b7e33291cc3b8add"
+      },
+      {
+        "path": "/tmp/cse180-validation/20261202-e7-north-stop38-03/raw-bag/raw-bag_0.db3.zstd",
+        "bytes": 416628468,
+        "sha256": "856f4aeff04eb49fa005453e23a66da7d2152ff1b39e465fa2cb577eeac15cdc"
+      },
+      {
+        "path": "/tmp/cse180-validation/20261202-e7-north-stop38-03/raw-bag/raw-bag_1.db3.zstd",
+        "bytes": 452582675,
+        "sha256": "0b8061905cac6da290337a738fb5fb4efcdc22cc4d59122db72a0e6ffc886c0c"
+      },
+      {
+        "path": "/tmp/cse180-validation/20261202-e7-north-stop38-03/raw-bag/raw-bag_2.db3.zstd",
+        "bytes": 2789812,
+        "sha256": "77e1b403fd8ca7d669114c94d8cf671d3c0049d720041f1740f8ac5036b00291"
+      }
+    ],
+    "compressed_data_bytes": 872000955,
+    "topic_counts": {
+      "/search/mission_status": 5,
+      "/map": 1,
+      "/clock": 179298,
+      "/tf": 30839,
+      "/amcl_pose": 1179,
+      "/odom": 14921,
+      "/rgbd_camera/camera_info": 5369,
+      "/rgbd_camera/depth_image": 5363,
+      "/tf_static": 1,
+      "/people/markers": 78,
+      "/scan": 5365,
+      "/cmd_vel": 7513,
+      "/rgbd_camera/image": 5379,
+      "/people/detections": 1069
+    },
+    "all14_nonzero": true,
+    "raw_recording_outlasted_hold": true,
+    "raw_recording_tail_cannot_be_counted_as_mission_views": true
+  },
+  "acceptance": {
+    "E7_pass_claimed": false,
+    "full_mission_pass_claimed": false,
+    "recognition_reliability_pass_claimed": false,
+    "positive_ROI_or_person_accuracy_pass_claimed": false
+  },
+  "reproduction": {
+    "command": "bash /tmp/cse180-e7-closed-analysis-20261202/run-closed.sh /tmp/cse180-validation/20261202-e7-north-stop38-03 /tmp/NEW_CLOSED_OUTPUT",
+    "guard": "Actual final exits/PID-start tokens, no canonical writer, correct frozen713/1e4 lineage; copied conversion only",
+    "plot_command": "python3 /tmp/cse180-e7-north03-evidence-20261202/plot_navigation.py",
+    "stop_command": "ruby /tmp/cse180-e7-north03-stop-witness-20261202.rb"
+  },
+  "artifacts": [
+    {
+      "path": "/tmp/cse180-validation/20261202-e7-north-stop38-03/hold.json",
+      "bytes": 97915,
+      "sha256": "574c64f29a708b74048234016a592691403e1b60a21a4b2f5eea3522bc06c546"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-e7-north-stop38-03/hold.json.events.jsonl",
+      "bytes": 63819,
+      "sha256": "2cacdebb4df7359b8e081de455e5b0a35de9e4424ab5a5e8b7dafe7e16f1ef79"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-e7-north-stop38-03/hold.log",
+      "bytes": 85947,
+      "sha256": "201512fce3d72dd29a11be58aa375072e1f5e3ea2e725cca4d322bff9626232e"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-e7-north-stop38-03/protocol.json",
+      "bytes": 3780,
+      "sha256": "f4be060598a8e359efd1fdb76629d1516a4a3816f2686b1737b152e1b85956ec"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-e7-north-stop38-03/root-review.json",
+      "bytes": 1357,
+      "sha256": "642c0b97cf6f847091cc26bc7f4ff4bc42e9965f4fc2aab778a1f441de996afd"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-e7-north-stop38-03/aggregate.json",
+      "bytes": 963,
+      "sha256": "4cf868b86fce4a48f99925d33b241460a7a497eeb3f12677fb6d84fae82bc0ef"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-e7-north-stop38-03/controller-before.yaml",
+      "bytes": 3793,
+      "sha256": "0f083e8643242b4df078b49955aee755729434d9b387aa2c105ad2bd95024ba0"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-e7-north-stop38-03/controller-after.yaml",
+      "bytes": 3793,
+      "sha256": "0f083e8643242b4df078b49955aee755729434d9b387aa2c105ad2bd95024ba0"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-e7-north-stop38-03/parameter-restoration-check.json",
+      "bytes": 917,
+      "sha256": "b517918f7eb0bf66685475dae01b34f01dc741ddd2cbdda2fac10d79874794f4"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-e7-north-stop38-03/native-poses.meta.json",
+      "bytes": 2216,
+      "sha256": "f21b3faf6aea54203c83386c400e5f7f7c875a6e4fc049a521c44ca2286588ae"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-e7-north-stop38-03/camera/manifest.json",
+      "bytes": 4052,
+      "sha256": "3d90dfc071eb33a3627fc7672ee0b4ef40fcfc0d21adb08f7915112c907f2c5a"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-e7-north-stop38-03/camera/frames.jsonl",
+      "bytes": 463596,
+      "sha256": "eb6f88f7d7078b1979bf3bef720283c89ef1d3ff07f9a7aba017931dbc60a0ee"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-e7-north-stop38-03/raw-bag/metadata.yaml",
+      "bytes": 12828,
+      "sha256": "3cca83041615d7fb2aa25e594b6003df228354f88057fe97b7e33291cc3b8add"
+    },
+    {
+      "path": "/tmp/cse180-e7-north03-closed-analysis-20261202/analysis-driver.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-e7-north03-closed-analysis-20261202/conversion/convert.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-e7-north03-closed-analysis-20261202/conversion/input-manifest.json",
+      "bytes": 1708,
+      "sha256": "fddc3328071111b0440d7f542a40dafa86e8c8d91a75d200261cca846fa5cbf6"
+    },
+    {
+      "path": "/tmp/cse180-e7-north03-closed-analysis-20261202/decoded/decoded.json",
+      "bytes": 23386142,
+      "sha256": "d65202aae372ca43c76410c9b7cc95a6df3914afb77235d179bf26bfebc98e63"
+    },
+    {
+      "path": "/tmp/cse180-e7-north03-closed-analysis-20261202/report/analysis.json",
+      "bytes": 5027,
+      "sha256": "1a4da2f7303430166877deb394985c44562559fc38134f9a9d59278875ae6156"
+    },
+    {
+      "path": "/tmp/cse180-e7-north03-closed-analysis-20261202/native-geometry.json",
+      "bytes": 3770,
+      "sha256": "107868eb8f4cad75b17400dd5b5398fc83aa09512427a2b9f94b290a65408eb8"
+    },
+    {
+      "path": "/tmp/cse180-e7-north03-closed-analysis-20261202/navigation-diagnosis.json",
+      "bytes": 9852888,
+      "sha256": "63a315f018ff15f6ac012b00e410fad02ef7e1d74caa92d84503ef8518f42199"
+    },
+    {
+      "path": "/tmp/cse180-e7-north03-closed-analysis-20261202/freeze-after.json",
+      "bytes": 78,
+      "sha256": "328288b8047be47ba6b360d4aacf56be3fbb58448efc269fbbab3902cb303d2c"
+    },
+    {
+      "path": "/tmp/cse180-e7-closed-analysis-20261202/manifest.json",
+      "bytes": 4928,
+      "sha256": "37100ad22f97ec492c41a4f02013354db8e3982662e853e130cd5f8bb8c894f4"
+    },
+    {
+      "path": "/tmp/cse180-e7-north03-stop-witness-20261202.rb",
+      "bytes": 2804,
+      "sha256": "c66aaef40c8be34e615ad00e8e3fd6b1750d4c436eae72a46b9ad0a63d0c9e2d"
+    },
+    {
+      "path": "/tmp/cse180-e7-north03-stop-witness-20261202.json",
+      "bytes": 2441,
+      "sha256": "c86c795b9a66987dfba686e0704865b543bbc6c37d559f2625ac4a48f1b9f150"
+    },
+    {
+      "path": "/tmp/cse180-e7-north03-evidence-20261202/plot_navigation.py",
+      "bytes": 2423,
+      "sha256": "b9008ba5c33f525baf6e7a4bf94c5e122021704b6c81942e0d48a7c4fc4717f2"
+    },
+    {
+      "path": "/tmp/cse180-e7-north03-evidence-20261202/navigation-diagnosis.png",
+      "bytes": 187439,
+      "sha256": "8349caf9d4c233eb78e59e69be77c45cc1f9fc0db2f2e2c1f6c6e2dd5db1f04f"
+    },
+    {
+      "path": "/tmp/cse180-e7-nav-diagnostics-20261202/bt-navigator-actual.yaml",
+      "bytes": 1779,
+      "sha256": "8b6fe2bb9178e183283546170858ad471a7a9f495ba219086927147d02223a94"
+    },
+    {
+      "path": "/tmp/cse180-e7-nav-diagnostics-20261202/warehouse-log-fixed-prefix.txt",
+      "bytes": 265868,
+      "sha256": "944f28147d10ba35dfd770a66c17e8d2c1a166afc4483b0be4e7e64bade1d3e2"
+    },
+    {
+      "path": "/tmp/cse180-before-north-retry-fix-20261202/manifest.json",
+      "bytes": 2009,
+      "sha256": "346a00c772b3b6ef3af9588362b03fabfc49297589d37e818ea4b502efb27f91"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-e7-north-stop38-03/driver.exit",
+      "bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-e7-north-stop38-03/hold.exit",
+      "bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-e7-north-stop38-03/recorder.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-e7-north-stop38-03/native.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-e7-north-stop38-03/camera.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-e7-north-stop38-03/stopped-odom.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-e7-north-stop38-03/driver-owner/live-survivor-count",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-e7-north-stop38-01/driver-owner/final.exit",
+      "bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-e7-north-stop38-01/driver-owner/live-survivor-count",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-e7-north-stop38-01/driver-owner/launch.log",
+      "bytes": 34,
+      "sha256": "512e81db86ae6c92a609dbe0e454db43d92ee6078d8d3d9434f997077d6883da"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-e7-north-stop38-02/driver-owner/final.exit",
+      "bytes": 4,
+      "sha256": "743c7850cccfba5e53a9002663ec1ddd1079315a98bdbfdde10e6044f56abefe"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-e7-north-stop38-02/driver-owner/live-survivor-count",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-e7-north-stop38-02/driver-owner/launch.log",
+      "bytes": 89,
+      "sha256": "864a0a9ba0e6dd715519131bc5d344efbdd4d67f11573ed9c61026914a04cac2"
+    },
+    {
+      "path": "/tmp/cse180-validation/toolchain-repair-20261202/README.txt",
+      "bytes": 474,
+      "sha256": "439c537b8b0813802050d7dd2b927c9388a4160a5c4a58c8f2a7bcf7201b6022"
+    },
+    {
+      "path": "/tmp/cse180-validation/toolchain-repair-20261202/rg-version.txt",
+      "bytes": 160,
+      "sha256": "6be9d6a7c90a5db370a21178599013e052473462bb21656673a0c200f5bd014e"
+    },
+    {
+      "path": "/tmp/cse180-validation/toolchain-repair-20261202/rg.sha256",
+      "bytes": 84,
+      "sha256": "fe90d92d194b6e495365b81a96779ccb030ee2b86d4493990fe00072a9ca8926"
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/assets/e7-north-navigation-failure-20261202.png",
+      "bytes": 187439,
+      "sha256": "8349caf9d4c233eb78e59e69be77c45cc1f9fc0db2f2e2c1f6c6e2dd5db1f04f"
+    }
+  ],
+  "numeric_plot_visually_inspected": true
+}
