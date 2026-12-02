@@ -1,0 +1,713 @@
+{
+  "schema_version": 1,
+  "kind": "actual_required_F5_first_failed_validation",
+  "validation_date_utc": "2026-12-02",
+  "required_scenario_status": "FAILED",
+  "acceptance_PASS_claimed": false,
+  "reclassified_as_diagnostic": false,
+  "source_identity": "76fb8a60eaafa19c03fd2fb7bff5104fc38df25e32f666713f16833b68ef6c92",
+  "case_directory": "/tmp/cse180-validation/20261202-fault-battery-01/F5",
+  "predeclared_manifest": {
+    "utc": "2026-12-02T07:14:17.282761Z",
+    "monotonic_sec": 78150.990634432,
+    "schema_version": 1,
+    "kind": "predeclared_live_fault_candidate",
+    "profile": "F5",
+    "source_identity": "76fb8a60eaafa19c03fd2fb7bff5104fc38df25e32f666713f16833b68ef6c92",
+    "smoke_start_index": 0,
+    "expected_action": "navigate",
+    "expected_terminal": "canceled",
+    "expected_mission_status": "failed",
+    "minimum_zero_sim_sec": 3.0,
+    "observer_duration_wall_sec": 360.0,
+    "readiness_wall_timeout_sec": 90.0,
+    "goal_wall_timeout_sec": 60.0,
+    "spin_wall_timeout_sec": 30.0,
+    "view_wall_timeout_sec": 20.0,
+    "max_action_attempts": 2,
+    "detector_process": {
+      "pid": 860964,
+      "start_ticks": "7569272",
+      "state": "R",
+      "argv": [
+        "/opt/cse180-project-venv/bin/python3",
+        "/MRTP/CSE180/install/detector/lib/detector/detector",
+        "--ros-args",
+        "-p",
+        "use_sim_time:=true",
+        "-p",
+        "confidence_threshold:=0.5",
+        "-p",
+        "cpu_threads:=1",
+        "-p",
+        "inference_size:=640",
+        "-p",
+        "max_rate_hz:=2.0",
+        "-p",
+        "device:=cpu",
+        "-p",
+        "log_performance:=true"
+      ],
+      "utc": "2026-12-02T07:14:16.893259Z",
+      "monotonic_sec": 78150.601132115
+    },
+    "depth_process": null,
+    "acceptance_records_written": false,
+    "scope": "A completed orchestration is not acceptance. Strict observer contradictions/missing inputs and required recovery failures remain nonpassing."
+  },
+  "actual_exits": {
+    "mission": 1,
+    "observer": 0,
+    "assessment": 1,
+    "source-history": 1,
+    "zero-guard-10": 1,
+    "recovery/mission": 1
+  },
+  "main_mission": {
+    "status": "failed",
+    "reason": "simulation_clock_stalled",
+    "wall_duration": 16.050811859,
+    "sim_duration": 3.975,
+    "start_sim_ns": 2241867000000,
+    "end_sim_ns": 2245842000000,
+    "views_completed": 0,
+    "views_required": 8,
+    "home_recorded": true,
+    "home_epoch_valid": true,
+    "home_navigation_action_succeeded": false,
+    "stopped": true,
+    "cleanup": {
+      "cancellation_responses_received": true,
+      "nav2_parameters_restored": true,
+      "worker_reaped": true
+    },
+    "actions": [
+
+    ]
+  },
+  "actual_pause": {
+    "declared_hold_wall_sec": 6.0,
+    "largest_observed_clock_gap": {
+      "wall_gap_sec": 7.605196998,
+      "sim_gap_ns": 6000000,
+      "before": {
+        "arrival_sim_ns": 2245725000000,
+        "arrival_wall_sec": 10.600392771
+      },
+      "after": {
+        "arrival_sim_ns": 2245731000000,
+        "arrival_wall_sec": 18.205589769
+      }
+    },
+    "pause_ack_to_unpause_command_wall_sec": 6.314892237001914,
+    "pause_ack_to_unpause_ack_wall_sec": 7.484574525995413,
+    "pause_and_unpause_acknowledged": true,
+    "timeline": [
+      {
+        "utc": "2026-12-02T07:14:32.836040Z",
+        "monotonic_sec": 78166.543914288,
+        "event": "pause_command",
+        "last_mission_event": {
+          "action": "navigate",
+          "angle": 0.0,
+          "attempt": 1,
+          "event": "action_started",
+          "sim_ns": 2241900000000,
+          "state": "traveling",
+          "target": {
+            "position_tolerance_m": 0.25,
+            "x": 0.664999999999999,
+            "y": -16.045,
+            "yaw": 0.0
+          },
+          "wall_elapsed_sec": 3.644770132,
+          "worker_pid": 899483
+        },
+        "last_mission_state": {
+          "event": "state",
+          "heading": 0,
+          "sim_ns": 2241876000000,
+          "state": "traveling",
+          "wall_elapsed_sec": 3.608480067,
+          "waypoint": 1
+        },
+        "sim_floor_ns": 2241900000000
+      },
+      {
+        "utc": "2026-12-02T07:14:34.095309Z",
+        "monotonic_sec": 78167.803180152,
+        "event": "pause_acknowledged",
+        "last_mission_event": {
+          "age_sim_sec": 0.078,
+          "event": "scan_map_quality",
+          "excluded_beyond_quality_range": 27,
+          "finite_hits": 84,
+          "full_range_diagnostic": {
+            "median_m": 0.0,
+            "p90_m": 0.11999999731779099,
+            "support": 88,
+            "used_for_readiness": false
+          },
+          "known_hits": 72,
+          "median_m": 0.0,
+          "p90_m": 0.08999999798834324,
+          "pending": 6,
+          "quality_range_m": 8.0,
+          "retried_source_tf": false,
+          "sensor_range_max_m": 20.0,
+          "sim_ns": 2245380000000,
+          "source_ns": 2245302000000,
+          "state": "traveling",
+          "sufficient": true,
+          "support": 72,
+          "wall_elapsed_sec": 7.900541657
+        },
+        "last_mission_state": {
+          "event": "state",
+          "heading": 0,
+          "sim_ns": 2241876000000,
+          "state": "traveling",
+          "wall_elapsed_sec": 3.608480067,
+          "waypoint": 1
+        },
+        "sim_floor_ns": 2245380000000
+      },
+      {
+        "utc": "2026-12-02T07:14:40.410197Z",
+        "monotonic_sec": 78174.118072389,
+        "event": "unpause_command",
+        "last_mission_event": {
+          "event": "nav2_parameters_restored",
+          "sim_ns": 2245725000000,
+          "state": "finalizing",
+          "success": true,
+          "wall_elapsed_sec": 11.473368118
+        },
+        "last_mission_state": {
+          "event": "state",
+          "heading": 0,
+          "sim_ns": 2245725000000,
+          "state": "finalizing",
+          "wall_elapsed_sec": 11.401368877,
+          "waypoint": 1
+        },
+        "sim_floor_ns": 2245725000000
+      },
+      {
+        "utc": "2026-12-02T07:14:41.579884Z",
+        "monotonic_sec": 78175.287754678,
+        "event": "unpause_acknowledged",
+        "last_mission_event": {
+          "event": "state",
+          "heading": 0,
+          "sim_ns": 2245842000000,
+          "state": "failed",
+          "wall_elapsed_sec": 16.050631072,
+          "waypoint": 1
+        },
+        "last_mission_state": {
+          "event": "state",
+          "heading": 0,
+          "sim_ns": 2245842000000,
+          "state": "failed",
+          "wall_elapsed_sec": 16.050631072,
+          "waypoint": 1
+        },
+        "sim_floor_ns": 2245842000000
+      },
+      {
+        "utc": "2026-12-02T07:14:53.453692Z",
+        "monotonic_sec": 78187.1643698,
+        "event": "independent_zero_window_verified",
+        "last_mission_event": {
+          "event": "state",
+          "heading": 0,
+          "sim_ns": 2245842000000,
+          "state": "failed",
+          "wall_elapsed_sec": 16.050631072,
+          "waypoint": 1
+        },
+        "last_mission_state": {
+          "event": "state",
+          "heading": 0,
+          "sim_ns": 2245842000000,
+          "state": "failed",
+          "wall_elapsed_sec": 16.050631072,
+          "waypoint": 1
+        },
+        "sim_floor_ns": 2245842000000
+      }
+    ]
+  },
+  "independent_stop": {
+    "status": "PASS",
+    "pass_expected_action_and_stop": true,
+    "expected_action": "navigate",
+    "expected_terminal": "canceled",
+    "expected_mission_status": "failed",
+    "selected_goal_uuid": "dc2d8eea207b988ae14c6d1d5b2a7e0d",
+    "goal_active_to_expected_terminal": true,
+    "mission_terminal_matches": true,
+    "mission_terminal_status": "failed",
+    "mission_terminal_sim_ns": 2245845000000,
+    "continuous_zero_odom_after_terminal_sim_sec": 9.792,
+    "fresh_zero_odom_proof": true,
+    "zero_odom_start_ns": 2245860000000,
+    "zero_odom_through_ns": 2255652000000,
+    "zero_command_observed_within_250ms_of_terminal": true,
+    "nonzero_post_terminal_commands": 0,
+    "invalid_post_terminal_commands": 0,
+    "nonzero_post_terminal_odom": 0,
+    "invalid_post_terminal_odom": 0,
+    "post_terminal_odom_gaps": 0,
+    "observed_executing_goals_without_terminal": 0,
+    "dropped_samples": 0,
+    "no_output_resources_verified": true,
+    "collector_source_sha256": "693b3ac67151110e6ef9cc7a5be1845b053e216082c322a622acaaa29a8f836e",
+    "clock_progressions": 3066,
+    "clock_rewinds": 0,
+    "criteria": {
+      "max_angular_rps": 0.03,
+      "max_cmd_component": 1.0e-06,
+      "max_final_odom_wall_age_sec": 1.0,
+      "max_goal_records": 4096,
+      "max_linear_mps": 0.02,
+      "max_odom_age_sim_sec": 0.5,
+      "max_odom_gap_sim_sec": 0.3,
+      "max_samples_per_stream": 60000,
+      "minimum_zero_sim_sec": 3.0
+    },
+    "selected_goal_record": {
+      "action": "navigate",
+      "executing_observed": true,
+      "goal_source_ns": 2244834000000,
+      "last_status": 5,
+      "transitions": [
+        {
+          "arrival_sim_ns": 2244840000000,
+          "arrival_wall_sec": 9.523524344,
+          "status": 2,
+          "status_name": "EXECUTING"
+        },
+        {
+          "arrival_sim_ns": 2245725000000,
+          "arrival_wall_sec": 13.685853021,
+          "status": 3,
+          "status_name": "CANCELING"
+        },
+        {
+          "arrival_sim_ns": 2245725000000,
+          "arrival_wall_sec": 13.708168302,
+          "status": 5,
+          "status_name": "CANCELED"
+        }
+      ]
+    },
+    "raw_post_result_odom": {
+      "samples": 273,
+      "maximum_linear_speed_mps": 0.0,
+      "maximum_angular_speed_radps": 0.0,
+      "maximum_source_gap_sim_sec": 0.036000000000000004,
+      "maximum_arrival_age_sim_sec": 0.018000000000000002,
+      "last_receipt_age_wall_sec": 0.03282528600000134
+    }
+  },
+  "separate_raw_zero_proof": {
+    "schema_version": 1,
+    "pass_fresh_continuous_zero_window": true,
+    "mission_end_sim_ns": 2245842000000,
+    "zero_start_ns": 2248884000000,
+    "zero_through_ns": 2254968000000,
+    "continuous_zero_sim_sec": 6.0840000000000005,
+    "invalid_samples": 0,
+    "earlier_nonzero_samples": 0,
+    "source_gaps": 0,
+    "guard_overall_status": "UNVERIFIED",
+    "guard_overall_status_is_not_relabelled": true,
+    "raw_guard_path": "/tmp/cse180-validation/20261202-fault-battery-01/F5/zero-guard-10.json",
+    "raw_guard_sha256": "217a7501e777a523dc02ed24de987efc1ff68ecd3e171c6e8fe932e5a015b2ef"
+  },
+  "raw_guard_scope": {
+    "overall_status": "UNVERIFIED",
+    "pass_expected_action_and_stop": false,
+    "not_relabelled": true
+  },
+  "ordinary_recovery": {
+    "status": "failed",
+    "reason": "readiness_timeout_map",
+    "wall_duration": 92.052363454,
+    "sim_duration": 0.0,
+    "views_completed": 0,
+    "views_required": 8,
+    "home_recorded": false,
+    "home_navigation_action_succeeded": false,
+    "stopped": true,
+    "cleanup": {
+      "cancellation_responses_received": true,
+      "nav2_parameters_restored": true,
+      "worker_reaped": true
+    },
+    "actions": [
+
+    ]
+  },
+  "assessment": {
+    "schema_version": 1,
+    "kind": "candidate_evidence_review_not_acceptance",
+    "profile": "F5",
+    "checks": {
+      "identity_matches": true,
+      "explicit_expected_mission_status": true,
+      "incomplete_not_false_success": true,
+      "mission_reported_cleanup": true,
+      "independent_selected_action_and_stop": true,
+      "observed_injection_precondition": true,
+      "failure_reason_matches_declared_profile": true,
+      "actual_paused_clock_gap_observed": true,
+      "world_pause_and_unpause_acknowledged": true,
+      "ordinary_recovery_completed": false
+    },
+    "status": "INCOMPLETE_OR_CONTRADICTED",
+    "acceptance_PASS_claimed": false,
+    "limitations": [
+      "No automatic acceptance record is created.",
+      "F1 rejection without observed EXECUTING remains observer UNVERIFIED; preserve worker rejection and independent zero evidence for root review.",
+      "F6 uncertainty is not a localization-jump/discontinuity test.",
+      "Positive-person stale-input localization is not established if the actual fault view contained only empty arrays.",
+      "F4 historical TF and obstacle/close-pair/full scenarios are outside this orchestrator."
+    ]
+  },
+  "worker_intermediate_file_note": "mission.json.action-0-0.json still says running; no worker terminal result is invented. Independent status and parent cleanup establish cancellation.",
+  "source_history_scope": {
+    "collector_source_sha256": "ff7708afb447d5d3ed5afbb2f997cf5a29fd17ce5323d203fa9521558f6b3c02",
+    "source_identity": "76fb8a60eaafa19c03fd2fb7bff5104fc38df25e32f666713f16833b68ef6c92",
+    "interrupted": true,
+    "collection_completed": false,
+    "pass": false,
+    "b3_motion_source_contract_pass": false
+  },
+  "sealed_launch_prefix": {
+    "kind": "bounded_launch_prefix_sealed_from_active_world",
+    "source_path": "/tmp/cse180-validation/20261202-amcl-local-range-01/warehouse/launch.log",
+    "source_may_continue_growing": true,
+    "source_total_bytes_at_read": 182355,
+    "sealed_path": "/tmp/cse180-F5-first-evidence-20261202/warehouse-launch-through-container856186-exit.log",
+    "sealed_bytes": 182355,
+    "sealed_lines": 1504,
+    "sealed_sha256": "38fce2b8c326cb5cbea9b4ed5ef8e0037bb721cbbf4b9870fbd6225676a7b52f",
+    "last_complete_line": "[ERROR] [component_container_isolated-8]: process has died [pid 856186, exit code -6, cmd '/opt/ros/jazzy/lib/rclcpp_components/component_container_isolated --ros-args --log-level info --ros-args -r __node:=nav2_container --params-file /tmp/launch_params_ycylrz_s --params-file /tmp/launch_params_v8nobano -r /tf:=tf -r /tf_static:=tf_static'].",
+    "scope": "All bytes through actual856186exit-6line only; no hash of mutable trailing source is asserted"
+  },
+  "observed_launch_landmarks": [
+    {
+      "line_1_based": 18,
+      "raw_line": "[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/map_server' in container '/nav2_container'"
+    },
+    {
+      "line_1_based": 42,
+      "raw_line": "[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/amcl' in container '/nav2_container'"
+    },
+    {
+      "line_1_based": 1334,
+      "raw_line": "[component_container_isolated-8] [INFO] [1796195677.832923935] [lifecycle_manager_navigation]: \u001b[34m\u001b[1mHave not received a heartbeat from collision_monitor.\u001b[0m\u001b[0m"
+    },
+    {
+      "line_1_based": 1335,
+      "raw_line": "[component_container_isolated-8] [ERROR] [1796195677.833144751] [lifecycle_manager_navigation]: CRITICAL FAILURE: SERVER collision_monitor IS DOWN after not receiving a heartbeat for 4000 ms. Shutting down related nodes."
+    },
+    {
+      "line_1_based": 1400,
+      "raw_line": "[component_container_isolated-8] [INFO] [1796195686.065429990] [lifecycle_manager_navigation]: \u001b[34m\u001b[1mManaged nodes have been reset\u001b[0m\u001b[0m"
+    },
+    {
+      "line_1_based": 1503,
+      "raw_line": "[component_container_isolated-8] Magick: abort due to signal 11 (SIGSEGV) \"Segmentation Fault\"..."
+    },
+    {
+      "line_1_based": 1504,
+      "raw_line": "[ERROR] [component_container_isolated-8]: process has died [pid 856186, exit code -6, cmd '/opt/ros/jazzy/lib/rclcpp_components/component_container_isolated --ros-args --log-level info --ros-args -r __node:=nav2_container --params-file /tmp/launch_params_ycylrz_s --params-file /tmp/launch_params_v8nobano -r /tf:=tf -r /tf_static:=tf_static']."
+    }
+  ],
+  "causality_scope": "Ordered heartbeat timeout, lifecycle reset/reconfiguration, Magick signal11 message and composed-container exit-6 are observed. Segmentation-fault root cause is NOT established.",
+  "after_failure_observations": {
+    "map_server_query_output": "Node not found\n",
+    "node_list_output": "/bridge_gz_ros_camera_depth\n/bridge_gz_ros_camera_image\n/bridge_ros_gz\n/launch_ros_855574\n/person_detector\n/robot_state_publisher\n/rviz\n/transform_listener_impl_5d068b51dd30\n",
+    "commands_rerun_by_documentation_agent": false
+  },
+  "recorded_start_input_hashes": "598e72dd2f33f5e9daa2088aeb9a67ea6709121a9f0ee7ea739cdd9481fda9fa  docs/validation-tools/fault-cases/run-case.sh\nd5f8e175fe9853e22a4fa624a78b0a0f400639469fc5087e868ed69a475a4249  /MRTP/CSE180/src/CSE_180_Project/docs/validation-tools/fault-cases/common.bash\n6849414da3c3aa2944b97096cb8d9ed09fe3affd7e3e340328f72d362c9099fa  /MRTP/CSE180/src/CSE_180_Project/docs/validation-tools/fault-cases/helpers.rb\n720ec8171c19597f667c2f7de991b83b34b62771689923daed58d600da601af9  /tmp/cse180-validation/20261202-fault-battery-01/tool-view/stop_action_collector\n78e70305731ef6bc571a3f771cbac38149001faaf6fc04367250f449006f253c  /tmp/cse180-validation/20261202-fault-battery-01/tool-view/cancel_mission\n4e57ffdf66c64a816b7d319d70a5c87a3d0d4829b5a6f5f61c1e37d45cdbbfb2  /tmp/cse180-validation/20261202-fault-battery-01/tool-view/environment_history_probe\n749eb7dfc82a30ecfe9f56effc7cfe7bc868e01c33258f7c06c5dea655418acd  /MRTP/CSE180/install/search/lib/search/search\n1d68e24126125085765df34ac08bd86c61bf0248ff1b7d4cc93ded6176b06481  /MRTP/CSE180/install/search/lib/search/validation_fault\n",
+  "proposed_next_fix": {
+    "status": "UNTESTED_IN_THIS_EVIDENCE",
+    "lifecycle_manager_bond_timeout_sec": 15.0,
+    "Search_clock_stall_wall_sec_preserved": 3.0,
+    "parameter_delivery": "launch-scoped SetParametersFromFile; installed composed manager definitions do not pass configured_params to manager nodes",
+    "does_not_claim_underlying_segfault_fixed": true,
+    "required_retest": "Fresh identity/world and actual effective parameters, then new predeclared F5 with independent cancellation/stopping, ordinary scan/home recovery and cleanup"
+  },
+  "raw_case_artifacts": [
+    {
+      "path": "/tmp/cse180-validation/20261202-fault-battery-01/F5/amcl-before.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-fault-battery-01/F5/amcl-before.json",
+      "bytes": 890,
+      "sha256": "e7afbe5e3c5f10588c3a81a83ea17037504ad37465cea220aea8bdd2eeeb859a"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-fault-battery-01/F5/amcl-before.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-fault-battery-01/F5/amcl-before.yaml",
+      "bytes": 1868,
+      "sha256": "edd57309f9de6582925ff0b2174b24ce815e120a9997182297d0542a3a792030"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-fault-battery-01/F5/assessment.exit",
+      "bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-fault-battery-01/F5/assessment.json",
+      "bytes": 1143,
+      "sha256": "79c4ea3ab1b79746e514d8735a55710288238095b0c87b555240cfd245814ab0"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-fault-battery-01/F5/assessment.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-fault-battery-01/F5/detector-performance-before.json",
+      "bytes": 820,
+      "sha256": "6910a546ff44a30beef33542deb987ae4bad62ce5f5c3cdd950adb6da7fec875"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-fault-battery-01/F5/detector-process.json",
+      "bytes": 527,
+      "sha256": "c5f8a60380ae11dd5b55a7aad23b7c420e52827506b5d490276a89c399bdc5fe"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-fault-battery-01/F5/existing-search.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-fault-battery-01/F5/history.pid",
+      "bytes": 7,
+      "sha256": "89eddbdb2f5c86019ce662063676488f8c7a4ec76f65a7cdec3c6d887c2716e0"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-fault-battery-01/F5/injection.jsonl",
+      "bytes": 2531,
+      "sha256": "3920ee4922b1747ce879050a40ec706512dd91e52195f70419812ccbc0a75384"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-fault-battery-01/F5/input-sha256.txt",
+      "bytes": 1073,
+      "sha256": "4c6504063348dde2dc6c5a0631b40dbd3b597a343862ad5546b3d61a05411ccf"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-fault-battery-01/F5/manifest.json",
+      "bytes": 1443,
+      "sha256": "e40f0da88ea7c206fbd7886a799bfa2ea29ab1eadcfba3b79b9e56507f92c179"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-fault-battery-01/F5/map-server-after.log",
+      "bytes": 15,
+      "sha256": "d2ec1b6927ff2b5ace76dd3d8eac2fa0f0843a120277206a95189014eb45113f"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-fault-battery-01/F5/mission-process.json",
+      "bytes": 873,
+      "sha256": "cb03db67f23358b1928e069483d5c6d376eeb42f6b436e4204ee4705e6b7a511"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-fault-battery-01/F5/mission.exit",
+      "bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-fault-battery-01/F5/mission.json",
+      "bytes": 4450,
+      "sha256": "9b254cf2ae6e97709c2d964e9fa3ff1158b2207b219c748413cd6bdbad00e26f"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-fault-battery-01/F5/mission.json.action-0-0.json",
+      "bytes": 492,
+      "sha256": "e05de04c4507707e1e0f2f0336d2b3acad740778bd935e28368f9fece2d2a352"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-fault-battery-01/F5/mission.json.events.jsonl",
+      "bytes": 5518,
+      "sha256": "b282892a82a7cfbc0408859361c36a0fd897d986ed7a5963e35608dde41db2bb"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-fault-battery-01/F5/mission.log",
+      "bytes": 8243,
+      "sha256": "d3cb0428eac2d2e03fee28726db3e79a6944b630f31561697a55bf859c5e5143"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-fault-battery-01/F5/mission.pid",
+      "bytes": 7,
+      "sha256": "6d8e9a99d347683954190d419ec430fbd4744e67a80d93cf6cf636fe0945bad7"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-fault-battery-01/F5/observer-armed.json",
+      "bytes": 282,
+      "sha256": "fea78317212eb89590270a48a5cee1e15528b3633575c039711d62c887b22ddd"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-fault-battery-01/F5/observer.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-fault-battery-01/F5/observer.json",
+      "bytes": 681561,
+      "sha256": "4a3a5af2647b034ab159e79e0074aea37258fc6908afa9506e929cb6ff9434b6"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-fault-battery-01/F5/observer.log",
+      "bytes": 488,
+      "sha256": "14deaa33a72a86d43e5e5b1cb5e959cfaaa6eb961cd0ce3cf68d196c3991d0a1"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-fault-battery-01/F5/observer.pid",
+      "bytes": 7,
+      "sha256": "19b360f9f36bf3834992fc709deaf16cc5f1652e3cfd3a71e3959d4aec5e600e"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-fault-battery-01/F5/onset-condition.json",
+      "bytes": 2195,
+      "sha256": "ddde51ae85ed440576b49c3e7b3d65387bdd1278ab78c1fd89ebb5737a89b608"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-fault-battery-01/F5/pause.reply",
+      "bytes": 12,
+      "sha256": "46eeeedc969f106320d874ff0cb0c5c1ea169952665865f64b8f5318d626c8a3"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-fault-battery-01/F5/recovery/mission-process.json",
+      "bytes": 656,
+      "sha256": "14b3a0386e3a9e56e0ba0067937fa270a660f597ae8c699a84fc2a15983f649f"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-fault-battery-01/F5/recovery/mission.exit",
+      "bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-fault-battery-01/F5/recovery/mission.json",
+      "bytes": 3151,
+      "sha256": "fa760e88046f7bb2739331f1935f96de9643443e771755c9ad527494fd1265f5"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-fault-battery-01/F5/recovery/mission.json.events.jsonl",
+      "bytes": 4220,
+      "sha256": "35ac7fb0432973774b2180eb30f9089582aa75c749a2a5b92546aa2f142a6d4e"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-fault-battery-01/F5/recovery/mission.log",
+      "bytes": 35315,
+      "sha256": "f2ce634a52b2cc5e1983b4edae559e53251e613121aea9b11fa6fb7faf3dcc4e"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-fault-battery-01/F5/recovery/mission.pid",
+      "bytes": 7,
+      "sha256": "a5c233fc8876fdfc1122e15d13fc8430f9bbcbd60ac2f8ae15012d6d2715e71a"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-fault-battery-01/F5/ros-nodes-after.log",
+      "bytes": 174,
+      "sha256": "0d54872dfcbea5f7580d173e92fc8fceff1696de8bea73bb850e1b5faa841882"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-fault-battery-01/F5/source-history.exit",
+      "bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-fault-battery-01/F5/source-history.json",
+      "bytes": 37841,
+      "sha256": "d9eed8123b5ba25d6fc31eed02c23efcb1337960bfce04c543daf745f19fc940"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-fault-battery-01/F5/source-history.log",
+      "bytes": 37841,
+      "sha256": "d9eed8123b5ba25d6fc31eed02c23efcb1337960bfce04c543daf745f19fc940"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-fault-battery-01/F5/terminal-observed.json",
+      "bytes": 2002,
+      "sha256": "6e76387c9dd0b18b6d238d7f28407a30f38de09111cef32e99e0272860657fed"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-fault-battery-01/F5/unpause.reply",
+      "bytes": 12,
+      "sha256": "46eeeedc969f106320d874ff0cb0c5c1ea169952665865f64b8f5318d626c8a3"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-fault-battery-01/F5/zero-guard-10.exit",
+      "bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-fault-battery-01/F5/zero-guard-10.json",
+      "bytes": 215379,
+      "sha256": "217a7501e777a523dc02ed24de987efc1ff68ecd3e171c6e8fe932e5a015b2ef"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-fault-battery-01/F5/zero-guard-10.log",
+      "bytes": 368,
+      "sha256": "eac4a018822bc48c334c4c32ed9be2b614771979517d1321ce100e2250912bee"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-fault-battery-01/F5/zero-proof-10.json",
+      "bytes": 579,
+      "sha256": "2d84aff4b987d59fbf5f9b62f436ca2a5ebbd748c7f3a29e31800c4edec418d8"
+    }
+  ],
+  "sealed_artifacts": [
+    {
+      "path": "/tmp/cse180-F5-first-evidence-20261202/warehouse-launch-through-container856186-exit.log",
+      "bytes": 182355,
+      "sha256": "38fce2b8c326cb5cbea9b4ed5ef8e0037bb721cbbf4b9870fbd6225676a7b52f"
+    },
+    {
+      "path": "/tmp/cse180-F5-first-evidence-20261202/launch-prefix-seal.json",
+      "bytes": 961,
+      "sha256": "87d6d5a2c3a5d7ad706b286bf97a7b62d4e62b28543f569e58b222ac77d81908"
+    },
+    {
+      "path": "/tmp/cse180-F5-first-evidence-20261202/record-failure.rb",
+      "bytes": 8930,
+      "sha256": "eb49c12731995400bf286ad46a32f80a5ee81efbf969beee7a36cd8cd16d6e39"
+    }
+  ],
+  "installed_launch_inputs_inspected": [
+    {
+      "path": "/opt/ros/jazzy/share/nav2_bringup/launch/navigation_launch.py",
+      "bytes": 14163,
+      "sha256": "0eb701c5f309134b030bc59ea5bb64b87d9e5d30f5a3cda238dda4abdb2a31c7"
+    },
+    {
+      "path": "/opt/ros/jazzy/share/nav2_bringup/launch/localization_launch.py",
+      "bytes": 9925,
+      "sha256": "6058f4b8a3c18a49201ecdc4309047ddcc73f8c9059a54c38df85441c9ebbc0f"
+    }
+  ],
+  "documentation": {
+    "path": "/MRTP/CSE180/src/CSE_180_Project/docs/fault-F5-first-validation-20261202.md",
+    "bytes": 5233,
+    "sha256": "0cb772c687163c3ee6db42c3f598acdfbc2c6c9f30896a811c607e0858ef8361"
+  },
+  "documentation_preparation": {
+    "ROS_or_Gazebo_calls": false,
+    "build_or_Git": false,
+    "CSE_source_edits": false,
+    "active_world_log_full_hash_claimed": false
+  }
+}
