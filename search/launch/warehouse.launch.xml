@@ -58,4 +58,16 @@
     <arg name="pitch" value="$(var pitch)"/>
     <arg name="yaw" value="$(var yaw)"/>
   </include>
+  <!-- AMCL 1.3.12's automatic configured-pose message has zero covariance.
+       This one-shot C++ initializer reads that configured mean and supplies
+       AMCL's normal prior. Its normal exit never shuts down the world. -->
+  <group>
+    <push-ros-namespace namespace="$(var namespace)" if="$(var use_namespace)"/>
+    <node pkg="search" exec="localization_initializer" name="localization_initializer"
+          output="screen" unless="$(var slam)">
+      <param name="use_sim_time" value="$(var use_sim_time)"/>
+      <param name="startup_initialization" value="true"/>
+      <param name="startup_timeout_wall_sec" value="180.0"/>
+    </node>
+  </group>
 </launch>

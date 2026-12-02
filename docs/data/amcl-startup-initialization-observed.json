@@ -1,0 +1,103 @@
+{
+  "scope": "Actual fresh-launch initialization and build only; mission stillunderway",
+  "source_identity": "4454b35befc825d1be1424457f1f6999850f2711ffadc9dd8437daedd31296a3",
+  "source_notes": "configuredmeanfromactualAMCLparameters; no Gazebotruth; defaultNav2covariance",
+  "actual_initializer_lines": [
+    "[localization_initializer-8] [INFO] [1796230024.302688583] [localization_initializer]: STARTUP_PRIOR_PUBLISHED source_ns=9000000 frame=map x=2.12 y=-21.3 yaw=1.57 variance_xy=0.25 variance_yaw=0.0685389195 count=1\n",
+    "[localization_initializer-8] [INFO] [1796230027.397721525] [localization_initializer]: STARTUP_PRIOR_OBSERVED source_ns=102000000 variance_x=0.150422297 variance_y=0.235689348 variance_yaw=0.048387335\n",
+    "[localization_initializer-8] [INFO] [1796230027.397761300] [localization_initializer]: STARTUP_INITIALIZATION_COMPLETE one publication; no accuracy claim\n",
+    "[INFO] [localization_initializer-8]: process has finished cleanly [pid 1351847]\n"
+  ],
+  "publication_count": 1,
+  "observed_response": true,
+  "clean_exit": true,
+  "search_checks": 200,
+  "detector_checks": 3,
+  "detector_existing_skips": 1,
+  "headless_gui_mode": true,
+  "physics_target": "unchangednormal1.0/.003/gravity-9.8; actualreadbackpending",
+  "first_navigation": "actualpositiongatepassed; not missionqualification",
+  "fullmission_pass": false,
+  "artifacts": [
+    {
+      "path": "/tmp/cse180-validation/20261202-startup-prior-01/protocol.json",
+      "bytes": 1091,
+      "sha256": "fc09edd6f88c2a862e2ed8f8361f70d65a5cd1ba8a7ef63fa0782b44e1395b4a"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-startup-prior-01/source-identity.txt",
+      "bytes": 65,
+      "sha256": "d3c46514eb2386241e9d9371b7b1a48d9cc76729a8f30711400b4b67fc89a161"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-startup-prior-01/build.log",
+      "bytes": 238,
+      "sha256": "83bb985f7abbdc108e21ea73f4ef641bc16dd4ac67b454f17f9bab7ed18531e3"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-startup-prior-01/build-driver.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-startup-prior-01/package-tests.exit",
+      "bytes": 6,
+      "sha256": "a17138988e1387532b5cb0bd7a23f18a11d537123873e67154dada3c6359e53e"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-startup-prior-01/search-tests.log",
+      "bytes": 52,
+      "sha256": "30a6e7c7173ec28c056321b4187e88b13b9cb9a072a61c78588c5ddd1d90b64f"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-startup-prior-01/detector-tests.log",
+      "bytes": 50,
+      "sha256": "4ccd88de7b5eefbc8d7250d6f3e74c0956d34f9678406007c8025ea01835cbc3"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-startup-prior-01/deployed-binaries.json",
+      "bytes": 1970,
+      "sha256": "4d651cbaaedf4924696a361a66c0487fb3a07b35141bd068228da9006a738b17"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-startup-prior-01/initializer-log-fixed-prefix.txt",
+      "bytes": 649,
+      "sha256": "067dd24a7fdba6ca545b10d79ae4fef55d0c93e56f021b3c6a17d45a7e9c719a"
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/search/src/localization_initializer.cpp",
+      "bytes": 7868,
+      "sha256": "91a991e157ed7e3e693d1d296c14bd617002d1abd362de56fbe45046bdcca424"
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/search/include/search/localization_startup.hpp",
+      "bytes": 3115,
+      "sha256": "868085a804b57d89ad988e906003f0b6e4699d9010e3613e080f06d27f7fdc6a"
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/search/launch/warehouse.launch.xml",
+      "bytes": 3833,
+      "sha256": "7c3c612978d81dc4da3ad1e09c40ccd1afb03c0e45c194237d81ca8e9e7be866"
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/search/config/warehouse.yaml",
+      "bytes": 12434,
+      "sha256": "5b46d1e35cce5edf6f27df3c2ffcd2d070e2db397d07f53b94ee41f9f4ed1973"
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/search/test/test_localization_startup.cpp",
+      "bytes": 4338,
+      "sha256": "57671c4e43d7518c39c0358b1bb57ec42408b0e6abda9c99ac3f94d2607fcc76"
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/validation-tools/localization_startup_probe.cpp",
+      "bytes": 7366,
+      "sha256": "60386a8d0e832d49b8f0d4b3caf8a7cd7402c2fc8c8e2201dfbb95f1673619d8"
+    },
+    {
+      "path": "/tmp/cse180-startup-probe-20261202/build/localization_startup_probe",
+      "bytes": 8496584,
+      "sha256": "d10e9bff5a70b1c8563127ecadcba1d2654b526e996f5f6bd0af8a96cf7eda8d"
+    }
+  ]
+}

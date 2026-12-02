@@ -1,0 +1,389 @@
+{
+  "scope": "AMCL1.3.12 startup-source audit +closed failedR12 reported-covariance/native diagnostic +OFFLINE installed-PF synthetic mechanism checks; startup correction live/mission/accuracy UNRUN atpacketfreeze",
+  "recorded_utc": "2026-12-02T16:48:17.946583+00:00",
+  "installed_package": "1.3.12-1noble.20260615.153115",
+  "upstream_inputs": [
+    {
+      "url": "https://raw.githubusercontent.com/ros-navigation/navigation2/1.3.12/nav2_amcl/src/amcl_node.cpp",
+      "path": "/tmp/cse180-amcl-particle-support-review-20261202/src__amcl_node.cpp",
+      "sha256": "15afd544e5cbbcb16c09090bb41ebff65cbaa47793d6deb1033a4e1ec61771b7",
+      "bytes": 56258
+    },
+    {
+      "url": "https://raw.githubusercontent.com/ros-navigation/navigation2/1.3.12/nav2_amcl/src/pf/pf.c",
+      "path": "/tmp/cse180-amcl-particle-support-review-20261202/src__pf__pf.c",
+      "sha256": "6747b6f528bd1e3727ebab79eece7ea52379737127ad4431276901ac88d82b6e",
+      "bytes": 16438
+    },
+    {
+      "url": "https://raw.githubusercontent.com/ros-navigation/navigation2/1.3.12/nav2_amcl/src/pf/pf_pdf.c",
+      "path": "/tmp/cse180-amcl-particle-support-review-20261202/src__pf__pf_pdf.c",
+      "sha256": "89a98b1de0baf3e60af7086ce388b0d33bf8f53a8e51e2630cf5bc0720a75724",
+      "bytes": 3871
+    },
+    {
+      "url": "https://raw.githubusercontent.com/ros-navigation/navigation2/1.3.12/nav2_amcl/src/pf/pf_kdtree.c",
+      "path": "/tmp/cse180-amcl-particle-support-review-20261202/src__pf__pf_kdtree.c",
+      "sha256": "f6ba6a8c0925413f2c362cc484c631e4466191be85d9e5f7638dfc9313bd4c23",
+      "bytes": 12608
+    },
+    {
+      "url": "https://raw.githubusercontent.com/ros-navigation/navigation2/1.3.12/nav2_amcl/include/nav2_amcl/pf/pf.hpp",
+      "path": "/tmp/cse180-amcl-particle-support-review-20261202/include__nav2_amcl__pf__pf.hpp",
+      "sha256": "e3a5f7c84e1ae290faa56ff386ffc151c5c071d52421279bebdec34f1296659a",
+      "bytes": 5554
+    },
+    {
+      "url": "https://raw.githubusercontent.com/ros-navigation/navigation2/1.3.12/nav2_amcl/src/motion_model/differential_motion_model.cpp",
+      "path": "/tmp/cse180-amcl-particle-support-review-20261202/src__motion_model__differential_motion_model.cpp",
+      "sha256": "3d543e7115a0c52714af2ec7715ce82a0274499b4c8fb062609e23de737c60b0",
+      "bytes": 3848
+    }
+  ],
+  "findings": {
+    "automatic_configured_pose_covariance": "PoseWithCovarianceStamped value-initialized; on_activate fills pose only; handleInitialPose copies zero covariance to pf_init",
+    "ordinary_initOdometry_prior": {
+      "sigma_xy_m": 0.5,
+      "variance_xy_m2": 0.25,
+      "sigma_yaw_rad": 0.2617993877991494,
+      "variance_yaw_rad2": 0.06853891945200942
+    },
+    "initial_cov_parameters_declared_or_read": false,
+    "recovery_alpha_slow_actual": 0,
+    "recovery_alpha_fast_actual": 0,
+    "resample_interval_actual": 1,
+    "update_min_d_m_actual": 0.05,
+    "update_min_a_rad_actual": 0.05,
+    "min_particles": 500,
+    "max_particles": 2000,
+    "KLD_bins": [
+      0.5,
+      0.5,
+      0.17453292519943295
+    ],
+    "pf_err_is_meters": false,
+    "zero_motion_updates_create_new_support_when_recovery_disabled": false
+  },
+  "failed_R12_covariance_diagnostic": {
+    "scope": "R12 closed-recording AMCL reported-covariance/native diagnostic; no particle cloud was recorded; covariance-normalized ratios are not Gaussian confidence claims or proof of actual support",
+    "input": {
+      "path": "/tmp/cse180-hour-range12-trial01-offline/analysis/decoded/bag-decoded.json",
+      "sha256": "0cb3183c667b61b07ed110269ab98a3a091f8af01e9a540a0d5b433f0f781d77"
+    },
+    "native_input": {
+      "path": "/tmp/cse180-validation/20261202-hour-range12-01/trial-01/native-poses.jsonl",
+      "sha256": "a060c8f9589be2be69aadffb9175084531a20ed1588774acb19d44cb5c476c49",
+      "rows": 8760
+    },
+    "all_amcl_records": 147,
+    "native_paired_records": 146,
+    "first_record": {
+      "source_ns": 102000000,
+      "frame": "map",
+      "pose": {
+        "xyz": [
+          2.1200000000001333,
+          -21.300000000000374,
+          0.0
+        ],
+        "q": [
+          0.0,
+          0.0,
+          0.706825181105366,
+          0.7073882691671998
+        ]
+      },
+      "covariance": [
+        -4.591882429849647e-13,
+        1.4921397450962104e-13,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.4921397450962104e-13,
+        2.8762769943568856e-11,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        8.28226376370384e-14
+      ],
+      "receipt_ns": 42147000000
+    },
+    "first_paired_record": {
+      "source_ns": 46002000000,
+      "native_brackets_ns": [
+        45996000000,
+        46011000000
+      ],
+      "mean_xyz": [
+        2.1200000000001338,
+        -21.299999999994235,
+        0.0
+      ],
+      "native_xyz": [
+        2.1200000155853433,
+        -21.299980402170757,
+        -0.004449700243967509
+      ],
+      "xy_error_m": 1.9597829674907853e-05,
+      "yaw_error_rad": 1.5354670868106268e-09,
+      "covariance_xy": [
+        -6.483702463810914e-14,
+        2.4158453015843406e-12,
+        -2.5011104298755527e-11
+      ],
+      "covariance_xy_asymmetry": 0.0,
+      "reported_xy_principal_sigma_m": [
+        0.0,
+        4.0861259826017533e-07
+      ],
+      "reported_yaw_sigma_rad": 2.8624195921866215e-07,
+      "directional_reported_sigma_m": null,
+      "error_over_reported_direction_sigma": null
+    },
+    "last_record": {
+      "source_ns": 135000000000,
+      "native_brackets_ns": [
+        134991000000,
+        135003000000
+      ],
+      "mean_xyz": [
+        -0.003609685320763449,
+        -15.447854454176161,
+        0.0
+      ],
+      "native_xyz": [
+        0.19097944831499375,
+        -15.220617451075498,
+        -0.004449648755112141
+      ],
+      "xy_error_m": 0.2991681575757779,
+      "yaw_error_rad": 0.02044140687744722,
+      "covariance_xy": [
+        0.0001266763935245276,
+        -2.995855004066239e-05,
+        0.0006631922279893843
+      ],
+      "covariance_xy_asymmetry": 0.0,
+      "reported_xy_principal_sigma_m": [
+        0.011180729823374565,
+        0.02578487739219666
+      ],
+      "reported_yaw_sigma_rad": 0.07553079376180791,
+      "directional_reported_sigma_m": 0.02016456625128181,
+      "error_over_reported_direction_sigma": 14.836329918912119
+    },
+    "maximum_error_record": {
+      "source_ns": 128901000000,
+      "native_brackets_ns": [
+        128895000000,
+        128907000000
+      ],
+      "mean_xyz": [
+        -0.011038407559388785,
+        -15.453952901490323,
+        0.0
+      ],
+      "native_xyz": [
+        0.19097911232711556,
+        -15.220618715314822,
+        -0.004449660415419061
+      ],
+      "xy_error_m": 0.3086355792504771,
+      "yaw_error_rad": 0.005130173139078931,
+      "covariance_xy": [
+        0.00027535579265383495,
+        0.00010107031837791602,
+        0.0014109356172582466
+      ],
+      "covariance_xy_asymmetry": 0.0,
+      "reported_xy_principal_sigma_m": [
+        0.01632269450668821,
+        0.037681043695118266
+      ],
+      "reported_yaw_sigma_rad": 0.09300746387271762,
+      "directional_reported_sigma_m": 0.03200690409246525,
+      "error_over_reported_direction_sigma": 9.642781393628539
+    },
+    "xy_error_m": {
+      "count": 146,
+      "median": 0.04496731020248455,
+      "p95": 0.30055540002975834,
+      "maximum": 0.3086355792504771
+    },
+    "greater_than_0_25_m_count": 15,
+    "greater_than_0_25_m_principal_sigma_max_m": {
+      "count": 15,
+      "median": 0.03458700891828827,
+      "p95": 0.04634379696749712,
+      "maximum": 0.04634379696749712
+    },
+    "greater_than_0_25_m_error_over_direction_sigma": {
+      "count": 15,
+      "median": 10.478855562853575,
+      "p95": 14.836329918912119,
+      "maximum": 14.836329918912119
+    }
+  },
+  "actual_particle_cloud_recorded": false,
+  "actual_correct_hypothesis_outside_cloud_proven": false,
+  "installed_pf_synthetic_check": {
+    "scope": "OFFLINE installed libpf, synthetic equal-score/no-motion cases",
+    "zero_covariance_particles": 2000,
+    "identical_pose_cycles": 20,
+    "zero_recovery_random_calls": 0,
+    "normal_prior_particles": 2000,
+    "normal_prior_sigma_xy_from_pf_cov": [
+      0.491485,
+      0.497048
+    ],
+    "normal_prior_max_sample_xy_offset_m": 1.74797,
+    "synthetic_nonzero_recovery_positive_control_random_calls": 204,
+    "production_recovery_recommendation_claimed": false,
+    "passed": true
+  },
+  "map_audit": {
+    "width": 1006,
+    "height": 1674,
+    "resolution": 0.029999999329447746,
+    "origin_xyz": [
+      -15.1,
+      -25.0,
+      0.0
+    ],
+    "origin_quaternion_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "AMCL_ignores_origin_rotation_but_actual_rotation_is_identity": true,
+    "current_dimensions_even": true,
+    "nominal_half_cell_xy_distance_m": 0.021213202961444383,
+    "direct_half_cell_offset_is_not_point_three_m": true,
+    "global_aliasing_excluded": false
+  },
+  "camera_optical_check": {
+    "quaternion_xyzw": [
+      0.5,
+      -0.4999999999999999,
+      0.5,
+      -0.5000000000000001
+    ],
+    "optical_Z_forward_to_body_X": true,
+    "optical_X_right_to_body_negative_Y": true,
+    "optical_Y_down_to_body_negative_Z": true,
+    "camera_used_in_independent_AMCL_mean_vs_native_base_error": false
+  },
+  "prospective_correction": {
+    "method": "Fresh-launch-only C++ publisher reads AMCL configured mean, nottruth; set_initial_pose false controlledbyroot; sendsONCE withupstreamnormalcovariance after ACTIVE/progressingROSclock/discoveredAMCLsubscriber; refusesobservedexistingAMCLpose",
+    "isolated_build_exit": 0,
+    "focused_pure_tests_passed": 10,
+    "startup_timeout_wall_sec": 180,
+    "future_source_response_waits_for_clock": true,
+    "live_launch_or_accuracy_PASS_claimed": false,
+    "all_existing_mission_perception_criteria_preserved": true,
+    "uncertainty": "Fixes demonstrable startup support collapse; doesnotprove solecause oflaterdivergence, doesnotcalibratealphas orguaranteeposteriorcoverage"
+  },
+  "evidence": [
+    {
+      "path": "/tmp/cse180-amcl-particle-support-review-20261202/covariance-audit.py",
+      "bytes": 4283,
+      "sha256": "b9aaa926fe0c9a904eabe36557eb1b5cd8eeea49e39c3f8b31da8993fa20db3d"
+    },
+    {
+      "path": "/tmp/cse180-amcl-particle-support-review-20261202/covariance-audit.json",
+      "bytes": 134291,
+      "sha256": "a16a94ede81c3669a6839a44bb242e5db9e7aae4f5508591c4f79a29e4ae71df"
+    },
+    {
+      "path": "/tmp/cse180-amcl-particle-support-review-20261202/covariance-summary.json",
+      "bytes": 3670,
+      "sha256": "ff8d0dd6317f3b872050d08805f2e77c0ee3f729407a70acabd0cc9ad338b3fb"
+    },
+    {
+      "path": "/tmp/cse180-amcl-particle-support-review-20261202/pf-initialization-check.cpp",
+      "bytes": 2966,
+      "sha256": "4b74c14326ff112935bc3fbce037b46758b319e8230cf4810d5529013cd7a62a"
+    },
+    {
+      "path": "/tmp/cse180-amcl-particle-support-review-20261202/pf-initialization-check",
+      "bytes": 17656,
+      "sha256": "dd6a5b0522e5138ca51df9e78b27f13c96a47fd05a78e1637ded77c7179b4d9f"
+    },
+    {
+      "path": "/tmp/cse180-amcl-particle-support-review-20261202/pf-initialization-check.json",
+      "bytes": 426,
+      "sha256": "8e1ec97510c53021cfb4900706887494ec2351c8b7bfced44634370eefd556ed"
+    },
+    {
+      "path": "/tmp/cse180-amcl-particle-support-review-20261202/pf-check-build.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/cse180-amcl-particle-support-review-20261202/pf-check-build.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-amcl-particle-support-review-20261202/pf-check.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/opt/ros/jazzy/lib/libpf_lib.so",
+      "bytes": 26928,
+      "sha256": "c4a89a073413b23aa41eafb9b9b7ff30072254e36de7208fb0d46957f8ca364c"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-hour-range12-01/trial-01/raw-bag/raw-bag_0.db3",
+      "bytes": 12013568,
+      "sha256": "a00b0430fd18ef774376d5ce33bc8d762dd0cfc5a4eb4e70c7f1ad0ce32ef0f8"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-hour-range12-01/trial-01/raw-bag/metadata.yaml",
+      "bytes": 7700,
+      "sha256": "3c6b5cc2254b38ff8f1ceb3cb93e662023072f604572480bdd0eb10107a2c46a"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-hour-range12-01/trial-01/amcl-before.yaml",
+      "bytes": 1872,
+      "sha256": "35b8bd709773373a4e588d05fff78d8f5c9ecf72896b1c88e3005dec3d31617f"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-hour-range12-01/warehouse/launch.log",
+      "bytes": 87120,
+      "sha256": "7fbb1e12fd68e384608fbe025e076bf5662aed68e7781307d9e9846583576ac7"
+    },
+    {
+      "path": "/tmp/cse180-localization-initializer-check-20261202/manifest.json",
+      "bytes": 3424,
+      "sha256": "a731f833edda4f04f7c49d48fc9fe6440dd314501ce35b800530d3569630762e"
+    }
+  ]
+}

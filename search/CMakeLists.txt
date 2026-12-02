@@ -37,6 +37,7 @@ find_package(nav2_core REQUIRED)
 find_package(nav2_costmap_2d REQUIRED)
 find_package(rclcpp_lifecycle REQUIRED)
 find_package(pluginlib REQUIRED)
+find_package(lifecycle_msgs REQUIRED)
 
 # Embed the same identity used by the acceptance collector. Changing source,
 # tests, dependencies or run scripts reconfigures this build and its identity.
@@ -69,6 +70,12 @@ add_executable(navigator_worker src/navigator_worker.cpp)
 target_link_libraries(navigator_worker nlohmann_json::nlohmann_json)
 ament_target_dependencies(navigator_worker navigation rclcpp rclcpp_action geometry_msgs)
 install(TARGETS navigator_worker DESTINATION lib/${PROJECT_NAME})
+
+add_executable(localization_initializer src/localization_initializer.cpp)
+target_include_directories(localization_initializer PRIVATE include)
+ament_target_dependencies(localization_initializer
+  rclcpp geometry_msgs rcl_interfaces lifecycle_msgs)
+install(TARGETS localization_initializer DESTINATION lib/${PROJECT_NAME})
 
 add_library(perception src/perception.cpp)
 target_include_directories(perception PUBLIC
@@ -104,6 +111,8 @@ if(BUILD_TESTING)
   target_link_libraries(test_localization_quality localization_quality)
   ament_add_gtest(test_goal_stability test/test_goal_stability.cpp)
   target_include_directories(test_goal_stability PRIVATE include)
+  ament_add_gtest(test_localization_startup test/test_localization_startup.cpp)
+  target_include_directories(test_localization_startup PRIVATE include)
   add_executable(score_mission test/score_mission.cpp)
   target_link_libraries(score_mission nlohmann_json::nlohmann_json)
   install(TARGETS score_mission DESTINATION lib/${PROJECT_NAME})
