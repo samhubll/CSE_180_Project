@@ -53,3 +53,41 @@ The [actual build/check record](data/navigation-goal-angle-build-20261201.json)
 retains the source identity and log hashes: 135 search checks, zero failures,
 errors or skips; three detector checks, zero failures/errors and one existing
 skip. Live convergence and complete mission acceptance are still pending.
+
+## Follow-up: match the approach-heading handoff
+
+The [motion01 measurement](motion-profile-validation.md) reached 8/16 views,
+then hovered approximately 0.146 m from its tight goal. Its rounded diagnostic
+pose `(3.947,-15.528,-0.403)` requires about 1.68 rad rotation toward position
+`(3.875,-15.655)`. That distance is outside both 0.02 and 0.03 m inner goals;
+changing only the inner XY tolerance would not address this observation.
+
+Lowering GoalAngle's activation alone left the course PathAngle critic disabled
+below 0.5 m. The [pinned PathAngle implementation](https://github.com/ros-navigation/navigation2/blob/1.3.12/nav2_mppi_controller/src/critics/path_angle_critic.cpp)
+can supply heading-to-position cost outside its distance threshold when bearing
+error exceeds the unchanged 1 rad activation. The slow motion profile's 2.8 s
+MPPI horizon permits only about 1.47 rad turn from rest at 0.5 rad/s² and
+0.7 rad/s. That supports the missing-guidance explanation; it does not prove
+that every rollout, local cost or map correction has been isolated.
+
+The new candidate therefore sets **both** PathAngle deactivation and GoalAngle
+activation to the existing inner XY radius. It snapshots/restores six original
+parameters. Critic weights, the 1 rad bearing activation, collision checks,
+inner XY fraction, outer pose gates and source-image evidence remain unchanged.
+A C++ regression check uses the observed hover's distance and bearing to verify
+the intended handoff domain. Live convergence remains a separate check.
+
+The previous five-parameter run stays failed. No same-action live parameter
+test occurred: the action was already terminal when that diagnostic was
+considered. Dynamic MPPI parameter updates also reset its control sequence,
+so an immediate live response alone would not isolate threshold causality.
+The fresh prescribed build/check and runtime directory is
+`/tmp/cse180-validation/20261202-heading-handoff-01`.
+
+The [paired-handoff build](data/paired-heading-build-20261202.json) passed
+136 search checks and three detector checks (one existing detector skip).
+The earlier style-only failure and its correction remain recorded. The first
+two-stop live repeat stopped0/16 on scan-residual recovery; a later one-stop
+repeat reached8/8 but failed during home recovery. Neither is mission PASS or
+proof that the tight approach now converges. Exact raw scan/pose diagnosis and
+a complete successful mission remain required.

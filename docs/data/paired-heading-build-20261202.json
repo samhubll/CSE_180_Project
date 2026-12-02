@@ -1,0 +1,60 @@
+{
+  "kind": "paired_heading_handoff_build_and_scoped_checks",
+  "source_identity": "668193096e030d2bd4a6345de7dcd59d4f89e6c34f84fc17bb81f4757b3f236f",
+  "build_command": "bash scripts/project.sh build",
+  "build_exit": 0,
+  "package_exit_codes": [
+    0,
+    0,
+    0
+  ],
+  "search": {
+    "tests": 136,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0
+  },
+  "detector": {
+    "tests": 3,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 1
+  },
+  "original_nav2_parameters_snapshotted": 6,
+  "initial_style_failure": {
+    "source_identity": "a6ffb22292c5b91193744833bd9fba6d34bf10428c03718008ea6c0c1f0a06bd",
+    "reason": "One uncrustify line-wrap divergence; semantic checks passed. Wrapped JSON event initializer and repeated build/all scoped checks.",
+    "evidence": "/tmp/cse180-validation/20261202-heading-handoff-01/package-tests.log"
+  },
+  "live_full_acceptance": false,
+  "artifacts": [
+    {
+      "path": "/tmp/cse180-validation/20261202-heading-handoff-03/source-identity.txt",
+      "sha256": "ec2ba71cbc69c883c803e4065baa34f21c6eafbfa4f0e048447584e6be77253b"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-heading-handoff-03/build.log",
+      "sha256": "b74839861159cec284f1bb5deca031562997e047ca4918bd537de8df8b0611cb"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-heading-handoff-03/build.exit",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-heading-handoff-03/package-tests.log",
+      "sha256": "be83e55132daa9487b5a6870795cb7c1de889ebc73a31d131e414eb3b429af35"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-heading-handoff-03/package-tests.exit",
+      "sha256": "a17138988e1387532b5cb0bd7a23f18a11d537123873e67154dada3c6359e53e"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-heading-handoff-03/search-tests.log",
+      "sha256": "db3c57dd13660748decf7b15e376bc8b0d3ef88f46a4fd86290f14498b68b768"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-heading-handoff-03/detector-tests.log",
+      "sha256": "4ccd88de7b5eefbc8d7250d6f3e74c0956d34f9678406007c8025ea01835cbc3"
+    }
+  ]
+}

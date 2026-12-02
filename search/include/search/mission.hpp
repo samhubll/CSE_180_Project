@@ -73,6 +73,7 @@ struct NavigationGoalPolicy
   double yaw_tolerance_rad;
   double progress_radius_m;
   double goal_angle_activation_m;
+  double path_angle_deactivation_m;
   bool stateful;
 };
 
@@ -81,6 +82,8 @@ struct NavigationGoalPolicy
 // progress without extending the controller's existing progress deadline.
 // For a differential-drive base, defer final-yaw scoring until position is
 // inside the same inner goal; early yaw scoring can oppose lateral correction.
+// Keep heading-to-position guidance until that same radius, so there is no
+// unsteered region between approach orientation and final orientation.
 NavigationGoalPolicy navigation_goal_policy(
   double position_tolerance_m, double yaw_tolerance_rad);
 

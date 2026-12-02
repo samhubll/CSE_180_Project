@@ -236,6 +236,7 @@ Controller::Controller(
       {"nav2_xy_tolerance_fraction", 0.4},
       {"nav2_xy_tolerance_cap_m", 0.10},
       {"nav2_progress_radius_matches_inner_xy", true},
+      {"nav2_path_and_goal_heading_transition_matches_inner_xy", true},
       {"home_nav2_yaw_tolerance_rad", std::min(0.10, return_yaw_ * 0.5)},
       {"max_amcl_yaw_variance", covariance_yaw_}, {"settle_sim_sec", 0.5},
       {"dwell_sim_sec", 2.0}, {"required_distinct_images", 2},
@@ -871,24 +872,27 @@ void Controller::navigate(const search_coverage::Waypoint & target, bool home)
     get_request->names = {"general_goal_checker.xy_goal_tolerance",
       "general_goal_checker.yaw_goal_tolerance", "general_goal_checker.stateful",
       "progress_checker.required_movement_radius",
-      "FollowPath.GoalAngleCritic.threshold_to_consider"};
+      "FollowPath.GoalAngleCritic.threshold_to_consider",
+      "FollowPath.PathAngleCritic.threshold_to_consider"};
     get_parameter_client_->async_send_request(get_request,
       [this, generation](rclcpp::Client<rcl_interfaces::srv::GetParameters>::SharedFuture future) {
         if (done_ || !configuring_ || generation != navigation_configuration_generation_) {return;}
         const auto response = future.get();
-        if (response->values.size() != 5 ||
+        if (response->values.size() != 6 ||
         response->values[0].type != rcl_interfaces::msg::ParameterType::PARAMETER_DOUBLE ||
         response->values[1].type != rcl_interfaces::msg::ParameterType::PARAMETER_DOUBLE ||
         response->values[2].type != rcl_interfaces::msg::ParameterType::PARAMETER_BOOL ||
         response->values[3].type != rcl_interfaces::msg::ParameterType::PARAMETER_DOUBLE ||
-        response->values[4].type != rcl_interfaces::msg::ParameterType::PARAMETER_DOUBLE)
+        response->values[4].type != rcl_interfaces::msg::ParameterType::PARAMETER_DOUBLE ||
+        response->values[5].type != rcl_interfaces::msg::ParameterType::PARAMETER_DOUBLE)
         {
           fail("cannot_snapshot_nav2_goal_tolerances"); return;
         }
-        const std::array<std::string, 5> names = {"general_goal_checker.xy_goal_tolerance",
+        const std::array<std::string, 6> names = {"general_goal_checker.xy_goal_tolerance",
           "general_goal_checker.yaw_goal_tolerance", "general_goal_checker.stateful",
           "progress_checker.required_movement_radius",
-          "FollowPath.GoalAngleCritic.threshold_to_consider"};
+          "FollowPath.GoalAngleCritic.threshold_to_consider",
+          "FollowPath.PathAngleCritic.threshold_to_consider"};
         for (std::size_t i = 0; i < response->values.size(); ++i) {
           rcl_interfaces::msg::Parameter parameter;
           parameter.name = names[i];
@@ -900,7 +904,8 @@ void Controller::navigate(const search_coverage::Waypoint & target, bool home)
           {"yaw_tolerance", response->values[1].double_value},
           {"stateful", response->values[2].bool_value},
           {"progress_radius_m", response->values[3].double_value},
-          {"goal_angle_activation_m", response->values[4].double_value}});
+          {"goal_angle_activation_m", response->values[4].double_value},
+          {"path_angle_deactivation_m", response->values[5].double_value}});
         navigate(target_, returning_);
       });
     return;
@@ -928,16 +933,26 @@ void Controller::navigate(const search_coverage::Waypoint & target, bool home)
   request->parameters.push_back(rclcpp::Parameter(
     "FollowPath.GoalAngleCritic.threshold_to_consider",
     policy.goal_angle_activation_m).to_parameter_msg());
+  // The course also stops scoring heading-to-position inside 0.5 m. Moving
+  // final-yaw activation inward alone left neither heading critic active in
+  // that interval, leaving a lateral correction without direct heading guidance.
+  // Hand off these two costs at one radius without changing their weights,
+  // bearing-angle activation, collision checks or the outer mission gates.
+  request->parameters.push_back(rclcpp::Parameter(
+    "FollowPath.PathAngleCritic.threshold_to_consider",
+    policy.path_angle_deactivation_m).to_parameter_msg());
   event("nav2_goal_policy", {{"xy_tolerance_m", policy.xy_tolerance_m},
       {"yaw_tolerance_rad", policy.yaw_tolerance_rad}, {"stateful", policy.stateful},
       {"progress_radius_m", policy.progress_radius_m},
-      {"goal_angle_activation_m", policy.goal_angle_activation_m}, {"target", pose_json(target)}});
+      {"goal_angle_activation_m", policy.goal_angle_activation_m},
+      {"path_angle_deactivation_m", policy.path_angle_deactivation_m},
+      {"target", pose_json(target)}});
   parameter_client_->async_send_request(request,
     [this, generation](rclcpp::Client<rcl_interfaces::srv::SetParameters>::SharedFuture future) {
       if (done_ || !configuring_ || generation != navigation_configuration_generation_) {return;}
       configuring_ = false;
       const auto response = future.get();
-      if (response->results.size() != 5 ||
+      if (response->results.size() != 6 ||
       !std::all_of(response->results.begin(), response->results.end(),
       [](const auto & r) {return r.successful;}))
       {

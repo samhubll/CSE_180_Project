@@ -1,0 +1,857 @@
+{
+  "schema_version": 1,
+  "scope": "Actual owned warehouse startup/shutdown plus isolated synthetic OS process checks; not mission, person accuracy, coverage or final acceptance evidence",
+  "date_utc": "2026-12-02",
+  "documented_at_utc": "2026-12-02T00:53:40.547709Z",
+  "source_sha256": {
+    "scripts/owned-session.sh": "0d63f3872d5c99914202b1613a4259ee9c6038afe99638380d51ea54be8e7ed1",
+    "scripts/warehouse-owned.sh": "6a532cc41a6e13c326a34431788471f2e18bd2dc6a2348acb286b6fe26dc3fbc",
+    "scripts/project.sh": "2bae986275c8a24f95d1ced5cb15a6b67934f7a1ba7987f2cfb7bf48929a0fdc",
+    "scripts/ros-env.bash": "39741819165d7356cb84300ee2aa24dc6c097ca8716afef6058178e0e89e1f40"
+  },
+  "operational_contract": {
+    "entry_point": "bash scripts/project.sh warehouse [NEW_ABSOLUTE_RUN_DIR] [COURSE_LAUNCH_ARGS...]",
+    "default_evidence_directory": "/tmp/cse180-warehouse/YYYYMMDDTHHMMSS.NSZ",
+    "existing_evidence_directory_reused": false,
+    "default_DISPLAY": ":2",
+    "DISPLAY_override": "CSE180_DISPLAY",
+    "default_LIBGL_ALWAYS_SOFTWARE": "1",
+    "separate_rviz_command": "bash scripts/project.sh rviz",
+    "forced_final_launch_arguments": [
+      "use_rviz:=False",
+      "use_sim_time:=true"
+    ],
+    "ownership_identity": [
+      "effective_uid",
+      "pid",
+      "proc_start_ticks"
+    ],
+    "discovery": "fresh process session plus three descendant-discovery rounds per refresh",
+    "normal_shutdown_request": "Ctrl-C in warehouse terminal",
+    "automated_shutdown_request": "TERM only after owner pid/start-token verification",
+    "cleanup_phase_polling_seconds": {
+      "launcher_INT": 10,
+      "owned_TERM": 5,
+      "owned_KILL": 2
+    },
+    "hard_realtime_shutdown_bound_claimed": false,
+    "nonzero_survivor_exit": 125,
+    "duplicate_project_lock": "/tmp/cse180-project-warehouse.lock",
+    "unowned_simulator_policy": "read-only refusal; no adoption or automatic termination"
+  },
+  "synthetic_os": {
+    "raw_summary": {
+      "path": "/tmp/cse180-owned-tests-20261202-01/os-validation.json",
+      "sha256": "1c54c81e885c9a92f30626d56f17fed07793c32777345b00643621b80e308c38",
+      "bytes": 10556
+    },
+    "all_seven_final_cases_pass": true,
+    "cases": {
+      "normal0-fixed": {
+        "expected_exit": 0,
+        "actual_exit": 0,
+        "reported_live_survivors": 0,
+        "independently_live_owned": [
+
+        ],
+        "cleanup_wall_sec_from_first_INT_or_session_start": 0.958541266,
+        "signal_events": [
+
+        ],
+        "pass": true
+      },
+      "normal7-fixed": {
+        "expected_exit": 7,
+        "actual_exit": 7,
+        "reported_live_survivors": 0,
+        "independently_live_owned": [
+
+        ],
+        "cleanup_wall_sec_from_first_INT_or_session_start": 0.552226786,
+        "signal_events": [
+
+        ],
+        "pass": true
+      },
+      "orphan-fixed": {
+        "expected_exit": 0,
+        "actual_exit": 0,
+        "reported_live_survivors": 0,
+        "independently_live_owned": [
+
+        ],
+        "cleanup_wall_sec_from_first_INT_or_session_start": 10.141387572,
+        "signal_events": [
+          {
+            "time": "2026-12-02T00:22:59.233864974Z",
+            "event": "signal=TERM pid=668268 verified_start=6083593 sid=668265"
+          }
+        ],
+        "pass": true
+      },
+      "term": {
+        "expected_exit": 143,
+        "actual_exit": 143,
+        "reported_live_survivors": 0,
+        "independently_live_owned": [
+
+        ],
+        "cleanup_wall_sec_from_first_INT_or_session_start": 10.040027186,
+        "signal_events": [
+          {
+            "time": "2026-12-02T00:21:08.711408444Z",
+            "event": "signal=INT pid=666935 verified_start=6073501 launcher_first=true"
+          },
+          {
+            "time": "2026-12-02T00:21:18.469881342Z",
+            "event": "signal=TERM pid=666938 verified_start=6073505 sid=666935"
+          }
+        ],
+        "pass": true
+      },
+      "ignored": {
+        "expected_exit": 143,
+        "actual_exit": 143,
+        "reported_live_survivors": 0,
+        "independently_live_owned": [
+
+        ],
+        "cleanup_wall_sec_from_first_INT_or_session_start": 15.613267635,
+        "signal_events": [
+          {
+            "time": "2026-12-02T00:21:19.119365157Z",
+            "event": "signal=INT pid=667083 verified_start=6074542 launcher_first=true"
+          },
+          {
+            "time": "2026-12-02T00:21:29.237827860Z",
+            "event": "signal=TERM pid=667083 verified_start=6074542 sid=667083"
+          },
+          {
+            "time": "2026-12-02T00:21:29.241667305Z",
+            "event": "signal=TERM pid=667085 verified_start=6074543 sid=667083"
+          },
+          {
+            "time": "2026-12-02T00:21:34.457090660Z",
+            "event": "signal=KILL pid=667083 verified_start=6074542 sid=667083"
+          },
+          {
+            "time": "2026-12-02T00:21:34.465167470Z",
+            "event": "signal=KILL pid=667085 verified_start=6074543 sid=667083"
+          }
+        ],
+        "pass": true
+      },
+      "repeated-term": {
+        "expected_exit": 143,
+        "actual_exit": 143,
+        "reported_live_survivors": 0,
+        "independently_live_owned": [
+
+        ],
+        "cleanup_wall_sec_from_first_INT_or_session_start": 15.051696479,
+        "signal_events": [
+          {
+            "time": "2026-12-02T00:21:35.319577629Z",
+            "event": "signal=INT pid=667355 verified_start=6076147 launcher_first=true"
+          },
+          {
+            "time": "2026-12-02T00:21:45.354277058Z",
+            "event": "signal=TERM pid=667355 verified_start=6076147 sid=667355"
+          },
+          {
+            "time": "2026-12-02T00:21:45.362462101Z",
+            "event": "signal=TERM pid=667360 verified_start=6076152 sid=667355"
+          },
+          {
+            "time": "2026-12-02T00:21:50.219251540Z",
+            "event": "signal=KILL pid=667355 verified_start=6076147 sid=667355"
+          },
+          {
+            "time": "2026-12-02T00:21:50.226528946Z",
+            "event": "signal=KILL pid=667360 verified_start=6076152 sid=667355"
+          }
+        ],
+        "pass": true
+      },
+      "pty-int": {
+        "expected_exit": 130,
+        "actual_exit": 130,
+        "reported_live_survivors": 0,
+        "independently_live_owned": [
+
+        ],
+        "cleanup_wall_sec_from_first_INT_or_session_start": 10.011429653,
+        "signal_events": [
+          {
+            "time": "2026-12-02T00:21:45.560211800Z",
+            "event": "signal=INT pid=667157 verified_start=6074943 launcher_first=true"
+          },
+          {
+            "time": "2026-12-02T00:21:55.237442268Z",
+            "event": "signal=TERM pid=667158 verified_start=6074945 sid=667157"
+          }
+        ],
+        "pass": true
+      }
+    },
+    "outside_sentinel": {
+      "before_start_ticks": "6066124",
+      "after_tokens": {
+        "sentinel.after-final.start_ticks": "6066124",
+        "sentinel.after-ignored.start_ticks": "6066124",
+        "sentinel.after-initial.start_ticks": "6066124",
+        "sentinel.after-repeated-term.start_ticks": "6066124",
+        "sentinel.after-term.start_ticks": "6066124"
+      },
+      "final_pre_cleanup": {
+        "pid": 666066,
+        "state": "S",
+        "ppid": 1,
+        "sid": 666066,
+        "start_ticks": "6066124"
+      },
+      "preserved": true,
+      "postcheck_cleanup": {
+        "signal": "TERM",
+        "only_this_new_fixture_pid": 666066,
+        "token_rechecked": true,
+        "command_file": "/tmp/cse180-owned-tests-20261202-01/sentinel.cleanup-command",
+        "state_after": {
+          "state": "absent"
+        }
+      }
+    },
+    "PID_start_guard": {
+      "actual_kernel_PID_reuse_exercised": false,
+      "functions_extracted_from_actual_draft": true,
+      "discovery_stubbed_for_function_unit": true,
+      "wrong_expected_start_skipped_signal": true,
+      "correct_expected_start_dispatched_TERM_to_new_owned_target": true,
+      "raw_result": "/tmp/cse180-owned-tests-20261202-01/token-guard.result"
+    },
+    "dedicated_OS_flock": {
+      "blocked_duplicate_exit": 1,
+      "after_release_exit": 0,
+      "project_adapter_or_actual_simulator_duplicate_test_executed": false
+    },
+    "retained_double_TERM_failure": {
+      "case": "Repeated TERM during cleanup",
+      "original_source": {
+        "path": "/tmp/cse180-owned-tests-20261202-01/owned-session-before-repeat-fix.sh",
+        "sha256": "addf4f43fa8a211dd65cbab185ca5c096db11a159e11a28c9528c72c9160bf83"
+      },
+      "owner_exit": 143,
+      "final_cleanup_record_missing": true,
+      "owned_fixture_survivors": [
+        {
+          "pid": 666532,
+          "start_ticks": "6070015"
+        },
+        {
+          "pid": 666535,
+          "start_ticks": "6070019"
+        }
+      ],
+      "only_these_new_fixtures_manually_KILLed": true,
+      "manual_cleanup": "/tmp/cse180-owned-tests-20261202-01/double-term-original.manual-cleanup.tsv",
+      "correction": "During cleanup remove EXIT trap and ignore repeated INT/TERM until bounded descendant cleanup finishes"
+    },
+    "tested_helper_draft": {
+      "path": "/tmp/cse180-owned-warehouse-draft/owned-session.sh",
+      "sha256": "5abe44c4259e9487b340c6dba3867f3c9f3b09385918d35c25efb4cc08d9efd2"
+    },
+    "tested_adapter_draft": {
+      "path": "/tmp/cse180-owned-warehouse-draft/warehouse-owned.sh",
+      "sha256": "c5ab4880769a0a182a40e3d171ed3881f9330b7c7ade6868465a858ec6ff0a37"
+    },
+    "actual_helper_differs_only_in_comment": true,
+    "helper_noncomment_nonempty_line_sha256": "22b966db1e74dca3ac5c72d7d2cff3fe23614af58fdd91b466dd8914532dde9d",
+    "actual_adapter_differs_from_OS_draft": "Adds local DISPLAY/software-render defaults and user log messages; later actual lifecycle tests cover current adapter",
+    "actual_kernel_PID_reuse_exercised": false,
+    "unobserved_fast_self_daemonizing_session_escape_proved": false
+  },
+  "separate_rviz": {
+    "pid": 62317,
+    "start_ticks": "509455",
+    "verification": "The actual ready/cleanup checker compares PID/start ticks and non-zombie state against previous-stop.json; preserved across term02, ctrlc01 and final01 readiness",
+    "origin_record": {
+      "path": "/tmp/cse180-validation/20261202-warehouse-owner-01/previous-stop.json",
+      "sha256": "881710a4d3663464c93455099192bba4724f91d26973f6e0de1ba1def4bb5316",
+      "bytes": 1755
+    }
+  },
+  "actual_warehouse_cases": {
+    "term02": {
+      "ready_at_utc": "2026-12-02T00:35:24Z",
+      "owner": 676173,
+      "owner_start_ticks": "6144415",
+      "session_id": 676705,
+      "ready_owned_process_tokens": [
+        {
+          "pid": 676705,
+          "start_ticks": "6148224",
+          "session": 676705,
+          "parent": 676700
+        },
+        {
+          "pid": 678102,
+          "start_ticks": "6155805",
+          "session": 676705,
+          "parent": 676705
+        },
+        {
+          "pid": 678103,
+          "start_ticks": "6155805",
+          "session": 676705,
+          "parent": 676705
+        },
+        {
+          "pid": 678104,
+          "start_ticks": "6155805",
+          "session": 676705,
+          "parent": 676705
+        },
+        {
+          "pid": 678106,
+          "start_ticks": "6155805",
+          "session": 676705,
+          "parent": 676705
+        },
+        {
+          "pid": 678107,
+          "start_ticks": "6155805",
+          "session": 676705,
+          "parent": 676705
+        },
+        {
+          "pid": 678108,
+          "start_ticks": "6155805",
+          "session": 676705,
+          "parent": 676705
+        },
+        {
+          "pid": 678109,
+          "start_ticks": "6155808",
+          "session": 676705,
+          "parent": 678106
+        },
+        {
+          "pid": 678270,
+          "start_ticks": "6156035",
+          "session": 676705,
+          "parent": 676705
+        }
+      ],
+      "gazebo_gui_pids": [
+        678109
+      ],
+      "gazebo_server_pids": [
+        678270
+      ],
+      "ready_separate_rviz_preserved": true,
+      "shutdown_request": "Verified-owner TERM",
+      "signal_events": [
+        {
+          "time": "2026-12-02T00:35:24.806193459Z",
+          "event": "signal=INT pid=676705 verified_start=6148224 launcher_first=true"
+        },
+        {
+          "time": "2026-12-02T00:35:34.466725974Z",
+          "event": "signal=TERM pid=678109 verified_start=6155808 sid=676705"
+        },
+        {
+          "time": "2026-12-02T00:35:34.472845854Z",
+          "event": "signal=TERM pid=678108 verified_start=6155805 sid=676705"
+        },
+        {
+          "time": "2026-12-02T00:35:34.485028403Z",
+          "event": "signal=TERM pid=676705 verified_start=6148224 sid=676705"
+        },
+        {
+          "time": "2026-12-02T00:35:39.228074538Z",
+          "event": "signal=KILL pid=678108 verified_start=6155805 sid=676705"
+        }
+      ],
+      "cleanup_observation": {
+        "at_utc": "2026-12-02T00:35:39Z",
+        "phase": "term02",
+        "actual_final_exit": "143",
+        "expected_requested_exit": "143",
+        "reported_live_survivors": 0,
+        "independently_live_original_owned": [
+
+        ],
+        "separate_rviz_preserved": true,
+        "scope": "Owned Gazebo lifecycle only; no motion, person, mission or final acceptance PASS",
+        "checks_pass": true
+      },
+      "final_exit_file_mtime_utc": "2026-12-02T00:35:39.316010405Z",
+      "first_helper_INT_to_final_exit_file_wall_sec": 14.509816946,
+      "PTY_request_to_final_exit_file_wall_sec": null,
+      "final_exit": 143,
+      "live_survivor_count": 0,
+      "survivors_tsv_bytes": 0
+    },
+    "ctrlc01": {
+      "ready_at_utc": "2026-12-02T00:37:16Z",
+      "owner": 679382,
+      "owner_start_ticks": "6160630",
+      "session_id": 679703,
+      "ready_owned_process_tokens": [
+        {
+          "pid": 679703,
+          "start_ticks": "6162268",
+          "session": 679703,
+          "parent": 679701
+        },
+        {
+          "pid": 680765,
+          "start_ticks": "6167634",
+          "session": 679703,
+          "parent": 679703
+        },
+        {
+          "pid": 680766,
+          "start_ticks": "6167634",
+          "session": 679703,
+          "parent": 679703
+        },
+        {
+          "pid": 680767,
+          "start_ticks": "6167634",
+          "session": 679703,
+          "parent": 679703
+        },
+        {
+          "pid": 680769,
+          "start_ticks": "6167634",
+          "session": 679703,
+          "parent": 679703
+        },
+        {
+          "pid": 680770,
+          "start_ticks": "6167634",
+          "session": 679703,
+          "parent": 679703
+        },
+        {
+          "pid": 680771,
+          "start_ticks": "6167634",
+          "session": 679703,
+          "parent": 679703
+        },
+        {
+          "pid": 680774,
+          "start_ticks": "6167642",
+          "session": 679703,
+          "parent": 680769
+        },
+        {
+          "pid": 680928,
+          "start_ticks": "6167846",
+          "session": 679703,
+          "parent": 679703
+        }
+      ],
+      "gazebo_gui_pids": [
+        680774
+      ],
+      "gazebo_server_pids": [
+        680928
+      ],
+      "ready_separate_rviz_preserved": true,
+      "shutdown_request": "Actual tmux pseudo-terminal Ctrl-C (C-c)",
+      "signal_events": [
+        {
+          "time": "2026-12-02T00:37:16.863624995Z",
+          "event": "signal=INT pid=679703 verified_start=6162268 launcher_first=true"
+        },
+        {
+          "time": "2026-12-02T00:37:26.449967169Z",
+          "event": "signal=TERM pid=680771 verified_start=6167634 sid=679703"
+        },
+        {
+          "time": "2026-12-02T00:37:26.568110056Z",
+          "event": "signal=TERM pid=680774 verified_start=6167642 sid=679703"
+        },
+        {
+          "time": "2026-12-02T00:37:26.595720199Z",
+          "event": "signal=TERM pid=679703 verified_start=6162268 sid=679703"
+        },
+        {
+          "time": "2026-12-02T00:37:31.212700392Z",
+          "event": "signal=KILL pid=680771 verified_start=6167634 sid=679703"
+        }
+      ],
+      "cleanup_observation": {
+        "at_utc": "2026-12-02T00:37:31Z",
+        "phase": "ctrlc01",
+        "actual_final_exit": "130",
+        "expected_requested_exit": "130",
+        "reported_live_survivors": 0,
+        "independently_live_original_owned": [
+
+        ],
+        "separate_rviz_preserved": true,
+        "scope": "Owned Gazebo lifecycle only; no motion, person, mission or final acceptance PASS",
+        "checks_pass": true
+      },
+      "final_exit_file_mtime_utc": "2026-12-02T00:37:31.312127322Z",
+      "first_helper_INT_to_final_exit_file_wall_sec": 14.448502327,
+      "PTY_request_to_final_exit_file_wall_sec": 14.731839557,
+      "final_exit": 130,
+      "live_survivor_count": 0,
+      "survivors_tsv_bytes": 0
+    },
+    "term01": {
+      "scope": "Retained initial GUI setup failure, not GUI cleanup PASS",
+      "setup_failure": {
+        "at_utc": "2026-12-02T00:32:41Z",
+        "actual_gui_count": 0,
+        "actual_server_count": 1,
+        "setup_failure": "Inherited DISPLAY=127.0.0.1:2; Qt could not connect and GUI exited134. No GUI-cleanup PASS.",
+        "owned_shutdown_signal": "TERM",
+        "verified_owner": 671643,
+        "start_ticks": "6115023"
+      },
+      "final_exit": 143,
+      "live_survivor_count": 0,
+      "GUI_startup_pass": false
+    },
+    "final01": {
+      "scope": "Fresh ordinary course world readiness only; this record does not assert shutdown or mission outcome",
+      "ready_at_utc": "2026-12-02T00:38:37Z",
+      "owner": 681852,
+      "owner_start_ticks": "6171844",
+      "session_id": 682056,
+      "gazebo_gui_pids": [
+        682747
+      ],
+      "gazebo_server_pids": [
+        682909
+      ],
+      "separate_rviz_preserved": true,
+      "shutdown_tested_in_this_record": false,
+      "root_ready_record": {
+        "path": "/tmp/cse180-validation/20261202-warehouse-owner-01/final01/root-ready-observation.json",
+        "sha256": "a0a66045036c6354ac294b0b27b3d3ce7d8d258eb3b3e0c65326500d63624cbe",
+        "bytes": 3678
+      },
+      "navigation_readiness_log_prefix": {
+        "path": "/tmp/cse180-validation/20261202-warehouse-owner-01/final01/launch.log",
+        "prefix_bytes": 56811,
+        "prefix_sha256": "6aff43434fe3f0c7140631accd3ea31610b05ef312a0d17980827e53a553d5be",
+        "marker": "[component_container_isolated-8] [INFO] [1796171917.145722001] [lifecycle_manager_navigation]: Managed nodes are active",
+        "whole_active_log_hash_claimed": false
+      }
+    }
+  },
+  "raw_records": [
+    {
+      "path": "/tmp/cse180-owned-tests-20261202-01/os-validation.json",
+      "sha256": "1c54c81e885c9a92f30626d56f17fed07793c32777345b00643621b80e308c38",
+      "bytes": 10556
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-warehouse-owner-01/previous-stop.json",
+      "sha256": "881710a4d3663464c93455099192bba4724f91d26973f6e0de1ba1def4bb5316",
+      "bytes": 1755
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-warehouse-owner-01/term02/root-ready-observation.json",
+      "sha256": "8a167b884c3e150707804f2f04a1a40491c39cb424b311b2353baf66d82e8996",
+      "bytes": 3677
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-warehouse-owner-01/term02/root-cleanup-observation.json",
+      "sha256": "a2f6b1a8ae0ac09abba4a915b95a25be7f359910a025b5e283bf4e06133ba995",
+      "bytes": 358
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-warehouse-owner-01/term02/process-events.tsv",
+      "sha256": "ac058075f699ea675942ea5b67ee01ffa645f478bfacabf5c9ab053532f6fc6f",
+      "bytes": 1588
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-warehouse-owner-01/term02/final.exit",
+      "sha256": "9d9b18720961e9b4689fd763b85e7b6f36160ccd3a8a1c9ddc5103bb0f66c396",
+      "bytes": 4
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-warehouse-owner-01/term02/requested-exit.status",
+      "sha256": "9d9b18720961e9b4689fd763b85e7b6f36160ccd3a8a1c9ddc5103bb0f66c396",
+      "bytes": 4
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-warehouse-owner-01/term02/live-survivor-count",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "bytes": 2
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-warehouse-owner-01/term02/survivors.tsv",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-warehouse-owner-01/term02/session.ready",
+      "sha256": "0ace0a29a23731309fa284a132d87c437fa6983fb99126124fc2636867938a05",
+      "bytes": 22
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-warehouse-owner-01/term02/owner.pid",
+      "sha256": "d307d8829c4e5767977190683341ad2088013d6088e031cb2cd3469ae4081976",
+      "bytes": 7
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-warehouse-owner-01/term02/owner.start_ticks",
+      "sha256": "9a5c3c02271e781598b9fe09eeeea3c9550b4a7616e6e4c15b4e131aeca190d2",
+      "bytes": 8
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-warehouse-owner-01/term02/command.txt",
+      "sha256": "002beb83a3f199f9da821918232be0ed8974cfe35af35b3a10071fb71c8ae1e5",
+      "bytes": 158
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-warehouse-owner-01/term02/launch.log",
+      "sha256": "7b07da6c8bc36c5082471f48a1f107408ebdde0fc849d741cdc0800b9967ea51",
+      "bytes": 69329
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-warehouse-owner-01/term02/root-stop-request.json",
+      "sha256": "b2807ac782901161165eba0f727f7a32da9a6c0288fbce384fa2cccf19e97cfb",
+      "bytes": 112
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-warehouse-owner-01/ctrlc01/root-ready-observation.json",
+      "sha256": "ab6f4c8411c42cf2c71689c32ddd9f63f0d256ca322d67b6065b7e33d83905a4",
+      "bytes": 3678
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-warehouse-owner-01/ctrlc01/root-cleanup-observation.json",
+      "sha256": "5f796517f9cb8577c205404e9cb865f776c7cc4b86ed801801477402d6ba6245",
+      "bytes": 359
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-warehouse-owner-01/ctrlc01/process-events.tsv",
+      "sha256": "00ff2c8b54f7b03b9eb209af56cf106e79618482efed9d65a3fc16f7d105c87f",
+      "bytes": 1684
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-warehouse-owner-01/ctrlc01/final.exit",
+      "sha256": "f5bde7eb9f6c71611dc5726e8aca3eb4eba3e386da49e0a4ed5c295a90a73a0d",
+      "bytes": 4
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-warehouse-owner-01/ctrlc01/requested-exit.status",
+      "sha256": "f5bde7eb9f6c71611dc5726e8aca3eb4eba3e386da49e0a4ed5c295a90a73a0d",
+      "bytes": 4
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-warehouse-owner-01/ctrlc01/live-survivor-count",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "bytes": 2
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-warehouse-owner-01/ctrlc01/survivors.tsv",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-warehouse-owner-01/ctrlc01/session.ready",
+      "sha256": "334290bb4743385dad76fd44eac0a999623a7c5ff596bf0702e14f90b6dbb232",
+      "bytes": 22
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-warehouse-owner-01/ctrlc01/owner.pid",
+      "sha256": "c0879657d579cd34d8d0e9250df18f744dfa585ffb8707009df65988f687d6c8",
+      "bytes": 7
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-warehouse-owner-01/ctrlc01/owner.start_ticks",
+      "sha256": "a5bd17067a084953f023d07af3bc8a7d5286494ea61d225aa0d9ac537fab3daa",
+      "bytes": 8
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-warehouse-owner-01/ctrlc01/command.txt",
+      "sha256": "002beb83a3f199f9da821918232be0ed8974cfe35af35b3a10071fb71c8ae1e5",
+      "bytes": 158
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-warehouse-owner-01/ctrlc01/launch.log",
+      "sha256": "9c0668badd3a3d4058e2d8edff19c9e16a42c9efaac14db8700058d4ec53509f",
+      "bytes": 72869
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-warehouse-owner-01/ctrlc01/root-pty-CtrlC-request.txt",
+      "sha256": "119028e016cfc39639585a3999070de9a2bcbab4f675b42c263a9da8ce07913f",
+      "bytes": 31
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-warehouse-owner-01/term01/root-setup-failure.json",
+      "sha256": "4f4f5619e69f9299f6a177f1d157338e7144d3d15d432f805935a07ba6b4f352",
+      "bytes": 297
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-warehouse-owner-01/term01/launch.log",
+      "sha256": "a35bf46bc79d0c730ed9e3525de6ea9c6babb2f075892b865918fae94edae694",
+      "bytes": 62137
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-warehouse-owner-01/term01/process-events.tsv",
+      "sha256": "2d360e809322f2c1ab1594e3e3fbb5e767694f73e0caa6e09d06b3a23465ad32",
+      "bytes": 1500
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-warehouse-owner-01/term01/final.exit",
+      "sha256": "9d9b18720961e9b4689fd763b85e7b6f36160ccd3a8a1c9ddc5103bb0f66c396",
+      "bytes": 4
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-warehouse-owner-01/term01/live-survivor-count",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "bytes": 2
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-warehouse-owner-01/term01/survivors.tsv",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-warehouse-owner-01/term01/command.txt",
+      "sha256": "002beb83a3f199f9da821918232be0ed8974cfe35af35b3a10071fb71c8ae1e5",
+      "bytes": 158
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-warehouse-owner-01/final01/root-ready-observation.json",
+      "sha256": "a0a66045036c6354ac294b0b27b3d3ce7d8d258eb3b3e0c65326500d63624cbe",
+      "bytes": 3678
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-warehouse-owner-01/final01/command.txt",
+      "sha256": "002beb83a3f199f9da821918232be0ed8974cfe35af35b3a10071fb71c8ae1e5",
+      "bytes": 158
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-warehouse-owner-01/final01/session.ready",
+      "sha256": "ed38b820dc2d55fea6b3f52dcc0fb661ec1af93ca8694eeef02ced1f3e1cf15e",
+      "bytes": 22
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-warehouse-owner-01/final01/owner.pid",
+      "sha256": "bdfb278dd964810a7171325c814466876bc4273a6a56a3f5d487dbaacbab861e",
+      "bytes": 7
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-warehouse-owner-01/final01/owner.start_ticks",
+      "sha256": "77134fde37e71dbdc6143e13702ce9e37d18d725dccd01d29d24172739c750df",
+      "bytes": 8
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-warehouse-owner-01/lifecycle-v2.sh",
+      "sha256": "24f74ee0bb99658dcb356fc2569ad3e091ff5462ada4d78bcac32895b910be58",
+      "bytes": 1723
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-warehouse-owner-01/lifecycle-v2.exit",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "bytes": 2
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-warehouse-owner-01/lifecycle-v2.log",
+      "sha256": "1ef3afe4c35d5953ce9aa61f115cdd8dba77e412947012d276ec0f9d5ac54610",
+      "bytes": 73
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-warehouse-owner-01/check.rb",
+      "sha256": "91140b683ae85f8a968e32f511557695cf60c7d62ac7d058555a689bedb7a85d",
+      "bytes": 2908
+    },
+    {
+      "path": "docs/data/motion-profile-01-20261202.json",
+      "sha256": "5bb35d226a2a434768df98b6927dad9f4f8887394647f72e76bc9c1db9d5f37d",
+      "bytes": 37423
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-heading-handoff-live01/mission.json",
+      "sha256": "89e0678363c953fd14af773929ae1f02dc7be4ac95d81148ec020d023919fe0e",
+      "bytes": 18981
+    }
+  ],
+  "actual_lifecycle_driver_exit": 0,
+  "prior_workload_intervention": {
+    "record": {
+      "path": "docs/data/motion-profile-01-20261202.json",
+      "sha256": "5bb35d226a2a434768df98b6927dad9f4f8887394647f72e76bc9c1db9d5f37d",
+      "bytes": 37423
+    },
+    "started_at_utc": "2026-12-02T00:10:49.012104Z",
+    "finished_at_utc": "2026-12-02T00:10:52.071060Z",
+    "verified_previous_orphan_GUI_processes": [
+      {
+        "pid": 595829,
+        "argv": [
+          "gz sim -v4 -g"
+        ],
+        "parent_pid": 1,
+        "start_ticks": "5517073",
+        "executable": "/usr/bin/ruby3.2"
+      },
+      {
+        "pid": 628262,
+        "argv": [
+          "gz sim -v4 -g"
+        ],
+        "parent_pid": 1,
+        "start_ticks": "5782861",
+        "executable": "/usr/bin/ruby3.2"
+      },
+      {
+        "pid": 647819,
+        "argv": [
+          "gz sim -v4 -g"
+        ],
+        "parent_pid": 1,
+        "start_ticks": "5927133",
+        "executable": "/usr/bin/ruby3.2"
+      }
+    ],
+    "current_gui_kept": 656482,
+    "current_server_kept": 656626,
+    "completed_views_at_intervention": 0,
+    "causal_performance_improvement_claimed": false
+  },
+  "profile_reference": {
+    "path": "search/config/warehouse.yaml",
+    "sha256_at_documentation": "42fbd96ee85e618d5043e374afb2a595ed39d7e6b001b61d0b7cfa6583ae953f",
+    "scope": "Current configuration reference only; pathname in old launch argv does not prove identical configuration bytes across historical launches",
+    "fresh_final_world_ready_observed": true,
+    "mission_success_claimed": false
+  },
+  "remaining_limits": [
+    "Synthetic token-guard test stubs discovery and does not exercise actual kernel PID reuse.",
+    "Isolated flock test does not prove actual project duplicate-launch refusal.",
+    "Bash polling does not prove discovery of every unobserved fast self-daemonizing child that escapes its session.",
+    "Phase timers are polling budgets plus scan/scheduler overhead, not a hard real-time upper bound.",
+    "Independent actual cleanup checks revisit the initially recorded owned tokens; ownership helper additionally tracks discovered tokens.",
+    "final01 record proves startup readiness only, not its later shutdown, mission behavior or accuracy."
+  ],
+  "mission_pass_claimed": false,
+  "person_accuracy_claimed": false,
+  "E7_pass_claimed": false,
+  "final_acceptance_pass_claimed": false,
+  "subsequent_fresh_smoke": {
+    "scope": "Independent later health/motion outcome, not a lifecycle failure or mission success",
+    "raw_record": {
+      "path": "/tmp/cse180-validation/20261202-heading-handoff-live01/mission.json",
+      "sha256": "89e0678363c953fd14af773929ae1f02dc7be4ac95d81148ec020d023919fe0e",
+      "bytes": 18981
+    },
+    "status": "failed",
+    "reason": "localization_recovery_attempts_exhausted",
+    "views_completed": 0,
+    "views_required": 16,
+    "source_identity": "668193096e030d2bd4a6345de7dcd59d4f89e6c34f84fc17bb81f4757b3f236f",
+    "mission_pass_claimed": false
+  }
+}

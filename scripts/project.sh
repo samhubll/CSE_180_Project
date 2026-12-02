@@ -14,13 +14,13 @@ case "${1:-help}" in
       --cmake-args -DCMAKE_EXPORT_COMPILE_COMMANDS=ON -DCMAKE_BUILD_TYPE=Release
     ;;
   warehouse)
-    if pgrep -f '[r]os2 launch gazeboenvs tb4_warehouse.launch.py' >/dev/null; then
-      printf 'The warehouse launch is already running. View it at http://localhost:8080/vnc.html\n'
-      exit 0
-    fi
     # The course RViz include shuts down the whole simulation if RViz exits.
-    # Run the project display separately so GUI restarts cannot stop a mission.
-    exec ros2 launch gazeboenvs tb4_warehouse.launch.py use_rviz:=False use_sim_time:=true
+    # Own its entire process session so Ruby GUI grandchildren cannot leak.
+    warehouse_run=${2:-"/tmp/cse180-warehouse/$(date -u +%Y%m%dT%H%M%S.%NZ)"}
+    if (($# >= 2)); then shift 2; else shift; fi
+    exec bash "$CSE180_PROJECT_ROOT/scripts/warehouse-owned.sh" \
+      "$CSE180_PROJECT_ROOT" "$warehouse_run" \
+      params_file:="$CSE180_PROJECT_ROOT/search/config/warehouse.yaml" "$@"
     ;;
   detector)
     exec ros2 run detector detector --ros-args -p use_sim_time:=true
@@ -35,6 +35,8 @@ case "${1:-help}" in
     exec bash "$CSE180_PROJECT_ROOT/scripts/run-mission.sh" smoke "${@:2}"
     ;;
   rviz)
+    export DISPLAY=${CSE180_DISPLAY:-:2}
+    export LIBGL_ALWAYS_SOFTWARE=${LIBGL_ALWAYS_SOFTWARE:-1}
     exec ros2 run rviz2 rviz2 -d "$CSE180_PROJECT_ROOT/search/config/people.rviz" \
       --ros-args -p use_sim_time:=true
     ;;

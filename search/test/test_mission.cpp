@@ -248,6 +248,29 @@ TEST(MissionNavigation, RejectsInvalidInputsAndPreservesTheRequestedYawTolerance
   EXPECT_DOUBLE_EQ(capped.progress_radius_m, 0.10);
 }
 
+TEST(MissionNavigation, PositionHeadingRemainsAvailableAtTheObservedHover)
+{
+  const auto policy = sm::navigation_goal_policy(0.05, 0.10);
+  // Motion01's diagnostic TF samples: position was outside both possible
+  // 2/3 cm inner goals, with the target almost perpendicular to the base.
+  const double distance = std::hypot(3.875 - 3.947, -15.655 + 15.528);
+  const double bearing = std::atan2(-15.655 + 15.528, 3.875 - 3.947);
+  const double bearing_error = sm::angle_error(bearing, -0.403);
+  EXPECT_NEAR(distance, 0.146, 0.001);
+  EXPECT_GT(bearing_error, 1.0);  // Unchanged course PathAngle bearing limit.
+  EXPECT_GT(distance, 0.03);     // Relaxing only the inner XY cannot fix this.
+  EXPECT_LT(distance, 0.5);      // Old PathAngle threshold removed guidance.
+  EXPECT_GT(distance, policy.path_angle_deactivation_m);
+  EXPECT_GT(distance, policy.goal_angle_activation_m);
+  for (const double outer_gate : {0.25, 0.05, 0.03}) {
+    const auto item = sm::navigation_goal_policy(outer_gate, 0.10);
+    EXPECT_DOUBLE_EQ(item.path_angle_deactivation_m, item.goal_angle_activation_m);
+    EXPECT_DOUBLE_EQ(item.path_angle_deactivation_m, item.xy_tolerance_m);
+  }
+  // This verifies the two distance domains, not rollout convergence or drift.
+  EXPECT_LT(0.010, policy.goal_angle_activation_m);
+}
+
 TEST(MissionAmcl, PreservesReadinessLimitsAndNumericalCovarianceTolerance)
 {
   EXPECT_EQ(sm::assess_amcl(true, covariance(0.25, 0.25, 0.12)).health,
