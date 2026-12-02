@@ -170,8 +170,11 @@ The scan-health domain is finite returns up to `scan_quality_range_m=8.0` m
 within the actual sensor bounds. Full-range residuals remain separate logged
 diagnostics and do not drive readiness. This explicitly changed domain needs
 fresh live validation; its numeric residual/support thresholds are unchanged.
-Small covariance and scan agreement are useful diagnostics, not truth accuracy
-proof. Pose jumps/clock rewinds explicitly invalidate incompatible epochs,
+The current profile uses `likelihood_field_prob` after a bounded stationary
+[scoring comparison](docs/amcl-likelihood-scoring-diagnostic-20261202.md).
+Fresh-start and full-route reliability still require the current candidate
+checks. Small covariance and scan agreement are useful diagnostics, not truth
+accuracy proof. Pose jumps/clock rewinds explicitly invalidate incompatible epochs,
 quarantine perception state and prevent successful completion. Production
 never queries Gazebo truth or invokes the validation-only pose initializer.
 

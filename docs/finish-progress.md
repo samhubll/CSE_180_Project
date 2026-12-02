@@ -6,17 +6,17 @@ runs and use a new evidence path for each attempt.
 
 | Work | Current observed state |
 | --- | --- |
-| Build and scoped checks | Candidate6bafff53 built and passed217 Search checks and3 detector checks, zero failures/errors and one existing detector skip. It changes only AMCL's laser domain12→20m, supported by the measured map-objective comparison. Its first live qualification failed0/16 at bounded localization recovery; trial2 did not start. See [the closed failure packet](amcl-range20-short-failure-20261202.md). |
+| Build and scoped checks | Candidate8a1913b4 changes only the likelihood model after a passing bounded stationary comparison. Fresh prescribed build/scoped checks passed217 Search tests and3 detector tests with one existing skip. Full acceptance remains7/34 PASS,27 not passed. [Receipt](amcl-lfp-candidate.md). |
 | Perception | Source-time C++ implementation retained. This hour's side-on fixture missed; frontal fixture produced real finite localizations/stableID0 and a visible green RViz marker. Exact numerical/source-flag audit is being finalized; no full-mission claim. |
 | Transit, scan, return integration | Candidate55edf217 internally completed16/16 and map-home return in605.656wall seconds, but independent credited-image position error reached0.548607m, above the declared0.25m qualification limit. Camera capture also missed one pre-mission RGB source after its declared warmup and remains partial. The repeat correctly stopped before trial2. Earlier713 successes and northern failure remain historical. Current candidate6b then failed0/16 during bounded localization recovery: source-time bias remained about0.18m while the unchanged scan residual median stayed0.21m. Current localization reliability is unresolved. |
 | Full default search | **0 completed**; complete route/person scoring/home evidence pending. |
 | Combined unknown-person/second-home search | **0 completed**; declared five-person full run pending. |
-| Controlled fault scenarios | Historical713 **F1 passed** with8-view/home recovery; its credited-image native error reached0.284697m. That diagnostic is retained. Fault groups need current6bafff53 evidence; earlier source results remain historical. |
+| Controlled fault scenarios | Historical713 **F1 passed** with8-view/home recovery; its credited-image native error reached0.284697m. That diagnostic is retained. Fault groups need current8a1913b4 evidence; earlier source results remain historical. |
 | Obstacle and close-pair scenarios | Required observed checks pending. |
 | Coverage | Current74-stop geometry retains3496 nominal misses/3.1464m² and unresolved continuous/3D/recognition scope. The exterior-domain review accounts for10 cells conditionally; it does not change the generic denominator or establish complete coverage. Actual E7 fixture views are pending. The84-stop proposal remains unadopted. |
 | Final PDF | Required actual full-mission table and final rendered PDF pending. |
 | Whole-workspace ZIP | Six-package UNFINISHED checkpoint ZIP verified; separate extracted build passed all6 packages in21m32s atd7a069b7. Final PDF/submission G3 remain pending. |
-| Final acceptance | Candidate6bafff53 automated mode passed, with7/34 gates PASS and27 required checks not passed. Overall acceptance remainsINCOMPLETE; automated-mode exit0 does not certify the required live observations. |
+| Final acceptance | Candidate8a1913b4 automated mode passed, with7/34 gates PASS and27 required checks not passed. Overall acceptance remainsINCOMPLETE; automated-mode exit0 does not certify the required live observations. |
 
 The historical **AMCL8 candidate** passed one short mission, following retained failures;
 the subsequent tight-stop failure means repeatability is not established.
@@ -56,6 +56,8 @@ to0.139m. The stronger sensor mode remained outside actual particle support.
 All earlier failed prearms are preserved. A separately declared course-default
 alpha4 comparison failed its mean-to-likelihood-peak criterion:0.177m exceeded
 0.10m. Particle support and scan residuals improved, but independent position
-error worsened from0.135 to0.156m. The original setting was restored. A new
-stationary likelihood-scoring comparison is being prepared; production remains
-unchanged and no mission acceptance follows from either experiment.
+error worsened from0.135 to0.156m. The original setting was restored. The new
+stationary likelihood-scoring comparison passed8/8 sensor checks and its
+independent pose guard (0.158→0.038m). Candidate8a1913b4 changes only the
+likelihood model and passed fresh automated checks; fresh-world qualification
+is next. No full-mission acceptance follows from these bounded experiments.

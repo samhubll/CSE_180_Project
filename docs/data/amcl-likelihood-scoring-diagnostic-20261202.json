@@ -1,0 +1,401 @@
+{
+  "scope": "PRIVATE closed stationary LF\u2192LFP diagnostic on parent6b inherited PF only; originalLF restored. All8prospective sensor criteria and heldoutNative guard pass; no productionadoption/livecandidate/fullmission/personrecognition proof",
+  "parent_source_identity": "6bafff53f278b0b4c5132988ef2f34fc0e0870881da8cfef2bd13b923804ea76",
+  "run": "/tmp/cse180-stationary-lfp-diagnostic-20261202/run-01",
+  "observed_at_utc": "2026-12-02T23:14:50.578637+00:00",
+  "temporary_runtime_models": [
+    "likelihood_field",
+    "likelihood_field_prob",
+    "likelihood_field"
+  ],
+  "alpha4_always": 0.001,
+  "do_beamskip_always": false,
+  "all_other_AMCL_parameters_unchanged": true,
+  "source_mechanism": "laser_model_type callback recreates laser/message filters only, no PFinit or initialpose call",
+  "predeclared_sensor_checks": [
+    {
+      "criterion": "all_postphase_R8_median_max_m",
+      "actual": 0.029999999329447746,
+      "required": 0.2,
+      "pass": true
+    },
+    {
+      "criterion": "all_postphase_R8_p90_max_m",
+      "actual": 0.042426405922888766,
+      "required": 0.5,
+      "pass": true
+    },
+    {
+      "criterion": "all_postphase_R8_support_min",
+      "actual": 160,
+      "required": 40,
+      "pass": true
+    },
+    {
+      "criterion": "final_mean_to_same_scan_sampled_LFP_peak_XY_max_m",
+      "actual": 0.024999999999999994,
+      "required": 0.1,
+      "pass": true
+    },
+    {
+      "criterion": "final_mean_to_peak_yaw_max_rad",
+      "actual": 0.0,
+      "required": 0.05,
+      "pass": true
+    },
+    {
+      "criterion": "final_cloud_fraction_within_peak_0_1m_and_0_05rad_min",
+      "actual": 0.9995,
+      "required": 0.01,
+      "pass": true
+    },
+    {
+      "criterion": "minimum_distinct_postswitch_AMCL_sources",
+      "actual": 6,
+      "required": 6,
+      "pass": true
+    },
+    {
+      "criterion": "all_stop_freshness_and_restore_checks_pass",
+      "actual": {
+        "all_five_gates_pass": true,
+        "models_LF_LFP_LF_and_otherparams_identical": true
+      },
+      "required": true,
+      "pass": true
+    }
+  ],
+  "all8_sensor_criteria_pass": true,
+  "failed_sensor_checks": [],
+  "heldout_Native_guard": {
+    "actual_final_AMCL_XY_error_m": 0.038093908198989376,
+    "maximum_m": 0.25,
+    "pass": true
+  },
+  "actual_postswitch_AMCL_distinct_sources": [
+    3141702000000,
+    3142701000000,
+    3147501000000,
+    3148602000000,
+    3153300000000,
+    3154302000000
+  ],
+  "postphase_R8_scan_count": 81,
+  "selected_updates": [
+    {
+      "phase": "baseline",
+      "AMCL_scan_source_ns": 3122802000000,
+      "actual_cloud_particles": 501,
+      "unique_exact_poses": 176,
+      "cloud_weight_min_max": [
+        0.001996007984031936,
+        0.001996007984031936
+      ],
+      "actual_AMCL_Native_XY_error_m": 0.15775736481987324,
+      "actual_AMCL_Native_signed_yaw_error_rad": 0.005790492725242347,
+      "Native_bracket_ns": [
+        3122799000000,
+        3122817000000
+      ]
+    },
+    {
+      "phase": "lfp_post_1",
+      "AMCL_scan_source_ns": 3142701000000,
+      "actual_cloud_particles": 996,
+      "unique_exact_poses": 12,
+      "cloud_weight_min_max": [
+        0.001004016064257028,
+        0.001004016064257028
+      ],
+      "actual_AMCL_Native_XY_error_m": 0.03374061036200061,
+      "actual_AMCL_Native_signed_yaw_error_rad": 0.004309930999587763,
+      "Native_bracket_ns": [
+        3142686000000,
+        3142704000000
+      ]
+    },
+    {
+      "phase": "lfp_post_2",
+      "AMCL_scan_source_ns": 3148602000000,
+      "actual_cloud_particles": 2000,
+      "unique_exact_poses": 11,
+      "cloud_weight_min_max": [
+        0.0005,
+        0.0005
+      ],
+      "actual_AMCL_Native_XY_error_m": 0.03667159465215064,
+      "actual_AMCL_Native_signed_yaw_error_rad": 0.005043951523159285,
+      "Native_bracket_ns": [
+        3148590000000,
+        3148608000000
+      ]
+    },
+    {
+      "phase": "lfp_post_3_final",
+      "AMCL_scan_source_ns": 3154302000000,
+      "actual_cloud_particles": 2000,
+      "unique_exact_poses": 11,
+      "cloud_weight_min_max": [
+        0.0005,
+        0.0005
+      ],
+      "actual_AMCL_Native_XY_error_m": 0.038093908198989376,
+      "actual_AMCL_Native_signed_yaw_error_rad": 0.00560827304914624,
+      "Native_bracket_ns": [
+        3154293000000,
+        3154305000000
+      ]
+    }
+  ],
+  "cloud_header_processing_offsets_ns": [
+    69000000,
+    54000000,
+    84000000,
+    102000000
+  ],
+  "association": "Cloud headers are node processingtime; AMCL scanheader selects exactscan. Unique equalrawreceipts establish chronology, not identical acquisition header or callback-ID proof. Snapshots notretimed to tailend.",
+  "processing_assumption_correction": "Borrowed offline \u2264100ms header-offset assertion corrected before results/seals/Native; observed102ms retained. No runtimefreshness/predeclared criterion changed.",
+  "legacy_scope_note": "One underlying reusable sensor JSON scope string says3eventphase; records/selection/criteria contain the actual4 baseline+post1/2/3 snapshots. Frozen preNative outputs not rewritten.",
+  "camera": {
+    "camera_exit_receipt": 0,
+    "collection_completed": true,
+    "recording_only_pass": true,
+    "interrupted": false,
+    "dropped_by_reason": {},
+    "captured_images": 332,
+    "empty_images": 332,
+    "positive_images": 0,
+    "boxes": 0,
+    "all_frame_box_source_headers_and_PPMs_verified": true
+  },
+  "odometry": {
+    "scope": "Closed stationary odometry/receivedcommand evidence; silence on commandtopic is not proof of zero commands",
+    "source_identity": "6bafff53f278b0b4c5132988ef2f34fc0e0870881da8cfef2bd13b923804ea76",
+    "phases": [
+      {
+        "phase": "baseline",
+        "samples": 143,
+        "source_span_sim_sec": 5.112,
+        "max_linear_mps": 0.0,
+        "max_angular_rps": 0.0,
+        "gaps_over_300ms": 0,
+        "samples_exceeding_stop_threshold": 0,
+        "gate_pass": true
+      },
+      {
+        "phase": "lfp-post-1",
+        "samples": 142,
+        "source_span_sim_sec": 5.0760000000000005,
+        "max_linear_mps": 0.0,
+        "max_angular_rps": 0.0,
+        "gaps_over_300ms": 0,
+        "samples_exceeding_stop_threshold": 0,
+        "gate_pass": true
+      },
+      {
+        "phase": "lfp-post-2",
+        "samples": 142,
+        "source_span_sim_sec": 5.0760000000000005,
+        "max_linear_mps": 0.0,
+        "max_angular_rps": 0.0,
+        "gaps_over_300ms": 0,
+        "samples_exceeding_stop_threshold": 0,
+        "gate_pass": true
+      },
+      {
+        "phase": "lfp-post-3",
+        "samples": 141,
+        "source_span_sim_sec": 5.04,
+        "max_linear_mps": 0.0,
+        "max_angular_rps": 0.0,
+        "gaps_over_300ms": 0,
+        "samples_exceeding_stop_threshold": 0,
+        "gate_pass": true
+      },
+      {
+        "phase": "lfp-final-tail",
+        "samples": 485,
+        "source_span_sim_sec": 17.424,
+        "max_linear_mps": 0.0,
+        "max_angular_rps": 0.0,
+        "gaps_over_300ms": 0,
+        "samples_exceeding_stop_threshold": 0,
+        "gate_pass": true
+      }
+    ],
+    "all_phase_odom_stopped_and_gap_checks": true,
+    "received_command_samples": 0,
+    "maximum_abs_linear_command_component": null,
+    "maximum_abs_angular_z_command": null,
+    "no_motion_action_dispatch_static_script": true,
+    "action_worker_started": false,
+    "owning_run_script_sha256": "053109bd4480e92938bca45b22e74298ab30389768b60c74993f6e41306b77db"
+  },
+  "closure_and_restore": {
+    "capture_and_driver_exits": 0,
+    "all_capture_PIDs_absent": true,
+    "no_writable_bag_FDs_before_SQL": true,
+    "actual_model_restore_check": {
+      "phase": "restored",
+      "actual_model": "likelihood_field",
+      "actual_alpha4": 0.001,
+      "all_other_parameters_unchanged": true,
+      "pass": true
+    }
+  },
+  "earlier_failed_results_retained": [
+    "Original parentR20 smoke failed0/16/localization_recovery_wall_timeout",
+    "Privatealpha4 reference primary sensor criterion failed mean-to-LFpeak .1767767m>.1; notrelabeled bythisexperiment"
+  ],
+  "subsequent_candidate": {
+    "source_identity": "8a1913b4b46b1b5edb0a5bb81ed3b430b94ef8dae548827bc03b912ac67ba4d1",
+    "change": "OneYAMLmodel LF\u2192LFP plus explanatorycomment; alpha4.001unchanged",
+    "qualification_scope": "Selectedafterdiagnostic; this parent6b runtime test doesnot certifycandidate startup/transit/turn/person/fullmission behavior",
+    "actual_build": {
+      "prescribed_automated_command_exit": 0,
+      "command_results": {
+        "build": 0,
+        "env": 0,
+        "test": 0,
+        "search": 0,
+        "detector": 0,
+        "install": 0,
+        "source_identity_unchanged": true
+      },
+      "search_tests": 217,
+      "search_errors_failures_skips": [
+        0,
+        0,
+        0
+      ],
+      "detector_tests": 3,
+      "detector_errors_failures_skips": [
+        0,
+        0,
+        1
+      ],
+      "automated_result": "PASS",
+      "overall_result": "INCOMPLETE",
+      "Gazebo_live_qualification_proven_by_this_build": false
+    }
+  },
+  "limits": [
+    "Stationary sequential diagnostic uses inherited PF after prior experiments, not isolated A/B or freshstart",
+    "Repeated sameview updates are correlated; no reliability rate or missionwide accuracy bound",
+    "All332savedsourceimages empty; no positive personlocalization or marker confirmation evidence",
+    "Native only postseal; never selected profile, grid, criteria or robot motion",
+    "Three post-switch update windows and final tail health are separate from fourselected AMCL/cloud snapshots"
+  ],
+  "inputs": [
+    {
+      "path": "/tmp/cse180-stationary-lfp-closed-objective-20261202/final-review-manifest.json",
+      "bytes": 3172,
+      "sha256": "c65408fc2c61a6b484947dbac5bd4d419ada73ce57bb4b7fb7dc4fe6ae300f33"
+    },
+    {
+      "path": "/tmp/cse180-stationary-lfp-closed-objective-20261202/sensor-criteria-before-native-seal.json",
+      "bytes": 796,
+      "sha256": "491c1845e0b23d5e551f94a72b0de8962825c9ece3d5c0a17840c9858e6c0683"
+    },
+    {
+      "path": "/tmp/cse180-stationary-lfp-closed-objective-20261202/criteria-before-native.json",
+      "bytes": 7920,
+      "sha256": "87824203d672a9c7d23744a8e0125d186fbba4038c25ba0d0ac0e7c6a4a0524f"
+    },
+    {
+      "path": "/tmp/cse180-stationary-lfp-closed-objective-20261202/native-postscore.json",
+      "bytes": 5427,
+      "sha256": "9f15a6eca941af4845c7e490109ba7b411ad0c4db7b3f42a2149913c352df3f8"
+    },
+    {
+      "path": "/tmp/cse180-stationary-lfp-closed-objective-20261202/selection-before-native.json",
+      "bytes": 3546,
+      "sha256": "49da4fcc72a8f3244c82ff4d6568d55a8661e76aa3b39c7d8e7950305fadd864"
+    },
+    {
+      "path": "/tmp/cse180-stationary-lfp-closed-objective-20261202/support-summary-before-native.json",
+      "bytes": 82203,
+      "sha256": "24dcdf14e8c2d55195e90345d60868e978693872966f9332cf0fd42fab78156a"
+    },
+    {
+      "path": "/tmp/cse180-stationary-lfp-closed-objective-20261202/processing-offset-assumption-correction.json",
+      "bytes": 414,
+      "sha256": "3a6f9c75b7269799de09fea35e549b932b7f1ea84e27a36a1ccd1fefa1d24c8b"
+    },
+    {
+      "path": "/tmp/cse180-r20-spin-analysis-20261202/stationary-lfp-observer-audit.json",
+      "bytes": 10457,
+      "sha256": "381f7d79922b2780340fce0ee92d9e753b6eea526baba85b4795152bb644b5d7"
+    },
+    {
+      "path": "/tmp/cse180-r20-spin-analysis-20261202/stationary-lfp-source-only/SENSOR-ONLY-SEALED.json",
+      "bytes": 16106,
+      "sha256": "4363de20209cc02108ec1a7a2ed3c00301bed3c344556aafb2308c36f6ee4861"
+    },
+    {
+      "path": "/tmp/cse180-r20-spin-analysis-20261202/stationary-lfp-source-only/source-metrics.json",
+      "bytes": 22864,
+      "sha256": "df1fd983064a27676cadaef3ca6ab704a7fb8e021d16415cc120a826d63986e9"
+    },
+    {
+      "path": "/tmp/cse180-r20-spin-analysis-20261202/stationary-lfp-source-only/actual-postswitch-AMCL-updates.json",
+      "bytes": 787,
+      "sha256": "071feb171f1db3e95160157583ecf9dc237ee6e21cb1118e8b584e5b5675a46b"
+    },
+    {
+      "path": "/tmp/cse180-r20-spin-analysis-20261202/stationary-lfp-camera-audit.json",
+      "bytes": 71383,
+      "sha256": "2e8c1a6208d4e2445479e503b7e57bf1dcd6f5136d9f20068dc7bb7a25676793"
+    },
+    {
+      "path": "/tmp/cse180-r20-spin-analysis-20261202/stationary-lfp-odom-audit.json",
+      "bytes": 1893,
+      "sha256": "264d750fd6952f1177fed4c5b2f7c4ddcc9934d6c5d3c80b3da1f4b045904155"
+    },
+    {
+      "path": "/tmp/cse180-stationary-lfp-diagnostic-20261202/run-01/protocol.json",
+      "bytes": 2229,
+      "sha256": "232f5d22e36d34d3ee415285895689dcbf6f77010da3eade0eaba35749c49eb4"
+    },
+    {
+      "path": "/tmp/cse180-stationary-lfp-diagnostic-20261202/run-01/amcl-profile-before.yaml",
+      "bytes": 1873,
+      "sha256": "c0e87c63a22c070bb04062861886e163f37a350b7ededd40c8ba1f6e4960a7ee"
+    },
+    {
+      "path": "/tmp/cse180-stationary-lfp-diagnostic-20261202/run-01/amcl-profile-active.yaml",
+      "bytes": 1878,
+      "sha256": "45ad1937e680ec60380bb3682d6fc425c0f174d33402f56a489a0ea8d0a25fed"
+    },
+    {
+      "path": "/tmp/cse180-stationary-lfp-diagnostic-20261202/run-01/amcl-profile-restored.yaml",
+      "bytes": 1873,
+      "sha256": "c0e87c63a22c070bb04062861886e163f37a350b7ededd40c8ba1f6e4960a7ee"
+    },
+    {
+      "path": "/tmp/cse180-stationary-lfp-diagnostic-20261202/run-01/model-restore-check.json",
+      "bytes": 127,
+      "sha256": "7180fad371e6c7c1eaddcb8d640e1433e09f2ab5cc6f6a97672e23a405a1132e"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-amcl-lfp-candidate-01/acceptance/command-results.json",
+      "bytes": 127,
+      "sha256": "ebbb3817f52bbb41b8af2bfdd8ab8226f062cc50ae7fa4b0525f92cbc8cdbb12"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-amcl-lfp-candidate-01/acceptance/search-tests.log",
+      "bytes": 52,
+      "sha256": "b5cd1878fce7586e686b6b229d529a244de67f73c2b804730d632905ef09dca5"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-amcl-lfp-candidate-01/acceptance/detector-tests.log",
+      "bytes": 50,
+      "sha256": "4ccd88de7b5eefbc8d7250d6f3e74c0956d34f9678406007c8025ea01835cbc3"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-amcl-lfp-candidate-01/acceptance/acceptance.json",
+      "bytes": 32896,
+      "sha256": "fde7212dbf7f34b82e0cfd3655d4a70e8b7ac88ad03e3c061286c8c3edf11b69"
+    }
+  ]
+}

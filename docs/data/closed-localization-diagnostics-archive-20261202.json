@@ -1,0 +1,162 @@
+{
+  "scope": "Actual durable ignored CLOSED localization diagnostic archive only; failed criteria/partial exits stay unchanged",
+  "archive": "/MRTP/CSE180/src/CSE_180_Project/setup-logs/resumed-20261202/cse180-closed-localization-diagnostics-20261202.tgz",
+  "archive_bytes": 107574018,
+  "archive_sha256": "bf593b1722e0e482501e8920fd25d77f076db0f58dd97acc8a39c33eca1964ff",
+  "archive_regular_members_verified": 1357,
+  "payload_files_verified": 1351,
+  "payload_bytes_verified": 521136110,
+  "archive_metadata_files": 6,
+  "gzip_integrity_verified": true,
+  "member_set_exact": true,
+  "all_decompressed_member_sizes_and_SHA256_verified": true,
+  "all_original_payloads_unchanged_after_archive": true,
+  "closure_before_and_after_pass": true,
+  "saved_exact_tokens_verified_before": 19,
+  "bare_PID_absences_verified_before": 5,
+  "selected_writable_FDs_before_and_after": 0,
+  "SQLite_or_live_ROS_Gazebo_opened": false,
+  "active_world_or_detector_logs_included": false,
+  "stationary_LFP_analysis_included": false,
+  "final_project_or_mission_qualification_PASS_claimed": false,
+  "primary_sensor_criterion_PASS_inferred_from_zero_exits": false,
+  "selection": {
+    "path": "/tmp/cse180-closed-localization-diagnostics-archive-20261202/selection.json",
+    "bytes": 27912,
+    "sha256": "5b3b94759bca08ea694da920db0df958ecb13df91f5d55b94a05460aba7ab993"
+  },
+  "payload_manifest": {
+    "path": "/tmp/cse180-closed-localization-diagnostics-archive-20261202/payload-manifest.json",
+    "bytes": 554014,
+    "sha256": "e59cfcb6673e339671728d655b682dea24e1bfdccfe8fe7641f57e68a6917d4c"
+  },
+  "closure_before": {
+    "path": "/tmp/cse180-closed-localization-diagnostics-archive-20261202/closure-before.json",
+    "bytes": 6358,
+    "sha256": "143aa225e193b14eac0fb3dec99e97bb575af6242867e52dfeaf78d083b2b504"
+  },
+  "closure_after": {
+    "path": "/tmp/cse180-closed-localization-diagnostics-archive-20261202/closure-after.json",
+    "bytes": 6358,
+    "sha256": "2d00c81df07298c19809cb51a03db5fa9a11215852e35d907efe34db15603ede"
+  },
+  "recorded_utc": "2026-12-02T23:12:53.301079+00:00",
+  "archive_repository_relative_path": "setup-logs/resumed-20261202/cse180-closed-localization-diagnostics-20261202.tgz",
+  "raw_source_context_identity": "6bafff53f278b0b4c5132988ef2f34fc0e0870881da8cfef2bd13b923804ea76",
+  "observed_repository_identity_after_archive": "8a1913b4b46b1b5edb0a5bb81ed3b430b94ef8dae548827bc03b912ac67ba4d1",
+  "production_source_changed_by_archiving": false,
+  "preserved_exit_and_restoration_receipts": [
+    {
+      "root": "/tmp/cse180-r20-spin-diagnostic-v4-20261202/run-01",
+      "source_identity": "6bafff53f278b0b4c5132988ef2f34fc0e0870881da8cfef2bd13b923804ea76",
+      "actual_exit_files": {
+        "abort-bag.exit": "0",
+        "abort-camera.exit": "1",
+        "abort-native.exit": "1",
+        "driver.exit": "1"
+      },
+      "actual_restoration_receipts": {},
+      "qualification_or_sensor_criterion_PASS_inferred_from_exit0": false
+    },
+    {
+      "root": "/tmp/cse180-r20-spin-diagnostic-v5-20261202/run-01",
+      "source_identity": "6bafff53f278b0b4c5132988ef2f34fc0e0870881da8cfef2bd13b923804ea76",
+      "actual_exit_files": {
+        "camera.exit": "0",
+        "driver.exit": "0",
+        "native-poses.exit": "0",
+        "recorder.exit": "0",
+        "spin-minus-half-pi.exit": "0",
+        "spin-plus-half-pi.exit": "0"
+      },
+      "actual_restoration_receipts": {},
+      "qualification_or_sensor_criterion_PASS_inferred_from_exit0": false
+    },
+    {
+      "root": "/tmp/cse180-r20-spin-alpha4-default-option-20261202/run-01",
+      "source_identity": "6bafff53f278b0b4c5132988ef2f34fc0e0870881da8cfef2bd13b923804ea76",
+      "actual_exit_files": {
+        "abort-bag.exit": "0",
+        "abort-camera.exit": "1",
+        "abort-native.exit": "1",
+        "driver.exit": "1"
+      },
+      "actual_restoration_receipts": {},
+      "qualification_or_sensor_criterion_PASS_inferred_from_exit0": false
+    },
+    {
+      "root": "/tmp/cse180-r20-spin-alpha4-default-option-v2-20261202/run-01",
+      "source_identity": "6bafff53f278b0b4c5132988ef2f34fc0e0870881da8cfef2bd13b923804ea76",
+      "actual_exit_files": {
+        "camera.exit": "0",
+        "driver.exit": "0",
+        "native-poses.exit": "0",
+        "recorder.exit": "0",
+        "spin-minus-half-pi.exit": "0",
+        "spin-plus-half-pi.exit": "0"
+      },
+      "actual_restoration_receipts": {
+        "alpha4-restore-check.json": {
+          "scope": "Actual fullAMCLparameter readback comparison only; doesnot prove PFaccuracy",
+          "phase": "restored",
+          "actual_original_alpha4": 0.001,
+          "actual_alpha4": 0.001,
+          "all_other_parameters_unchanged": true,
+          "pass": true
+        }
+      },
+      "qualification_or_sensor_criterion_PASS_inferred_from_exit0": false
+    },
+    {
+      "root": "/tmp/cse180-stationary-lfp-diagnostic-20261202/run-01",
+      "source_identity": "6bafff53f278b0b4c5132988ef2f34fc0e0870881da8cfef2bd13b923804ea76",
+      "actual_exit_files": {
+        "camera.exit": "0",
+        "driver.exit": "0",
+        "native-poses.exit": "0",
+        "recorder.exit": "0"
+      },
+      "actual_restoration_receipts": {
+        "model-restore-check.json": {
+          "phase": "restored",
+          "actual_model": "likelihood_field",
+          "actual_alpha4": 0.001,
+          "all_other_parameters_unchanged": true,
+          "pass": true
+        }
+      },
+      "qualification_or_sensor_criterion_PASS_inferred_from_exit0": false
+    }
+  ],
+  "frozen_packet_rechecks": [
+    {
+      "path": "/tmp/cse180-r20-spin-v5-closed-cloud-objective-20261202/final-review-manifest.json",
+      "sha256": "c66d7201f121570608aa5e0a8a05ea15b3086d53ee1521c81e404027447fd857",
+      "declared_artifacts_reverified": 4,
+      "all_declared_hashes_match": true,
+      "production_or_acceptance_pass_claimed": false,
+      "all_predeclared_sensor_criteria_pass": null,
+      "failed_criteria": []
+    },
+    {
+      "path": "/tmp/cse180-r20-spin-alpha4-v2-closed-cloud-objective-20261202/final-review-manifest.json",
+      "sha256": "0998e69726aac7b7cef34fa00e1820c3af922b17a427a74740d22ea75e87dc7d",
+      "declared_artifacts_reverified": 7,
+      "all_declared_hashes_match": true,
+      "production_or_acceptance_pass_claimed": false,
+      "all_predeclared_sensor_criteria_pass": false,
+      "failed_criteria": [
+        "returned_mean_to_same_scan_sampled_LF_peak_xy_m_max"
+      ]
+    }
+  ],
+  "fixed_actual_world_review": {
+    "path": "/tmp/cse180-validation/20261202-amcl-r20-mission-01/world-review",
+    "fixed_files": 8,
+    "fixed_course_includes": 25,
+    "scope": "Saved actual RSP/physics/generated-scene review only; no active owner/log directory"
+  },
+  "deliberately_excluded_LFP_analysis": "/tmp/cse180-stationary-lfp-closed-objective-20261202 and stationary-lfp source/action/camera analysis siblings; separate final freeze required",
+  "long_build_trees_included": false,
+  "archiving_was_not_a_new_robot_test": true
+}

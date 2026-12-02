@@ -22,7 +22,9 @@ amcl:
     # Actual sensor limit; measured map-constraint gain, live accuracy pending.
     laser_max_range: 20.0
     laser_min_range: -1.0
-    laser_model_type: likelihood_field
+    # Stationary scoring comparison passed; fresh mission qualification pending.
+    # See docs/amcl-likelihood-scoring-diagnostic-20261202.md.
+    laser_model_type: likelihood_field_prob
     max_beams: 180
     max_particles: 2000
     min_particles: 500

@@ -1,0 +1,60 @@
+{
+  "scope": "Fresh prescribed build and automated checks for unqualified LFP configuration candidate; no live mission pass",
+  "source_identity": "8a1913b4b46b1b5edb0a5bb81ed3b430b94ef8dae548827bc03b912ac67ba4d1",
+  "parent_source_identity": "6bafff53f278b0b4c5132988ef2f34fc0e0870881da8cfef2bd13b923804ea76",
+  "change": "Only AMCL laser_model_type likelihood_field to likelihood_field_prob and explanatory YAML comments; alpha4 remains0.001",
+  "command": "bash scripts/acceptance.sh --automated --output-dir /tmp/cse180-validation/20261202-amcl-lfp-candidate-01/acceptance",
+  "driver_exit": 0,
+  "command_results": {
+    "build": 0,
+    "env": 0,
+    "test": 0,
+    "search": 0,
+    "detector": 0,
+    "install": 0,
+    "source_identity_unchanged": true
+  },
+  "search": {
+    "tests": 217,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0
+  },
+  "detector": {
+    "tests": 3,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 1
+  },
+  "overall": "INCOMPLETE",
+  "required_gates_pass": 7,
+  "required_gates_not_passed": 27,
+  "evidence": [
+    {
+      "path": "/tmp/cse180-validation/20261202-amcl-lfp-candidate-01/acceptance/command-results.json",
+      "bytes": 127,
+      "sha256": "ebbb3817f52bbb41b8af2bfdd8ab8226f062cc50ae7fa4b0525f92cbc8cdbb12"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-amcl-lfp-candidate-01/acceptance/build.log",
+      "bytes": 138,
+      "sha256": "60152c28845677bd4aa406038103e15796d44b244d912f298a3c2275a9a2b17f"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-amcl-lfp-candidate-01/acceptance/search-tests.log",
+      "bytes": 52,
+      "sha256": "b5cd1878fce7586e686b6b229d529a244de67f73c2b804730d632905ef09dca5"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-amcl-lfp-candidate-01/acceptance/detector-tests.log",
+      "bytes": 50,
+      "sha256": "4ccd88de7b5eefbc8d7250d6f3e74c0956d34f9678406007c8025ea01835cbc3"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-amcl-lfp-candidate-01/acceptance/acceptance.json",
+      "bytes": 32896,
+      "sha256": "fde7212dbf7f34b82e0cfd3655d4a70e8b7ac88ad03e3c061286c8c3edf11b69"
+    }
+  ],
+  "live_qualification": "PENDING"
+}
