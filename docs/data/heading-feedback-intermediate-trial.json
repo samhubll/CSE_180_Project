@@ -1,0 +1,1927 @@
+{
+  "scope": "Actual failed coupled intermediate-alpha/segmented-heading trial; no full/person/coverage acceptance",
+  "source_identity": "2c14e39ba1361f3cefec5c702bb3bc25697ff0b9044c87e8907251e995727c67",
+  "protocol": {
+    "scope": "Prospective coupled heading-feedback/intermediate translation-noise candidate; no causal attribution or adopted accuracy",
+    "changes": {
+      "alpha3": 0.02,
+      "alpha4": 0.001,
+      "heading_feedback_max_segment_rad": 0.7853981633974483,
+      "heading_feedback_max_segments": 8,
+      "heading_feedback_total_wall_sec": 45.0
+    },
+    "unchanged": "alpha1/2/5=.2; laser local8m all360 actual rays/.20median/.50P90/40support; exactimageTF/depth; innerXY/stopped1simdwell; outerview/homegates;shared2attempts; normalphysics1.0/.003/gravity-9.8",
+    "repetitions": 2,
+    "world": "Fresh course ordinary world legitimate configured initialpose then consecutive same-world16view/home runs; no native initialization or truth steering",
+    "native_adoption_guard": {
+      "all_credited_source_base_xy_error_max_m": 0.25,
+      "all_credited_source_base_yaw_error_max_rad": 0.1,
+      "retain_entire_mission_scan_and_home_error": true,
+      "scope": "Independent offline validation only, not person accuracy"
+    },
+    "pass_requires": "Both16requiredviews/actualhome/stopped/all7restored; raw/native/camera/source recorders; actualindependent creditednativeguard; inspecthome/native tail",
+    "failure_policy": "Preserve failed outcomes; do not run second after failed first; no threshold relaxation",
+    "rationale": "alpha3 intermediate bracket is exploratory not fitted noise. Atstraight.05m proposal sigma7.071mm vs1.581/.22.361mm endpoints. Segmented map-yaw feedback addresses observedrelativeSpin underrotation independently of unchanged strictactualgates.",
+    "heading_deadline_qualification": "Position correction within an active heading phase is also bounded by remaining45wall; this is stricter than prior effective Navigate240wall. Stop/cancel verification5wall remains bounded."
+  },
+  "mission": {
+    "status": "failed",
+    "reason": "heading_feedback_wall_timeout",
+    "mode": "smoke",
+    "views_completed": 12,
+    "views_required": 16,
+    "wall_duration": 391.105736717,
+    "sim_duration": 367.91700000000003,
+    "return": {
+      "action_result": "unverified",
+      "xy_error": -1.0,
+      "yaw_error": -1.0
+    },
+    "stopped": true,
+    "cleanup": {
+      "cancellation_responses_received": true,
+      "nav2_parameters_restored": true,
+      "worker_reaped": true
+    },
+    "actions": [
+      {
+        "action": "navigate",
+        "heading": 0,
+        "outcome": "success",
+        "target": {
+          "position_tolerance_m": 0.25,
+          "x": 0.664999999999999,
+          "y": -16.045,
+          "yaw": 0.0
+        },
+        "wall_sec": 82.860468913,
+        "waypoint": 1
+      },
+      {
+        "action": "spin",
+        "heading": 0,
+        "outcome": "success",
+        "target": {
+          "position_tolerance_m": 0.25,
+          "x": 0.664999999999999,
+          "y": -16.045,
+          "yaw": 0.0
+        },
+        "wall_sec": 6.446526105,
+        "waypoint": 1
+      },
+      {
+        "action": "spin",
+        "heading": 0,
+        "outcome": "success",
+        "target": {
+          "position_tolerance_m": 0.25,
+          "x": 0.664999999999999,
+          "y": -16.045,
+          "yaw": 0.0
+        },
+        "wall_sec": 6.197105784,
+        "waypoint": 1
+      },
+      {
+        "action": "spin",
+        "heading": 0,
+        "outcome": "success",
+        "target": {
+          "position_tolerance_m": 0.25,
+          "x": 0.664999999999999,
+          "y": -16.045,
+          "yaw": 0.0
+        },
+        "wall_sec": 5.503663095,
+        "waypoint": 1
+      },
+      {
+        "action": "spin",
+        "heading": 1,
+        "outcome": "success",
+        "target": {
+          "position_tolerance_m": 0.25,
+          "x": 0.664999999999999,
+          "y": -16.045,
+          "yaw": 0.7853981633974483
+        },
+        "wall_sec": 6.24761291,
+        "waypoint": 1
+      },
+      {
+        "action": "spin",
+        "heading": 2,
+        "outcome": "success",
+        "target": {
+          "position_tolerance_m": 0.25,
+          "x": 0.664999999999999,
+          "y": -16.045,
+          "yaw": 1.5707963267948966
+        },
+        "wall_sec": 6.294679167,
+        "waypoint": 1
+      },
+      {
+        "action": "spin",
+        "heading": 3,
+        "outcome": "success",
+        "target": {
+          "position_tolerance_m": 0.25,
+          "x": 0.664999999999999,
+          "y": -16.045,
+          "yaw": 2.356194490192345
+        },
+        "wall_sec": 6.54956795,
+        "waypoint": 1
+      },
+      {
+        "action": "spin",
+        "heading": 4,
+        "outcome": "success",
+        "target": {
+          "position_tolerance_m": 0.25,
+          "x": 0.664999999999999,
+          "y": -16.045,
+          "yaw": 3.141592653589793
+        },
+        "wall_sec": 6.348120677,
+        "waypoint": 1
+      },
+      {
+        "action": "spin",
+        "heading": 5,
+        "outcome": "success",
+        "target": {
+          "position_tolerance_m": 0.25,
+          "x": 0.664999999999999,
+          "y": -16.045,
+          "yaw": -2.356194490192345
+        },
+        "wall_sec": 6.25122772,
+        "waypoint": 1
+      },
+      {
+        "action": "spin",
+        "heading": 6,
+        "outcome": "success",
+        "target": {
+          "position_tolerance_m": 0.25,
+          "x": 0.664999999999999,
+          "y": -16.045,
+          "yaw": -1.5707963267948966
+        },
+        "wall_sec": 6.350842038,
+        "waypoint": 1
+      },
+      {
+        "action": "spin",
+        "heading": 7,
+        "outcome": "success",
+        "target": {
+          "position_tolerance_m": 0.25,
+          "x": 0.664999999999999,
+          "y": -16.045,
+          "yaw": -0.7853981633974483
+        },
+        "wall_sec": 6.248336302,
+        "waypoint": 1
+      },
+      {
+        "action": "navigate",
+        "heading": 0,
+        "outcome": "success",
+        "target": {
+          "position_tolerance_m": 0.05,
+          "x": 3.875,
+          "y": -15.655,
+          "yaw": 0.0
+        },
+        "wall_sec": 128.880605671,
+        "waypoint": 2
+      },
+      {
+        "action": "spin",
+        "heading": 0,
+        "outcome": "success",
+        "target": {
+          "position_tolerance_m": 0.05,
+          "x": 3.875,
+          "y": -15.655,
+          "yaw": 0.0
+        },
+        "wall_sec": 6.495941678,
+        "waypoint": 2
+      },
+      {
+        "action": "spin",
+        "heading": 0,
+        "outcome": "success",
+        "target": {
+          "position_tolerance_m": 0.05,
+          "x": 3.875,
+          "y": -15.655,
+          "yaw": 0.0
+        },
+        "wall_sec": 5.797931424,
+        "waypoint": 2
+      },
+      {
+        "action": "spin",
+        "heading": 1,
+        "outcome": "success",
+        "target": {
+          "position_tolerance_m": 0.05,
+          "x": 3.875,
+          "y": -15.655,
+          "yaw": 0.7853981633974483
+        },
+        "wall_sec": 6.501963797,
+        "waypoint": 2
+      },
+      {
+        "action": "spin",
+        "heading": 2,
+        "outcome": "success",
+        "target": {
+          "position_tolerance_m": 0.05,
+          "x": 3.875,
+          "y": -15.655,
+          "yaw": 1.5707963267948966
+        },
+        "wall_sec": 6.148783448,
+        "waypoint": 2
+      },
+      {
+        "action": "spin",
+        "heading": 3,
+        "outcome": "success",
+        "target": {
+          "position_tolerance_m": 0.05,
+          "x": 3.875,
+          "y": -15.655,
+          "yaw": 2.356194490192345
+        },
+        "wall_sec": 6.399248955,
+        "waypoint": 2
+      },
+      {
+        "action": "spin",
+        "heading": 4,
+        "outcome": "success",
+        "target": {
+          "position_tolerance_m": 0.05,
+          "x": 3.875,
+          "y": -15.655,
+          "yaw": 3.141592653589793
+        },
+        "wall_sec": 6.500790875,
+        "waypoint": 2
+      },
+      {
+        "action": "navigate",
+        "heading": 4,
+        "outcome": "success",
+        "target": {
+          "position_tolerance_m": 0.05,
+          "x": 3.875,
+          "y": -15.655,
+          "yaw": 3.141592653589793
+        },
+        "wall_sec": 30.922037447,
+        "waypoint": 2
+      }
+    ]
+  },
+  "second_trial": "NOTRUN afterfirstfailedmission",
+  "native": {
+    "acknowledge_gazebo_validation": true,
+    "allowed_absolute_native_ros_clock_delta_ns": 5000000000,
+    "clock_progressions": 76501,
+    "collection_completed": true,
+    "collection_wall_sec": 441.461761802,
+    "collector_binary_sha256": "a37dea4a333244b44e562dacd84c75e184550b04aacd7e9f5d3e5d86cd8cd0b6",
+    "collector_protocol_version": 2,
+    "collector_source_sha256": "e84b8a6e0c76e8f66785c25261ef9fdb0a995e0ae148bc5897290448b257351f",
+    "complete_row_bytes": 8520030,
+    "exact_native_model": "turtlebot4",
+    "fault": "",
+    "first_clock_ns": 98571000000,
+    "first_source_ns": 98571000000,
+    "identical_duplicates_ignored": 0,
+    "interpretation": "Recording integrity only. Native validation truth is never supplied to ROS, localization, goals or detections; no mission or accuracy PASS is inferred.",
+    "interrupted": false,
+    "interruption_signal": 0,
+    "last_clock_ns": 515079000000,
+    "last_source_ns": 515073000000,
+    "malformed_samples": 0,
+    "maximum_absolute_native_ros_clock_delta_ns": 312000000,
+    "maximum_output_bytes": 2147483648,
+    "maximum_samples": 8000000,
+    "maximum_source_gap_ns": 24000000,
+    "messages_without_exact_root": 0,
+    "mission_interval_covered": true,
+    "mission_mode": "smoke",
+    "mission_pass_claimed": false,
+    "mission_result_path": "/tmp/cse180-validation/20261202-heading-feedback-intermediate-01/trial-01/mission.json",
+    "mission_status": "failed",
+    "native_root_id": 136,
+    "native_topic": "/world/warehouse/pose/info",
+    "output_bytes": 8520030,
+    "output_path": "/tmp/cse180-validation/20261202-heading-feedback-intermediate-01/trial-01/native-poses.jsonl",
+    "output_sha256": "14af03b72f6f30c767604e6870a0193de64abe35fcd13a05068ab49c10a28695",
+    "pass": true,
+    "planned_collection_wall_sec": 1200.0,
+    "preclock_messages_ignored": 56,
+    "publishes_native_or_ros_data": false,
+    "ready": true,
+    "ready_wall_sec": 1.086382483,
+    "received_messages": 24012,
+    "recorded_samples": 23956,
+    "recording_checks_pass": true,
+    "rejections": {
+    },
+    "schema_version": 1,
+    "sends_motion_or_truth_seed": false,
+    "source_context_identity": "2c14e39ba1361f3cefec5c702bb3bc25697ff0b9044c87e8907251e995727c67",
+    "stop_reason": "matching_mission_terminal_and_native_tail",
+    "tool": "native_pose_capture",
+    "use_sim_time": true
+  },
+  "credited_native_guard": {
+    "scope": "Actual credited source-time base-pose guard only, not mission or person accuracy",
+    "source_identity": "2c14e39ba1361f3cefec5c702bb3bc25697ff0b9044c87e8907251e995727c67",
+    "views": 12,
+    "sources": 46,
+    "maximum_xy_error_m": 0.31128054535020244,
+    "maximum_yaw_error_rad": 0.023780916896333774,
+    "worst_xy": {
+      "source_ns": 294402000000,
+      "waypoint": 1,
+      "heading": 6,
+      "map_xyz": [
+        0.7714432875207582,
+        -16.134776419701886,
+        0.0
+      ],
+      "map_yaw": -1.5558347456174695,
+      "native": {
+        "xyz": [
+          0.7237296676812427,
+          -15.827174422966934,
+          -0.0044496486784399315
+        ],
+        "q": [
+          -0.001550571593642192,
+          -0.001559382737823976,
+          -0.7050988673987014,
+          0.7091055995028374
+        ],
+        "brackets_ns": [
+          294390000000,
+          294408000000
+        ]
+      },
+      "xy_error_m": 0.31128054535020244,
+      "yaw_error_rad": 0.009295185013079799
+    },
+    "worst_yaw": {
+      "source_ns": 442401000000,
+      "waypoint": 2,
+      "heading": 0,
+      "map_xyz": [
+        3.8682617006589277,
+        -15.682591946440596,
+        0.0
+      ],
+      "map_yaw": 0.014043917156795043,
+      "native": {
+        "xyz": [
+          3.682409422566926,
+          -15.661296725144608,
+          -0.004449648677140012
+        ],
+        "q": [
+          -1.0706174005488682e-05,
+          -0.002199052534913834,
+          -0.00486846886549349,
+          0.999985730930313
+        ],
+        "brackets_ns": [
+          442401000000,
+          442401000000
+        ]
+      },
+      "xy_error_m": 0.1870683183279087,
+      "yaw_error_rad": 0.023780916896333774
+    },
+    "pass": false,
+    "inputs": {
+      "/tmp/cse180-heading-feedback-intermediate-01-trial-01-offline/quick-credited.rb": "39ecdc43ca52e30ecc9a20b75d6c2f142fa078c546d39aa0099c63cd254ad49a",
+      "/MRTP/CSE180/src/CSE_180_Project/docs/validation-tools/pair-scan-motion-all-rays.rb": "577813e20b96a787c94d104ce8414200451584cbb272f75811bb753b00db6f11",
+      "/tmp/cse180-validation/20261202-heading-feedback-intermediate-01/trial-01/mission.json": "485c9ff938a41b448658cd522e9fedc204b16b89cfc4bdf19897f95f88e09a84",
+      "/tmp/cse180-validation/20261202-heading-feedback-intermediate-01/trial-01/native-poses.jsonl": "14af03b72f6f30c767604e6870a0193de64abe35fcd13a05068ab49c10a28695"
+    }
+  },
+  "source_cohort": {
+    "pass": true,
+    "a4_contract_pass": true,
+    "all_inputs_available": false,
+    "b3_motion_source_contract_pass": true,
+    "availability": {
+      "accepted": 318,
+      "accepted_fraction_all_received": 0.9436201780415431,
+      "dropped": 19,
+      "note": "Availability only, not a reliability or safety acceptance threshold; warmup and rejected sources remain counted."
+    },
+    "rejections": {
+    },
+    "arrival_age_sim_sec": {
+      "count": 318,
+      "maximum": 0.381,
+      "median": 0.264,
+      "minimum": 0.171,
+      "p95": 0.306
+    },
+    "b3_metrics": {
+      "bounded_history": true,
+      "image_time_tf": true,
+      "max_latency_sim_sec": 0.381,
+      "perception_during_motion": true,
+      "preserved_headers": true,
+      "processed_images": 318,
+      "processing_rate_sim_hz": 1.9999747637253789
+    },
+    "last_clock_ns": 298851000000,
+    "positive_boxes_with_verified_headers": 0,
+    "production_no_fake_points_verified": false,
+    "amcl": {
+      "age_sim_sec": 2.349,
+      "covariance": [
+        0.00035335886048226683,
+        -0.0007499669135473397,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        -0.0007499669135473397,
+        0.002863300575768335,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.002069060523783813
+      ],
+      "frame": "map",
+      "position_xy": [
+        0.7725200391742508,
+        -16.13216533598874
+      ],
+      "samples": 308,
+      "stamp_ns": 296502000000,
+      "valid": true
+    }
+  },
+  "camera": {
+    "acknowledge_validation": true,
+    "arrays_received": 792,
+    "budget_exhausted": false,
+    "capture_bytes": 178870903,
+    "captured_empty_images": 774,
+    "captured_images": 774,
+    "captured_nonempty_images": 0,
+    "clock_progressions": 39119,
+    "clock_warmup_skips": 3,
+    "collection_completed": true,
+    "collector_source_sha256": "ee75e17bf1f6d0ce271bc31298eeb427a6503f46bc834716e15107a4b7d858a8",
+    "dropped_by_reason": {
+    },
+    "empty_arrays": 774,
+    "end_reason": "matching_new_mission_terminal_and_wall_tail",
+    "fault": "",
+    "first_captured_source_ns": 128901000000,
+    "first_clock_ns": 121470000000,
+    "future_rgb_decisions": {
+      "promoted_in_order": 2
+    },
+    "future_rgb_deferred_received": 2,
+    "future_rgb_outcomes_accounted": true,
+    "future_rgb_pending_at_finish": 0,
+    "future_rgb_retained_after_finalization": 0,
+    "hashing": "Per-PPM SHA256 in frames.jsonl; independently run sha256sum frames.jsonl manifest.json images/*.ppm",
+    "interrupted": false,
+    "interruption_signal": 0,
+    "last_captured_source_ns": 515400000000,
+    "last_clock_ns": 515907000000,
+    "last_drop_source_ns_by_reason": {
+    },
+    "matching_mission_terminal_seen": true,
+    "mission_parse_retries": 0,
+    "mission_result_path": "/tmp/cse180-validation/20261202-heading-feedback-intermediate-01/trial-01/mission.json",
+    "mission_terminal_status": "failed",
+    "motion_or_publications": false,
+    "nonempty_arrays": 0,
+    "profile": {
+      "RGB_cache_order": "sorted source time; unique in-window late arrivals accepted",
+      "RGB_duplicate_scope": "retained headers only; identical content ignored, conflicting content fails recording",
+      "RGB_future_policy": "quarantine >100ms future until local clock >= source; no matching before release; reject after >5 wall seconds",
+      "RGB_matching": "exact nonzero source stamp and frame; no nearest/latest fallback",
+      "RGB_shared_cache_caps": "ready plus quarantined RGB:160 frames/64MiB;8simsec ready history unchanged",
+      "accepted_encoding": "rgb8",
+      "capture_empty_arrays": true,
+      "detection_source_order": "strictly increasing; v1 acceptance policy retained",
+      "detections_topic": "/people/detections",
+      "duration_wall_sec": 1200.0,
+      "history_maximum_bytes": 67108864,
+      "history_maximum_frames": 160,
+      "history_sim_sec": 8,
+      "maximum_capture_bytes": 1073741824,
+      "maximum_images": 5000,
+      "maximum_pending_arrays": 40,
+      "maximum_rgb_payload_bytes": 4194304,
+      "pending_wall_timeout_sec": 5,
+      "post_mission_tail_wall_sec": 1.0,
+      "rgb_topic": "/rgbd_camera/image",
+      "warmup_policy": "RGB caching active; valid arrays with source < first positive observed clock + warmup excluded",
+      "warmup_sim_sec": 7.0
+    },
+    "read_only": true,
+    "recognition_or_reliability_pass_claimed": false,
+    "recorder_protocol_version": 4,
+    "recording_only_pass": true,
+    "recording_status": "complete_after_matching_terminal",
+    "rgb_dispositions": {
+      "accepted_in_order": 3937,
+      "deferred_waiting_for_clock": 2
+    },
+    "rgb_dispositions_accounted": true,
+    "rgb_history_evictions": {
+      "age": 3860
+    },
+    "rgb_history_retained_bytes": 18201600,
+    "rgb_history_retained_frames": 79,
+    "rgb_received": 3939,
+    "rgb_shared_high_water_bytes": 19123200,
+    "rgb_shared_high_water_frames": 83,
+    "schema_version": 1,
+    "source_context_identity": "2c14e39ba1361f3cefec5c702bb3bc25697ff0b9044c87e8907251e995727c67",
+    "tool": "source_image_capture",
+    "truth_or_target_count_input": false,
+    "use_sim_time": true,
+    "wall_duration_sec": 418.804589359,
+    "warmup_excluded_array_callbacks": 15,
+    "warmup_excluded_empty_array_callbacks": 15,
+    "warmup_excluded_nonempty_array_callbacks": 0,
+    "warmup_excluded_timestamp_order": "first/last received excluded callbacks, not distinct-image counts",
+    "warmup_first_excluded_source_ns": 121401000000,
+    "warmup_first_positive_clock_ns": 121470000000,
+    "warmup_last_excluded_source_ns": 128400000000,
+    "warmup_rgb_caching_active": true,
+    "warmup_scope": "Predeclared startup source exclusion only; no post-cutoff missing RGB is excused",
+    "warmup_sim_sec": 7.0,
+    "warmup_source_cutoff_ns": 128470000000
+  },
+  "view_summary": {
+    "count": 12,
+    "sources": 46,
+    "all_strict_gates_verified": true,
+    "maximum_tight_xy_error_m": 0.04900036776838113,
+    "maximum_heading_error_rad": 0.040828847514338795,
+    "maximum_native_xy_error_m": 0.31128054535020244,
+    "maximum_native_yaw_error_rad": 0.023780916896333774
+  },
+  "camera_joins": {
+    "manifest": {
+      "acknowledge_validation": true,
+      "arrays_received": 792,
+      "budget_exhausted": false,
+      "capture_bytes": 178870903,
+      "captured_empty_images": 774,
+      "captured_images": 774,
+      "captured_nonempty_images": 0,
+      "clock_progressions": 39119,
+      "clock_warmup_skips": 3,
+      "collection_completed": true,
+      "collector_source_sha256": "ee75e17bf1f6d0ce271bc31298eeb427a6503f46bc834716e15107a4b7d858a8",
+      "dropped_by_reason": {
+      },
+      "empty_arrays": 774,
+      "end_reason": "matching_new_mission_terminal_and_wall_tail",
+      "fault": "",
+      "first_captured_source_ns": 128901000000,
+      "first_clock_ns": 121470000000,
+      "future_rgb_decisions": {
+        "promoted_in_order": 2
+      },
+      "future_rgb_deferred_received": 2,
+      "future_rgb_outcomes_accounted": true,
+      "future_rgb_pending_at_finish": 0,
+      "future_rgb_retained_after_finalization": 0,
+      "hashing": "Per-PPM SHA256 in frames.jsonl; independently run sha256sum frames.jsonl manifest.json images/*.ppm",
+      "interrupted": false,
+      "interruption_signal": 0,
+      "last_captured_source_ns": 515400000000,
+      "last_clock_ns": 515907000000,
+      "last_drop_source_ns_by_reason": {
+      },
+      "matching_mission_terminal_seen": true,
+      "mission_parse_retries": 0,
+      "mission_result_path": "/tmp/cse180-validation/20261202-heading-feedback-intermediate-01/trial-01/mission.json",
+      "mission_terminal_status": "failed",
+      "motion_or_publications": false,
+      "nonempty_arrays": 0,
+      "profile": {
+        "RGB_cache_order": "sorted source time; unique in-window late arrivals accepted",
+        "RGB_duplicate_scope": "retained headers only; identical content ignored, conflicting content fails recording",
+        "RGB_future_policy": "quarantine >100ms future until local clock >= source; no matching before release; reject after >5 wall seconds",
+        "RGB_matching": "exact nonzero source stamp and frame; no nearest/latest fallback",
+        "RGB_shared_cache_caps": "ready plus quarantined RGB:160 frames/64MiB;8simsec ready history unchanged",
+        "accepted_encoding": "rgb8",
+        "capture_empty_arrays": true,
+        "detection_source_order": "strictly increasing; v1 acceptance policy retained",
+        "detections_topic": "/people/detections",
+        "duration_wall_sec": 1200.0,
+        "history_maximum_bytes": 67108864,
+        "history_maximum_frames": 160,
+        "history_sim_sec": 8,
+        "maximum_capture_bytes": 1073741824,
+        "maximum_images": 5000,
+        "maximum_pending_arrays": 40,
+        "maximum_rgb_payload_bytes": 4194304,
+        "pending_wall_timeout_sec": 5,
+        "post_mission_tail_wall_sec": 1.0,
+        "rgb_topic": "/rgbd_camera/image",
+        "warmup_policy": "RGB caching active; valid arrays with source < first positive observed clock + warmup excluded",
+        "warmup_sim_sec": 7.0
+      },
+      "read_only": true,
+      "recognition_or_reliability_pass_claimed": false,
+      "recorder_protocol_version": 4,
+      "recording_only_pass": true,
+      "recording_status": "complete_after_matching_terminal",
+      "rgb_dispositions": {
+        "accepted_in_order": 3937,
+        "deferred_waiting_for_clock": 2
+      },
+      "rgb_dispositions_accounted": true,
+      "rgb_history_evictions": {
+        "age": 3860
+      },
+      "rgb_history_retained_bytes": 18201600,
+      "rgb_history_retained_frames": 79,
+      "rgb_received": 3939,
+      "rgb_shared_high_water_bytes": 19123200,
+      "rgb_shared_high_water_frames": 83,
+      "schema_version": 1,
+      "source_context_identity": "2c14e39ba1361f3cefec5c702bb3bc25697ff0b9044c87e8907251e995727c67",
+      "tool": "source_image_capture",
+      "truth_or_target_count_input": false,
+      "use_sim_time": true,
+      "wall_duration_sec": 418.804589359,
+      "warmup_excluded_array_callbacks": 15,
+      "warmup_excluded_empty_array_callbacks": 15,
+      "warmup_excluded_nonempty_array_callbacks": 0,
+      "warmup_excluded_timestamp_order": "first/last received excluded callbacks, not distinct-image counts",
+      "warmup_first_excluded_source_ns": 121401000000,
+      "warmup_first_positive_clock_ns": 121470000000,
+      "warmup_last_excluded_source_ns": 128400000000,
+      "warmup_rgb_caching_active": true,
+      "warmup_scope": "Predeclared startup source exclusion only; no post-cutoff missing RGB is excused",
+      "warmup_sim_sec": 7.0,
+      "warmup_source_cutoff_ns": 128470000000
+    },
+    "exit_code": 0,
+    "verified_ppms": 774,
+    "all_credited_sources_joined": true,
+    "mission_processed_distinct_sources": 731,
+    "mission_processed_sources_missing_camera": [
+
+    ],
+    "all_mission_processed_sources_joined": true,
+    "detector_performance_sources_in_capture_interval": 774,
+    "detector_performance_sources_without_ppm": [
+
+    ],
+    "home_recorded_pose_source_ns": 147060000000,
+    "missing_detector_sources_all_before_home": true,
+    "limitation": "Retain actual camera manifest status and exit; exact image joins are a separate diagnostic and never override a partial recorder outcome."
+  },
+  "scan_replay": {
+    "paired_source_count": 75,
+    "expected_observation_counts": {
+      "local": 75,
+      "full_sensor": 75
+    },
+    "exact_observation_counts": {
+      "local": 75,
+      "full_sensor": 75
+    },
+    "mismatch_count": 0,
+    "minimum_local_support": 91,
+    "maximum_local_support": 258,
+    "minimum_full_support": 122,
+    "state_transitions": {
+      "healthy->healthy": 71,
+      "rejected->healthy": 4
+    },
+    "maximum_native_xy_error_m": 0.3125344685951403,
+    "maximum_native_yaw_error_rad": 0.04963191689915747,
+    "maximum_physical_tilt_deg": 0.25199629925228284,
+    "local_rejected_sources": [
+
+    ]
+  },
+  "all_recorded_scan_metrics_replay_exact": true,
+  "actual_parameter_restoration": {
+    "scope": "read-only actual controller parameter dump after terminal cleanup",
+    "source_identity": "2c14e39ba1361f3cefec5c702bb3bc25697ff0b9044c87e8907251e995727c67",
+    "terminal_status": "failed",
+    "cleanup_reported": {
+      "cancellation_responses_received": true,
+      "nav2_parameters_restored": true,
+      "worker_reaped": true
+    },
+    "all_seven_restored": true,
+    "checks": {
+      "general_goal_checker.xy_goal_tolerance": {
+        "expected": 0.25,
+        "actual": 0.25,
+        "matches": true
+      },
+      "general_goal_checker.yaw_goal_tolerance": {
+        "expected": 0.25,
+        "actual": 0.25,
+        "matches": true
+      },
+      "general_goal_checker.stateful": {
+        "expected": true,
+        "actual": true,
+        "matches": true
+      },
+      "progress_checker.required_movement_radius": {
+        "expected": 0.5,
+        "actual": 0.5,
+        "matches": true
+      },
+      "FollowPath.GoalAngleCritic.threshold_to_consider": {
+        "expected": 0.5,
+        "actual": 0.5,
+        "matches": true
+      },
+      "FollowPath.PathAngleCritic.threshold_to_consider": {
+        "expected": 0.5,
+        "actual": 0.5,
+        "matches": true
+      },
+      "FollowPath.GoalAngleCritic.enabled": {
+        "expected": true,
+        "actual": true,
+        "matches": true
+      }
+    },
+    "mission_sha256": "485c9ff938a41b448658cd522e9fedc204b16b89cfc4bdf19897f95f88e09a84",
+    "dump_sha256": "0f083e8643242b4df078b49955aee755729434d9b387aa2c105ad2bd95024ba0"
+  },
+  "late_phase_events": [
+    {
+      "completed_ns": 470517000000,
+      "event": "view_completed",
+      "heading": 3,
+      "image_poses": [
+        {
+          "angular_speed": 0.0,
+          "base_transform_at_image": {
+            "rotation_xyzw": [
+              0.0,
+              0.0,
+              0.9265163663562471,
+              0.3762544655868105
+            ],
+            "translation": [
+              3.8388789416170717,
+              -15.688110499584477,
+              0.0
+            ]
+          },
+          "linear_speed": 0.0,
+          "optical_transform_at_image": {
+            "rotation_xyzw": [
+              -0.6513854159715287,
+              -0.2751309503847183,
+              0.27513095038471835,
+              0.651385415971529
+            ],
+            "translation": [
+              3.8816041048104877,
+              -15.729664325281949,
+              0.24353000000000002
+            ]
+          },
+          "source_ns": 468900000000,
+          "source_time_3d_tf_available": true,
+          "x": 3.8388789416170717,
+          "y": -15.688110499584477,
+          "yaw": 2.3700919289270463
+        },
+        {
+          "angular_speed": 0.0,
+          "base_transform_at_image": {
+            "rotation_xyzw": [
+              0.0,
+              0.0,
+              0.9265163663562471,
+              0.3762544655868105
+            ],
+            "translation": [
+              3.8388789416170717,
+              -15.688110499584477,
+              0.0
+            ]
+          },
+          "linear_speed": 0.0,
+          "optical_transform_at_image": {
+            "rotation_xyzw": [
+              -0.6513854159715287,
+              -0.2751309503847183,
+              0.27513095038471835,
+              0.651385415971529
+            ],
+            "translation": [
+              3.8816041048104877,
+              -15.729664325281949,
+              0.24353000000000002
+            ]
+          },
+          "source_ns": 469401000000,
+          "source_time_3d_tf_available": true,
+          "x": 3.8388789416170717,
+          "y": -15.688110499584477,
+          "yaw": 2.3700919289270463
+        },
+        {
+          "angular_speed": 0.0,
+          "base_transform_at_image": {
+            "rotation_xyzw": [
+              0.0,
+              0.0,
+              0.9265163663562471,
+              0.3762544655868105
+            ],
+            "translation": [
+              3.8388789416170717,
+              -15.688110499584477,
+              0.0
+            ]
+          },
+          "linear_speed": 0.0,
+          "optical_transform_at_image": {
+            "rotation_xyzw": [
+              -0.6513854159715287,
+              -0.2751309503847183,
+              0.27513095038471835,
+              0.651385415971529
+            ],
+            "translation": [
+              3.8816041048104877,
+              -15.729664325281949,
+              0.24353000000000002
+            ]
+          },
+          "source_ns": 469902000000,
+          "source_time_3d_tf_available": true,
+          "x": 3.8388789416170717,
+          "y": -15.688110499584477,
+          "yaw": 2.3700919289270463
+        }
+      ],
+      "settled_after_ns": 468461000000,
+      "sim_ns": 470517000000,
+      "source_stamps": [
+        468900000000,
+        469401000000,
+        469902000000
+      ],
+      "state": "collecting_views",
+      "stationary_since_ns": 467961000000,
+      "stationary_through_ns": 470484000000,
+      "target": {
+        "position_tolerance_m": 0.05,
+        "x": 3.875,
+        "y": -15.655,
+        "yaw": 2.356194490192345
+      },
+      "wall_elapsed_sec": 344.052670265,
+      "waypoint": 2
+    },
+    {
+      "event": "heading_feedback_started",
+      "maximum_segments": 8,
+      "sim_ns": 470517000000,
+      "state": "collecting_views",
+      "target": {
+        "position_tolerance_m": 0.05,
+        "x": 3.875,
+        "y": -15.655,
+        "yaw": 3.141592653589793
+      },
+      "wall_elapsed_sec": 344.052824455,
+      "wall_timeout_sec": 45.0
+    },
+    {
+      "event": "state",
+      "heading": 4,
+      "sim_ns": 470517000000,
+      "state": "turning",
+      "wall_elapsed_sec": 344.052848222,
+      "waypoint": 2
+    },
+    {
+      "angle": 0.7715007246627468,
+      "current_yaw": 2.3700919289270463,
+      "event": "heading_feedback_segment",
+      "pose_source_ns": 470556000000,
+      "remaining_wall_sec": 44.950543556999946,
+      "segment": 1,
+      "sim_ns": 470565000000,
+      "state": "turning",
+      "target_yaw": 3.141592653589793,
+      "wall_elapsed_sec": 344.102283356,
+      "xy_error_m": 0.04900036776838113,
+      "yaw_error_rad": 0.7715007246627468
+    },
+    {
+      "action": "spin",
+      "angle": 0.7715007246627468,
+      "attempt": 1,
+      "event": "action_started",
+      "sim_ns": 470565000000,
+      "state": "turning",
+      "target": {
+        "position_tolerance_m": 0.05,
+        "x": 3.875,
+        "y": -15.655,
+        "yaw": 3.141592653589793
+      },
+      "wall_elapsed_sec": 344.104377901,
+      "worker_pid": 1136805
+    },
+    {
+      "action": "spin",
+      "event": "action_result",
+      "exit_status": 0,
+      "path": "/tmp/cse180-validation/20261202-heading-feedback-intermediate-01/trial-01/mission.json.action-17-0.json",
+      "result": {
+        "accepted": true,
+        "clock_startup": {
+          "clock_type": 1,
+          "dedicated_clock_thread": true,
+          "first_positive_wall_sec": 1.701805518,
+          "last_source_ns": 474171000000,
+          "last_update_age_wall_sec": 6.9906e-05,
+          "minimum_discovery_wall_sec": 3.0,
+          "progressions": 116,
+          "publisher_count": 1,
+          "rewinds": 0,
+          "ros_time_active": true,
+          "wall_sec": 3.00416105
+        },
+        "mode": "spin",
+        "requested_fastdds_builtin_transports": "UDPv4",
+        "simulated_sec": 2.166,
+        "status": "success",
+        "wall_sec": 5.695509321
+      },
+      "sim_ns": 476523000000,
+      "state": "turning",
+      "wall_elapsed_sec": 350.604639914
+    },
+    {
+      "event": "state",
+      "heading": 4,
+      "sim_ns": 476523000000,
+      "state": "turning",
+      "wall_elapsed_sec": 350.604966727,
+      "waypoint": 2
+    },
+    {
+      "event": "state",
+      "heading": 4,
+      "sim_ns": 476763000000,
+      "state": "arrival_verification",
+      "wall_elapsed_sec": 350.855145746,
+      "waypoint": 2
+    },
+    {
+      "event": "arrival_gate_failed",
+      "sim_ns": 477789000000,
+      "state": "arrival_verification",
+      "target": {
+        "position_tolerance_m": 0.05,
+        "x": 3.875,
+        "y": -15.655,
+        "yaw": 3.141592653589793
+      },
+      "wall_elapsed_sec": 351.905543388,
+      "xy_error_m": 0.05551983374469619,
+      "yaw_error_rad": 0.03478761073588288
+    },
+    {
+      "event": "state",
+      "heading": 4,
+      "sim_ns": 477789000000,
+      "state": "traveling",
+      "wall_elapsed_sec": 351.905640758,
+      "waypoint": 2
+    },
+    {
+      "event": "nav2_goal_policy",
+      "goal_angle_activation_m": 0.020000000000000004,
+      "goal_angle_enabled": false,
+      "parameters_count": 7,
+      "path_angle_deactivation_m": 0.020000000000000004,
+      "progress_radius_m": 0.020000000000000004,
+      "sim_ns": 477789000000,
+      "state": "traveling",
+      "stateful": false,
+      "target": {
+        "position_tolerance_m": 0.05,
+        "x": 3.875,
+        "y": -15.655,
+        "yaw": 3.141592653589793
+      },
+      "wall_elapsed_sec": 351.905719072,
+      "xy_tolerance_m": 0.020000000000000004,
+      "yaw_tolerance_rad": 3.2
+    },
+    {
+      "action": "navigate",
+      "angle": 0.0,
+      "attempt": 2,
+      "event": "action_started",
+      "sim_ns": 477810000000,
+      "state": "traveling",
+      "target": {
+        "position_tolerance_m": 0.05,
+        "x": 3.875,
+        "y": -15.655,
+        "yaw": 3.141592653589793
+      },
+      "wall_elapsed_sec": 351.931777771,
+      "worker_pid": 1136975
+    },
+    {
+      "action": "navigate",
+      "event": "action_result",
+      "exit_status": 0,
+      "path": "/tmp/cse180-validation/20261202-heading-feedback-intermediate-01/trial-01/mission.json.action-18-1.json",
+      "result": {
+        "accepted": true,
+        "clock_startup": {
+          "clock_type": 1,
+          "dedicated_clock_thread": true,
+          "first_positive_wall_sec": 0.097345841,
+          "last_source_ns": 481353000000,
+          "last_update_age_wall_sec": 6.8617e-05,
+          "minimum_discovery_wall_sec": 3.0,
+          "progressions": 271,
+          "publisher_count": 1,
+          "rewinds": 0,
+          "ros_time_active": true,
+          "wall_sec": 3.008957846
+        },
+        "mode": "navigate",
+        "requested_fastdds_builtin_transports": "UDPv4",
+        "simulated_sec": 25.545,
+        "status": "success",
+        "wall_sec": 30.11456567
+      },
+      "sim_ns": 507186000000,
+      "state": "traveling",
+      "wall_elapsed_sec": 382.85313405
+    },
+    {
+      "event": "state",
+      "heading": 4,
+      "sim_ns": 507189000000,
+      "state": "arrival_verification",
+      "wall_elapsed_sec": 382.853640373,
+      "waypoint": 2
+    },
+    {
+      "event": "position_arrived_begin_heading_alignment",
+      "required_yaw_tolerance_rad": 0.17453292519943295,
+      "returning_home": false,
+      "sim_ns": 507237000000,
+      "state": "arrival_verification",
+      "target": {
+        "position_tolerance_m": 0.05,
+        "x": 3.875,
+        "y": -15.655,
+        "yaw": 3.141592653589793
+      },
+      "wall_elapsed_sec": 382.903772377,
+      "xy_error_m": 0.015512354390976667,
+      "yaw_error_rad": 0.9769665370104534
+    },
+    {
+      "event": "state",
+      "heading": 4,
+      "sim_ns": 507237000000,
+      "state": "turning",
+      "wall_elapsed_sec": 382.90406996,
+      "waypoint": 2
+    },
+    {
+      "angle": 0.7853981633974483,
+      "current_yaw": 2.1646261165793397,
+      "event": "heading_feedback_segment",
+      "pose_source_ns": 507276000000,
+      "remaining_wall_sec": 6.098757947999957,
+      "segment": 2,
+      "sim_ns": 507288000000,
+      "state": "turning",
+      "target_yaw": 3.141592653589793,
+      "wall_elapsed_sec": 382.954069378,
+      "xy_error_m": 0.015512354390976667,
+      "yaw_error_rad": 0.9769665370104534
+    },
+    {
+      "action": "spin",
+      "angle": 0.7853981633974483,
+      "attempt": 2,
+      "event": "action_started",
+      "sim_ns": 507291000000,
+      "state": "turning",
+      "target": {
+        "position_tolerance_m": 0.05,
+        "x": 3.875,
+        "y": -15.655,
+        "yaw": 3.141592653589793
+      },
+      "wall_elapsed_sec": 382.95725988,
+      "worker_pid": 1137652
+    },
+    {
+      "event": "state",
+      "heading": 4,
+      "sim_ns": 513012000000,
+      "state": "finalizing",
+      "wall_elapsed_sec": 389.054870805,
+      "waypoint": 2
+    },
+    {
+      "event": "nav2_parameters_restored",
+      "goal_angle_enabled": true,
+      "parameters_count": 7,
+      "sim_ns": 513081000000,
+      "state": "finalizing",
+      "success": true,
+      "wall_elapsed_sec": 389.125812736
+    },
+    {
+      "event": "state",
+      "heading": 4,
+      "sim_ns": 515043000000,
+      "state": "failed",
+      "wall_elapsed_sec": 391.104957231,
+      "waypoint": 2
+    }
+  ],
+  "heading_feedback_events": [
+    {
+      "event": "heading_feedback_started",
+      "maximum_segments": 8,
+      "sim_ns": 224397000000,
+      "state": "arrival_verification",
+      "target": {
+        "position_tolerance_m": 0.25,
+        "x": 0.664999999999999,
+        "y": -16.045,
+        "yaw": 0.0
+      },
+      "wall_elapsed_sec": 86.355051158,
+      "wall_timeout_sec": 45.0
+    },
+    {
+      "angle": 0.7853981633974483,
+      "current_yaw": -2.008943275395686,
+      "event": "heading_feedback_segment",
+      "pose_source_ns": 224424000000,
+      "remaining_wall_sec": 44.950669317999996,
+      "segment": 1,
+      "sim_ns": 224442000000,
+      "state": "turning",
+      "target_yaw": 0.0,
+      "wall_elapsed_sec": 86.404385139,
+      "xy_error_m": 0.07935791622260811,
+      "yaw_error_rad": 2.008943275395686
+    },
+    {
+      "angle": 0.7853981633974483,
+      "current_yaw": -1.1872483311846782,
+      "event": "heading_feedback_segment",
+      "pose_source_ns": 230724000000,
+      "remaining_wall_sec": 38.249307044999995,
+      "segment": 2,
+      "sim_ns": 230757000000,
+      "state": "turning",
+      "target_yaw": 0.0,
+      "wall_elapsed_sec": 93.10574695,
+      "xy_error_m": 0.08368132289331039,
+      "yaw_error_rad": 1.1872483311846782
+    },
+    {
+      "angle": 0.371894261830249,
+      "current_yaw": -0.371894261830249,
+      "event": "heading_feedback_segment",
+      "pose_source_ns": 236700000000,
+      "remaining_wall_sec": 31.854212614000005,
+      "segment": 3,
+      "sim_ns": 236736000000,
+      "state": "turning",
+      "target_yaw": 0.0,
+      "wall_elapsed_sec": 99.500841523,
+      "xy_error_m": 0.08389852758514849,
+      "yaw_error_rad": 0.371894261830249
+    },
+    {
+      "current_yaw": 0.022182183063078703,
+      "event": "heading_feedback_aligned",
+      "pose_source_ns": 241884000000,
+      "remaining_wall_sec": 26.250771526999998,
+      "segments": 3,
+      "sim_ns": 241896000000,
+      "state": "turning",
+      "wall_elapsed_sec": 105.104281687,
+      "xy_error_m": 0.09921527373793944,
+      "yaw_error_rad": 0.022182183063078703
+    },
+    {
+      "event": "heading_feedback_started",
+      "maximum_segments": 8,
+      "sim_ns": 244569000000,
+      "state": "collecting_views",
+      "target": {
+        "position_tolerance_m": 0.25,
+        "x": 0.664999999999999,
+        "y": -16.045,
+        "yaw": 0.7853981633974483
+      },
+      "wall_elapsed_sec": 107.804778473,
+      "wall_timeout_sec": 45.0
+    },
+    {
+      "angle": 0.7772642593308341,
+      "current_yaw": 0.008133904066614161,
+      "event": "heading_feedback_segment",
+      "pose_source_ns": 244584000000,
+      "remaining_wall_sec": 44.95170765899999,
+      "segment": 1,
+      "sim_ns": 244614000000,
+      "state": "turning",
+      "target_yaw": 0.7853981633974483,
+      "wall_elapsed_sec": 107.853072778,
+      "xy_error_m": 0.1057446629994969,
+      "yaw_error_rad": 0.7772642593308341
+    },
+    {
+      "current_yaw": 0.8239576342571816,
+      "event": "heading_feedback_aligned",
+      "pose_source_ns": 250560000000,
+      "remaining_wall_sec": 38.601766897999994,
+      "segments": 1,
+      "sim_ns": 250587000000,
+      "state": "turning",
+      "wall_elapsed_sec": 114.203014348,
+      "xy_error_m": 0.12005277391575532,
+      "yaw_error_rad": 0.038559470859733325
+    },
+    {
+      "event": "heading_feedback_started",
+      "maximum_segments": 8,
+      "sim_ns": 253215000000,
+      "state": "collecting_views",
+      "target": {
+        "position_tolerance_m": 0.25,
+        "x": 0.664999999999999,
+        "y": -16.045,
+        "yaw": 1.5707963267948966
+      },
+      "wall_elapsed_sec": 116.855363174,
+      "wall_timeout_sec": 45.0
+    },
+    {
+      "angle": 0.7635339621992777,
+      "current_yaw": 0.8072623645956188,
+      "event": "heading_feedback_segment",
+      "pose_source_ns": 253224000000,
+      "remaining_wall_sec": 44.951637088,
+      "segment": 1,
+      "sim_ns": 253263000000,
+      "state": "turning",
+      "target_yaw": 1.5707963267948966,
+      "wall_elapsed_sec": 116.90373029,
+      "xy_error_m": 0.12270551417916237,
+      "yaw_error_rad": 0.7635339621992777
+    },
+    {
+      "current_yaw": 1.5848323348615319,
+      "event": "heading_feedback_aligned",
+      "pose_source_ns": 259236000000,
+      "remaining_wall_sec": 38.551846611,
+      "segments": 1,
+      "sim_ns": 259248000000,
+      "state": "turning",
+      "wall_elapsed_sec": 123.303519803,
+      "xy_error_m": 0.12477158756248564,
+      "yaw_error_rad": 0.014036008066635297
+    },
+    {
+      "event": "heading_feedback_started",
+      "maximum_segments": 8,
+      "sim_ns": 261915000000,
+      "state": "collecting_views",
+      "target": {
+        "position_tolerance_m": 0.25,
+        "x": 0.664999999999999,
+        "y": -16.045,
+        "yaw": 2.356194490192345
+      },
+      "wall_elapsed_sec": 126.003717461,
+      "wall_timeout_sec": 45.0
+    },
+    {
+      "angle": 0.7760834153803842,
+      "current_yaw": 1.5801110748119607,
+      "event": "heading_feedback_segment",
+      "pose_source_ns": 261936000000,
+      "remaining_wall_sec": 44.949802675,
+      "segment": 1,
+      "sim_ns": 261966000000,
+      "state": "turning",
+      "target_yaw": 2.356194490192345,
+      "wall_elapsed_sec": 126.053934054,
+      "xy_error_m": 0.1257079918664137,
+      "yaw_error_rad": 0.7760834153803842
+    },
+    {
+      "current_yaw": 2.394425757608012,
+      "event": "heading_feedback_aligned",
+      "pose_source_ns": 268200000000,
+      "remaining_wall_sec": 38.247136337,
+      "segments": 1,
+      "sim_ns": 268230000000,
+      "state": "turning",
+      "wall_elapsed_sec": 132.75658446,
+      "xy_error_m": 0.12908107368217586,
+      "yaw_error_rad": 0.03823126741566707
+    },
+    {
+      "event": "heading_feedback_started",
+      "maximum_segments": 8,
+      "sim_ns": 270837000000,
+      "state": "collecting_views",
+      "target": {
+        "position_tolerance_m": 0.25,
+        "x": 0.664999999999999,
+        "y": -16.045,
+        "yaw": 3.141592653589793
+      },
+      "wall_elapsed_sec": 135.402815946,
+      "wall_timeout_sec": 45.0
+    },
+    {
+      "angle": 0.7634634718705477,
+      "current_yaw": 2.3781291817192454,
+      "event": "heading_feedback_segment",
+      "pose_source_ns": 270864000000,
+      "remaining_wall_sec": 44.950536438,
+      "segment": 1,
+      "sim_ns": 270888000000,
+      "state": "turning",
+      "target_yaw": 3.141592653589793,
+      "wall_elapsed_sec": 135.452280931,
+      "xy_error_m": 0.12811942183082736,
+      "yaw_error_rad": 0.7634634718705477
+    },
+    {
+      "current_yaw": -3.1065244282968663,
+      "event": "heading_feedback_aligned",
+      "pose_source_ns": 276588000000,
+      "remaining_wall_sec": 38.49725556000001,
+      "segments": 1,
+      "sim_ns": 276600000000,
+      "state": "turning",
+      "wall_elapsed_sec": 141.905561339,
+      "xy_error_m": 0.13020344032946388,
+      "yaw_error_rad": 0.035068225292926414
+    },
+    {
+      "event": "heading_feedback_started",
+      "maximum_segments": 8,
+      "sim_ns": 279228000000,
+      "state": "collecting_views",
+      "target": {
+        "position_tolerance_m": 0.25,
+        "x": 0.664999999999999,
+        "y": -16.045,
+        "yaw": -2.356194490192345
+      },
+      "wall_elapsed_sec": 144.554328175,
+      "wall_timeout_sec": 45.0
+    },
+    {
+      "angle": 0.7640641750373036,
+      "current_yaw": -3.1202586652296485,
+      "event": "heading_feedback_segment",
+      "pose_source_ns": 279252000000,
+      "remaining_wall_sec": 44.951263840999985,
+      "segment": 1,
+      "sim_ns": 279276000000,
+      "state": "turning",
+      "target_yaw": -2.356194490192345,
+      "wall_elapsed_sec": 144.603066125,
+      "xy_error_m": 0.1322475210804538,
+      "yaw_error_rad": 0.7640641750373036
+    },
+    {
+      "current_yaw": -2.3214598950038474,
+      "event": "heading_feedback_aligned",
+      "pose_source_ns": 285156000000,
+      "remaining_wall_sec": 38.648818052999985,
+      "segments": 1,
+      "sim_ns": 285177000000,
+      "state": "turning",
+      "wall_elapsed_sec": 150.905511917,
+      "xy_error_m": 0.13278863208385663,
+      "yaw_error_rad": 0.03473459518849742
+    },
+    {
+      "event": "heading_feedback_started",
+      "maximum_segments": 8,
+      "sim_ns": 287835000000,
+      "state": "collecting_views",
+      "target": {
+        "position_tolerance_m": 0.25,
+        "x": 0.664999999999999,
+        "y": -16.045,
+        "yaw": -1.5707963267948966
+      },
+      "wall_elapsed_sec": 153.603749908,
+      "wall_timeout_sec": 45.0
+    },
+    {
+      "angle": 0.7700166852342751,
+      "current_yaw": -2.3408130120291717,
+      "event": "heading_feedback_segment",
+      "pose_source_ns": 287856000000,
+      "remaining_wall_sec": 44.95078483499998,
+      "segment": 1,
+      "sim_ns": 287880000000,
+      "state": "turning",
+      "target_yaw": -1.5707963267948966,
+      "wall_elapsed_sec": 153.652967288,
+      "xy_error_m": 0.13760728213000092,
+      "yaw_error_rad": 0.7700166852342751
+    },
+    {
+      "current_yaw": -1.5434801496910224,
+      "event": "heading_feedback_aligned",
+      "pose_source_ns": 293796000000,
+      "remaining_wall_sec": 38.49817448599998,
+      "segments": 1,
+      "sim_ns": 293802000000,
+      "state": "turning",
+      "wall_elapsed_sec": 160.105577869,
+      "xy_error_m": 0.14136073595292967,
+      "yaw_error_rad": 0.02731617710387413
+    },
+    {
+      "event": "heading_feedback_started",
+      "maximum_segments": 8,
+      "sim_ns": 296430000000,
+      "state": "collecting_views",
+      "target": {
+        "position_tolerance_m": 0.25,
+        "x": 0.664999999999999,
+        "y": -16.045,
+        "yaw": -0.7853981633974483
+      },
+      "wall_elapsed_sec": 162.852249092,
+      "wall_timeout_sec": 45.0
+    },
+    {
+      "angle": 0.7712800476625727,
+      "current_yaw": -1.556678211060021,
+      "event": "heading_feedback_segment",
+      "pose_source_ns": 296460000000,
+      "remaining_wall_sec": 44.950730848000006,
+      "segment": 1,
+      "sim_ns": 296478000000,
+      "state": "turning",
+      "target_yaw": -0.7853981633974483,
+      "wall_elapsed_sec": 162.90152047,
+      "xy_error_m": 0.1387967588218733,
+      "yaw_error_rad": 0.7712800476625727
+    },
+    {
+      "current_yaw": -0.7433195699474904,
+      "event": "heading_feedback_aligned",
+      "pose_source_ns": 302508000000,
+      "remaining_wall_sec": 38.445836214999986,
+      "segments": 1,
+      "sim_ns": 302553000000,
+      "state": "turning",
+      "wall_elapsed_sec": 169.406416005,
+      "xy_error_m": 0.1353071753068512,
+      "yaw_error_rad": 0.0420785934499579
+    },
+    {
+      "event": "heading_feedback_started",
+      "maximum_segments": 8,
+      "sim_ns": 429498000000,
+      "state": "arrival_verification",
+      "target": {
+        "position_tolerance_m": 0.05,
+        "x": 3.875,
+        "y": -15.655,
+        "yaw": 0.0
+      },
+      "wall_elapsed_sec": 301.002123244,
+      "wall_timeout_sec": 45.0
+    },
+    {
+      "angle": 0.7853981633974483,
+      "current_yaw": -1.253669639290059,
+      "event": "heading_feedback_segment",
+      "pose_source_ns": 429516000000,
+      "remaining_wall_sec": 44.94907506300001,
+      "segment": 1,
+      "sim_ns": 429537000000,
+      "state": "turning",
+      "target_yaw": 0.0,
+      "wall_elapsed_sec": 301.053051235,
+      "xy_error_m": 0.010809063085161412,
+      "yaw_error_rad": 1.253669639290059
+    },
+    {
+      "angle": 0.4033249915215108,
+      "current_yaw": -0.4033249915215108,
+      "event": "heading_feedback_segment",
+      "pose_source_ns": 435924000000,
+      "remaining_wall_sec": 38.250245103,
+      "segment": 2,
+      "sim_ns": 435936000000,
+      "state": "turning",
+      "target_yaw": 0.0,
+      "wall_elapsed_sec": 307.751882055,
+      "xy_error_m": 0.02820398900092706,
+      "yaw_error_rad": 0.4033249915215108
+    },
+    {
+      "current_yaw": 0.03763196200529812,
+      "event": "heading_feedback_aligned",
+      "pose_source_ns": 441504000000,
+      "remaining_wall_sec": 32.400944745000004,
+      "segments": 2,
+      "sim_ns": 441516000000,
+      "state": "turning",
+      "wall_elapsed_sec": 313.601180697,
+      "xy_error_m": 0.02789823592572297,
+      "yaw_error_rad": 0.03763196200529812
+    },
+    {
+      "event": "heading_feedback_started",
+      "maximum_segments": 8,
+      "sim_ns": 444171000000,
+      "state": "collecting_views",
+      "target": {
+        "position_tolerance_m": 0.05,
+        "x": 3.875,
+        "y": -15.655,
+        "yaw": 0.7853981633974483
+      },
+      "wall_elapsed_sec": 316.354941892,
+      "wall_timeout_sec": 45.0
+    },
+    {
+      "angle": 0.7713542462406532,
+      "current_yaw": 0.014043917156795043,
+      "event": "heading_feedback_segment",
+      "pose_source_ns": 444204000000,
+      "remaining_wall_sec": 44.95352472100001,
+      "segment": 1,
+      "sim_ns": 444216000000,
+      "state": "turning",
+      "target_yaw": 0.7853981633974483,
+      "wall_elapsed_sec": 316.401417098,
+      "xy_error_m": 0.028402820042922283,
+      "yaw_error_rad": 0.7713542462406532
+    },
+    {
+      "current_yaw": 0.8226030707933906,
+      "event": "heading_feedback_aligned",
+      "pose_source_ns": 450576000000,
+      "remaining_wall_sec": 38.25409752999997,
+      "segments": 1,
+      "sim_ns": 450591000000,
+      "state": "turning",
+      "wall_elapsed_sec": 323.100843712,
+      "xy_error_m": 0.028255828842326726,
+      "yaw_error_rad": 0.03720490739594229
+    },
+    {
+      "event": "heading_feedback_started",
+      "maximum_segments": 8,
+      "sim_ns": 453234000000,
+      "state": "collecting_views",
+      "target": {
+        "position_tolerance_m": 0.05,
+        "x": 3.875,
+        "y": -15.655,
+        "yaw": 1.5707963267948966
+      },
+      "wall_elapsed_sec": 325.755001896,
+      "wall_timeout_sec": 45.0
+    },
+    {
+      "angle": 0.7749442517417486,
+      "current_yaw": 0.7958520750531479,
+      "event": "heading_feedback_segment",
+      "pose_source_ns": 453240000000,
+      "remaining_wall_sec": 44.95135972700001,
+      "segment": 1,
+      "sim_ns": 453282000000,
+      "state": "turning",
+      "target_yaw": 1.5707963267948966,
+      "wall_elapsed_sec": 325.803645004,
+      "xy_error_m": 0.028490969710298505,
+      "yaw_error_rad": 0.7749442517417486
+    },
+    {
+      "current_yaw": 1.622818748356243,
+      "event": "heading_feedback_aligned",
+      "pose_source_ns": 459216000000,
+      "remaining_wall_sec": 38.600487192,
+      "segments": 1,
+      "sim_ns": 459255000000,
+      "state": "turning",
+      "wall_elapsed_sec": 332.154517868,
+      "xy_error_m": 0.031006025938321944,
+      "yaw_error_rad": 0.05202242156134651
+    },
+    {
+      "event": "heading_feedback_started",
+      "maximum_segments": 8,
+      "sim_ns": 461895000000,
+      "state": "collecting_views",
+      "target": {
+        "position_tolerance_m": 0.05,
+        "x": 3.875,
+        "y": -15.655,
+        "yaw": 2.356194490192345
+      },
+      "wall_elapsed_sec": 334.851934852,
+      "wall_timeout_sec": 45.0
+    },
+    {
+      "angle": 0.7454769181250576,
+      "current_yaw": 1.6107175720672873,
+      "event": "heading_feedback_segment",
+      "pose_source_ns": 461916000000,
+      "remaining_wall_sec": 44.949382404000005,
+      "segment": 1,
+      "sim_ns": 461943000000,
+      "state": "turning",
+      "target_yaw": 2.356194490192345,
+      "wall_elapsed_sec": 334.902555635,
+      "xy_error_m": 0.03546765466170077,
+      "yaw_error_rad": 0.7454769181250576
+    },
+    {
+      "current_yaw": 2.3810445375779135,
+      "event": "heading_feedback_aligned",
+      "pose_source_ns": 467856000000,
+      "remaining_wall_sec": 38.49816085500004,
+      "segments": 1,
+      "sim_ns": 467862000000,
+      "state": "turning",
+      "wall_elapsed_sec": 341.353776751,
+      "xy_error_m": 0.04579696734193372,
+      "yaw_error_rad": 0.02485004738556862
+    },
+    {
+      "event": "heading_feedback_started",
+      "maximum_segments": 8,
+      "sim_ns": 470517000000,
+      "state": "collecting_views",
+      "target": {
+        "position_tolerance_m": 0.05,
+        "x": 3.875,
+        "y": -15.655,
+        "yaw": 3.141592653589793
+      },
+      "wall_elapsed_sec": 344.052824455,
+      "wall_timeout_sec": 45.0
+    },
+    {
+      "angle": 0.7715007246627468,
+      "current_yaw": 2.3700919289270463,
+      "event": "heading_feedback_segment",
+      "pose_source_ns": 470556000000,
+      "remaining_wall_sec": 44.950543556999946,
+      "segment": 1,
+      "sim_ns": 470565000000,
+      "state": "turning",
+      "target_yaw": 3.141592653589793,
+      "wall_elapsed_sec": 344.102283356,
+      "xy_error_m": 0.04900036776838113,
+      "yaw_error_rad": 0.7715007246627468
+    },
+    {
+      "angle": 0.7853981633974483,
+      "current_yaw": 2.1646261165793397,
+      "event": "heading_feedback_segment",
+      "pose_source_ns": 507276000000,
+      "remaining_wall_sec": 6.098757947999957,
+      "segment": 2,
+      "sim_ns": 507288000000,
+      "state": "turning",
+      "target_yaw": 3.141592653589793,
+      "wall_elapsed_sec": 382.954069378,
+      "xy_error_m": 0.015512354390976667,
+      "yaw_error_rad": 0.9769665370104534
+    }
+  ],
+  "qualified_profile": false,
+  "immutable_artifacts": [
+    {
+      "path": "/tmp/cse180-validation/20261202-heading-feedback-intermediate-01/protocol.json",
+      "bytes": 1783,
+      "sha256": "09d439dca28354bc3aab0d403ed972ffc4104cd412cb03e3e8dda40a253f5575"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-heading-feedback-intermediate-01/build.log",
+      "bytes": 265,
+      "sha256": "dfd6a158638e633ed7c07e33694c3d4abb510741c722aeb25ccdbd02dad229f1"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-heading-feedback-intermediate-01/build.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-heading-feedback-intermediate-01/build-driver.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-heading-feedback-intermediate-01/package-tests.exit",
+      "bytes": 6,
+      "sha256": "a17138988e1387532b5cb0bd7a23f18a11d537123873e67154dada3c6359e53e"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-heading-feedback-intermediate-01/search-tests.log",
+      "bytes": 52,
+      "sha256": "4a1549c8246824000a6667e047832a1af6e749b8bde87bbd118603dee79176d2"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-heading-feedback-intermediate-01/detector-tests.log",
+      "bytes": 50,
+      "sha256": "4ccd88de7b5eefbc8d7250d6f3e74c0956d34f9678406007c8025ea01835cbc3"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-heading-feedback-intermediate-01/physics-before.json",
+      "bytes": 328,
+      "sha256": "45fa11b766a84582ceea235223eeab6fb800a267a929744235ea4ebefbd785f2"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-heading-feedback-intermediate-01/deployed-binaries.json",
+      "bytes": 1735,
+      "sha256": "5d7fb2829558811b009ebea5bf8dca415959bc4d219c742766531910ad4aa75e"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-heading-feedback-intermediate-01/trial-01/mission.json",
+      "bytes": 162871,
+      "sha256": "485c9ff938a41b448658cd522e9fedc204b16b89cfc4bdf19897f95f88e09a84"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-heading-feedback-intermediate-01/trial-01/mission.json.events.jsonl",
+      "bytes": 130826,
+      "sha256": "ebf3a87b22f345a74eb22f28b6de79088f5996284bb0e074f2d2feb7c9f80bf7"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-heading-feedback-intermediate-01/trial-01/driver.exit",
+      "bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-heading-feedback-intermediate-01/trial-01/recorder.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-heading-feedback-intermediate-01/trial-01/native-poses.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-heading-feedback-intermediate-01/trial-01/camera.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-heading-feedback-intermediate-01/trial-01/source-safety-v2.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-heading-feedback-intermediate-01/trial-01/raw-bag/metadata.yaml",
+      "bytes": 8636,
+      "sha256": "8b26c984ebfdda12beb4579e304c57a68e49a4c9f0fc5b904db55c9f41138df2"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-heading-feedback-intermediate-01/trial-01/raw-bag/raw-bag_0.db3",
+      "bytes": 39862272,
+      "sha256": "bd85b3dd20281c848413c9f9169fc046472eea3597ee786c289807ac49559fd4"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-heading-feedback-intermediate-01/trial-01/controller-before.yaml",
+      "bytes": 3793,
+      "sha256": "0f083e8643242b4df078b49955aee755729434d9b387aa2c105ad2bd95024ba0"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-heading-feedback-intermediate-01/trial-01/controller-after.yaml",
+      "bytes": 3793,
+      "sha256": "0f083e8643242b4df078b49955aee755729434d9b387aa2c105ad2bd95024ba0"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-heading-feedback-intermediate-01/trial-01/parameter-restoration-check.json",
+      "bytes": 1428,
+      "sha256": "23a63868353b1aad066eddecb480fd449b0cebfb8a16f27886d04a6200aa4214"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-heading-feedback-intermediate-01/trial-01/camera/manifest.json",
+      "bytes": 4107,
+      "sha256": "fe47f5fa5f349ace3b1cf2393c6db6c8402fab1406f847a35361893f537c2e14"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-heading-feedback-intermediate-01/trial-01/native-poses.meta.json",
+      "bytes": 2260,
+      "sha256": "8b207ddccaae24a2f312879118e57a8490ba319f4b7ed0e26fc6a0ee7e8b811d"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-heading-feedback-intermediate-01/trial-01/native-poses.jsonl",
+      "bytes": 8520030,
+      "sha256": "14af03b72f6f30c767604e6870a0193de64abe35fcd13a05068ab49c10a28695"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-heading-feedback-intermediate-01/trial-01/source-safety-v2.json",
+      "bytes": 555445,
+      "sha256": "11ec08214c102fccaa146863563ce9edbed7b060f68c8a9e1fc24d5c7722e61b"
+    },
+    {
+      "path": "/tmp/cse180-heading-feedback-intermediate-01-trial-01-offline/audit.json",
+      "bytes": 408449,
+      "sha256": "6a058cb3ac58a1d962db01fee4ca3343532b2e310492e4cbabbd555f1f4213c2"
+    },
+    {
+      "path": "/tmp/cse180-heading-feedback-intermediate-01-trial-01-offline/analysis/comparison.json",
+      "bytes": 323829,
+      "sha256": "728cef71f4601e0a8df33d4aa57ee79ae92bb6856028b6114d7a83885305963a"
+    },
+    {
+      "path": "/tmp/cse180-heading-feedback-intermediate-01-trial-01-offline/quick-credited.json",
+      "bytes": 2277,
+      "sha256": "403b5f62f1a23d0dc1f2e0ab38221941ac70c4bec5fdb884fe4a44eea0e2ce3c"
+    },
+    {
+      "path": "/tmp/cse180-heading-feedback-intermediate-01-trial-01-offline/detector-log-through-camera-tail.txt",
+      "bytes": 713677,
+      "sha256": "5b8b48f57fdd0e7139095a4c722fed719e11324ee04cdc4d75dde9403c44a166"
+    }
+  ]
+}

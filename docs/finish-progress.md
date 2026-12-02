@@ -6,9 +6,9 @@ runs and use a new evidence path for each attempt.
 
 | Work | Current observed state |
 | --- | --- |
-| Build and scoped checks | Current normal-rate, full-ray, restored-alpha3 candidate passed166 search checks and3 detector checks, with no failures and one existing detector skip. |
+| Build and scoped checks | Segmented-heading/intermediate-noise source passed177 search checks and3 detector checks, no errors/failures and one existing detector skip. |
 | Perception | Existing source-time depth/TF, robust ROI and confirmation implementation retained. New source-safety capture verified 110 empty sources during turning/stationarity; positive production corroboration is still required. |
-| Transit, scan, return integration | Latest restored-alpha3 trial completed16/16 map-gated views but failed home yaw (.118154rad > .10) and independent credited native XY (.292021m > .25). Late base error reached about.73m. All four recorders and seven parameter restorations completed. No second repetition; no adopted final profile. Two consecutive final-source16-view/home passes remain required. |
+| Transit, scan, return integration | Latest coupled candidate failed12/16 when a legitimate position correction consumed the heading deadline. Credited native XY also failed at.311281m; all recorders/restorations passed. The earlier16-view trial failed home yaw and native accuracy. No final profile adopted; two consecutive final-source16-view/home passes remain required. |
 | Full default search | **0 completed**; complete route/person scoring/home evidence pending. |
 | Combined unknown-person/second-home search | **0 completed**; declared five-person full run pending. |
 | Controlled fault scenarios | **3/7 groups observed passing across recorded source versions**: unreachable goal, service/SIGINT cancellation, and the repeated clock interruption with8-view/home recovery. Earlier clock-pause recovery failed and is retained. Final-source corroboration and other groups remain pending. |
