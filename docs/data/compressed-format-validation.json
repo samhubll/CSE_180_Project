@@ -1,0 +1,261 @@
+{
+  "scope": "Actual stationary compressed-format and offline serialized-payload preservation check; no mission/reliability/continuity claim",
+  "pass": true,
+  "compressed_artifacts": [
+    {
+      "path": "/tmp/cse180-validation/20261202-compressed-format-01/raw-bag/raw-bag_0.db3.zstd",
+      "bytes": 833987,
+      "sha256": "d5161dbf62dad4ef8eb123092cf0342c44ac23f0305c3fe18cdaa45f00b100e1"
+    }
+  ],
+  "canonical_metadata_compression_mode": "FILE",
+  "conversion_preserves_all_recorded_messages_and_bytes": true,
+  "topics": {
+    "/amcl_pose": {
+      "count": 1,
+      "first_receipt_ns": 1425267000000,
+      "last_receipt_ns": 1425267000000,
+      "payload_sequence_sha256": "751a5cfb31c31b0096dbe066c543901b4ad6ce3f731524712111c642e8817de1"
+    },
+    "/map": {
+      "count": 1,
+      "first_receipt_ns": 1425540000000,
+      "last_receipt_ns": 1425540000000,
+      "payload_sequence_sha256": "fe3130919ea6b077e5c6095992697428c17861b9a110ab40e66a53af8020178d"
+    },
+    "/clock": {
+      "count": 12225,
+      "first_receipt_ns": 1425651000000,
+      "last_receipt_ns": 1462326000000,
+      "payload_sequence_sha256": "7176ca08f6746a342ffc118cf3fc43919235f839955ea44547a7c708bbcfd3ce"
+    },
+    "/tf": {
+      "count": 2081,
+      "first_receipt_ns": 1426122000000,
+      "last_receipt_ns": 1462326000000,
+      "payload_sequence_sha256": "de7ea4e8456d34b42a2eec579d0eca06db11682fe9d805cd9e9b615fea9ee3a4"
+    },
+    "/odom": {
+      "count": 996,
+      "first_receipt_ns": 1426623000000,
+      "last_receipt_ns": 1462326000000,
+      "payload_sequence_sha256": "48490402df6fe63f20975e004796c81b94b6933a23812cbe6e04d0a3cb711037"
+    },
+    "/rgbd_camera/camera_info": {
+      "count": 357,
+      "first_receipt_ns": 1427241000000,
+      "last_receipt_ns": 1462308000000,
+      "payload_sequence_sha256": "86048d70d2c40f4e8e5e5d17fb4ee91b2cb2a1bab351fc893481f389bdc068c3"
+    },
+    "/rgbd_camera/depth_image": {
+      "count": 348,
+      "first_receipt_ns": 1427580000000,
+      "last_receipt_ns": 1462245000000,
+      "payload_sequence_sha256": "72c5a93197605549b8a254c096c67ea9ee9a8e52e3b236e675b4735935873286"
+    },
+    "/tf_static": {
+      "count": 1,
+      "first_receipt_ns": 1427709000000,
+      "last_receipt_ns": 1427709000000,
+      "payload_sequence_sha256": "4e34291e6eccb8e3ae846dedc47ac68f01a64e6b5a2bbfd619b5f7e56b581c6a"
+    },
+    "/people/detections": {
+      "count": 70,
+      "first_receipt_ns": 1427742000000,
+      "last_receipt_ns": 1462218000000,
+      "payload_sequence_sha256": "8075ae169d1b64120b7a721adce5695ba201115a92ee93e93c2b0cbfc5263ed2"
+    },
+    "/scan": {
+      "count": 345,
+      "first_receipt_ns": 1427880000000,
+      "last_receipt_ns": 1462281000000,
+      "payload_sequence_sha256": "f23bec4828b1693c3c7a6d3eb96cf5fb7c5af9d10382c1221dc2f5f2d8fbe705"
+    },
+    "/rgbd_camera/image": {
+      "count": 332,
+      "first_receipt_ns": 1429134000000,
+      "last_receipt_ns": 1462245000000,
+      "payload_sequence_sha256": "20b4bab60990dce781e9ac6c8db359315d275e2ee66be57df7c2b64cf2dd8a21"
+    }
+  },
+  "absent_requested_topics": [
+    "/search/mission_status",
+    "/people/markers"
+  ],
+  "zero_message_topics": [
+    "/cmd_vel"
+  ],
+  "source_camera": {
+    "/rgbd_camera/camera_info": {
+      "count": 357,
+      "distinct_stamps": 357,
+      "first": {
+        "source_ns": 1426701000000,
+        "frame": "oakd_rgb_camera_optical_frame",
+        "model": "plumb_bob",
+        "k": [
+          221.76500407999384,
+          0.0,
+          160.0,
+          0.0,
+          221.76500407999382,
+          120.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "last": {
+        "source_ns": 1462302000000,
+        "frame": "oakd_rgb_camera_optical_frame",
+        "model": "plumb_bob",
+        "k": [
+          221.76500407999384,
+          0.0,
+          160.0,
+          0.0,
+          221.76500407999382,
+          120.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      }
+    },
+    "/rgbd_camera/depth_image": {
+      "count": 348,
+      "distinct_stamps": 348,
+      "first": {
+        "source_ns": 1427502000000,
+        "frame": "oakd_rgb_camera_optical_frame",
+        "encoding": "32FC1",
+        "step": 1280,
+        "payload_bytes": 307200
+      },
+      "last": {
+        "source_ns": 1462200000000,
+        "frame": "oakd_rgb_camera_optical_frame",
+        "encoding": "32FC1",
+        "step": 1280,
+        "payload_bytes": 307200
+      }
+    },
+    "/rgbd_camera/image": {
+      "count": 332,
+      "distinct_stamps": 332,
+      "first": {
+        "source_ns": 1429101000000,
+        "frame": "oakd_rgb_camera_optical_frame",
+        "encoding": "rgb8",
+        "step": 960,
+        "payload_bytes": 230400
+      },
+      "last": {
+        "source_ns": 1462200000000,
+        "frame": "oakd_rgb_camera_optical_frame",
+        "encoding": "rgb8",
+        "step": 960,
+        "payload_bytes": 230400
+      }
+    }
+  },
+  "exact_three_stream_source_matches": 332,
+  "full_fourteen_topic_mission_verified": false,
+  "sustained_compression_queue_pressure_or_split_verified": false,
+  "observed_at_utc": "2026-12-02T11:01:48Z",
+  "raw_root": "/tmp/cse180-validation/20261202-compressed-format-01",
+  "recorded_message_count": 16757,
+  "artifacts": [
+    {
+      "path": "/tmp/cse180-validation/20261202-compressed-format-01/run.sh",
+      "bytes": 1951,
+      "sha256": "c16a8146b926477a6848939d304ef354323783157a8e0a5ee46d12f527754fb3"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-compressed-format-01/bag-qos.yaml",
+      "bytes": 726,
+      "sha256": "b68e8fd35d09ac6c84554747e494f136b430d3efa54de3eee9515ddc94d583b2"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-compressed-format-01/start-utc.txt",
+      "bytes": 21,
+      "sha256": "8719738127a6f0f2c08281f8d48c101c780c5c07946f6a7938a68956e39baee8"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-compressed-format-01/end-utc.txt",
+      "bytes": 21,
+      "sha256": "670b41aec599c6234143b2a7241cb03e701fae71765f96c9e98f4154de35c743"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-compressed-format-01/driver.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-compressed-format-01/recorder.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-compressed-format-01/pid-dead.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-compressed-format-01/recorder-process.json",
+      "bytes": 1054,
+      "sha256": "d35dc396dc66e09193e1533b170f0369d538e574036e38a76588fb069f1370df"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-compressed-format-01/recorder.log",
+      "bytes": 3158,
+      "sha256": "4b28ace6949003e204f2d8462f2c88562fe8e68eac5fa8c89087f94bcfb0ef70"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-compressed-format-01/raw-bag/metadata.yaml",
+      "bytes": 10898,
+      "sha256": "087dda2a88ef80ef95adc2e73bdafc5b8a30231d12ffdd8719c9485e1232cf67"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-compressed-format-01/conversion/convert.yaml",
+      "bytes": 251,
+      "sha256": "2d7b530665707a65532002219b933d339c3916c30822dcc2548a613b058245ce"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-compressed-format-01/conversion/convert.log",
+      "bytes": 511,
+      "sha256": "23406d0f05747ccbb21e2daefbb94b4468c5023f9fcf75c0f444e84e79994f2a"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-compressed-format-01/conversion/convert.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-compressed-format-01/conversion/uncompressed/metadata.yaml",
+      "bytes": 10086,
+      "sha256": "6edf5254951526aced640690ac828be495ca9de0dee2bfe871f97c7b9726221e"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-compressed-format-01/conversion/uncompressed/uncompressed_0.db3",
+      "bytes": 188997632,
+      "sha256": "f4800786720e4cb9d4f8107fd2c19a26de3b15c635eef19dd082ff144c17872e"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-compressed-format-01/format-check.json",
+      "bytes": 5087,
+      "sha256": "b5543cae3bcc2f59fc30a3ae319a28cee40f19a0d3b9b679053582b26527313f"
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/validation-tools/check-compressed-format.rb",
+      "bytes": 5752,
+      "sha256": "ca7ca965cbc05b40756cc59e4e0bb336244ce70b68c2192ef18dada17fcc50c2"
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/validation-tools/offline-bag-cdr.rb",
+      "bytes": 3179,
+      "sha256": "159fa8ce8d68a6d23b6c70b34b2ad1656156d547195816a9ce28ecd6da220ec6"
+    }
+  ],
+  "limitation": "Actual stationary format test only. SourceRGB332/depth348/calibration357 differences retained; counts do not prove unobserved source continuity. Requested missionstatus/markers had noSearchpublisher; cmdvelzero. No full14topic/longsplit/queue/sustainedmissionperformance acceptance."
+}
