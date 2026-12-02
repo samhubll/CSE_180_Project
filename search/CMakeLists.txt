@@ -32,6 +32,11 @@ find_package(std_srvs REQUIRED)
 find_package(nlohmann_json REQUIRED)
 find_package(rcl_interfaces REQUIRED)
 find_package(action_msgs REQUIRED)
+find_package(nav2_controller REQUIRED)
+find_package(nav2_core REQUIRED)
+find_package(nav2_costmap_2d REQUIRED)
+find_package(rclcpp_lifecycle REQUIRED)
+find_package(pluginlib REQUIRED)
 
 # Embed the same identity used by the acceptance collector. Changing source,
 # tests, dependencies or run scripts reconfigures this build and its identity.
@@ -49,6 +54,17 @@ add_library(mission_core src/mission.cpp)
 target_include_directories(mission_core PUBLIC include)
 add_library(localization_quality src/localization_quality.cpp)
 target_include_directories(localization_quality PUBLIC include)
+add_library(stable_goal_checker SHARED src/stable_goal_checker.cpp)
+target_include_directories(stable_goal_checker PUBLIC
+  $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
+  $<INSTALL_INTERFACE:include>)
+ament_target_dependencies(stable_goal_checker
+  rclcpp rclcpp_lifecycle geometry_msgs rcl_interfaces
+  nav2_controller nav2_core nav2_costmap_2d pluginlib)
+pluginlib_export_plugin_description_file(nav2_core stable_goal_checker_plugin.xml)
+install(TARGETS stable_goal_checker LIBRARY DESTINATION lib)
+install(FILES include/search/stable_goal_checker.hpp include/search/goal_stability.hpp
+  DESTINATION include/search)
 add_executable(navigator_worker src/navigator_worker.cpp)
 target_link_libraries(navigator_worker nlohmann_json::nlohmann_json)
 ament_target_dependencies(navigator_worker navigation rclcpp rclcpp_action geometry_msgs)
@@ -84,6 +100,8 @@ if(BUILD_TESTING)
   target_link_libraries(test_mission mission_core)
   ament_add_gtest(test_localization_quality test/test_localization_quality.cpp)
   target_link_libraries(test_localization_quality localization_quality)
+  ament_add_gtest(test_goal_stability test/test_goal_stability.cpp)
+  target_include_directories(test_goal_stability PRIVATE include)
   add_executable(score_mission test/score_mission.cpp)
   target_link_libraries(score_mission nlohmann_json::nlohmann_json)
   install(TARGETS score_mission DESTINATION lib/${PROJECT_NAME})

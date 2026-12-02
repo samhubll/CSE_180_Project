@@ -1,0 +1,6 @@
+<?xml version="1.0"?>
+<library path="stable_goal_checker">
+  <class type="search::StableGoalChecker" base_class_type="nav2_core::GoalChecker">
+    <description>Current pose and stopped velocity held continuously in simulated time.</description>
+  </class>
+</library>

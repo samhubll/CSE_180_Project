@@ -89,9 +89,13 @@ controller_server:
       movement_time_allowance: 10.0
     general_goal_checker:
       stateful: true
-      plugin: nav2_controller::SimpleGoalChecker
+      # Keep the action active through transient pose/velocity crossings.
+      plugin: search::StableGoalChecker
       xy_goal_tolerance: 0.25
       yaw_goal_tolerance: 0.25
+      trans_stopped_velocity: 0.01
+      rot_stopped_velocity: 0.02
+      settle_duration: 1.0
     FollowPath:
       plugin: nav2_mppi_controller::MPPIController
       time_steps: 56
