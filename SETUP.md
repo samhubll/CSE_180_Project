@@ -272,6 +272,10 @@ bash scripts/measure-trial.sh "$TRIAL_LABEL" "$TARGET_MODEL" \
 ```
 
 Production never reads the independent [scenario catalog](docs/scenarios.json).
+The predeclared [protocol v2](docs/added-placement-protocol.md) combines the
+three added placements and second-home check in one full five-person run;
+individual visibility evidence and unchanged scoring remain required.
+
 Score actual complete or failed results with the C++ one-to-one scorer:
 
 ```bash
@@ -282,8 +286,8 @@ ros2 run search score_mission "$MISSION_RESULT" docs/scenarios.json \
 It reports misses/extras and requires at least two source images and at most
 0.5 m horizontal error per one-to-one match. A failed/short mission cannot
 produce a full-search scoring PASS. The scorer's synthetic `--self-test`
-checks mechanics only. Added-person success scenarios and close-pair
-limitations need their own actual runs.
+checks mechanics only. The combined added-person search and close-pair
+diagnostic each need actual evidence.
 
 The C++ uncertainty fixture and other bounded injections are documented in
 [failure-test-protocol.md](docs/failure-test-protocol.md). For example, during

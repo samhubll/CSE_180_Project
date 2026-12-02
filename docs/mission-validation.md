@@ -163,11 +163,15 @@ in independent validation evidence. A bad spawn/collision or failure to achieve
 the locked partial-occlusion condition is an explicit setup failure; it must
 not be relabeled as a passed diagnostic after seeing the result.
 
-Run fresh full searches for `default-world`, `added-ordinary`, `added-partial`,
-`added-weak-pocket` and `second-start`, using unique result paths and fresh
-tracks. Production receives no truth file or expected count. For a second
-start, legitimately navigate first, then record the new actual localized home.
-Score completed or failed runs independently, retaining both:
+The [protocol v2](added-placement-protocol.md), declared before any added-case
+execution, requires a separate `default-world` full run, then
+`added-combined-second-start`: all three added fixtures plus both defaults in
+one full search from a legitimately reached second home. E1–E4 explicitly
+share that mission; the original isolated variants are archived **UNRUN**.
+Use unique result paths and fresh tracks. Production receives no truth file or
+expected count. Navigate legitimately first and record the actual second home,
+at least 1 m from the default run's actual home. Score completed or failed
+runs independently, retaining both:
 
 ```bash
 ros2 run search score_mission "$run_dir/full.json" \
@@ -176,10 +180,12 @@ ros2 run search score_mission "$run_dir/full.json" \
 
 After successful smoke integration, prepare the default case with
 `bash scripts/scenario-fixture.sh --restore-defaults` and save a new native
-snapshot before its fresh full run. For each required added-person case,
-restore defaults, use `--spawn SCENARIO_ID`, save the native placement and
-actual source-image visibility evidence, then run a fresh full mission and
-score it with that same scenario ID. Use `--remove SCENARIO_ID` after the
+snapshot before its fresh full run. For the combined case, restore defaults,
+use `--spawn added-combined-second-start`, save all three native placements
+and their individual source-image visibility evidence, then run a fresh full
+mission and score all five people with that same scenario ID. Ordinary
+full-body visibility and the locked partial-occlusion condition remain required.
+Use `--remove added-combined-second-start` after the
 mission. The bounded helper records its exact requests and native state;
 follow [scenario-fixture.md](scenario-fixture.md). A service acknowledgement
 without verified native insertion is a setup failure. Do not score a scenario

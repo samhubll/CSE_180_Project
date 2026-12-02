@@ -1,0 +1,12 @@
+{
+  "declared_at_utc": "2026-12-01T23:59:40Z",
+  "prior_files_sha256": {
+    "docs/scenarios.json": "c77da0adfe0f179b6cc850d3544fe004ae9be93f6672b1bf92607f71ba4c31d5",
+    "docs/acceptance-requirements.json": "0fba1c44a30e2ee49a156f01f0d03e3335d68638b7cd426e2bdfb2683d7dc85b"
+  },
+  "added_placement_runs_executed_before_change": 0,
+  "default_full_successes_before_change": 0,
+  "reason": "Exercise simultaneous added placements and actual second-home behavior in one complete scored mission, with explicit shared evidence and unchanged hard criteria.",
+  "production_source_or_validator_changed": false,
+  "original_failed_case_relabelled": false
+}

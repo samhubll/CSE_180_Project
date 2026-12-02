@@ -2,7 +2,11 @@
 
 This helper prepares **validation only**. Production search, detector and
 waypoint planning never read `docs/scenarios.json` or call this script. The
-catalog is the sole source of fixture model names and positions. Creating or
+catalog is the sole source of fixture model names and positions. The current
+[protocol v2](added-placement-protocol.md) uses `added-combined-second-start`
+for the shared E1–E4 full run. Isolated variants below remain additional,
+unrun alternatives; they are not evidence that separate searches occurred.
+Creating or
 restoring a fixture does not certify visibility, recognition, localization,
 full-route execution or scenario success.
 
@@ -73,7 +77,7 @@ service failures retain their evidence and ownership of acknowledged creates;
 check those records before recovery. A missing default model must be repaired
 by restoring/relaunching the actual default world, not by inventing a model.
 
-The three required added-person cases still need camera inspection. In
+The three required added-person placements still need camera inspection. In
 particular, the locked partial case requires a full head and contiguous upper
 torso visible while the shelf hides some lower body. A blocked spawn,
 intersection or failure to achieve that condition remains a setup failure;

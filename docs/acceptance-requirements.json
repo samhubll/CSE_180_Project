@@ -2,42 +2,287 @@
   "schema_version": 1,
   "description": "Full acceptance is conjunctive. Required missing, blocked, failed, stale or pending evidence returns nonzero. Oral demonstration preparation is separate.",
   "requirements": [
-    {"id": "A1", "group": "A", "required": true, "kind": "automated", "scenario_id": "build-tests", "title": "Documented build of search and detector succeeds"},
-    {"id": "A2", "group": "A", "required": true, "kind": "automated", "scenario_id": "build-tests", "title": "Fresh scoped package tests, including mission tests, pass"},
-    {"id": "A3", "group": "A", "required": true, "kind": "automated", "scenario_id": "build-tests", "title": "Installed executables/resources, dependencies and detector weights exist"},
-    {"id": "A4", "group": "A", "required": true, "kind": "observed", "scenario_id": "default-world", "title": "Live sim clock, camera contract, map/AMCL topic type/QoS, TF and simulated-time parameters verified"},
-    {"id": "B1", "group": "B", "required": true, "kind": "automated", "scenario_id": "build-tests", "title": "Perception geometry, malformed depth/time and input filtering checks pass"},
-    {"id": "B2", "group": "B", "required": true, "kind": "observed", "scenario_id": "default-world", "title": "Distinct-image confirmation, 0.6 m merging and stable marker reset/reconnect verified"},
-    {"id": "B3", "group": "B", "required": true, "kind": "observed", "scenario_id": "default-world", "title": "Live moving/turning source-time TF, preserved headers, measured latency/rate and bounded history verified"},
-    {"id": "C1", "group": "C", "required": true, "kind": "automated", "scenario_id": "build-tests", "title": "Mission success/failure/rejection/cancel/timeout and bounded-retry tests pass"},
-    {"id": "C2", "group": "C", "required": true, "kind": "automated", "scenario_id": "build-tests", "title": "XY/yaw, stationary settling/dwell, fresh unique post-settle images and empty-array view-credit tests pass"},
-    {"id": "C3", "group": "C", "required": true, "kind": "automated", "scenario_id": "build-tests", "title": "Missing evidence, unreachable goal and failed home return cannot produce completed status"},
-    {"id": "D1", "group": "D", "required": true, "kind": "observed", "scenario_id": "default-world", "title": "Restored default world, legitimate localization, fresh tracks and no competing goals documented"},
-    {"id": "D2", "group": "D", "required": true, "kind": "mission", "scenario_id": "default-world", "title": "Full default route actually executed with all required valid views"},
-    {"id": "D3", "group": "D", "required": true, "kind": "scoring", "scenario_id": "default-world", "title": "One-to-one default people matches each within 0.5 m, at least two images, no extras"},
-    {"id": "D4", "group": "D", "required": true, "kind": "mission", "scenario_id": "default-world", "title": "Actual home XY/yaw return, action success, stopped motion and bounded finalization verified"},
-    {"id": "D5", "group": "D", "required": true, "kind": "observed", "scenario_id": "default-world", "title": "Final stable people list, observations and wall/sim mission duration recorded"},
-    {"id": "E1", "group": "E", "required": true, "kind": "scoring", "scenario_id": "added-ordinary", "title": "Full scored search finds independently added ordinary visible person without misses/extras"},
-    {"id": "E2", "group": "E", "required": true, "kind": "scoring", "scenario_id": "added-partial", "title": "Full scored search passes locked visible partial-shelf-occlusion scenario"},
-    {"id": "E3", "group": "E", "required": true, "kind": "scoring", "scenario_id": "added-weak-pocket", "title": "Full scored search passes independently placed weak-coverage person scenario"},
-    {"id": "E4", "group": "E", "required": true, "kind": "mission", "scenario_id": "second-start", "title": "Full search from a second legitimate start returns to its recorded home"},
-    {"id": "E5", "group": "E", "required": true, "kind": "observed", "scenario_id": "temporary-obstacle", "title": "Temporary obstacle triggers avoidance/replanning or bounded failure, then successful recovery after removal"},
-    {"id": "E6", "group": "E", "required": true, "kind": "diagnostic", "scenario_id": "close-pair", "title": "Close-pair merge diagnostic actually measured and limitations reported"},
-    {"id": "E7", "group": "E", "required": true, "kind": "coverage", "scenario_id": "geometry", "title": "Final geometry and execution tolerances leave no unexplained reachable/open-area gap"},
-    {"id": "F1", "group": "F", "required": true, "kind": "failure_handling", "scenario_id": "failure-unreachable", "title": "Unreachable/rejected/aborted/timed-out navigation safely bounded and explicitly incomplete"},
-    {"id": "F2", "group": "F", "required": true, "kind": "failure_handling", "scenario_id": "failure-detector", "title": "Detector loss cannot complete a missing view or mission; robot stops safely"},
-    {"id": "F3", "group": "F", "required": true, "kind": "failure_handling", "scenario_id": "failure-depth", "title": "Depth loss/staleness cannot yield fake points or mission success; robot stops safely"},
-    {"id": "F4", "group": "F", "required": true, "kind": "failure_handling", "scenario_id": "failure-tf", "title": "Unavailable historical TF retries/rejects safely without latest-TF substitution"},
-    {"id": "F5", "group": "F", "required": true, "kind": "failure_handling", "scenario_id": "failure-clock", "title": "Clock stall invokes real wall-time watchdog and bounded cancellation/stop"},
-    {"id": "F6", "group": "F", "required": true, "kind": "failure_handling", "scenario_id": "failure-localization", "title": "Localization loss/discontinuity handles epochs/home/views explicitly without truth recovery"},
-    {"id": "F7", "group": "F", "required": true, "kind": "failure_handling", "scenario_id": "failure-cancel", "title": "Cancellation/Ctrl+C cleans owned processes/goals and repeatable startup has no executor conflict"},
-    {"id": "F8", "group": "F", "required": true, "kind": "observed", "scenario_id": "default-world", "title": "Temporary fixtures restored and no leftover motion publisher or active test goal"},
-    {"id": "G1", "group": "G", "required": true, "kind": "report", "scenario_id": "observed-demo", "title": "Actual PDF at most two pages contains inspection, map, detector, full-mission table and observed failure"},
-    {"id": "G2", "group": "G", "required": true, "kind": "observed", "scenario_id": "observed-demo", "title": "Rendered report pages visually inspected, readable and unclipped"},
-    {"id": "G3", "group": "G", "required": true, "kind": "packaging", "scenario_id": "packaging", "title": "Entire required workspace ZIP integrity/paths/hashes verified and separate extracted source build passes"},
-    {"id": "G4", "group": "G", "required": true, "kind": "observed", "scenario_id": "observed-demo", "title": "Actual RViz map/localization/confirmed people and Gazebo motion observed and captured"}
+    {
+      "id": "A1",
+      "group": "A",
+      "required": true,
+      "kind": "automated",
+      "scenario_id": "build-tests",
+      "title": "Documented build of search and detector succeeds"
+    },
+    {
+      "id": "A2",
+      "group": "A",
+      "required": true,
+      "kind": "automated",
+      "scenario_id": "build-tests",
+      "title": "Fresh scoped package tests, including mission tests, pass"
+    },
+    {
+      "id": "A3",
+      "group": "A",
+      "required": true,
+      "kind": "automated",
+      "scenario_id": "build-tests",
+      "title": "Installed executables/resources, dependencies and detector weights exist"
+    },
+    {
+      "id": "A4",
+      "group": "A",
+      "required": true,
+      "kind": "observed",
+      "scenario_id": "default-world",
+      "title": "Live sim clock, camera contract, map/AMCL topic type/QoS, TF and simulated-time parameters verified"
+    },
+    {
+      "id": "B1",
+      "group": "B",
+      "required": true,
+      "kind": "automated",
+      "scenario_id": "build-tests",
+      "title": "Perception geometry, malformed depth/time and input filtering checks pass"
+    },
+    {
+      "id": "B2",
+      "group": "B",
+      "required": true,
+      "kind": "observed",
+      "scenario_id": "default-world",
+      "title": "Distinct-image confirmation, 0.6 m merging and stable marker reset/reconnect verified"
+    },
+    {
+      "id": "B3",
+      "group": "B",
+      "required": true,
+      "kind": "observed",
+      "scenario_id": "default-world",
+      "title": "Live moving/turning source-time TF, preserved headers, measured latency/rate and bounded history verified"
+    },
+    {
+      "id": "C1",
+      "group": "C",
+      "required": true,
+      "kind": "automated",
+      "scenario_id": "build-tests",
+      "title": "Mission success/failure/rejection/cancel/timeout and bounded-retry tests pass"
+    },
+    {
+      "id": "C2",
+      "group": "C",
+      "required": true,
+      "kind": "automated",
+      "scenario_id": "build-tests",
+      "title": "XY/yaw, stationary settling/dwell, fresh unique post-settle images and empty-array view-credit tests pass"
+    },
+    {
+      "id": "C3",
+      "group": "C",
+      "required": true,
+      "kind": "automated",
+      "scenario_id": "build-tests",
+      "title": "Missing evidence, unreachable goal and failed home return cannot produce completed status"
+    },
+    {
+      "id": "D1",
+      "group": "D",
+      "required": true,
+      "kind": "observed",
+      "scenario_id": "default-world",
+      "title": "Restored default world, legitimate localization, fresh tracks and no competing goals documented"
+    },
+    {
+      "id": "D2",
+      "group": "D",
+      "required": true,
+      "kind": "mission",
+      "scenario_id": "default-world",
+      "title": "Full default route actually executed with all required valid views"
+    },
+    {
+      "id": "D3",
+      "group": "D",
+      "required": true,
+      "kind": "scoring",
+      "scenario_id": "default-world",
+      "title": "One-to-one default people matches each within 0.5 m, at least two images, no extras"
+    },
+    {
+      "id": "D4",
+      "group": "D",
+      "required": true,
+      "kind": "mission",
+      "scenario_id": "default-world",
+      "title": "Actual home XY/yaw return, action success, stopped motion and bounded finalization verified"
+    },
+    {
+      "id": "D5",
+      "group": "D",
+      "required": true,
+      "kind": "observed",
+      "scenario_id": "default-world",
+      "title": "Final stable people list, observations and wall/sim mission duration recorded"
+    },
+    {
+      "id": "E1",
+      "group": "E",
+      "required": true,
+      "kind": "scoring",
+      "scenario_id": "added-combined-second-start",
+      "title": "Full scored search finds independently added ordinary visible person without misses/extras"
+    },
+    {
+      "id": "E2",
+      "group": "E",
+      "required": true,
+      "kind": "scoring",
+      "scenario_id": "added-combined-second-start",
+      "title": "Full scored search passes locked visible partial-shelf-occlusion scenario"
+    },
+    {
+      "id": "E3",
+      "group": "E",
+      "required": true,
+      "kind": "scoring",
+      "scenario_id": "added-combined-second-start",
+      "title": "Full scored search passes independently placed weak-coverage person scenario"
+    },
+    {
+      "id": "E4",
+      "group": "E",
+      "required": true,
+      "kind": "mission",
+      "scenario_id": "added-combined-second-start",
+      "title": "Full search from a second legitimate start returns to its recorded home"
+    },
+    {
+      "id": "E5",
+      "group": "E",
+      "required": true,
+      "kind": "observed",
+      "scenario_id": "temporary-obstacle",
+      "title": "Temporary obstacle triggers avoidance/replanning or bounded failure, then successful recovery after removal"
+    },
+    {
+      "id": "E6",
+      "group": "E",
+      "required": true,
+      "kind": "diagnostic",
+      "scenario_id": "close-pair",
+      "title": "Close-pair merge diagnostic actually measured and limitations reported"
+    },
+    {
+      "id": "E7",
+      "group": "E",
+      "required": true,
+      "kind": "coverage",
+      "scenario_id": "geometry",
+      "title": "Final geometry and execution tolerances leave no unexplained reachable/open-area gap"
+    },
+    {
+      "id": "F1",
+      "group": "F",
+      "required": true,
+      "kind": "failure_handling",
+      "scenario_id": "failure-unreachable",
+      "title": "Unreachable/rejected/aborted/timed-out navigation safely bounded and explicitly incomplete"
+    },
+    {
+      "id": "F2",
+      "group": "F",
+      "required": true,
+      "kind": "failure_handling",
+      "scenario_id": "failure-detector",
+      "title": "Detector loss cannot complete a missing view or mission; robot stops safely"
+    },
+    {
+      "id": "F3",
+      "group": "F",
+      "required": true,
+      "kind": "failure_handling",
+      "scenario_id": "failure-depth",
+      "title": "Depth loss/staleness cannot yield fake points or mission success; robot stops safely"
+    },
+    {
+      "id": "F4",
+      "group": "F",
+      "required": true,
+      "kind": "failure_handling",
+      "scenario_id": "failure-tf",
+      "title": "Unavailable historical TF retries/rejects safely without latest-TF substitution"
+    },
+    {
+      "id": "F5",
+      "group": "F",
+      "required": true,
+      "kind": "failure_handling",
+      "scenario_id": "failure-clock",
+      "title": "Clock stall invokes real wall-time watchdog and bounded cancellation/stop"
+    },
+    {
+      "id": "F6",
+      "group": "F",
+      "required": true,
+      "kind": "failure_handling",
+      "scenario_id": "failure-localization",
+      "title": "Localization loss/discontinuity handles epochs/home/views explicitly without truth recovery"
+    },
+    {
+      "id": "F7",
+      "group": "F",
+      "required": true,
+      "kind": "failure_handling",
+      "scenario_id": "failure-cancel",
+      "title": "Cancellation/Ctrl+C cleans owned processes/goals and repeatable startup has no executor conflict"
+    },
+    {
+      "id": "F8",
+      "group": "F",
+      "required": true,
+      "kind": "observed",
+      "scenario_id": "default-world",
+      "title": "Temporary fixtures restored and no leftover motion publisher or active test goal"
+    },
+    {
+      "id": "G1",
+      "group": "G",
+      "required": true,
+      "kind": "report",
+      "scenario_id": "observed-demo",
+      "title": "Actual PDF at most two pages contains inspection, map, detector, full-mission table and observed failure"
+    },
+    {
+      "id": "G2",
+      "group": "G",
+      "required": true,
+      "kind": "observed",
+      "scenario_id": "observed-demo",
+      "title": "Rendered report pages visually inspected, readable and unclipped"
+    },
+    {
+      "id": "G3",
+      "group": "G",
+      "required": true,
+      "kind": "packaging",
+      "scenario_id": "packaging",
+      "title": "Entire required workspace ZIP integrity/paths/hashes verified and separate extracted source build passes"
+    },
+    {
+      "id": "G4",
+      "group": "G",
+      "required": true,
+      "kind": "observed",
+      "scenario_id": "observed-demo",
+      "title": "Actual RViz map/localization/confirmed people and Gazebo motion observed and captured"
+    }
   ],
   "manual_preparation": [
-    {"id": "oral-explanation", "status": "MANUAL/PENDING", "required_for_automated_exit": false, "title": "Student explains optical axes, projection, source-time TF, ROI, merge limitation, AMCL, coverage and home return"}
-  ]
+    {
+      "id": "oral-explanation",
+      "status": "MANUAL/PENDING",
+      "required_for_automated_exit": false,
+      "title": "Student explains optical axes, projection, source-time TF, ROI, merge limitation, AMCL, coverage and home return"
+    }
+  ],
+  "validation_protocol_version": 2,
+  "shared_scenario_note": "E1-E4 explicitly share the predeclared five-person second-start full mission. Separate per-person visibility and actual second-home evidence are required. No gate or numerical criterion removed; original isolated variants are archived UNRUN."
 }
