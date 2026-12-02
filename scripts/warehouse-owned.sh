@@ -21,7 +21,8 @@ for path in /proc/[0-9]*/cmdline; do
  for ((i=0;i<${#args[@]};++i)); do
   executable=${args[i]##*/}
   if [[ $executable == ros2 && ${args[i+1]:-} == launch &&
-        ${args[i+2]:-} == gazeboenvs && ${args[i+3]:-} == tb4_warehouse.launch.py ]]; then
+        ( ( ${args[i+2]:-} == gazeboenvs && ${args[i+3]:-} == tb4_warehouse.launch.py ) ||
+          ( ${args[i+2]:-} == search && ${args[i+3]:-} == warehouse.launch.xml ) ) ]]; then
    found=true
   fi
   [[ $executable == gz && ${args[i+1]:-} == sim ]] && found=true
@@ -37,5 +38,5 @@ helper=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)/owned-session.sh
 # may supply params_file/headless/spawn arguments as ordinary argv, never eval.
 printf 'Warehouse logs and ownership evidence: %s\n' "$run"
 printf 'Use Ctrl-C in this terminal to stop its owned simulation processes.\n'
-exec bash "$helper" "$run" -- ros2 launch gazeboenvs tb4_warehouse.launch.py \
+exec bash "$helper" "$run" -- ros2 launch search warehouse.launch.xml \
  "$@" use_rviz:=False use_sim_time:=true

@@ -1,0 +1,126 @@
+{
+  "kind": "bounded_lifecycle_launch_candidate",
+  "source_identity": "3bbdc8bb7c7bcefd1708e40f57619d2bc410dfdedf92ccc5532c93f75fe87769",
+  "build_exit": 0,
+  "check_exits": [
+    0,
+    0,
+    0
+  ],
+  "search_summary": "Summary: 143 tests, 0 errors, 0 failures, 0 skipped",
+  "detector_summary": "Summary: 3 tests, 0 errors, 0 failures, 1 skipped",
+  "actual_managers_before_motion": {
+    "lifecycle_manager_navigation-before.yaml": {
+      "bond_timeout": 15.0,
+      "use_sim_time": true
+    },
+    "lifecycle_manager_localization-before.yaml": {
+      "bond_timeout": 15.0,
+      "use_sim_time": true
+    }
+  },
+  "offline_scope_checks": 28,
+  "live_smoke_and_clock_retest": "pending",
+  "artifacts": [
+    {
+      "path": "/tmp/cse180-validation/20261202-lifecycle-scope-01/build-and-tests.sh",
+      "bytes": 1263,
+      "sha256": "0ff8038ddb5d8dcc6489d341232e0f8303fc756b777639e779a3618780b2fa4e"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-lifecycle-scope-01/source-identity.txt",
+      "bytes": 65,
+      "sha256": "b3de5a77171a113c2c2b76d4affbbc9131e715ae6e5118b278eee285b09073e1"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-lifecycle-scope-01/build.log",
+      "bytes": 217,
+      "sha256": "0343878aecf77c7b5fad652538dd067779734849a720cdca8e383aea720c101a"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-lifecycle-scope-01/build.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-lifecycle-scope-01/package-tests.log",
+      "bytes": 31779,
+      "sha256": "2d4b57d11b8f3f326cbb7fcda835900fad97f099e2f4b3c7e5fb19afa371d16e"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-lifecycle-scope-01/package-tests.exit",
+      "bytes": 6,
+      "sha256": "a17138988e1387532b5cb0bd7a23f18a11d537123873e67154dada3c6359e53e"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-lifecycle-scope-01/search-tests.log",
+      "bytes": 52,
+      "sha256": "d2b83cffb183a00b07178b7c98f2b96f8407af88f0a013a4a2c175aaec53fbaa"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-lifecycle-scope-01/detector-tests.log",
+      "bytes": 50,
+      "sha256": "4ccd88de7b5eefbc8d7250d6f3e74c0956d34f9678406007c8025ea01835cbc3"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-lifecycle-scope-01/build-driver.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-lifecycle-scope-01/detector-pytest.xml",
+      "bytes": 733,
+      "sha256": "5f6a6a8373ba878b0975b4091e86b3b1be525ab04c9484cf8758374038b1d41b"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-lifecycle-scope-01/search-test-results/search/cppcheck.xunit.xml",
+      "bytes": 2894,
+      "sha256": "e6fc175b4a8f793f3b4c054dfdb2ddcd3473a0edc2f4b8197c498e58519793c8"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-lifecycle-scope-01/search-test-results/search/lint_cmake.xunit.xml",
+      "bytes": 280,
+      "sha256": "5a48562795220e86418839a96b36babe4d0d232a5a44551d353ed79a7e52dc97"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-lifecycle-scope-01/search-test-results/search/test_coverage_plan.gtest.xml",
+      "bytes": 3821,
+      "sha256": "eb7c49ba8f6eb76fb41aff0f91915784e308a502150df9b186e1e085b3961d4e"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-lifecycle-scope-01/search-test-results/search/test_localization_quality.gtest.xml",
+      "bytes": 3459,
+      "sha256": "d37c3955d01286b5616392a57f406afd2f3af2019f42df0de4539e458fec3df4"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-lifecycle-scope-01/search-test-results/search/test_mission.gtest.xml",
+      "bytes": 15101,
+      "sha256": "9a58d638fbf9798e046786c4c8d1a5919f631ce93c9cdf07db6a63e80f7acf65"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-lifecycle-scope-01/search-test-results/search/test_perception.gtest.xml",
+      "bytes": 5864,
+      "sha256": "0a88413035bd810c930b71f4e83fd21bb151c99e837b7c7bc1009f7e28124d19"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-lifecycle-scope-01/search-test-results/search/uncrustify.xunit.xml",
+      "bytes": 2930,
+      "sha256": "64848f3756505df5dc3994fb62a2e0bf6b159b1811ca799174a4289304fc0b27"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-lifecycle-scope-01/search-test-results/search/xmllint.xunit.xml",
+      "bytes": 382,
+      "sha256": "122ebbebbcc7910cf6390b3021b5984f9ddd9d32223ac810fb8c3692f52af4e9"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-lifecycle-scope-live01/lifecycle_manager_navigation-before.yaml",
+      "bytes": 902,
+      "sha256": "9b6628250594a6e73be93a24640e588af9a613e258181925391eea96c9d9f973"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-lifecycle-scope-live01/lifecycle_manager_localization-before.yaml",
+      "bytes": 712,
+      "sha256": "144a0d0b097925c04325b3dafa6af2ddf36f181440a72069db3fa80c08bcb47d"
+    }
+  ]
+}

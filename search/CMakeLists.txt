@@ -76,7 +76,7 @@ ament_target_dependencies(search
   tf2 tf2_ros tf2_geometry_msgs nav_msgs nav2_msgs std_msgs std_srvs rcl_interfaces
   action_msgs)
 install(TARGETS search DESTINATION lib/${PROJECT_NAME})
-install(DIRECTORY config DESTINATION share/${PROJECT_NAME})
+install(DIRECTORY config launch DESTINATION share/${PROJECT_NAME})
 
 if(BUILD_TESTING)
   find_package(ament_cmake_gtest REQUIRED)

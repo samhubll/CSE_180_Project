@@ -1,0 +1,61 @@
+<?xml version="1.0"?>
+<!-- Copyright 2026 CSE180 student; SPDX-License-Identifier: Apache-2.0 -->
+<launch>
+  <!-- Keep the course simulation and Nav2 architecture; only manager startup
+       parameters are added in launch scope because stock manager declarations
+       do not read params_file. Existing bonds do not update dynamically. -->
+  <arg name="use_sim_time" default="true" description="Gazebo simulated time is required">
+    <choice value="true"/>
+    <choice value="True"/>
+  </arg>
+  <arg name="use_rviz" default="False"/>
+  <arg name="params_file" default="$(find-pkg-share search)/config/warehouse.yaml"/>
+  <arg name="use_composition" default="True"/>
+  <arg name="use_respawn" default="False"/>
+  <arg name="namespace" default=""/>
+  <arg name="use_namespace" default="false"/>
+  <arg name="slam" default="False"/>
+  <arg name="map" default="$(find-pkg-share nav2_bringup)/maps/warehouse.yaml"/>
+  <arg name="autostart" default="true"/>
+  <arg name="rviz_config_file" default="$(find-pkg-share nav2_bringup)/rviz/nav2_default_view.rviz"/>
+  <arg name="use_simulator" default="True"/>
+  <arg name="use_robot_state_pub" default="True"/>
+  <arg name="headless" default="False"/>
+  <arg name="world" default="$(find-pkg-share nav2_minimal_tb4_sim)/worlds/warehouse.sdf"/>
+  <arg name="robot_name" default="nav2_turtlebot4"/>
+  <arg name="robot_sdf" default="$(find-pkg-share nav2_minimal_tb4_description)/urdf/standard/turtlebot4.urdf.xacro"/>
+  <!-- These pose configurations are read by the actual course launch. -->
+  <arg name="x_pose" default="2.12"/>
+  <arg name="y_pose" default="-21.3"/>
+  <arg name="z_pose" default="0.01"/>
+  <arg name="roll" default="0.00"/>
+  <arg name="pitch" default="0.00"/>
+  <arg name="yaw" default="1.57"/>
+
+  <set_parameters_from_file filename="$(find-pkg-share search)/config/simulation_lifecycle.yaml"/>
+  <include file="$(find-pkg-share gazeboenvs)/launch/tb4_warehouse.launch.py">
+    <arg name="use_sim_time" value="$(var use_sim_time)"/>
+    <arg name="use_rviz" value="$(var use_rviz)"/>
+    <arg name="params_file" value="$(var params_file)"/>
+    <arg name="use_composition" value="$(var use_composition)"/>
+    <arg name="use_respawn" value="$(var use_respawn)"/>
+    <arg name="namespace" value="$(var namespace)"/>
+    <arg name="use_namespace" value="$(var use_namespace)"/>
+    <arg name="slam" value="$(var slam)"/>
+    <arg name="map" value="$(var map)"/>
+    <arg name="autostart" value="$(var autostart)"/>
+    <arg name="rviz_config_file" value="$(var rviz_config_file)"/>
+    <arg name="use_simulator" value="$(var use_simulator)"/>
+    <arg name="use_robot_state_pub" value="$(var use_robot_state_pub)"/>
+    <arg name="headless" value="$(var headless)"/>
+    <arg name="world" value="$(var world)"/>
+    <arg name="robot_name" value="$(var robot_name)"/>
+    <arg name="robot_sdf" value="$(var robot_sdf)"/>
+    <arg name="x_pose" value="$(var x_pose)"/>
+    <arg name="y_pose" value="$(var y_pose)"/>
+    <arg name="z_pose" value="$(var z_pose)"/>
+    <arg name="roll" value="$(var roll)"/>
+    <arg name="pitch" value="$(var pitch)"/>
+    <arg name="yaw" value="$(var yaw)"/>
+  </include>
+</launch>
