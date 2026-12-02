@@ -1,0 +1,66 @@
+{
+  "scope": "CameraV5 isolated source/build and pre-ROS policy checks only; live transport proof pending",
+  "old_v4_canonical_source_unchanged": {
+    "path": "/MRTP/CSE180/src/CSE_180_Project/docs/validation-tools/source_image_capture.cpp",
+    "bytes": 46720,
+    "sha256": "ee75e17bf1f6d0ce271bc31298eeb427a6503f46bc834716e15107a4b7d858a8"
+  },
+  "old_v4_binary_unchanged": {
+    "path": "/tmp/cse180-camera-clock-defer-20261202/build/source_image_capture",
+    "bytes": 9624176,
+    "sha256": "d7657902aee57096767283b0a5968bfa275c3a22e43a0ebe9658f0fcaba78a0e"
+  },
+  "new_v5_canonical_source": {
+    "path": "/MRTP/CSE180/src/CSE_180_Project/docs/validation-tools/source_image_capture_v5.cpp",
+    "bytes": 49200,
+    "sha256": "2dd50ca11623a0669b6a11deae69bfe6d6b3186d2b858e4ed142f6195eb7998f"
+  },
+  "new_v5_private_source": {
+    "path": "/tmp/cse180-camera-reliable-v5-20261202/source_image_capture_v5.cpp",
+    "bytes": 49200,
+    "sha256": "2dd50ca11623a0669b6a11deae69bfe6d6b3186d2b858e4ed142f6195eb7998f"
+  },
+  "new_v5_binary": {
+    "path": "/tmp/cse180-camera-reliable-v5-20261202/build/source_image_capture",
+    "bytes": 9726464,
+    "sha256": "c679825a86a5d623e78e4c013f640044c68ee964bb9a03da743e0252f8631f0d"
+  },
+  "build_exit": 0,
+  "pre_ROS_checks": 279,
+  "original_policy_checks_preserved": 277,
+  "additional_qos_metadata_checks": 2,
+  "ROS_initialized_for_checks": false,
+  "runtime_behavior_change_only": "RGB subscription now reliable/volatile keep_last50; requested and actual RMW QoS metadata/protocol5 added",
+  "all_source_history_exact_matching_warmup_pending_future_PPM_budgets_and_pass_gates_unchanged": true,
+  "reverse_declared_delta_restores_every_v4_byte": true,
+  "new_metadata_field": "RGB_subscription_qos.requested / RGB_subscription_qos.actual",
+  "actual_qos_read_method": "rclcpp::SubscriptionBase::get_actual_qos",
+  "actual_live_V5_subscription_QoS_observed": false,
+  "live_recording_or_zero_loss_or_source_qualification_PASS_claimed": false,
+  "recording_transport_cause_proved": false,
+  "failed_V4_evidence_preserved": {
+    "camera_exit": 1,
+    "recording_status": "partial_inputs",
+    "missing_source_ns": 81900000000,
+    "warmup_cutoff_source_ns": 68434000000,
+    "mission_start_sim_ns": 87696000000,
+    "mission_status": "completed",
+    "mission_views": 16,
+    "mission_wall_sec": 605.656195963,
+    "failure_is_after_warmup_before_mission": true,
+    "unchanged_manifest": {
+      "path": "/tmp/cse180-validation/20261202-navigation-retry-mission-01/trial-01/camera/manifest.json",
+      "bytes": 4133,
+      "sha256": "31f23cce30bfdd6ed8904bfcfd1b9dcd0b1e394b4c46d811ac5237face13c587"
+    }
+  },
+  "actual_prior_publisher_QoS_readback": {
+    "path": "/tmp/cse180-validation/20261202-navigation-retry-mission-01/world-review/rgb-qos-after-trial.txt",
+    "bytes": 965,
+    "sha256": "cd3b02c892c59ecd6fc8be4660e2027d08489b93e667c200930a86853b887106"
+  },
+  "native_accuracy_issue_not_addressed_by_transport_change": true,
+  "production_source_identity_at_finalization": "55edf2177e9f10bccf0ea700bde423ba3507473a791e6a9cb1cea7f0bbac8501",
+  "new_collector_docs_outside_production_identity_patterns": true,
+  "no_original_workspace_build_or_live_ROS_Gazebo_or_Git_operation": true
+}

@@ -1,0 +1,917 @@
+{
+  "scope": "Independent closed-file audit of one root-run45wall-second stationary V5 transport capture; not recognition, localization or a long mission",
+  "source_context_identity": "55edf2177e9f10bccf0ea700bde423ba3507473a791e6a9cb1cea7f0bbac8501",
+  "camera_process_pid": 1493921,
+  "camera_process_absent_before_audit": true,
+  "camera_exit": 0,
+  "capture_directory_writer_descriptors": [],
+  "recorder_protocol_version": 5,
+  "recording_only_pass": true,
+  "wall_duration_sec": 45.002451125,
+  "configured_duration_wall_sec": 45.0,
+  "actual_RGB_subscription_qos": {
+    "actual": {
+      "avoid_ros_namespace_conventions": false,
+      "deadline": {
+        "nsec": 854775807,
+        "sec": 9223372036
+      },
+      "depth": 50,
+      "durability": "volatile",
+      "durability_policy": 2,
+      "history": "keep_last",
+      "history_policy": 1,
+      "lifespan": {
+        "nsec": 854775807,
+        "sec": 9223372036
+      },
+      "liveliness_lease_duration": {
+        "nsec": 854775807,
+        "sec": 9223372036
+      },
+      "liveliness_policy": 1,
+      "reliability": "reliable",
+      "reliability_policy": 1
+    },
+    "actual_source": "rclcpp::SubscriptionBase::get_actual_qos",
+    "requested": {
+      "avoid_ros_namespace_conventions": false,
+      "deadline": {
+        "nsec": 0,
+        "sec": 0
+      },
+      "depth": 50,
+      "durability": "volatile",
+      "durability_policy": 2,
+      "history": "keep_last",
+      "history_policy": 1,
+      "lifespan": {
+        "nsec": 0,
+        "sec": 0
+      },
+      "liveliness_lease_duration": {
+        "nsec": 0,
+        "sec": 0
+      },
+      "liveliness_policy": 0,
+      "reliability": "reliable",
+      "reliability_policy": 1
+    },
+    "scope": "RGB transport only; does not assert zero input loss"
+  },
+  "relevant_actual_requested_fields_match": true,
+  "actual_prior_RGB_publisher": "one bridge_gz_ros_camera_image publisher, RELIABLE/VOLATILE on same declared RGB topic",
+  "publisher_endpoint_GID": "01.0f.76.64.11.64.4c.20.00.00.00.00.00.00.19.03",
+  "arrays_received": 82,
+  "arrays_before_positive_local_clock": 2,
+  "predeclared_warmup_excluded_arrays": 14,
+  "captured_distinct_processed_images": 66,
+  "captured_empty_arrays": 66,
+  "captured_nonempty_arrays": 0,
+  "all_66_PPM_bytes_hash_layout_and_recorded_source_headers_verified": true,
+  "actual_PPM_file_bytes": 15207390,
+  "actual_frames_jsonl_bytes": 45801,
+  "actual_capture_bytes": 15253191,
+  "first_last_source_ns": [
+    1500900000000,
+    1533402000000
+  ],
+  "source_span_processing_rate_sim_hz": 1.9998769306504214,
+  "captured_count_per_total_wall_sec": 1.4665867824993943,
+  "array_observer_arrival_age_sim_sec": {
+    "min": 0.27,
+    "median": 0.29550000000000004,
+    "p95_nearest_rank": 0.324,
+    "max": 0.34500000000000003
+  },
+  "save_age_sim_sec": {
+    "min": 0.279,
+    "median": 0.306,
+    "max": 0.35700000000000004
+  },
+  "RGB_callbacks_received_and_accounted": 396,
+  "recorder_reported_drops": {},
+  "future_RGB_deferred_received": 0,
+  "future_defer_path_observed_in_this_run": false,
+  "RGB_application_cache_high_water": {
+    "frames": 80,
+    "bytes": 18432000
+  },
+  "history_pending_warmup_budget_profile_unchanged": {
+    "RGB_cache_order": "sorted source time; unique in-window late arrivals accepted",
+    "RGB_duplicate_scope": "retained headers only; identical content ignored, conflicting content fails recording",
+    "RGB_future_policy": "quarantine >100ms future until local clock >= source; no matching before release; reject after >5 wall seconds",
+    "RGB_matching": "exact nonzero source stamp and frame; no nearest/latest fallback",
+    "RGB_shared_cache_caps": "ready plus quarantined RGB:160 frames/64MiB;8simsec ready history unchanged",
+    "accepted_encoding": "rgb8",
+    "capture_empty_arrays": true,
+    "detection_source_order": "strictly increasing; v1 acceptance policy retained",
+    "detections_topic": "/people/detections",
+    "duration_wall_sec": 45.0,
+    "history_maximum_bytes": 67108864,
+    "history_maximum_frames": 160,
+    "history_sim_sec": 8,
+    "maximum_capture_bytes": 134217728,
+    "maximum_images": 300,
+    "maximum_pending_arrays": 40,
+    "maximum_rgb_payload_bytes": 4194304,
+    "pending_wall_timeout_sec": 5,
+    "post_mission_tail_wall_sec": 1.0,
+    "rgb_topic": "/rgbd_camera/image",
+    "warmup_policy": "RGB caching active; valid arrays with source < first positive observed clock + warmup excluded",
+    "warmup_sim_sec": 7.0
+  },
+  "recognition_or_person_accuracy_or_localization_or_full_acceptance_PASS_claimed": false,
+  "long_mission_or_permanent_zero_loss_claimed": false,
+  "independent_raw_RGB_array_rejoin_performed": false,
+  "limitations": [
+    "Every saved PPM is independently hash/layout checked against its real recorder source/array header record. No separate raw RGB/detection bag was recorded in this fixed-duration experiment.",
+    "QoS relevant fields match; actual RMW liveliness/deadline defaults are retained honestly and are not asserted byte-identical to requested default sentinels.",
+    "Publisher QoS/GID is a saved pre-capture readback; no additional during-window endpoint graph was collected by this audit.",
+    "This read-only run was root-declared stationary. This audit does not create new odometry/native motion, home-return or accuracy evidence.",
+    "No recorder-reported post-warmup drop occurred in this finite window; this is not proof that every publisher packet was delivered or that future long captures have zero loss.",
+    "All 66 saved arrays are empty. Recognition, positive-box/depth localization and reliability were not tested.",
+    "No future-RGB deferral occurred; that branch retains pure-test coverage only in this run.",
+    "The earlier V4 missing-frame failure and separate native-accuracy qualification failure remain adverse evidence."
+  ],
+  "per_image_checks": [
+    {
+      "source_ns": 1500900000000,
+      "array_source_ns": 1500900000000,
+      "frame": "oakd_rgb_camera_optical_frame",
+      "file": "/tmp/cse180-validation/20261202-camera-v5-stationary-01/camera/images/source_empty_1500900000000.ppm",
+      "bytes": 230415,
+      "ppm_sha256": "75ff96be80ef6e07b012969148e6fb78c43a85f2ddc4baf69abcc9636f500772",
+      "PPM_layout_and_source_record_headers_verified": true,
+      "empty_array": true,
+      "arrival_age_sim_sec": 0.303
+    },
+    {
+      "source_ns": 1501401000000,
+      "array_source_ns": 1501401000000,
+      "frame": "oakd_rgb_camera_optical_frame",
+      "file": "/tmp/cse180-validation/20261202-camera-v5-stationary-01/camera/images/source_empty_1501401000000.ppm",
+      "bytes": 230415,
+      "ppm_sha256": "75ff96be80ef6e07b012969148e6fb78c43a85f2ddc4baf69abcc9636f500772",
+      "PPM_layout_and_source_record_headers_verified": true,
+      "empty_array": true,
+      "arrival_age_sim_sec": 0.28200000000000003
+    },
+    {
+      "source_ns": 1501902000000,
+      "array_source_ns": 1501902000000,
+      "frame": "oakd_rgb_camera_optical_frame",
+      "file": "/tmp/cse180-validation/20261202-camera-v5-stationary-01/camera/images/source_empty_1501902000000.ppm",
+      "bytes": 230415,
+      "ppm_sha256": "75ff96be80ef6e07b012969148e6fb78c43a85f2ddc4baf69abcc9636f500772",
+      "PPM_layout_and_source_record_headers_verified": true,
+      "empty_array": true,
+      "arrival_age_sim_sec": 0.28800000000000003
+    },
+    {
+      "source_ns": 1502400000000,
+      "array_source_ns": 1502400000000,
+      "frame": "oakd_rgb_camera_optical_frame",
+      "file": "/tmp/cse180-validation/20261202-camera-v5-stationary-01/camera/images/source_empty_1502400000000.ppm",
+      "bytes": 230415,
+      "ppm_sha256": "75ff96be80ef6e07b012969148e6fb78c43a85f2ddc4baf69abcc9636f500772",
+      "PPM_layout_and_source_record_headers_verified": true,
+      "empty_array": true,
+      "arrival_age_sim_sec": 0.29100000000000004
+    },
+    {
+      "source_ns": 1502901000000,
+      "array_source_ns": 1502901000000,
+      "frame": "oakd_rgb_camera_optical_frame",
+      "file": "/tmp/cse180-validation/20261202-camera-v5-stationary-01/camera/images/source_empty_1502901000000.ppm",
+      "bytes": 230415,
+      "ppm_sha256": "75ff96be80ef6e07b012969148e6fb78c43a85f2ddc4baf69abcc9636f500772",
+      "PPM_layout_and_source_record_headers_verified": true,
+      "empty_array": true,
+      "arrival_age_sim_sec": 0.28500000000000003
+    },
+    {
+      "source_ns": 1503402000000,
+      "array_source_ns": 1503402000000,
+      "frame": "oakd_rgb_camera_optical_frame",
+      "file": "/tmp/cse180-validation/20261202-camera-v5-stationary-01/camera/images/source_empty_1503402000000.ppm",
+      "bytes": 230415,
+      "ppm_sha256": "75ff96be80ef6e07b012969148e6fb78c43a85f2ddc4baf69abcc9636f500772",
+      "PPM_layout_and_source_record_headers_verified": true,
+      "empty_array": true,
+      "arrival_age_sim_sec": 0.33
+    },
+    {
+      "source_ns": 1503900000000,
+      "array_source_ns": 1503900000000,
+      "frame": "oakd_rgb_camera_optical_frame",
+      "file": "/tmp/cse180-validation/20261202-camera-v5-stationary-01/camera/images/source_empty_1503900000000.ppm",
+      "bytes": 230415,
+      "ppm_sha256": "75ff96be80ef6e07b012969148e6fb78c43a85f2ddc4baf69abcc9636f500772",
+      "PPM_layout_and_source_record_headers_verified": true,
+      "empty_array": true,
+      "arrival_age_sim_sec": 0.30000000000000004
+    },
+    {
+      "source_ns": 1504401000000,
+      "array_source_ns": 1504401000000,
+      "frame": "oakd_rgb_camera_optical_frame",
+      "file": "/tmp/cse180-validation/20261202-camera-v5-stationary-01/camera/images/source_empty_1504401000000.ppm",
+      "bytes": 230415,
+      "ppm_sha256": "75ff96be80ef6e07b012969148e6fb78c43a85f2ddc4baf69abcc9636f500772",
+      "PPM_layout_and_source_record_headers_verified": true,
+      "empty_array": true,
+      "arrival_age_sim_sec": 0.30000000000000004
+    },
+    {
+      "source_ns": 1504902000000,
+      "array_source_ns": 1504902000000,
+      "frame": "oakd_rgb_camera_optical_frame",
+      "file": "/tmp/cse180-validation/20261202-camera-v5-stationary-01/camera/images/source_empty_1504902000000.ppm",
+      "bytes": 230415,
+      "ppm_sha256": "75ff96be80ef6e07b012969148e6fb78c43a85f2ddc4baf69abcc9636f500772",
+      "PPM_layout_and_source_record_headers_verified": true,
+      "empty_array": true,
+      "arrival_age_sim_sec": 0.34500000000000003
+    },
+    {
+      "source_ns": 1505400000000,
+      "array_source_ns": 1505400000000,
+      "frame": "oakd_rgb_camera_optical_frame",
+      "file": "/tmp/cse180-validation/20261202-camera-v5-stationary-01/camera/images/source_empty_1505400000000.ppm",
+      "bytes": 230415,
+      "ppm_sha256": "75ff96be80ef6e07b012969148e6fb78c43a85f2ddc4baf69abcc9636f500772",
+      "PPM_layout_and_source_record_headers_verified": true,
+      "empty_array": true,
+      "arrival_age_sim_sec": 0.28200000000000003
+    },
+    {
+      "source_ns": 1505901000000,
+      "array_source_ns": 1505901000000,
+      "frame": "oakd_rgb_camera_optical_frame",
+      "file": "/tmp/cse180-validation/20261202-camera-v5-stationary-01/camera/images/source_empty_1505901000000.ppm",
+      "bytes": 230415,
+      "ppm_sha256": "75ff96be80ef6e07b012969148e6fb78c43a85f2ddc4baf69abcc9636f500772",
+      "PPM_layout_and_source_record_headers_verified": true,
+      "empty_array": true,
+      "arrival_age_sim_sec": 0.34500000000000003
+    },
+    {
+      "source_ns": 1506402000000,
+      "array_source_ns": 1506402000000,
+      "frame": "oakd_rgb_camera_optical_frame",
+      "file": "/tmp/cse180-validation/20261202-camera-v5-stationary-01/camera/images/source_empty_1506402000000.ppm",
+      "bytes": 230415,
+      "ppm_sha256": "75ff96be80ef6e07b012969148e6fb78c43a85f2ddc4baf69abcc9636f500772",
+      "PPM_layout_and_source_record_headers_verified": true,
+      "empty_array": true,
+      "arrival_age_sim_sec": 0.28200000000000003
+    },
+    {
+      "source_ns": 1506900000000,
+      "array_source_ns": 1506900000000,
+      "frame": "oakd_rgb_camera_optical_frame",
+      "file": "/tmp/cse180-validation/20261202-camera-v5-stationary-01/camera/images/source_empty_1506900000000.ppm",
+      "bytes": 230415,
+      "ppm_sha256": "75ff96be80ef6e07b012969148e6fb78c43a85f2ddc4baf69abcc9636f500772",
+      "PPM_layout_and_source_record_headers_verified": true,
+      "empty_array": true,
+      "arrival_age_sim_sec": 0.324
+    },
+    {
+      "source_ns": 1507401000000,
+      "array_source_ns": 1507401000000,
+      "frame": "oakd_rgb_camera_optical_frame",
+      "file": "/tmp/cse180-validation/20261202-camera-v5-stationary-01/camera/images/source_empty_1507401000000.ppm",
+      "bytes": 230415,
+      "ppm_sha256": "75ff96be80ef6e07b012969148e6fb78c43a85f2ddc4baf69abcc9636f500772",
+      "PPM_layout_and_source_record_headers_verified": true,
+      "empty_array": true,
+      "arrival_age_sim_sec": 0.30000000000000004
+    },
+    {
+      "source_ns": 1507902000000,
+      "array_source_ns": 1507902000000,
+      "frame": "oakd_rgb_camera_optical_frame",
+      "file": "/tmp/cse180-validation/20261202-camera-v5-stationary-01/camera/images/source_empty_1507902000000.ppm",
+      "bytes": 230415,
+      "ppm_sha256": "75ff96be80ef6e07b012969148e6fb78c43a85f2ddc4baf69abcc9636f500772",
+      "PPM_layout_and_source_record_headers_verified": true,
+      "empty_array": true,
+      "arrival_age_sim_sec": 0.306
+    },
+    {
+      "source_ns": 1508400000000,
+      "array_source_ns": 1508400000000,
+      "frame": "oakd_rgb_camera_optical_frame",
+      "file": "/tmp/cse180-validation/20261202-camera-v5-stationary-01/camera/images/source_empty_1508400000000.ppm",
+      "bytes": 230415,
+      "ppm_sha256": "75ff96be80ef6e07b012969148e6fb78c43a85f2ddc4baf69abcc9636f500772",
+      "PPM_layout_and_source_record_headers_verified": true,
+      "empty_array": true,
+      "arrival_age_sim_sec": 0.312
+    },
+    {
+      "source_ns": 1508901000000,
+      "array_source_ns": 1508901000000,
+      "frame": "oakd_rgb_camera_optical_frame",
+      "file": "/tmp/cse180-validation/20261202-camera-v5-stationary-01/camera/images/source_empty_1508901000000.ppm",
+      "bytes": 230415,
+      "ppm_sha256": "75ff96be80ef6e07b012969148e6fb78c43a85f2ddc4baf69abcc9636f500772",
+      "PPM_layout_and_source_record_headers_verified": true,
+      "empty_array": true,
+      "arrival_age_sim_sec": 0.29700000000000004
+    },
+    {
+      "source_ns": 1509402000000,
+      "array_source_ns": 1509402000000,
+      "frame": "oakd_rgb_camera_optical_frame",
+      "file": "/tmp/cse180-validation/20261202-camera-v5-stationary-01/camera/images/source_empty_1509402000000.ppm",
+      "bytes": 230415,
+      "ppm_sha256": "75ff96be80ef6e07b012969148e6fb78c43a85f2ddc4baf69abcc9636f500772",
+      "PPM_layout_and_source_record_headers_verified": true,
+      "empty_array": true,
+      "arrival_age_sim_sec": 0.29700000000000004
+    },
+    {
+      "source_ns": 1509900000000,
+      "array_source_ns": 1509900000000,
+      "frame": "oakd_rgb_camera_optical_frame",
+      "file": "/tmp/cse180-validation/20261202-camera-v5-stationary-01/camera/images/source_empty_1509900000000.ppm",
+      "bytes": 230415,
+      "ppm_sha256": "75ff96be80ef6e07b012969148e6fb78c43a85f2ddc4baf69abcc9636f500772",
+      "PPM_layout_and_source_record_headers_verified": true,
+      "empty_array": true,
+      "arrival_age_sim_sec": 0.29700000000000004
+    },
+    {
+      "source_ns": 1510401000000,
+      "array_source_ns": 1510401000000,
+      "frame": "oakd_rgb_camera_optical_frame",
+      "file": "/tmp/cse180-validation/20261202-camera-v5-stationary-01/camera/images/source_empty_1510401000000.ppm",
+      "bytes": 230415,
+      "ppm_sha256": "75ff96be80ef6e07b012969148e6fb78c43a85f2ddc4baf69abcc9636f500772",
+      "PPM_layout_and_source_record_headers_verified": true,
+      "empty_array": true,
+      "arrival_age_sim_sec": 0.309
+    },
+    {
+      "source_ns": 1510902000000,
+      "array_source_ns": 1510902000000,
+      "frame": "oakd_rgb_camera_optical_frame",
+      "file": "/tmp/cse180-validation/20261202-camera-v5-stationary-01/camera/images/source_empty_1510902000000.ppm",
+      "bytes": 230415,
+      "ppm_sha256": "75ff96be80ef6e07b012969148e6fb78c43a85f2ddc4baf69abcc9636f500772",
+      "PPM_layout_and_source_record_headers_verified": true,
+      "empty_array": true,
+      "arrival_age_sim_sec": 0.28800000000000003
+    },
+    {
+      "source_ns": 1511400000000,
+      "array_source_ns": 1511400000000,
+      "frame": "oakd_rgb_camera_optical_frame",
+      "file": "/tmp/cse180-validation/20261202-camera-v5-stationary-01/camera/images/source_empty_1511400000000.ppm",
+      "bytes": 230415,
+      "ppm_sha256": "75ff96be80ef6e07b012969148e6fb78c43a85f2ddc4baf69abcc9636f500772",
+      "PPM_layout_and_source_record_headers_verified": true,
+      "empty_array": true,
+      "arrival_age_sim_sec": 0.318
+    },
+    {
+      "source_ns": 1511901000000,
+      "array_source_ns": 1511901000000,
+      "frame": "oakd_rgb_camera_optical_frame",
+      "file": "/tmp/cse180-validation/20261202-camera-v5-stationary-01/camera/images/source_empty_1511901000000.ppm",
+      "bytes": 230415,
+      "ppm_sha256": "75ff96be80ef6e07b012969148e6fb78c43a85f2ddc4baf69abcc9636f500772",
+      "PPM_layout_and_source_record_headers_verified": true,
+      "empty_array": true,
+      "arrival_age_sim_sec": 0.28800000000000003
+    },
+    {
+      "source_ns": 1512402000000,
+      "array_source_ns": 1512402000000,
+      "frame": "oakd_rgb_camera_optical_frame",
+      "file": "/tmp/cse180-validation/20261202-camera-v5-stationary-01/camera/images/source_empty_1512402000000.ppm",
+      "bytes": 230415,
+      "ppm_sha256": "75ff96be80ef6e07b012969148e6fb78c43a85f2ddc4baf69abcc9636f500772",
+      "PPM_layout_and_source_record_headers_verified": true,
+      "empty_array": true,
+      "arrival_age_sim_sec": 0.28200000000000003
+    },
+    {
+      "source_ns": 1512900000000,
+      "array_source_ns": 1512900000000,
+      "frame": "oakd_rgb_camera_optical_frame",
+      "file": "/tmp/cse180-validation/20261202-camera-v5-stationary-01/camera/images/source_empty_1512900000000.ppm",
+      "bytes": 230415,
+      "ppm_sha256": "75ff96be80ef6e07b012969148e6fb78c43a85f2ddc4baf69abcc9636f500772",
+      "PPM_layout_and_source_record_headers_verified": true,
+      "empty_array": true,
+      "arrival_age_sim_sec": 0.29100000000000004
+    },
+    {
+      "source_ns": 1513401000000,
+      "array_source_ns": 1513401000000,
+      "frame": "oakd_rgb_camera_optical_frame",
+      "file": "/tmp/cse180-validation/20261202-camera-v5-stationary-01/camera/images/source_empty_1513401000000.ppm",
+      "bytes": 230415,
+      "ppm_sha256": "75ff96be80ef6e07b012969148e6fb78c43a85f2ddc4baf69abcc9636f500772",
+      "PPM_layout_and_source_record_headers_verified": true,
+      "empty_array": true,
+      "arrival_age_sim_sec": 0.28200000000000003
+    },
+    {
+      "source_ns": 1513902000000,
+      "array_source_ns": 1513902000000,
+      "frame": "oakd_rgb_camera_optical_frame",
+      "file": "/tmp/cse180-validation/20261202-camera-v5-stationary-01/camera/images/source_empty_1513902000000.ppm",
+      "bytes": 230415,
+      "ppm_sha256": "75ff96be80ef6e07b012969148e6fb78c43a85f2ddc4baf69abcc9636f500772",
+      "PPM_layout_and_source_record_headers_verified": true,
+      "empty_array": true,
+      "arrival_age_sim_sec": 0.28800000000000003
+    },
+    {
+      "source_ns": 1514400000000,
+      "array_source_ns": 1514400000000,
+      "frame": "oakd_rgb_camera_optical_frame",
+      "file": "/tmp/cse180-validation/20261202-camera-v5-stationary-01/camera/images/source_empty_1514400000000.ppm",
+      "bytes": 230415,
+      "ppm_sha256": "75ff96be80ef6e07b012969148e6fb78c43a85f2ddc4baf69abcc9636f500772",
+      "PPM_layout_and_source_record_headers_verified": true,
+      "empty_array": true,
+      "arrival_age_sim_sec": 0.29100000000000004
+    },
+    {
+      "source_ns": 1514901000000,
+      "array_source_ns": 1514901000000,
+      "frame": "oakd_rgb_camera_optical_frame",
+      "file": "/tmp/cse180-validation/20261202-camera-v5-stationary-01/camera/images/source_empty_1514901000000.ppm",
+      "bytes": 230415,
+      "ppm_sha256": "75ff96be80ef6e07b012969148e6fb78c43a85f2ddc4baf69abcc9636f500772",
+      "PPM_layout_and_source_record_headers_verified": true,
+      "empty_array": true,
+      "arrival_age_sim_sec": 0.27
+    },
+    {
+      "source_ns": 1515402000000,
+      "array_source_ns": 1515402000000,
+      "frame": "oakd_rgb_camera_optical_frame",
+      "file": "/tmp/cse180-validation/20261202-camera-v5-stationary-01/camera/images/source_empty_1515402000000.ppm",
+      "bytes": 230415,
+      "ppm_sha256": "75ff96be80ef6e07b012969148e6fb78c43a85f2ddc4baf69abcc9636f500772",
+      "PPM_layout_and_source_record_headers_verified": true,
+      "empty_array": true,
+      "arrival_age_sim_sec": 0.306
+    },
+    {
+      "source_ns": 1515900000000,
+      "array_source_ns": 1515900000000,
+      "frame": "oakd_rgb_camera_optical_frame",
+      "file": "/tmp/cse180-validation/20261202-camera-v5-stationary-01/camera/images/source_empty_1515900000000.ppm",
+      "bytes": 230415,
+      "ppm_sha256": "75ff96be80ef6e07b012969148e6fb78c43a85f2ddc4baf69abcc9636f500772",
+      "PPM_layout_and_source_record_headers_verified": true,
+      "empty_array": true,
+      "arrival_age_sim_sec": 0.315
+    },
+    {
+      "source_ns": 1516401000000,
+      "array_source_ns": 1516401000000,
+      "frame": "oakd_rgb_camera_optical_frame",
+      "file": "/tmp/cse180-validation/20261202-camera-v5-stationary-01/camera/images/source_empty_1516401000000.ppm",
+      "bytes": 230415,
+      "ppm_sha256": "75ff96be80ef6e07b012969148e6fb78c43a85f2ddc4baf69abcc9636f500772",
+      "PPM_layout_and_source_record_headers_verified": true,
+      "empty_array": true,
+      "arrival_age_sim_sec": 0.28500000000000003
+    },
+    {
+      "source_ns": 1516902000000,
+      "array_source_ns": 1516902000000,
+      "frame": "oakd_rgb_camera_optical_frame",
+      "file": "/tmp/cse180-validation/20261202-camera-v5-stationary-01/camera/images/source_empty_1516902000000.ppm",
+      "bytes": 230415,
+      "ppm_sha256": "75ff96be80ef6e07b012969148e6fb78c43a85f2ddc4baf69abcc9636f500772",
+      "PPM_layout_and_source_record_headers_verified": true,
+      "empty_array": true,
+      "arrival_age_sim_sec": 0.28800000000000003
+    },
+    {
+      "source_ns": 1517400000000,
+      "array_source_ns": 1517400000000,
+      "frame": "oakd_rgb_camera_optical_frame",
+      "file": "/tmp/cse180-validation/20261202-camera-v5-stationary-01/camera/images/source_empty_1517400000000.ppm",
+      "bytes": 230415,
+      "ppm_sha256": "75ff96be80ef6e07b012969148e6fb78c43a85f2ddc4baf69abcc9636f500772",
+      "PPM_layout_and_source_record_headers_verified": true,
+      "empty_array": true,
+      "arrival_age_sim_sec": 0.28200000000000003
+    },
+    {
+      "source_ns": 1517901000000,
+      "array_source_ns": 1517901000000,
+      "frame": "oakd_rgb_camera_optical_frame",
+      "file": "/tmp/cse180-validation/20261202-camera-v5-stationary-01/camera/images/source_empty_1517901000000.ppm",
+      "bytes": 230415,
+      "ppm_sha256": "75ff96be80ef6e07b012969148e6fb78c43a85f2ddc4baf69abcc9636f500772",
+      "PPM_layout_and_source_record_headers_verified": true,
+      "empty_array": true,
+      "arrival_age_sim_sec": 0.279
+    },
+    {
+      "source_ns": 1518402000000,
+      "array_source_ns": 1518402000000,
+      "frame": "oakd_rgb_camera_optical_frame",
+      "file": "/tmp/cse180-validation/20261202-camera-v5-stationary-01/camera/images/source_empty_1518402000000.ppm",
+      "bytes": 230415,
+      "ppm_sha256": "75ff96be80ef6e07b012969148e6fb78c43a85f2ddc4baf69abcc9636f500772",
+      "PPM_layout_and_source_record_headers_verified": true,
+      "empty_array": true,
+      "arrival_age_sim_sec": 0.30000000000000004
+    },
+    {
+      "source_ns": 1518900000000,
+      "array_source_ns": 1518900000000,
+      "frame": "oakd_rgb_camera_optical_frame",
+      "file": "/tmp/cse180-validation/20261202-camera-v5-stationary-01/camera/images/source_empty_1518900000000.ppm",
+      "bytes": 230415,
+      "ppm_sha256": "75ff96be80ef6e07b012969148e6fb78c43a85f2ddc4baf69abcc9636f500772",
+      "PPM_layout_and_source_record_headers_verified": true,
+      "empty_array": true,
+      "arrival_age_sim_sec": 0.30000000000000004
+    },
+    {
+      "source_ns": 1519401000000,
+      "array_source_ns": 1519401000000,
+      "frame": "oakd_rgb_camera_optical_frame",
+      "file": "/tmp/cse180-validation/20261202-camera-v5-stationary-01/camera/images/source_empty_1519401000000.ppm",
+      "bytes": 230415,
+      "ppm_sha256": "75ff96be80ef6e07b012969148e6fb78c43a85f2ddc4baf69abcc9636f500772",
+      "PPM_layout_and_source_record_headers_verified": true,
+      "empty_array": true,
+      "arrival_age_sim_sec": 0.29100000000000004
+    },
+    {
+      "source_ns": 1519902000000,
+      "array_source_ns": 1519902000000,
+      "frame": "oakd_rgb_camera_optical_frame",
+      "file": "/tmp/cse180-validation/20261202-camera-v5-stationary-01/camera/images/source_empty_1519902000000.ppm",
+      "bytes": 230415,
+      "ppm_sha256": "75ff96be80ef6e07b012969148e6fb78c43a85f2ddc4baf69abcc9636f500772",
+      "PPM_layout_and_source_record_headers_verified": true,
+      "empty_array": true,
+      "arrival_age_sim_sec": 0.28500000000000003
+    },
+    {
+      "source_ns": 1520400000000,
+      "array_source_ns": 1520400000000,
+      "frame": "oakd_rgb_camera_optical_frame",
+      "file": "/tmp/cse180-validation/20261202-camera-v5-stationary-01/camera/images/source_empty_1520400000000.ppm",
+      "bytes": 230415,
+      "ppm_sha256": "75ff96be80ef6e07b012969148e6fb78c43a85f2ddc4baf69abcc9636f500772",
+      "PPM_layout_and_source_record_headers_verified": true,
+      "empty_array": true,
+      "arrival_age_sim_sec": 0.321
+    },
+    {
+      "source_ns": 1520901000000,
+      "array_source_ns": 1520901000000,
+      "frame": "oakd_rgb_camera_optical_frame",
+      "file": "/tmp/cse180-validation/20261202-camera-v5-stationary-01/camera/images/source_empty_1520901000000.ppm",
+      "bytes": 230415,
+      "ppm_sha256": "75ff96be80ef6e07b012969148e6fb78c43a85f2ddc4baf69abcc9636f500772",
+      "PPM_layout_and_source_record_headers_verified": true,
+      "empty_array": true,
+      "arrival_age_sim_sec": 0.315
+    },
+    {
+      "source_ns": 1521402000000,
+      "array_source_ns": 1521402000000,
+      "frame": "oakd_rgb_camera_optical_frame",
+      "file": "/tmp/cse180-validation/20261202-camera-v5-stationary-01/camera/images/source_empty_1521402000000.ppm",
+      "bytes": 230415,
+      "ppm_sha256": "75ff96be80ef6e07b012969148e6fb78c43a85f2ddc4baf69abcc9636f500772",
+      "PPM_layout_and_source_record_headers_verified": true,
+      "empty_array": true,
+      "arrival_age_sim_sec": 0.28500000000000003
+    },
+    {
+      "source_ns": 1521900000000,
+      "array_source_ns": 1521900000000,
+      "frame": "oakd_rgb_camera_optical_frame",
+      "file": "/tmp/cse180-validation/20261202-camera-v5-stationary-01/camera/images/source_empty_1521900000000.ppm",
+      "bytes": 230415,
+      "ppm_sha256": "75ff96be80ef6e07b012969148e6fb78c43a85f2ddc4baf69abcc9636f500772",
+      "PPM_layout_and_source_record_headers_verified": true,
+      "empty_array": true,
+      "arrival_age_sim_sec": 0.303
+    },
+    {
+      "source_ns": 1522401000000,
+      "array_source_ns": 1522401000000,
+      "frame": "oakd_rgb_camera_optical_frame",
+      "file": "/tmp/cse180-validation/20261202-camera-v5-stationary-01/camera/images/source_empty_1522401000000.ppm",
+      "bytes": 230415,
+      "ppm_sha256": "75ff96be80ef6e07b012969148e6fb78c43a85f2ddc4baf69abcc9636f500772",
+      "PPM_layout_and_source_record_headers_verified": true,
+      "empty_array": true,
+      "arrival_age_sim_sec": 0.306
+    },
+    {
+      "source_ns": 1522902000000,
+      "array_source_ns": 1522902000000,
+      "frame": "oakd_rgb_camera_optical_frame",
+      "file": "/tmp/cse180-validation/20261202-camera-v5-stationary-01/camera/images/source_empty_1522902000000.ppm",
+      "bytes": 230415,
+      "ppm_sha256": "75ff96be80ef6e07b012969148e6fb78c43a85f2ddc4baf69abcc9636f500772",
+      "PPM_layout_and_source_record_headers_verified": true,
+      "empty_array": true,
+      "arrival_age_sim_sec": 0.28800000000000003
+    },
+    {
+      "source_ns": 1523400000000,
+      "array_source_ns": 1523400000000,
+      "frame": "oakd_rgb_camera_optical_frame",
+      "file": "/tmp/cse180-validation/20261202-camera-v5-stationary-01/camera/images/source_empty_1523400000000.ppm",
+      "bytes": 230415,
+      "ppm_sha256": "75ff96be80ef6e07b012969148e6fb78c43a85f2ddc4baf69abcc9636f500772",
+      "PPM_layout_and_source_record_headers_verified": true,
+      "empty_array": true,
+      "arrival_age_sim_sec": 0.303
+    },
+    {
+      "source_ns": 1523901000000,
+      "array_source_ns": 1523901000000,
+      "frame": "oakd_rgb_camera_optical_frame",
+      "file": "/tmp/cse180-validation/20261202-camera-v5-stationary-01/camera/images/source_empty_1523901000000.ppm",
+      "bytes": 230415,
+      "ppm_sha256": "75ff96be80ef6e07b012969148e6fb78c43a85f2ddc4baf69abcc9636f500772",
+      "PPM_layout_and_source_record_headers_verified": true,
+      "empty_array": true,
+      "arrival_age_sim_sec": 0.279
+    },
+    {
+      "source_ns": 1524402000000,
+      "array_source_ns": 1524402000000,
+      "frame": "oakd_rgb_camera_optical_frame",
+      "file": "/tmp/cse180-validation/20261202-camera-v5-stationary-01/camera/images/source_empty_1524402000000.ppm",
+      "bytes": 230415,
+      "ppm_sha256": "75ff96be80ef6e07b012969148e6fb78c43a85f2ddc4baf69abcc9636f500772",
+      "PPM_layout_and_source_record_headers_verified": true,
+      "empty_array": true,
+      "arrival_age_sim_sec": 0.29700000000000004
+    },
+    {
+      "source_ns": 1524900000000,
+      "array_source_ns": 1524900000000,
+      "frame": "oakd_rgb_camera_optical_frame",
+      "file": "/tmp/cse180-validation/20261202-camera-v5-stationary-01/camera/images/source_empty_1524900000000.ppm",
+      "bytes": 230415,
+      "ppm_sha256": "75ff96be80ef6e07b012969148e6fb78c43a85f2ddc4baf69abcc9636f500772",
+      "PPM_layout_and_source_record_headers_verified": true,
+      "empty_array": true,
+      "arrival_age_sim_sec": 0.28800000000000003
+    },
+    {
+      "source_ns": 1525401000000,
+      "array_source_ns": 1525401000000,
+      "frame": "oakd_rgb_camera_optical_frame",
+      "file": "/tmp/cse180-validation/20261202-camera-v5-stationary-01/camera/images/source_empty_1525401000000.ppm",
+      "bytes": 230415,
+      "ppm_sha256": "75ff96be80ef6e07b012969148e6fb78c43a85f2ddc4baf69abcc9636f500772",
+      "PPM_layout_and_source_record_headers_verified": true,
+      "empty_array": true,
+      "arrival_age_sim_sec": 0.27
+    },
+    {
+      "source_ns": 1525902000000,
+      "array_source_ns": 1525902000000,
+      "frame": "oakd_rgb_camera_optical_frame",
+      "file": "/tmp/cse180-validation/20261202-camera-v5-stationary-01/camera/images/source_empty_1525902000000.ppm",
+      "bytes": 230415,
+      "ppm_sha256": "75ff96be80ef6e07b012969148e6fb78c43a85f2ddc4baf69abcc9636f500772",
+      "PPM_layout_and_source_record_headers_verified": true,
+      "empty_array": true,
+      "arrival_age_sim_sec": 0.29700000000000004
+    },
+    {
+      "source_ns": 1526400000000,
+      "array_source_ns": 1526400000000,
+      "frame": "oakd_rgb_camera_optical_frame",
+      "file": "/tmp/cse180-validation/20261202-camera-v5-stationary-01/camera/images/source_empty_1526400000000.ppm",
+      "bytes": 230415,
+      "ppm_sha256": "75ff96be80ef6e07b012969148e6fb78c43a85f2ddc4baf69abcc9636f500772",
+      "PPM_layout_and_source_record_headers_verified": true,
+      "empty_array": true,
+      "arrival_age_sim_sec": 0.28800000000000003
+    },
+    {
+      "source_ns": 1526901000000,
+      "array_source_ns": 1526901000000,
+      "frame": "oakd_rgb_camera_optical_frame",
+      "file": "/tmp/cse180-validation/20261202-camera-v5-stationary-01/camera/images/source_empty_1526901000000.ppm",
+      "bytes": 230415,
+      "ppm_sha256": "75ff96be80ef6e07b012969148e6fb78c43a85f2ddc4baf69abcc9636f500772",
+      "PPM_layout_and_source_record_headers_verified": true,
+      "empty_array": true,
+      "arrival_age_sim_sec": 0.303
+    },
+    {
+      "source_ns": 1527402000000,
+      "array_source_ns": 1527402000000,
+      "frame": "oakd_rgb_camera_optical_frame",
+      "file": "/tmp/cse180-validation/20261202-camera-v5-stationary-01/camera/images/source_empty_1527402000000.ppm",
+      "bytes": 230415,
+      "ppm_sha256": "75ff96be80ef6e07b012969148e6fb78c43a85f2ddc4baf69abcc9636f500772",
+      "PPM_layout_and_source_record_headers_verified": true,
+      "empty_array": true,
+      "arrival_age_sim_sec": 0.28200000000000003
+    },
+    {
+      "source_ns": 1527900000000,
+      "array_source_ns": 1527900000000,
+      "frame": "oakd_rgb_camera_optical_frame",
+      "file": "/tmp/cse180-validation/20261202-camera-v5-stationary-01/camera/images/source_empty_1527900000000.ppm",
+      "bytes": 230415,
+      "ppm_sha256": "75ff96be80ef6e07b012969148e6fb78c43a85f2ddc4baf69abcc9636f500772",
+      "PPM_layout_and_source_record_headers_verified": true,
+      "empty_array": true,
+      "arrival_age_sim_sec": 0.30000000000000004
+    },
+    {
+      "source_ns": 1528401000000,
+      "array_source_ns": 1528401000000,
+      "frame": "oakd_rgb_camera_optical_frame",
+      "file": "/tmp/cse180-validation/20261202-camera-v5-stationary-01/camera/images/source_empty_1528401000000.ppm",
+      "bytes": 230415,
+      "ppm_sha256": "75ff96be80ef6e07b012969148e6fb78c43a85f2ddc4baf69abcc9636f500772",
+      "PPM_layout_and_source_record_headers_verified": true,
+      "empty_array": true,
+      "arrival_age_sim_sec": 0.28800000000000003
+    },
+    {
+      "source_ns": 1528902000000,
+      "array_source_ns": 1528902000000,
+      "frame": "oakd_rgb_camera_optical_frame",
+      "file": "/tmp/cse180-validation/20261202-camera-v5-stationary-01/camera/images/source_empty_1528902000000.ppm",
+      "bytes": 230415,
+      "ppm_sha256": "75ff96be80ef6e07b012969148e6fb78c43a85f2ddc4baf69abcc9636f500772",
+      "PPM_layout_and_source_record_headers_verified": true,
+      "empty_array": true,
+      "arrival_age_sim_sec": 0.28800000000000003
+    },
+    {
+      "source_ns": 1529400000000,
+      "array_source_ns": 1529400000000,
+      "frame": "oakd_rgb_camera_optical_frame",
+      "file": "/tmp/cse180-validation/20261202-camera-v5-stationary-01/camera/images/source_empty_1529400000000.ppm",
+      "bytes": 230415,
+      "ppm_sha256": "75ff96be80ef6e07b012969148e6fb78c43a85f2ddc4baf69abcc9636f500772",
+      "PPM_layout_and_source_record_headers_verified": true,
+      "empty_array": true,
+      "arrival_age_sim_sec": 0.312
+    },
+    {
+      "source_ns": 1529901000000,
+      "array_source_ns": 1529901000000,
+      "frame": "oakd_rgb_camera_optical_frame",
+      "file": "/tmp/cse180-validation/20261202-camera-v5-stationary-01/camera/images/source_empty_1529901000000.ppm",
+      "bytes": 230415,
+      "ppm_sha256": "75ff96be80ef6e07b012969148e6fb78c43a85f2ddc4baf69abcc9636f500772",
+      "PPM_layout_and_source_record_headers_verified": true,
+      "empty_array": true,
+      "arrival_age_sim_sec": 0.29100000000000004
+    },
+    {
+      "source_ns": 1530402000000,
+      "array_source_ns": 1530402000000,
+      "frame": "oakd_rgb_camera_optical_frame",
+      "file": "/tmp/cse180-validation/20261202-camera-v5-stationary-01/camera/images/source_empty_1530402000000.ppm",
+      "bytes": 230415,
+      "ppm_sha256": "75ff96be80ef6e07b012969148e6fb78c43a85f2ddc4baf69abcc9636f500772",
+      "PPM_layout_and_source_record_headers_verified": true,
+      "empty_array": true,
+      "arrival_age_sim_sec": 0.279
+    },
+    {
+      "source_ns": 1530900000000,
+      "array_source_ns": 1530900000000,
+      "frame": "oakd_rgb_camera_optical_frame",
+      "file": "/tmp/cse180-validation/20261202-camera-v5-stationary-01/camera/images/source_empty_1530900000000.ppm",
+      "bytes": 230415,
+      "ppm_sha256": "75ff96be80ef6e07b012969148e6fb78c43a85f2ddc4baf69abcc9636f500772",
+      "PPM_layout_and_source_record_headers_verified": true,
+      "empty_array": true,
+      "arrival_age_sim_sec": 0.30000000000000004
+    },
+    {
+      "source_ns": 1531401000000,
+      "array_source_ns": 1531401000000,
+      "frame": "oakd_rgb_camera_optical_frame",
+      "file": "/tmp/cse180-validation/20261202-camera-v5-stationary-01/camera/images/source_empty_1531401000000.ppm",
+      "bytes": 230415,
+      "ppm_sha256": "75ff96be80ef6e07b012969148e6fb78c43a85f2ddc4baf69abcc9636f500772",
+      "PPM_layout_and_source_record_headers_verified": true,
+      "empty_array": true,
+      "arrival_age_sim_sec": 0.30000000000000004
+    },
+    {
+      "source_ns": 1531902000000,
+      "array_source_ns": 1531902000000,
+      "frame": "oakd_rgb_camera_optical_frame",
+      "file": "/tmp/cse180-validation/20261202-camera-v5-stationary-01/camera/images/source_empty_1531902000000.ppm",
+      "bytes": 230415,
+      "ppm_sha256": "75ff96be80ef6e07b012969148e6fb78c43a85f2ddc4baf69abcc9636f500772",
+      "PPM_layout_and_source_record_headers_verified": true,
+      "empty_array": true,
+      "arrival_age_sim_sec": 0.29400000000000004
+    },
+    {
+      "source_ns": 1532400000000,
+      "array_source_ns": 1532400000000,
+      "frame": "oakd_rgb_camera_optical_frame",
+      "file": "/tmp/cse180-validation/20261202-camera-v5-stationary-01/camera/images/source_empty_1532400000000.ppm",
+      "bytes": 230415,
+      "ppm_sha256": "75ff96be80ef6e07b012969148e6fb78c43a85f2ddc4baf69abcc9636f500772",
+      "PPM_layout_and_source_record_headers_verified": true,
+      "empty_array": true,
+      "arrival_age_sim_sec": 0.29400000000000004
+    },
+    {
+      "source_ns": 1532901000000,
+      "array_source_ns": 1532901000000,
+      "frame": "oakd_rgb_camera_optical_frame",
+      "file": "/tmp/cse180-validation/20261202-camera-v5-stationary-01/camera/images/source_empty_1532901000000.ppm",
+      "bytes": 230415,
+      "ppm_sha256": "75ff96be80ef6e07b012969148e6fb78c43a85f2ddc4baf69abcc9636f500772",
+      "PPM_layout_and_source_record_headers_verified": true,
+      "empty_array": true,
+      "arrival_age_sim_sec": 0.315
+    },
+    {
+      "source_ns": 1533402000000,
+      "array_source_ns": 1533402000000,
+      "frame": "oakd_rgb_camera_optical_frame",
+      "file": "/tmp/cse180-validation/20261202-camera-v5-stationary-01/camera/images/source_empty_1533402000000.ppm",
+      "bytes": 230415,
+      "ppm_sha256": "75ff96be80ef6e07b012969148e6fb78c43a85f2ddc4baf69abcc9636f500772",
+      "PPM_layout_and_source_record_headers_verified": true,
+      "empty_array": true,
+      "arrival_age_sim_sec": 0.306
+    }
+  ],
+  "input_artifacts": [
+    {
+      "path": "/tmp/cse180-validation/20261202-camera-v5-stationary-01/camera.pid",
+      "bytes": 8,
+      "sha256": "75f093bab4e720cb17c71d270b0a1fca037fb9b6b08eaede850fbeba25897b71"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-camera-v5-stationary-01/camera.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-camera-v5-stationary-01/run.sh",
+      "bytes": 836,
+      "sha256": "b7918823ce9223f27268358a160268911a55714bbb4ba3bcd08cfb89a6a26942"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-camera-v5-stationary-01/publisher-qos-before.txt",
+      "bytes": 965,
+      "sha256": "cd3b02c892c59ecd6fc8be4660e2027d08489b93e667c200930a86853b887106"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-camera-v5-stationary-01/camera.log",
+      "bytes": 4470,
+      "sha256": "f792ea80e973bed6357143795fc37d4087bfcb2a61564c4096682e30f1aa288b"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-camera-v5-stationary-01/camera/manifest.json",
+      "bytes": 5160,
+      "sha256": "5503f9b246cced99e30b1ec91f0574aaeaf7c69b5028c4ce00cb6874977120a1"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-camera-v5-stationary-01/camera/frames.jsonl",
+      "bytes": 45801,
+      "sha256": "a2cf5427af21c0ee4d8a6ddf4a31487812666f1ef6db605124dfc37c3f053179"
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/validation-tools/source_image_capture_v5.cpp",
+      "bytes": 49200,
+      "sha256": "2dd50ca11623a0669b6a11deae69bfe6d6b3186d2b858e4ed142f6195eb7998f"
+    },
+    {
+      "path": "/tmp/cse180-camera-reliable-v5-20261202/build/source_image_capture",
+      "bytes": 9726464,
+      "sha256": "c679825a86a5d623e78e4c013f640044c68ee964bb9a03da743e0252f8631f0d"
+    },
+    {
+      "path": "/tmp/cse180-camera-v5-live-audit-20261202/audit.py",
+      "bytes": 10135,
+      "sha256": "8dcc8539feb1d786672a5791661aec4417a01973c50ab50d51d80084a994dde0"
+    }
+  ]
+}
