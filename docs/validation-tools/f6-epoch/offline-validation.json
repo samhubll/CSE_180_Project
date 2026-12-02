@@ -1,0 +1,213 @@
+{
+  "schema_version": 1,
+  "scope": "Portable F6 tool OFFLINE build/syntax/synthetic/refusal checks only. No live ROS/Gazebo/motion/positive-person/fault-handling proof.",
+  "utc": "2026-12-02T08:47:45Z",
+  "production_source_or_build_changed": false,
+  "live_case_run": false,
+  "acceptance_PASS_claimed": false,
+  "guard_and_assessor_byte_copies": true,
+  "guard_source_sha256": "ba3711cc1f87eea78c88a6549f26ae02e4074d8af764b8a472f7f42cc3eb50f3",
+  "assessor_sha256": "081dccfbc7765c847db7c2e590e4e6dc3d52e091ef7bda399b709869c4bf2393",
+  "runner_parent_sha256": "1ad772d10a7caa23b0571ccddb616c4065160a7a2bf16fd0a25387fa1290b939",
+  "changes": "Wrapper repository/workspace derivation, explicit observer/cancel/history binary arguments, portable test helper assessor path, documentation. Guard/assessor/CMake logic unchanged.",
+  "isolated_build": {
+    "directory": "/tmp/cse180-portable-f6-build-20261202",
+    "configure_exit": 0,
+    "build_exit": 0,
+    "jobs": 1,
+    "nice": 15,
+    "target": "tf_epoch_fault_guarded"
+  },
+  "guard_checks": {
+    "ROS_initialized": false,
+    "checks": 43,
+    "live_capture_tested": false,
+    "names": [
+      "valid synthetic two-source case",
+      "wrong CID",
+      "home absent",
+      "nonfinite-or-invalid JSON home",
+      "one source claiming confirmation",
+      "duplicate source cannot confirm",
+      "zero home stamp",
+      "wrong marker ID",
+      "unverified marker publisher",
+      "stale marker",
+      "future marker",
+      "source expiry before mutation",
+      "prior epoch",
+      "malformed complete event line",
+      "incomplete trailing event preserves prior proof",
+      "forged count jump",
+      "nonfinite point",
+      "nonfinite depth delta",
+      "depth outside 20ms",
+      "insufficient depth pixels",
+      "insufficient depth fraction",
+      "numeric suffix forgery",
+      "stale arrival age",
+      "bad source header",
+      "different person cannot combine",
+      "missing logger fields",
+      "valid actual-schema marker",
+      "bad marker frame",
+      "zero marker source",
+      "nonfinite marker position",
+      "invalid marker quaternion",
+      "duplicate marker IDs",
+      "stale marker source",
+      "unverified marker source",
+      "new absolute paths",
+      "same paths rejected",
+      "existing file rejected",
+      "relative path rejected",
+      "dangling symlink rejected",
+      "exact .8 offset",
+      "source stamp preserved",
+      "rotation preserved",
+      "bad TF header rejected"
+    ],
+    "passed": true,
+    "synthetic_offline_only": true
+  },
+  "assessor_checks": {
+    "synthetic_only": true,
+    "cases": 43,
+    "passed": true,
+    "pending_queue_claim": "UNVERIFIED even valid synthetic baseline",
+    "results_path": "/tmp/cse180-f6-assessment-synthetic-20261202-975435-8wuvft/results.json"
+  },
+  "runner_checks": {
+    "scope": "OFFLINE ONLY: mock environment/refusal tests, no ROS/Gazebo initialization or motion",
+    "passed": true,
+    "checks": 9,
+    "results": [
+      {
+        "case": "embedded_ruby_0",
+        "passed": true
+      },
+      {
+        "case": "embedded_ruby_1",
+        "passed": true
+      },
+      {
+        "case": "embedded_ruby_2",
+        "passed": true
+      },
+      {
+        "case": "embedded_ruby_3",
+        "passed": true
+      },
+      {
+        "case": "embedded_ruby_4",
+        "passed": true
+      },
+      {
+        "case": "bash_syntax",
+        "passed": true
+      },
+      {
+        "case": "old_binary_refused_before_environment_and_output",
+        "exit": 2,
+        "passed": true
+      },
+      {
+        "case": "relocated_path_with_spaces_and_optional_unset_environment",
+        "exit": 93,
+        "passed": true
+      },
+      {
+        "case": "relocated_old_binary_refused_before_mock_environment",
+        "exit": 2,
+        "passed": true
+      }
+    ],
+    "capabilities": {
+      "ROS_initialized": false,
+      "guard": "confirmed_prerequisite_guard_v1",
+      "source_sha256": "ba3711cc1f87eea78c88a6549f26ae02e4074d8af764b8a472f7f42cc3eb50f3"
+    }
+  },
+  "commands": [
+    "bash /tmp/cse180-portable-f6-build-20261202.sh",
+    "ruby docs/validation-tools/f6-epoch/test-assessor.rb",
+    "ruby docs/validation-tools/f6-epoch/test-runner.rb /tmp/cse180-portable-f6-build-20261202/build/tf_epoch_fault_guarded"
+  ],
+  "artifacts": [
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/validation-tools/f6-epoch/CMakeLists.txt",
+      "bytes": 1014,
+      "sha256": "dbc4ca07fb9986651bbe2a9b22034b51b3e4ebcbcf80d8bddcb56707819759d9"
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/validation-tools/f6-epoch/README.md",
+      "bytes": 9150,
+      "sha256": "37eff5dbacce180cd22623bf1fd10953b3e142b412b962b8b80a1696d6f06a37"
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/validation-tools/f6-epoch/assess.rb",
+      "bytes": 12722,
+      "sha256": "081dccfbc7765c847db7c2e590e4e6dc3d52e091ef7bda399b709869c4bf2393"
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/validation-tools/f6-epoch/run-case.sh",
+      "bytes": 10632,
+      "sha256": "633ebb824ab60bd9498559a5fcd378c1249c3e4ba271e176896c3d57140f0216"
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/validation-tools/f6-epoch/test-assessor.rb",
+      "bytes": 12620,
+      "sha256": "afed58fe4b10a07ee9f125ca93ba098859dc1325bebe13e120ef40f4c6e0c2bd"
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/validation-tools/f6-epoch/test-runner.rb",
+      "bytes": 3755,
+      "sha256": "032685d356cb434d1951f0888861d67d62b019db3bb1229fe65d29620242b525"
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/validation-tools/f6-epoch/tf_epoch_fault_guarded.cpp",
+      "bytes": 34070,
+      "sha256": "ba3711cc1f87eea78c88a6549f26ae02e4074d8af764b8a472f7f42cc3eb50f3"
+    },
+    {
+      "path": "/tmp/cse180-portable-f6-build-20261202/configure.log",
+      "bytes": 1747,
+      "sha256": "b3a066f1a2f4379052fa839053a72f3e721a487699d8aa09ddceb0411027a3e5"
+    },
+    {
+      "path": "/tmp/cse180-portable-f6-build-20261202/build.log",
+      "bytes": 190,
+      "sha256": "793b562b9ccfd866b39a0fb2218a3f00d99e59ab162cafc5a94117ef883cbba6"
+    },
+    {
+      "path": "/tmp/cse180-portable-f6-build-20261202/build/tf_epoch_fault_guarded",
+      "bytes": 12851576,
+      "sha256": "fe7d4af02875cd8a8ab9fe0ad671af50da552f56260e93b0d1f6622000976ff6"
+    },
+    {
+      "path": "/tmp/cse180-portable-f6-build-20261202/capabilities.json",
+      "bytes": 151,
+      "sha256": "2b7ee08a243f859d3ee8bc078f674a7e6ba1eddafb1c75ff4934d2908edba35b"
+    },
+    {
+      "path": "/tmp/cse180-portable-f6-build-20261202/guard-self-test.json",
+      "bytes": 1178,
+      "sha256": "d4e933c70834eae551462fb478ad7edb28989ca71897e074f44b335c1ed72cf6"
+    },
+    {
+      "path": "/tmp/cse180-f6-assessment-synthetic-20261202-975435-8wuvft/results.json",
+      "bytes": 14050,
+      "sha256": "589ce29a427f1585eac324f34a6a25f63776fb57111700ce852469aed7ed1633"
+    },
+    {
+      "path": "/tmp/cse180-f6-portable-offline-20261202-977952-u4d6ku/results.json",
+      "bytes": 2562,
+      "sha256": "5dcac42d7705631975999bb63491408661169951e3bc816c0469079c91394193"
+    },
+    {
+      "path": "/tmp/cse180-portable-f6-build-20261202.sh",
+      "bytes": 816,
+      "sha256": "761e177b5af85a7b377151f3f184b46124d310fac821388667777bc4d495a00f"
+    }
+  ]
+}

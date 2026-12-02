@@ -1,0 +1,20 @@
+# Copyright 2026 CSE180 student
+# SPDX-License-Identifier: Apache-2.0
+cmake_minimum_required(VERSION 3.16)
+project(f6_epoch_guarded_candidate LANGUAGES CXX)
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+add_compile_options(-Wall -Wextra -Wpedantic)
+find_package(ament_cmake REQUIRED)
+find_package(rclcpp REQUIRED)
+find_package(std_msgs REQUIRED)
+find_package(tf2_msgs REQUIRED)
+find_package(visualization_msgs REQUIRED)
+find_package(nlohmann_json REQUIRED)
+file(SHA256 "${CMAKE_CURRENT_SOURCE_DIR}/tf_epoch_fault_guarded.cpp" source_sha)
+set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS
+  "${CMAKE_CURRENT_SOURCE_DIR}/tf_epoch_fault_guarded.cpp")
+add_executable(tf_epoch_fault_guarded tf_epoch_fault_guarded.cpp)
+target_compile_definitions(tf_epoch_fault_guarded PRIVATE TF_EPOCH_FAULT_SOURCE_SHA="${source_sha}")
+target_link_libraries(tf_epoch_fault_guarded nlohmann_json::nlohmann_json)
+ament_target_dependencies(tf_epoch_fault_guarded rclcpp std_msgs tf2_msgs visualization_msgs)
