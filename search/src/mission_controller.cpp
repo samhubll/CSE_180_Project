@@ -243,6 +243,9 @@ Controller::Controller(
       {"nav2_progress_radius_matches_inner_xy", true},
       {"nav2_path_and_goal_heading_transition_matches_inner_xy", true},
       {"navigation_position_then_spin", true},
+      {"heading_feedback_maximum_segment_rad", kMaximumHeadingSegmentRad},
+      {"heading_feedback_maximum_segments", kMaximumHeadingSegments},
+      {"heading_feedback_wall_timeout_sec", std::min(spin_timeout_, kMaximumHeadingPhaseWallSec)},
       {"nav2_position_phase_yaw_tolerance_rad", navigation_goal_policy(0.25).yaw_tolerance_rad},
       {"nav2_position_phase_goal_angle_critic_enabled",
         navigation_goal_policy(0.25).goal_angle_enabled},
@@ -589,8 +592,7 @@ void Controller::resume_localization_recovery(int64_t sim_ns)
   switch (kind) {
     case ResumeKind::Navigate: navigate(target_, returning_); break;
     case ResumeKind::Turn:
-      state("turning");
-      launch_worker("spin", search_coverage::wrap_angle(target_.yaw - current.yaw));
+      begin_heading_alignment();
       break;
     case ResumeKind::VerifyArrival: state("arrival_verification"); break;
     case ResumeKind::Drain:
@@ -995,6 +997,19 @@ void Controller::navigate(const search_coverage::Waypoint & target, bool home)
     });
 }
 
+void Controller::begin_heading_alignment()
+{
+  if (!heading_feedback_.active()) {
+    const auto timeout = std::min(spin_timeout_, kMaximumHeadingPhaseWallSec);
+    heading_feedback_.begin(elapsed(created_), timeout);
+    heading_segment_finished_ns_ = 0;
+    event("heading_feedback_started", {{"target", pose_json(target_)},
+        {"wall_timeout_sec", timeout}, {"maximum_segments", kMaximumHeadingSegments}});
+  }
+  action_mode_ = "spin";
+  state("turning");
+}
+
 void Controller::launch_worker(const std::string & mode, double angle)
 {
   if (worker_pid_ > 0) {fail("competing_worker_prevented"); return;}
@@ -1082,6 +1097,12 @@ void Controller::poll_worker()
 
 void Controller::action_finished(const std::string & outcome)
 {
+  if (action_mode_ == "spin") {
+    // Failed/partial segments also require a new stopped control source before
+    // a retry. A terminal result never licenses reuse of a pre-segment pose.
+    heading_segment_finished_ns_ = node_.now().nanoseconds();
+    stop_publisher_->publish(geometry_msgs::msg::Twist());
+  }
   action_records_.push_back({{"action", action_mode_}, {"outcome", outcome},
       {"waypoint", waypoint_ + 1}, {"heading", heading_}, {"target", pose_json(target_)},
       {"wall_sec", elapsed(action_wall_)}});
@@ -1095,11 +1116,16 @@ void Controller::action_finished(const std::string & outcome)
     return;
   }
   if (returning_ && action_mode_ == "navigate") {home_action_succeeded_ = true;}
-  state("arrival_verification");
+  if (action_mode_ == "spin") {
+    state("turning");
+  } else {
+    state("arrival_verification");
+  }
 }
 
 void Controller::begin_view()
 {
+  heading_feedback_.clear();
   view_pose_bad_ = false;
   view_pose_records_ = Json::array();
   const double yaw = search_coverage::wrap_angle(
@@ -1194,6 +1220,11 @@ void Controller::tick()
   if (home_recorded_ && elapsed(clock_wall_) > clock_timeout_) {
     fail("simulation_clock_stalled"); return;
   }
+  // A heading phase owns one wall deadline, including segment startup,
+  // stopping, retries and any bounded localization wait.
+  if (heading_feedback_.expired(elapsed(created_))) {
+    fail("heading_feedback_wall_timeout"); return;
+  }
   process_scans(sim);
   if (localization_recovering_) {
     localization_recovery_tick(sim);
@@ -1260,10 +1291,49 @@ void Controller::tick()
     }
     if (elapsed(state_wall_) >= 1.0) {
       if (action_mode_ == "navigate") {navigate(target_, returning_);} else {
-        state("turning");
-        launch_worker("spin", search_coverage::wrap_angle(target_.yaw - current.yaw));
+        begin_heading_alignment();
       }
     }
+    return;
+  }
+  if (state_ == "turning") {
+    stop_publisher_->publish(geometry_msgs::msg::Twist());
+    if (!cancellations_complete() || retiring_pid_ > 0 || !stopped()) {
+      if (retiring_pid_ > 0 && waitpid(retiring_pid_, nullptr, WNOHANG) == retiring_pid_) {
+        retiring_pid_ = -1;
+      }
+      if (elapsed(state_wall_) > 5.0) {fail("heading_feedback_stop_or_cancel_unverified");}
+      return;
+    }
+    // Never reuse a control pose from before the completed segment. Freshness
+    // and all scan/AMCL/TF health guards were checked above as usual.
+    if (current.source_ns < heading_segment_finished_ns_) {return;}
+    const double xy = std::hypot(current.x - target_.x, current.y - target_.y);
+    const double yaw = angle_error(current.yaw, target_.yaw);
+    const double yaw_limit = returning_ ? return_yaw_ :
+      search_coverage::kMaximumHeadingErrorRad;
+    if (xy > target_.position_tolerance_m) {
+      // Position corrections retain the existing shared retry budget. Neither
+      // a partial Spin nor feedback alone earns an arrival or a view.
+      state("arrival_verification");
+      return;
+    }
+    if (yaw <= yaw_limit) {
+      event("heading_feedback_aligned", {{"segments", heading_feedback_.segments()},
+          {"current_yaw", current.yaw}, {"yaw_error_rad", yaw},
+          {"xy_error_m", xy}, {"pose_source_ns", current.source_ns},
+          {"remaining_wall_sec", heading_feedback_.remaining(elapsed(created_))}});
+      state("arrival_verification");
+      return;
+    }
+    const auto segment = heading_feedback_.next(elapsed(created_), target_.yaw, current.yaw);
+    if (!segment) {fail("heading_feedback_segment_budget_exhausted"); return;}
+    event("heading_feedback_segment", {{"segment", heading_feedback_.segments()},
+        {"angle", *segment}, {"current_yaw", current.yaw}, {"target_yaw", target_.yaw},
+        {"yaw_error_rad", yaw}, {"xy_error_m", xy},
+        {"pose_source_ns", current.source_ns},
+        {"remaining_wall_sec", heading_feedback_.remaining(elapsed(created_))}});
+    launch_worker("spin", *segment);
     return;
   }
   if (state_ == "arrival_verification") {
@@ -1271,6 +1341,14 @@ void Controller::tick()
     const double yaw = angle_error(current.yaw, target_.yaw);
     const double yaw_limit = returning_ ? return_yaw_ :
       search_coverage::kMaximumHeadingErrorRad;
+    if (action_mode_ == "spin" && heading_feedback_.active() &&
+      xy <= target_.position_tolerance_m && yaw > yaw_limit)
+    {
+      // A fresh correction between segment verification and arrival still
+      // belongs to this bounded phase, without charging an action retry.
+      begin_heading_alignment();
+      return;
+    }
     if (action_mode_ == "navigate" && xy <= target_.position_tolerance_m && yaw > yaw_limit) {
       // Navigation's position-only goal is not a completed view/home return.
       // Stop first, then use the collision-checked MRTP Spin for final heading.
@@ -1283,8 +1361,7 @@ void Controller::tick()
       event("position_arrived_begin_heading_alignment", {{"xy_error_m", xy},
           {"yaw_error_rad", yaw}, {"required_yaw_tolerance_rad", yaw_limit},
           {"target", pose_json(target_)}, {"returning_home", returning_}});
-      state("turning");
-      launch_worker("spin", search_coverage::wrap_angle(target_.yaw - current.yaw));
+      begin_heading_alignment();
       return;
     }
     if (xy > target_.position_tolerance_m ||
@@ -1296,8 +1373,7 @@ void Controller::tick()
       ++attempts_;
       if (attempts_ >= max_attempts_) {fail("achieved_pose_gate_failed"); return;}
       if (xy > target_.position_tolerance_m || returning_) {navigate(target_, returning_);} else {
-        state("turning"); launch_worker("spin",
-          search_coverage::wrap_angle(target_.yaw - current.yaw));
+        begin_heading_alignment();
       }
       return;
     }
@@ -1316,6 +1392,7 @@ void Controller::tick()
       if (!can_complete(evidence, &reason)) {
         fail("completion_guard_" + reason); return;
       }
+      heading_feedback_.clear();
       frozen_ = true;
       state("finalizing");
       finalize("completed", "all_required_views_and_home_verified");
@@ -1353,8 +1430,7 @@ void Controller::tick()
         // only completing the view does. Strict readiness/current_pose above
         // prevent steering from stale images or uncertain localization.
         if (xy_bad) {navigate(target_, false);} else {
-          state("turning");
-          launch_worker("spin", search_coverage::wrap_angle(target_.yaw - current.yaw));
+          begin_heading_alignment();
         }
         return;
       }
@@ -1380,8 +1456,7 @@ void Controller::tick()
       if (++heading_ < search_coverage::kScanOffsetsRad.size()) {
         target_.yaw = search_coverage::wrap_angle(
           route_[waypoint_].yaw + search_coverage::kScanOffsetsRad[heading_]);
-        state("turning");
-        launch_worker("spin", search_coverage::wrap_angle(target_.yaw - current.yaw));
+        begin_heading_alignment();
       } else {
         heading_ = 0;
         if (++waypoint_ < route_.size()) {navigate(route_[waypoint_], false);} else {

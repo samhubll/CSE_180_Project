@@ -6,9 +6,9 @@ amcl:
   ros__parameters:
     alpha1: 0.2
     alpha2: 0.2
-    # Preserve the course straight-motion uncertainty. The alpha4 candidate
-    # limits rotation-induced translation noise and still needs native validation.
-    alpha3: 0.2
+    # Prospective intermediate translation-noise profile; not adopted accuracy.
+    # Retain both failed endpoint profiles and validate independently in Gazebo.
+    alpha3: 0.02
     alpha4: 0.001
     alpha5: 0.2
     base_frame_id: base_footprint

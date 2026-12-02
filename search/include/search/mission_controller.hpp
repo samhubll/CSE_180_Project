@@ -25,6 +25,7 @@
 #include "rclcpp_action/rclcpp_action.hpp"
 #include "search/coverage_plan.hpp"
 #include "search/mission.hpp"
+#include "search/heading_feedback.hpp"
 #include "search/localization_quality.hpp"
 #include "sensor_msgs/msg/laser_scan.hpp"
 #include "std_msgs/msg/string.hpp"
@@ -83,6 +84,7 @@ private:
   void process_scans(int64_t now_ns);
   void prune_scans(int64_t now_ns);
   void navigate(const search_coverage::Waypoint & target, bool home);
+  void begin_heading_alignment();
   void launch_worker(const std::string & mode, double angle = 0.0);
   void poll_worker();
   void action_finished(const std::string & outcome);
@@ -122,6 +124,8 @@ private:
   AmclHealth last_amcl_health_ = AmclHealth::Fatal;
   ObservationFence observation_fence_;
   RecoveryWindow localization_window_;
+  HeadingFeedback heading_feedback_;
+  int64_t heading_segment_finished_ns_ = 0;
   std::shared_future<std_srvs::srv::Empty::Response::SharedPtr> recovery_update_future_;
   std::shared_future<std_srvs::srv::Empty::Response::SharedPtr> nominal_update_future_;
   nlohmann::json localization_recovery_records_ = nlohmann::json::array();
