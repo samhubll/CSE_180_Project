@@ -57,3 +57,23 @@ Qualification still requires two consecutive actual16-view/home runs in a
 fresh ordinary world at normal physics, all recorders/restorations, independent
 credited-source native XY≤0.25m/yaw≤0.10rad and review of late/home errors.
 Full missions, person accuracy, coverage and final acceptance remain pending.
+
+## Position-correction deadline fix
+
+The[actual coupled trial](heading-feedback-intermediate-trial.md) showed that
+a30.115wall position correction consumed most of the heading deadline. The
+current helper pauses active heading time only for a legitimate correction to
+the same stored target/home mode. It resumes on every Navigate terminal or
+stop/cancel/configuration-failure path. Spin startup, stopping, retries and
+localization waits remain charged; no command is available while paused.
+The8-segment limit persists. Separate Navigate deadlines and a hard overall
+`45 + max_attempts × (goal_timeout + 5)` bound remain,535wall seconds by default.
+No failed/partial action or paused timer licenses view/home credit.
+
+Fourteen helper tests now include bounded/idempotent pauses, overall expiry,
+nonfinite/rewound clocks and command refusal while paused. Actual prescribed
+build and184 search checks passed, with the same detector result, at source
+`d7a069b7a8c2c703fc39720d019685d9112e17e747b225e27687180854cbdd2b`.
+That source also contains the prospective12m AMCL domain; its live qualification
+is separate and remains unverified until recorded. Prior45-whole-phase behavior
+and its failure remain in the original trial evidence.

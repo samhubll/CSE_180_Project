@@ -85,6 +85,7 @@ private:
   void prune_scans(int64_t now_ns);
   void navigate(const search_coverage::Waypoint & target, bool home);
   void begin_heading_alignment();
+  void resume_heading_budget(const std::string & reason);
   void launch_worker(const std::string & mode, double angle = 0.0);
   void poll_worker();
   void action_finished(const std::string & outcome);

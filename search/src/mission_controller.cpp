@@ -246,6 +246,11 @@ Controller::Controller(
       {"heading_feedback_maximum_segment_rad", kMaximumHeadingSegmentRad},
       {"heading_feedback_maximum_segments", kMaximumHeadingSegments},
       {"heading_feedback_wall_timeout_sec", std::min(spin_timeout_, kMaximumHeadingPhaseWallSec)},
+      {"heading_feedback_navigation_time_excluded", true},
+      {"heading_feedback_maximum_navigation_pauses", max_attempts_},
+      {"heading_feedback_overall_wall_limit_sec",
+        std::min(spin_timeout_, kMaximumHeadingPhaseWallSec) +
+        max_attempts_ * (goal_timeout_ + 5.0)},
       {"nav2_position_phase_yaw_tolerance_rad", navigation_goal_policy(0.25).yaw_tolerance_rad},
       {"nav2_position_phase_goal_angle_critic_enabled",
         navigation_goal_policy(0.25).goal_angle_enabled},
@@ -888,6 +893,21 @@ bool Controller::ready(std::string & reason, bool permit_localization_wait)
 
 void Controller::navigate(const search_coverage::Waypoint & target, bool home)
 {
+  if (heading_feedback_.active()) {
+    if (target.x != target_.x || target.y != target_.y || target.yaw != target_.yaw ||
+      target.position_tolerance_m != target_.position_tolerance_m || home != returning_)
+    {fail("heading_feedback_navigation_target_changed"); return;}
+    const bool already_paused = heading_feedback_.paused_for_navigation();
+    if (!heading_feedback_.pause_navigation(elapsed(created_))) {
+      fail("heading_feedback_navigation_pause_budget_exhausted"); return;
+    }
+    if (!already_paused) {
+      event("heading_feedback_budget_paused_for_navigation", {
+          {"navigation_pause", heading_feedback_.navigation_pauses()},
+          {"segments", heading_feedback_.segments()},
+          {"remaining_heading_wall_sec", heading_feedback_.remaining(elapsed(created_))}});
+    }
+  }
   target_ = target;
   returning_ = home;
   if (home) {home_action_succeeded_ = false;}
@@ -1001,13 +1021,27 @@ void Controller::begin_heading_alignment()
 {
   if (!heading_feedback_.active()) {
     const auto timeout = std::min(spin_timeout_, kMaximumHeadingPhaseWallSec);
-    heading_feedback_.begin(elapsed(created_), timeout);
+    heading_feedback_.begin(elapsed(created_), timeout,
+      static_cast<std::size_t>(max_attempts_), goal_timeout_ + 5.0);
     heading_segment_finished_ns_ = 0;
     event("heading_feedback_started", {{"target", pose_json(target_)},
-        {"wall_timeout_sec", timeout}, {"maximum_segments", kMaximumHeadingSegments}});
+        {"active_heading_wall_timeout_sec", timeout},
+        {"overall_wall_limit_sec", heading_feedback_.overall_wall_limit()},
+        {"maximum_segments", kMaximumHeadingSegments}});
   }
+  resume_heading_budget("heading_phase_reentry");
   action_mode_ = "spin";
   state("turning");
+}
+
+void Controller::resume_heading_budget(const std::string & reason)
+{
+  if (!heading_feedback_.paused_for_navigation()) {return;}
+  const bool resumed = heading_feedback_.resume_heading(elapsed(created_));
+  event("heading_feedback_budget_resumed", {{"reason", reason}, {"resumed", resumed},
+      {"navigation_pauses", heading_feedback_.navigation_pauses()},
+      {"segments", heading_feedback_.segments()},
+      {"remaining_heading_wall_sec", heading_feedback_.remaining(elapsed(created_))}});
 }
 
 void Controller::launch_worker(const std::string & mode, double angle)
@@ -1097,6 +1131,7 @@ void Controller::poll_worker()
 
 void Controller::action_finished(const std::string & outcome)
 {
+  if (action_mode_ == "navigate") {resume_heading_budget("navigate_terminal_" + outcome);}
   if (action_mode_ == "spin") {
     // Failed/partial segments also require a new stopped control source before
     // a retry. A terminal result never licenses reuse of a pre-segment pose.
@@ -1220,8 +1255,9 @@ void Controller::tick()
   if (home_recorded_ && elapsed(clock_wall_) > clock_timeout_) {
     fail("simulation_clock_stalled"); return;
   }
-  // A heading phase owns one wall deadline, including segment startup,
-  // stopping, retries and any bounded localization wait.
+  // One active-heading budget includes segment startup, stopping, retries
+  // and localization waits. Only corrective Navigate setup/worker time is
+  // excluded; an overall bound remains active even during that pause.
   if (heading_feedback_.expired(elapsed(created_))) {
     fail("heading_feedback_wall_timeout"); return;
   }
@@ -1482,6 +1518,9 @@ void Controller::tick()
 
 void Controller::stop_actions()
 {
+  // Includes parameter failure/timeout, cancellation and localization pause:
+  // no navigation exclusion leaks into stopping or a recovery interval.
+  resume_heading_budget("stop_or_cancel");
   ++navigation_configuration_generation_;
   configuring_ = false;
   if (rclcpp::ok()) {

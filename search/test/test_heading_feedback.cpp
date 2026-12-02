@@ -111,3 +111,105 @@ TEST(HeadingFeedback, ExistingShorterSpinTimeoutStillBoundsTheWholePhase)
   EXPECT_TRUE(phase.expired(25));
   EXPECT_FALSE(phase.next(25, 1, 0));
 }
+
+TEST(HeadingFeedback, PositionCorrectionDoesNotSpendRemainingSpinAllowance)
+{
+  sm::HeadingFeedback phase;
+  phase.begin(0, 45, 2, 245);
+  ASSERT_TRUE(phase.next(1, 1, 0));
+  ASSERT_TRUE(phase.pause_navigation(8.8));
+  EXPECT_TRUE(phase.paused_for_navigation());
+  EXPECT_FALSE(phase.next(20, 1, 0));
+  ASSERT_TRUE(phase.resume_heading(38.914));
+  EXPECT_NEAR(phase.remaining(38.914), 36.2, 1e-12);
+  EXPECT_EQ(phase.segments(), 1U);
+  ASSERT_TRUE(phase.next(40, 1, 0));
+  EXPECT_EQ(phase.segments(), 2U);
+  EXPECT_NEAR(phase.remaining(40), 35.114, 1e-12);
+}
+
+TEST(HeadingFeedback, ParameterRecursionIsIdempotentAndNavigationPausesAreBounded)
+{
+  sm::HeadingFeedback phase;
+  phase.begin(0, 45, 2, 245);
+  ASSERT_TRUE(phase.pause_navigation(1));
+  ASSERT_TRUE(phase.pause_navigation(2));
+  EXPECT_EQ(phase.navigation_pauses(), 1U);
+  ASSERT_TRUE(phase.resume_heading(3));
+  ASSERT_TRUE(phase.pause_navigation(4));
+  EXPECT_EQ(phase.navigation_pauses(), 2U);
+  ASSERT_TRUE(phase.resume_heading(5));
+  EXPECT_FALSE(phase.pause_navigation(6));
+  EXPECT_FALSE(phase.paused_for_navigation());
+  EXPECT_EQ(phase.navigation_pauses(), 2U);
+  ASSERT_TRUE(phase.next(6, 1, 0));
+}
+
+TEST(HeadingFeedback, StopAndRecoveryTimeIsChargedAfterNavigationTerminal)
+{
+  sm::HeadingFeedback phase;
+  phase.begin(0, 45, 2, 245);
+  ASSERT_TRUE(phase.pause_navigation(2));
+  ASSERT_TRUE(phase.resume_heading(20));
+  EXPECT_DOUBLE_EQ(phase.remaining(20), 43);
+  EXPECT_DOUBLE_EQ(phase.remaining(30), 33);
+  // A failed parameter request also returns to charged heading time.
+  ASSERT_TRUE(phase.pause_navigation(31));
+  ASSERT_TRUE(phase.resume_heading(32));
+  EXPECT_DOUBLE_EQ(phase.remaining(42), 22);
+  EXPECT_TRUE(phase.expired(64));
+}
+
+TEST(HeadingFeedback, Overall535SecondBoundStillExpiresDuringPausedNavigation)
+{
+  sm::HeadingFeedback phase;
+  phase.begin(10, 45, 2, 245);
+  EXPECT_DOUBLE_EQ(phase.overall_wall_limit(), 535);
+  ASSERT_TRUE(phase.pause_navigation(11));
+  EXPECT_FALSE(phase.expired(544.999));
+  EXPECT_TRUE(phase.expired(545));
+  EXPECT_FALSE(phase.resume_heading(545));
+  EXPECT_FALSE(phase.next(545, 1, 0));
+}
+
+TEST(HeadingFeedback, PauseCannotResetSegmentsAndClockRewindsFailClosed)
+{
+  sm::HeadingFeedback phase;
+  phase.begin(0, 45, 2, 245);
+  for (int i = 0; i < 8; ++i) {
+    ASSERT_TRUE(phase.next(i, 1, 0));
+                                                                }
+  ASSERT_TRUE(phase.pause_navigation(8));
+  ASSERT_TRUE(phase.resume_heading(40));
+  EXPECT_EQ(phase.segments(), 8U);
+  EXPECT_FALSE(phase.next(40, 1, 0));
+  ASSERT_TRUE(phase.pause_navigation(41));
+  EXPECT_GT(phase.remaining(50), 0);
+  EXPECT_FALSE(phase.resume_heading(49));
+  EXPECT_TRUE(phase.expired(51));
+}
+
+TEST(HeadingFeedback, RejectsMalformedNavigationAllowancesAndUnconfiguredPauses)
+{
+  sm::HeadingFeedback phase;
+  const double inf = std::numeric_limits<double>::infinity();
+  EXPECT_THROW(phase.begin(0, 45, 4, 245), std::invalid_argument);
+  EXPECT_THROW(phase.begin(0, 45, 1, 0), std::invalid_argument);
+  EXPECT_THROW(phase.begin(0, 45, 1, -1), std::invalid_argument);
+  EXPECT_THROW(phase.begin(0, 45, 1, inf), std::invalid_argument);
+  EXPECT_THROW(phase.begin(0, 45, 2, std::numeric_limits<double>::max()), std::invalid_argument);
+  phase.begin(0, 45);
+  EXPECT_FALSE(phase.pause_navigation(1));
+  EXPECT_EQ(phase.navigation_pauses(), 0U);
+  EXPECT_FALSE(phase.paused_for_navigation());
+}
+
+TEST(HeadingFeedback, NonfinitePausedClockInvalidatesTheBudget)
+{
+  sm::HeadingFeedback phase;
+  phase.begin(0, 45, 2, 245);
+  ASSERT_TRUE(phase.pause_navigation(1));
+  EXPECT_FALSE(phase.next(std::numeric_limits<double>::quiet_NaN(), 1, 0));
+  EXPECT_FALSE(phase.resume_heading(2));
+  EXPECT_TRUE(phase.expired(2));
+}

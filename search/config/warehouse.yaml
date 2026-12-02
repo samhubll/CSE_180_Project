@@ -19,7 +19,7 @@ amcl:
     global_frame_id: map
     lambda_short: 0.1
     laser_likelihood_max_dist: 2.0
-    laser_max_range: 8.0  # Candidate local matching domain; see amcl-local-range-validation.md.
+    laser_max_range: 12.0  # Prospective measured-domain candidate; final accuracy still unverified.
     laser_min_range: -1.0
     laser_model_type: likelihood_field
     max_beams: 180
