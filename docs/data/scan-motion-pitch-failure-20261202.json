@@ -1,0 +1,1170 @@
+{
+  "schema_version": 1,
+  "kind": "offline_diagnosis_of_actual_failed_live_run",
+  "source_identity": "ff229842901babc627e79cda4578ffb0b0c73c5e4efd60f3491cb5e9eb6168ca",
+  "mission": {
+    "cleanup": {
+      "cancellation_responses_received": true,
+      "nav2_parameters_restored": true,
+      "worker_reaped": true
+    },
+    "end_sim_ns": 38220000000,
+    "events_path": "/tmp/cse180-validation/20261201-goal-angle-01/mission.json.events.jsonl",
+    "home": {
+      "position_tolerance_m": 0.25,
+      "x": 2.120000000000134,
+      "y": -21.300000000000328,
+      "yaw": 1.57
+    },
+    "home_epoch_valid": true,
+    "home_navigation_action_succeeded": false,
+    "home_recorded": true,
+    "home_xy_tolerance_m": 0.25,
+    "home_yaw_tolerance_rad": 0.1,
+    "localization_quality": {
+      "max_median_m": 0.2,
+      "max_p90_m": 0.5,
+      "median_m": 1.2124263797713508,
+      "p90_m": 2.9797769876309266,
+      "source_ns": 37002000000,
+      "support": 119
+    },
+    "localization_recovery": {
+      "count": 0,
+      "observation_cutoff_source_ns": 34755000000,
+      "observations_paused": true,
+      "records": [
+
+      ],
+      "strict_max_xy_variance": 0.25,
+      "strict_max_yaw_variance": 0.12
+    },
+    "mode": "smoke",
+    "reason": "scan_map_localization_consistency",
+    "return": {
+      "action_result": "unverified",
+      "xy_error": -1.0,
+      "yaw_error": -1.0
+    },
+    "schema_version": 1,
+    "sim_duration": 3.4650000000000003,
+    "source_identity": "ff229842901babc627e79cda4578ffb0b0c73c5e4efd60f3491cb5e9eb6168ca",
+    "start_sim_ns": 34755000000,
+    "status": "failed",
+    "stopped": true,
+    "view_timeout_details": [
+
+    ],
+    "views_completed": 0,
+    "views_required": 16,
+    "wall_duration": 12.209238848,
+    "waypoints_required": 2
+  },
+  "full_mission_pass_claimed": false,
+  "B3_pass_claimed": false,
+  "E7_pass_claimed": false,
+  "source_collector": {
+    "pass": false,
+    "interrupted": true,
+    "collection_completed": false,
+    "collection_wall_sec": 234.268207053,
+    "a4_contract_pass": false,
+    "b3_motion_source_contract_pass": false
+  },
+  "odometry_collector": {
+    "pass": false,
+    "interrupted": true,
+    "collection_completed": false,
+    "collection_wall_sec": 237.628833698
+  },
+  "late_short_probe": {
+    "pass": false,
+    "collection_completed": true,
+    "a4_contract_pass": false,
+    "b3_motion_source_contract_pass": false,
+    "b3_metrics": {
+      "bounded_history": false,
+      "image_time_tf": false,
+      "max_latency_sim_sec": -1.0,
+      "no_fake_points": true,
+      "perception_during_motion": false,
+      "preserved_headers": false,
+      "processed_images": 0,
+      "processing_rate_sim_hz": 0.0
+    }
+  },
+  "recorder": {
+    "exit_status": 143,
+    "metadata_exists": true,
+    "sqlite_readonly_integrity_check": [
+      "ok"
+    ],
+    "recording_stopped_log_observed": true,
+    "clean_exit_zero_claimed": false
+  },
+  "replay_exactly_matches_mission_failure": true,
+  "recorded_map_dimensions": {
+    "width": 1006,
+    "height": 1674,
+    "resolution": 0.029999999329447746,
+    "origin_xyz": [
+      -15.1,
+      -25.0,
+      0.0
+    ],
+    "origin_q": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  },
+  "samples": [
+    {
+      "source_ns": 34602000000,
+      "paired_pose": {
+        "source_ns": 34602000000,
+        "virtual_map_base_xyz": [
+          2.120000000000134,
+          -21.30000000000033,
+          0.0
+        ],
+        "virtual_map_base_yaw": 1.5699999999999998,
+        "native": {
+          "xyz": [
+            2.1200000155853433,
+            -21.299980402170757,
+            -0.004449700243967509
+          ],
+          "q": [
+            0.0015535958472446896,
+            -0.0015548335486142593,
+            0.7068234731646715,
+            0.7073865609523626
+          ],
+          "brackets_ns": [
+            34599000000,
+            34605000000
+          ]
+        },
+        "odombase_brackets_ns": [
+          34596000000,
+          34632000000
+        ],
+        "pitch_deg": -0.2518714960164504,
+        "map_base_horizontal_error_m": 1.9597835771362242e-05,
+        "map_base_yaw_error_rad": 1.5357910498892124e-09,
+        "mapodom_brackets": [
+          {
+            "source_ns": 34600000000,
+            "receipt_ns": 33630000000,
+            "translation": [
+              2.120000000000129,
+              -21.30000000000724,
+              0.0
+            ],
+            "quaternion": [
+              -0.0,
+              -0.0,
+              0.7068251811054701,
+              0.7073882691670957
+            ]
+          },
+          {
+            "source_ns": 34702000000,
+            "receipt_ns": 33780000000,
+            "translation": [
+              2.120000000000129,
+              -21.30000000000724,
+              0.0
+            ],
+            "quaternion": [
+              -0.0,
+              -0.0,
+              0.7068251811054701,
+              0.7073882691670957
+            ]
+          }
+        ],
+        "physical_lidar_xyz": [
+          2.119967487427969,
+          -21.34082805180674,
+          0.18828759683715063
+        ],
+        "finite_stride_hits": 113,
+        "ground_plane_endpoints_within_1cm": 0,
+        "endpoint_height_bounds_m": [
+          0.17188775711570073,
+          0.2736396697787466
+        ]
+      },
+      "distance_field_metrics": {
+        "horizontal_error_m": 1.9597835771362242e-05,
+        "native_physical": {
+          "clipped": 0,
+          "finite": 113,
+          "known": 61,
+          "median": 0.05999999865889549,
+          "p90": 0.08999999798834324,
+          "sufficient": true,
+          "support": 61
+        },
+        "native_physical_above_0.020000": {
+          "clipped": 0,
+          "finite": 113,
+          "known": 61,
+          "median": 0.05999999865889549,
+          "p90": 0.08999999798834324,
+          "sufficient": true,
+          "support": 61
+        },
+        "native_physical_above_0.030000": {
+          "clipped": 0,
+          "finite": 113,
+          "known": 61,
+          "median": 0.05999999865889549,
+          "p90": 0.08999999798834324,
+          "sufficient": true,
+          "support": 61
+        },
+        "native_physical_above_0.050000": {
+          "clipped": 0,
+          "finite": 113,
+          "known": 61,
+          "median": 0.05999999865889549,
+          "p90": 0.08999999798834324,
+          "sufficient": true,
+          "support": 61
+        },
+        "native_physical_above_0.100000": {
+          "clipped": 0,
+          "finite": 113,
+          "known": 61,
+          "median": 0.05999999865889549,
+          "p90": 0.08999999798834324,
+          "sufficient": true,
+          "support": 61
+        },
+        "native_planar": {
+          "clipped": 0,
+          "finite": 113,
+          "known": 61,
+          "median": 0.05999999865889549,
+          "p90": 0.08999999798834324,
+          "sufficient": true,
+          "support": 61
+        },
+        "pitch_deg": -0.2518714960164504,
+        "source_ns": 34602000000,
+        "virtual": {
+          "clipped": 0,
+          "finite": 113,
+          "known": 61,
+          "median": 0.05999999865889549,
+          "p90": 0.08999999798834324,
+          "sufficient": true,
+          "support": 61
+        },
+        "yaw_error_rad": 1.5357910498892124e-09
+      },
+      "endpoint_height_bins_m": {
+        "0.01_to_0.02": 0,
+        "at_or_below_0.03": 0,
+        "at_or_below_0.05": 0
+      },
+      "scan_metadata": {
+        "frame": "rplidar_link",
+        "angle_min": 0.0,
+        "angle_max": 6.28000020980835,
+        "angle_increment": 0.01749303564429283,
+        "time_increment": 0.0,
+        "scan_time": 0.0,
+        "range_min": 0.164000004529953,
+        "range_max": 20.0
+      }
+    },
+    {
+      "source_ns": 35202000000,
+      "paired_pose": {
+        "source_ns": 35202000000,
+        "virtual_map_base_xyz": [
+          2.120000000000134,
+          -21.30000000000033,
+          0.0
+        ],
+        "virtual_map_base_yaw": 1.5699999999999998,
+        "native": {
+          "xyz": [
+            2.1200000155853433,
+            -21.299980402170757,
+            -0.004449700243967509
+          ],
+          "q": [
+            0.0015535958472446896,
+            -0.0015548335486142593,
+            0.7068234731646715,
+            0.7073865609523626
+          ],
+          "brackets_ns": [
+            35202000000,
+            35202000000
+          ]
+        },
+        "odombase_brackets_ns": [
+          35172000000,
+          35208000000
+        ],
+        "pitch_deg": -0.2518714960164504,
+        "map_base_horizontal_error_m": 1.9597835771362242e-05,
+        "map_base_yaw_error_rad": 1.5357910498892124e-09,
+        "mapodom_brackets": [
+          {
+            "source_ns": 35200000000,
+            "receipt_ns": 34245000000,
+            "translation": [
+              2.120000000000129,
+              -21.30000000000724,
+              0.0
+            ],
+            "quaternion": [
+              -0.0,
+              -0.0,
+              0.7068251811054701,
+              0.7073882691670957
+            ]
+          },
+          {
+            "source_ns": 35302000000,
+            "receipt_ns": 34428000000,
+            "translation": [
+              2.120000000000124,
+              -21.300000000007277,
+              0.0
+            ],
+            "quaternion": [
+              -0.0,
+              -0.0,
+              0.7068251811054699,
+              0.7073882691670959
+            ]
+          }
+        ],
+        "physical_lidar_xyz": [
+          2.119967487427969,
+          -21.34082805180674,
+          0.18828759683715063
+        ],
+        "finite_stride_hits": 113,
+        "ground_plane_endpoints_within_1cm": 0,
+        "endpoint_height_bounds_m": [
+          0.17188775711570073,
+          0.2736396697787466
+        ]
+      },
+      "distance_field_metrics": {
+        "horizontal_error_m": 1.9597835771362242e-05,
+        "native_physical": {
+          "clipped": 0,
+          "finite": 113,
+          "known": 61,
+          "median": 0.05999999865889549,
+          "p90": 0.08999999798834324,
+          "sufficient": true,
+          "support": 61
+        },
+        "native_physical_above_0.020000": {
+          "clipped": 0,
+          "finite": 113,
+          "known": 61,
+          "median": 0.05999999865889549,
+          "p90": 0.08999999798834324,
+          "sufficient": true,
+          "support": 61
+        },
+        "native_physical_above_0.030000": {
+          "clipped": 0,
+          "finite": 113,
+          "known": 61,
+          "median": 0.05999999865889549,
+          "p90": 0.08999999798834324,
+          "sufficient": true,
+          "support": 61
+        },
+        "native_physical_above_0.050000": {
+          "clipped": 0,
+          "finite": 113,
+          "known": 61,
+          "median": 0.05999999865889549,
+          "p90": 0.08999999798834324,
+          "sufficient": true,
+          "support": 61
+        },
+        "native_physical_above_0.100000": {
+          "clipped": 0,
+          "finite": 113,
+          "known": 61,
+          "median": 0.05999999865889549,
+          "p90": 0.08999999798834324,
+          "sufficient": true,
+          "support": 61
+        },
+        "native_planar": {
+          "clipped": 0,
+          "finite": 113,
+          "known": 61,
+          "median": 0.05999999865889549,
+          "p90": 0.08999999798834324,
+          "sufficient": true,
+          "support": 61
+        },
+        "pitch_deg": -0.2518714960164504,
+        "source_ns": 35202000000,
+        "virtual": {
+          "clipped": 0,
+          "finite": 113,
+          "known": 61,
+          "median": 0.05999999865889549,
+          "p90": 0.08999999798834324,
+          "sufficient": true,
+          "support": 61
+        },
+        "yaw_error_rad": 1.5357910498892124e-09
+      },
+      "endpoint_height_bins_m": {
+        "0.01_to_0.02": 0,
+        "at_or_below_0.03": 0,
+        "at_or_below_0.05": 0
+      },
+      "scan_metadata": {
+        "frame": "rplidar_link",
+        "angle_min": 0.0,
+        "angle_max": 6.28000020980835,
+        "angle_increment": 0.01749303564429283,
+        "time_increment": 0.0,
+        "scan_time": 0.0,
+        "range_min": 0.164000004529953,
+        "range_max": 20.0
+      }
+    },
+    {
+      "source_ns": 36900000000,
+      "paired_pose": {
+        "source_ns": 36900000000,
+        "virtual_map_base_xyz": [
+          2.1176408375367246,
+          -21.197736171601576,
+          0.0
+        ],
+        "virtual_map_base_yaw": 1.6179601510384887,
+        "native": {
+          "xyz": [
+            2.1175547113085145,
+            -21.197718961840856,
+            -0.004318380507889844
+          ],
+          "q": [
+            0.03047960062594427,
+            -0.029013565765912325,
+            0.7229627304760416,
+            0.6896043048660996
+          ],
+          "brackets_ns": [
+            36888000000,
+            36903000000
+          ]
+        },
+        "odombase_brackets_ns": [
+          36900000000,
+          36900000000
+        ],
+        "pitch_deg": -4.823525305117738,
+        "map_base_horizontal_error_m": 8.782882812472025e-05,
+        "map_base_yaw_error_rad": 5.467949222648371e-05,
+        "mapodom_brackets": [
+          {
+            "source_ns": 36802000000,
+            "receipt_ns": 35910000000,
+            "translation": [
+              2.120000000000124,
+              -21.300000000007277,
+              0.0
+            ],
+            "quaternion": [
+              -0.0,
+              -0.0,
+              0.7068251811054699,
+              0.7073882691670959
+            ]
+          },
+          {
+            "source_ns": 36901000000,
+            "receipt_ns": 36024000000,
+            "translation": [
+              2.120000000000124,
+              -21.300000000007277,
+              0.0
+            ],
+            "quaternion": [
+              -0.0,
+              -0.0,
+              0.7068251811054699,
+              0.7073882691670959
+            ]
+          }
+        ],
+        "physical_lidar_xyz": [
+          2.1202184242060516,
+          -21.253735645848487,
+          0.18454991479703664
+        ],
+        "finite_stride_hits": 173,
+        "ground_plane_endpoints_within_1cm": 0,
+        "endpoint_height_bounds_m": [
+          0.015171080675997817,
+          1.8270055708572688
+        ]
+      },
+      "distance_field_metrics": {
+        "horizontal_error_m": 8.782882812472025e-05,
+        "native_physical": {
+          "clipped": 12,
+          "finite": 173,
+          "known": 124,
+          "median": 1.2957716157,
+          "p90": 2.9943354285326773,
+          "sufficient": true,
+          "support": 124
+        },
+        "native_physical_above_0.020000": {
+          "clipped": 0,
+          "finite": 121,
+          "known": 72,
+          "median": 0.05999999865889549,
+          "p90": 1.3324263770891418,
+          "sufficient": true,
+          "support": 72
+        },
+        "native_physical_above_0.030000": {
+          "clipped": 0,
+          "finite": 109,
+          "known": 60,
+          "median": 0.05999999865889549,
+          "p90": 1.2599999718368053,
+          "sufficient": true,
+          "support": 60
+        },
+        "native_physical_above_0.050000": {
+          "clipped": 0,
+          "finite": 99,
+          "known": 50,
+          "median": 0.029999999329447746,
+          "p90": 0.08999999798834324,
+          "sufficient": true,
+          "support": 50
+        },
+        "native_physical_above_0.100000": {
+          "clipped": 0,
+          "finite": 98,
+          "known": 49,
+          "median": 0.029999999329447746,
+          "p90": 0.08999999798834324,
+          "sufficient": true,
+          "support": 49
+        },
+        "native_planar": {
+          "clipped": 12,
+          "finite": 173,
+          "known": 121,
+          "median": 1.289999971166253,
+          "p90": 2.9943354285326773,
+          "sufficient": true,
+          "support": 121
+        },
+        "pitch_deg": -4.823525305117738,
+        "source_ns": 36900000000,
+        "virtual": {
+          "clipped": 12,
+          "finite": 173,
+          "known": 121,
+          "median": 1.289999971166253,
+          "p90": 2.9943354285326773,
+          "sufficient": true,
+          "support": 121
+        },
+        "yaw_error_rad": 5.467949222648371e-05
+      },
+      "endpoint_height_bins_m": {
+        "0.01_to_0.02": 52,
+        "at_or_below_0.03": 64,
+        "at_or_below_0.05": 74
+      },
+      "scan_metadata": {
+        "frame": "rplidar_link",
+        "angle_min": 0.0,
+        "angle_max": 6.28000020980835,
+        "angle_increment": 0.01749303564429283,
+        "time_increment": 0.0,
+        "scan_time": 0.0,
+        "range_min": 0.164000004529953,
+        "range_max": 20.0
+      }
+    },
+    {
+      "source_ns": 37002000000,
+      "paired_pose": {
+        "source_ns": 37002000000,
+        "virtual_map_base_xyz": [
+          2.1155284549425084,
+          -21.160086385253166,
+          0.0
+        ],
+        "virtual_map_base_yaw": 1.6352209431047051,
+        "native": {
+          "xyz": [
+            2.115408456925794,
+            -21.160546977884184,
+            -0.004296559039954802
+          ],
+          "q": [
+            0.032682166886172134,
+            -0.03060842711882285,
+            0.7286945233524446,
+            0.6833734643612451
+          ],
+          "brackets_ns": [
+            36999000000,
+            37008000000
+          ]
+        },
+        "odombase_brackets_ns": [
+          36972000000,
+          37008000000
+        ],
+        "pitch_deg": -5.1328070124617655,
+        "map_base_horizontal_error_m": 0.000475967536460019,
+        "map_base_yaw_error_rad": 0.0002582945629665545,
+        "mapodom_brackets": [
+          {
+            "source_ns": 37000000000,
+            "receipt_ns": 36066000000,
+            "translation": [
+              2.120000000000124,
+              -21.300000000007277,
+              0.0
+            ],
+            "quaternion": [
+              -0.0,
+              -0.0,
+              0.7068251811054699,
+              0.7073882691670959
+            ]
+          },
+          {
+            "source_ns": 37102000000,
+            "receipt_ns": 36177000000,
+            "translation": [
+              2.120000000000124,
+              -21.300000000007277,
+              0.0
+            ],
+            "quaternion": [
+              -0.0,
+              -0.0,
+              0.7068251811054699,
+              0.7073882691670959
+            ]
+          }
+        ],
+        "physical_lidar_xyz": [
+          2.119081325992771,
+          -21.217527392526534,
+          0.18426626763858928
+        ],
+        "finite_stride_hits": 171,
+        "ground_plane_endpoints_within_1cm": 0,
+        "endpoint_height_bounds_m": [
+          0.014249255825950463,
+          1.8976083158095973
+        ]
+      },
+      "distance_field_metrics": {
+        "horizontal_error_m": 0.000475967536460019,
+        "native_physical": {
+          "clipped": 11,
+          "finite": 171,
+          "known": 120,
+          "median": 1.2284923965902292,
+          "p90": 2.9322033955654723,
+          "sufficient": true,
+          "support": 120
+        },
+        "native_physical_above_0.020000": {
+          "clipped": 0,
+          "finite": 116,
+          "known": 65,
+          "median": 0.05999999865889549,
+          "p90": 1.2299999725073576,
+          "sufficient": true,
+          "support": 65
+        },
+        "native_physical_above_0.030000": {
+          "clipped": 0,
+          "finite": 105,
+          "known": 54,
+          "median": 0.05121320229089213,
+          "p90": 1.1999999731779099,
+          "sufficient": true,
+          "support": 54
+        },
+        "native_physical_above_0.050000": {
+          "clipped": 0,
+          "finite": 98,
+          "known": 47,
+          "median": 0.029999999329447746,
+          "p90": 0.08999999798834324,
+          "sufficient": true,
+          "support": 47
+        },
+        "native_physical_above_0.100000": {
+          "clipped": 0,
+          "finite": 96,
+          "known": 45,
+          "median": 0.029999999329447746,
+          "p90": 0.08999999798834324,
+          "sufficient": true,
+          "support": 45
+        },
+        "native_planar": {
+          "clipped": 11,
+          "finite": 171,
+          "known": 118,
+          "median": 1.219705600222226,
+          "p90": 2.9797769876309266,
+          "sufficient": true,
+          "support": 118
+        },
+        "pitch_deg": -5.1328070124617655,
+        "source_ns": 37002000000,
+        "virtual": {
+          "clipped": 11,
+          "finite": 171,
+          "known": 119,
+          "median": 1.2124263797713508,
+          "p90": 2.9797769876309266,
+          "sufficient": true,
+          "support": 119
+        },
+        "yaw_error_rad": 0.0002582945629665545
+      },
+      "endpoint_height_bins_m": {
+        "0.01_to_0.02": 55,
+        "at_or_below_0.03": 66,
+        "at_or_below_0.05": 73
+      },
+      "scan_metadata": {
+        "frame": "rplidar_link",
+        "angle_min": 0.0,
+        "angle_max": 6.28000020980835,
+        "angle_increment": 0.01749303564429283,
+        "time_increment": 0.0,
+        "scan_time": 0.0,
+        "range_min": 0.164000004529953,
+        "range_max": 20.0
+      }
+    },
+    {
+      "source_ns": 37500000000,
+      "paired_pose": {
+        "source_ns": 37500000000,
+        "virtual_map_base_xyz": [
+          2.0962871570676054,
+          -20.965765931616783,
+          0.0
+        ],
+        "virtual_map_base_yaw": 1.6873202737395971,
+        "native": {
+          "xyz": [
+            2.096154129888862,
+            -20.959977551305457,
+            -0.004466134911241153
+          ],
+          "q": [
+            0.001535537633930992,
+            -0.001131069414894606,
+            0.749611620303444,
+            0.6618752008590433
+          ],
+          "brackets_ns": [
+            37497000000,
+            37509000000
+          ]
+        },
+        "odombase_brackets_ns": [
+          37476000000,
+          37512000000
+        ],
+        "pitch_deg": -0.21768823483807354,
+        "map_base_horizontal_error_m": 0.005789908709024239,
+        "map_base_yaw_error_rad": 0.007633404252100905,
+        "mapodom_brackets": [
+          {
+            "source_ns": 37402000000,
+            "receipt_ns": 36507000000,
+            "translation": [
+              2.120000000000124,
+              -21.300000000007277,
+              0.0
+            ],
+            "quaternion": [
+              -0.0,
+              -0.0,
+              0.7068251811054699,
+              0.7073882691670959
+            ]
+          },
+          {
+            "source_ns": 37501000000,
+            "receipt_ns": 36567000000,
+            "translation": [
+              2.120000000000124,
+              -21.300000000007277,
+              0.0
+            ],
+            "quaternion": [
+              -0.0,
+              -0.0,
+              0.7068251811054699,
+              0.7073882691670959
+            ]
+          }
+        ],
+        "physical_lidar_xyz": [
+          2.101262908326959,
+          -21.000388622852224,
+          0.1882954870582589
+        ],
+        "finite_stride_hits": 114,
+        "ground_plane_endpoints_within_1cm": 0,
+        "endpoint_height_bounds_m": [
+          0.165082226597394,
+          0.2608356069922971
+        ]
+      },
+      "distance_field_metrics": {
+        "horizontal_error_m": 0.005789908709024239,
+        "native_physical": {
+          "clipped": 0,
+          "finite": 114,
+          "known": 59,
+          "median": 0.05999999865889549,
+          "p90": 0.08999999798834324,
+          "sufficient": true,
+          "support": 59
+        },
+        "native_physical_above_0.020000": {
+          "clipped": 0,
+          "finite": 114,
+          "known": 59,
+          "median": 0.05999999865889549,
+          "p90": 0.08999999798834324,
+          "sufficient": true,
+          "support": 59
+        },
+        "native_physical_above_0.030000": {
+          "clipped": 0,
+          "finite": 114,
+          "known": 59,
+          "median": 0.05999999865889549,
+          "p90": 0.08999999798834324,
+          "sufficient": true,
+          "support": 59
+        },
+        "native_physical_above_0.050000": {
+          "clipped": 0,
+          "finite": 114,
+          "known": 59,
+          "median": 0.05999999865889549,
+          "p90": 0.08999999798834324,
+          "sufficient": true,
+          "support": 59
+        },
+        "native_physical_above_0.100000": {
+          "clipped": 0,
+          "finite": 114,
+          "known": 59,
+          "median": 0.05999999865889549,
+          "p90": 0.08999999798834324,
+          "sufficient": true,
+          "support": 59
+        },
+        "native_planar": {
+          "clipped": 0,
+          "finite": 114,
+          "known": 59,
+          "median": 0.05999999865889549,
+          "p90": 0.08999999798834324,
+          "sufficient": true,
+          "support": 59
+        },
+        "pitch_deg": -0.21768823483807354,
+        "source_ns": 37500000000,
+        "virtual": {
+          "clipped": 0,
+          "finite": 114,
+          "known": 68,
+          "median": 0.05999999865889549,
+          "p90": 0.08999999798834324,
+          "sufficient": true,
+          "support": 68
+        },
+        "yaw_error_rad": 0.007633404252100905
+      },
+      "endpoint_height_bins_m": {
+        "0.01_to_0.02": 0,
+        "at_or_below_0.03": 0,
+        "at_or_below_0.05": 0
+      },
+      "scan_metadata": {
+        "frame": "rplidar_link",
+        "angle_min": 0.0,
+        "angle_max": 6.28000020980835,
+        "angle_increment": 0.01749303564429283,
+        "time_increment": 0.0,
+        "scan_time": 0.0,
+        "range_min": 0.164000004529953,
+        "range_max": 20.0
+      }
+    }
+  ],
+  "assumptions": [
+    "Native exact root turtlebot4 is compared to map=world without an alignment fit; native base_link relative pose is identity.",
+    "Position is interpolated linearly, quaternions by shortest-arc SLERP; native and odom bracketing <=0.05s on either side; no extrapolation.",
+    "Recorded map/odom and odom/base TF are checked planar; map/odom uses its actual source brackets, including ordinary1s AMCL forecast timestamps.",
+    "Recorded static base/shell/lidar transform is composed as a rigid mount; rendered acquisition timing, every visual surface and per-ray object identity are not proved.",
+    "Scan time_increment and scan_time are0; no invented per-beam timestamps or deskew.",
+    "Truth-only endpoint-height exclusions are post-hoc sensitivity checks; all four cutoffs are retained. They do not propose or install a production filter."
+  ],
+  "interpretation": "Measured5deg body pitch and many low-height returns accompany a distance-field failure despite submillimetre source-time map/world base error. Accurate native planar pose does not remove the residual; a post-hoc low-height removal does. This supports out-of-plane ray geometry, with floor returns an inference rather than object-labelled proof. No attribution to goal-angle critic or large AMCL frame jump.",
+  "input_files": [
+    {
+      "path": "/tmp/cse180-validation/20261201-goal-angle-01/mission.json",
+      "bytes": 4910,
+      "sha256": "47eea8e932de1460ba73fb10c487d035151f4606a2e5cee528750727d443363e"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261201-goal-angle-01/mission.json.events.jsonl",
+      "bytes": 5029,
+      "sha256": "774ebfa2b2e7ca1241e7ee5aa90285065102eb8328b5341cb11e61751653cb28"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261201-goal-angle-01/source-poses.json",
+      "bytes": 23077,
+      "sha256": "4f664541272d4fc064703cd28016f14317f39e036477098a6be0a109ffb1b345"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261201-goal-angle-01/odometry.json",
+      "bytes": 2138971,
+      "sha256": "f5de9470ebd9bbd537b4835cabd04c3ab28677e5db4509e9d5bfdcd16e82ef26"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261201-goal-angle-01/native-poses.jsonl",
+      "bytes": 151820652,
+      "sha256": "2d04eea29a61c1b706efad5d0760015676c249b912efb3054a763c4661658029"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261201-goal-angle-01/short-source-contract.json",
+      "bytes": 9599,
+      "sha256": "0da1dc55d3097a17cc2b8d738c2997135c3d88b3e3b291da5cff1b875e2eb967"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261201-goal-angle-01/collector-interruption.json",
+      "bytes": 564,
+      "sha256": "f41dc456201c20241ce7297e25ea191d471df4a4ee36744e8a975186c0b18cb0"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261201-goal-angle-01/params.yaml",
+      "bytes": 11483,
+      "sha256": "92872af6c3a7d409825c873453c0af28bf90276b5b63ad8f8a0d31756e615d00"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261201-goal-angle-01/amcl-before.yaml",
+      "bytes": 1870,
+      "sha256": "b8ccb12fa4877b026ed9d01723b0e0e4ed115918da9589050916b3f6c703493c"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261201-goal-angle-01/recorder.exit",
+      "bytes": 4,
+      "sha256": "9d9b18720961e9b4689fd763b85e7b6f36160ccd3a8a1c9ddc5103bb0f66c396"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261201-goal-angle-01/raw-bag/metadata.yaml",
+      "bytes": 6202,
+      "sha256": "4291a6459cabd8af4ecea4d13a9082b0618241e4bac7d19b049c02ac2f00ec9b"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261201-goal-angle-01/raw-bag/raw-bag_0.db3",
+      "bytes": 11698176,
+      "sha256": "df2b3baa5130b7523c80ca7b5bc03f52a603ee8b83f602237c7bda7fa8900169"
+    }
+  ],
+  "calculation_sources": [
+    {
+      "path": "docs/validation-tools/offline-bag-cdr.rb",
+      "bytes": 3179,
+      "sha256": "159fa8ce8d68a6d23b6c70b34b2ad1656156d547195816a9ce28ecd6da220ec6"
+    },
+    {
+      "path": "docs/validation-tools/decode-scan-motion.rb",
+      "bytes": 3839,
+      "sha256": "8a67d3a67cdebb5e2249d65ac70b03faf3160027a0a48883f689e28c83917b4c"
+    },
+    {
+      "path": "docs/validation-tools/pair-scan-motion.rb",
+      "bytes": 5721,
+      "sha256": "55273ab9981e5121d2d1b61e770c8c56c6b933aec66449e822860ab0e4843741"
+    },
+    {
+      "path": "docs/validation-tools/scan-motion-quality.cpp",
+      "bytes": 3302,
+      "sha256": "fc80264a3be4ac5d9abc2891b1fb2ef887363c20fb5addc3d3ea6f347cde31c9"
+    },
+    {
+      "path": "search/include/search/localization_quality.hpp",
+      "bytes": 1637,
+      "sha256": "b9f9903a8508c25218151259b098a59e5b1b3897f65b87f0fbd563773649b5d7"
+    },
+    {
+      "path": "search/src/localization_quality.cpp",
+      "bytes": 4838,
+      "sha256": "67fd9164f838650ae591da1080812230b3bfceff12fda997212eb9f23b9513dc"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "/tmp/cse180-scan-motion-final-01/bag-decoded.json",
+      "bytes": 992730,
+      "sha256": "edee48b215f26688e69598321bb20e35ec177e32af290b67530dadeb1101188e"
+    },
+    {
+      "path": "/tmp/cse180-scan-motion-final-01/bag-grid.json",
+      "bytes": 3660985,
+      "sha256": "04874238515549cdea2396222f36ce4886140815cd5841c2dae2de826ae4bffd"
+    },
+    {
+      "path": "/tmp/cse180-scan-motion-final-01/paired-geometry.json",
+      "bytes": 3855996,
+      "sha256": "f37a5eb7a875633de4c07e7e4a253b4aa78e995bed80968a7c619c3def9dda99"
+    },
+    {
+      "path": "/tmp/cse180-scan-motion-final-01/recomputed-metrics-final.json",
+      "bytes": 85683,
+      "sha256": "bad6aa6c8586aaf839a474dcb2bfefc3e44c8f387a6fb0402c4663657040157e"
+    }
+  ],
+  "replay_binary": {
+    "path": "/tmp/cse180-scan-motion-quality",
+    "bytes": 231016,
+    "sha256": "fbdc085762a4d0cf44670dea02b28cfce4d671353fff3a6fde37b7c22af1a0bf"
+  },
+  "additional_fixed_sources": [
+    {
+      "path": "/opt/ros/jazzy/share/nav2_bringup/maps/warehouse.pgm",
+      "bytes": 1684107,
+      "sha256": "934ce2ca1feacc2216b68142349c6ebb3e46cc7c76fd80a9c2d2a6fb85ba7ff7"
+    },
+    {
+      "path": "search/src/mission_controller.cpp",
+      "bytes": 73360,
+      "sha256": "e6078b0cb6e060e772a1ffe0027c6b457f71bc41ff5ea39c68b0bb32551c482a"
+    },
+    {
+      "path": "search/src/mission.cpp",
+      "bytes": 17287,
+      "sha256": "cd751d7a08a67e855b941158becd3cd53a92579a49289435dc72bbbc65a61591"
+    },
+    {
+      "path": "/opt/ros/jazzy/share/nav2_minimal_tb4_description/urdf/sensors/rplidar.urdf.xacro",
+      "bytes": 1932,
+      "sha256": "904928bd0a0c564466c8e2384c8ef64f0a0334983574b876ad1cb390482a2d35"
+    },
+    {
+      "path": "/opt/ros/jazzy/share/nav2_minimal_tb4_description/urdf/icreate/common_properties.urdf.xacro",
+      "bytes": 3719,
+      "sha256": "85debe80bbd29d8765fca09e5f10fe62894d0793b79d6f8c55c5cb05f002b334"
+    }
+  ],
+  "observed_native_pitch_window": {
+    "samples": 788,
+    "first_source_ns": 33000000000,
+    "last_source_ns": 39996000000,
+    "minimum": {
+      "source_ns": 36927000000,
+      "pitch_deg": -5.19735452493022
+    },
+    "maximum": {
+      "source_ns": 37449000000,
+      "pitch_deg": 0.004427692742428683
+    },
+    "all_future_motion_bound_claimed": false
+  },
+  "diagnostic_cross_checks": [
+    {
+      "source_ns": 34602000000,
+      "actual_record": "scan_map_quality",
+      "exact_median_p90_support_match": true
+    },
+    {
+      "source_ns": 35202000000,
+      "actual_record": "scan_map_quality",
+      "exact_median_p90_support_match": true
+    },
+    {
+      "source_ns": 37002000000,
+      "actual_record": "failed_result_quality",
+      "exact_median_p90_support_match": true
+    }
+  ],
+  "all_diagnostic_cross_checks_pass": true,
+  "native_relative_link_observation": {
+    "source_ns": 36999000000,
+    "root": {
+      "name": "turtlebot4",
+      "id": 136,
+      "position": {
+        "x": 2.1154841072100568,
+        "y": -21.161696208303102,
+        "z": -0.0042966408208361855
+      },
+      "orientation": {
+        "x": 0.03267424648471057,
+        "y": -0.030615949561010474,
+        "z": 0.7285235197804367,
+        "w": 0.6835558048732069
+      }
+    },
+    "base_link": {
+      "name": "base_link",
+      "id": 137,
+      "position": {
+      },
+      "orientation": {
+        "w": 1
+      }
+    },
+    "rplidar_link": {
+      "name": "rplidar_link",
+      "id": 189,
+      "position": {
+        "x": -0.03999999999999915,
+        "z": 0.19291499999999973
+      },
+      "orientation": {
+        "x": -6.938893903907228e-18,
+        "y": 3.686287386450715e-18,
+        "z": 0.7071067811865471,
+        "w": 0.7071067811865477
+      }
+    },
+    "relationship_scope": "Observed source packet IDs136/137/189; parent relationship uses course URDF, not name matching to another model base_link."
+  }
+}
