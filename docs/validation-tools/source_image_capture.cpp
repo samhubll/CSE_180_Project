@@ -161,7 +161,7 @@ void write_new(const std::filesystem::path & path, const unsigned char * data, s
 }
 struct History
 {
-  enum class Added {in_order, reordered, identical_duplicate, conflict, invalid, future, stale};
+  enum class Added {in_order, reordered, identical_duplicate, conflict, invalid, future, stale, deferred, future_capacity};
   std::deque<Image::ConstSharedPtr> frames;
   uint64_t bytes = 0;
   int64_t newest = 0;
@@ -208,6 +208,105 @@ struct History
     return {};
   }
 };
+// Clock callback order can lag RGB callbacks. Future images remain quarantined:
+// no find()/matching access until the local clock has reached the source stamp.
+struct ClockHistory : History
+{
+  struct Waiting {Image::ConstSharedPtr image; double wall;};
+  struct Rejection {std::string reason; int64_t source;};
+  std::deque<Waiting> waiting;
+  uint64_t waiting_bytes = 0, deferred_received = 0;
+  std::size_t high_water_frames = 0;
+  uint64_t high_water_bytes = 0;
+  std::map<std::string, uint64_t> decisions;
+  static bool same_payload(const Image & a, const Image & b)
+  {
+    return a.width == b.width && a.height == b.height && a.step == b.step &&
+      a.encoding == b.encoding && a.is_bigendian == b.is_bigendian && a.data == b.data;
+  }
+  void shared_bound()
+  {
+    while (!frames.empty() && (frames.size() + waiting.size() > kHistoryFrames ||
+      bytes + waiting_bytes > kHistoryBytes))
+    {
+      ++evictions[frames.size() + waiting.size() > kHistoryFrames ?
+        "shared_frame_bound" : "shared_byte_bound"];
+      bytes -= frames.front()->data.size(); frames.pop_front();
+    }
+    high_water_frames = std::max(high_water_frames, frames.size() + waiting.size());
+    high_water_bytes = std::max(high_water_bytes, bytes + waiting_bytes);
+  }
+  Added add(Image::ConstSharedPtr image, int64_t current, double wall)
+  {
+    if (!image || !valid_rgb(*image) || current <= 0 || !std::isfinite(wall) || wall < 0) {
+      return Added::invalid;
+    }
+    trim(current);
+    const auto source = stamp(image->header);
+    if (current - source > kHistoryNs) {return Added::stale;}
+    for (auto it = waiting.begin(); it != waiting.end(); ++it) {
+      if (!same_header(image->header, it->image->header)) {continue;}
+      if (same_payload(*image, *it->image)) {return Added::identical_duplicate;}
+      waiting_bytes -= it->image->data.size(); waiting.erase(it);
+      ++decisions["conflicting_duplicate_removed"]; return Added::conflict;
+    }
+    if (source <= current + 100000000LL) {
+      const auto result = History::add(std::move(image), current); shared_bound(); return result;
+    }
+    // Even deferred duplicate headers must have unambiguous content.
+    for (auto it = frames.begin(); it != frames.end(); ++it) {
+      if (!same_header(image->header, (*it)->header)) {continue;}
+      if (same_payload(*image, **it)) {return Added::identical_duplicate;}
+      bytes -= (*it)->data.size(); frames.erase(it); return Added::conflict;
+    }
+    if (frames.size() + waiting.size() >= kHistoryFrames ||
+      image->data.size() > kHistoryBytes - bytes - waiting_bytes) {return Added::future_capacity;}
+    waiting_bytes += image->data.size(); waiting.push_back({std::move(image), wall});
+    ++deferred_received; shared_bound(); return Added::deferred;
+  }
+  std::vector<Rejection> advance(int64_t current, double wall)
+  {
+    std::vector<Rejection> rejected;
+    trim(current);
+    for (auto it = waiting.begin(); it != waiting.end();) {
+      const auto source = stamp(it->image->header);
+      std::string reason;
+      if (!std::isfinite(wall) || wall < it->wall) {reason = "rgb_future_invalid_wait_clock";}
+      else if (wall - it->wall > 5) {reason = "rgb_future_clock_wait_expired";}
+      else if (current - source > kHistoryNs) {reason = "rgb_future_became_stale";}
+      else if (current < source) {++it; continue;}
+      if (!reason.empty()) {++decisions[reason]; rejected.push_back({reason, source});}
+      else {
+        // Never use the 100-ms admission margin to release a deferred image.
+        const auto result = History::add(it->image, current);
+        if (result == Added::in_order) {++decisions["promoted_in_order"];}
+        else if (result == Added::reordered) {++decisions["promoted_out_of_order"];}
+        else if (result == Added::identical_duplicate) {++decisions["promoted_identical_duplicate"];}
+        else {
+          reason = result == Added::conflict ? "rgb_same_header_conflicting_content" :
+            "rgb_future_promotion_rejected";
+          ++decisions[reason]; rejected.push_back({reason, source});
+        }
+      }
+      waiting_bytes -= it->image->data.size(); it = waiting.erase(it); shared_bound();
+    }
+    return rejected;
+  }
+  std::vector<Rejection> finish_waiting()
+  {
+    std::vector<Rejection> rejected;
+    for (const auto & item : waiting) {
+      ++decisions["pending_at_end_rejected"];
+      rejected.push_back({"rgb_future_pending_at_end", stamp(item.image->header)});
+    }
+    waiting.clear(); waiting_bytes = 0; return rejected;
+  }
+  bool accounted() const
+  {
+    uint64_t finalized = 0; for (const auto & d : decisions) {finalized += d.second;}
+    return deferred_received == finalized + waiting.size();
+  }
+};
 rclcpp::NodeOptions readonly_options()
 {
   rclcpp::NodeOptions options;
@@ -250,7 +349,7 @@ public:
         warmup_.observe(current);
         if (!valid_rgb(*image)) {drop("invalid_rgb", source); ++rgb_outcomes_["invalid"]; return;}
         if (current <= 0) {++warmup_clock_; ++rgb_outcomes_["warmup_clock_skip"]; return;}
-        const auto added = history_.add(std::move(image), current);
+        const auto added = history_.add(std::move(image), current, wall());
         switch (added) {
           case History::Added::in_order: ++rgb_outcomes_["accepted_in_order"]; break;
           case History::Added::reordered: ++rgb_outcomes_["accepted_out_of_order"]; break;
@@ -259,7 +358,12 @@ public:
             ++rgb_outcomes_["conflicting_duplicate_rejected"];
             drop("rgb_same_header_conflicting_content", source);
             fault_ = "rgb_same_header_conflicting_content"; break;
+          case History::Added::deferred:
+            ++rgb_outcomes_["deferred_waiting_for_clock"]; break;
+          case History::Added::future_capacity:
+            ++rgb_outcomes_["future_capacity_rejected"]; drop("rgb_future_shared_capacity", source); break;
           case History::Added::future:
+
             ++rgb_outcomes_["future_rejected"]; drop("rgb_future_beyond_100ms", source); break;
           case History::Added::stale:
             ++rgb_outcomes_["stale_rejected"]; drop("rgb_stale_beyond_history", source); break;
@@ -295,6 +399,8 @@ public:
       {"accepted_encoding", "rgb8"}, {"maximum_rgb_payload_bytes", 4194304},
       {"RGB_matching", "exact nonzero source stamp and frame; no nearest/latest fallback"},
       {"RGB_cache_order", "sorted source time; unique in-window late arrivals accepted"},
+      {"RGB_future_policy", "quarantine >100ms future until local clock >= source; no matching before release; reject after >5 wall seconds"},
+      {"RGB_shared_cache_caps", "ready plus quarantined RGB:160 frames/64MiB;8simsec ready history unchanged"},
       {"RGB_duplicate_scope", "retained headers only; identical content ignored, conflicting content fails recording"},
       {"detection_source_order", "strictly increasing; v1 acceptance policy retained"}};
     std::cout << "Source-image recorder armed; no motion or publications; " << output_ << std::endl;
@@ -306,6 +412,11 @@ public:
     if (current > last_clock_) {++clock_progressions_; if (!first_clock_) {first_clock_ = current;}}
     if (last_clock_ > 0 && current < last_clock_) {fault_ = "simulation_clock_rewind";}
     last_clock_ = current; history_.trim(current);
+    if (!fault_.empty()) {return false;}
+    for (const auto & rejection : history_.advance(current, wall())) {
+      drop(rejection.reason, rejection.source);
+      if (rejection.reason == "rgb_same_header_conflicting_content") {fault_ = rejection.reason;}
+    }
     if (!fault_.empty()) {return false;}
     for (auto it = pending_.begin(); it != pending_.end();) {
       const auto source = stamp(it->array->header);
@@ -347,14 +458,17 @@ public:
   {
     if (interrupted) {end_reason_ = "interrupted_signal";}
     else if (!fault_.empty()) {end_reason_ = "recording_fault";}
+    const auto future_pending_at_finish = history_.waiting.size();
+    for (const auto & rejection : history_.finish_waiting()) {drop(rejection.reason, rejection.source);}
     for (const auto & item : pending_) {drop("pending_at_end", stamp(item.array->header));}
+
     records_.flush(); records_.close();
     uint64_t accounted_rgb = 0;
     for (const auto & item : rgb_outcomes_) {accounted_rgb += item.second;}
     const bool pass = completed_ && !interrupted && fault_.empty() && !budget_exhausted_ &&
       drops_.empty() && captured_ > 0 && clock_progressions_ >= 2 && records_.good() &&
-      accounted_rgb == rgb_received_;
-    Json result = {{"schema_version", 1}, {"recorder_protocol_version", 3}, {"tool", "source_image_capture"},
+      accounted_rgb == rgb_received_ && history_.accounted() && future_pending_at_finish == 0;
+    Json result = {{"schema_version", 1}, {"recorder_protocol_version", 4}, {"tool", "source_image_capture"},
       {"collector_source_sha256", SOURCE_IMAGE_CAPTURE_SHA}, {"source_context_identity", identity_},
       {"use_sim_time", true}, {"acknowledge_validation", true}, {"read_only", true},
       {"truth_or_target_count_input", false}, {"motion_or_publications", false}, {"profile", profile_},
@@ -368,7 +482,14 @@ public:
       {"wall_duration_sec", wall()}, {"first_clock_ns", first_clock_}, {"last_clock_ns", last_clock_},
       {"clock_progressions", clock_progressions_}, {"rgb_received", rgb_received_},
       {"rgb_dispositions", rgb_outcomes_}, {"rgb_dispositions_accounted", accounted_rgb == rgb_received_},
+      {"future_rgb_deferred_received", history_.deferred_received},
+      {"future_rgb_decisions", history_.decisions}, {"future_rgb_outcomes_accounted", history_.accounted()},
+      {"future_rgb_pending_at_finish", future_pending_at_finish},
+      {"future_rgb_retained_after_finalization", history_.waiting.size()},
+      {"rgb_shared_high_water_frames", history_.high_water_frames},
+      {"rgb_shared_high_water_bytes", history_.high_water_bytes},
       {"rgb_history_retained_frames", history_.frames.size()},
+
       {"rgb_history_retained_bytes", history_.bytes}, {"rgb_history_evictions", history_.evictions},
       {"arrays_received", arrays_received_}, {"empty_arrays", empty_arrays_},
       {"nonempty_arrays", nonempty_arrays_}, {"captured_images", captured_}, {"capture_bytes", bytes_},
@@ -431,7 +552,7 @@ private:
     if (empty) {++captured_empty_;}
     if (!first_capture_) {first_capture_ = source;} last_capture_ = source;
   }
-  Steady::time_point began_; History history_; SourceWarmup warmup_; std::deque<Pending> pending_;
+  Steady::time_point began_; ClockHistory history_; SourceWarmup warmup_; std::deque<Pending> pending_;
   std::set<int64_t> captured_sources_; std::ofstream records_; Json profile_;
   std::string identity_, output_, mission_, fault_, end_reason_, mission_terminal_;
   double duration_ = 7200, tail_ = 1, terminal_wall_ = 0, mission_file_seen_wall_ = -1;
@@ -551,6 +672,81 @@ int self_test()
   check(!startup.exclude(stamp(steady_missing), false) && !during_warmup.find(steady_missing));
   check(recording_status(true, false, false, false, true, 1, true) == "partial_inputs");
   check(recording_status(true, false, false, false, false, 1, true) == "complete_after_matching_terminal");
+  // All clock-order tests call the same queue used by Capture, before ROS init.
+  auto ahead = std::make_shared<Image>(*image); ahead->header.stamp.nanosec = 100000001;
+  ClockHistory defer;
+  check(defer.add(ahead, 10000000000LL, 0) == History::Added::deferred);
+  check(!defer.find(ahead->header) && defer.frames.empty() && defer.waiting.size() == 1);
+  check(defer.waiting_bytes == ahead->data.size() && defer.accounted());
+  check(defer.advance(10100000000LL, 1).empty() && !defer.find(ahead->header));
+  check(defer.advance(10100000001LL, 1.1).empty() && defer.find(ahead->header) == ahead);
+  check(defer.waiting.empty() && defer.waiting_bytes == 0 && defer.decisions["promoted_in_order"] == 1 && defer.accounted());
+  ClockHistory timeout;
+  check(timeout.add(ahead, 10000000000LL, 0) == History::Added::deferred);
+  check(timeout.advance(10000000000LL, 5).empty() && timeout.waiting.size() == 1);
+  auto expired = timeout.advance(10000000000LL, 5.000001);
+  check(expired.size() == 1 && expired[0].reason == "rgb_future_clock_wait_expired" &&
+    !timeout.find(ahead->header) && timeout.waiting.empty() && timeout.accounted());
+  ClockHistory late_clock;
+  late_clock.add(ahead, 10000000000LL, 0);
+  check(late_clock.advance(10100000001LL, 5.000001).size() == 1 && !late_clock.find(ahead->header));
+  ClockHistory stale_defer; stale_defer.add(ahead, 10000000000LL, 0);
+  auto stale_release = stale_defer.advance(18100000002LL, 1);
+  check(stale_release.size() == 1 && stale_release[0].reason == "rgb_future_became_stale" && stale_defer.accounted());
+  ClockHistory boundary_defer; boundary_defer.add(ahead, 10000000000LL, 0);
+  check(boundary_defer.advance(18100000001LL, 1).empty() && boundary_defer.find(ahead->header));
+  ClockHistory duplicates; duplicates.add(ahead, 10000000000LL, 0);
+  check(duplicates.add(std::make_shared<Image>(*ahead), 10000000000LL, 1) == History::Added::identical_duplicate);
+  check(duplicates.deferred_received == 1 && duplicates.waiting.size() == 1 && duplicates.accounted());
+  auto changed_ahead = std::make_shared<Image>(*ahead); changed_ahead->data[0] ^= 1;
+  check(duplicates.add(changed_ahead, 10000000000LL, 2) == History::Added::conflict);
+  check(duplicates.waiting.empty() && duplicates.waiting_bytes == 0 && duplicates.accounted() &&
+    duplicates.decisions["conflicting_duplicate_removed"] == 1);
+  ClockHistory wrong_frame; wrong_frame.add(ahead, 10000000000LL, 0);
+  auto different_frame = ahead->header; different_frame.frame_id = "other";
+  wrong_frame.advance(10100000001LL, 1);
+  check(!wrong_frame.find(different_frame) && wrong_frame.find(ahead->header));
+  ClockHistory cap_frames;
+  for (int i = 0; i < 160; ++i) {
+    auto f = std::make_shared<Image>(*ahead); f->header.stamp.nanosec += i;
+    check(cap_frames.add(f, 10000000000LL, 0) == History::Added::deferred);
+  }
+  auto over_frame = std::make_shared<Image>(*ahead); over_frame->header.stamp.nanosec += 160;
+  check(cap_frames.add(over_frame, 10000000000LL, 0) == History::Added::future_capacity);
+  check(cap_frames.waiting.size() == 160 && cap_frames.high_water_frames == 160 && cap_frames.accounted());
+  auto ready = std::make_shared<Image>(*image);
+  check(cap_frames.add(ready, 10000000000LL, 0) == History::Added::in_order);
+  check(cap_frames.frames.size() + cap_frames.waiting.size() == 160 && !cap_frames.find(ready->header));
+  ClockHistory mixed;
+  mixed.add(image, 10000000000LL, 0); mixed.add(ahead, 10000000000LL, 0);
+  check(mixed.high_water_frames == 2 && mixed.high_water_bytes == image->data.size() + ahead->data.size());
+  ClockHistory cap_bytes;
+  for (int i = 0; i < 16; ++i) {
+    auto f = std::make_shared<Image>(*padded); f->header.stamp.nanosec = 200000000 + i;
+    check(cap_bytes.add(f, 10000000000LL, 0) == History::Added::deferred);
+  }
+  auto over_byte = std::make_shared<Image>(*padded); over_byte->header.stamp.nanosec = 200000016;
+  check(cap_bytes.add(over_byte, 10000000000LL, 0) == History::Added::future_capacity);
+  check(cap_bytes.waiting_bytes == kHistoryBytes && cap_bytes.high_water_bytes == kHistoryBytes && cap_bytes.accounted());
+  ClockHistory final_pending; final_pending.add(ahead, 10000000000LL, 0);
+  check(final_pending.waiting.size() == 1 && final_pending.frames.empty());
+  auto final_drops = final_pending.finish_waiting();
+  check(final_drops.size() == 1 && final_drops[0].reason == "rgb_future_pending_at_end" &&
+    final_pending.waiting_bytes == 0 && final_pending.accounted());
+  check(recording_status(true, false, false, false, !final_drops.empty(), 1, true) == "partial_inputs");
+  check(recording_status(true, true, false, false, !final_drops.empty(), 1, true) == "partial_signal");
+  ClockHistory bad_accounting; bad_accounting.add(ahead, 10000000000LL, 0);
+  ++bad_accounting.deferred_received; check(!bad_accounting.accounted());
+  ClockHistory bad_wait; check(bad_wait.add(ahead, 10000000000LL,
+    std::numeric_limits<double>::quiet_NaN()) == History::Added::invalid);
+  bad_wait.add(ahead, 10000000000LL, 2);
+  auto reversed_wall = bad_wait.advance(10000000000LL, 1);
+  check(reversed_wall.size() == 1 && reversed_wall[0].reason == "rgb_future_invalid_wait_clock");
+  ClockHistory ordering;
+  auto further = std::make_shared<Image>(*ahead); further->header.stamp.nanosec = 200000000;
+  ordering.add(further, 10000000000LL, 0); ordering.add(ahead, 10000000000LL, 0);
+  check(ordering.advance(10200000000LL, 1).empty() && ordering.frames.size() == 2 &&
+    ordering.frames.front() == ahead && ordering.frames.back() == further && ordering.accounted());
   std::cout << Json({{"checks", checks}, {"passed", true}, {"ROS_initialized", false}, {"live_capture_tested", false}}).dump() << std::endl;
   return 0;
 }

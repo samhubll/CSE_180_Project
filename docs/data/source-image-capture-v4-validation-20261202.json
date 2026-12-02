@@ -1,0 +1,565 @@
+{
+  "schema_version": 1,
+  "kind": "actual_live_source_image_v4_recording_format_validation_and_prospective_tool_promotion",
+  "validation_date_utc": "2026-12-02",
+  "source_context_identity": "94de32ad44a2a5d610481659475901971e13a2cdb931a414497b0ac9611a3e1a",
+  "recorder_protocol_version": 4,
+  "scope": "Thirty-wall-second empty-array format/header/hash/startup accounting check during existing root Gazebo trial; zero deferred RGB means no live release witness",
+  "collector_exit": 0,
+  "recording_only_pass": true,
+  "actual_protocol": {
+    "scope": "prospective live camera-v4 recording-format check during existing Gazebo trial; no independent motion",
+    "collector_source_sha256": "ee75e17bf1f6d0ce271bc31298eeb427a6503f46bc834716e15107a4b7d858a8",
+    "source_identity": "94de32ad44a2a5d610481659475901971e13a2cdb931a414497b0ac9611a3e1a",
+    "duration_wall_sec": 30,
+    "warmup_sim_sec": 7,
+    "capture_empty_arrays": true,
+    "pass_requires": "recordingfinalPASS, exactheaders/source/RGB8/PPMshaallverified, boundedfutureoutcomesaccounted; future-release path onlyobserved ifpositive actualdefercount",
+    "does_not_prove": "person NN range or localization/mission/full coverage"
+  },
+  "live_manifest": {
+    "acknowledge_validation": true,
+    "arrays_received": 48,
+    "budget_exhausted": false,
+    "capture_bytes": 8088466,
+    "captured_empty_images": 35,
+    "captured_images": 35,
+    "captured_nonempty_images": 0,
+    "clock_progressions": 2668,
+    "clock_warmup_skips": 0,
+    "collection_completed": true,
+    "collector_source_sha256": "ee75e17bf1f6d0ce271bc31298eeb427a6503f46bc834716e15107a4b7d858a8",
+    "dropped_by_reason": {
+    },
+    "empty_arrays": 35,
+    "end_reason": "wall_duration_reached",
+    "fault": "",
+    "first_captured_source_ns": 172401000000,
+    "first_clock_ns": 165315000000,
+    "future_rgb_decisions": {
+    },
+    "future_rgb_deferred_received": 0,
+    "future_rgb_outcomes_accounted": true,
+    "future_rgb_pending_at_finish": 0,
+    "future_rgb_retained_after_finalization": 0,
+    "hashing": "Per-PPM SHA256 in frames.jsonl; independently run sha256sum frames.jsonl manifest.json images/*.ppm",
+    "interrupted": false,
+    "interruption_signal": 0,
+    "last_captured_source_ns": 189402000000,
+    "last_clock_ns": 189981000000,
+    "last_drop_source_ns_by_reason": {
+    },
+    "matching_mission_terminal_seen": false,
+    "mission_parse_retries": 0,
+    "mission_result_path": "",
+    "mission_terminal_status": "",
+    "motion_or_publications": false,
+    "nonempty_arrays": 0,
+    "profile": {
+      "RGB_cache_order": "sorted source time; unique in-window late arrivals accepted",
+      "RGB_duplicate_scope": "retained headers only; identical content ignored, conflicting content fails recording",
+      "RGB_future_policy": "quarantine >100ms future until local clock >= source; no matching before release; reject after >5 wall seconds",
+      "RGB_matching": "exact nonzero source stamp and frame; no nearest/latest fallback",
+      "RGB_shared_cache_caps": "ready plus quarantined RGB:160 frames/64MiB;8simsec ready history unchanged",
+      "accepted_encoding": "rgb8",
+      "capture_empty_arrays": true,
+      "detection_source_order": "strictly increasing; v1 acceptance policy retained",
+      "detections_topic": "/people/detections",
+      "duration_wall_sec": 30.0,
+      "history_maximum_bytes": 67108864,
+      "history_maximum_frames": 160,
+      "history_sim_sec": 8,
+      "maximum_capture_bytes": 268435456,
+      "maximum_images": 1000,
+      "maximum_pending_arrays": 40,
+      "maximum_rgb_payload_bytes": 4194304,
+      "pending_wall_timeout_sec": 5,
+      "post_mission_tail_wall_sec": 1.0,
+      "rgb_topic": "/rgbd_camera/image",
+      "warmup_policy": "RGB caching active; valid arrays with source < first positive observed clock + warmup excluded",
+      "warmup_sim_sec": 7.0
+    },
+    "read_only": true,
+    "recognition_or_reliability_pass_claimed": false,
+    "recorder_protocol_version": 4,
+    "recording_only_pass": true,
+    "recording_status": "complete_duration_window",
+    "rgb_dispositions": {
+      "accepted_in_order": 242
+    },
+    "rgb_dispositions_accounted": true,
+    "rgb_history_evictions": {
+      "age": 162
+    },
+    "rgb_history_retained_bytes": 18432000,
+    "rgb_history_retained_frames": 80,
+    "rgb_received": 242,
+    "rgb_shared_high_water_bytes": 18432000,
+    "rgb_shared_high_water_frames": 80,
+    "schema_version": 1,
+    "source_context_identity": "94de32ad44a2a5d610481659475901971e13a2cdb931a414497b0ac9611a3e1a",
+    "tool": "source_image_capture",
+    "truth_or_target_count_input": false,
+    "use_sim_time": true,
+    "wall_duration_sec": 30.008368616,
+    "warmup_excluded_array_callbacks": 13,
+    "warmup_excluded_empty_array_callbacks": 13,
+    "warmup_excluded_nonempty_array_callbacks": 0,
+    "warmup_excluded_timestamp_order": "first/last received excluded callbacks, not distinct-image counts",
+    "warmup_first_excluded_source_ns": 165900000000,
+    "warmup_first_positive_clock_ns": 165315000000,
+    "warmup_last_excluded_source_ns": 171900000000,
+    "warmup_rgb_caching_active": true,
+    "warmup_scope": "Predeclared startup source exclusion only; no post-cutoff missing RGB is excused",
+    "warmup_sim_sec": 7.0,
+    "warmup_source_cutoff_ns": 172315000000
+  },
+  "independent_format_integrity": {
+    "PPMs": 35,
+    "distinct_increasing_post_cutoff_sources": true,
+    "exact_image_array_frame_stamp_context": true,
+    "explicit_empty_arrays_with_no_boxes": true,
+    "all_PPM_headers_payload_sizes_hashes_match": true,
+    "no_extra_or_missing_PPM": true,
+    "total_PPM_plus_JSONL_bytes_match": true,
+    "warmup_array_callback_accounting": true,
+    "RGB_callback_and_cache_accounting": true,
+    "shared_bounds_respected": true,
+    "future_outcome_accounting": true,
+    "actual_deferred_received": 0,
+    "actual_future_decisions": {
+    },
+    "actual_live_future_release_witness": false,
+    "no_raw_RGB_bag_or_visual_person_claim": true
+  },
+  "offline_candidate_evidence": {
+    "configure_exit": 0,
+    "build_exit": 0,
+    "self_test_exit": 0,
+    "self_test": {
+      "ROS_initialized": false,
+      "checks": 277,
+      "live_capture_tested": false,
+      "passed": true
+    },
+    "candidate_snapshot_live_UNRUN_flags_remain_unchanged": true,
+    "interpretation": "277 pre-ROS assertions, including repeated boundary/cap admissions; synthetic policy checks, not actual transport/person tests",
+    "artifacts": [
+      {
+        "path": "/tmp/cse180-camera-clock-defer-20261202/archive/source_image_capture-v3.cpp",
+        "bytes": 34971,
+        "sha256": "93eb1c044e39184da7a92315d2792fb8384a61f5c4d435632d441d4879bda8fb"
+      },
+      {
+        "path": "/tmp/cse180-camera-clock-defer-20261202/source_image_capture.cpp",
+        "bytes": 46720,
+        "sha256": "ee75e17bf1f6d0ce271bc31298eeb427a6503f46bc834716e15107a4b7d858a8"
+      },
+      {
+        "path": "/tmp/cse180-camera-clock-defer-20261202/CMakeLists.txt",
+        "bytes": 944,
+        "sha256": "71e34e7d07b69c376dd3714cd270bdf390e58079d5e5bb9a9a622b969825df9e"
+      },
+      {
+        "path": "/tmp/cse180-camera-clock-defer-20261202/configure.log",
+        "bytes": 1656,
+        "sha256": "779359f5258665c30bd87d8124eeff04aac9e6c69d007516a18a894b2779644a"
+      },
+      {
+        "path": "/tmp/cse180-camera-clock-defer-20261202/configure.exit",
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      {
+        "path": "/tmp/cse180-camera-clock-defer-20261202/build.log",
+        "bytes": 182,
+        "sha256": "5cdf998f9f77dd9daeec56284a1bdff3c64311ceff30911e2beada74ece75725"
+      },
+      {
+        "path": "/tmp/cse180-camera-clock-defer-20261202/build.exit",
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      {
+        "path": "/tmp/cse180-camera-clock-defer-20261202/self-test.json",
+        "bytes": 81,
+        "sha256": "c7035f73d2e460fc39c78bc4b0d0f4c8019db3c5d657d688b9475c464a36d728"
+      },
+      {
+        "path": "/tmp/cse180-camera-clock-defer-20261202/self-test.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "/tmp/cse180-camera-clock-defer-20261202/self-test.exit",
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      {
+        "path": "/tmp/cse180-camera-clock-defer-20261202/build/source_image_capture",
+        "bytes": 9624176,
+        "sha256": "d7657902aee57096767283b0a5968bfa275c3a22e43a0ebe9658f0fcaba78a0e"
+      },
+      {
+        "path": "/tmp/cse180-camera-clock-defer-20261202/v4-candidate.patch",
+        "bytes": 17581,
+        "sha256": "421c94f693f250f50591058f1fa5ea08899a7b9d234a8cc7dff72b214d51b455"
+      },
+      {
+        "path": "/tmp/cse180-camera-clock-defer-20261202/README.md",
+        "bytes": 3340,
+        "sha256": "2812aaed2977a44104a1deef842cd9fd47657c0fa521dff91ba21a1ba64cff6a"
+      }
+    ]
+  },
+  "promotion": {
+    "conditional_on_actual_capture_and_independent_integrity_PASS": true,
+    "active_source": {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/validation-tools/source_image_capture.cpp",
+      "bytes": 46720,
+      "sha256": "ee75e17bf1f6d0ce271bc31298eeb427a6503f46bc834716e15107a4b7d858a8"
+    },
+    "byte_identical_tested_candidate": true,
+    "v3_archive": {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/validation-tools/archive/source_image_capture-93eb1c044e39184da7a92315d2792fb8384a61f5c4d435632d441d4879bda8fb.cpp",
+      "bytes": 34971,
+      "sha256": "93eb1c044e39184da7a92315d2792fb8384a61f5c4d435632d441d4879bda8fb"
+    },
+    "v3_archive_byteexact": true,
+    "previous_source_sha256": "93eb1c044e39184da7a92315d2792fb8384a61f5c4d435632d441d4879bda8fb",
+    "current_source_sha256": "ee75e17bf1f6d0ce271bc31298eeb427a6503f46bc834716e15107a4b7d858a8",
+    "tested_binary": {
+      "path": "/tmp/cse180-camera-clock-defer-20261202/build/source_image_capture",
+      "bytes": 9624176,
+      "sha256": "d7657902aee57096767283b0a5968bfa275c3a22e43a0ebe9658f0fcaba78a0e"
+    },
+    "production_CI_paths_changed": false,
+    "prior_capture_flags_or_offline_results_relabelled": false,
+    "native_truth_or_known_person_input_added": false,
+    "search_detector_depth_TF_mission_thresholds_changed": false
+  },
+  "strict_future_policy": {
+    "quarantine_trigger": "RGB source > local ROS clock +100ms",
+    "release": "Only local clock >= exact source, elapsed wall time <=5s, and ready age <=8simsec",
+    "expired_wait_checked_before_release": true,
+    "ready_and_waiting_combined_max_frames": 160,
+    "combined_max_bytes": 67108864,
+    "duplicate_deadline_reset": false,
+    "unresolved_future_at_finish_passes": false,
+    "nearest_or_latest_matching": false,
+    "detection_array_future_policy_relaxed": false
+  },
+  "actual_live_command": "bash /tmp/cse180-validation/20261202-camera-v4-format-01/run.sh",
+  "all_PPM_artifacts": [
+    {
+      "path": "/tmp/cse180-validation/20261202-camera-v4-format-01/capture/images/source_empty_172401000000.ppm",
+      "source_ns": 172401000000,
+      "bytes": 230415,
+      "sha256": "581104092e4288bddb9c7010db442bea2d9363ea8c16feffb8e047170cb473cd"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-camera-v4-format-01/capture/images/source_empty_172902000000.ppm",
+      "source_ns": 172902000000,
+      "bytes": 230415,
+      "sha256": "581104092e4288bddb9c7010db442bea2d9363ea8c16feffb8e047170cb473cd"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-camera-v4-format-01/capture/images/source_empty_173400000000.ppm",
+      "source_ns": 173400000000,
+      "bytes": 230415,
+      "sha256": "581104092e4288bddb9c7010db442bea2d9363ea8c16feffb8e047170cb473cd"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-camera-v4-format-01/capture/images/source_empty_173901000000.ppm",
+      "source_ns": 173901000000,
+      "bytes": 230415,
+      "sha256": "581104092e4288bddb9c7010db442bea2d9363ea8c16feffb8e047170cb473cd"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-camera-v4-format-01/capture/images/source_empty_174402000000.ppm",
+      "source_ns": 174402000000,
+      "bytes": 230415,
+      "sha256": "581104092e4288bddb9c7010db442bea2d9363ea8c16feffb8e047170cb473cd"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-camera-v4-format-01/capture/images/source_empty_174900000000.ppm",
+      "source_ns": 174900000000,
+      "bytes": 230415,
+      "sha256": "581104092e4288bddb9c7010db442bea2d9363ea8c16feffb8e047170cb473cd"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-camera-v4-format-01/capture/images/source_empty_175401000000.ppm",
+      "source_ns": 175401000000,
+      "bytes": 230415,
+      "sha256": "581104092e4288bddb9c7010db442bea2d9363ea8c16feffb8e047170cb473cd"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-camera-v4-format-01/capture/images/source_empty_175902000000.ppm",
+      "source_ns": 175902000000,
+      "bytes": 230415,
+      "sha256": "af7ca57eb1c1baf7c47b9ad28b689681275c9ea8e76bdba0386e3786fb296640"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-camera-v4-format-01/capture/images/source_empty_176400000000.ppm",
+      "source_ns": 176400000000,
+      "bytes": 230415,
+      "sha256": "a1e4fb7d07bdd08f9a59f3fd8ca17803350f5d3d333e720e87b6ed8a66b24469"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-camera-v4-format-01/capture/images/source_empty_176901000000.ppm",
+      "source_ns": 176901000000,
+      "bytes": 230415,
+      "sha256": "7af12b8ad003210992b431f85cda501432b24ad535df700badd4e42c8e9d0b9e"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-camera-v4-format-01/capture/images/source_empty_177402000000.ppm",
+      "source_ns": 177402000000,
+      "bytes": 230415,
+      "sha256": "2c12b6b1d1cd78f8ed795372dfd5a175cbc131c05baba93903de7f7068b34a63"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-camera-v4-format-01/capture/images/source_empty_177900000000.ppm",
+      "source_ns": 177900000000,
+      "bytes": 230415,
+      "sha256": "05b8cb37491527eb363b38b2239640a1344ee43023592c1ad440978d704cc498"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-camera-v4-format-01/capture/images/source_empty_178401000000.ppm",
+      "source_ns": 178401000000,
+      "bytes": 230415,
+      "sha256": "05b8cb37491527eb363b38b2239640a1344ee43023592c1ad440978d704cc498"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-camera-v4-format-01/capture/images/source_empty_178902000000.ppm",
+      "source_ns": 178902000000,
+      "bytes": 230415,
+      "sha256": "05b8cb37491527eb363b38b2239640a1344ee43023592c1ad440978d704cc498"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-camera-v4-format-01/capture/images/source_empty_179400000000.ppm",
+      "source_ns": 179400000000,
+      "bytes": 230415,
+      "sha256": "05b8cb37491527eb363b38b2239640a1344ee43023592c1ad440978d704cc498"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-camera-v4-format-01/capture/images/source_empty_179901000000.ppm",
+      "source_ns": 179901000000,
+      "bytes": 230415,
+      "sha256": "05b8cb37491527eb363b38b2239640a1344ee43023592c1ad440978d704cc498"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-camera-v4-format-01/capture/images/source_empty_180402000000.ppm",
+      "source_ns": 180402000000,
+      "bytes": 230415,
+      "sha256": "05b8cb37491527eb363b38b2239640a1344ee43023592c1ad440978d704cc498"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-camera-v4-format-01/capture/images/source_empty_180900000000.ppm",
+      "source_ns": 180900000000,
+      "bytes": 230415,
+      "sha256": "05b8cb37491527eb363b38b2239640a1344ee43023592c1ad440978d704cc498"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-camera-v4-format-01/capture/images/source_empty_181401000000.ppm",
+      "source_ns": 181401000000,
+      "bytes": 230415,
+      "sha256": "05b8cb37491527eb363b38b2239640a1344ee43023592c1ad440978d704cc498"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-camera-v4-format-01/capture/images/source_empty_181902000000.ppm",
+      "source_ns": 181902000000,
+      "bytes": 230415,
+      "sha256": "05b8cb37491527eb363b38b2239640a1344ee43023592c1ad440978d704cc498"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-camera-v4-format-01/capture/images/source_empty_182400000000.ppm",
+      "source_ns": 182400000000,
+      "bytes": 230415,
+      "sha256": "05b8cb37491527eb363b38b2239640a1344ee43023592c1ad440978d704cc498"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-camera-v4-format-01/capture/images/source_empty_182901000000.ppm",
+      "source_ns": 182901000000,
+      "bytes": 230415,
+      "sha256": "05b8cb37491527eb363b38b2239640a1344ee43023592c1ad440978d704cc498"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-camera-v4-format-01/capture/images/source_empty_183402000000.ppm",
+      "source_ns": 183402000000,
+      "bytes": 230415,
+      "sha256": "05b8cb37491527eb363b38b2239640a1344ee43023592c1ad440978d704cc498"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-camera-v4-format-01/capture/images/source_empty_183900000000.ppm",
+      "source_ns": 183900000000,
+      "bytes": 230415,
+      "sha256": "14731f74e1a7c165b61c5d7ced71308b965df95cd76bfbef5f72437a3a2af988"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-camera-v4-format-01/capture/images/source_empty_184401000000.ppm",
+      "source_ns": 184401000000,
+      "bytes": 230415,
+      "sha256": "dfe56bb55d93f9bcbfb005f76c4e9e2f30f8fbb0f7792a2fec7190df6c948ba8"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-camera-v4-format-01/capture/images/source_empty_184902000000.ppm",
+      "source_ns": 184902000000,
+      "bytes": 230415,
+      "sha256": "728b136a7dec7b3d1621c4390bde4b25ddcec51a8dd2e5d56f0b1e779e8c544d"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-camera-v4-format-01/capture/images/source_empty_185400000000.ppm",
+      "source_ns": 185400000000,
+      "bytes": 230415,
+      "sha256": "0f68132c52c20956ff30f2e44c3f566fc2b96c591e2b135fb84aea0483e03071"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-camera-v4-format-01/capture/images/source_empty_185901000000.ppm",
+      "source_ns": 185901000000,
+      "bytes": 230415,
+      "sha256": "34462f04e2f3c73bb10a6d7c978baf82b4648982cfddef85ee5c25d82633567a"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-camera-v4-format-01/capture/images/source_empty_186402000000.ppm",
+      "source_ns": 186402000000,
+      "bytes": 230415,
+      "sha256": "34462f04e2f3c73bb10a6d7c978baf82b4648982cfddef85ee5c25d82633567a"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-camera-v4-format-01/capture/images/source_empty_186900000000.ppm",
+      "source_ns": 186900000000,
+      "bytes": 230415,
+      "sha256": "34462f04e2f3c73bb10a6d7c978baf82b4648982cfddef85ee5c25d82633567a"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-camera-v4-format-01/capture/images/source_empty_187401000000.ppm",
+      "source_ns": 187401000000,
+      "bytes": 230415,
+      "sha256": "34462f04e2f3c73bb10a6d7c978baf82b4648982cfddef85ee5c25d82633567a"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-camera-v4-format-01/capture/images/source_empty_187902000000.ppm",
+      "source_ns": 187902000000,
+      "bytes": 230415,
+      "sha256": "34462f04e2f3c73bb10a6d7c978baf82b4648982cfddef85ee5c25d82633567a"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-camera-v4-format-01/capture/images/source_empty_188400000000.ppm",
+      "source_ns": 188400000000,
+      "bytes": 230415,
+      "sha256": "34462f04e2f3c73bb10a6d7c978baf82b4648982cfddef85ee5c25d82633567a"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-camera-v4-format-01/capture/images/source_empty_188901000000.ppm",
+      "source_ns": 188901000000,
+      "bytes": 230415,
+      "sha256": "34462f04e2f3c73bb10a6d7c978baf82b4648982cfddef85ee5c25d82633567a"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-camera-v4-format-01/capture/images/source_empty_189402000000.ppm",
+      "source_ns": 189402000000,
+      "bytes": 230415,
+      "sha256": "34462f04e2f3c73bb10a6d7c978baf82b4648982cfddef85ee5c25d82633567a"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/validation-tools/source_image_capture.cpp",
+      "bytes": 46720,
+      "sha256": "ee75e17bf1f6d0ce271bc31298eeb427a6503f46bc834716e15107a4b7d858a8"
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/validation-tools/archive/source_image_capture-93eb1c044e39184da7a92315d2792fb8384a61f5c4d435632d441d4879bda8fb.cpp",
+      "bytes": 34971,
+      "sha256": "93eb1c044e39184da7a92315d2792fb8384a61f5c4d435632d441d4879bda8fb"
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/validation-tools/source-image-capture-v4.md",
+      "bytes": 5332,
+      "sha256": "30f6d5ab4bbb1cdb2f5db219349d9dc5b29509bd1d71c95b617bbc5dffa685ee"
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/source-image-capture-v4-validation.md",
+      "bytes": 4431,
+      "sha256": "a788e47d9b6c19bbd14c01c54bf17c88a5dadaab7ca174144b586b2f16b83a94"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-camera-v4-format-01/protocol.json",
+      "bytes": 643,
+      "sha256": "dbc5fad1c1dd512760c50247001611ee5bd02cd94a951f0d028a2623c52f403b"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-camera-v4-format-01/run.sh",
+      "bytes": 505,
+      "sha256": "f14f12428de6538b18bcffdd3ef518945feeea17225edc0431d3c935bd6ad88f"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-camera-v4-format-01/run.log",
+      "bytes": 3607,
+      "sha256": "fcc90a0fdf3375e14e5daf256e6d758b2385cb1c3a832a3b16cb2c3bdc0064ab"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-camera-v4-format-01/run.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-camera-v4-format-01/capture/manifest.json",
+      "bytes": 3905,
+      "sha256": "aa042e6e3f7a442a59c1d3f3edfccacc7451df17c49619494060258b585396b2"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-camera-v4-format-01/capture/frames.jsonl",
+      "bytes": 23941,
+      "sha256": "7ee99c4a170ee357c1e7338c673a82cd1e955c756eec71fc0ccf839452152db2"
+    },
+    {
+      "path": "/tmp/cse180-camera-clock-defer-20261202/offline-evidence.json",
+      "bytes": 3040,
+      "sha256": "84e5686eb22529f66668bfc7b6bff8210f42bbedb494a70e3260e0075e2eb040"
+    },
+    {
+      "path": "/tmp/cse180-camera-v4-promotion-20261202/format-verification.json",
+      "bytes": 10022,
+      "sha256": "4a0edfa43df8c842d1ab88f29d8c88898f86937aa8a8b3caf2ec0d4221a1eb75"
+    },
+    {
+      "path": "/tmp/cse180-camera-v4-promotion-20261202/verify-format.rb",
+      "bytes": 5852,
+      "sha256": "97e86ec15f553bf731edb95c562d97fffbb6ee040569bf1fe36fe4d896ffe56d"
+    },
+    {
+      "path": "/tmp/cse180-camera-v4-promotion-20261202/prepare-evidence.rb",
+      "bytes": 6056,
+      "sha256": "1252d1deb9525ab6e03a92bee58c5cf0e28c64e45f00d6b034114a9fc13c392a"
+    },
+    {
+      "path": "/tmp/cse180-source-image-capture-v3/build/source_image_capture",
+      "bytes": 9451136,
+      "sha256": "cca645d4e0d5e33d6e48ab220f03adca07aee4d2c962f7494c77f3c473ac047d"
+    }
+  ],
+  "recognition_reliability_localization_mission_coverage_PASS_claimed": false,
+  "full_mission_recording_PASS_claimed": false,
+  "remaining_unverified_by_this_format_check": [
+    "Actual future-RGB deferral/release transport (zero deferrals here).",
+    "Positive-array recording and person recognition/reliability.",
+    "Attached mission result/tail and long-duration/full recording.",
+    "Live expiry/capacity/conflict/signal/budget paths.",
+    "Depth support/localization accuracy/coverage/E7/final acceptance."
+  ],
+  "reproduction": {
+    "new_paths_required": true,
+    "commands_in": "docs/source-image-capture-v4-validation.md",
+    "actual_capture_executed_again_for_documentation": false,
+    "standalone_build_guide": "docs/validation-tools/source-image-capture-v4.md"
+  },
+  "preparation": {
+    "ROS_or_Gazebo_commands_run": false,
+    "process_signals_sent": false,
+    "original_workspace_build_run": false,
+    "Git_run": false,
+    "repository_scope": "Only active independent recorder, exact v3 archive and the three assigned v4 documentation files",
+    "frozen_full_templates_modified": false
+  }
+}
