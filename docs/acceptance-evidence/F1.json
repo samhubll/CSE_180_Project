@@ -2,21 +2,66 @@
   "schema_version": 1,
   "gate_id": "F1",
   "status": "PASS",
-  "source_identity": "76fb8a60eaafa19c03fd2fb7bff5104fc38df25e32f666713f16833b68ef6c92",
-  "source_commit": "d5f96773a7bb38f0ef6d84540674562cc87bb851",
+  "source_identity": "7132444e9f3256c3976f0610ae8d735dba16d157ffecf75ad1bda66f0b705f9d",
+  "source_commit": "3ffc05362ee1e67e9e479e56d30b7dd281bab734",
   "scenario_id": "failure-unreachable",
-  "observed_at_utc": "2026-12-02T07:10:33.648540Z",
-  "summary": "Deliberate outside-map goal aborted twice in13.903s; independent observed action/stop and7.74sim zero window; eight-view stopped-home recovery passed.",
+  "observed_at_utc": "2026-12-02T19:46:47.478953Z",
+  "summary": "Two observed aborted Navigate UUIDs; explicit failed0/8; fresh stopped evidence and cleanup, followed by actual8-view recorded-home recovery. Far-female fault context retained; no full/person accuracy claim.",
   "evidence": [
     {
-      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/data/fault-F1-validation-20261202.json",
-      "sha256": "6127b3fcf38d01e8e543b0b7cb375c3378e5cd8635a404e1dcb66de026a2473d",
-      "bytes": 32410
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/fault-F1-effective-track-validation.md",
+      "sha256": "fe017112be4348cc345233dabaf56b10ebf25a68de123353653bd00c37697cce",
+      "bytes": 3898
     },
     {
-      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/fault-F1-validation-20261202.md",
-      "sha256": "f03295d88be112068d011d77486948fb7c8814a34c64e0b64ad130f1e30fc15a",
-      "bytes": 4322
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/data/fault-F1-effective-track-validation.json",
+      "sha256": "8bce9c7aab176343a6e7fb602919f52c9fd93e0f316c87e38972aa78b90b3316",
+      "bytes": 108087
+    },
+    {
+      "path": "/tmp/cse180-independent-F1-review-20261202.json",
+      "sha256": "5d9a1b2f49c6105e7c8c32df222a5c39bbcf51ee80f7887124687bf43791de2c",
+      "bytes": 1672
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-effective-track-fault-battery-01/F1/mission.json",
+      "sha256": "8a4c717d1550aec194e671930a2f2334f21640af1dda66918b17655fb9f33f05",
+      "bytes": 6177
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-effective-track-fault-battery-01/F1/recovery/mission.json",
+      "sha256": "0fb0c03f8a69689baf24b71a0153afce7d5691c5e7c5c38a2fff1537ea02455f",
+      "bytes": 88619
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-effective-track-fault-battery-01/F1/observer.json",
+      "sha256": "37576f6531eb884b75606974c1f4fdbca183b2eb7c4bede17f8c53c05fb79f9f",
+      "bytes": 1149045
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-effective-track-fault-battery-01/F1/zero-proof-10.json",
+      "sha256": "1bffcc73ba45d93e792fb38b3ce0b9f5e7ef905df0432006e11f2ccbd0f0a093",
+      "bytes": 582
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-effective-track-fault-battery-01/F1/parameter-restoration-check.json",
+      "sha256": "902f00b2511cc41f54270e14e003d0cee1977992f1df192011ee3071557e5a2d",
+      "bytes": 1265
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-effective-track-fault-battery-01/F1/recovery/parameter-restoration-check.json",
+      "sha256": "d30783f6922361649c49553777a90e60b9b10703e5cb8ca7ea014bb4dd3f0f16",
+      "bytes": 1265
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-effective-track-fault-battery-01/F1/assessment.json",
+      "sha256": "fb7ef4840dbcf2514c04db5b5339d3c234681d91ac5f1c1e44c2146ce4ea2577",
+      "bytes": 1041
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-effective-track-fault-battery-01/F1/capture-review.json",
+      "sha256": "52150d929d4c1e1989319a50423f369318445ce945ffb7e91b5316b4a7614cfb",
+      "bytes": 974
     }
   ],
   "metrics": {
@@ -25,9 +70,12 @@
     "no_false_success": true,
     "stopped": true,
     "cleanup_verified": true,
-    "failure_wall_sec": 13.903422532,
-    "action_attempts": 2,
-    "independent_zero_sim_sec": 7.74,
-    "recovery_views_completed": 8
+    "main_failed_views": 0,
+    "recovery_completed_views": 8,
+    "main_wall_sec": 15.704509,
+    "recovery_wall_sec": 345.305126844,
+    "recovery_credited_native_xy_max_m": 0.284697,
+    "recovery_accuracy_limit_claimed": false,
+    "full_default_world_claimed": false
   }
 }
