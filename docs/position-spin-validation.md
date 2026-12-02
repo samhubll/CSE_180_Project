@@ -44,5 +44,10 @@ camera capture before movement. All camera sources are saved for this short
 trial, including explicitly empty detection arrays. Each recorder's completion,
 identity, coverage and exit must be checked separately from the mission exit.
 
-This live run is in progress. No successful intervention, full route, person
-accuracy, coverage or final-acceptance result is claimed by the build checks.
+The run failed **8/16** with `achieved_pose_gate_failed` after two tight
+position/heading sequences. The spins reached yaw, but localized xy shifted
+outside the unchanged gate. Native root translation was below 0.2 mm in those
+event-time intervals; reconstructed map position shifted 4.69/12.01 cm. The
+[complete record](position-spin-live-validation-20261202.md) preserves the
+timing limitations and failed return. No successful intervention, full route,
+person accuracy, coverage or final-acceptance result is claimed.
