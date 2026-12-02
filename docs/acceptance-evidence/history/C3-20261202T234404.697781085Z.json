@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "gate_id": "C3",
+  "status": "PASS",
+  "source_identity": "8a1913b4b46b1b5edb0a5bb81ed3b430b94ef8dae548827bc03b912ac67ba4d1",
+  "source_commit": "23e10cd8e83ead9f5a62b6d88e8ebeced6a3ca26",
+  "scenario_id": "build-tests",
+  "observed_at_utc": "2026-12-02T23:14:37.826466Z",
+  "summary": "Fresh scoped checks; test_mission XML present. 220 cases, 0 failures, 0 errors, 1 explicit skips.",
+  "evidence": [
+    {
+      "path": "/tmp/cse180-validation/20261202-amcl-lfp-candidate-01/acceptance/package-tests.log",
+      "sha256": "b78f7594c8e533f8f674faa83c243a05cb2e2348261de11da3f6bdb48c87dcfc",
+      "bytes": 46413
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-amcl-lfp-candidate-01/acceptance/search-tests.log",
+      "sha256": "b5cd1878fce7586e686b6b229d529a244de67f73c2b804730d632905ef09dca5",
+      "bytes": 52
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-amcl-lfp-candidate-01/acceptance/detector-tests.log",
+      "sha256": "4ccd88de7b5eefbc8d7250d6f3e74c0956d34f9678406007c8025ea01835cbc3",
+      "bytes": 50
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-amcl-lfp-candidate-01/acceptance/command-results.json",
+      "sha256": "ebbb3817f52bbb41b8af2bfdd8ab8226f062cc50ae7fa4b0525f92cbc8cdbb12",
+      "bytes": 127
+    },
+    {
+      "path": "/MRTP/CSE180/build/search/test_results/search/test_mission.gtest.xml",
+      "sha256": "27e5cb0d2f66c47020b7949db8d866c6b015ebeb36cd7e585729a2c9500900bb",
+      "bytes": 15654
+    }
+  ],
+  "metrics": {
+    "tests": 220,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 1,
+    "build": 0,
+    "env": 0,
+    "test": 0,
+    "search": 0,
+    "detector": 0,
+    "install": 0,
+    "source_identity_unchanged": true
+  }
+}

@@ -2,14 +2,14 @@
   "schema_version": 1,
   "gate_id": "A3",
   "status": "PASS",
-  "source_identity": "8a1913b4b46b1b5edb0a5bb81ed3b430b94ef8dae548827bc03b912ac67ba4d1",
-  "source_commit": "23e10cd8e83ead9f5a62b6d88e8ebeced6a3ca26",
+  "source_identity": "a956b5b745fc4079ee8ecf06d872eee29fac03e8632177790c157c422a8de31a",
+  "source_commit": "76f58a98593bc0a4af28cfecb7da9157888f6eb0",
   "scenario_id": "build-tests",
-  "observed_at_utc": "2026-12-02T23:14:38.184594Z",
+  "observed_at_utc": "2026-12-02T23:44:05.045498Z",
   "summary": "Installed resource/model check exit 0",
   "evidence": [
     {
-      "path": "/tmp/cse180-validation/20261202-amcl-lfp-candidate-01/acceptance/installed-resources.log",
+      "path": "/tmp/cse180-validation/20261202-amcl-lfp-proposal-candidate-01/acceptance/installed-resources.log",
       "sha256": "5cf8e058c9d1cd0abbdf6dbb7a8981693de0657a95c1caafa1b5968851157db5",
       "bytes": 447
     }

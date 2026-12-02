@@ -1,0 +1,61 @@
+{
+  "scope": "Fresh build for unqualified LFP plus course rotation-proposal candidate; no live pass",
+  "source_identity": "a956b5b745fc4079ee8ecf06d872eee29fac03e8632177790c157c422a8de31a",
+  "parent_source_identity": "8a1913b4b46b1b5edb0a5bb81ed3b430b94ef8dae548827bc03b912ac67ba4d1",
+  "change": "Only alpha4 0.001 to course default0.2 plus explanatory YAML comments; LFP/range20/otheralphas and allC++/gates unchanged",
+  "reason": "Parent repeated short trial2 failed credited Native0.25m guard despite stronger nearby same-model sensed Y mode and tight reported covariance. Original trial2 has no cloud; support loss is not asserted as observed there. Test broader proposals alongside stronger scoring; no truth coordinates enter ROS.",
+  "command": "bash scripts/acceptance.sh --automated --output-dir /tmp/cse180-validation/20261202-amcl-lfp-proposal-candidate-01/acceptance",
+  "driver_exit": 0,
+  "command_results": {
+    "build": 0,
+    "env": 0,
+    "test": 0,
+    "search": 0,
+    "detector": 0,
+    "install": 0,
+    "source_identity_unchanged": true
+  },
+  "search": {
+    "tests": 217,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0
+  },
+  "detector": {
+    "tests": 3,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 1
+  },
+  "required_gates_pass": 7,
+  "required_gates_not_passed": 27,
+  "overall": "INCOMPLETE",
+  "live_qualification": "PENDING",
+  "evidence": [
+    {
+      "path": "/tmp/cse180-validation/20261202-amcl-lfp-proposal-candidate-01/acceptance/command-results.json",
+      "bytes": 127,
+      "sha256": "ebbb3817f52bbb41b8af2bfdd8ab8226f062cc50ae7fa4b0525f92cbc8cdbb12"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-amcl-lfp-proposal-candidate-01/acceptance/build.log",
+      "bytes": 138,
+      "sha256": "e0539e4c933f91a2da860cae63f824c9fd4f8627b9abe7474cb3a52936ebd705"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-amcl-lfp-proposal-candidate-01/acceptance/search-tests.log",
+      "bytes": 52,
+      "sha256": "b5cd1878fce7586e686b6b229d529a244de67f73c2b804730d632905ef09dca5"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-amcl-lfp-proposal-candidate-01/acceptance/detector-tests.log",
+      "bytes": 50,
+      "sha256": "4ccd88de7b5eefbc8d7250d6f3e74c0956d34f9678406007c8025ea01835cbc3"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-amcl-lfp-proposal-candidate-01/acceptance/acceptance.json",
+      "bytes": 33887,
+      "sha256": "0ef8c90c64280badd7ce92b2be602b15a5b5418cbc48eadf88125ed54510a5dd"
+    }
+  ]
+}

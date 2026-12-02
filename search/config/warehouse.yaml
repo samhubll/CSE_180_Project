@@ -9,7 +9,9 @@ amcl:
     # Prospective intermediate translation-noise profile; not adopted accuracy.
     # Retain both failed endpoint profiles and validate independently in Gazebo.
     alpha3: 0.02
-    alpha4: 0.001
+    # Course rotation proposal spread; tight biased-posterior trial, unqualified.
+    # See docs/amcl-lfp-repeated-short-validation-20261202.md.
+    alpha4: 0.2
     alpha5: 0.2
     base_frame_id: base_footprint
     beam_skip_distance: 0.5

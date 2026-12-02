@@ -1,0 +1,187 @@
+{
+  "scope": "Actual durable ignored CLOSED8a short archive; first PASS and second Native guard FAIL remain unchanged",
+  "archive": "/MRTP/CSE180/src/CSE_180_Project/setup-logs/resumed-20261202/cse180-closed-lfp-shorts-20261202.tgz",
+  "archive_bytes": 190991691,
+  "archive_sha256": "14c4b2cae5b30d50caad2654b125d923f3b87bb78c8870dde180ccb61a7f9f53",
+  "archive_regular_members_verified": 2320,
+  "payload_files_verified": 2313,
+  "payload_bytes_verified": 740652553,
+  "archive_metadata_files": 7,
+  "gzip_integrity_verified": true,
+  "member_set_exact": true,
+  "all_decompressed_member_sizes_and_SHA256_verified": true,
+  "all_original_payloads_unchanged_after_archive": true,
+  "closure_before_and_after_pass": true,
+  "saved_exact_tokens_verified_before": 21,
+  "bare_PID_absences_verified_before": 10,
+  "selected_writable_FDs_before_and_after": 0,
+  "SQLite_or_live_ROS_Gazebo_opened": false,
+  "active_world_or_detector_logs_included": false,
+  "closed_old_world_and_detector_logs_included": true,
+  "new_candidate_build_included": false,
+  "two_repeat_or_fullmission_qualification_PASS_claimed": false,
+  "qualification_PASS_inferred_from_zero_exits": false,
+  "qualified_short_repetitions": 1,
+  "required_short_repetitions": 2,
+  "selection": {
+    "path": "/tmp/cse180-closed-lfp-short-archive-20261202/selection.json",
+    "bytes": 2714,
+    "sha256": "d471169de50dfa4e4ec8dbc675276e617d0ca7dafcc5d617778403a9a5ca66dd"
+  },
+  "payload_manifest": {
+    "path": "/tmp/cse180-closed-lfp-short-archive-20261202/payload-manifest.json",
+    "bytes": 972447,
+    "sha256": "76b7fa56c5eff007b796aa422c3c19ce48f8039dcd92c693c1aad28d6c308fd3"
+  },
+  "closure_before": {
+    "path": "/tmp/cse180-closed-lfp-short-archive-20261202/closure-before.json",
+    "bytes": 8010,
+    "sha256": "0bbb1a40460ab336ecfbce6a1df3afb420c3fc447bc8177328ec22c6dc044fbc"
+  },
+  "closure_after": {
+    "path": "/tmp/cse180-closed-lfp-short-archive-20261202/closure-after.json",
+    "bytes": 8010,
+    "sha256": "2f95e55c2728463251a837845eb5c3d53bebbac5a0b6fe8e666ed24006ac694c"
+  },
+  "recorded_utc": "2026-12-02T23:45:50.144849+00:00",
+  "archive_repository_relative_path": "setup-logs/resumed-20261202/cse180-closed-lfp-shorts-20261202.tgz",
+  "preserved_trial_results": [
+    {
+      "root": "/tmp/cse180-validation/20261202-amcl-lfp-mission-01/trial-01",
+      "source_identity": "8a1913b4b46b1b5edb0a5bb81ed3b430b94ef8dae548827bc03b912ac67ba4d1",
+      "status": "completed",
+      "reason": "all_required_views_and_home_verified",
+      "views_completed": 16,
+      "views_required": 16,
+      "stopped": true,
+      "actual_exit_files": {
+        "camera.exit": "0",
+        "driver.exit": "0",
+        "mission.exit": "0",
+        "native-poses.exit": "0",
+        "recorder.exit": "0",
+        "source-safety-v2.exit": "0"
+      },
+      "pass_all_declared_short_checks": true,
+      "failed_checks": [],
+      "credited_Native_guard": {
+        "required": ".25m/.1rad nativebaseerrorforcreditedimages",
+        "credited_views": 16,
+        "credited_sources": 56,
+        "status": "PASS",
+        "PASS": true,
+        "xy_error_m": {
+          "count": 56,
+          "median": 0.07441469801740215,
+          "p95": 0.09742475748436022,
+          "maximum": 0.09742475748436343
+        },
+        "yaw_error_rad": {
+          "count": 56,
+          "median": 0.0014624569737888837,
+          "p95": 0.004054843496734725,
+          "maximum": 0.004054843496734725
+        }
+      },
+      "history_aggregate_and_positive_witness_flags": {
+        "pass": true,
+        "collection_completed": true,
+        "interrupted": false,
+        "planned_collection_wall_sec": 180.0,
+        "collection_wall_sec": 180.00110113,
+        "all_inputs_available": false,
+        "a4_contract_pass": true,
+        "b3_motion_source_contract_pass": true,
+        "b3_acceptance_gate_pass_claimed": false,
+        "positive_box_header_witness_observed": false,
+        "positive_boxes_with_verified_headers": 0,
+        "production_no_fake_points_verified": false,
+        "rejections": {},
+        "accepted_records_complete": true,
+        "rejection_records_complete": true
+      },
+      "qualification_PASS_inferred_from_exit0": false
+    },
+    {
+      "root": "/tmp/cse180-validation/20261202-amcl-lfp-mission-01/trial-02",
+      "source_identity": "8a1913b4b46b1b5edb0a5bb81ed3b430b94ef8dae548827bc03b912ac67ba4d1",
+      "status": "completed",
+      "reason": "all_required_views_and_home_verified",
+      "views_completed": 16,
+      "views_required": 16,
+      "stopped": true,
+      "actual_exit_files": {
+        "camera.exit": "0",
+        "driver.exit": "0",
+        "mission.exit": "0",
+        "native-poses.exit": "0",
+        "recorder.exit": "0",
+        "source-safety-v2.exit": "0"
+      },
+      "pass_all_declared_short_checks": false,
+      "failed_checks": [
+        "all_credited_Native_0_25m_0_10rad"
+      ],
+      "credited_Native_guard": {
+        "required": ".25m/.1rad nativebaseerrorforcreditedimages",
+        "credited_views": 16,
+        "credited_sources": 57,
+        "status": "FAILED",
+        "PASS": false,
+        "xy_error_m": {
+          "count": 57,
+          "median": 0.3107073304532395,
+          "p95": 0.33053084548984796,
+          "maximum": 0.33053858253847423
+        },
+        "yaw_error_rad": {
+          "count": 57,
+          "median": 0.0017144938804305454,
+          "p95": 0.004371957214087008,
+          "maximum": 0.004371957214087008
+        }
+      },
+      "history_aggregate_and_positive_witness_flags": {
+        "pass": true,
+        "collection_completed": true,
+        "interrupted": false,
+        "planned_collection_wall_sec": 180.0,
+        "collection_wall_sec": 180.000109494,
+        "all_inputs_available": false,
+        "a4_contract_pass": true,
+        "b3_motion_source_contract_pass": true,
+        "b3_acceptance_gate_pass_claimed": false,
+        "positive_box_header_witness_observed": false,
+        "positive_boxes_with_verified_headers": 0,
+        "production_no_fake_points_verified": false,
+        "rejections": {},
+        "accepted_records_complete": true,
+        "rejection_records_complete": true
+      },
+      "qualification_PASS_inferred_from_exit0": false
+    }
+  ],
+  "parent_repeat_driver_exit": 1,
+  "history_flags_preserved_verbatim": true,
+  "actual_8a_installed_snapshot_source_identity": "8a1913b4b46b1b5edb0a5bb81ed3b430b94ef8dae548827bc03b912ac67ba4d1",
+  "current_installed_or_new_candidate_binaries_relabelled_8a": false,
+  "fixed_8a_source_inputs_archived": 73,
+  "current_or_previous_production_source_edited_by_archiving": false,
+  "old_world_stop_result": {
+    "requested_signal": "TERM",
+    "owner_final_exit": 143,
+    "live_survivor_count": 0,
+    "closed_old_world_and_detector_logs_included_only_after_stop_proof": true
+  },
+  "supplementary_final_packet_recheck": {
+    "path": "/tmp/cse180-closed-lfp-short-archive-20261202/independent-final-packet-recheck.json",
+    "sha256": "e1a108329625dd7dd94416909eac1d5e056de89c3fe7f5f85c1321fb3ec8bd11",
+    "final_manifests_verified": 4,
+    "declared_artifacts_verified": 31,
+    "all_pass": true,
+    "inside_archive": false
+  },
+  "public_combined_short_brief_was_still_being_written_and_excluded": true,
+  "archiving_was_not_a_robot_test": true,
+  "other_archives_overwritten": false
+}

@@ -1,0 +1,2344 @@
+{
+  "scope": "FAILED two-run8aLFPshort qualification:trial1PASS/trial2FAIL; no fullmission/people/E7/coverage success",
+  "source_identity": "8a1913b4b46b1b5edb0a5bb81ed3b430b94ef8dae548827bc03b912ac67ba4d1",
+  "profile": {
+    "laser_model_type": "likelihood_field_prob",
+    "laser_max_range_m": 20.0,
+    "alpha3": 0.02,
+    "alpha4": 0.001,
+    "BT_default_server_timeout_ms": 200,
+    "production_Cpp_unchanged": true,
+    "image_time_TF_and_20ms_depth_contract_unchanged": true,
+    "normal_startup_prior_once_before_first_run": true
+  },
+  "repetition_conditions": "One fresh owned warehouse/defaultscene; normal startup prior once. Two separate search/recording runs sequentially in same continuing world/PF, no pose reset/Native seeding; repetitions are not independent fresh-PF trials.",
+  "actual_build": {
+    "command_results": {
+      "build": 0,
+      "env": 0,
+      "test": 0,
+      "search": 0,
+      "detector": 0,
+      "install": 0,
+      "source_identity_unchanged": true
+    },
+    "acceptance": {
+      "mode": "automated",
+      "source_identity": "8a1913b4b46b1b5edb0a5bb81ed3b430b94ef8dae548827bc03b912ac67ba4d1",
+      "automated_result": "PASS",
+      "overall_result": "INCOMPLETE",
+      "exit_code": 0
+    },
+    "artifacts": [
+      {
+        "path": "/tmp/cse180-validation/20261202-amcl-lfp-candidate-01/acceptance/command-results.json",
+        "bytes": 127,
+        "sha256": "ebbb3817f52bbb41b8af2bfdd8ab8226f062cc50ae7fa4b0525f92cbc8cdbb12"
+      },
+      {
+        "path": "/tmp/cse180-validation/20261202-amcl-lfp-candidate-01/acceptance/acceptance.json",
+        "bytes": 32896,
+        "sha256": "fde7212dbf7f34b82e0cfd3655d4a70e8b7ac88ad03e3c061286c8c3edf11b69"
+      }
+    ]
+  },
+  "trials": [
+    {
+      "trial": 1,
+      "source_identity": "8a1913b4b46b1b5edb0a5bb81ed3b430b94ef8dae548827bc03b912ac67ba4d1",
+      "actual_mission": {
+        "status": "completed",
+        "views_completed": 16,
+        "views_required": 16,
+        "wall_duration": 434.553556573,
+        "sim_duration": 414.24300000000005,
+        "stopped": true,
+        "cleanup": {
+          "cancellation_responses_received": true,
+          "nav2_parameters_restored": true,
+          "worker_reaped": true
+        },
+        "return": {
+          "action_result": "success",
+          "xy_error": 0.06335019373356272,
+          "yaw_error": 0.0581513139006804
+        }
+      },
+      "qualification_checks": {
+        "expected8a_source_identity": true,
+        "completed16_required_views": true,
+        "all_view_distinct_source_lists": true,
+        "actual_home_epoch_action_stopped_cleanup": true,
+        "recorded_home_map_limits": true,
+        "all_six_actual_exit_receipts0": true,
+        "camera_history_source_and_image_time_rawTF": true,
+        "all_credited_Native_0_25m_0_10rad": true,
+        "exact_logged_CPPscan_replay": true,
+        "independent_actual_seven_parameter_restore": true
+      },
+      "pass_all_declared_short_checks": true,
+      "failed_checks": [],
+      "actual_exit_receipts": {
+        "driver": 0,
+        "mission": 0,
+        "recorder": 0,
+        "native-poses": 0,
+        "camera": 0,
+        "source-safety-v2": 0
+      },
+      "credited_Native_guard": {
+        "required": ".25m/.1rad nativebaseerrorforcreditedimages",
+        "credited_views": 16,
+        "credited_sources": 56,
+        "status": "PASS",
+        "PASS": true,
+        "xy_error_m": {
+          "count": 56,
+          "median": 0.07441469801740215,
+          "p95": 0.09742475748436022,
+          "maximum": 0.09742475748436343
+        },
+        "yaw_error_rad": {
+          "count": 56,
+          "median": 0.0014624569737888837,
+          "p95": 0.004054843496734725,
+          "maximum": 0.004054843496734725
+        }
+      },
+      "credited_bad_sources_count": 0,
+      "worst_credited_source": {
+        "source_ns": 270900000000,
+        "waypoint": 1,
+        "heading": 0,
+        "map_xyz": [
+          0.5707028456326697,
+          -15.990982559838082,
+          0.0
+        ],
+        "native_xyz": [
+          0.5284588963659067,
+          -15.903192855878938,
+          -0.0044496486771569916
+        ],
+        "native_brackets_ns": [
+          270900000000,
+          270900000000
+        ],
+        "xy_error_m": 0.09742475748436343,
+        "yaw_error_rad": 0.001665931461404653
+      },
+      "camera": {
+        "captured_images": 872,
+        "empty": 872,
+        "positive": 0,
+        "boxes": 0,
+        "dropped_by_reason": {},
+        "actual_qos": {
+          "avoid_ros_namespace_conventions": false,
+          "deadline": {
+            "nsec": 854775807,
+            "sec": 9223372036
+          },
+          "depth": 50,
+          "durability": "volatile",
+          "durability_policy": 2,
+          "history": "keep_last",
+          "history_policy": 1,
+          "lifespan": {
+            "nsec": 854775807,
+            "sec": 9223372036
+          },
+          "liveliness_lease_duration": {
+            "nsec": 854775807,
+            "sec": 9223372036
+          },
+          "liveliness_policy": 1,
+          "reliability": "reliable",
+          "reliability_policy": 1
+        },
+        "mission_cohort": {
+          "distinct_sources": 828,
+          "source_hz": 2.0000048367710686,
+          "source_span_ns": [
+            182901000000,
+            596400000000
+          ]
+        },
+        "mission_age_sim_sec": {
+          "count": 828,
+          "median": 0.28500000000000003,
+          "p95": 0.318,
+          "maximum": 0.384
+        },
+        "PPM_failures": []
+      },
+      "mission_camera_arrival_wall_hz": 1.9235742182685938,
+      "history_source_records": 324,
+      "history_exact_camera_overlap": 324,
+      "history_flags_retained": {
+        "pass": true,
+        "collection_completed": true,
+        "interrupted": false,
+        "planned_collection_wall_sec": 180.0,
+        "collection_wall_sec": 180.00110113,
+        "all_inputs_available": false,
+        "a4_contract_pass": true,
+        "b3_motion_source_contract_pass": true,
+        "b3_acceptance_gate_pass_claimed": false,
+        "positive_box_header_witness_observed": false,
+        "positive_boxes_with_verified_headers": 0,
+        "production_no_fake_points_verified": false,
+        "rejections": {},
+        "accepted_records_complete": true,
+        "rejection_records_complete": true
+      },
+      "source_recording_checks": {
+        "expected_8a_identity": true,
+        "all_six_actual_exits_zero": true,
+        "CameraV5_complete": true,
+        "CameraV5_source": true,
+        "Camera_actual_QoS_reliable_volatile_keep50": true,
+        "Camera_manifest_counts": true,
+        "Camera_unique_ordered_sources": true,
+        "all_PPM_bytes_hashes_headers": true,
+        "no_missing_or_unmanifested_PPM": true,
+        "HistoryV2_declared_source_contract": true,
+        "History_unique_ordered_sources": true,
+        "History_exact_headers_image_timeTF_20ms_depth": true,
+        "history_camera_overlap_box_counts": true,
+        "all_credited_sources_global_unique": true,
+        "all_credited_sources_have_exact_savedPPM": true,
+        "all_credited_image_time_raw_TF_crosschecks": true,
+        "all_seven_parameters_actual_restore": true,
+        "actual_LFP_range20_alpha_profile": true,
+        "actual_BT200": true
+      },
+      "production_processed_cohort": {
+        "recorded_images": 629,
+        "rate": {
+          "distinct_sources": 629,
+          "source_hz": 1.999993630593533,
+          "source_span_ns": [
+            182901000000,
+            496902000000
+          ]
+        },
+        "age_sim_sec": {
+          "count": 629,
+          "median": 0.312,
+          "p95": 0.35100000000000003,
+          "maximum": 0.42300000000000004
+        },
+        "by_state": {
+          "traveling": 319,
+          "turning": 214,
+          "settling": 17,
+          "collecting_views": 65,
+          "arrival_verification": 4,
+          "draining_delayed_observations": 10
+        }
+      },
+      "CPP_scan_replay": {
+        "paired_source_count": 84,
+        "expected_observation_counts": {
+          "local": 84,
+          "full_sensor": 84
+        },
+        "exact_observation_counts": {
+          "local": 84,
+          "full_sensor": 84
+        },
+        "mismatch_count": 0,
+        "minimum_local_support": 78,
+        "maximum_local_support": 265,
+        "minimum_full_support": 120,
+        "state_transitions": {
+          "healthy->healthy": 83,
+          "rejected->healthy": 1
+        },
+        "maximum_native_xy_error_m": 0.1701495349437431,
+        "maximum_native_yaw_error_rad": 0.021370951448135278,
+        "maximum_physical_tilt_deg": 0.25199634718603253,
+        "local_rejected_sources": []
+      },
+      "maximum_credited_raw_TF_translation_difference_m": 5.333694441429199e-15,
+      "maximum_credited_raw_TF_quaternion_angle_rad": 2.9802322387695312e-08,
+      "full_tail_home": {
+        "scope": "Source-time TF/native snapshots +all recorded AMCL means; independent diagnostics, not reinterpretation of logged action gates",
+        "home_reference_source_ns": 182448000000,
+        "home_reference_native_xyz": [
+          2.1200000155853433,
+          -21.299980402170757,
+          -0.004449700243967509
+        ],
+        "home_reference_native_yaw_rad": 1.5699999984642088,
+        "home_reference_native_brackets_ns": [
+          182445000000,
+          182463000000
+        ],
+        "logged_return": {
+          "action_result": "success",
+          "xy_error": 0.06335019373356272,
+          "yaw_error": 0.0581513139006804
+        },
+        "logged_home_arrival_events": [
+          {
+            "actual": [
+              2.252893209083295,
+              -21.20364831155555,
+              1.5085867692464756
+            ],
+            "event": "arrival_verified",
+            "returning_home": true,
+            "sim_ns": 594723000000,
+            "state": "arrival_verification",
+            "wall_elapsed_sec": 432.504663409,
+            "xy_error_m": 0.06335019373356272,
+            "yaw_error_rad": 0.0581513139006804
+          }
+        ],
+        "snapshots": [
+          {
+            "label": "recorded_home_pose_source",
+            "source_ns": 182448000000,
+            "map_xyz": [
+              2.213524028920112,
+              -21.253280102772056,
+              0
+            ],
+            "map_yaw_rad": 1.5667380831471558,
+            "native_xyz": [
+              2.1200000155853433,
+              -21.299980402170757,
+              -0.004449700243967509
+            ],
+            "native_yaw_rad": 1.5699999984642088,
+            "native_brackets_ns": [
+              182445000000,
+              182463000000
+            ],
+            "mapodom": {
+              "brackets_ns": [
+                182401000000,
+                182500000000
+              ],
+              "receipt_ns": [
+                181503000000,
+                181593000000
+              ],
+              "maximum_allowed_bracket_ns": null
+            },
+            "odombase": {
+              "brackets_ns": [
+                182448000000,
+                182448000000
+              ],
+              "receipt_ns": [
+                182448000000,
+                182448000000
+              ],
+              "maximum_allowed_bracket_ns": 50000000
+            },
+            "xy_error_m": 0.10453544391339387,
+            "yaw_error_rad": 0.003261915317052999,
+            "map_distance_to_recorded_home_m": 0.0,
+            "native_distance_to_actual_initial_native_m": 0.0,
+            "native_yaw_difference_from_actual_initial_rad": 0.0
+          },
+          {
+            "label": "mission_terminal_source",
+            "source_ns": 596763000000,
+            "map_xyz": [
+              2.2527756285549074,
+              -21.205677597442108,
+              0
+            ],
+            "map_yaw_rad": 1.5070558533672003,
+            "native_xyz": [
+              2.2017173220286215,
+              -21.295198782826258,
+              -0.0044496486726010795
+            ],
+            "native_yaw_rad": 1.5058729613385726,
+            "native_brackets_ns": [
+              596751000000,
+              596769000000
+            ],
+            "mapodom": {
+              "brackets_ns": [
+                596701000000,
+                596800000000
+              ],
+              "receipt_ns": [
+                595758000000,
+                595872000000
+              ],
+              "maximum_allowed_bracket_ns": null
+            },
+            "odombase": {
+              "brackets_ns": [
+                596736000000,
+                596772000000
+              ],
+              "receipt_ns": [
+                596736000000,
+                596778000000
+              ],
+              "maximum_allowed_bracket_ns": 50000000
+            },
+            "xy_error_m": 0.10305820344793308,
+            "yaw_error_rad": 0.0011828920286276468,
+            "map_distance_to_recorded_home_m": 0.06169835157909807,
+            "native_distance_to_actual_initial_native_m": 0.08185708311380457,
+            "native_yaw_difference_from_actual_initial_rad": 0.06412703712563617
+          },
+          {
+            "label": "first_credited_image",
+            "source_ns": 270402000000,
+            "map_xyz": [
+              0.5707028456326708,
+              -15.99098255983808,
+              0
+            ],
+            "map_yaw_rad": 0.029053891659259312,
+            "native_xyz": [
+              0.5284588963659067,
+              -15.903192855878938,
+              -0.0044496486771569916
+            ],
+            "native_yaw_rad": 0.02738796019785488,
+            "native_brackets_ns": [
+              270387000000,
+              270405000000
+            ],
+            "mapodom": {
+              "brackets_ns": [
+                270400000000,
+                270502000000
+              ],
+              "receipt_ns": [
+                269463000000,
+                269568000000
+              ],
+              "maximum_allowed_bracket_ns": null
+            },
+            "odombase": {
+              "brackets_ns": [
+                270396000000,
+                270432000000
+              ],
+              "receipt_ns": [
+                270396000000,
+                270435000000
+              ],
+              "maximum_allowed_bracket_ns": 50000000
+            },
+            "xy_error_m": 0.0974247574843623,
+            "yaw_error_rad": 0.001665931461404431,
+            "map_distance_to_recorded_home_m": 5.5127703444481435,
+            "native_distance_to_actual_initial_native_m": 5.626572576087216,
+            "native_yaw_difference_from_actual_initial_rad": 1.542612038266354
+          },
+          {
+            "label": "last_credited_image",
+            "source_ns": 491901000000,
+            "map_xyz": [
+              3.86585733530169,
+              -15.672040122894485,
+              0
+            ],
+            "map_yaw_rad": -0.6953297441557456,
+            "native_xyz": [
+              3.8137556470012886,
+              -15.702634716408266,
+              -0.004449648673882992
+            ],
+            "native_yaw_rad": -0.6977603549830705,
+            "native_brackets_ns": [
+              491895000000,
+              491913000000
+            ],
+            "mapodom": {
+              "brackets_ns": [
+                491800000000,
+                491902000000
+              ],
+              "receipt_ns": [
+                490860000000,
+                490962000000
+              ],
+              "maximum_allowed_bracket_ns": null
+            },
+            "odombase": {
+              "brackets_ns": [
+                491868000000,
+                491904000000
+              ],
+              "receipt_ns": [
+                491868000000,
+                491904000000
+              ],
+              "maximum_allowed_bracket_ns": 50000000
+            },
+            "xy_error_m": 0.060420320058947784,
+            "yaw_error_rad": 0.002430610827324986,
+            "map_distance_to_recorded_home_m": 5.820691116041262,
+            "native_distance_to_actual_initial_native_m": 5.8479985349585375,
+            "native_yaw_difference_from_actual_initial_rad": 2.2677603534472794
+          },
+          {
+            "label": "home_arrival_event_time_offline_snapshot_not_logged_control_stamp",
+            "source_ns": 594723000000,
+            "map_xyz": [
+              2.2529807730064526,
+              -21.20369676917275,
+              0
+            ],
+            "map_yaw_rad": 1.5088495412590845,
+            "native_xyz": [
+              2.2017173220286215,
+              -21.295198782826258,
+              -0.0044496486726010795
+            ],
+            "native_yaw_rad": 1.5058729613385726,
+            "native_brackets_ns": [
+              594711000000,
+              594729000000
+            ],
+            "mapodom": {
+              "brackets_ns": [
+                594700000000,
+                594802000000
+              ],
+              "receipt_ns": [
+                593775000000,
+                593862000000
+              ],
+              "maximum_allowed_bracket_ns": null
+            },
+            "odombase": {
+              "brackets_ns": [
+                594720000000,
+                594756000000
+              ],
+              "receipt_ns": [
+                594720000000,
+                594756000000
+              ],
+              "maximum_allowed_bracket_ns": 50000000
+            },
+            "xy_error_m": 0.10488355404353474,
+            "yaw_error_rad": 0.0029765799205119237,
+            "map_distance_to_recorded_home_m": 0.0633667233231679,
+            "native_distance_to_actual_initial_native_m": 0.08185708311380457,
+            "native_yaw_difference_from_actual_initial_rad": 0.06412703712563617
+          }
+        ],
+        "all_recorded_AMCL_mean_xy_error_m": {
+          "count": 828,
+          "median": 0.0744823061109621,
+          "p95": 0.16063046345567317,
+          "maximum": 0.16946685961999197
+        },
+        "AMCL_after_last_credit_through_terminal_xy_error_m": {
+          "count": 234,
+          "median": 0.0828900364329965,
+          "p95": 0.1257614549572557,
+          "maximum": 0.13045955957258226
+        },
+        "last_recorded_AMCL": {
+          "source_ns": 594300000000,
+          "map_xyz": [
+            2.2527756285547675,
+            -21.205677597444488,
+            0.0
+          ],
+          "native_xyz": [
+            2.2017149387134523,
+            -21.29527233096384,
+            -0.004449648684487614
+          ],
+          "native_brackets_ns": [
+            594288000000,
+            594309000000
+          ],
+          "reported_covariance_xy_yaw": [
+            2.3177880173363974e-05,
+            5.921008130371774e-05,
+            1.0777801213595732e-05
+          ],
+          "xy_error_m": 0.10312327730185204,
+          "yaw_error_rad": 0.0003272663841165091
+        },
+        "mapodom_policy": "Recorded source-time planar interpolation; actual brackets/receipt stamps retained; AMCL future-dates mapodom by1s so no50msbracketlimit applied tothat edge; no latest/extrapolation",
+        "pose_source_vs_event_time": "Home-reference uses logged exactpose_source_ns; terminal and homeevent snapshots are independently requested exact source times, not claims to reproduce the internal latestcontrolsample"
+      },
+      "artifacts": [
+        {
+          "path": "/tmp/cse180-amcl-lfp-mission-01-trial-01-offline/final-review-manifest.json",
+          "bytes": 16485,
+          "sha256": "095d9a6153eb3d141b807805537e3c4634c5e34a6d80dcdc2656296f1ef20e6f"
+        },
+        {
+          "path": "/tmp/cse180-amcl-lfp-mission-01-trial-01-offline/qualification-result.json",
+          "bytes": 12681,
+          "sha256": "78e962fcd95a230452d5577c81a6cfcfc8cb3a6f2758dca51e8503f59a7bc4b7"
+        },
+        {
+          "path": "/tmp/cse180-amcl-lfp-mission-01-trial-01-offline/source-recording-audit.json",
+          "bytes": 51246,
+          "sha256": "49ee389fbd974afff5dde2e2be037b5591e02bc75344e2f92b004fa78ae98661"
+        },
+        {
+          "path": "/tmp/cse180-amcl-lfp-mission-01-trial-01-offline/native-camera-audit.json",
+          "bytes": 727381,
+          "sha256": "3b46fc68de3c2a8ac06658c2386534ca7d32cbdfe6d77c978cae3039bf676c6b"
+        },
+        {
+          "path": "/tmp/cse180-amcl-lfp-mission-01-trial-01-offline/analysis/comparison.json",
+          "bytes": 361183,
+          "sha256": "7566b971ed560234136223b2d5d5063458bfd6f8ca5c95ee3d8e1f4fd446b718"
+        },
+        {
+          "path": "/tmp/cse180-validation/20261202-amcl-lfp-mission-01/trial-01/mission.json",
+          "bytes": 160015,
+          "sha256": "26a5e962f2c02b3f1b35d9e8cd8822bb88d50fbe7b24a9a3b670ccb792bfb96f"
+        },
+        {
+          "path": "/tmp/cse180-validation/20261202-amcl-lfp-mission-01/trial-01/camera/manifest.json",
+          "bytes": 5277,
+          "sha256": "768c1833f1b8296c588b05f81ed16100a2ddc46e552f8c8a1f2e646193d7fda4"
+        },
+        {
+          "path": "/tmp/cse180-validation/20261202-amcl-lfp-mission-01/trial-01/source-safety-v2.json",
+          "bytes": 556953,
+          "sha256": "6424589a09cd8a7f31e84ec4455d045dadcbc54e70c2d0137b25d4a4cf707338"
+        },
+        {
+          "path": "/tmp/cse180-validation/20261202-amcl-lfp-mission-01/trial-01/parameter-restoration-check.json",
+          "bytes": 1431,
+          "sha256": "ebf15cd93e1ba53845e63b61b8ec014132f103ba2a8cd92f00803457dc52ba7e"
+        },
+        {
+          "path": "/tmp/cse180-validation/20261202-amcl-lfp-mission-01/trial-01/history-closure.json",
+          "bytes": 1718,
+          "sha256": "d64ead0c7336ad6d8764a18dfffb0cc02b5d069a40b0e2911a93da409b7b052b"
+        }
+      ]
+    },
+    {
+      "trial": 2,
+      "source_identity": "8a1913b4b46b1b5edb0a5bb81ed3b430b94ef8dae548827bc03b912ac67ba4d1",
+      "actual_mission": {
+        "status": "completed",
+        "views_completed": 16,
+        "views_required": 16,
+        "wall_duration": 445.605964156,
+        "sim_duration": 428.613,
+        "stopped": true,
+        "cleanup": {
+          "cancellation_responses_received": true,
+          "nav2_parameters_restored": true,
+          "worker_reaped": true
+        },
+        "return": {
+          "action_result": "success",
+          "xy_error": 0.06631328950553257,
+          "yaw_error": 0.052998764990099145
+        }
+      },
+      "qualification_checks": {
+        "expected8a_source_identity": true,
+        "completed16_required_views": true,
+        "all_view_distinct_source_lists": true,
+        "actual_home_epoch_action_stopped_cleanup": true,
+        "recorded_home_map_limits": true,
+        "all_six_actual_exit_receipts0": true,
+        "camera_history_source_and_image_time_rawTF": true,
+        "all_credited_Native_0_25m_0_10rad": false,
+        "exact_logged_CPPscan_replay": true,
+        "independent_actual_seven_parameter_restore": true
+      },
+      "pass_all_declared_short_checks": false,
+      "failed_checks": [
+        "all_credited_Native_0_25m_0_10rad"
+      ],
+      "actual_exit_receipts": {
+        "driver": 0,
+        "mission": 0,
+        "recorder": 0,
+        "native-poses": 0,
+        "camera": 0,
+        "source-safety-v2": 0
+      },
+      "credited_Native_guard": {
+        "required": ".25m/.1rad nativebaseerrorforcreditedimages",
+        "credited_views": 16,
+        "credited_sources": 57,
+        "status": "FAILED",
+        "PASS": false,
+        "xy_error_m": {
+          "count": 57,
+          "median": 0.3107073304532395,
+          "p95": 0.33053084548984796,
+          "maximum": 0.33053858253847423
+        },
+        "yaw_error_rad": {
+          "count": 57,
+          "median": 0.0017144938804305454,
+          "p95": 0.004371957214087008,
+          "maximum": 0.004371957214087008
+        }
+      },
+      "credited_bad_sources_count": 30,
+      "worst_credited_source": {
+        "source_ns": 971400000000,
+        "waypoint": 2,
+        "heading": 2,
+        "map_xyz": [
+          3.8851575317203597,
+          -15.64334119457257,
+          0.0
+        ],
+        "native_xyz": [
+          3.8349691347625163,
+          -15.970047300051709,
+          -0.004449648672487632
+        ],
+        "native_brackets_ns": [
+          971391000000,
+          971409000000
+        ],
+        "xy_error_m": 0.33053858253847423,
+        "yaw_error_rad": 0.0043342488374689125
+      },
+      "camera": {
+        "captured_images": 890,
+        "empty": 890,
+        "positive": 0,
+        "boxes": 0,
+        "dropped_by_reason": {},
+        "actual_qos": {
+          "avoid_ros_namespace_conventions": false,
+          "deadline": {
+            "nsec": 854775807,
+            "sec": 9223372036
+          },
+          "depth": 50,
+          "durability": "volatile",
+          "durability_policy": 2,
+          "history": "keep_last",
+          "history_policy": 1,
+          "lifespan": {
+            "nsec": 854775807,
+            "sec": 9223372036
+          },
+          "liveliness_lease_duration": {
+            "nsec": 854775807,
+            "sec": 9223372036
+          },
+          "liveliness_policy": 1,
+          "reliability": "reliable",
+          "reliability_policy": 1
+        },
+        "mission_cohort": {
+          "distinct_sources": 857,
+          "source_hz": 1.9999953271137216,
+          "source_span_ns": [
+            684900000000,
+            1112901000000
+          ]
+        },
+        "mission_age_sim_sec": {
+          "count": 857,
+          "median": 0.28200000000000003,
+          "p95": 0.309,
+          "maximum": 0.41100000000000003
+        },
+        "PPM_failures": []
+      },
+      "mission_camera_arrival_wall_hz": 1.9384259977741336,
+      "history_source_records": 335,
+      "history_exact_camera_overlap": 335,
+      "history_flags_retained": {
+        "pass": true,
+        "collection_completed": true,
+        "interrupted": false,
+        "planned_collection_wall_sec": 180.0,
+        "collection_wall_sec": 180.000109494,
+        "all_inputs_available": false,
+        "a4_contract_pass": true,
+        "b3_motion_source_contract_pass": true,
+        "b3_acceptance_gate_pass_claimed": false,
+        "positive_box_header_witness_observed": false,
+        "positive_boxes_with_verified_headers": 0,
+        "production_no_fake_points_verified": false,
+        "rejections": {},
+        "accepted_records_complete": true,
+        "rejection_records_complete": true
+      },
+      "source_recording_checks": {
+        "expected_8a_identity": true,
+        "all_six_actual_exits_zero": true,
+        "CameraV5_complete": true,
+        "CameraV5_source": true,
+        "Camera_actual_QoS_reliable_volatile_keep50": true,
+        "Camera_manifest_counts": true,
+        "Camera_unique_ordered_sources": true,
+        "all_PPM_bytes_hashes_headers": true,
+        "no_missing_or_unmanifested_PPM": true,
+        "HistoryV2_declared_source_contract": true,
+        "History_unique_ordered_sources": true,
+        "History_exact_headers_image_timeTF_20ms_depth": true,
+        "history_camera_overlap_box_counts": true,
+        "all_credited_sources_global_unique": true,
+        "all_credited_sources_have_exact_savedPPM": true,
+        "all_credited_image_time_raw_TF_crosschecks": true,
+        "all_seven_parameters_actual_restore": true,
+        "actual_LFP_range20_alpha_profile": true,
+        "actual_BT200": true
+      },
+      "production_processed_cohort": {
+        "recorded_images": 674,
+        "rate": {
+          "distinct_sources": 674,
+          "source_hz": 1.9999940564812586,
+          "source_span_ns": [
+            684900000000,
+            1021401000000
+          ]
+        },
+        "age_sim_sec": {
+          "count": 674,
+          "median": 0.306,
+          "p95": 0.342,
+          "maximum": 0.372
+        },
+        "by_state": {
+          "traveling": 374,
+          "turning": 202,
+          "arrival_verification": 4,
+          "settling": 19,
+          "collecting_views": 65,
+          "draining_delayed_observations": 10
+        }
+      },
+      "CPP_scan_replay": {
+        "paired_source_count": 88,
+        "expected_observation_counts": {
+          "local": 88,
+          "full_sensor": 88
+        },
+        "exact_observation_counts": {
+          "local": 88,
+          "full_sensor": 88
+        },
+        "mismatch_count": 0,
+        "minimum_local_support": 82,
+        "maximum_local_support": 261,
+        "minimum_full_support": 125,
+        "state_transitions": {
+          "healthy->healthy": 88
+        },
+        "maximum_native_xy_error_m": 0.33053084548984796,
+        "maximum_native_yaw_error_rad": 0.011633297697160039,
+        "maximum_physical_tilt_deg": 0.2519963312881463,
+        "local_rejected_sources": []
+      },
+      "maximum_credited_raw_TF_translation_difference_m": 5.9580819677934555e-15,
+      "maximum_credited_raw_TF_quaternion_angle_rad": 2.9802322387695312e-08,
+      "full_tail_home": {
+        "scope": "Source-time TF/native snapshots +all recorded AMCL means; independent diagnostics, not reinterpretation of logged action gates",
+        "home_reference_source_ns": 684684000000,
+        "home_reference_native_xyz": [
+          2.2017173220286215,
+          -21.295198782826258,
+          -0.0044496486726010795
+        ],
+        "home_reference_native_yaw_rad": 1.5058729613385726,
+        "home_reference_native_brackets_ns": [
+          684672000000,
+          684690000000
+        ],
+        "logged_return": {
+          "action_result": "success",
+          "xy_error": 0.06631328950553257,
+          "yaw_error": 0.052998764990099145
+        },
+        "logged_home_arrival_events": [
+          {
+            "actual": [
+              2.3180913185158842,
+              -21.19368755124892,
+              1.4525369100503356
+            ],
+            "event": "arrival_verified",
+            "returning_home": true,
+            "sim_ns": 1111326000000,
+            "state": "arrival_verification",
+            "wall_elapsed_sec": 443.604650858,
+            "xy_error_m": 0.06631328950553257,
+            "yaw_error_rad": 0.052998764990099145
+          }
+        ],
+        "snapshots": [
+          {
+            "label": "recorded_home_pose_source",
+            "source_ns": 684684000000,
+            "map_xyz": [
+              2.253488002086638,
+              -21.20864963236711,
+              0
+            ],
+            "map_yaw_rad": 1.505535675040435,
+            "native_xyz": [
+              2.2017173220286215,
+              -21.295198782826258,
+              -0.0044496486726010795
+            ],
+            "native_yaw_rad": 1.5058729613385726,
+            "native_brackets_ns": [
+              684672000000,
+              684690000000
+            ],
+            "mapodom": {
+              "brackets_ns": [
+                684601000000,
+                684700000000
+              ],
+              "receipt_ns": [
+                683694000000,
+                683775000000
+              ],
+              "maximum_allowed_bracket_ns": null
+            },
+            "odombase": {
+              "brackets_ns": [
+                684684000000,
+                684684000000
+              ],
+              "receipt_ns": [
+                684684000000,
+                684684000000
+              ],
+              "maximum_allowed_bracket_ns": 50000000
+            },
+            "xy_error_m": 0.10085117133117441,
+            "yaw_error_rad": 0.0003372862981376734,
+            "map_distance_to_recorded_home_m": 0.0,
+            "native_distance_to_actual_initial_native_m": 0.0,
+            "native_yaw_difference_from_actual_initial_rad": 0.0
+          },
+          {
+            "label": "mission_terminal_source",
+            "source_ns": 1113315000000,
+            "map_xyz": [
+              2.3191816671426126,
+              -21.196220240770483,
+              0
+            ],
+            "map_yaw_rad": 1.447643727569594,
+            "native_xyz": [
+              2.268756496168592,
+              -21.316096392624523,
+              -0.004449648670101206
+            ],
+            "native_yaw_rad": 1.447282166714529,
+            "native_brackets_ns": [
+              1113300000000,
+              1113318000000
+            ],
+            "mapodom": {
+              "brackets_ns": [
+                1113301000000,
+                1113400000000
+              ],
+              "receipt_ns": [
+                1112352000000,
+                1112454000000
+              ],
+              "maximum_allowed_bracket_ns": null
+            },
+            "odombase": {
+              "brackets_ns": [
+                1113300000000,
+                1113336000000
+              ],
+              "receipt_ns": [
+                1113300000000,
+                1113336000000
+              ],
+              "maximum_allowed_bracket_ns": 50000000
+            },
+            "xy_error_m": 0.13004995060011393,
+            "yaw_error_rad": 0.0003615608550648908,
+            "map_distance_to_recorded_home_m": 0.06685916095755973,
+            "native_distance_to_actual_initial_native_m": 0.07022080150959444,
+            "native_yaw_difference_from_actual_initial_rad": 0.058590794624043596
+          },
+          {
+            "label": "first_credited_image",
+            "source_ns": 781401000000,
+            "map_xyz": [
+              0.6412679468915365,
+              -16.07136995972986,
+              0
+            ],
+            "map_yaw_rad": 0.07450928795789014,
+            "native_xyz": [
+              0.5967363382614937,
+              -15.956465878372216,
+              -0.004449648673375842
+            ],
+            "native_yaw_rad": 0.07398237863951761,
+            "native_brackets_ns": [
+              781392000000,
+              781410000000
+            ],
+            "mapodom": {
+              "brackets_ns": [
+                781300000000,
+                781402000000
+              ],
+              "receipt_ns": [
+                780426000000,
+                780504000000
+              ],
+              "maximum_allowed_bracket_ns": null
+            },
+            "odombase": {
+              "brackets_ns": [
+                781380000000,
+                781416000000
+              ],
+              "receipt_ns": [
+                781380000000,
+                781416000000
+              ],
+              "maximum_allowed_bracket_ns": 50000000
+            },
+            "xy_error_m": 0.12323153849491471,
+            "yaw_error_rad": 0.0005269093183725287,
+            "map_distance_to_recorded_home_m": 5.384319450150146,
+            "native_distance_to_actual_initial_native_m": 5.574767527292452,
+            "native_yaw_difference_from_actual_initial_rad": 1.4318905826990551
+          },
+          {
+            "label": "last_credited_image",
+            "source_ns": 1016400000000,
+            "map_xyz": [
+              3.8875080906784953,
+              -15.66367336665294,
+              0
+            ],
+            "map_yaw_rad": -0.723706808547234,
+            "native_xyz": [
+              3.8350605432649734,
+              -15.969553912115709,
+              -0.004449648673780401
+            ],
+            "native_yaw_rad": -0.725751202121223,
+            "native_brackets_ns": [
+              1016394000000,
+              1016412000000
+            ],
+            "mapodom": {
+              "brackets_ns": [
+                1016302000000,
+                1016401000000
+              ],
+              "receipt_ns": [
+                1015347000000,
+                1015452000000
+              ],
+              "maximum_allowed_bracket_ns": null
+            },
+            "odombase": {
+              "brackets_ns": [
+                1016388000000,
+                1016424000000
+              ],
+              "receipt_ns": [
+                1016388000000,
+                1016424000000
+              ],
+              "maximum_allowed_bracket_ns": 50000000
+            },
+            "xy_error_m": 0.31034441081207564,
+            "yaw_error_rad": 0.0020443935739890007,
+            "map_distance_to_recorded_home_m": 5.780725165345191,
+            "native_distance_to_actual_initial_native_m": 5.570485020829365,
+            "native_yaw_difference_from_actual_initial_rad": 2.2316241634597955
+          },
+          {
+            "label": "home_arrival_event_time_offline_snapshot_not_logged_control_stamp",
+            "source_ns": 1111326000000,
+            "map_xyz": [
+              2.318258804510662,
+              -21.193939203688718,
+              0
+            ],
+            "map_yaw_rad": 1.4524733110035757,
+            "native_xyz": [
+              2.268756496168592,
+              -21.316096392624523,
+              -0.004449648670101206
+            ],
+            "native_yaw_rad": 1.447282166714529,
+            "native_brackets_ns": [
+              1111311000000,
+              1111329000000
+            ],
+            "mapodom": {
+              "brackets_ns": [
+                1111300000000,
+                1111402000000
+              ],
+              "receipt_ns": [
+                1110366000000,
+                1110453000000
+              ],
+              "maximum_allowed_bracket_ns": null
+            },
+            "odombase": {
+              "brackets_ns": [
+                1111320000000,
+                1111356000000
+              ],
+              "receipt_ns": [
+                1111320000000,
+                1111356000000
+              ],
+              "maximum_allowed_bracket_ns": 50000000
+            },
+            "xy_error_m": 0.13180613544100048,
+            "yaw_error_rad": 0.005191144289046656,
+            "map_distance_to_recorded_home_m": 0.06642027972354513,
+            "native_distance_to_actual_initial_native_m": 0.07022080150959444,
+            "native_yaw_difference_from_actual_initial_rad": 0.058590794624043596
+          }
+        ],
+        "all_recorded_AMCL_mean_xy_error_m": {
+          "count": 839,
+          "median": 0.12768413268699963,
+          "p95": 0.3279245308567919,
+          "maximum": 0.33298890334411163
+        },
+        "AMCL_after_last_credit_through_terminal_xy_error_m": {
+          "count": 212,
+          "median": 0.13673829984328928,
+          "p95": 0.29105624793770435,
+          "maximum": 0.31032898300888095
+        },
+        "last_recorded_AMCL": {
+          "source_ns": 1110900000000,
+          "map_xyz": [
+            2.3191816671423915,
+            -21.196220240772465,
+            0.0
+          ],
+          "native_xyz": [
+            2.268764085135933,
+            -21.316218612867118,
+            -0.004449648674329629
+          ],
+          "native_brackets_ns": [
+            1110900000000,
+            1110900000000
+          ],
+          "reported_covariance_xy_yaw": [
+            4.873723058906876e-06,
+            3.498178381278194e-05,
+            1.2019479891837334e-05
+          ],
+          "xy_error_m": 0.1301596783982839,
+          "yaw_error_rad": 0.0008112189946567483
+        },
+        "mapodom_policy": "Recorded source-time planar interpolation; actual brackets/receipt stamps retained; AMCL future-dates mapodom by1s so no50msbracketlimit applied tothat edge; no latest/extrapolation",
+        "pose_source_vs_event_time": "Home-reference uses logged exactpose_source_ns; terminal and homeevent snapshots are independently requested exact source times, not claims to reproduce the internal latestcontrolsample"
+      },
+      "artifacts": [
+        {
+          "path": "/tmp/cse180-amcl-lfp-mission-01-trial-02-offline/final-review-manifest.json",
+          "bytes": 15832,
+          "sha256": "7a39c062915c6a2d5e911fb6814f633692f141694a54c043bd0a1da00f745894"
+        },
+        {
+          "path": "/tmp/cse180-amcl-lfp-mission-01-trial-02-offline/qualification-result.json",
+          "bytes": 12765,
+          "sha256": "acb37282a666158090adafdeb99210271456860999f788166e25f2e9c67b2af1"
+        },
+        {
+          "path": "/tmp/cse180-amcl-lfp-mission-01-trial-02-offline/source-recording-audit.json",
+          "bytes": 52246,
+          "sha256": "20dc9a0c663bfd4d9afdd4ac2826b64dfeb54c089bffd7b29b0b7b8317668518"
+        },
+        {
+          "path": "/tmp/cse180-amcl-lfp-mission-01-trial-02-offline/native-camera-audit.json",
+          "bytes": 740873,
+          "sha256": "a464c82b6c3acac6a14b6e9f5acb921758d2f5e23015ac33dea2789eb809f37b"
+        },
+        {
+          "path": "/tmp/cse180-amcl-lfp-mission-01-trial-02-offline/analysis/comparison.json",
+          "bytes": 378559,
+          "sha256": "91d8bba0c937e9b07379a24ddb554672d78b38f9e1a7d4d0d145728688b0e185"
+        },
+        {
+          "path": "/tmp/cse180-validation/20261202-amcl-lfp-mission-01/trial-02/mission.json",
+          "bytes": 167345,
+          "sha256": "c43dbb5e61882ef9a62d9693576aa1cab4dc468e96a8c43fd9c91a26e928892f"
+        },
+        {
+          "path": "/tmp/cse180-validation/20261202-amcl-lfp-mission-01/trial-02/camera/manifest.json",
+          "bytes": 5346,
+          "sha256": "f5c54c543ec33a1e13b7f36b7b86d48105561be1b7f0dc3e900cdd7d71a65d7f"
+        },
+        {
+          "path": "/tmp/cse180-validation/20261202-amcl-lfp-mission-01/trial-02/source-safety-v2.json",
+          "bytes": 573845,
+          "sha256": "414a772d46d5b167ca3616f2518dc511ec334c3897766cf8ee2a94f564d9a54e"
+        },
+        {
+          "path": "/tmp/cse180-validation/20261202-amcl-lfp-mission-01/trial-02/parameter-restoration-check.json",
+          "bytes": 1431,
+          "sha256": "650b5067795c7485e879ca51525d99b7787ff04651de3bf51a9275a433511f65"
+        },
+        {
+          "path": "/tmp/cse180-validation/20261202-amcl-lfp-mission-01/trial-02/history-closure.json",
+          "bytes": 1719,
+          "sha256": "942e9df523c889c8caf410aca170ae75f20d40954aceb84879a8a04432e481c0"
+        }
+      ]
+    }
+  ],
+  "both_short_qualifications_pass": false,
+  "passed_short_trials": 1,
+  "failed_short_trials": 1,
+  "total_saved_camera_images": 1762,
+  "total_saved_positive_images": 0,
+  "total_credited_image_sources": 113,
+  "R2_event_quantile_objective": {
+    "selection_and_prior_Native_failure_disclosure": {
+      "scope": "Bounded current8aR2sensor objective diagnosis after realNativeguardfailure; no parameter/model sweep or qualificationPASS",
+      "source_identity": "8a1913b4b46b1b5edb0a5bb81ed3b430b94ef8dae548827bc03b912ac67ba4d1",
+      "selection": "Fixed temporal quantiles of16actualviewevents indices0,8,15; latest actual AMCLheader<=eachfirstcreditedimage; exactrawscan atthatAMCLheader. Analyst already inspected/reported Nativeguard failures; noNativecoordinate/error chooses eventindices/gridcenters/scans. Sourceheaders aredeceleration, not claimedstationary.",
+      "selected": [
+        {
+          "source_ns": 780501000000,
+          "source_state": "view_event_quantile_index0_w1_h0",
+          "mean_xy_yaw": [
+            0.6407454121488787,
+            -16.070807612173166,
+            0.05086491522256416
+          ],
+          "AMCL_covariance": [
+            4.5050196664508935e-05,
+            -2.5043915931277638e-05,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            -2.5043915927724925e-05,
+            3.251635354217797e-05,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            3.179781982162789e-05
+          ],
+          "selection_event": {
+            "ordered_view_index": 0,
+            "waypoint": 1,
+            "heading": 0,
+            "first_credited_image_source_ns": 781401000000,
+            "actual_AMCL_source_precedes_credit_sec": 0.9,
+            "AMCL_source_odom_brackets_ns": [
+              780480000000,
+              780516000000
+            ],
+            "actual_bracket_twists": [
+              [
+                6.572520305780927e-12,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.24781238542599232
+              ],
+              [
+                4.796163466380676e-12,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.20261238550624547
+              ]
+            ],
+            "source_not_claimed_stationary": true
+          }
+        },
+        {
+          "source_ns": 952602000000,
+          "source_state": "view_event_quantile_index8_w2_h0",
+          "mean_xy_yaw": [
+            3.8760112696799647,
+            -15.647941881354331,
+            -0.032191591239044796
+          ],
+          "AMCL_covariance": [
+            3.667853867916904e-05,
+            1.8689195414367532e-05,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.8689195414367532e-05,
+            5.1181976601810675e-05,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            2.845886835303231e-05
+          ],
+          "selection_event": {
+            "ordered_view_index": 8,
+            "waypoint": 2,
+            "heading": 0,
+            "first_credited_image_source_ns": 953901000000,
+            "actual_AMCL_source_precedes_credit_sec": 1.299,
+            "AMCL_source_odom_brackets_ns": [
+              952596000000,
+              952632000000
+            ],
+            "actual_bracket_twists": [
+              [
+                6.217248937900877e-12,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                -0.13136464219749888
+              ],
+              [
+                5.1514348342607255e-12,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                -0.1086646422262143
+              ]
+            ],
+            "source_not_claimed_stationary": true
+          }
+        },
+        {
+          "source_ns": 1013802000000,
+          "source_state": "view_event_quantile_index15_w2_h7",
+          "mean_xy_yaw": [
+            3.887263244832273,
+            -15.663263325994627,
+            -0.7516513563968097
+          ],
+          "AMCL_covariance": [
+            1.5008694019158497e-05,
+            -4.241472218780018e-06,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            -4.241472218780018e-06,
+            6.571125047116766e-05,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            3.272892784188371e-05
+          ],
+          "selection_event": {
+            "ordered_view_index": 15,
+            "waypoint": 2,
+            "heading": 7,
+            "first_credited_image_source_ns": 1014900000000,
+            "actual_AMCL_source_precedes_credit_sec": 1.098,
+            "AMCL_source_odom_brackets_ns": [
+              1013796000000,
+              1013832000000
+            ],
+            "actual_bracket_twists": [
+              [
+                -3.5527136788005004e-13,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.2251665492432245
+              ],
+              [
+                -4.736951571734001e-13,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.19606654923542613
+              ]
+            ],
+            "source_not_claimed_stationary": true
+          }
+        }
+      ],
+      "grid": {
+        "xy_radius_m": 0.75,
+        "xy_step_m": 0.025,
+        "yaw_radius_rad": 0.15,
+        "yaw_step_rad": 0.01,
+        "candidate_count_per_source": 115351
+      },
+      "current_model": {
+        "laser_model_type": "likelihood_field_prob",
+        "laser_max_range": 20.0,
+        "max_beams": 180,
+        "sigma_hit": 0.2,
+        "z_hit": 0.5,
+        "z_rand": 0.5,
+        "laser_likelihood_max_dist": 2.0,
+        "alpha1": 0.2,
+        "alpha2": 0.2,
+        "alpha3": 0.02,
+        "alpha4": 0.001,
+        "min_particles": 500,
+        "max_particles": 2000
+      },
+      "particle_cloud_recorded": false,
+      "native_in_sensor_evaluator_input": false,
+      "map_field_cells_and_geometry_equal_prior_exact_installed_field": true
+    },
+    "sensor_summary": {
+      "source_identity": "8a1913b4b46b1b5edb0a5bb81ed3b430b94ef8dae548827bc03b912ac67ba4d1",
+      "actual_particle_cloud_recorded": false,
+      "prior_Native_guard_failure_known": true,
+      "scope": "SEALED event-selected8aR2LF/LFP objectives; analyst previously reportedNativeguardfailure, noNativecoordinates choose source/grid; no posterior/PF/acceptance inference",
+      "native_read_by_sensor_objective": false,
+      "candidate_grid_per_source": 115351,
+      "wide_yaw_radius_rad": 0.15,
+      "scalar_checks_passed": 34,
+      "exact_old_scalar_reference_checks": 5,
+      "records": [
+        {
+          "source_ns": 780501000000,
+          "source_state": "view_event_quantile_index0_w1_h0",
+          "AMCL_mean_xy_yaw": [
+            0.6407454121488787,
+            -16.070807612173166,
+            0.05086491522256416
+          ],
+          "mean_score": 21.979624428726407,
+          "best_pose": [
+            0.6407454121488787,
+            -15.895807612173165,
+            0.05086491522256416
+          ],
+          "best_offset": [
+            0.0,
+            0.17500000000000002,
+            0.0
+          ],
+          "best_score": 22.236809950006574,
+          "used_beams": 148,
+          "best_on_XY_boundary": false,
+          "best_on_yaw_boundary": false,
+          "LFP_best_pose": [
+            0.6407454121488787,
+            -15.895807612173165,
+            0.05086491522256416
+          ],
+          "LFP_best_offset": [
+            0.0,
+            0.17500000000000002,
+            0.0
+          ],
+          "LFP_mean_log_score": -96.59218061297345,
+          "LFP_best_log_score": -95.80364428907401,
+          "LFP_best_on_yaw_boundary": false,
+          "LF_best_over_mean": 1.011701088074282,
+          "LFP_best_minus_mean_log_score": 0.7885363238994358,
+          "LFP_best_over_mean": 2.200173726636309,
+          "LF_99pct_offset_envelope": [
+            [
+              -0.025,
+              0.025
+            ],
+            [
+              0.025,
+              0.225
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "LF_99pct_candidates": 20,
+          "LFP_99pct_offset_envelope": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.17500000000000002,
+              0.17500000000000002
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "LFP_99pct_candidates": 1,
+          "actual_reported_planar_covariance": [
+            [
+              4.5050196664508935e-05,
+              -2.504391592950128e-05,
+              0.0
+            ],
+            [
+              -2.504391592950128e-05,
+              3.251635354217797e-05,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              3.179781982162789e-05
+            ]
+          ],
+          "marginal_reported_sigma_xy_yaw": [
+            0.006711944328174135,
+            0.005702311245642241,
+            0.005638955561238969
+          ],
+          "assumed_Gaussian_covariance_diagnostic_only": {
+            "actual_particles_not_recorded": true,
+            "best_LF_offset_Mahalanobis_radius": 40.583529126067596,
+            "best_LFP_offset_Mahalanobis_radius": 40.583529126067596,
+            "sampled_candidates_inside_3sigma_ellipsoid": 3,
+            "maximum_LF_inside_3sigma_ellipsoid": 21.979624428726407,
+            "maximum_logLFP_inside_3sigma_ellipsoid": -96.59218061297345,
+            "minimum_Mahalanobis_radius_among_LF_99pct_candidates": 5.797647018009657,
+            "does_not_establish_actual_particle_support": true
+          }
+        },
+        {
+          "source_ns": 952602000000,
+          "source_state": "view_event_quantile_index8_w2_h0",
+          "AMCL_mean_xy_yaw": [
+            3.8760112696799647,
+            -15.647941881354331,
+            -0.032191591239044796
+          ],
+          "mean_score": 21.86122018816372,
+          "best_pose": [
+            3.8760112696799647,
+            -15.922941881354332,
+            -0.032191591239044796
+          ],
+          "best_offset": [
+            0.0,
+            -0.275,
+            0.0
+          ],
+          "best_score": 22.247613793377198,
+          "used_beams": 148,
+          "best_on_XY_boundary": false,
+          "best_on_yaw_boundary": false,
+          "LFP_best_pose": [
+            3.8760112696799647,
+            -15.922941881354332,
+            -0.032191591239044796
+          ],
+          "LFP_best_offset": [
+            0.0,
+            -0.275,
+            0.0
+          ],
+          "LFP_mean_log_score": -96.83930447946916,
+          "LFP_best_log_score": -95.7611254036149,
+          "LFP_best_on_yaw_boundary": false,
+          "LF_best_over_mean": 1.0176748416551187,
+          "LFP_best_minus_mean_log_score": 1.0781790758542655,
+          "LFP_best_over_mean": 2.9393223919399967,
+          "LF_99pct_offset_envelope": [
+            [
+              0.0,
+              0.025
+            ],
+            [
+              -0.375,
+              -0.1
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "LF_99pct_candidates": 19,
+          "LFP_99pct_offset_envelope": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              -0.275,
+              -0.275
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "LFP_99pct_candidates": 1,
+          "actual_reported_planar_covariance": [
+            [
+              3.667853867916904e-05,
+              1.8689195414367532e-05,
+              0.0
+            ],
+            [
+              1.8689195414367532e-05,
+              5.1181976601810675e-05,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              2.845886835303231e-05
+            ]
+          ],
+          "marginal_reported_sigma_xy_yaw": [
+            0.006056280928025799,
+            0.007154157993908904,
+            0.005334685403379689
+          ],
+          "assumed_Gaussian_covariance_diagnostic_only": {
+            "actual_particles_not_recorded": true,
+            "best_LF_offset_Mahalanobis_radius": 42.60669720746663,
+            "best_LFP_offset_Mahalanobis_radius": 42.60669720746663,
+            "sampled_candidates_inside_3sigma_ellipsoid": 3,
+            "maximum_LF_inside_3sigma_ellipsoid": 21.86122018816372,
+            "maximum_logLFP_inside_3sigma_ellipsoid": -96.83930447946916,
+            "minimum_Mahalanobis_radius_among_LF_99pct_candidates": 15.493344439078774,
+            "does_not_establish_actual_particle_support": true
+          }
+        },
+        {
+          "source_ns": 1013802000000,
+          "source_state": "view_event_quantile_index15_w2_h7",
+          "AMCL_mean_xy_yaw": [
+            3.887263244832273,
+            -15.663263325994627,
+            -0.7516513563968097
+          ],
+          "mean_score": 21.944998018420897,
+          "best_pose": [
+            3.887263244832273,
+            -15.938263325994628,
+            -0.7516513563968097
+          ],
+          "best_offset": [
+            0.0,
+            -0.275,
+            0.0
+          ],
+          "best_score": 22.34286205049005,
+          "used_beams": 149,
+          "best_on_XY_boundary": false,
+          "best_on_yaw_boundary": false,
+          "LFP_best_pose": [
+            3.887263244832273,
+            -15.938263325994628,
+            -0.7516513563968097
+          ],
+          "LFP_best_offset": [
+            0.0,
+            -0.275,
+            0.0
+          ],
+          "LFP_mean_log_score": -100.283025732038,
+          "LFP_best_log_score": -99.22510036916401,
+          "LFP_best_on_yaw_boundary": false,
+          "LF_best_over_mean": 1.018130055502178,
+          "LFP_best_minus_mean_log_score": 1.0579253628739878,
+          "LFP_best_over_mean": 2.8803890242031738,
+          "LF_99pct_offset_envelope": [
+            [
+              -0.025,
+              0.0
+            ],
+            [
+              -0.35000000000000003,
+              0.30000000000000004
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "LF_99pct_candidates": 12,
+          "LFP_99pct_offset_envelope": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              -0.275,
+              -0.275
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "LFP_99pct_candidates": 1,
+          "actual_reported_planar_covariance": [
+            [
+              1.5008694019158497e-05,
+              -4.241472218780018e-06,
+              0.0
+            ],
+            [
+              -4.241472218780018e-06,
+              6.571125047116766e-05,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              3.272892784188371e-05
+            ]
+          ],
+          "marginal_reported_sigma_xy_yaw": [
+            0.003874105576666503,
+            0.008106247619655328,
+            0.005720920191882047
+          ],
+          "assumed_Gaussian_covariance_diagnostic_only": {
+            "actual_particles_not_recorded": true,
+            "best_LF_offset_Mahalanobis_radius": 34.23815870187389,
+            "best_LFP_offset_Mahalanobis_radius": 34.23815870187389,
+            "sampled_candidates_inside_3sigma_ellipsoid": 3,
+            "maximum_LF_inside_3sigma_ellipsoid": 21.944998018420897,
+            "maximum_logLFP_inside_3sigma_ellipsoid": -100.283025732038,
+            "minimum_Mahalanobis_radius_among_LF_99pct_candidates": 24.90047905590829,
+            "does_not_establish_actual_particle_support": true
+          }
+        }
+      ]
+    },
+    "sensor_before_source_Native_seal": {
+      "scope": "Results sealed before postscore stage; Native never selects grid/center/model/range",
+      "native_comparison_performed_at_seal": false,
+      "no_production_change_or_ros_initialization": true,
+      "scalar_checks_passed": 34,
+      "artifacts": [
+        {
+          "path": "/tmp/cse180-amcl-lfp-trial02-event-objective-20261202/selection-before-native.json",
+          "bytes": 5927,
+          "sha256": "6e070158566655983893ad680bde12240d26a2c56fef0a0ef3e11dcef72db13a"
+        },
+        {
+          "path": "/tmp/cse180-amcl-lfp-trial02-event-objective-20261202/sensor-only-input.json",
+          "bytes": 3685656,
+          "sha256": "4ed325edec1607b69e762d36a02d315e6dff5f2e303c5f9ac23fba848a392709"
+        },
+        {
+          "path": "/tmp/cse180-amcl-lfp-trial02-event-objective-20261202/sensor-only-input.sha256",
+          "bytes": 65,
+          "sha256": "9fad342d9b5d7e7350782408329c9cf64a695a5a4fbff01a783f903540bc69a9"
+        },
+        {
+          "path": "/tmp/cse180-amcl-lfp-trial02-event-objective-20261202/map.json",
+          "bytes": 3660983,
+          "sha256": "4e145c9a40a2998392682816c381dc64defd268d7cef5fe664f0b4fcc29c831e"
+        },
+        {
+          "path": "/tmp/cse180-amcl-lfp-trial02-event-objective-20261202/prepare.py",
+          "bytes": 3435,
+          "sha256": "4fdace20a459a85e53e99d0e0aa79d149fac2c5acec4a855c66e5616c0642ed6"
+        },
+        {
+          "path": "/tmp/cse180-amcl-lfp-trial02-event-objective-20261202/decode-selected.rb",
+          "bytes": 2155,
+          "sha256": "a57080a8a238e6264c9a3afdc4f373b4c40b3c262e74d5947a106349270c5738"
+        },
+        {
+          "path": "/tmp/cse180-amcl-r20-wide-yaw-objective-20261202/objective.cpp",
+          "bytes": 8732,
+          "sha256": "8eb19d7b8e9c50ffe5868993f477f89749832ce943ad5c1e486097091af61427"
+        },
+        {
+          "path": "/tmp/cse180-amcl-r20-wide-yaw-objective-20261202/objective",
+          "bytes": 282840,
+          "sha256": "559ed60950a67ed255fdd6fc255bcd5f5c18479c043c9481caf1cc46fde0cb2e"
+        },
+        {
+          "path": "/tmp/cse180-amcl-lfp-trial02-event-objective-20261202/results-before-native.json",
+          "bytes": 48557035,
+          "sha256": "7342977ad59c6a629c0a1b5d57a0988889d7a2367906a9ddf1d615734a717e3b"
+        },
+        {
+          "path": "/tmp/cse180-amcl-lfp-trial02-event-objective-20261202/summary-before-native.json",
+          "bytes": 8453,
+          "sha256": "9fd7a1f836adeb618d48188623639a8fc645f04699661c549f0f7ebd96b04d6c"
+        },
+        {
+          "path": "/tmp/cse180-amcl-lfp-trial02-event-objective-20261202/scalar-reference-result.json",
+          "bytes": 1325,
+          "sha256": "74fe81452c54fe60613701ae0c560bb5a32e224a71ee33977a262a3fab827df9"
+        },
+        {
+          "path": "/tmp/cse180-amcl-lfp-trial02-event-objective-20261202/verify_and_seal.py",
+          "bytes": 5767,
+          "sha256": "9177bccde42f589870a4bf145d6971e21cca8d6569161c636f60c1e05f4afcd9"
+        },
+        {
+          "path": "/opt/ros/jazzy/lib/libmap_lib.so",
+          "bytes": 18736,
+          "sha256": "0c2debcfcbd955d993047f2bebb26edbf0cdf53d2c83769683c8c1504c28c011"
+        },
+        {
+          "path": "/tmp/cse180-likelihood-objective-20261202/exact-installed-distances.npy",
+          "bytes": 6736304,
+          "sha256": "59cd8fbef6594d2892e4ecd7245b8c91b4b3723f507cb7cfebf432ee8346d312"
+        },
+        {
+          "path": "/tmp/cse180-likelihood-objective-20261202/lf.cpp",
+          "bytes": 4005,
+          "sha256": "84a4542b6891cd665139fcc75dc6b71fa0d2175f167de5c11df463d2f6fe101d"
+        },
+        {
+          "path": "/tmp/cse180-likelihood-objective-20261202/lfprob.cpp",
+          "bytes": 7364,
+          "sha256": "0b6e3a7dd37be04c5d0dd170ddc8d796c5e564195c8ae5a484ad2d7dd1468a2a"
+        },
+        {
+          "path": "/tmp/cse180-likelihood-objective-20261202/amcl_node.cpp",
+          "bytes": 56258,
+          "sha256": "15afd544e5cbbcb16c09090bb41ebff65cbaa47793d6deb1033a4e1ec61771b7"
+        }
+      ]
+    },
+    "postseal_source_Native_scores": {
+      "scope": "POSTSEAL eventquantile Native source scoring only; initial Nativeguardfailure previously known, no Nativecoordinate/error used to selectcenters/events/parameters",
+      "source_identity": "8a1913b4b46b1b5edb0a5bb81ed3b430b94ef8dae548827bc03b912ac67ba4d1",
+      "prior_sensor_seal_sha256": "462c841cc4966cdf63fa03a36e014cd1a22b4ffc985a73df0855233fc91bf9f3",
+      "records": [
+        {
+          "source_ns": 780501000000,
+          "source_state": "view_event_quantile_index0_w1_h0",
+          "native_pose_xy_yaw": [
+            0.596667136193488,
+            -15.956466059526482,
+            0.04949233400451051
+          ],
+          "native_brackets_ns": [
+            780495000000,
+            780504000000
+          ],
+          "Native_validation_only_score": {
+            "LF_weight_multiplier": 21.34241235761449,
+            "LFP_log_weight_multiplier": -97.96612645141431,
+            "used_beams": 148
+          },
+          "actual_AMCL_error": {
+            "signed_xy_m": [
+              0.04407827595539071,
+              -0.11434155264668355
+            ],
+            "xy_m": 0.12254340077235445,
+            "yaw_rad": 0.0013725812180536492
+          },
+          "sealed_LF_peak_error": {
+            "signed_xy_m": [
+              0.04407827595539071,
+              0.06065844735331716
+            ],
+            "xy_m": 0.07498227554905709,
+            "yaw_rad": 0.0013725812180536492
+          },
+          "sealed_LFP_peak_error": {
+            "signed_xy_m": [
+              0.04407827595539071,
+              0.06065844735331716
+            ],
+            "xy_m": 0.07498227554905709,
+            "yaw_rad": 0.0013725812180536492
+          },
+          "native_comparison_did_not_change_sensor_selection_or_results": true
+        },
+        {
+          "source_ns": 952602000000,
+          "source_state": "view_event_quantile_index8_w2_h0",
+          "native_pose_xy_yaw": [
+            3.834709505420085,
+            -15.969668770558428,
+            -0.03607327685591534
+          ],
+          "native_brackets_ns": [
+            952599000000,
+            952617000000
+          ],
+          "Native_validation_only_score": {
+            "LF_weight_multiplier": 21.223593112268915,
+            "LFP_log_weight_multiplier": -98.2551570838855,
+            "used_beams": 148
+          },
+          "actual_AMCL_error": {
+            "signed_xy_m": [
+              0.041301764259879636,
+              0.321726889204097
+            ],
+            "xy_m": 0.3243671175811814,
+            "yaw_rad": 0.0038816856168705435
+          },
+          "sealed_LF_peak_error": {
+            "signed_xy_m": [
+              0.041301764259879636,
+              0.04672688920409662
+            ],
+            "xy_m": 0.06236375474320475,
+            "yaw_rad": 0.0038816856168705435
+          },
+          "sealed_LFP_peak_error": {
+            "signed_xy_m": [
+              0.041301764259879636,
+              0.04672688920409662
+            ],
+            "xy_m": 0.06236375474320475,
+            "yaw_rad": 0.0038816856168705435
+          },
+          "native_comparison_did_not_change_sensor_selection_or_results": true
+        },
+        {
+          "source_ns": 1013802000000,
+          "source_state": "view_event_quantile_index15_w2_h7",
+          "native_pose_xy_yaw": [
+            3.835118913409257,
+            -15.969500211574976,
+            -0.7545840120545667
+          ],
+          "native_brackets_ns": [
+            1013793000000,
+            1013811000000
+          ],
+          "Native_validation_only_score": {
+            "LF_weight_multiplier": 21.234867768641195,
+            "LFP_log_weight_multiplier": -101.91201682597615,
+            "used_beams": 149
+          },
+          "actual_AMCL_error": {
+            "signed_xy_m": [
+              0.05214433142301589,
+              0.3062368855803488
+            ],
+            "xy_m": 0.31064459015006995,
+            "yaw_rad": 0.0029326556577570217
+          },
+          "sealed_LF_peak_error": {
+            "signed_xy_m": [
+              0.05214433142301589,
+              0.031236885580348428
+            ],
+            "xy_m": 0.06078465530307054,
+            "yaw_rad": 0.0029326556577570217
+          },
+          "sealed_LFP_peak_error": {
+            "signed_xy_m": [
+              0.05214433142301589,
+              0.031236885580348428
+            ],
+            "xy_m": 0.06078465530307054,
+            "yaw_rad": 0.0029326556577570217
+          },
+          "native_comparison_did_not_change_sensor_selection_or_results": true
+        }
+      ],
+      "acceptance_claimed": false
+    },
+    "final_manifest": {
+      "scope": "FINAL closed8aR2eventquantile LF/LFP objective diagnosis after actualNativeguardfailure; not qualificationPASS/actualPFsupportproof",
+      "source_identity": "8a1913b4b46b1b5edb0a5bb81ed3b430b94ef8dae548827bc03b912ac67ba4d1",
+      "sensor_artifacts_unchanged_after_source_Native_postscore": true,
+      "actual_particle_cloud_recorded": false,
+      "prior_Native_guard_failure_known_before_eventselection_disclosed": true,
+      "selection_not_Native_coordinate_or_error_optimized": true,
+      "artifacts": [
+        {
+          "path": "/tmp/cse180-amcl-lfp-trial02-event-objective-20261202/selection-before-native.json",
+          "bytes": 5927,
+          "sha256": "6e070158566655983893ad680bde12240d26a2c56fef0a0ef3e11dcef72db13a"
+        },
+        {
+          "path": "/tmp/cse180-amcl-lfp-trial02-event-objective-20261202/summary-before-native.json",
+          "bytes": 8453,
+          "sha256": "9fd7a1f836adeb618d48188623639a8fc645f04699661c549f0f7ebd96b04d6c"
+        },
+        {
+          "path": "/tmp/cse180-amcl-lfp-trial02-event-objective-20261202/before-native-seal.json",
+          "bytes": 3690,
+          "sha256": "462c841cc4966cdf63fa03a36e014cd1a22b4ffc985a73df0855233fc91bf9f3"
+        },
+        {
+          "path": "/tmp/cse180-amcl-lfp-trial02-event-objective-20261202/native_postscore.py",
+          "bytes": 2815,
+          "sha256": "3c384e66658f6483bc2bfd534c30d727899011223871d322f877d2ca11cac71a"
+        },
+        {
+          "path": "/tmp/cse180-amcl-lfp-trial02-event-objective-20261202/native-postscore.json",
+          "bytes": 4064,
+          "sha256": "8627d74a53b8a86526f1646f253605f6b350df714589edd25b13b03d06797e6d"
+        }
+      ],
+      "production_or_acceptance_pass_claimed": false
+    },
+    "actual_particle_cloud_recorded": false
+  },
+  "trial1_all_motion_additional_scope": {
+    "scope": "Additional CLOSEDtrial01all-source/moving pose scores only; creditedqualification unchanged; noPFcausalclaim/newgate/parameterfit",
+    "source_identity": "8a1913b4b46b1b5edb0a5bb81ed3b430b94ef8dae548827bc03b912ac67ba4d1",
+    "independent_credited_scope": {
+      "required": ".25m/.1rad nativebaseerrorforcreditedimages",
+      "credited_views": 16,
+      "credited_sources": 56,
+      "status": "PASS",
+      "PASS": true,
+      "xy_error_m": {
+        "count": 56,
+        "median": 0.07441469801740215,
+        "p95": 0.09742475748436022,
+        "maximum": 0.09742475748436343
+      },
+      "yaw_error_rad": {
+        "count": 56,
+        "median": 0.0014624569737888837,
+        "p95": 0.004054843496734725,
+        "maximum": 0.004054843496734725
+      }
+    },
+    "all_actual_odometry_source_and_moving_scores": {
+      "paired_actual_odometry_sources": 11507,
+      "unverified": [],
+      "source_span_ns": [
+        182520000000,
+        596736000000
+      ],
+      "maximum_odometry_source_gap_ns": 36000000,
+      "fixed_start_aligned_odom_xy_error_m": {
+        "count": 11507,
+        "minimum": 0.0,
+        "median": 0.28920915325935315,
+        "p95": 0.5323327968645296,
+        "maximum": 0.5450563002606285
+      },
+      "fixed_start_aligned_odom_abs_yaw_error_rad": {
+        "count": 11507,
+        "minimum": 0.0,
+        "median": 0.07581394221165311,
+        "p95": 0.11624130614614714,
+        "maximum": 0.12080872266395248
+      },
+      "native_path_length_sampled_on_same_odom_sources_m": 21.247946869778588,
+      "recorded_odom_path_length_on_same_sources_m": 21.3027842112286,
+      "all_actual_odometry_source_map_vs_native_xy_error_m": {
+        "count": 11507,
+        "minimum": 0.0011673544901137794,
+        "median": 0.07441469801740215,
+        "p95": 0.1661140235683263,
+        "maximum": 0.17062777674983345
+      },
+      "all_actual_odometry_source_map_vs_native_abs_yaw_error_rad": {
+        "count": 11507,
+        "minimum": 6.612676715089805e-07,
+        "median": 0.0021759118016515533,
+        "p95": 0.008407263926031305,
+        "maximum": 0.022293650357000594
+      },
+      "moving_above_existing_stop_limits_map_xy_error_m": {
+        "count": 7334,
+        "minimum": 0.0011673544901137794,
+        "median": 0.07451210608019171,
+        "p95": 0.1677740009704938,
+        "maximum": 0.17062777674983345
+      },
+      "moving_above_existing_stop_limits_map_abs_yaw_error_rad": {
+        "count": 7334,
+        "minimum": 6.612676715089805e-07,
+        "median": 0.002850601125244212,
+        "p95": 0.00945504858496704,
+        "maximum": 0.022293650357000594
+      },
+      "motion_classification_missing_exact_odom_header": 38
+    },
+    "same_actual_AMCL_header_scores": {
+      "direct_AMCL_minus_native_xy_norm_m": {
+        "count": 823,
+        "median": 0.0740313147218284,
+        "p95": 0.16063046345567317,
+        "maximum": 0.16946685961999197,
+        "minimum": 0.004457042207731147
+      },
+      "map_minus_native_xy_norm_m": {
+        "count": 823,
+        "median": 0.07408525299420288,
+        "p95": 0.15874143979424768,
+        "maximum": 0.17032968132261622,
+        "minimum": 0.0034902373679983273
+      },
+      "source_TF_minus_same_header_AMCL_xy_norm_m": {
+        "count": 823,
+        "median": 0.0034645524312707796,
+        "p95": 0.03209449529133542,
+        "maximum": 0.0681163029924246,
+        "minimum": 1.0797102901000084e-05
+      },
+      "aligned_odom_minus_native_xy_norm_m": {
+        "count": 823,
+        "median": 0.2890623988359761,
+        "p95": 0.5411905568919854,
+        "maximum": 0.5450563002606285,
+        "minimum": 1.688987093987897e-05
+      },
+      "aligned_odom_yaw_error_rad": {
+        "count": 823,
+        "median": 0.0733767684211129,
+        "p95": 0.11570827659131488,
+        "maximum": 0.12070253578882095,
+        "minimum": 4.595580583965919e-05
+      },
+      "future_edge_reconstruction_minus_same_header_AMCL_xy_norm_m": {
+        "count": 823,
+        "median": 4.311326371230795e-15,
+        "p95": 1.0862044427137904e-14,
+        "maximum": 1.8987085971417582e-14,
+        "minimum": 0.0
+      }
+    },
+    "home_reference": {
+      "source_ns": 182448000000,
+      "native_xyz_m": [
+        2.1200000155853433,
+        -21.299980402170757,
+        -0.004449700243967509
+      ],
+      "native_yaw_rad": 1.5699999984642088,
+      "native_brackets_ns": [
+        182445000000,
+        182463000000
+      ],
+      "recorded_odom": {
+        "translation": [
+          6.911072157781342e-12,
+          -1.258801068966273e-24,
+          0.0
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.0,
+          -1.3917473781213374e-13,
+          1.0
+        ],
+        "chain": [
+          [
+            "odom",
+            "base_link"
+          ]
+        ],
+        "brackets": [
+          {
+            "parent": "odom",
+            "child": "base_link",
+            "source_brackets_ns": [
+              182448000000,
+              182448000000
+            ],
+            "receipt_ns": [
+              182448000000,
+              182448000000
+            ],
+            "maximum_bracket_ns": 50000000
+          }
+        ],
+        "source_ns": 182448000000,
+        "root_frame": "odom",
+        "latest_or_extrapolation_used": false
+      },
+      "one_reference_frame_alignment_validation_only": {
+        "yaw_rad": 1.5699999984644872,
+        "translation_xy_m": [
+          2.120000015585338,
+          -21.299980402177667
+        ],
+        "optimized_over_trajectory": false,
+        "MUST_NOT_BE_USED_IN_ROS_OR_PARAMETER_FITTING": true
+      }
+    },
+    "unclassified_exact_odom_header_sources": {
+      "count": 38,
+      "source_span_ns": [
+        595404000000,
+        596736000000
+      ],
+      "reason": "Bounded decoded odometry export does not include these TF header stamps; not a claim of missing raw odometry or sensor loss"
+    },
+    "limits": [
+      "All MapTF/Native scores use exact same source and actual50msNative/odom interpolation bounds with no latest/extrapolation.",
+      "Moving subset uses exact same-header odometry and existing .02m/s/.03rad/s stopped thresholds; no nearest-sample classification.",
+      "One fixed home-source Native<-Odom frame alignment is for independent drift scoring only; no optimization, ROS publication, localization repair or motion-model fit.",
+      "DirectAMCL means compare with Native at actualAMCLheader, while source-time mapTF is independently evaluated at thatsameheader.",
+      "AMCLfuture-dated mapodom diagnostic composition never substitutes for personimage-timeTF.",
+      "These robotpose scores contain no positiveperson accuracy or range reliability result; Camera cohort remains empty-only.",
+      "Active trial02 was not read."
+    ],
+    "artifacts": [
+      {
+        "path": "/tmp/cse180-amcl-lfp-trial01-motion-scores-20261202/closed-guards.rb",
+        "bytes": 2831,
+        "sha256": "56f5ee6662a2fc7be86c8ae0a19920d793ea2e5d939f775688ddf5f3573f32c4"
+      },
+      {
+        "path": "/tmp/cse180-amcl-lfp-trial01-motion-scores-20261202/score_only.py",
+        "bytes": 7831,
+        "sha256": "19de6ee66c03ad6a0f72006d5845aa25699f98d5e570e5c7d3f54e63bf83469c"
+      },
+      {
+        "path": "/tmp/cse180-amcl-lfp-trial01-motion-scores-20261202/score_all_odometry.py",
+        "bytes": 5827,
+        "sha256": "49985781de22a4e2bcc330d6d17dfaa051454e0049e98c13d13cbe1253c1a496"
+      },
+      {
+        "path": "/tmp/cse180-amcl-lfp-trial01-motion-scores-20261202/scores.json",
+        "bytes": 3081832,
+        "sha256": "c85af5838122e2c7e8bd8bb99898f1a4686229a641fcccd2e90dc907ff01c040"
+      },
+      {
+        "path": "/tmp/cse180-amcl-lfp-trial01-motion-scores-20261202/all-odom-scores.json",
+        "bytes": 21785675,
+        "sha256": "3e4655ee18cbadda414569f97f240ea1c0c54691a58effbbf4d6418c73790cd5"
+      },
+      {
+        "path": "/tmp/cse180-amcl-lfp-mission-01-trial-01-offline/qualification-result.json",
+        "bytes": 12681,
+        "sha256": "78e962fcd95a230452d5577c81a6cfcfc8cb3a6f2758dca51e8503f59a7bc4b7"
+      },
+      {
+        "path": "/tmp/cse180-e7-closed-analysis-20261202/analyze.py",
+        "bytes": 14350,
+        "sha256": "d6b8691aae9eef6d0b56bc84414671af5b62d3e9927f347869ff553a20ba3eea"
+      },
+      {
+        "path": "/tmp/cse180-e7-closed-analysis-20261202/native_geometry.py",
+        "bytes": 9010,
+        "sha256": "392fe635512bdf71bc7ed23ee7f7dd3846fb269eb8beefa098a359043cb1f38b"
+      }
+    ],
+    "new_production_or_acceptance_gate_inferred": false
+  },
+  "next_hypothesis_not_adoption": "Prospectively combine existing LFP scoring with course alpha4=.2 rotation-induced translation proposals, changing only alpha4 from.001; actual new build/10topicparticle capture/two fresh accepted short runs required. Numeric value is course default, not a Native-coordinate fit. Earlier private LF+alpha4 primaryFAIL staysFAIL.",
+  "limits": [
+    "All captured detection arrays in these runs are empty; no confidence/positive-box/localization-of-person, RVizperson-marker or unknown-person-count success is established.",
+    "HistoryV2 representative180wall cohorts retain all_inputs_availablefalse/fullB3false/positivewitnessfalse; source-contractPASS does not promote those flags.",
+    "Reported low AMCL covariance and healthy scan residuals did not prevent .330539m creditedNativeXYerror; fixed.25m/.10rad guard remains unchanged.",
+    "R2sensorgrid sources use fixed temporal view quantiles0/8/15 and actual priorAMCLheaders; these sources aredecelerating, not claimedstationary. Analyst knew/reportedNativeguardfailure beforeselecting eventquantiles; noNativecoordinate/error optimizes source selection or gridcenter.",
+    "Finite LF/LFP model peaks are not actualposterior/support. R2rawnine-topicbaghasnoParticleCloud; Gaussian-covariance radii do not prove missing actual particles.",
+    "AllNative data is validation/postscore only and neverinitialization, goals, stopping, noise/thresholdfit or person-waypoint selection.",
+    "Trial1all-motion pose statistics are separate from creditedimage qualification and do not establish person localizationaccuracy or a PFcause."
+  ],
+  "artifacts": [
+    {
+      "path": "/tmp/cse180-amcl-lfp-trial02-event-objective-20261202/final-review-manifest.json",
+      "bytes": 1620,
+      "sha256": "8d76a8b484d1eefe215fbee2bee22e1455f8bb0dacef54ff86c586788b730e0f"
+    },
+    {
+      "path": "/tmp/cse180-amcl-lfp-trial02-event-objective-20261202/summary-before-native.json",
+      "bytes": 8453,
+      "sha256": "9fd7a1f836adeb618d48188623639a8fc645f04699661c549f0f7ebd96b04d6c"
+    },
+    {
+      "path": "/tmp/cse180-amcl-lfp-trial02-event-objective-20261202/native-postscore.json",
+      "bytes": 4064,
+      "sha256": "8627d74a53b8a86526f1646f253605f6b350df714589edd25b13b03d06797e6d"
+    },
+    {
+      "path": "/tmp/cse180-amcl-lfp-trial01-motion-scores-20261202/final-review-manifest.json",
+      "bytes": 8091,
+      "sha256": "f879c135fd19c26b19176fe0a15bf761b9ed71607a8677d9acf61fa8c40c5fcd"
+    }
+  ],
+  "full_mission_or_person_or_coverage_pass_claimed": false
+}

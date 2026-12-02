@@ -172,6 +172,8 @@ diagnostics and do not drive readiness. This explicitly changed domain needs
 fresh live validation; its numeric residual/support thresholds are unchanged.
 The current profile uses `likelihood_field_prob` after a bounded stationary
 [scoring comparison](docs/amcl-likelihood-scoring-diagnostic-20261202.md).
+The current candidate also tests the course alpha4=0.2 proposal spread after
+the retained [repeat-qualification failure](docs/amcl-lfp-repeated-short-validation-20261202.md).
 Fresh-start and full-route reliability still require the current candidate
 checks. Small covariance and scan agreement are useful diagnostics, not truth
 accuracy proof. Pose jumps/clock rewinds explicitly invalidate incompatible epochs,

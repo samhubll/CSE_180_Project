@@ -6,17 +6,17 @@ runs and use a new evidence path for each attempt.
 
 | Work | Current observed state |
 | --- | --- |
-| Build and scoped checks | Candidate8a1913b4 changes only the likelihood model after a passing bounded stationary comparison. Fresh prescribed build/scoped checks passed217 Search tests and3 detector tests with one existing skip. Full acceptance remains7/34 PASS,27 not passed. [Receipt](amcl-lfp-candidate.md). |
+| Build and scoped checks | Candidatea956b5b7 tests course alpha4=.2 alongside LFP after parent8a failed its second accuracy qualification. Fresh prescribed build/scoped checks passed217 Search tests and3 detector tests with one existing skip. Overall remains7/34 PASS,27 not passed. [Receipt](amcl-lfp-proposal-candidate.md). |
 | Perception | Source-time C++ implementation retained. This hour's side-on fixture missed; frontal fixture produced real finite localizations/stableID0 and a visible green RViz marker. Exact numerical/source-flag audit is being finalized; no full-mission claim. |
-| Transit, scan, return integration | Current8a completed both16-view/home missions with stopped cleanup/all captures closed. Qualification passed trial1 (credited Native maximum0.097425m) and failed trial2 (0.330539m >0.25m). Repeatability is unresolved; E7/fault/full starts remain held. Earlier713/55/6b runs stay historical. |
+| Transit, scan, return integration | Parent8a completed both16-view/home missions with stopped cleanup/all captures closed. Qualification passed trial1 (credited Native maximum0.097425m) and failed trial2 (0.330539m >0.25m). Repeatability is unresolved; E7/fault/full starts remain held. Earlier713/55/6b runs stay historical. |
 | Full default search | **0 completed**; complete route/person scoring/home evidence pending. |
 | Combined unknown-person/second-home search | **0 completed**; declared five-person full run pending. |
-| Controlled fault scenarios | Historical713 **F1 passed** with8-view/home recovery; its credited-image native error reached0.284697m. That diagnostic is retained. Fault groups need current8a1913b4 evidence; earlier source results remain historical. |
+| Controlled fault scenarios | Historical713 **F1 passed** with8-view/home recovery; its credited-image native error reached0.284697m. That diagnostic is retained. Fault groups need currenta956b5b7 evidence; earlier source results remain historical. |
 | Obstacle and close-pair scenarios | Required observed checks pending. |
 | Coverage | Current74-stop geometry retains3496 nominal misses/3.1464m² and unresolved continuous/3D/recognition scope. The exterior-domain review accounts for10 cells conditionally; it does not change the generic denominator or establish complete coverage. Actual E7 fixture views are pending. The84-stop proposal remains unadopted. |
 | Final PDF | Required actual full-mission table and final rendered PDF pending. |
 | Whole-workspace ZIP | Six-package UNFINISHED checkpoint ZIP verified; separate extracted build passed all6 packages in21m32s atd7a069b7. Final PDF/submission G3 remain pending. |
-| Final acceptance | Candidate8a1913b4 automated mode passed, with7/34 gates PASS and27 required checks not passed. Overall acceptance remainsINCOMPLETE; automated-mode exit0 does not certify the required live observations. |
+| Final acceptance | Candidatea956b5b7 automated mode passed, with7/34 gates PASS and27 required checks not passed. Overall acceptance remainsINCOMPLETE; automated-mode exit0 does not certify the required live observations. |
 
 The historical **AMCL8 candidate** passed one short mission, following retained failures;
 the subsequent tight-stop failure means repeatability is not established.
@@ -63,3 +63,8 @@ likelihood model and passed fresh automated checks. Both fresh-world short
 missions completed16/home, but trial2 failed independent credited-image
 accuracy (0.330539m >0.25m); only trial1 qualified. No full-mission acceptance
 follows, and all earlier failures remain recorded.
+
+Candidatea956b5b7 is the next unqualified trial, changing only alpha4 to the
+course default0.2 alongside LFP. New captures add particle clouds. The failed
+8a second run and earlier failed alpha4/LF experiment are retained; no gate
+is relaxed and no repeat/full mission is certified by the new build.
