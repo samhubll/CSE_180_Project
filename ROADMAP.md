@@ -318,3 +318,13 @@ Release build/scoped checks and live acceptance remain in progress. No full
 mission, final report PDF, extracted ZIP build, unknown-placement success or
 oral demonstration is certified by this record. All milestone 4–6 acceptance
 boxes remain unchecked until actual final evidence supports them.
+
+### December2 one-hour checkpoint
+
+The[current closeout](docs/hour-closeout.md) retains the failed0/16 AMCL trial,
+passing184search checks, actual side-on miss/frontal10-image perception result,
+observed green-marker/Gazebo demonstration and an unfinished six-package ZIP
+whose independent extracted build passed. Strict final audit remains incomplete:
+8/34PASS,26requirednotpassed. Full missions are0/2. No milestone4–6 completion
+box is checked; localization, full scenarios, remaining coverage/fault checks,
+actual report PDF and final submission packaging still require observed success.

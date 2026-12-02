@@ -1,0 +1,195 @@
+{
+  "scope": "Actual independent extraction and all-six-package build verification ONLY; not final report, full mission, G3 or project acceptance",
+  "source_identity": "d7a069b7a8c2c703fc39720d019685d9112e17e747b225e27687180854cbdd2b",
+  "observed_at_utc": "2026-12-02T13:16:55.372927+00:00",
+  "extracted_workspace": "/tmp/cse180-hour-checkpoint-20261202/extracted/CSE180",
+  "build_exit_code": 0,
+  "actual_all_six_build_verification_passed": true,
+  "checks": {
+    "extracted_source_identity_unchanged": true,
+    "archive_unchanged": true,
+    "all_original_extracted_source_bytes_unchanged": true,
+    "original_source_file_count": 569,
+    "build_exit_zero": true,
+    "compile_commands_paths": [
+      {
+        "path": "/tmp/cse180-hour-checkpoint-20261202/extracted/CSE180/build/gotogoal/compile_commands.json",
+        "bytes": 1968,
+        "sha256": "2269c712e854f5341774fd4b2903fa13a5a6830a260c41dc429b252a91a0a468"
+      },
+      {
+        "path": "/tmp/cse180-hour-checkpoint-20261202/extracted/CSE180/build/patrol/compile_commands.json",
+        "bytes": 1994,
+        "sha256": "b117a73c45c1946d991a981a399359253e6ad997448f65d5c5835fca8848b514"
+      },
+      {
+        "path": "/tmp/cse180-hour-checkpoint-20261202/extracted/CSE180/build/safedrive/compile_commands.json",
+        "bytes": 1936,
+        "sha256": "00989cfa7e8b51c3b5749dc1983b7d8a78efac9edbf52406eaa35b2f6ffead48"
+      },
+      {
+        "path": "/tmp/cse180-hour-checkpoint-20261202/extracted/CSE180/build/scout/compile_commands.json",
+        "bytes": 2389,
+        "sha256": "3bdb9a9744044fd8bebde15667effb45b0902cd188fcf2cf131ad736b6df1eec"
+      },
+      {
+        "path": "/tmp/cse180-hour-checkpoint-20261202/extracted/CSE180/build/search/compile_commands.json",
+        "bytes": 42620,
+        "sha256": "569b825b2733d60158bba8ae6ca183b83a67d6342b383ce64a4fb9ef231ef045"
+      }
+    ],
+    "external_source_compilation_inputs": [
+      "/opt/ros/jazzy/src/gtest_vendor/src/gtest-all.cc",
+      "/opt/ros/jazzy/src/gtest_vendor/src/gtest_main.cc"
+    ],
+    "compile_commands_no_original_workspace_paths": true,
+    "all_six_packages_installed": true,
+    "installed_packages": [
+      {
+        "package": "detector",
+        "installed": true,
+        "path": "/tmp/cse180-hour-checkpoint-20261202/extracted/CSE180/install/detector/share/detector/package.xml",
+        "bytes": 776,
+        "sha256": "1c32453912612d8cf493c1f7ec36f14271423eed42aed57496334c9bd3911a82"
+      },
+      {
+        "package": "gotogoal",
+        "installed": true,
+        "path": "/tmp/cse180-hour-checkpoint-20261202/extracted/CSE180/install/gotogoal/share/gotogoal/package.xml",
+        "bytes": 726,
+        "sha256": "4e17074e9e9a126fd3a801fc878e3a6669750fbd94185ce11110074a82943e3c"
+      },
+      {
+        "package": "patrol",
+        "installed": true,
+        "path": "/tmp/cse180-hour-checkpoint-20261202/extracted/CSE180/install/patrol/share/patrol/package.xml",
+        "bytes": 755,
+        "sha256": "3c8fab16a7acf2e3b5221ee94682933c413a732a876d28486761202aa0812886"
+      },
+      {
+        "package": "safedrive",
+        "installed": true,
+        "path": "/tmp/cse180-hour-checkpoint-20261202/extracted/CSE180/install/safedrive/share/safedrive/package.xml",
+        "bytes": 699,
+        "sha256": "511aec14b0a862558c63b961033c949e860f3dc44edbdc25c7d0eff36129794a"
+      },
+      {
+        "package": "scout",
+        "installed": true,
+        "path": "/tmp/cse180-hour-checkpoint-20261202/extracted/CSE180/install/scout/share/scout/package.xml",
+        "bytes": 818,
+        "sha256": "81bb44923684f0dfca56189cdd3d0d48abdeda99a1648c1fac9e11cab8627f6c"
+      },
+      {
+        "package": "search",
+        "installed": true,
+        "path": "/tmp/cse180-hour-checkpoint-20261202/extracted/CSE180/install/search/share/search/package.xml",
+        "bytes": 1552,
+        "sha256": "023436c57bb4faf92a4882aebe63f0a3ee07160d49c2944990c20b43acda2a60"
+      }
+    ],
+    "generated_source_identity_matches": true,
+    "installed_search_embeds_source_identity": true,
+    "detector_entrypoint_uses_ml_environment": true,
+    "goal_checker_library_installed": true,
+    "goal_checker_plugin_xml_matches_archived_source": true,
+    "goal_checker_resource_installed": true
+  },
+  "installed_artifacts": [
+    {
+      "path": "/tmp/cse180-hour-checkpoint-20261202/extracted/CSE180/install/search/lib/search/search",
+      "bytes": 5634616,
+      "sha256": "b8988ea1c8d8a542d477da6f87c3a6af7e1b0cab7dae17d94d707ee8658b8fcb"
+    },
+    {
+      "path": "/tmp/cse180-hour-checkpoint-20261202/extracted/CSE180/install/search/lib/search/navigator_worker",
+      "bytes": 11814216,
+      "sha256": "bb3991e2ac6c752012aaeafc16fc88fbb2dc4aff7432bf173307f82b94108d04"
+    },
+    {
+      "path": "/tmp/cse180-hour-checkpoint-20261202/extracted/CSE180/install/search/lib/libstable_goal_checker.so",
+      "bytes": 65264,
+      "sha256": "95f6eff43288f61cfc6fa9f526647b0c85f38cd6223c83ee9bcc44e093acfa98"
+    },
+    {
+      "path": "/tmp/cse180-hour-checkpoint-20261202/extracted/CSE180/install/search/share/search/stable_goal_checker_plugin.xml",
+      "bytes": 267,
+      "sha256": "a47e06c6742a2a970406e624a06e0b92763041bde4e01ff65b4e724d64b6b10b"
+    },
+    {
+      "path": "/tmp/cse180-hour-checkpoint-20261202/extracted/CSE180/install/search/share/ament_index/resource_index/nav2_core__pluginlib__plugin/search",
+      "bytes": 44,
+      "sha256": "be9386578f5559edc8e6c9d8f1074b1d5a27dd38463ec68092a61e5ffcb4ca0b"
+    },
+    {
+      "path": "/tmp/cse180-hour-checkpoint-20261202/extracted/CSE180/build/search/source_identity.cpp",
+      "bytes": 210,
+      "sha256": "687d51214666d0198e076a124009a55fa0f862d822bf9d0d70cdfa89177c1df1"
+    },
+    {
+      "path": "/tmp/cse180-hour-checkpoint-20261202/extracted/CSE180/install/detector/lib/detector/detector",
+      "bytes": 983,
+      "sha256": "399b2cd2e25905658a6e4e37a692b01e32f102556064be653fc08ef408d59282"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "/MRTP/CSE180-checkpoints/20261202-hour-d7a069b7-UNFINISHED/extracted-build.started",
+      "bytes": 31,
+      "sha256": "22024e1050f2bc8ce78ee71b7ca4abbef2d03a6a1628a8e6e5b2dd13572587e6"
+    },
+    {
+      "path": "/MRTP/CSE180-checkpoints/20261202-hour-d7a069b7-UNFINISHED/extracted-build.finished",
+      "bytes": 31,
+      "sha256": "2b2cc4d983eddeeeb389ae5a674eba67206e35abca0877b03fec8360cfc4ed41"
+    },
+    {
+      "path": "/MRTP/CSE180-checkpoints/20261202-hour-d7a069b7-UNFINISHED/extracted-build.command.txt",
+      "bytes": 210,
+      "sha256": "8cec8c8aedfb3787b6ecea62e9df45d4fc3a73a05a8bc90486bc0869799dcf78"
+    },
+    {
+      "path": "/MRTP/CSE180-checkpoints/20261202-hour-d7a069b7-UNFINISHED/extracted-build.environment.json",
+      "bytes": 2618,
+      "sha256": "39b9a1e5fd12fb461586981e1ad13737125953ee05121f8546c101c254081425"
+    },
+    {
+      "path": "/MRTP/CSE180-checkpoints/20261202-hour-d7a069b7-UNFINISHED/external-dependencies.json",
+      "bytes": 3010,
+      "sha256": "1e1532fe8f966bfa7f622382c9fd8d9e42a2ec245d7519b67f81ce87124447e1"
+    },
+    {
+      "path": "/MRTP/CSE180-checkpoints/20261202-hour-d7a069b7-UNFINISHED/extracted-packages.txt",
+      "bytes": 261,
+      "sha256": "b2f2bbbc4e18552b8e58ac5989dfa1a86ff3228b1f2c00f0d2c91946a48c9efd"
+    },
+    {
+      "path": "/MRTP/CSE180-checkpoints/20261202-hour-d7a069b7-UNFINISHED/extracted-build.log",
+      "bytes": 36159,
+      "sha256": "b997d273dfe347cee45e18f7eee4b3a235d849cc42846ce526f242dc32dfd2fb"
+    },
+    {
+      "path": "/MRTP/CSE180-checkpoints/20261202-hour-d7a069b7-UNFINISHED/extracted-build.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-hour-checkpoint-20261202/build-extracted.sh",
+      "bytes": 2392,
+      "sha256": "7171c3da7b94c34e80773061be9fd1b8ec209869cb15ee0550932e1b7a5d518d"
+    },
+    {
+      "path": "/tmp/cse180-hour-checkpoint-20261202/create_checkpoint.py",
+      "bytes": 6699,
+      "sha256": "e1e7dc60ec2848fc3b7c9f5d37b3b2ca2960b36f9787f8d5b15e59450c1dc1e5"
+    },
+    {
+      "path": "/tmp/cse180-hour-checkpoint-20261202/finalize_checkpoint.py",
+      "bytes": 6519,
+      "sha256": "9985c1f9ac26d79db77055cc122e836aefc241aaa644c7a4c9517116f1cd90c3"
+    }
+  ],
+  "final_report_pdf_present": false,
+  "final_G3_PASS_claimed": false,
+  "overall_project_complete": false
+}

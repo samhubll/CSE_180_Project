@@ -23,3 +23,11 @@ and strict acceptance remain required for final completion. Existing passing
 builds or a successful short demo cannot replace them.
 
 Observed checkpoints will be appended here as the hour proceeds.
+
+Observed closeout:184search checks passed; the single12m candidate failed0/16
+and no second trial ran. Side-on0/10 and frontal10/10 perception evidence were
+retained. A real green RViz marker and Gazebo turning were observed. All six
+packages built from the unfinished ZIP's separate extraction. Final audit:
+8/34PASS,26notpassed,exit1. Evidence/commit sealing slightly exceeded the hour.
+See[the complete handoff](hour-closeout.md). No full mission or final submission
+is certified.

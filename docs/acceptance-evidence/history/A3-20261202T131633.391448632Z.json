@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "gate_id": "A3",
+  "status": "PASS",
+  "source_identity": "06f60a95313e204ba03b90fda3424fc85b807db677f8cd44eb0dc4e7603583b0",
+  "source_commit": "b28557c9f7cd99b837f5d280344e3999648b0af1",
+  "scenario_id": "build-tests",
+  "observed_at_utc": "2026-12-01T10:24:50.806520Z",
+  "summary": "Installed resource/model check exit 0",
+  "evidence": [
+    {
+      "path": "/tmp/cse180-validation/20261201-resume-02/acceptance/installed-resources.log",
+      "sha256": "0d8106a6857263e1f94c66ca6285b0ea562ce2abed72e91350c9ec807a410c5c",
+      "bytes": 415
+    }
+  ],
+  "metrics": {
+    "build": 0,
+    "env": 0,
+    "test": 0,
+    "search": 0,
+    "detector": 0,
+    "install": 0,
+    "source_identity_unchanged": true
+  }
+}

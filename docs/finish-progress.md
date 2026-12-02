@@ -15,8 +15,8 @@ runs and use a new evidence path for each attempt.
 | Obstacle and close-pair scenarios | Required observed checks pending. |
 | Coverage | Current 74-stop geometry has documented unresolved regions. An 84-stop proposal is offline only and remains unadopted. |
 | Final PDF | Required actual full-mission table and final rendered PDF pending. |
-| Whole-workspace ZIP | Final archive, separate extraction and current-source six-package build pending. |
-| Final acceptance | Every required gate must pass; no completion claimed. |
+| Whole-workspace ZIP | Six-package UNFINISHED checkpoint ZIP verified; separate extracted build passed all6 packages in21m32s atd7a069b7. Final PDF/submission G3 remain pending. |
+| Final acceptance | Current automated checks PASS; strictfull audit remainsINCOMPLETE:8/34PASS,26requirednotpassed,exit1. ActualG4display/motiondemonstration observed; no fullmissioncertification. |
 
 The **AMCL8 candidate** passed one short mission, following retained failures;
 the subsequent tight-stop failure means repeatability is not established.
@@ -25,8 +25,9 @@ The fresh-start comparison does not establish causality or person accuracy.
 Person confidence, localization rules, view gates and home tolerances remain
 required. See [the observed result](amcl-local-range-live-validation-20261202.md).
 
-Working remaining-time estimate: **12–18 hours**, with low confidence until
-the short integration route passes. Repeated observed integration failures
+The earlier **12–18 hour** estimate is no longer reliable while localization
+blocks short integration. The requestedone-hourcheckpoint is documented in
+[the closeout](hour-closeout.md); it is not final project completion. Repeated observed integration failures
 have widened the earlier estimates; this is not a countdown.
 The controlled faults and full-route results may reveal further work. The two
 full routes dominate: each has 592 required views and at least 1480 simulated

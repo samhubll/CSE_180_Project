@@ -2,40 +2,40 @@
   "schema_version": 1,
   "gate_id": "A2",
   "status": "PASS",
-  "source_identity": "06f60a95313e204ba03b90fda3424fc85b807db677f8cd44eb0dc4e7603583b0",
-  "source_commit": "b28557c9f7cd99b837f5d280344e3999648b0af1",
+  "source_identity": "d7a069b7a8c2c703fc39720d019685d9112e17e747b225e27687180854cbdd2b",
+  "source_commit": "c9eee668adf01134eb5428fdb3801e063a9867d6",
   "scenario_id": "build-tests",
-  "observed_at_utc": "2026-12-01T10:24:46.143873Z",
-  "summary": "Fresh scoped checks; test_coverage_plan XML present. 110 cases, 0 failures, 0 errors, 1 explicit skips.",
+  "observed_at_utc": "2026-12-02T13:16:25.712128Z",
+  "summary": "Fresh scoped checks; test_coverage_plan XML present. 187 cases, 0 failures, 0 errors, 1 explicit skips.",
   "evidence": [
     {
-      "path": "/tmp/cse180-validation/20261201-resume-02/acceptance/package-tests.log",
-      "sha256": "34e32b7e9b69664d8bf24aec95b0d38e2d40aecd4694a6c52c271d72d7239c2b",
-      "bytes": 24690
+      "path": "/tmp/cse180-validation/20261202-hour-closeout/acceptance/package-tests.log",
+      "sha256": "12067709198359b7e9549dd37c888885e9b54e7b8ff93829d2a9ac1c616d85d0",
+      "bytes": 40397
     },
     {
-      "path": "/tmp/cse180-validation/20261201-resume-02/acceptance/search-tests.log",
-      "sha256": "783a31a0c7a8ebbb1647c60a4d4715b5e7482799576b74c9125298743e42de1d",
+      "path": "/tmp/cse180-validation/20261202-hour-closeout/acceptance/search-tests.log",
+      "sha256": "1e430fd0e41c714ef6308f365bc4ac8573858b2b12cde280fcba45ea5fa4d2b9",
       "bytes": 52
     },
     {
-      "path": "/tmp/cse180-validation/20261201-resume-02/acceptance/detector-tests.log",
+      "path": "/tmp/cse180-validation/20261202-hour-closeout/acceptance/detector-tests.log",
       "sha256": "4ccd88de7b5eefbc8d7250d6f3e74c0956d34f9678406007c8025ea01835cbc3",
       "bytes": 50
     },
     {
-      "path": "/tmp/cse180-validation/20261201-resume-02/acceptance/command-results.json",
+      "path": "/tmp/cse180-validation/20261202-hour-closeout/acceptance/command-results.json",
       "sha256": "ebbb3817f52bbb41b8af2bfdd8ab8226f062cc50ae7fa4b0525f92cbc8cdbb12",
       "bytes": 127
     },
     {
       "path": "/MRTP/CSE180/build/search/test_results/search/test_coverage_plan.gtest.xml",
-      "sha256": "50eab0142e0c005a91fd1d891b4fe4966d1c34b8cd540b4e5616776c602c98e7",
-      "bytes": 3821
+      "sha256": "05128370105f736af9f2447388ca41945f77721e46bf301ce86250338b7160f8",
+      "bytes": 3832
     }
   ],
   "metrics": {
-    "tests": 110,
+    "tests": 187,
     "failures": 0,
     "errors": 0,
     "skipped": 1,
