@@ -38,6 +38,39 @@ find_package(nav2_costmap_2d REQUIRED)
 find_package(rclcpp_lifecycle REQUIRED)
 find_package(pluginlib REQUIRED)
 find_package(lifecycle_msgs REQUIRED)
+find_package(nav2_minimal_tb4_description REQUIRED)
+find_program(CSE180_RUBY_EXECUTABLE ruby REQUIRED)
+find_program(CSE180_XACRO_EXECUTABLE xacro REQUIRED)
+
+# Expand the stock robot, then verify exactly one effective kinematic field
+# changes. Physical joints, collisions, sensors and wheel radius stay stock.
+get_filename_component(description_upstream_share
+  "${nav2_minimal_tb4_description_DIR}" DIRECTORY)
+file(GLOB_RECURSE description_upstream_inputs CONFIGURE_DEPENDS
+  "${description_upstream_share}/urdf/*.xacro")
+set(description_directory "${CMAKE_CURRENT_BINARY_DIR}/description")
+set(description_stock "${description_directory}/turtlebot4-stock.urdf")
+set(description_calibrated "${description_directory}/turtlebot4-calibrated.urdf")
+set(description_provenance "${description_directory}/provenance.json")
+add_custom_command(
+  OUTPUT "${description_stock}" "${description_calibrated}" "${description_provenance}"
+  COMMAND "${CSE180_RUBY_EXECUTABLE}"
+    "${CMAKE_CURRENT_SOURCE_DIR}/../scripts/newcalibrated-description.rb"
+    --upstream-share "${description_upstream_share}"
+    --spec "${CMAKE_CURRENT_SOURCE_DIR}/description/calibration.json"
+    --xacro "${CSE180_XACRO_EXECUTABLE}"
+    --stock-output "${description_stock}" --output "${description_calibrated}"
+    --manifest "${description_provenance}"
+  DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/../scripts/newcalibrated-description.rb"
+    "${CMAKE_CURRENT_SOURCE_DIR}/description/calibration.json"
+    ${description_upstream_inputs}
+  VERBATIM)
+add_custom_target(calibrated_robot_description ALL
+  DEPENDS "${description_stock}" "${description_calibrated}" "${description_provenance}")
+install(FILES "${description_stock}" "${description_calibrated}" "${description_provenance}"
+  "${CMAKE_CURRENT_SOURCE_DIR}/description/calibration.json"
+  "${CMAKE_CURRENT_SOURCE_DIR}/description/README.md"
+  DESTINATION share/${PROJECT_NAME}/description)
 
 # Embed the same identity used by the acceptance collector. Changing source,
 # tests, dependencies or run scripts reconfigures this build and its identity.
@@ -103,6 +136,14 @@ install(DIRECTORY config launch DESTINATION share/${PROJECT_NAME})
 
 if(BUILD_TESTING)
   find_package(ament_cmake_gtest REQUIRED)
+  find_package(ament_cmake_test REQUIRED)
+  ament_add_test(test_calibrated_description
+    COMMAND "${CSE180_RUBY_EXECUTABLE}"
+      "${CMAKE_CURRENT_SOURCE_DIR}/test/test_calibrated_description.rb"
+      "${description_stock}" "${description_calibrated}"
+      "${CMAKE_CURRENT_SOURCE_DIR}/description/calibration.json"
+      "${AMENT_TEST_RESULTS_DIR}/${PROJECT_NAME}/test_calibrated_description.xml"
+    TIMEOUT 30)
   ament_add_gtest(test_mission test/test_mission.cpp)
   ament_add_gtest(test_heading_feedback test/test_heading_feedback.cpp)
   target_include_directories(test_heading_feedback PRIVATE include)

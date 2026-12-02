@@ -23,7 +23,18 @@
   <arg name="headless" default="False"/>
   <arg name="world" default="$(find-pkg-share nav2_minimal_tb4_sim)/worlds/warehouse.sdf"/>
   <arg name="robot_name" default="nav2_turtlebot4"/>
-  <arg name="robot_sdf" default="$(find-pkg-share nav2_minimal_tb4_description)/urdf/standard/turtlebot4.urdf.xacro"/>
+  <!-- Reviewed one-field calibration candidate; runtime validation is separate.
+       A supplied robot_sdf still overrides either selected default. -->
+  <arg name="use_calibrated_description" default="true">
+    <choice value="false"/>
+    <choice value="true"/>
+  </arg>
+  <let name="selected_robot_description"
+       value="$(find-pkg-share nav2_minimal_tb4_description)/urdf/standard/turtlebot4.urdf.xacro"/>
+  <let name="selected_robot_description"
+       value="$(find-pkg-share search)/description/turtlebot4-calibrated.urdf"
+       if="$(var use_calibrated_description)"/>
+  <arg name="robot_sdf" default="$(var selected_robot_description)"/>
   <!-- These pose configurations are read by the actual course launch. -->
   <arg name="x_pose" default="2.12"/>
   <arg name="y_pose" default="-21.3"/>

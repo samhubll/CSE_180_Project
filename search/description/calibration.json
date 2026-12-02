@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "description_package": "nav2_minimal_tb4_description",
+  "top_level_xacro": "urdf/standard/turtlebot4.urdf.xacro",
+  "nominal_separation_m": 0.233,
+  "effective_separation_m": 0.246474077,
+  "wheel_radius_m": 0.03575,
+  "calibration_method": "Scan-only source-time yaw registration, encoder/scan median1.0578286559445922; native used only after fitting for validation",
+  "calibration_source_identity": "5e03ea676027f67002297c8239e2cab52196f4bfde96e3c0992305ca7b4739d0",
+  "calibration_estimates_sha256": "0b25c1b73c9ecaeabed7f8966168c4b5e683721a3bde2d6f91b2543c139b5f09",
+  "stock_semantic_sha256": "ae5fcd76b614a3dec51fb869abe4109eebccb1963796100025869ed1bdc7ecad",
+  "upstream_xacro_sha256": {
+    "urdf/icreate/bumper.urdf.xacro": "18b347328df04a03ff95f8b28cacbee6ad82d7539d2c8b8478bfc055491e5b77",
+    "urdf/icreate/caster.urdf.xacro": "15bbf927f499ea0dbcc220d6ecc8669f3c9e38ae8c4577537d5a779373c40557",
+    "urdf/icreate/common_properties.urdf.xacro": "85debe80bbd29d8765fca09e5f10fe62894d0793b79d6f8c55c5cb05f002b334",
+    "urdf/icreate/create3.urdf.xacro": "ee7d112fce511318d67a3a56c6d7da524b1992dac61c90deaa95fa4dd8a14674",
+    "urdf/icreate/sensors/imu.urdf.xacro": "7fe36872608a0aef75af99b56289ff8513a5abba11759e2999cf308a7c8b530b",
+    "urdf/icreate/wheel.urdf.xacro": "4a75c7dce4f22a35b956545da535bfd853cac0ce49e3f5f3fb9d5d502d705eb6",
+    "urdf/sensors/camera_bracket.urdf.xacro": "29f1b80594c19695a7f0bd98c9e7f4b976134beddabcce25257ea9797b750b50",
+    "urdf/sensors/oakd.urdf.xacro": "12119caa39090d9d4b3df2b150cb6f31a6991ed685913529f90f91e1b6cf38b5",
+    "urdf/sensors/rplidar.urdf.xacro": "904928bd0a0c564466c8e2384c8ef64f0a0334983574b876ad1cb390482a2d35",
+    "urdf/standard/tower_sensor_plate.urdf.xacro": "b2e5acedc9efd3ca56ac356e04682f3fae45006a7afe13b3877c9624996cc375",
+    "urdf/standard/tower_standoff.urdf.xacro": "a46b5b48495129f179acf4909a7f6d651a0a5cce5307058d1ac50284930b6bd5",
+    "urdf/standard/turtlebot4.urdf.xacro": "68cacc39dded2ca0bcd0dbf4f3b39d99f92331c6751decb455f629e8c2933e40",
+    "urdf/standard/weight_block.urdf.xacro": "2823427eb1c75d81de56a01ad4b6b8422662974f7acfd46d33ed6b8b485a81c4"
+  }
+}

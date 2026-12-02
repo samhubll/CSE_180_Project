@@ -1,0 +1,606 @@
+{
+  "schema_version": 1,
+  "status": "REVIEWED_CANDIDATE_LIVE_QUALIFICATION_UNRUN_IN_THIS_PACKET",
+  "production_source_identity": "7132444e9f3256c3976f0610ae8d735dba16d157ffecf75ad1bda66f0b705f9d",
+  "candidate": {
+    "nominal_effective_track_m": 0.233,
+    "candidate_effective_track_m": 0.246474077,
+    "physical_joint_track_m": 0.233,
+    "wheel_radius_m": 0.03575,
+    "changed_semantic_field": "Gazebo DiffDrive wheel_separation only",
+    "physical_geometry_sensors_collisions_friction_unchanged": true,
+    "changes_command_wheel_kinematics_and_encoder_odometry": true,
+    "new_odometry_TF_authority_or_truth_seed": false,
+    "AMCL_remains_map_pose_source": true
+  },
+  "calibration_selection": {
+    "closed_source_identity": "5e03ea676027f67002297c8239e2cab52196f4bfde96e3c0992305ca7b4739d0",
+    "successful_pure_turn_intervals": 16,
+    "positive": 14,
+    "negative": 2,
+    "native_or_map_used_for_calibration_fit": false,
+    "estimator_receives_odometry_angles": false,
+    "laser_mount_xy_base_m": [
+      -0.04,
+      0
+    ],
+    "laser_mount_yaw_rad": 1.5707963267948966,
+    "exact_source_interpolation_max_bracket_each_side_ns": 50000000,
+    "native_only_independent_postfit_scoring": true,
+    "held_out_cohort": false,
+    "pair_quantiles_are_confidence_intervals": false
+  },
+  "locked_R8_summary": {
+    "range_max_m": 8,
+    "lever_compensated": true,
+    "accepted": 16,
+    "rejected_ids": [],
+    "odom_over_scan_ratio": {
+      "count": 16,
+      "median": 1.0578286559445922,
+      "q05": 1.0523590063007435,
+      "q95": 1.0614547974640665,
+      "maximum": 1.0616668710957344
+    },
+    "odom_to_scan_correction": 0.9453326816024341,
+    "effective_track_m": 0.24647407683508998,
+    "estimated_scan_vs_native_abs_yaw_error_rad": {
+      "count": 16,
+      "median": 0.0006775155242177977,
+      "q05": 2.2165347501934555e-05,
+      "q95": 0.0014472385336116167,
+      "maximum": 0.0017790277527742762
+    },
+    "odom_vs_native_abs_yaw_error_before_rad": {
+      "count": 16,
+      "median": 0.044546987264941273,
+      "q05": 0.040131381321871024,
+      "q95": 0.15915097148646928,
+      "maximum": 0.1787121246650698
+    },
+    "odom_vs_native_abs_yaw_error_after_sensor_fit_rad": {
+      "count": 16,
+      "median": 0.0013891016834519654,
+      "q05": 0.00027720826332752746,
+      "q95": 0.009854191928937439,
+      "maximum": 0.011466989780498427
+    },
+    "positive_pairs": 14,
+    "negative_pairs": 2,
+    "min_competing_ratio": 20.89317824878563
+  },
+  "R12_crosscheck_summary": {
+    "range_max_m": 12,
+    "lever_compensated": true,
+    "accepted": 16,
+    "rejected_ids": [],
+    "odom_over_scan_ratio": {
+      "count": 16,
+      "median": 1.0577611498139023,
+      "q05": 1.0523304971371878,
+      "q95": 1.0618080813531174,
+      "maximum": 1.0622317121252665
+    },
+    "odom_to_scan_correction": 0.9453930125680409,
+    "effective_track_m": 0.24645834790663926,
+    "estimated_scan_vs_native_abs_yaw_error_rad": {
+      "count": 16,
+      "median": 0.0006226763536871793,
+      "q05": 7.031250234837416e-05,
+      "q95": 0.0019672291389510876,
+      "maximum": 0.002155413625766212
+    },
+    "odom_vs_native_abs_yaw_error_before_rad": {
+      "count": 16,
+      "median": 0.044546987264941273,
+      "q05": 0.040131381321871024,
+      "q95": 0.15915097148646928,
+      "maximum": 0.1787121246650698
+    },
+    "odom_vs_native_abs_yaw_error_after_sensor_fit_rad": {
+      "count": 16,
+      "median": 0.0013890112864534676,
+      "q05": 0.00032502230965955614,
+      "q95": 0.01001895616352444,
+      "maximum": 0.011651561857132009
+    },
+    "positive_pairs": 14,
+    "negative_pairs": 2,
+    "min_competing_ratio": 19.513855246572753
+  },
+  "observed_checks": {
+    "analytic_estimator_cases": {
+      "passed": 24,
+      "failed": 0
+    },
+    "actual_generated_URDF_semantic_mutation_cases": {
+      "passed": 16,
+      "failed": 0
+    },
+    "offline_launch_checks": {
+      "passed": 9,
+      "failed": 0
+    },
+    "standalone_exact_CMake_resource_generation_and_install": true,
+    "actual_course_second_xacro_single_field_diff": true,
+    "corrupt_upstream_pins_refused_before_output": true,
+    "prescribed_build_return_code": 0,
+    "prescribed_package_check_return_codes": [
+      0,
+      0,
+      0
+    ],
+    "search": {
+      "tests": 216,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "includes_generated_description_cases": true
+    },
+    "detector": {
+      "tests": 3,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 1,
+      "skip_preexisting": true
+    },
+    "counts_not_additive_between_standalone_repetition_and_prescribed_build": true
+  },
+  "actual_advertised_description": {
+    "source_identity": "7132444e9f3256c3976f0610ae8d735dba16d157ffecf75ad1bda66f0b705f9d",
+    "actual_RSP_semantics_verified": true,
+    "effective_track_m": 0.246474077,
+    "actual_description_sha256": "55003d0f91f1c0c8d6e9575589a59f05ec9954c988209da4ee1c01e799cac191",
+    "only_plugin_field_changed": true,
+    "physical_geometry_unchanged": true,
+    "independently_reverified_with_generator_semantic_assertion": true,
+    "physical_calibration_or_mission_pass_inferred": false
+  },
+  "prospective_live_protocol": {
+    "scope": "Prospective scan-calibratedeffectivekinematictrack; noadoptionbeforelivevalidation",
+    "change": {
+      "diff_drive_effective_track_m": 0.246474077,
+      "source": "16scan-onlyrotationestimates lockedbeforeindependentnative scoring"
+    },
+    "unchanged": "physicaltrack.233/radius.03575/allgeometry/sensors/topics/frames/friction; upstreamnormalnonzeroprior; AMCL12m/.02a3/.001a4; Search8m/all360/.20/.50/40 andview/home/sourcegates",
+    "calibration": {
+      "spin_sequence_rad": [
+        1.5707963267948966,
+        -1.5707963267948966,
+        -1.5707963267948966,
+        1.5707963267948966
+      ],
+      "scan_fit_gate": "samepredeclaredsupport/residual/ambiguitygatesasoriginalcalibration",
+      "each_encoder_over_scan_ratio": [
+        0.99,
+        1.01
+      ],
+      "backup_m": 1.0,
+      "backup_speed_m_s": 0.15,
+      "straight_odom_over_native_distance_ratio": [
+        0.99,
+        1.01
+      ],
+      "native_scope": "independentvalidationonly; NEVERfit/robotgoals/localization"
+    },
+    "repetitions": 2,
+    "mission_pass_requires": "each16views+actualhome+stopped+7restore+allrecorders+creditednativeXY<=.25/yaw<=.10; inspectfulltail",
+    "world": "Freshheadlesscourseworldnormalphysics/legitimateconfiguredprior. Separatefreshworldagainaftercalibrationbeforemissiontrials. No truthreseed.",
+    "failure_policy": "retainfailedcalibration/missions; stopafterfirstfailedguard; stockdescriptionavailableexplicitfalse"
+  },
+  "pending": {
+    "four_turn_backup_live_qualification_result_in_packet": "UNRUN",
+    "straight_and_curved_motion_generalization": "UNVERIFIED",
+    "two_16_view_home_trials_with_native_credited_pose_guards": "UNVERIFIED",
+    "full_missions_and_required_faults": "UNVERIFIED",
+    "person_accuracy_and_final_acceptance": "UNVERIFIED"
+  },
+  "live_calibration_pass_claimed": false,
+  "mission_pass_claimed": false,
+  "final_acceptance_pass_claimed": false,
+  "archive_status": "Raw/helper calibration bundles remain at named /tmp locations; later workspace packaging required",
+  "artifacts": [
+    {
+      "role": "frozen sensor-only fit manifest",
+      "path": "/tmp/cse180-scan-yaw-calibration-20261202/manifest.json",
+      "bytes": 5270,
+      "sha256": "105994ffe9832945e274a441d7c0a223e83df6898f57dc100ba746522cfe6c8e"
+    },
+    {
+      "role": "sensor fit and independent native scoring summary",
+      "path": "/tmp/cse180-scan-yaw-calibration-20261202/summary.json",
+      "bytes": 6825,
+      "sha256": "db6540e7c3d729821c9e8c5aafc7920bd48d0bad116f8760dee355d0ff9aa7fb"
+    },
+    {
+      "role": "generator/source/launch/resource check freeze",
+      "path": "/tmp/cse180-calibrated-description-20261202/freeze.json",
+      "bytes": 6648,
+      "sha256": "6e7c3d5613fb9ae56306d8140a92a0ae4e7dc3501c48a30a50dfcdb098e8773a"
+    },
+    {
+      "role": "frozen sensor-only calibration input/tool/output",
+      "path": "/tmp/cse180-scan-yaw-calibration-20261202/README.md",
+      "bytes": 7511,
+      "sha256": "5cde7364d045312488255d71d59cef5cdd98cf9ade5dc729f6584d822636b332"
+    },
+    {
+      "role": "frozen sensor-only calibration input/tool/output",
+      "path": "/tmp/cse180-scan-yaw-calibration-20261202/prepare.py",
+      "bytes": 2118,
+      "sha256": "ed6ff8a796f6763fc89c570fd840925e32e6860769f564d28e2344883d53aba6"
+    },
+    {
+      "role": "frozen sensor-only calibration input/tool/output",
+      "path": "/tmp/cse180-scan-yaw-calibration-20261202/input.json",
+      "bytes": 188343,
+      "sha256": "2ea72e00b92ed864dd08eeb148bf3037deda48750f68f12f55379efbc4b2e40d"
+    },
+    {
+      "role": "frozen sensor-only calibration input/tool/output",
+      "path": "/tmp/cse180-scan-yaw-calibration-20261202/scan-yaw-v2.cpp",
+      "bytes": 3984,
+      "sha256": "88adc12b0308baaa99c5d1fb7c39126117d48eeef0f52c360ea5b53ab2d1076c"
+    },
+    {
+      "role": "frozen sensor-only calibration input/tool/output",
+      "path": "/tmp/cse180-scan-yaw-calibration-20261202/scan-yaw-v2",
+      "bytes": 216840,
+      "sha256": "b4d92324e623d9179e346f0597523a27881ceb8fabc74358906519366c6461a7"
+    },
+    {
+      "role": "frozen sensor-only calibration input/tool/output",
+      "path": "/tmp/cse180-scan-yaw-calibration-20261202/estimates-v2.json",
+      "bytes": 27877,
+      "sha256": "0b25c1b73c9ecaeabed7f8966168c4b5e683721a3bde2d6f91b2543c139b5f09"
+    },
+    {
+      "role": "frozen sensor-only calibration input/tool/output",
+      "path": "/tmp/cse180-scan-yaw-calibration-20261202/run-v2.log",
+      "bytes": 2380,
+      "sha256": "68e4be85f87b79fe26d062d0002a075037e65d0276225cc042deccbc477d43c0"
+    },
+    {
+      "role": "frozen sensor-only calibration input/tool/output",
+      "path": "/tmp/cse180-scan-yaw-calibration-20261202/synthetic.py",
+      "bytes": 2594,
+      "sha256": "d15a7b5b30e7c8ef5f7f39bc4e23dff79895bc414fe34f13e4fdbb4941837fe8"
+    },
+    {
+      "role": "frozen sensor-only calibration input/tool/output",
+      "path": "/tmp/cse180-scan-yaw-calibration-20261202/synthetic-input.json",
+      "bytes": 78750,
+      "sha256": "8e387700f135f75c07d70258134ede1a0ec2152647925ab41d6717735973987f"
+    },
+    {
+      "role": "frozen sensor-only calibration input/tool/output",
+      "path": "/tmp/cse180-scan-yaw-calibration-20261202/synthetic-results.json",
+      "bytes": 12178,
+      "sha256": "30652e9212a825de3fcd6e77ab560975c91fbf942ed2120649a1059c2d7593cf"
+    },
+    {
+      "role": "frozen sensor-only calibration input/tool/output",
+      "path": "/tmp/cse180-scan-yaw-calibration-20261202/synthetic-checks.json",
+      "bytes": 1414,
+      "sha256": "4581c21cc5e9a5155d91648e99e20c49e11e88ce088e564427ac5de0f2c50ae3"
+    },
+    {
+      "role": "frozen sensor-only calibration input/tool/output",
+      "path": "/tmp/cse180-scan-yaw-calibration-20261202/score-exact.py",
+      "bytes": 3858,
+      "sha256": "94beb559e18ac3667b062ccd9f9a8603051c1df5e5e559a7563008b5162419e8"
+    },
+    {
+      "role": "frozen sensor-only calibration input/tool/output",
+      "path": "/tmp/cse180-scan-yaw-calibration-20261202/scoring-exact-source.json",
+      "bytes": 8964,
+      "sha256": "ac33e5f4e1d75564d6098e3fa4dd1d7fc5b1008ffeefa9d9ecb49b8ffa757685"
+    },
+    {
+      "role": "frozen sensor-only calibration input/tool/output",
+      "path": "/tmp/cse180-scan-yaw-calibration-20261202/scoring-only.json",
+      "bytes": 5142,
+      "sha256": "5025f314354f82d8c5fd41b268141aad98f503b336cac84877e3ea87c333cd2d"
+    },
+    {
+      "role": "frozen sensor-only calibration input/tool/output",
+      "path": "/tmp/cse180-scan-yaw-calibration-20261202/DiffDrive-8.11.0.cc",
+      "bytes": 20635,
+      "sha256": "dae83e0a666a3ac111dd9a98c0aac4827d985dde1ba1c1b08d6d21390783e43a"
+    },
+    {
+      "role": "frozen sensor-only calibration input/tool/output",
+      "path": "/tmp/cse180-scan-yaw-calibration-20261202/DiffDriveOdometry-7.6.0.cc",
+      "bytes": 7489,
+      "sha256": "22ad2b41df67ba34ea03b5e2af49400f958b21aab972ad550e57249d2535b253"
+    },
+    {
+      "role": "frozen sensor-only calibration input/tool/output",
+      "path": "/tmp/cse180-rotation-translation-noise-01-trial-01-offline/motion/trial-01/analysis.json",
+      "bytes": 991915,
+      "sha256": "712d9724d7af878874a9fe8956f276ea4ef38e4fc2573ae1db34cbe6fd9804f8"
+    },
+    {
+      "role": "frozen sensor-only calibration input/tool/output",
+      "path": "/tmp/cse180-rotation-translation-noise-01-trial-01-offline/motion/trial-01/decoded/bag-decoded.json",
+      "bytes": 76794143,
+      "sha256": "11693298bfd8cfa888ebd9dec7f88e8326e53e2e59fc588cea2b575ce1eac030"
+    },
+    {
+      "role": "frozen sensor-only calibration input/tool/output",
+      "path": "/opt/ros/jazzy/share/nav2_minimal_tb4_description/urdf/icreate/create3.urdf.xacro",
+      "bytes": 5789,
+      "sha256": "ee7d112fce511318d67a3a56c6d7da524b1992dac61c90deaa95fa4dd8a14674"
+    },
+    {
+      "role": "frozen sensor-only calibration input/tool/output",
+      "path": "/opt/ros/jazzy/share/nav2_minimal_tb4_description/urdf/standard/turtlebot4.urdf.xacro",
+      "bytes": 6536,
+      "sha256": "68cacc39dded2ca0bcd0dbf4f3b39d99f92331c6751decb455f629e8c2933e40"
+    },
+    {
+      "role": "frozen sensor-only calibration input/tool/output",
+      "path": "/MRTP/MRTP/src/gazeboenvs/launch/tb4_warehouse.launch.py",
+      "bytes": 11762,
+      "sha256": "a445945ea7670b27726a7e185c3ba1778200d875361a0b6558e5b43dd8a1657e"
+    },
+    {
+      "role": "frozen sensor-only calibration input/tool/output",
+      "path": "/opt/ros/jazzy/share/nav2_minimal_tb4_sim/launch/spawn_tb4.launch.py",
+      "bytes": 4945,
+      "sha256": "098856fb6084a26572d88497d8f1cbbd01bbc03d1f52d0d140fcbf667339b5ae"
+    },
+    {
+      "role": "generated description source or offline checks",
+      "path": "/MRTP/CSE180/src/CSE_180_Project/scripts/newcalibrated-description.rb",
+      "bytes": 5527,
+      "sha256": "b697ae5ceb1bd3721362485393f15929940148bb3c82236a9686371cccf8ccb6"
+    },
+    {
+      "role": "generated description source or offline checks",
+      "path": "/MRTP/CSE180/src/CSE_180_Project/search/description/calibration.json",
+      "bytes": 2164,
+      "sha256": "c80cbed440ad69558c777615da38e012dc26f41066f1e53bfeda1a2021982a21"
+    },
+    {
+      "role": "generated description source or offline checks",
+      "path": "/MRTP/CSE180/src/CSE_180_Project/search/description/README.md",
+      "bytes": 2263,
+      "sha256": "64dfa6b4512df56301e29eaa87c412dab466e893d9375db7839799e25af47444"
+    },
+    {
+      "role": "generated description source or offline checks",
+      "path": "/MRTP/CSE180/src/CSE_180_Project/search/test/test_calibrated_description.rb",
+      "bytes": 4246,
+      "sha256": "3a429e1f92decf8decbc708f2950e123d80c112ad4953fd90d02d17fc3fa348a"
+    },
+    {
+      "role": "generated description source or offline checks",
+      "path": "/MRTP/CSE180/src/CSE_180_Project/search/CMakeLists.txt",
+      "bytes": 11056,
+      "sha256": "1e576d929fcae4bc3073b441d49f79cd95ebccd5ee8010f77b3cdefd341135ac"
+    },
+    {
+      "role": "generated description source or offline checks",
+      "path": "/MRTP/CSE180/src/CSE_180_Project/search/package.xml",
+      "bytes": 1775,
+      "sha256": "1e1d4e90bcfe702d09063abba5e4f55a2bbbc718203b37115e533378730afe60"
+    },
+    {
+      "role": "generated description source or offline checks",
+      "path": "/MRTP/CSE180/src/CSE_180_Project/search/launch/warehouse.launch.xml",
+      "bytes": 4368,
+      "sha256": "1c5b07efa3ad66b2409218352a3c790ecfb6d5232bc24f3af8bd3cc9c4e521f2"
+    },
+    {
+      "role": "generated description source or offline checks",
+      "path": "/tmp/cse180-calibrated-description-20261202/README.md",
+      "bytes": 3961,
+      "sha256": "6f3d2870a59a0097fe0a934d9ca32a9573faa3cc8107ad3f190975cb295ab85f"
+    },
+    {
+      "role": "generated description source or offline checks",
+      "path": "/tmp/cse180-calibrated-description-20261202/provenance.json",
+      "bytes": 2869,
+      "sha256": "445126671c145f689e2861b9571c6e60d6144a9bc3ab759f0cda4fcd2e9de68f"
+    },
+    {
+      "role": "generated description source or offline checks",
+      "path": "/tmp/cse180-calibrated-description-20261202/turtlebot4-stock.urdf",
+      "bytes": 30042,
+      "sha256": "8fbd1fa582209b040f99776b28bc734e9bf164e740ee9246441d79b0e2ffc43b"
+    },
+    {
+      "role": "generated description source or offline checks",
+      "path": "/tmp/cse180-calibrated-description-20261202/turtlebot4-calibrated.urdf",
+      "bytes": 30048,
+      "sha256": "b0af7328179cdd38c9fd2bbb81109147253a20c4371253f1f84f2d115d8d0e55"
+    },
+    {
+      "role": "generated description source or offline checks",
+      "path": "/tmp/cse180-calibrated-description-20261202/results.xml",
+      "bytes": 942,
+      "sha256": "660daf1cfcec15b39d2d9e0bdbf8d88eefd4f90b5894cc75a475703d77913c43"
+    },
+    {
+      "role": "generated description source or offline checks",
+      "path": "/tmp/cse180-calibrated-description-20261202/installed-results.xml",
+      "bytes": 942,
+      "sha256": "660daf1cfcec15b39d2d9e0bdbf8d88eefd4f90b5894cc75a475703d77913c43"
+    },
+    {
+      "role": "generated description source or offline checks",
+      "path": "/tmp/cse180-calibrated-description-20261202/semantic-checks.json",
+      "bytes": 736,
+      "sha256": "a9c837e41f4ce38f12895b3abd0cf47c3b9b6d55a8872cc5ce567b592eaa9699"
+    },
+    {
+      "role": "generated description source or offline checks",
+      "path": "/tmp/cse180-calibrated-description-20261202/launch-checks.json",
+      "bytes": 597,
+      "sha256": "16ae0051b3cafa455710e0a1ccf2057d0d0a577700b293208061527b52e7493f"
+    },
+    {
+      "role": "generated description source or offline checks",
+      "path": "/tmp/cse180-calibrated-description-20261202/launch-checks.log",
+      "bytes": 309,
+      "sha256": "6d7ca7c0b89af50650eb12346e362aa6e356b47038688764a76b73bab6d48008"
+    },
+    {
+      "role": "generated description source or offline checks",
+      "path": "/tmp/cse180-calibrated-description-20261202/check-launch.py",
+      "bytes": 2516,
+      "sha256": "9f53a083d11d2598c89d488befa33da9afdfc1af9a571b1d3e5c96f37f50556b"
+    },
+    {
+      "role": "generated description source or offline checks",
+      "path": "/tmp/cse180-calibrated-description-20261202/check-launch-stock-default.py",
+      "bytes": 2424,
+      "sha256": "b20d2645d689f26247682bf51b74c777b501f56b2d8ed37d93d9e3e4b8a2e51d"
+    },
+    {
+      "role": "generated description source or offline checks",
+      "path": "/tmp/cse180-calibrated-description-20261202/launch-stock-default-checks.log",
+      "bytes": 892,
+      "sha256": "510acb3eaf1ac15ea195a935fdb3f9e2d184c7a74da39b3b257d0b4542b266f3"
+    },
+    {
+      "role": "generated description source or offline checks",
+      "path": "/tmp/cse180-calibrated-description-20261202/course-second-xacro.urdf",
+      "bytes": 30460,
+      "sha256": "18095e4b7bf4f6f9cd941086c3fa667716ffa27928c7b068ffca6953bf2c27e8"
+    },
+    {
+      "role": "generated description source or offline checks",
+      "path": "/tmp/cse180-calibrated-description-20261202/course-second-xacro-check.json",
+      "bytes": 126,
+      "sha256": "4e2e52dda4cd8e9582e23826c4e0c59ca0e17408d164cb500bfc9d07bf653215"
+    },
+    {
+      "role": "generated description source or offline checks",
+      "path": "/tmp/cse180-calibrated-description-20261202/corrupt-pins.json",
+      "bytes": 2163,
+      "sha256": "3b49b5c5c69b6e5e1c59dbb58a3cb8e2da7abea3708cff7578bdcb4612bd280e"
+    },
+    {
+      "role": "generated description source or offline checks",
+      "path": "/tmp/cse180-calibrated-description-20261202/corrupt-pins.log",
+      "bytes": 56,
+      "sha256": "352b9ef45dcdaf6b18e10b33eb48e28fc163441bd825d314004375758e9b8455"
+    },
+    {
+      "role": "generated description source or offline checks",
+      "path": "/tmp/cse180-calibrated-description-20261202/pin-refusal-check.json",
+      "bytes": 106,
+      "sha256": "ea77cbea581f35f4e418bd71584503eecb441250d8cc391fa9a7381ab89ee8e0"
+    },
+    {
+      "role": "generated description source or offline checks",
+      "path": "/tmp/cse180-calibrated-description-20261202/resource-source/CMakeLists.txt",
+      "bytes": 2042,
+      "sha256": "9518e4f057f573c8110912661968c2635192729ecc07d3d8b819faf0c1d26383"
+    },
+    {
+      "role": "generated description source or offline checks",
+      "path": "/tmp/cse180-calibrated-description-20261202/resource-configure.log",
+      "bytes": 252,
+      "sha256": "0adac54e5cc59d03488e7b7d9c52bcd5bfbe8908bab2b78501211144472a7e96"
+    },
+    {
+      "role": "generated description source or offline checks",
+      "path": "/tmp/cse180-calibrated-description-20261202/resource-build.log",
+      "bytes": 255,
+      "sha256": "856481a2546fe7961697dbf167ee0a9ed51e3ff7da301185cde1c10d76745ecc"
+    },
+    {
+      "role": "generated description source or offline checks",
+      "path": "/tmp/cse180-calibrated-description-20261202/resource-install.log",
+      "bytes": 626,
+      "sha256": "fe85a4bd31cd5277dd2428afb6099f6801008ad689064cbe0c618c28b5b60844"
+    },
+    {
+      "role": "generated description source or offline checks",
+      "path": "/tmp/cse180-calibrated-description-20261202/resource-install-approved-default.log",
+      "bytes": 626,
+      "sha256": "6a7d559a215970fc13c27b8ad87914e25a020899137466c2821debfab3048eb8"
+    },
+    {
+      "role": "prescribed build or actual advertised description snapshot",
+      "path": "/tmp/cse180-validation/20261202-effective-track-01/source-identity.txt",
+      "bytes": 65,
+      "sha256": "0ae0cbb29b796829d05aec0a6737685abae32a95f16588d2a7c829ed352b6586"
+    },
+    {
+      "role": "prescribed build or actual advertised description snapshot",
+      "path": "/tmp/cse180-validation/20261202-effective-track-01/protocol.json",
+      "bytes": 1411,
+      "sha256": "cb2586dfa1eec850d7928d790dbed1851d34921fb680d938ff367f49a7cde275"
+    },
+    {
+      "role": "prescribed build or actual advertised description snapshot",
+      "path": "/tmp/cse180-validation/20261202-effective-track-01/build-and-tests.sh",
+      "bytes": 1263,
+      "sha256": "18316b77e430a29441326195c69c8a3475a4bed2ea49d6bb77942280fb9833b1"
+    },
+    {
+      "role": "prescribed build or actual advertised description snapshot",
+      "path": "/tmp/cse180-validation/20261202-effective-track-01/build.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "role": "prescribed build or actual advertised description snapshot",
+      "path": "/tmp/cse180-validation/20261202-effective-track-01/build.log",
+      "bytes": 235,
+      "sha256": "01100aff2dee6d36e8b60155288fb43d5c28fd7b4cfed3bf9517a6ca3fd44234"
+    },
+    {
+      "role": "prescribed build or actual advertised description snapshot",
+      "path": "/tmp/cse180-validation/20261202-effective-track-01/package-tests.exit",
+      "bytes": 6,
+      "sha256": "a17138988e1387532b5cb0bd7a23f18a11d537123873e67154dada3c6359e53e"
+    },
+    {
+      "role": "prescribed build or actual advertised description snapshot",
+      "path": "/tmp/cse180-validation/20261202-effective-track-01/package-tests.log",
+      "bytes": 46209,
+      "sha256": "7489997b60cd1ee7b4a64f7d6199f783ba1f393af01c61a65a4cd0bfbb62358f"
+    },
+    {
+      "role": "prescribed build or actual advertised description snapshot",
+      "path": "/tmp/cse180-validation/20261202-effective-track-01/search-tests.log",
+      "bytes": 52,
+      "sha256": "29e4129a92260790a74250a206c74287b77f16d0c39c6408f355d9756bf3d810"
+    },
+    {
+      "role": "prescribed build or actual advertised description snapshot",
+      "path": "/tmp/cse180-validation/20261202-effective-track-01/detector-tests.log",
+      "bytes": 50,
+      "sha256": "4ccd88de7b5eefbc8d7250d6f3e74c0956d34f9678406007c8025ea01835cbc3"
+    },
+    {
+      "role": "prescribed build or actual advertised description snapshot",
+      "path": "/tmp/cse180-validation/20261202-effective-track-01/robot-state-before.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "role": "prescribed build or actual advertised description snapshot",
+      "path": "/tmp/cse180-validation/20261202-effective-track-01/robot-state-before.yaml",
+      "bytes": 28916,
+      "sha256": "02ad9cba6615191f1b9e6b6c55f7d9d02c2d82372bddfc17013c5028590ddbb9"
+    },
+    {
+      "role": "prescribed build or actual advertised description snapshot",
+      "path": "/tmp/cse180-validation/20261202-effective-track-01/actual-robot-description.urdf",
+      "bytes": 26218,
+      "sha256": "55003d0f91f1c0c8d6e9575589a59f05ec9954c988209da4ee1c01e799cac191"
+    },
+    {
+      "role": "prescribed build or actual advertised description snapshot",
+      "path": "/tmp/cse180-validation/20261202-effective-track-01/actual-robot-description-check.json",
+      "bytes": 344,
+      "sha256": "932c3dc323498b09adef49c03521dfe3ed889b4a8af79dce3913ae5cc39acaa8"
+    }
+  ]
+}
