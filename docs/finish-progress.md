@@ -6,9 +6,9 @@ runs and use a new evidence path for each attempt.
 
 | Work | Current observed state |
 | --- | --- |
-| Build and scoped checks | Latest alpha4 candidate build passed: 143 search tests; 3 detector checks, one existing skip; no failures. |
+| Build and scoped checks | Latest braking candidate build passed: 143 search tests; 3 detector checks, one existing skip; no failures. A focused goal-stability plugin is now being implemented and needs a fresh build. |
 | Perception | Existing source-time depth/TF, robust ROI and confirmation implementation retained. New source-safety capture verified 110 empty sources during turning/stationarity; positive production corroboration is still required. |
-| Transit, scan, return integration | AMCL8 previously completed16/16; the later lifecycle-launch trial failed11/16. The alpha4 candidate failed8/16: finalXY0.0382m passed, yaw0.1892rad exceeded10degrees. The second declared repetition was halted. Spin braking is under investigation; whole-project acceptance remains incomplete. |
+| Transit, scan, return integration | AMCL8 previously completed16/16; later trials failed11/16 and8/16. Lower Spin minimum speed reduced observed stopping rotation, but its trial still failed8/16 after transient position success followed by a map correction. A continuous pose/stopped dwell check is being implemented. Each failed first repetition halted the declared second trial. Whole-project acceptance remains incomplete. |
 | Full default search | **0 completed**; complete route/person scoring/home evidence pending. |
 | Combined unknown-person/second-home search | **0 completed**; declared five-person full run pending. |
 | Controlled fault scenarios | **3/7 groups observed passing across recorded source versions**: unreachable goal, service/SIGINT cancellation, and the repeated clock interruption with8-view/home recovery. Earlier clock-pause recovery failed and is retained. Final-source corroboration and other groups remain pending. |
@@ -25,8 +25,10 @@ The fresh-start comparison does not establish causality or person accuracy.
 Person confidence, localization rules, view gates and home tolerances remain
 required. See [the observed result](amcl-local-range-live-validation-20261202.md).
 
-Working remaining-time estimate: **6–9 hours**, with uncertainty from the
-controlled faults and full-route results. The two
+Working remaining-time estimate: **8–12 hours**, with low confidence until
+the short integration route passes. Repeated observed integration failures
+have widened the earlier6–9hour estimate; this is not a countdown.
+The controlled faults and full-route results may reveal further work. The two
 full routes dominate: each has 592 required views and at least 1480 simulated
 seconds of settling/dwell, before travel, turns and retries. Estimated full-run
 time is a planning allowance, not a measured mission result. Update the estimate

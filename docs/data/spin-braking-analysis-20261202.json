@@ -1,0 +1,428 @@
+{
+  "schema_version": 1,
+  "kind": "offline_actual_Spin_braking_tail_analysis",
+  "source_identity": "06284cad86348ff62c78e28615c2f5504ac0d9989ca44d680953108ff2ce9571",
+  "snapshot_scope": "Only the failed alpha4 trial final corrective Spin; future min0.1 candidate results excluded",
+  "observed_trial": {
+    "status": "failed",
+    "reason": "achieved_pose_gate_failed",
+    "views_completed": 8,
+    "views_required": 16,
+    "alpha4": 0.001,
+    "requested_spin_angle_rad": -0.3327533794382597,
+    "final_xy_error_m": 0.03822090339443776,
+    "final_yaw_error_rad": 0.1891735319887591,
+    "view_yaw_gate_rad": 0.17453292519943295
+  },
+  "actual_behavior": {
+    "min_rotational_vel": 0.4,
+    "max_rotational_vel": 0.6,
+    "rotational_acc_lim": 0.5,
+    "cycle_frequency": 10.0,
+    "local_frame": "odom",
+    "use_sim_time": true
+  },
+  "actual_smoother": {
+    "max_accel": [
+      0.2,
+      0.0,
+      0.5
+    ],
+    "max_decel": [
+      -0.2,
+      0.0,
+      -0.5
+    ],
+    "smoothing_frequency": 20.0,
+    "feedback": "OPEN_LOOP",
+    "use_sim_time": true,
+    "enable_stamped_cmd_vel": false
+  },
+  "primary_source": {
+    "version": "1.3.12",
+    "URL": "https://raw.githubusercontent.com/ros-navigation/navigation2/1.3.12/nav2_behaviors/plugins/spin.cpp",
+    "local_snapshot": {
+      "path": "/tmp/cse180-final-spin-analysis-20261202/nav2-spin-1.3.12.cpp",
+      "bytes": 6041,
+      "sha256": "edd60f81b7c8415371c9eb5479f8192ab8b525f4e155b28473d760a14a7021fa"
+    },
+    "logic": "Accumulate local-frame yaw; stop/succeed when abs(request)-abs(accumulated)<1e-6; otherwise sqrt(2*a*remaining) clamped to min/max speed",
+    "verbatim_extended_quote_used": false
+  },
+  "actual_measured_points": {
+    "last_floor_command_receipt": {
+      "time_ns": 1874871000000,
+      "odom": {
+        "yaw": 0.03870768121534592,
+        "brackets_ns": [
+          1874859000000,
+          1874895000000
+        ],
+        "angular_rate": -0.39999999955172055
+      },
+      "native": {
+        "yaw": -0.025150760008298956,
+        "brackets_ns": [
+          1874856000000,
+          1874874000000
+        ],
+        "angular_rate": null
+      },
+      "map_odom": {
+        "yaw": -0.07788996247100854,
+        "brackets_ns": [
+          1874800000000,
+          1874902000000
+        ],
+        "angular_rate": null
+      },
+      "map_yaw_from_source_time_TF": -0.03918228125566262
+    },
+    "first_reduced_command_receipt": {
+      "time_ns": 1874943000000,
+      "odom": {
+        "yaw": 0.010034681247703936,
+        "brackets_ns": [
+          1874931000000,
+          1874967000000
+        ],
+        "angular_rate": -0.3957666662215274
+      },
+      "native": {
+        "yaw": -0.052210757132297336,
+        "brackets_ns": [
+          1874934000000,
+          1874949000000
+        ],
+        "angular_rate": null
+      },
+      "map_odom": {
+        "yaw": -0.07788996247100854,
+        "brackets_ns": [
+          1874902000000,
+          1875001000000
+        ],
+        "angular_rate": null
+      },
+      "map_yaw_from_source_time_TF": -0.06785528122330461
+    },
+    "mission_spin_result_event": {
+      "time_ns": 1875126000000,
+      "odom": {
+        "yaw": -0.049687318673662495,
+        "brackets_ns": [
+          1875111000000,
+          1875147000000
+        ],
+        "angular_rate": -0.27779999956002455
+      },
+      "native": {
+        "yaw": -0.11056052561801324,
+        "brackets_ns": [
+          1875117000000,
+          1875138000000
+        ],
+        "angular_rate": null
+      },
+      "map_odom": {
+        "yaw": -0.08554902070724607,
+        "brackets_ns": [
+          1875100000000,
+          1875202000000
+        ],
+        "angular_rate": null
+      },
+      "map_yaw_from_source_time_TF": -0.13523633938090857
+    },
+    "first_zero_command_receipt": {
+      "time_ns": 1875624000000,
+      "odom": {
+        "yaw": -0.12327581844614545,
+        "brackets_ns": [
+          1875615000000,
+          1875651000000
+        ],
+        "angular_rate": -0.023549999640796612
+      },
+      "native": {
+        "yaw": -0.1823479062259722,
+        "brackets_ns": [
+          1875624000000,
+          1875624000000
+        ],
+        "angular_rate": null
+      },
+      "map_odom": {
+        "yaw": -0.08079750451959887,
+        "brackets_ns": [
+          1875601000000,
+          1875700000000
+        ],
+        "angular_rate": null
+      },
+      "map_yaw_from_source_time_TF": -0.20407332296574432
+    },
+    "first_zero_odom": {
+      "time_ns": 1875687000000,
+      "odom": {
+        "yaw": -0.12349631844172518,
+        "brackets_ns": [
+          1875687000000,
+          1875687000000
+        ],
+        "angular_rate": 0.0
+      },
+      "native": {
+        "yaw": -0.182421452600747,
+        "brackets_ns": [
+          1875678000000,
+          1875693000000
+        ],
+        "angular_rate": null
+      },
+      "map_odom": {
+        "yaw": -0.07049357235035564,
+        "brackets_ns": [
+          1875601000000,
+          1875700000000
+        ],
+        "angular_rate": null
+      },
+      "map_yaw_from_source_time_TF": -0.19398989079208082
+    },
+    "gate": {
+      "time_ns": 1876173000000,
+      "odom": {
+        "yaw": -0.12349631844172518,
+        "brackets_ns": [
+          1876155000000,
+          1876191000000
+        ],
+        "angular_rate": 0.0
+      },
+      "native": {
+        "yaw": -0.182421452600747,
+        "brackets_ns": [
+          1876164000000,
+          1876182000000
+        ],
+        "angular_rate": null
+      },
+      "map_odom": {
+        "yaw": -0.0656772135470339,
+        "brackets_ns": [
+          1876102000000,
+          1876201000000
+        ],
+        "angular_rate": null
+      },
+      "map_yaw_from_source_time_TF": -0.18917353198875908
+    }
+  },
+  "actual_rotation_remaining_to_stop": {
+    "last_floor_command_receipt": {
+      "remaining_odom_rotation_rad": -0.1622039996570711,
+      "remaining_native_rotation_rad": -0.157270692592448,
+      "map_odom_shift_to_gate_rad": 0.012212748923974642
+    },
+    "first_reduced_command_receipt": {
+      "remaining_odom_rotation_rad": -0.1335309996894291,
+      "remaining_native_rotation_rad": -0.13021069546844966,
+      "map_odom_shift_to_gate_rad": 0.012212748923974642
+    },
+    "mission_spin_result_event": {
+      "remaining_odom_rotation_rad": -0.07380899976806267,
+      "remaining_native_rotation_rad": -0.07186092698273375,
+      "map_odom_shift_to_gate_rad": 0.019871807160212168
+    },
+    "first_zero_command_receipt": {
+      "remaining_odom_rotation_rad": -0.00022049999557972877,
+      "remaining_native_rotation_rad": -7.354637477480219e-05,
+      "map_odom_shift_to_gate_rad": 0.015120290972564968
+    },
+    "first_zero_odom": {
+      "remaining_odom_rotation_rad": 0.0,
+      "remaining_native_rotation_rad": 0.0,
+      "map_odom_shift_to_gate_rad": 0.004816358803321735
+    },
+    "gate": {
+      "remaining_odom_rotation_rad": 0.0,
+      "remaining_native_rotation_rad": 0.0,
+      "map_odom_shift_to_gate_rad": 0.0
+    }
+  },
+  "actual_command_floor_radps": -0.4,
+  "actual_first_reduced_command_radps": -0.375,
+  "actual_result_event_to_stopped_odom_sim_sec": 0.561,
+  "actual_last_floor_receipt_to_first_zero_receipt_sim_sec": 0.753,
+  "relative_rotation_comparison": {
+    "pre_motion_source_ns": 1873550000000,
+    "odom_rotation_rad": -0.5329034072463763,
+    "native_rotation_rad": -0.506049381058713,
+    "odom_native_rotation_ratio": 1.0530660192321184
+  },
+  "gate_map_minus_native_yaw_rad": -0.006752079388012089,
+  "theory": {
+    "assumption": "Constant angular deceleration0.5rad/s2; no delays/sampling/slip",
+    "formula": "theta_stop=omega^2/(2*a)",
+    "floor_0_4_ideal_stop_rad": 0.16000000000000003,
+    "candidate_0_1_ideal_stop_rad": 0.010000000000000002,
+    "these_are_not_measured_reliability_or_intervention_results": true
+  },
+  "candidate": {
+    "minimum_spin_speed_radps": 0.1,
+    "alpha4_restored_to": 0.2,
+    "live_validation_in_this_packet": "UNRUN",
+    "separate_root_trial_directory": "/tmp/cse180-validation/20261202-spin-braking-01",
+    "candidate_success_claimed": false
+  },
+  "timing_and_scope_limits": [
+    "/cmd_vel is unstamped: command times are bag receipt times.",
+    "No recorded rawcmd_vel_nav or Spin action status; exact server-terminal/zero-request source time unavailable.",
+    "Mission action_result event occurs after worker completion, while actual odometry still rotates.",
+    "Yaw values linearly interpolate neighboring recorded source samples; TF source stamps include configured future tolerance.",
+    "One spin does not estimate general odometry noise or validate alpha4.",
+    "Native robot truth used only for offline validation; no truth/known-person inputs in production.",
+    "No full mission, home or person scoring PASS established."
+  ],
+  "raw_row_counts": {
+    "odom": 195,
+    "commands": 91,
+    "tf": 540,
+    "amcl": 7,
+    "native": 358
+  },
+  "frozen_analysis_hashes_verified": true,
+  "artifacts": [
+    {
+      "path": "/tmp/cse180-validation/20261202-alpha4-candidate-01/behavior-after.yaml",
+      "bytes": 1647,
+      "sha256": "c93e584aa99209882710bcbb40c922d926ab5c6b2dfc5e80f194afeb13cf7a52"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-alpha4-candidate-01/smoother-after.yaml",
+      "bytes": 891,
+      "sha256": "224ba3d27d07d978045b6e826dbb73e823a2b333a6c8a39c560b10e3461128da"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-alpha4-candidate-01/trial-01/amcl-before.yaml",
+      "bytes": 1870,
+      "sha256": "471cf2a210f15529d2deda4e15ea9931f24d0cb5cfe1a28f6653919ec761b332"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-alpha4-candidate-01/trial-01/source-identity.txt",
+      "bytes": 65,
+      "sha256": "40e8f760d6b829f52cef0f510b63293a2e893f1d0b75b66a22cf9a0b45a69018"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-alpha4-candidate-01/trial-01/mission.json",
+      "bytes": 93849,
+      "sha256": "afe2da70cabe17e3169531da7ba4ac3e629b74372f6598520acdc2af0e9a23cb"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-alpha4-candidate-01/trial-01/mission.json.events.jsonl",
+      "bytes": 73033,
+      "sha256": "5bd7f39a87ac3df05f3156f798493b34ebd6a7ca2e6ae6ace72d7c6217d126da"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-alpha4-candidate-01/trial-01/mission.json.action-12-1.json",
+      "bytes": 555,
+      "sha256": "b33927845716fa1e0030e308047555692751263c6c75aac77f261c82cb41f256"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-alpha4-candidate-01/trial-01/raw-bag/metadata.yaml",
+      "bytes": 8638,
+      "sha256": "9c7282e08e4d5ad2e406017e0808228e2778a2641f0bcac47dfce3edb6453187"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-alpha4-candidate-01/trial-01/raw-bag/raw-bag_0.db3",
+      "bytes": 24039424,
+      "sha256": "3e6c81484df9b5b6dac25e022b693c00aa8a961cbd8f58bbf85d6461a483d07d"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-alpha4-candidate-01/trial-01/recorder.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-alpha4-candidate-01/trial-01/native-poses.jsonl",
+      "bytes": 4925371,
+      "sha256": "43170995eb455db162a1ca56a014044ea8ee3cd1a2d35441283a9a16da652f96"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-alpha4-candidate-01/trial-01/native-poses.meta.json",
+      "bytes": 2206,
+      "sha256": "98bfb68e8b8622af388e7fac5c7637191867a45f91585b14edd2233b72e91b12"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-alpha4-candidate-01/trial-01/native-poses.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-final-spin-analysis-20261202/summary.json",
+      "bytes": 7025,
+      "sha256": "8941289ecabdcc49ebf141351fb6511dcd8c624aaf358a70a73c25242554d699"
+    },
+    {
+      "path": "/tmp/cse180-final-spin-analysis-20261202/decode.rb",
+      "bytes": 2426,
+      "sha256": "9d1b7ca1f693050511c6c8ebd202eb8cc87be4ae6b7d2d945eb1332f10d69dd4"
+    },
+    {
+      "path": "/tmp/cse180-final-spin-analysis-20261202/decoded.json",
+      "bytes": 454490,
+      "sha256": "6aeb0302892fecea5815848d41ec0c80d10e8d5d1224118bc587154cf7c009bc"
+    },
+    {
+      "path": "/tmp/cse180-final-spin-analysis-20261202/tail.txt",
+      "bytes": 25321,
+      "sha256": "503d71e87f3ecd531cd578e93606f14856bf4f80835eaa17617bcdf5bba6d244"
+    },
+    {
+      "path": "/tmp/cse180-final-spin-analysis-20261202/analyze.rb",
+      "bytes": 3160,
+      "sha256": "daffe28f1bf227ec1570f23415da1448cf152a6d471913df1d53b82489242e9a"
+    },
+    {
+      "path": "/tmp/cse180-final-spin-analysis-20261202/nav2-spin-1.3.12.cpp",
+      "bytes": 6041,
+      "sha256": "edd60f81b7c8415371c9eb5479f8192ab8b525f4e155b28473d760a14a7021fa"
+    },
+    {
+      "path": "/tmp/cse180-final-spin-analysis-20261202/prepare-evidence.rb",
+      "bytes": 7338,
+      "sha256": "d0f64df422b688691b2990ae299301a73927c3f9a5a5d0e12a7912feaa0bb822"
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/validation-tools/offline-bag-cdr.rb",
+      "bytes": 3179,
+      "sha256": "159fa8ce8d68a6d23b6c70b34b2ad1656156d547195816a9ce28ecd6da220ec6"
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/spin-braking-analysis.md",
+      "bytes": 4243,
+      "sha256": "fc4745b28d3918a88db9e7d8a192a7e4960d95b90b2def86172f676064f17288"
+    },
+    {
+      "path": "/opt/ros/jazzy/share/nav2_behaviors/package.xml",
+      "bytes": 1839,
+      "sha256": "96086d3c58f330615d621e359bd4d5061775d86dc7a7d5083abcd93addd6ce8d"
+    }
+  ],
+  "reproduction": {
+    "offline_commands": [
+      "ruby /tmp/cse180-final-spin-analysis-20261202/decode.rb",
+      "ruby /tmp/cse180-final-spin-analysis-20261202/analyze.rb"
+    ],
+    "outputs": "/tmp/cse180-final-spin-analysis-20261202 only",
+    "ROS_initialization_playback_publications_or_motion": false
+  },
+  "preparation": {
+    "production_edited": false,
+    "ROS_or_Gazebo_commands_run": false,
+    "build_run": false,
+    "Git_run": false,
+    "files_scope": "Only the two assigned spin-braking documentation files"
+  }
+}

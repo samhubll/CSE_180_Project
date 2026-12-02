@@ -7,9 +7,7 @@ amcl:
     alpha1: 0.2
     alpha2: 0.2
     alpha3: 0.2
-    # Prospective simulated differential-motion calibration; see
-    # docs/amcl-motion-noise-validation.md. Keep yaw uncertainty unchanged.
-    alpha4: 0.001
+    alpha4: 0.2
     alpha5: 0.2
     base_frame_id: base_footprint
     beam_skip_distance: 0.5
@@ -318,7 +316,9 @@ behavior_server:
     transform_tolerance: 0.1
     simulate_ahead_time: 2.0
     max_rotational_vel: 0.6
-    min_rotational_vel: 0.4
+    # Permit braking below 0.4 rad/s; the smoother's 0.5 rad/s^2 stop ramp
+    # otherwise continued past the Spin result. Actual trial notes are in docs.
+    min_rotational_vel: 0.1
     rotational_acc_lim: 0.5
 waypoint_follower:
   ros__parameters:
