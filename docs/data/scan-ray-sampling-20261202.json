@@ -1,0 +1,389 @@
+{
+  "schema_version": 1,
+  "date_utc": "2026-12-02",
+  "scope": "All-real-ray implementation and closed prospective replay; new live16/home repetitions remain UNVERIFIED",
+  "old_source_identity": "a7faeef7fc6c334fbb19ce0aefdb6e72c05779b88b47214878c5253dc3118eb0",
+  "new_source_identity": "63c5a679dcef98aef4a7da2707b3782937031fc6c1fd53eb9c42bdf57fda762e",
+  "change": "Process every real LaserScan range index, replacing stride=max(1,N/180); no duplicated or interpolated ray padding",
+  "raw_geometry": {
+    "source_count": 80,
+    "rays_each": 360,
+    "angle_min": 0.0,
+    "angle_max": 6.28000020980835,
+    "angle_increment": 0.01749303564429283,
+    "time_increment": 0.0,
+    "scan_time": 0.0,
+    "range_min": 0.164000004529953,
+    "range_max": 20.0,
+    "last_index_angle_rad": 6.2799997963011265,
+    "wrap_gap_rad": 0.003185510878459752,
+    "all_index_directions_distinct": true
+  },
+  "unchanged": {
+    "quality_range_m": 8,
+    "minimum_support": 40,
+    "healthy_median_max_m": 0.2,
+    "healthy_p90_max_m": 0.5,
+    "input_ray_cap": 20000,
+    "quality_interval_sim_sec": 0.5,
+    "TF": "Production lookup at exact scan header source time",
+    "support_deficit": "Still Fatal; TMP recovery patch NOT applied",
+    "person_depth_and_source_time_TF": "unchanged"
+  },
+  "closed_replay": {
+    "old_logged_sources": {
+      "sources": 80,
+      "strict_healthy": 79,
+      "source_span_ns": [
+        78600000000,
+        470202000000
+      ],
+      "minimum_support": 38,
+      "maximum_support": 126,
+      "maximum_median_m": 0.14999999664723873,
+      "maximum_p90_m": 0.3299999926239252
+    },
+    "new_logged_sources": {
+      "sources": 80,
+      "strict_healthy": 80,
+      "source_span_ns": [
+        78600000000,
+        470202000000
+      ],
+      "minimum_support": 77,
+      "maximum_support": 260,
+      "maximum_median_m": 0.14999999664723873,
+      "maximum_p90_m": 0.3299999926239252
+    },
+    "new_dense_tail": {
+      "sources": 29,
+      "strict_healthy": 29,
+      "source_span_ns": [
+        469500000000,
+        472302000000
+      ],
+      "minimum_support": 69,
+      "maximum_support": 85,
+      "maximum_median_m": 0.11999999731779099,
+      "maximum_p90_m": 0.20999999530613422
+    },
+    "old_stationary_tail_strict_healthy": 0,
+    "new_zero_odom_tail": {
+      "sources": 10,
+      "strict_healthy": 10,
+      "source_span_ns": [
+        471402000000,
+        472302000000
+      ],
+      "minimum_support": 71,
+      "maximum_support": 73,
+      "maximum_median_m": 0.11999999731779099,
+      "maximum_p90_m": 0.20999999530613422
+    },
+    "trigger_source_ns": 470202000000,
+    "old_trigger": {
+      "clipped": 0,
+      "finite": 67,
+      "known": 38,
+      "median": 0.05999999865889549,
+      "p90": 0.17999999597668648,
+      "sufficient": false,
+      "support": 38
+    },
+    "new_trigger": {
+      "clipped": 0,
+      "finite": 133,
+      "known": 77,
+      "median": 0.05999999865889549,
+      "p90": 0.14999999664723873,
+      "sufficient": true,
+      "support": 77
+    },
+    "method": "Same actual source scans/map and recorded source-time TF brackets (<=50ms each), source geometry helper changed only to all real indices, same C++DistanceField; no native pose in virtual/readiness calculation",
+    "coverage_limit": "80distinct roughly5simsec-spaced logged quality sources plus29dense tail sources; not all production-processed scans or an unseen-scene guarantee"
+  },
+  "original_actual_mission": {
+    "status": "failed",
+    "reason": "scan_map_localization_consistency",
+    "views_completed": 16,
+    "views_required": 16,
+    "home_verified": false,
+    "driver_exit": 1,
+    "mission_exit": 1,
+    "stopped": true,
+    "cleanup": {
+      "cancellation_responses_received": true,
+      "nav2_parameters_restored": true,
+      "worker_reaped": true
+    },
+    "never_relabelled_by_replay": true
+  },
+  "build": {
+    "exit": 0,
+    "package_result_exits": [
+      0,
+      0,
+      0
+    ],
+    "search": {
+      "tests": 166,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0
+    },
+    "detector": {
+      "tests": 3,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 1
+    },
+    "deployed_snapshots": [
+      {
+        "path": "/MRTP/CSE180/install/search/lib/search/search",
+        "snapshot": "/tmp/cse180-validation/20261202-full-rays-01/deployed-binaries/0-search",
+        "bytes": 5613552,
+        "sha256": "c0a58fdddd9b2922301c72cdf5f4bfc0796cccaf3092267051e7222243359481"
+      },
+      {
+        "path": "/MRTP/CSE180/install/search/lib/search/navigator_worker",
+        "snapshot": "/tmp/cse180-validation/20261202-full-rays-01/deployed-binaries/1-navigator_worker",
+        "bytes": 11814216,
+        "sha256": "bb3991e2ac6c752012aaeafc16fc88fbb2dc4aff7432bf173307f82b94108d04"
+      },
+      {
+        "path": "/MRTP/CSE180/install/search/lib/libstable_goal_checker.so",
+        "snapshot": "/tmp/cse180-validation/20261202-full-rays-01/deployed-binaries/2-libstable_goal_checker.so",
+        "bytes": 65264,
+        "sha256": "43e5231299b183c3d667d86d54808f98e7e72eeb427420cec3d16c39a880a971"
+      },
+      {
+        "path": "/MRTP/CSE180/install/search/share/search/stable_goal_checker_plugin.xml",
+        "snapshot": "/tmp/cse180-validation/20261202-full-rays-01/deployed-binaries/3-stable_goal_checker_plugin.xml",
+        "bytes": 267,
+        "sha256": "a47e06c6742a2a970406e624a06e0b92763041bde4e01ff65b4e724d64b6b10b"
+      },
+      {
+        "path": "/MRTP/CSE180/install/search/share/ament_index/resource_index/nav2_core__pluginlib__plugin/search",
+        "snapshot": "/tmp/cse180-validation/20261202-full-rays-01/deployed-binaries/4-search",
+        "bytes": 44,
+        "sha256": "be9386578f5559edc8e6c9d8f1074b1d5a27dd38463ec68092a61e5ffcb4ca0b"
+      }
+    ]
+  },
+  "review_limits": [
+    "Raw angular neighbors and cells are correlated; more samples do not imply twice independent evidence",
+    "Forty denser rays represent different angular support from forty decimated rays; unchanged numeric threshold is not unchanged statistical confidence",
+    "Median/P90 legitimately change with added measured endpoints; prospective cohort must retain all failures",
+    "Input cap20000 remains; actual360 doubles endpoint enumeration, whereas worst-case20k enumeration can be about111times old180target; processing latency not measured",
+    "Production source-time single-transform model and zero time_increment/scan_time in this sensor remain; no new deskew or future-sensor guarantee",
+    "Angular seam gap is smaller than interior increment but endpoints are distinct; no uniform-circle independent-sample claim"
+  ],
+  "performance_status": "UNMEASURED: no runtime latency/overflow/rate proof from offline replay",
+  "prospective_live_protocol": {
+    "scope": "prospective all-native-ray health policy plus explicitly measured1.25targetrate profile",
+    "change": {
+      "alpha3": 0.001,
+      "alpha4": 0.001
+    },
+    "unchanged": "alpha1/2/5=.2;alllaserweights/range8;position-headingpolicy7params;innerXY/stop/1simdwell/outergates/deadlines/retries",
+    "repetitions": 2,
+    "world": "fresh ordinary course initial localization then consecutive same-world16view/home runs; no Gazebo truthseed",
+    "native_adoption_guard": {
+      "all_credited_source_base_xy_error_max_m": 0.25,
+      "all_credited_source_base_yaw_error_max_rad": 0.1,
+      "scope": "independent offline validation only; also retain fullcohort andcurved-transiterrors; notpersonaccuracy"
+    },
+    "pass_requires": "both16requiredviews/actualhome/stopped/all7restored; individualraw/native/camera/sourcechecks; actualnativecreditedsourceguard",
+    "failure_policy": "retainallfailed/cancelled outcomes and prioralpha4-only adverseevidence; stoprepetitionsafterfirstfailedmission",
+    "scan_change": "evaluate all360 realLaserScan rayindexes instead ofdiscarding alternate rays; keep8m/.20median/.50p90/40support/exactsourceTF",
+    "physics_profile": {
+      "target_rtf": 1.25,
+      "step_s": 0.003,
+      "gravity": [
+        0.0,
+        0.0,
+        -9.8
+      ],
+      "actual_motion_validation": "UNRUN; combined acceptance experiment notisolatedcausality; requireactualframe/native/homechecks"
+    }
+  },
+  "new_live_repetitions_and_1_25_rate": "UNVERIFIED in this packet; combined trial is not isolated ray-policy causality",
+  "artifacts": [
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/validation-tools/pair-scan-motion-all-rays.rb",
+      "bytes": 5820,
+      "sha256": "577813e20b96a787c94d104ce8414200451584cbb272f75811bb753b00db6f11"
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/validation-tools/pair-scan-motion.rb",
+      "bytes": 5721,
+      "sha256": "55273ab9981e5121d2d1b61e770c8c56c6b933aec66449e822860ab0e4843741"
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/validation-tools/decode-scan-motion.rb",
+      "bytes": 3839,
+      "sha256": "8a67d3a67cdebb5e2249d65ac70b03faf3160027a0a48883f689e28c83917b4c"
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/validation-tools/offline-bag-cdr.rb",
+      "bytes": 3179,
+      "sha256": "159fa8ce8d68a6d23b6c70b34b2ad1656156d547195816a9ce28ecd6da220ec6"
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/validation-tools/scan-motion-quality.cpp",
+      "bytes": 3302,
+      "sha256": "fc80264a3be4ac5d9abc2891b1fb2ef887363c20fb5addc3d3ea6f347cde31c9"
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/search/src/localization_quality.cpp",
+      "bytes": 5280,
+      "sha256": "6fff006adc1ed578a42edeb32e233f680818077d7f5c5d47e619947a0bf2ff0f"
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/search/include/search/localization_quality.hpp",
+      "bytes": 1905,
+      "sha256": "f49b461e450e8ea4cbf3660dc5e4e5b877c1c518bfb428e749c9100c64fb1ce2"
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/search/src/mission_controller.cpp",
+      "bytes": 78076,
+      "sha256": "1529c18e357baef629ae94400aaf482c6eafa0e75deba4beb84ef8edad9f03fb"
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/search/src/mission.cpp",
+      "bytes": 17224,
+      "sha256": "647e7571d3d9dfbe7cf9d936fb4d663836431d76ddf99ba9a52f3c9d3f0a18a7"
+    },
+    {
+      "path": "/tmp/cse180-scan-motion-quality",
+      "bytes": 231016,
+      "sha256": "fbdc085762a4d0cf44670dea02b28cfce4d671353fff3a6fde37b7c22af1a0bf"
+    },
+    {
+      "path": "/tmp/cse180-translation-noise-trial-01-offline/all360/decoded/bag-decoded.json",
+      "bytes": 25408426,
+      "sha256": "93ceeb04c7539d153816d955678e5324fad69ed14f7eac9aa3708dc67044b0d1"
+    },
+    {
+      "path": "/tmp/cse180-translation-noise-trial-01-offline/all360/decoded/bag-grid.json",
+      "bytes": 3660981,
+      "sha256": "aa6d382b28a4109cab312ea7759e6c0c33874ddf963f4f157bca8a59537306e7"
+    },
+    {
+      "path": "/tmp/cse180-translation-noise-trial-01-offline/all360/decoded/paired-geometry.json",
+      "bytes": 13906015,
+      "sha256": "e65af8377c2aedc9481db0ca8c2abb9feeaec8210915b44633859e6d14c9a8fa"
+    },
+    {
+      "path": "/tmp/cse180-translation-noise-trial-01-offline/all360/local8.json",
+      "bytes": 12197952,
+      "sha256": "973d11a38e89a79df852cc30bd1c27fa00b2861e97d8c2e95e4dd00ad66c5d86"
+    },
+    {
+      "path": "/tmp/cse180-translation-noise-trial-01-offline/all360/metrics-local8.json",
+      "bytes": 135332,
+      "sha256": "09cad4f9ba0fbccf267a48867ae6a9f51137f8d185188b0d71d916e3f2e65c78"
+    },
+    {
+      "path": "/tmp/cse180-translation-noise-trial-01-offline/all360/metrics-full.json",
+      "bytes": 135405,
+      "sha256": "9e81a02d4a92ad9da688beab6282ec5e423be72d4e167db3e948a79d545ec109"
+    },
+    {
+      "path": "/tmp/cse180-translation-noise-trial-01-offline/analysis/metrics-local8.json",
+      "bytes": 134293,
+      "sha256": "f9881f4e257177834a3cbc2631d280c019cb0907c3ea28cc1c9e78f88ccc6c6a"
+    },
+    {
+      "path": "/tmp/cse180-translation-noise-trial-01-offline/analysis/comparison.json",
+      "bytes": 345440,
+      "sha256": "d9056da2165df993a258f26d76a732e76f3515180359f5c820e7b4c7951c51ff"
+    },
+    {
+      "path": "/tmp/cse180-translation-noise-trial-01-offline/tail/summary.json",
+      "bytes": 13194,
+      "sha256": "44b964e923bf377a8ce73b4cd358a2206e5d7796c729ab296fcfd99912f3ace1"
+    },
+    {
+      "path": "/tmp/cse180-translation-noise-trial-01-offline/tail360/local8.json",
+      "bytes": 2330668,
+      "sha256": "072f0289bb3439c2c29185a7a3dec91db5b7c2d82f4514b28781809537897028"
+    },
+    {
+      "path": "/tmp/cse180-translation-noise-trial-01-offline/tail360/metrics.json",
+      "bytes": 48698,
+      "sha256": "ec381fc9c6e3646663521d8ef7004182731f12a60845ad58b040aa9fd163ed51"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-translation-noise-01/trial-01/mission.json",
+      "bytes": 166653,
+      "sha256": "68adaa3f5dcf0c1a98c5ddfb69ee7cbd4186c8847342e4b8e1c91eec8601506c"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-translation-noise-01/trial-01/native-poses.meta.json",
+      "bytes": 2235,
+      "sha256": "d98320209ad9960f6404fa0d1c6115828b7cedf565f706bb7de82a22bfb145bc"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-translation-noise-01/trial-01/raw-bag/metadata.yaml",
+      "bytes": 8171,
+      "sha256": "108b321933ec795a833ea483ec18a80debb5640bba5cd777efc489356daefe2f"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-translation-noise-01/trial-01/recorder.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-translation-noise-01/trial-01/native-poses.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-translation-noise-01/trial-01/driver.exit",
+      "bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-full-rays-01/protocol.json",
+      "bytes": 1395,
+      "sha256": "5ca04647db8945c9939e05212526a7e883312e5b7fdecfaa43787af8a6ff6256"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-full-rays-01/source-identity.txt",
+      "bytes": 65,
+      "sha256": "e976a9ce9d784df920cf0de67922dff2330edd96707750530f1ec2951a1218e4"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-full-rays-01/build.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-full-rays-01/package-tests.exit",
+      "bytes": 6,
+      "sha256": "a17138988e1387532b5cb0bd7a23f18a11d537123873e67154dada3c6359e53e"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-full-rays-01/search-tests.log",
+      "bytes": 52,
+      "sha256": "1400bc3c567b62d1285c1d6cc3acd692115f4499b1bbb8bd679176da13286ff2"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-full-rays-01/detector-tests.log",
+      "bytes": 50,
+      "sha256": "4ccd88de7b5eefbc8d7250d6f3e74c0956d34f9678406007c8025ea01835cbc3"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-full-rays-01/deployed-binaries.json",
+      "bytes": 1635,
+      "sha256": "6e7e1066c78c79de6a805a180400621d5b570797870f2268ac2dd238affa21e2"
+    }
+  ],
+  "preparation": {
+    "ROS_Gazebo_Git_original_build": false,
+    "SQLite_opened": false,
+    "source_or_thresholds_edited": false,
+    "only_assigned_docs_written": true
+  }
+}

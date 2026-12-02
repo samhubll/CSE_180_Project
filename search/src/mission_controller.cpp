@@ -694,8 +694,9 @@ void Controller::process_scans(int64_t now_ns)
       continue;
     }
     std::vector<search_localization::Hit> hits, full_hits;
-    const std::size_t stride = std::max<std::size_t>(1, scan.ranges.size() / 180);
-    for (std::size_t i = 0; i < scan.ranges.size(); i += stride) {
+    // Use every measured ray. Dropping alternate rays from this 360-ray
+    // sensor removed useful support near home; all quality limits stay fixed.
+    for (std::size_t i = 0; i < scan.ranges.size(); ++i) {
       const double range = scan.ranges[i];
       const double minimum = std::max(0.1f, scan.range_min);
       if (!search_localization::in_scan_quality_range(
