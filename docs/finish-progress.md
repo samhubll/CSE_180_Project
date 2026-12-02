@@ -6,9 +6,9 @@ runs and use a new evidence path for each attempt.
 
 | Work | Current observed state |
 | --- | --- |
-| Build and scoped checks | Segmented-heading/intermediate-noise source passed177 search checks and3 detector checks, no errors/failures and one existing detector skip. |
-| Perception | Existing source-time depth/TF, robust ROI and confirmation implementation retained. New source-safety capture verified 110 empty sources during turning/stationarity; positive production corroboration is still required. |
-| Transit, scan, return integration | Latest coupled candidate failed12/16 when a legitimate position correction consumed the heading deadline. Credited native XY also failed at.311281m; all recorders/restorations passed. The earlier16-view trial failed home yaw and native accuracy. No final profile adopted; two consecutive final-source16-view/home passes remain required. |
+| Build and scoped checks | Current d7a069b7 source built and passed184 search checks and3 detector checks, no failures/errors and one existing detector skip. |
+| Perception | Source-time C++ implementation retained. This hour's side-on fixture missed; frontal fixture produced real finite localizations/stableID0 and a visible green RViz marker. Exact numerical/source-flag audit is being finalized; no full-mission claim. |
+| Transit, scan, return integration | The hour's single measured12m AMCL-domain candidate failed0/16 on bounded localization recovery after100.802wall seconds. All recorders/restorations/stopping passed; no second trial. Localization remains the active blocker; no final profile adopted. |
 | Full default search | **0 completed**; complete route/person scoring/home evidence pending. |
 | Combined unknown-person/second-home search | **0 completed**; declared five-person full run pending. |
 | Controlled fault scenarios | **3/7 groups observed passing across recorded source versions**: unreachable goal, service/SIGINT cancellation, and the repeated clock interruption with8-view/home recovery. Earlier clock-pause recovery failed and is retained. Final-source corroboration and other groups remain pending. |

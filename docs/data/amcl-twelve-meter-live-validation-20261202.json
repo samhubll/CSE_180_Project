@@ -1,0 +1,581 @@
+{
+  "schema_version": 1,
+  "date_utc": "2026-12-02",
+  "scope": "Actual failed12m smoke integration and independent closed-recording replay/native audit; no further tuning or acceptance promotion",
+  "run": "/tmp/cse180-validation/20261202-hour-range12-01/trial-01",
+  "source_identity": "d7a069b7a8c2c703fc39720d019685d9112e17e747b225e27687180854cbdd2b",
+  "mission": {
+    "status": "failed",
+    "reason": "localization_recovery_wall_timeout",
+    "views_completed": 0,
+    "views_required": 16,
+    "wall_duration": 100.802255877,
+    "sim_duration": 57.54900000000001,
+    "stopped": true,
+    "cleanup": {
+      "cancellation_responses_received": true,
+      "nav2_parameters_restored": true,
+      "worker_reaped": true
+    },
+    "home_recorded": true,
+    "home_navigation_action_succeeded": false,
+    "scan_processing": {
+      "exact_source_tf": true,
+      "history_sim_sec": 2.0,
+      "maximum_pending": 40,
+      "newest_received_source_ns": 149601000000,
+      "pending": 13,
+      "pending_peak": 19,
+      "processed": 95,
+      "quality_interval_sim_sec": 0.5,
+      "received": 595,
+      "rejections": {
+        "expired": 1,
+        "superseded": 581
+      },
+      "scans_recovered_after_tf_wait": 0,
+      "scans_waited_for_tf": 19,
+      "tf_wait_attempts": 139
+    }
+  },
+  "exits": {
+    "driver": 1,
+    "mission": 1,
+    "recorder": 0,
+    "native-poses": 0,
+    "camera": 0,
+    "source-safety-v2": 0
+  },
+  "actual_AMCL": {
+    "alpha1": 0.2,
+    "alpha2": 0.2,
+    "alpha3": 0.02,
+    "alpha4": 0.001,
+    "alpha5": 0.2,
+    "laser_max_range": 12.0,
+    "laser_model_type": "likelihood_field",
+    "max_beams": 180,
+    "z_hit": 0.5,
+    "z_rand": 0.5,
+    "sigma_hit": 0.2,
+    "update_min_d": 0.05,
+    "update_min_a": 0.05,
+    "use_sim_time": true
+  },
+  "actual_Search_quality": {
+    "excluded_beyond_quality_range": 48,
+    "full_range_diagnostic": {
+      "median_m": 0.23999999463558197,
+      "p90_m": 1.2955129565652344,
+      "support": 155,
+      "used_for_readiness": false
+    },
+    "max_median_m": 0.2,
+    "max_p90_m": 0.5,
+    "median_m": 0.23999999463558197,
+    "p90_m": 0.35999999195337296,
+    "quality_range_m": 8.0,
+    "sensor_range_max_m": 20.0,
+    "source_ns": 148302000000,
+    "support": 108
+  },
+  "observed_mission_sim_to_wall_ratio": 0.5709098422382721,
+  "recovery": {
+    "trigger": "scan_map_residual_scan_residual_above_readiness_limit",
+    "source_ns": 128502000000,
+    "trigger_quality": {
+      "age_sim_sec": 0.111,
+      "finite_hits": 270,
+      "known_hits": 109,
+      "median_m": 0.22242640189957524,
+      "p90_m": 0.23999999463558197,
+      "source_ns": 128502000000,
+      "sufficient": true,
+      "support": 109
+    },
+    "wall_duration_sec": 30.049232106000005,
+    "healthy_source_count": 0,
+    "nomotion_requests": 10,
+    "acknowledged_nomotion_requests": 10,
+    "outcome": "failed",
+    "no_three_healthy_sources": true
+  },
+  "actions": [
+    {
+      "action": "navigate",
+      "heading": 0,
+      "outcome": "localization_uncertainty_pause",
+      "target": {
+        "position_tolerance_m": 0.25,
+        "x": 0.664999999999999,
+        "y": -16.045,
+        "yaw": 0.0
+      },
+      "wall_sec": 63.727164351,
+      "waypoint": 1
+    }
+  ],
+  "heading_phase_exercised": false,
+  "seven_parameter_restoration": {
+    "scope": "read-only actual controller parameter dump after terminal cleanup",
+    "source_identity": "d7a069b7a8c2c703fc39720d019685d9112e17e747b225e27687180854cbdd2b",
+    "terminal_status": "failed",
+    "cleanup_reported": {
+      "cancellation_responses_received": true,
+      "nav2_parameters_restored": true,
+      "worker_reaped": true
+    },
+    "all_seven_restored": true,
+    "checks": {
+      "general_goal_checker.xy_goal_tolerance": {
+        "expected": 0.25,
+        "actual": 0.25,
+        "matches": true
+      },
+      "general_goal_checker.yaw_goal_tolerance": {
+        "expected": 0.25,
+        "actual": 0.25,
+        "matches": true
+      },
+      "general_goal_checker.stateful": {
+        "expected": true,
+        "actual": true,
+        "matches": true
+      },
+      "progress_checker.required_movement_radius": {
+        "expected": 0.5,
+        "actual": 0.5,
+        "matches": true
+      },
+      "FollowPath.GoalAngleCritic.threshold_to_consider": {
+        "expected": 0.5,
+        "actual": 0.5,
+        "matches": true
+      },
+      "FollowPath.PathAngleCritic.threshold_to_consider": {
+        "expected": 0.5,
+        "actual": 0.5,
+        "matches": true
+      },
+      "FollowPath.GoalAngleCritic.enabled": {
+        "expected": true,
+        "actual": true,
+        "matches": true
+      }
+    },
+    "mission_sha256": "1408b2118b1baa57564fff922663b4760cded46a334549edb34336669a4f41d8",
+    "dump_sha256": "0f083e8643242b4df078b49955aee755729434d9b387aa2c105ad2bd95024ba0"
+  },
+  "closed_scan_replay": {
+    "summary": {
+      "paired_source_count": 23,
+      "expected_observation_counts": {
+        "local": 26,
+        "full_sensor": 13
+      },
+      "exact_observation_counts": {
+        "local": 26,
+        "full_sensor": 13
+      },
+      "mismatch_count": 0,
+      "minimum_local_support": 91,
+      "maximum_local_support": 245,
+      "minimum_full_support": 122,
+      "state_transitions": {
+        "healthy->healthy": 8,
+        "rejected->rejected": 15
+      },
+      "maximum_native_xy_error_m": 0.30863676497713144,
+      "maximum_native_yaw_error_rad": 0.028597397841648053,
+      "maximum_physical_tilt_deg": 0.25199619074830143,
+      "local_rejected_sources": [
+        128502000000,
+        129102000000,
+        129702000000,
+        130302000000,
+        130902000000,
+        131502000000,
+        132102000000,
+        132702000000,
+        133302000000,
+        133902000000,
+        134502000000,
+        135102000000,
+        140502000000,
+        145302000000,
+        148302000000
+      ]
+    },
+    "local_metric_containers": 26,
+    "full_metric_containers": 13,
+    "all_metric_containers_exact": true,
+    "sqlite_integrity_check": [
+      "ok"
+    ],
+    "actual_source_tf_only": true,
+    "CSE_chamfer_not_AMCL_likelihood": true
+  },
+  "native_recording": {
+    "rows": 8760,
+    "source_span_ns": [
+      41472000000,
+      149763000000
+    ],
+    "max_gap_ns": 21000000,
+    "bytes_and_hash_verified": true,
+    "mission_interval_covered": true
+  },
+  "camera_integrity": {
+    "PPMs_verified": 161,
+    "empty": 161,
+    "nonempty": 0,
+    "source_span_ns": [
+      69900000000,
+      149901000000
+    ],
+    "header_source_and_hash_checks_pass": true,
+    "warmup_excluded_callbacks": 13,
+    "recording_only_pass": true
+  },
+  "source_cohort_native": {
+    "total_records": 214,
+    "native_pairs": 141,
+    "xy_error_m": {
+      "count": 141,
+      "median": 0.043971995107973276,
+      "p95": 0.30353094483861826,
+      "maximum": 0.30863675495965753
+    },
+    "yaw_error_rad": {
+      "count": 141,
+      "median": 0.005482587184383991,
+      "p95": 0.020679809558784342,
+      "maximum": 0.03005801353633686
+    },
+    "mission_only_xy_error_m": {
+      "count": 115,
+      "median": 0.04705795536801175,
+      "p95": 0.30359088264578266,
+      "maximum": 0.30863675495965753
+    },
+    "mission_only_yaw_error_rad": {
+      "count": 115,
+      "median": 0.00903936519111026,
+      "p95": 0.020809369690242274,
+      "maximum": 0.03005801353633686
+    },
+    "last_native_paired_record": {
+      "source_ns": 149400000000,
+      "phase": "stationary",
+      "inside_mission_interval": true,
+      "base_map_xyz": [
+        -0.003609685320768552,
+        -15.447854454176166,
+        0.0
+      ],
+      "native_xyz": [
+        0.19097944831499375,
+        -15.220617451075498,
+        -0.004449648755112141
+      ],
+      "native_brackets_ns": [
+        149388000000,
+        149403000000
+      ],
+      "xy_error_m": 0.2991681575757853,
+      "yaw_error_rad": 0.020441406877447443
+    },
+    "no_extrapolation": true,
+    "postnative_sources_not_scored": 73
+  },
+  "source_cohort_native_skip_reasons": {
+    "after_native_recording": 73
+  },
+  "native_skips_within_mission_interval": 0,
+  "AMCL_mean_native": {
+    "count": 146,
+    "xy_error_m": {
+      "count": 146,
+      "median": 0.04496731020248455,
+      "p95": 0.30055540002975834,
+      "maximum": 0.3086355792504771
+    },
+    "yaw_error_rad": {
+      "count": 146,
+      "median": 0.005653598265634718,
+      "p95": 0.015982705970350338,
+      "maximum": 0.02080936969024272
+    },
+    "last": {
+      "source_ns": 135000000000,
+      "xy_error_m": 0.2991681575757779,
+      "yaw_error_rad": 0.02044140687744722
+    }
+  },
+  "credited_native_guard": {
+    "required": ".25m/.1rad nativebaseerrorforcreditedimages",
+    "credited_views": 0,
+    "credited_sources": 0,
+    "status": "UNVERIFIED_NO_CREDITED_VIEWS",
+    "PASS": false
+  },
+  "source_time_probe": {
+    "a4_contract_pass": true,
+    "b3_motion_source_contract_pass": true,
+    "b3_acceptance_gate_pass_claimed": false,
+    "metrics": {
+      "bounded_history": true,
+      "image_time_tf": true,
+      "max_latency_sim_sec": 0.396,
+      "perception_during_motion": true,
+      "preserved_headers": true,
+      "processed_images": 214,
+      "processing_rate_sim_hz": 1.9906356015364342
+    },
+    "scope": "214source-time images includespost-native/postmissionstationarytail;73sourcesnotnativescored;zero positiveboxes"
+  },
+  "deployed_snapshots": [
+    {
+      "path": "/MRTP/CSE180/install/search/lib/search/search",
+      "snapshot": "/tmp/cse180-validation/20261202-hour-range12-01/deployed-binaries/0-search",
+      "bytes": 5634616,
+      "sha256": "0533ac4c5cf24702d58052ad6ca01d70799a7ad97d5198e4ab628144e5573c35"
+    },
+    {
+      "path": "/MRTP/CSE180/install/search/lib/search/navigator_worker",
+      "snapshot": "/tmp/cse180-validation/20261202-hour-range12-01/deployed-binaries/1-navigator_worker",
+      "bytes": 11814216,
+      "sha256": "bb3991e2ac6c752012aaeafc16fc88fbb2dc4aff7432bf173307f82b94108d04"
+    },
+    {
+      "path": "/MRTP/CSE180/install/search/lib/libstable_goal_checker.so",
+      "snapshot": "/tmp/cse180-validation/20261202-hour-range12-01/deployed-binaries/2-libstable_goal_checker.so",
+      "bytes": 65264,
+      "sha256": "43e5231299b183c3d667d86d54808f98e7e72eeb427420cec3d16c39a880a971"
+    },
+    {
+      "path": "/MRTP/CSE180/install/search/share/search/stable_goal_checker_plugin.xml",
+      "snapshot": "/tmp/cse180-validation/20261202-hour-range12-01/deployed-binaries/3-stable_goal_checker_plugin.xml",
+      "bytes": 267,
+      "sha256": "a47e06c6742a2a970406e624a06e0b92763041bde4e01ff65b4e724d64b6b10b"
+    },
+    {
+      "path": "/MRTP/CSE180/install/search/share/ament_index/resource_index/nav2_core__pluginlib__plugin/search",
+      "snapshot": "/tmp/cse180-validation/20261202-hour-range12-01/deployed-binaries/4-search",
+      "bytes": 44,
+      "sha256": "be9386578f5559edc8e6c9d8f1074b1d5a27dd38463ec68092a61e5ffcb4ca0b"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "/tmp/cse180-validation/20261202-hour-range12-01/trial-01/mission.json",
+      "bytes": 17099,
+      "sha256": "1408b2118b1baa57564fff922663b4760cded46a334549edb34336669a4f41d8"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-hour-range12-01/trial-01/mission.json.events.jsonl",
+      "bytes": 20549,
+      "sha256": "ba06cf9e2eb90d3d76a96dc274c72d606f60754067b35717f8a6baabbf32c385"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-hour-range12-01/trial-01/mission.exit",
+      "bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-hour-range12-01/trial-01/driver.exit",
+      "bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-hour-range12-01/trial-01/recorder.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-hour-range12-01/trial-01/native-poses.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-hour-range12-01/trial-01/camera.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-hour-range12-01/trial-01/source-safety-v2.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-hour-range12-01/trial-01/native-poses.meta.json",
+      "bytes": 2222,
+      "sha256": "f4ae7903353261ee76a16e9129307747d225713b776314291898c2772f011ce9"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-hour-range12-01/trial-01/native-poses.jsonl",
+      "bytes": 3101488,
+      "sha256": "a060c8f9589be2be69aadffb9175084531a20ed1588774acb19d44cb5c476c49"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-hour-range12-01/trial-01/camera/manifest.json",
+      "bytes": 4013,
+      "sha256": "4fb5ad5683cc6c84f4218fe7c1549b661612d700abe854c3a93779e2320080e1"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-hour-range12-01/trial-01/camera/frames.jsonl",
+      "bytes": 110179,
+      "sha256": "004840dc6af637461fe8dff582f1a4e76300cc5abddfa4eae99a5fc62451657e"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-hour-range12-01/trial-01/source-safety-v2.json",
+      "bytes": 381066,
+      "sha256": "8e41e68ae899d71d20a61eb96f9c76bca54d0cc8417d0b0e4810b8778685e006"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-hour-range12-01/trial-01/amcl-before.yaml",
+      "bytes": 1872,
+      "sha256": "35b8bd709773373a4e588d05fff78d8f5c9ecf72896b1c88e3005dec3d31617f"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-hour-range12-01/trial-01/controller-before.yaml",
+      "bytes": 3793,
+      "sha256": "0f083e8643242b4df078b49955aee755729434d9b387aa2c105ad2bd95024ba0"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-hour-range12-01/trial-01/controller-after.yaml",
+      "bytes": 3793,
+      "sha256": "0f083e8643242b4df078b49955aee755729434d9b387aa2c105ad2bd95024ba0"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-hour-range12-01/trial-01/parameter-restoration-check.json",
+      "bytes": 1428,
+      "sha256": "e5c02532c4b3049db489258f217e848c00872631cd09fb2c43c749d965ea44c3"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-hour-range12-01/trial-01/goal-checker-runtime.json",
+      "bytes": 1693,
+      "sha256": "a90e0bef77ab7ed81f0081230f484051a0adbb4d8dbb5ab8a6172e88b6c1ded4"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-hour-range12-01/trial-01/protocol.json",
+      "bytes": 1181,
+      "sha256": "25994f4f9b78ad04f64f4756062c47867dc22c037e2ff882d8531d2ea9dbfc27"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-hour-range12-01/trial-01/raw-bag/metadata.yaml",
+      "bytes": 7700,
+      "sha256": "3c6b5cc2254b38ff8f1ceb3cb93e662023072f604572480bdd0eb10107a2c46a"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-hour-range12-01/trial-01/source-identity.txt",
+      "bytes": 65,
+      "sha256": "0024d7d404f12f34b1ea53e2c6fcf7c917183a475f57230af16cd4c14462ddd6"
+    },
+    {
+      "path": "/tmp/cse180-hour-range12-trial01-offline/scan-driver.rb",
+      "bytes": 11905,
+      "sha256": "00adb4868c98a85a952b651be6ebd5f03504f2de08f14673d7e598ec7e1ca221"
+    },
+    {
+      "path": "/tmp/cse180-hour-range12-trial01-offline/scan.log",
+      "bytes": 1656,
+      "sha256": "e4d7aeac8cab4c421a5d46d25ef083f20d78e60b5dafaea9e00af8d988b7dab9"
+    },
+    {
+      "path": "/tmp/cse180-hour-range12-trial01-offline/analysis/comparison.json",
+      "bytes": 102976,
+      "sha256": "9417f3b485a0f019425e9309f72a5d22291a487b30c171ea43354d1513d65723"
+    },
+    {
+      "path": "/tmp/cse180-hour-range12-trial01-offline/analysis/metrics-local8.json",
+      "bytes": 38916,
+      "sha256": "78a5628049ff6decbd5c24bf72c550c17e003e01eb8758a4c1d3b56bf6a6a69d"
+    },
+    {
+      "path": "/tmp/cse180-hour-range12-trial01-offline/analysis/metrics-full.json",
+      "bytes": 38836,
+      "sha256": "49fba9c33d494afc59b29e29ef059a695b61104b6cf1271a2836d6d33fd71fd4"
+    },
+    {
+      "path": "/tmp/cse180-hour-range12-trial01-offline/analysis/decoded/bag-decoded.json",
+      "bytes": 4187067,
+      "sha256": "0cb3183c667b61b07ed110269ab98a3a091f8af01e9a540a0d5b433f0f781d77"
+    },
+    {
+      "path": "/tmp/cse180-hour-range12-trial01-offline/analysis/decoded/bag-grid.json",
+      "bytes": 3660981,
+      "sha256": "e68e3094bd9b659ed1b748a56be7047ac1812bb3b40a92c6142ecbd5b8974b42"
+    },
+    {
+      "path": "/tmp/cse180-hour-range12-trial01-offline/native-camera-audit.py",
+      "bytes": 6032,
+      "sha256": "e56d9c14a2c1323cbd8c6b63cd0207901b589de7fc959cbc4c2c5b1fcbb90601"
+    },
+    {
+      "path": "/tmp/cse180-hour-range12-trial01-offline/native-camera-audit.json",
+      "bytes": 89320,
+      "sha256": "527f98790d16227b40cbcfac1608a43d44678ef2acf1114d36813eb0846b436b"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-hour-range12-01/deployed-binaries.json",
+      "bytes": 1650,
+      "sha256": "1e83ba43901d233135627b51e108e719218cdfadb5d55a81e049a793376ad1ae"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-hour-range12-01/trial-01/raw-bag/raw-bag_0.db3",
+      "bytes": 12013568,
+      "sha256": "a00b0430fd18ef774376d5ce33bc8d762dd0cfc5a4eb4e70c7f1ad0ce32ef0f8"
+    },
+    {
+      "path": "/tmp/cse180-scan-motion-quality",
+      "bytes": 231016,
+      "sha256": "fbdc085762a4d0cf44670dea02b28cfce4d671353fff3a6fde37b7c22af1a0bf"
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/validation-tools/decode-scan-motion.rb",
+      "bytes": 3839,
+      "sha256": "8a67d3a67cdebb5e2249d65ac70b03faf3160027a0a48883f689e28c83917b4c"
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/validation-tools/offline-bag-cdr.rb",
+      "bytes": 3179,
+      "sha256": "159fa8ce8d68a6d23b6c70b34b2ad1656156d547195816a9ce28ecd6da220ec6"
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/validation-tools/pair-scan-motion-all-rays.rb",
+      "bytes": 5820,
+      "sha256": "577813e20b96a787c94d104ce8414200451584cbb272f75811bb753b00db6f11"
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/validation-tools/scan-motion-quality.cpp",
+      "bytes": 3302,
+      "sha256": "fc80264a3be4ac5d9abc2891b1fb2ef887363c20fb5addc3d3ea6f347cde31c9"
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/search/src/localization_quality.cpp",
+      "bytes": 5280,
+      "sha256": "6fff006adc1ed578a42edeb32e233f680818077d7f5c5d47e619947a0bf2ff0f"
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/search/include/search/localization_quality.hpp",
+      "bytes": 1905,
+      "sha256": "f49b461e450e8ea4cbf3660dc5e4e5b877c1c518bfb428e749c9100c64fb1ce2"
+    }
+  ],
+  "limitations": [
+    "0/16views andunverifiedhome; full/person/E7notproved",
+    "IndependentcreditednativeguardUNVERIFIED because0creditedsources; othermissiondiagnosticpairs showerror>.25m",
+    "23loggedqualitysources notall95processedqualityupdates; exactloggedmetricsreproduced",
+    "73post-native sourceprobeimages are notextrapolated orsilentlydiscarded",
+    "No independentactionstopobserver; actualSearchstopped/cleanup plusrecordednativebodyonly",
+    "Freshstate/profile differsfromolder5e03offlinecohort; no isolatedcausality fromrangechange",
+    "No headingphase orposition-pause timingruntimewitness beforefailure",
+    "Successful recorderformat/checks do notmean mission/accuracyPASS"
+  ],
+  "preparation": {
+    "only_closed_recordings_read": true,
+    "ROS_Gazebo_Git_original_workspace_build_or_source_edit": false,
+    "further_tuning": false
+  }
+}
