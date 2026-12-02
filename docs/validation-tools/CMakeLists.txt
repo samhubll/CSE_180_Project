@@ -127,3 +127,20 @@ target_compile_definitions(odometry_analysis PRIVATE
   ODOMETRY_ANALYSIS_SOURCE_SHA="${odometry_analysis_sha}")
 target_link_libraries(odometry_analysis nlohmann_json::nlohmann_json)
 install(TARGETS odometry_analysis DESTINATION bin)
+
+# Native validation truth is recorded only to files, never published into ROS.
+find_package(gz_transport_vendor REQUIRED)
+find_package(gz_msgs_vendor REQUIRED)
+find_package(gz-transport13 REQUIRED)
+find_package(gz-msgs10 REQUIRED)
+find_package(OpenSSL REQUIRED)
+file(SHA256 "${CMAKE_CURRENT_SOURCE_DIR}/native_pose_capture.cpp" native_pose_capture_sha)
+set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS
+  "${CMAKE_CURRENT_SOURCE_DIR}/native_pose_capture.cpp")
+add_executable(native_pose_capture native_pose_capture.cpp)
+target_compile_definitions(native_pose_capture PRIVATE
+  NATIVE_POSE_CAPTURE_SOURCE_SHA="${native_pose_capture_sha}")
+target_link_libraries(native_pose_capture nlohmann_json::nlohmann_json
+  gz-transport13::core gz-msgs10::gz-msgs10 OpenSSL::Crypto)
+ament_target_dependencies(native_pose_capture rclcpp)
+install(TARGETS native_pose_capture DESTINATION bin)

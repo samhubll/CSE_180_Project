@@ -391,3 +391,91 @@ AMCL calibration or mission success. Independently capture physical simulation
 poses, align their **simulated source times**, account for the initial coordinate
 offset/rotation, and measure translation/rotation errors before proposing AMCL
 motion-noise changes. Never feed validation truth into production localization.
+
+## Compact native physical-pose capture
+
+`native_pose_capture` is a **validation-only** C++ subscriber to native Gazebo
+`/world/warehouse/pose/info` plus the ROS simulated clock. It streams **only the
+exact root model `turtlebot4`**, not similarly named links or the entire scene.
+It creates no application publishers, motion clients or truth-seeding services.
+Its JSONL preserves actual integer native header stamps, ID, XYZ and quaternion;
+the existing offline `odometry_analysis` accepts the same `header`/`pose` schema.
+Receipt clock/wall fields are additional diagnostics, never replacement stamps.
+
+Build this standalone target; no production workspace build is needed:
+
+```bash
+source scripts/ros-env.bash
+cmake -S docs/validation-tools -B /tmp/cse180-native-pose-tools-20261202 \
+  -DCMAKE_BUILD_TYPE=Release
+nice -n 15 cmake --build /tmp/cse180-native-pose-tools-20261202 \
+  --target native_pose_capture -j1
+/tmp/cse180-native-pose-tools-20261202/native_pose_capture --self-test
+```
+
+The self-test branch runs **before ROS initialization or creation of a native
+transport node**. It exercises exact-name selection, integer/overflow stamps,
+finite/unit poses, duplicate and reversed sources, changed IDs, bounded-output
+arithmetic, new-file refusal, actual SHA256 and matching terminal mission input.
+These are offline input checks, not runtime or Gazebo acceptance.
+
+Arm before separately controlled Gazebo-only motion. All paths below must be
+new; the optional mission result must **not yet exist**:
+
+```bash
+identity=$(ruby scripts/acceptance-results.rb --identity)
+/tmp/cse180-native-pose-tools-20261202/native_pose_capture --ros-args \
+  -p use_sim_time:=true -p acknowledge_gazebo_validation:=true \
+  -p source_identity:="$identity" \
+  -p output_path:=/tmp/NEW-native-poses.jsonl \
+  -p metadata_path:=/tmp/NEW-native-poses.meta.json \
+  -p mission_result_path:=/tmp/NEW-mission.json \
+  -p duration_wall_sec:=21600.0 \
+  >/tmp/NEW-native-poses.log 2>&1 &
+```
+
+Wait for `Capture ready: clock progressing and valid native turtlebot4 received.`
+before starting the mission. Startup native messages arriving before a positive
+ROS simulated clock are counted and ignored; they cannot earn readiness or
+replace source stamps. Every later valid distinct source is retained without
+subsampling. Identical duplicates, including opposite-sign equivalent
+quaternions, are counted and omitted. A conflicting duplicate, source/clock
+rewind, changed root ID, malformed/nonfinite/nonunit pose or native/ROS clock
+epoch difference exceeding **5 simulated seconds** fails recording. That loose
+epoch guard is not a localization latency or accuracy criterion.
+
+Duration includes startup: **3–21,600 wall seconds**, default 21,600 (six hours).
+Default limits are **8,000,000 records /2,147,483,648 output bytes**; parameters
+`maximum_samples` and `maximum_output_bytes` permit at most 10,000,000 records
+and 4,294,967,296 bytes. Memory does not grow with the number of poses. Reaching
+either budget fails rather than silently truncating a successful recording.
+Actual size is reported; no unmeasured six-hour file-size promise is made.
+
+With `mission_result_path` set, the collector waits for schema1, a matching
+production `source_identity`, mode `full`/`smoke`, status `completed`/`failed`,
+and integer start/end stamps after capture arming. It finishes normally only
+after native samples cover that mission interval, including its end stamp.
+The post-terminal tail wait is bounded to three wall seconds. A failed mission
+can have a complete **recording-only** check; `mission_status` is preserved and
+`mission_pass_claimed` is always false. An absent/stale/mismatched result cannot
+earn a complete successful mission recording. Without this parameter, normal
+finish occurs at the declared duration and implies no mission coverage.
+
+The JSONL streams to its final new filename; analyze only after the separate
+metadata is finalized, or label any partial analysis explicitly. Metadata uses
+an exclusive temporary file and atomic final rename. It includes compiled
+collector source SHA, actual binary/output SHA256, caller production context
+(a separate identity), actual byte/sample counts, source bounds/gaps, duplicate
+and rejection reasons, clock/readiness state and mission-interval coverage.
+Recent native/ROS-clock progress is required at normal finish. SIGINT/SIGTERM
+preserve partial data and finalize `interrupted:true`,
+`collection_completed:false`, `pass:false`, with nonzero exit. SIGKILL cannot
+finalize metadata; a missing finalized sidecar proves no successful recording.
+
+Before relying on a full-mission capture, the simulator owner should run a
+short declared recording to a new path, inspect exact root selection/stamps
+and metadata hashes, and feed its JSONL to the unchanged offline analyzer.
+Exercise SIGINT on a separate partial capture and verify its nonpassing
+sidecar. These live checks remain required; building/self-tests do not replace
+them. Keep native truth exclusively in validation files, never in production
+TF, pose initializers, detections, waypoints or counts.

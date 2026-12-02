@@ -1,0 +1,552 @@
+{
+  "schema_version": 1,
+  "scope": "Actual native-pose recording integrity and SIGINT finalization; not mission, person accuracy, coverage or final acceptance",
+  "documented_at_utc": "2026-12-02T01:11:50.507256Z",
+  "collector_source": {
+    "path": "docs/validation-tools/native_pose_capture.cpp",
+    "sha256": "89dafe6601ffaeab4bc89022d2baf7b44c50a2f993c8aec8d255c24a18eb6c97"
+  },
+  "collector_binary": {
+    "path": "/tmp/cse180-native-pose-tools-20261202/native_pose_capture",
+    "sha256": "01366c370261e0b88d1fba611dd0d04ffa1fe7dd56158748880bf53777b5db44",
+    "bytes": 396848
+  },
+  "source_sha256": {
+    "docs/validation-tools/CMakeLists.txt": "7f7fcc2e1182a30e0e1a73baf53cf2345d025017963f9f8371d0f038ef780a26",
+    "docs/validation-tools/README.md": "dfbe62c5fcdcc101b7a73d9682b5627cfee1d776deae42adbc0cc3492937ddf9",
+    "docs/validation-tools/odometry_analysis.cpp": "be60cc856da5d34aedbc02b65f5e2eba9b6ceed9707fafa8eba9cf6cb68af93f"
+  },
+  "offline_checks": {
+    "historical_build_exit": 0,
+    "historical_final_self_test": {
+      "all_checks_pass": true,
+      "no_ros_or_native_transport_initialized": true,
+      "not_simulator_acceptance": true,
+      "self_test_checks": 34
+    },
+    "documentation_rerun": {
+      "command": [
+        "/tmp/cse180-native-pose-tools-20261202/native_pose_capture",
+        "--self-test"
+      ],
+      "observed_exit": 0,
+      "result": {
+        "all_checks_pass": true,
+        "no_ros_or_native_transport_initialized": true,
+        "not_simulator_acceptance": true,
+        "self_test_checks": 34
+      },
+      "ROS_or_native_transport_initialized": false
+    },
+    "scope": "Offline input/math/file checks only; these do not establish live recording behavior"
+  },
+  "cases": {
+    "heading-handoff-live01": {
+      "source_context_identity": "668193096e030d2bd4a6345de7dcd59d4f89e6c34f84fc17bb81f4757b3f236f",
+      "use_sim_time": true,
+      "native_topic": "/world/warehouse/pose/info",
+      "exact_native_model": "turtlebot4",
+      "native_root_id": 136,
+      "recorded_samples": 4880,
+      "received_messages": 4931,
+      "preclock_messages_ignored": 51,
+      "identical_duplicates_ignored": 0,
+      "malformed_samples": 0,
+      "rejections": {
+      },
+      "output_bytes": 1729415,
+      "complete_row_bytes": 1729415,
+      "first_source_ns": 158892000000,
+      "last_source_ns": 224604000000,
+      "maximum_source_gap_ns": 21000000,
+      "maximum_absolute_native_ros_clock_delta_ns": 21000000,
+      "allowed_absolute_native_ros_clock_delta_ns": 5000000000,
+      "ready": true,
+      "ready_wall_sec": 1.064539373,
+      "planned_collection_wall_sec": 900.0,
+      "collection_wall_sec": 97.209159013,
+      "collection_completed": true,
+      "interrupted": false,
+      "interruption_signal": 0,
+      "stop_reason": "matching_mission_terminal_and_native_tail",
+      "fault": "",
+      "recording_checks_pass": true,
+      "pass": true,
+      "mission_status": "failed",
+      "mission_mode": "smoke",
+      "mission_interval_covered": true,
+      "maximum_samples": 8000000,
+      "maximum_output_bytes": 2147483648,
+      "publishes_native_or_ros_data": false,
+      "sends_motion_or_truth_seed": false,
+      "mission_pass_claimed": false,
+      "collector_exit": 0,
+      "raw_integrity_crosscheck": {
+        "raw_jsonl_independently_checked": true,
+        "rows": 4880,
+        "root_id": 136,
+        "first_source_ns": 158892000000,
+        "last_source_ns": 224604000000,
+        "maximum_gap_ns": 21000000,
+        "maximum_recorded_clock_difference_ns": 21000000,
+        "exactly_one_named_root_each_row": true,
+        "strictly_increasing_integer_stamps": true,
+        "all_finite_unit_quaternions": true,
+        "sidecar_raw_hash_and_bytes_match": true
+      },
+      "actual_collector_command": [
+        "/tmp/cse180-native-pose-tools-20261202/native_pose_capture",
+        "--ros-args",
+        "-p",
+        "use_sim_time:=true",
+        "-p",
+        "acknowledge_gazebo_validation:=true",
+        "-p",
+        "source_identity:=668193096e030d2bd4a6345de7dcd59d4f89e6c34f84fc17bb81f4757b3f236f",
+        "-p",
+        "output_path:=/tmp/cse180-validation/20261202-heading-handoff-live01/native-poses.jsonl",
+        "-p",
+        "metadata_path:=/tmp/cse180-validation/20261202-heading-handoff-live01/native-poses.meta.json",
+        "-p",
+        "mission_result_path:=/tmp/cse180-validation/20261202-heading-handoff-live01/mission.json",
+        "-p",
+        "duration_wall_sec:=900.0"
+      ],
+      "actual_command_driver": "/tmp/cse180-validation/20261202-heading-handoff-live01/run.sh",
+      "collector_not_rerun_for_documentation": true,
+      "mission_outcome": {
+        "status": "failed",
+        "reason": "localization_recovery_attempts_exhausted",
+        "views_completed": 0,
+        "views_required": 16,
+        "start_sim_ns": 181095000000,
+        "end_sim_ns": 224601000000,
+        "source_identity": "668193096e030d2bd4a6345de7dcd59d4f89e6c34f84fc17bb81f4757b3f236f"
+      },
+      "mission_process_exit": 1
+    },
+    "health-replay-01": {
+      "source_context_identity": "668193096e030d2bd4a6345de7dcd59d4f89e6c34f84fc17bb81f4757b3f236f",
+      "use_sim_time": true,
+      "native_topic": "/world/warehouse/pose/info",
+      "exact_native_model": "turtlebot4",
+      "native_root_id": 136,
+      "recorded_samples": 16088,
+      "received_messages": 16138,
+      "preclock_messages_ignored": 50,
+      "identical_duplicates_ignored": 0,
+      "malformed_samples": 0,
+      "rejections": {
+      },
+      "output_bytes": 5722818,
+      "complete_row_bytes": 5722818,
+      "first_source_ns": 805818000000,
+      "last_source_ns": 1045197000000,
+      "maximum_source_gap_ns": 24000000,
+      "maximum_absolute_native_ros_clock_delta_ns": 222000000,
+      "allowed_absolute_native_ros_clock_delta_ns": 5000000000,
+      "ready": true,
+      "ready_wall_sec": 1.086240134,
+      "planned_collection_wall_sec": 900.0,
+      "collection_wall_sec": 310.234168781,
+      "collection_completed": true,
+      "interrupted": false,
+      "interruption_signal": 0,
+      "stop_reason": "matching_mission_terminal_and_native_tail",
+      "fault": "",
+      "recording_checks_pass": true,
+      "pass": true,
+      "mission_status": "failed",
+      "mission_mode": "smoke",
+      "mission_interval_covered": true,
+      "maximum_samples": 8000000,
+      "maximum_output_bytes": 2147483648,
+      "publishes_native_or_ros_data": false,
+      "sends_motion_or_truth_seed": false,
+      "mission_pass_claimed": false,
+      "collector_exit": 0,
+      "raw_integrity_crosscheck": {
+        "raw_jsonl_independently_checked": true,
+        "rows": 16088,
+        "root_id": 136,
+        "first_source_ns": 805818000000,
+        "last_source_ns": 1045197000000,
+        "maximum_gap_ns": 24000000,
+        "maximum_recorded_clock_difference_ns": 222000000,
+        "exactly_one_named_root_each_row": true,
+        "strictly_increasing_integer_stamps": true,
+        "all_finite_unit_quaternions": true,
+        "sidecar_raw_hash_and_bytes_match": true
+      },
+      "actual_collector_command": [
+        "/tmp/cse180-native-pose-tools-20261202/native_pose_capture",
+        "--ros-args",
+        "-p",
+        "use_sim_time:=true",
+        "-p",
+        "acknowledge_gazebo_validation:=true",
+        "-p",
+        "source_identity:=668193096e030d2bd4a6345de7dcd59d4f89e6c34f84fc17bb81f4757b3f236f",
+        "-p",
+        "output_path:=/tmp/cse180-validation/20261202-health-replay-01/native-poses.jsonl",
+        "-p",
+        "metadata_path:=/tmp/cse180-validation/20261202-health-replay-01/native-poses.meta.json",
+        "-p",
+        "mission_result_path:=/tmp/cse180-validation/20261202-health-replay-01/mission.json",
+        "-p",
+        "duration_wall_sec:=900.0"
+      ],
+      "actual_command_driver": "/tmp/cse180-validation/20261202-health-replay-01/run.sh",
+      "collector_not_rerun_for_documentation": true,
+      "mission_outcome": {
+        "status": "failed",
+        "reason": "localization_recovery_wall_timeout",
+        "views_completed": 8,
+        "views_required": 8,
+        "start_sim_ns": 872274000000,
+        "end_sim_ns": 1045194000000,
+        "source_identity": "668193096e030d2bd4a6345de7dcd59d4f89e6c34f84fc17bb81f4757b3f236f"
+      },
+      "mission_process_exit": 1
+    },
+    "native-interrupt-01": {
+      "source_context_identity": "668193096e030d2bd4a6345de7dcd59d4f89e6c34f84fc17bb81f4757b3f236f",
+      "use_sim_time": true,
+      "native_topic": "/world/warehouse/pose/info",
+      "exact_native_model": "turtlebot4",
+      "native_root_id": 136,
+      "recorded_samples": 4,
+      "received_messages": 27,
+      "preclock_messages_ignored": 23,
+      "identical_duplicates_ignored": 0,
+      "malformed_samples": 0,
+      "rejections": {
+      },
+      "output_bytes": 1406,
+      "complete_row_bytes": 1406,
+      "first_source_ns": 840342000000,
+      "last_source_ns": 840375000000,
+      "maximum_source_gap_ns": 18000000,
+      "maximum_absolute_native_ros_clock_delta_ns": 90000000,
+      "allowed_absolute_native_ros_clock_delta_ns": 5000000000,
+      "ready": true,
+      "ready_wall_sec": 0.550053803,
+      "planned_collection_wall_sec": 30.0,
+      "collection_wall_sec": 0.592680035,
+      "collection_completed": false,
+      "interrupted": true,
+      "interruption_signal": 2,
+      "stop_reason": "interrupted",
+      "fault": "",
+      "recording_checks_pass": false,
+      "pass": false,
+      "mission_status": "unobserved",
+      "mission_mode": "unobserved",
+      "mission_interval_covered": false,
+      "maximum_samples": 8000000,
+      "maximum_output_bytes": 2147483648,
+      "publishes_native_or_ros_data": false,
+      "sends_motion_or_truth_seed": false,
+      "mission_pass_claimed": false,
+      "collector_exit": 1,
+      "raw_integrity_crosscheck": {
+        "raw_jsonl_independently_checked": true,
+        "rows": 4,
+        "root_id": 136,
+        "first_source_ns": 840342000000,
+        "last_source_ns": 840375000000,
+        "maximum_gap_ns": 18000000,
+        "maximum_recorded_clock_difference_ns": 90000000,
+        "exactly_one_named_root_each_row": true,
+        "strictly_increasing_integer_stamps": true,
+        "all_finite_unit_quaternions": true,
+        "sidecar_raw_hash_and_bytes_match": true
+      },
+      "actual_collector_command": [
+        "/tmp/cse180-native-pose-tools-20261202/native_pose_capture",
+        "--ros-args",
+        "-r",
+        "__node:=native_interrupt_probe",
+        "-p",
+        "use_sim_time:=true",
+        "-p",
+        "acknowledge_gazebo_validation:=true",
+        "-p",
+        "source_identity:=668193096e030d2bd4a6345de7dcd59d4f89e6c34f84fc17bb81f4757b3f236f",
+        "-p",
+        "output_path:=/tmp/cse180-validation/20261202-native-interrupt-01/poses.jsonl",
+        "-p",
+        "metadata_path:=/tmp/cse180-validation/20261202-native-interrupt-01/metadata.json",
+        "-p",
+        "duration_wall_sec:=30.0"
+      ],
+      "actual_command_driver": "/tmp/cse180-validation/20261202-native-interrupt-01/run.sh",
+      "collector_not_rerun_for_documentation": true
+    }
+  },
+  "posthoc_format_compatibility": {
+    "manifest_created_after_capture": true,
+    "manifest_scope": "POSTHOC file-format compatibility invocation only; not a newly predeclared performance experiment or acceptance",
+    "manifest": {
+      "path": "/tmp/cse180-validation/20261202-heading-handoff-live01/format-compatibility-manifest.json",
+      "sha256": "c75214c123f3072e2eae86f4feedd3a488112216f4941b9f0a2230da8c6eb303",
+      "bytes": 546
+    },
+    "original_result": {
+      "path": "/tmp/cse180-validation/20261202-heading-handoff-live01/format-compatibility-analysis.json",
+      "sha256": "f3e2e41e37f256f707ba7466dd9835c5516001b47d0725860cda9135d053894a",
+      "bytes": 14168
+    },
+    "reproduced_result": {
+      "path": "/tmp/cse180-native-capture-docs-review/format-compatibility-analysis.json",
+      "sha256": "f3e2e41e37f256f707ba7466dd9835c5516001b47d0725860cda9135d053894a",
+      "bytes": 14168
+    },
+    "analysis_source_sha256": "be60cc856da5d34aedbc02b65f5e2eba9b6ceed9707fafa8eba9cf6cb68af93f",
+    "analyzer_binary": {
+      "path": "/tmp/cse180-global-package/odometry_analysis",
+      "sha256": "9cf98a9b4191b14ef15a08c946f853a73502bdef942924a06eff386fb2ceceeb",
+      "bytes": 448456
+    },
+    "reproduced_command": [
+      "/tmp/cse180-global-package/odometry_analysis",
+      "/tmp/cse180-validation/20261202-heading-handoff-live01/format-compatibility-manifest.json",
+      "/tmp/cse180-validation/20261202-heading-handoff-live01/odometry.json",
+      "/tmp/cse180-validation/20261202-heading-handoff-live01/native-poses.jsonl",
+      "/tmp/cse180-validation/20261202-heading-handoff-live01/source-poses.json",
+      "/tmp/cse180-native-capture-docs-review/format-compatibility-analysis.json",
+      "/tmp/cse180-validation/20261202-heading-handoff-live01/mission.json.events.jsonl"
+    ],
+    "reproduced_exit": 0,
+    "selected_results": {
+      "analysis_completed": true,
+      "analysis_source_sha256": "be60cc856da5d34aedbc02b65f5e2eba9b6ceed9707fafa8eba9cf6cb68af93f",
+      "native_input": {
+        "input_lines": 4880,
+        "usable_unique_samples": 4880
+      },
+      "native_to_odom_matching": {
+        "exact_source_match": 427,
+        "interpolated": 4398,
+        "missing_lower_bracket": 55,
+        "requested": 4880
+      },
+      "source_to_native_matching": {
+        "exact_source_match": 23,
+        "interpolated": 99,
+        "missing_upper_bracket": 141,
+        "requested": 263
+      },
+      "native_covers_full_odometry_capture": false,
+      "minimum_motion_qualified": false,
+      "all_collector_contracts_pass": false,
+      "diagnostic_status": "INCONCLUSIVE",
+      "mission_pass_claimed": false
+    },
+    "interpretation": "Schema accepted and arithmetic completed on a partial matched cohort. Manifest is posthoc, motion criterion failed, complete auxiliary-collector overlap/contracts failed, and diagnostic_status is INCONCLUSIVE. No newly predeclared reliability, accuracy or mission result."
+  },
+  "mission_pass_claimed": false,
+  "person_accuracy_claimed": false,
+  "E7_pass_claimed": false,
+  "final_acceptance_pass_claimed": false,
+  "raw_and_artifact_hashes": [
+    {
+      "path": "/tmp/cse180-native-pose-tools-20261202/native_pose_capture",
+      "sha256": "01366c370261e0b88d1fba611dd0d04ffa1fe7dd56158748880bf53777b5db44",
+      "bytes": 396848
+    },
+    {
+      "path": "/tmp/cse180-native-pose-tools-20261202/final-build.exit",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "bytes": 2
+    },
+    {
+      "path": "/tmp/cse180-native-pose-tools-20261202/final-build.log",
+      "sha256": "6ec8d2d79370606d80661006c31fbe4d859d1ffa4a195b192e52e9dac8520341",
+      "bytes": 2938
+    },
+    {
+      "path": "/tmp/cse180-native-pose-tools-20261202/final-self-test.json",
+      "sha256": "ce3f44ec7df75fc1405943f802bd17bc7c1d9e023e25cd2c351f31996906a74b",
+      "bytes": 142
+    },
+    {
+      "path": "/tmp/cse180-native-pose-tools-20261202/final-self-test.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "/tmp/cse180-native-pose-tools-20261202/offline-checks.json",
+      "sha256": "968c7b4a55f8ca9fc567f1f032bd5e366bb6edb81d9bee768f7fed1e8e3da497",
+      "bytes": 796
+    },
+    {
+      "path": "/tmp/cse180-native-pose-tools-20261202/CMakeFiles/native_pose_capture.dir/flags.make",
+      "sha256": "e6910e7af661a0be43b2304a44d21a24a8217bed6cc2e0a874e2b4d0f4e4e14f",
+      "bytes": 2037
+    },
+    {
+      "path": "/tmp/cse180-native-capture-docs-review/self-test.json",
+      "sha256": "ce3f44ec7df75fc1405943f802bd17bc7c1d9e023e25cd2c351f31996906a74b",
+      "bytes": 142
+    },
+    {
+      "path": "/tmp/cse180-native-capture-docs-review/raw-checks.json",
+      "sha256": "94f0628cae6e135d9740df34bf6236adc5d588235c1af4d6a2542e3199eed133",
+      "bytes": 1362
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-heading-handoff-live01/mission.json",
+      "sha256": "89e0678363c953fd14af773929ae1f02dc7be4ac95d81148ec020d023919fe0e",
+      "bytes": 18981
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-heading-handoff-live01/mission.exit",
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "bytes": 2
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-heading-handoff-live01/native-poses.meta.json",
+      "sha256": "a6dfd752ddf5fd86e688fae83ba9c001abcd7dd7d6b6270cfcd0a29441c1949a",
+      "bytes": 2184
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-heading-handoff-live01/native-poses.jsonl",
+      "sha256": "de9dbab45944a6b3db948fa5e4f214af6dc029a5aefe6ecd76251c672993385f",
+      "bytes": 1729415
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-heading-handoff-live01/native-poses.exit",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "bytes": 2
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-heading-handoff-live01/run.sh",
+      "sha256": "f72096b89f18cc959c5f93764bacc70055b4918e90fe07c9bf7f853b83f5470c",
+      "bytes": 3147
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-heading-handoff-live01/native-poses.log",
+      "sha256": "5a3263842b79712220dd9a41e833065463795bb3586029c424e451ebad52d8a8",
+      "bytes": 134
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-heading-handoff-live01/declaration.json",
+      "sha256": "09c23cf9e17b7f655a08e9abb106b95eb8b8a666bc7d2e6de5ca306aaab398d8",
+      "bytes": 1050
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-health-replay-01/mission.json",
+      "sha256": "403eb76868ec55c0f8011f929dc881229dfc0c0d0b75e501daa1f9e789185809",
+      "bytes": 72009
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-health-replay-01/mission.exit",
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "bytes": 2
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-health-replay-01/native-poses.meta.json",
+      "sha256": "2d30c45d6260aae638ee675c3508925bfe8eec56d2b3ba7f08ca0b69100abee6",
+      "bytes": 2178
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-health-replay-01/native-poses.jsonl",
+      "sha256": "81fb83e45c9a3257507385c5379bda8d7ff0d950750c419e809f0b792e607320",
+      "bytes": 5722818
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-health-replay-01/native-poses.exit",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "bytes": 2
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-health-replay-01/run.sh",
+      "sha256": "9509ea5d669404f6dd50366e6b68dd8e934c4b129023b5b8de86c0eee72f94e9",
+      "bytes": 2926
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-health-replay-01/native-poses.log",
+      "sha256": "981728260c2fe1d394c629d084a1235a0bfd9bd3267d3b2b8d8dcc09c8f9a018",
+      "bytes": 135
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-health-replay-01/declaration.json",
+      "sha256": "b625596d99d3720c3c90616493e680091ee4ecdf787d8ae9832e1b8f9d4f0a8b",
+      "bytes": 913
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-native-interrupt-01/metadata.json",
+      "sha256": "7371b7e69fe6821e6fa78b461846201731a11e80cf3e51e84a1c3462de177849",
+      "bytes": 2072
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-native-interrupt-01/poses.jsonl",
+      "sha256": "93b4c3eb994deb5693613e935445da7fd64d77859f7ba42acce20e3ab4005df6",
+      "bytes": 1406
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-native-interrupt-01/collector.exit",
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "bytes": 2
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-native-interrupt-01/run.sh",
+      "sha256": "2125336a6a23f7c462bcaf6fdb1821ce7ef45c08b9eba8766275086aca2550e2",
+      "bytes": 1093
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-native-interrupt-01/collector.log",
+      "sha256": "b4f760ea467327d209150ca7615e63d3827c1d188ec171504d3c6ac1c803a756",
+      "bytes": 129
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-heading-handoff-live01/format-compatibility-manifest.json",
+      "sha256": "c75214c123f3072e2eae86f4feedd3a488112216f4941b9f0a2230da8c6eb303",
+      "bytes": 546
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-heading-handoff-live01/format-compatibility-analysis.json",
+      "sha256": "f3e2e41e37f256f707ba7466dd9835c5516001b47d0725860cda9135d053894a",
+      "bytes": 14168
+    },
+    {
+      "path": "/tmp/cse180-native-capture-docs-review/format-compatibility-analysis.json",
+      "sha256": "f3e2e41e37f256f707ba7466dd9835c5516001b47d0725860cda9135d053894a",
+      "bytes": 14168
+    },
+    {
+      "path": "/tmp/cse180-global-package/odometry_analysis",
+      "sha256": "9cf98a9b4191b14ef15a08c946f853a73502bdef942924a06eff386fb2ceceeb",
+      "bytes": 448456
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-heading-handoff-live01/odometry.json",
+      "sha256": "59ba16064e8f2668b1407e13290c2af322ebb0b71da84f0e6c2649e9e8f14fb5",
+      "bytes": 2625319
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-heading-handoff-live01/source-poses.json",
+      "sha256": "56ad609e95e742a2344c314e8edbe35755cf0afb8c1ad43e99577145cf560a6e",
+      "bytes": 304452
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-heading-handoff-live01/mission.json.events.jsonl",
+      "sha256": "1ab19598ad1afe73d8668302d6e7f1797b4be768a4ddafb8a7eb831b800443af",
+      "bytes": 13902
+    }
+  ],
+  "recording_contract": {
+    "exact_model_only": "turtlebot4",
+    "native_integer_stamp_preserved": true,
+    "ready_requires_positive_progressing_simulated_clock_and_native_samples": true,
+    "truth_remains_validation_only": true,
+    "failed_mission_can_have_complete_recording": true,
+    "SIGINT_partial_metadata_must_be_nonpassing": true,
+    "clock_epoch_guard_ns": 5000000000,
+    "clock_guard_is_not_latency_or_accuracy_requirement": true,
+    "metadata_records_compiled_source_and_actual_binary_raw_hashes": true,
+    "full_mission_capture_validated": false,
+    "full_duration_storage_capacity_measured": false
+  }
+}
