@@ -11,7 +11,7 @@ runs and use a new evidence path for each attempt.
 | Transit, scan, return integration | Fresh AMCL8 candidate completed16/16; stopped home errors0.070m/0.014rad; cleanup and six restored parameters verified. Camera has three pre-home gaps; all56 credited images retained. Whole-project acceptance remains incomplete. |
 | Full default search | **0 completed**; complete route/person scoring/home evidence pending. |
 | Combined unknown-person/second-home search | **0 completed**; declared five-person full run pending. |
-| Controlled fault scenarios | **0/7 accepted so far**; unreachable-goal case/recovery is running. Prepared fixtures/static checks are not live acceptance. |
+| Controlled fault scenarios | **2/7 groups observed passing**: unreachable-goal failure/recovery and both service/SIGINT cancellation/recovery. Clock interruption is running; other groups remain pending. |
 | Obstacle and close-pair scenarios | Required observed checks pending. |
 | Coverage | Current 74-stop geometry has documented unresolved regions. An 84-stop proposal is offline only and remains unadopted. |
 | Final PDF | Required actual full-mission table and final rendered PDF pending. |

@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "gate_id": "F1",
+  "status": "PASS",
+  "source_identity": "76fb8a60eaafa19c03fd2fb7bff5104fc38df25e32f666713f16833b68ef6c92",
+  "source_commit": "d5f96773a7bb38f0ef6d84540674562cc87bb851",
+  "scenario_id": "failure-unreachable",
+  "observed_at_utc": "2026-12-02T07:10:33.648540Z",
+  "summary": "Deliberate outside-map goal aborted twice in13.903s; independent observed action/stop and7.74sim zero window; eight-view stopped-home recovery passed.",
+  "evidence": [
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/data/fault-F1-validation-20261202.json",
+      "sha256": "6127b3fcf38d01e8e543b0b7cb375c3378e5cd8635a404e1dcb66de026a2473d",
+      "bytes": 32410
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/fault-F1-validation-20261202.md",
+      "sha256": "f03295d88be112068d011d77486948fb7c8814a34c64e0b64ad130f1e30fc15a",
+      "bytes": 4322
+    }
+  ],
+  "metrics": {
+    "loss_or_failure_actually_injected": true,
+    "bounded_response": true,
+    "no_false_success": true,
+    "stopped": true,
+    "cleanup_verified": true,
+    "failure_wall_sec": 13.903422532,
+    "action_attempts": 2,
+    "independent_zero_sim_sec": 7.74,
+    "recovery_views_completed": 8
+  }
+}
