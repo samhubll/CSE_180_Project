@@ -29,8 +29,15 @@ the installed XML resource. Twenty-eight offline frontend/parameter-scope
 checks and byte-exact resource installation also passed.
 
 Actual fresh-world dumps independently report `bond_timeout:15.0` and
-`use_sim_time:true` on **both** managers before movement. A new 16-view/home
-trial and the required global-pause/recovery repeat are in progress/pending.
-The earlier F1/F7 observations retain their original deployment identities;
-affected final-launch checks need fresh evidence. Full missions and final
-acceptance remain incomplete.
+`use_sim_time:true` on **both** managers before movement. The first fresh
+16-view trial on this launch failed at **11/16**, `achieved_pose_gate_failed`,
+without a verified home return; a new 16-view/home success remains required.
+
+The [fresh F5 repeat](fault-F5-repeat-validation.md) met its recorded clock-stall,
+selected-action cancellation, stopped-odometry and ordinary recovery checks:
+assessment exit0, followed by **8/8 views and verified home**. The original
+container survived this interruption; the first failed F5 remains unchanged.
+This one-stop recovery does not replace the incomplete 16-view trial or prove
+the upstream crash fixed. The earlier F1/F7 observations retain their original
+deployment identities; affected final-launch checks need fresh evidence.
+Full missions and final acceptance remain incomplete.

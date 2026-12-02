@@ -72,6 +72,12 @@ RViz process can shut down the entire world when RViz exits. A config hot-load
 crashed RViz during integration and exposed that shutdown coupling. Close and
 restart the separate project display when changing its configuration.
 
+The helper includes the course launch through `search/launch/warehouse.launch.xml`.
+It applies a bounded 15-second simulated-environment bond grace to the two
+lifecycle managers, with simulated time enabled. Search retains its independent
+three-second wall watchdog. See [the launch record](docs/lifecycle-launch-validation.md)
+for the retained clock-pause failure and required live repeat.
+
 The project RViz configuration shows `/map`, TF/localization and reliable,
 transient-local `/people/markers` in fixed frame `map`. Confirmed people are
 green spheres after at least two distinct source images. A finite marker

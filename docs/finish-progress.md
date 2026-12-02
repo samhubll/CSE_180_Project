@@ -6,19 +6,20 @@ runs and use a new evidence path for each attempt.
 
 | Work | Current observed state |
 | --- | --- |
-| Build and scoped checks | Latest position-then-spin build passed: 142 search tests; 3 detector checks, one existing skip; no failures. |
+| Build and scoped checks | Latest alpha4 candidate build passed: 143 search tests; 3 detector checks, one existing skip; no failures. |
 | Perception | Existing source-time depth/TF, robust ROI and confirmation implementation retained. New source-safety capture verified 110 empty sources during turning/stationarity; positive production corroboration is still required. |
-| Transit, scan, return integration | Fresh AMCL8 candidate completed16/16; stopped home errors0.070m/0.014rad; cleanup and six restored parameters verified. Camera has three pre-home gaps; all56 credited images retained. Whole-project acceptance remains incomplete. |
+| Transit, scan, return integration | AMCL8 previously completed16/16; the later lifecycle-launch trial failed11/16. The alpha4 candidate failed8/16: finalXY0.0382m passed, yaw0.1892rad exceeded10degrees. The second declared repetition was halted. Spin braking is under investigation; whole-project acceptance remains incomplete. |
 | Full default search | **0 completed**; complete route/person scoring/home evidence pending. |
 | Combined unknown-person/second-home search | **0 completed**; declared five-person full run pending. |
-| Controlled fault scenarios | **2/7 groups observed passing**: unreachable-goal failure/recovery and both service/SIGINT cancellation/recovery. Clock interruption is running; other groups remain pending. |
+| Controlled fault scenarios | **3/7 groups observed passing across recorded source versions**: unreachable goal, service/SIGINT cancellation, and the repeated clock interruption with8-view/home recovery. Earlier clock-pause recovery failed and is retained. Final-source corroboration and other groups remain pending. |
 | Obstacle and close-pair scenarios | Required observed checks pending. |
 | Coverage | Current 74-stop geometry has documented unresolved regions. An 84-stop proposal is offline only and remains unadopted. |
 | Final PDF | Required actual full-mission table and final rendered PDF pending. |
 | Whole-workspace ZIP | Final archive, separate extraction and current-source six-package build pending. |
 | Final acceptance | Every required gate must pass; no completion claimed. |
 
-The **AMCL8 candidate** passed the short mission, following retained failures.
+The **AMCL8 candidate** passed one short mission, following retained failures;
+the subsequent tight-stop failure means repeatability is not established.
 It changes AMCL's measurement domain and random-likelihood normalization.
 The fresh-start comparison does not establish causality or person accuracy.
 Person confidence, localization rules, view gates and home tolerances remain
