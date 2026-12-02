@@ -1,0 +1,462 @@
+{
+  "schema_version": 1,
+  "date_utc": "2026-12-02",
+  "scope": "Actual bounded nonmoving A-B-A target-rate efficiency probe; restored, no faster motion/profile adoption",
+  "raw_run": "/tmp/cse180-validation/20261202-rate-efficiency-01",
+  "preregistered_protocol": {
+    "scope": "nonmoving target-rate efficiency comparison only; no faster-motion/profileacceptance",
+    "baseline_sec": 15,
+    "candidate_sec": 30,
+    "restored_sec": 15,
+    "target": 1.25,
+    "unchanged_gravity": [
+      0.0,
+      0.0,
+      -9.8
+    ],
+    "unchanged_step": 0.003,
+    "stop_rule": "atleast10percent fasterachievedRTF and restored-baselinewithin10percent; elseabandon. Everyoutcome restored",
+    "adoption": "NONE: separatefullsource/native/16viewhomevalidationrequired",
+    "workload": "existingdetector/rendering/sensor/bridges; no Navigatorgoal/compilation intended"
+  },
+  "observed_analysis": {
+    "schema_version": 1,
+    "scope": "closed nonmoving A-B-A efficiency arithmetic; no motion/profile adoption",
+    "run_exit": 0,
+    "phases": {
+      "baseline": {
+        "samples": 146,
+        "first_sim_ns": 1028052000000,
+        "last_sim_ns": 1040814000000,
+        "first_real_ns": 1207089518391,
+        "last_real_ns": 1221945049032,
+        "first_iteration": 342684,
+        "last_iteration": 346938,
+        "sim_delta_ns": 12762000000,
+        "real_delta_ns": 14855530641,
+        "sim_delta_s": 12.762,
+        "real_delta_s": 14.855530641,
+        "achieved_rtf": 0.859073991256695,
+        "counter_resets": {
+          "simTime": 0,
+          "realTime": 0,
+          "iterations": 0
+        },
+        "duplicate_sim_counters": 0,
+        "duplicate_real_counters": 0,
+        "step_ns_values": [
+          3000000
+        ],
+        "paused_rows": 0
+      },
+      "candidate": {
+        "samples": 294,
+        "first_sim_ns": 1043007000000,
+        "last_sim_ns": 1073205000000,
+        "first_real_ns": 1224384540973,
+        "last_real_ns": 1254305754259,
+        "first_iteration": 347669,
+        "last_iteration": 357735,
+        "sim_delta_ns": 30198000000,
+        "real_delta_ns": 29921213286,
+        "sim_delta_s": 30.198,
+        "real_delta_s": 29.921213286,
+        "achieved_rtf": 1.0092505177298243,
+        "counter_resets": {
+          "simTime": 0,
+          "realTime": 0,
+          "iterations": 0
+        },
+        "duplicate_sim_counters": 0,
+        "duplicate_real_counters": 0,
+        "step_ns_values": [
+          3000000
+        ],
+        "paused_rows": 0
+      },
+      "restored": {
+        "samples": 147,
+        "first_sim_ns": 1075341000000,
+        "last_sim_ns": 1088589000000,
+        "first_real_ns": 1256906464482,
+        "last_real_ns": 1271812003392,
+        "first_iteration": 358447,
+        "last_iteration": 362863,
+        "sim_delta_ns": 13248000000,
+        "real_delta_ns": 14905538910,
+        "sim_delta_s": 13.248,
+        "real_delta_s": 14.90553891,
+        "achieved_rtf": 0.8887971162929258,
+        "counter_resets": {
+          "simTime": 0,
+          "realTime": 0,
+          "iterations": 0
+        },
+        "duplicate_sim_counters": 0,
+        "duplicate_real_counters": 0,
+        "step_ns_values": [
+          3000000
+        ],
+        "paused_rows": 0
+      }
+    },
+    "candidate_gain_fraction_vs_baseline": 0.1748120976790879,
+    "restored_difference_fraction_vs_baseline": 0.034599027951888406,
+    "candidate_gain_fraction_vs_restored": 0.13552406868655953,
+    "preregistered_potential_only_screen": {
+      "minimum_gain_fraction": 0.1,
+      "maximum_restored_baseline_absolute_difference_fraction": 0.1,
+      "gain_met": true,
+      "restored_baseline_met": true,
+      "potential_only_screen_met": true
+    },
+    "snapshots": {
+      "before": {
+        "desired_real_time_factor": 1.0,
+        "gravity_m_s2": [
+          0.0,
+          0.0,
+          -9.8
+        ],
+        "live_read_only_query_executed": true,
+        "max_step_size_s": 0.003,
+        "raw_snapshot_bytes": 156561,
+        "reported_actual_real_time_factor": 0.0,
+        "scope": "read_only_world_components",
+        "source_sim_seconds": 977.364,
+        "world_entity": 1
+      },
+      "candidate": {
+        "desired_real_time_factor": 1.25,
+        "gravity_m_s2": [
+          0.0,
+          0.0,
+          -9.8
+        ],
+        "live_read_only_query_executed": true,
+        "max_step_size_s": 0.003,
+        "raw_snapshot_bytes": 156556,
+        "reported_actual_real_time_factor": 0.0,
+        "scope": "read_only_world_components",
+        "source_sim_seconds": 1042.203,
+        "world_entity": 1
+      },
+      "restored": {
+        "desired_real_time_factor": 1.0,
+        "gravity_m_s2": [
+          0.0,
+          0.0,
+          -9.8
+        ],
+        "live_read_only_query_executed": true,
+        "max_step_size_s": 0.003,
+        "raw_snapshot_bytes": 156558,
+        "reported_actual_real_time_factor": 0.0,
+        "scope": "read_only_world_components",
+        "source_sim_seconds": 1074.57,
+        "world_entity": 1
+      }
+    },
+    "request_and_ack_checks": {
+      "candidate": {
+        "payload": "real_time_factor: 1.25 max_step_size: 0.003 gravity: {x: 0.0 y: 0.0 z: -9.8}",
+        "target": 1.25,
+        "max_step_size_s": 0.003,
+        "gravity_m_s2": [
+          0.0,
+          0.0,
+          -9.8
+        ],
+        "acknowledged_true": true
+      },
+      "restore": {
+        "payload": "real_time_factor: 1.0 max_step_size: 0.003 gravity: {x: 0.0 y: 0.0 z: -9.8}",
+        "target": 1.0,
+        "max_step_size_s": 0.003,
+        "gravity_m_s2": [
+          0.0,
+          0.0,
+          -9.8
+        ],
+        "acknowledged_true": true
+      }
+    },
+    "raw_snapshot_offline_readback_checks": {
+      "before": {
+        "decode_exit": 0,
+        "recorded_json_matches_raw_components": true
+      },
+      "candidate": {
+        "decode_exit": 0,
+        "recorded_json_matches_raw_components": true
+      },
+      "restored": {
+        "decode_exit": 0,
+        "recorded_json_matches_raw_components": true
+      }
+    },
+    "stats_source_extent_ns": [
+      1028052000000,
+      1088589000000
+    ],
+    "stats_real_counter_extent_ns": [
+      1207089518391,
+      1271812003392
+    ],
+    "interphase_gaps": [
+      {
+        "from": "baseline",
+        "to": "candidate",
+        "sim_gap_ns": 2193000000,
+        "real_gap_ns": 2439491941
+      },
+      {
+        "from": "candidate",
+        "to": "restored",
+        "sim_gap_ns": 2136000000,
+        "real_gap_ns": 2600710223
+      }
+    ],
+    "no_speed_profile_adoption": true,
+    "motion_quality_measured": false,
+    "person_detection_or_latency_measured": false,
+    "full_mission_time_savings_claimed": false
+  },
+  "installed_versions": {
+    "gz_sim": "8.11.0",
+    "gz_msgs": "10.3.2",
+    "gz_transport": "13.5.0"
+  },
+  "potential_efficiency_screen_met": true,
+  "faster_target_adopted": false,
+  "current_target_real_time_factor": 1.0,
+  "full_mission_PASS_claimed": false,
+  "motion_quality_measured": false,
+  "detector_rate_latency_measured": false,
+  "full_mission_time_savings_claimed": false,
+  "limitations": [
+    "One nonrandomized A-B-A sequence, unequal durations; not independent repeated trials.",
+    "No CPU trace; concurrent offline analysis may have changed CPU load.",
+    "No native/odometry motion capture: nonmoving describes declared no-motion protocol, not independent measured stopped acceptance.",
+    "No source RGB/depth/TF or neural-network latency cohort was recorded for this probe.",
+    "Wall-rate control and simulated-time callbacks must be revalidated before any faster-profile mission.",
+    "World-state reported_actual_real_time_factor=0 is not the statistics-counter rate measurement.",
+    "No continuous-capture assertion across query-to-statistics or interphase gaps."
+  ],
+  "reproduction": {
+    "analysis_helper_source": "# Offline, closed-input arithmetic only. No ROS or Gazebo initialization.\nrequire 'json'\nrequire 'digest'\nrequire 'open3'\nbase = File.expand_path(ARGV.fetch(0))\nabort 'run not closed successfully' unless File.read(File.join(base,'run.exit')).strip == '0'\ndef integer(v)\n  raise 'not an integer' unless v.is_a?(Integer) || (v.is_a?(String) && v.match?(/\\A[0-9]+\\z/))\n  Integer(v)\nend\ndef ns(row, key)\n  t = row.fetch(key, {}); sec = integer(t.fetch('sec',0)); nano = integer(t.fetch('nsec',0))\n  raise 'invalid protobuf timestamp' unless sec >= 0 && nano >= 0 && nano < 1_000_000_000\n  sec*1_000_000_000+nano\nend\nphases = %w[baseline candidate restored].to_h do |name|\n  rows = File.readlines(File.join(base,name+'-stats.jsonl'),chomp:true).reject(&:empty?).map{|line|JSON.parse(line)}\n  raise 'too few rows' if rows.size < 2\n  resets = %w[simTime realTime].to_h{|key|[key,rows.each_cons(2).count{|a,b|ns(b,key)<ns(a,key)}]}\n  resets['iterations'] = rows.each_cons(2).count{|a,b|integer(b.fetch('iterations'))<integer(a.fetch('iterations'))}\n  sim = ns(rows.last,'simTime')-ns(rows.first,'simTime'); real = ns(rows.last,'realTime')-ns(rows.first,'realTime')\n  raise 'invalid rate interval' unless sim>0 && real>0\n  [name,{'samples'=>rows.size,'first_sim_ns'=>ns(rows.first,'simTime'),'last_sim_ns'=>ns(rows.last,'simTime'),\n    'first_real_ns'=>ns(rows.first,'realTime'),'last_real_ns'=>ns(rows.last,'realTime'),\n    'first_iteration'=>integer(rows.first.fetch('iterations')),'last_iteration'=>integer(rows.last.fetch('iterations')),\n    'sim_delta_ns'=>sim,'real_delta_ns'=>real,'sim_delta_s'=>sim/1e9,'real_delta_s'=>real/1e9,\n    'achieved_rtf'=>sim.to_f/real,'counter_resets'=>resets,\n    'duplicate_sim_counters'=>rows.each_cons(2).count{|a,b|ns(a,'simTime')==ns(b,'simTime')},\n    'duplicate_real_counters'=>rows.each_cons(2).count{|a,b|ns(a,'realTime')==ns(b,'realTime')},\n    'step_ns_values'=>rows.map{|r|ns(r,'stepSize')}.uniq.sort,\n    'paused_rows'=>rows.count{|r|r.fetch('paused',false)==true}}]\nend\nsnapshots = %w[before candidate restored].to_h{|p|[p,JSON.parse(File.read(File.join(base,p+'.json')))]}\nexpected_targets={'before'=>1.0,'candidate'=>1.25,'restored'=>1.0}\nsnapshots.each{|name,s|raise 'snapshot values differ' unless s['desired_real_time_factor']==expected_targets[name] && s['max_step_size_s']==0.003 && s['gravity_m_s2']==[0.0,0.0,-9.8] && s['world_entity']==1}\nrequests = %w[candidate restore].to_h do |name|\n  text = File.read(File.join(base,name+'-request.txt')).strip\n  m = text.match(/\\Areal_time_factor:\\s*(\\S+)\\s+max_step_size:\\s*(\\S+)\\s+gravity:\\s*\\{x:\\s*(\\S+)\\s+y:\\s*(\\S+)\\s+z:\\s*(\\S+)\\}\\z/)\n  raise 'unexpected request payload' unless m\n  a=m.captures.map{|v|Float(v)};raise 'request not finite' unless a.all?(&:finite?)\n  raise 'request changed gravity/step/target' unless a==[(name=='candidate' ? 1.25 : 1.0),0.003,0.0,0.0,-9.8]\n  ack=File.read(File.join(base,name+'-ack.txt')).strip;raise 'nontrue ack' unless ack=='data: true'\n  [name,{'payload'=>text,'target'=>a[0],'max_step_size_s'=>a[1],'gravity_m_s2'=>a[2,3],'acknowledged_true'=>true}]\nend\ntool='/tmp/cse180-gz-rate-api-20261202/build/physics_snapshot'\nreadbacks=%w[before candidate restored].to_h do |name|\n  stdout,stderr,status=Open3.capture3(tool,'--read',File.join(base,name+'.pb'))\n  raise 'offline binary readback failed' unless status.success? && stderr.empty?\n  s=JSON.parse(stdout); expected=snapshots[name].reject{|k,_|%w[live_read_only_query_executed raw_snapshot_bytes].include?(k)}\n  raise 'saved raw component decode differs' unless s==expected\n  [name,{'decode_exit'=>status.exitstatus,'recorded_json_matches_raw_components'=>true}]\nend\na=phases['baseline']['achieved_rtf'];b=phases['candidate']['achieved_rtf'];c=phases['restored']['achieved_rtf']\ngain=b/a-1;restored=c/a-1\nout={'schema_version'=>1,'scope'=>'closed nonmoving A-B-A efficiency arithmetic; no motion/profile adoption',\n 'run_exit'=>0,'phases'=>phases,'candidate_gain_fraction_vs_baseline'=>gain,\n 'restored_difference_fraction_vs_baseline'=>restored,'candidate_gain_fraction_vs_restored'=>b/c-1,\n 'preregistered_potential_only_screen'=>{'minimum_gain_fraction'=>0.10,'maximum_restored_baseline_absolute_difference_fraction'=>0.10,\n   'gain_met'=>gain>=0.10,'restored_baseline_met'=>restored.abs<=0.10,'potential_only_screen_met'=>gain>=0.10 && restored.abs<=0.10},\n 'snapshots'=>snapshots,'request_and_ack_checks'=>requests,'raw_snapshot_offline_readback_checks'=>readbacks,\n 'stats_source_extent_ns'=>[phases['baseline']['first_sim_ns'],phases['restored']['last_sim_ns']],\n 'stats_real_counter_extent_ns'=>[phases['baseline']['first_real_ns'],phases['restored']['last_real_ns']],\n 'interphase_gaps'=>%w[baseline candidate].each_with_index.map{|name,i|n=%w[candidate restored][i];{'from'=>name,'to'=>n,'sim_gap_ns'=>phases[n]['first_sim_ns']-phases[name]['last_sim_ns'],'real_gap_ns'=>phases[n]['first_real_ns']-phases[name]['last_real_ns']}},\n 'no_speed_profile_adoption'=>true,'motion_quality_measured'=>false,'person_detection_or_latency_measured'=>false,'full_mission_time_savings_claimed'=>false}\nputs JSON.pretty_generate(out)\n",
+    "analysis_helper_sha256": "42085f55bd06d3d0890cbe858ca6887174d16d9b2ba7038d76bb7bd700ac7c92",
+    "command": [
+      "ruby",
+      "/tmp/cse180-rate-efficiency-analysis-20261202/analyze.rb",
+      "/tmp/cse180-validation/20261202-rate-efficiency-01"
+    ],
+    "analysis_sha256": "4e4954710da231e6caea68904dd032d72ccfb51f02d54b38509c0322ee3e2771",
+    "syntax_exit": 0,
+    "analysis_exit": 0,
+    "raw_snapshot_read_mode": "offline --read only; no transport initialized by analysis"
+  },
+  "primary_sources": {
+    "gazebo_runner": "https://github.com/gazebosim/gz-sim/blob/gz-sim8_8.11.0/src/SimulationRunner.cc#L351",
+    "gazebo_setter": "https://github.com/gazebosim/gz-sim/blob/gz-sim8_8.11.0/src/systems/user_commands/UserCommands.cc#L598",
+    "gazebo_snapshot": "https://github.com/gazebosim/gz-sim/blob/gz-sim8_8.11.0/src/systems/scene_broadcaster/SceneBroadcaster.cc#L595",
+    "nav2_timed_behavior": "https://github.com/ros-navigation/navigation2/blob/1.3.12/nav2_behaviors/include/nav2_behaviors/timed_behavior.hpp#L218"
+  },
+  "artifacts": [
+    {
+      "path": "/tmp/cse180-validation/20261202-rate-efficiency-01/baseline-stats.jsonl",
+      "bytes": 25295,
+      "sha256": "639b09e1233334e7262b3934d5eba1b8d38338234b402ccbb1d464e75ab9aee6"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-rate-efficiency-01/baseline-stats.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-rate-efficiency-01/before.json",
+      "bytes": 329,
+      "sha256": "6eced51a6b521e9aeb7070dbaab11dba3a1c11ac74e16973619c1c22c10c63e7"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-rate-efficiency-01/before.pb",
+      "bytes": 156561,
+      "sha256": "cae33dcc9387c2cac286784b5e81d4a60efe45384f7f70500bd7a8c6beaba61e"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-rate-efficiency-01/candidate-ack.txt",
+      "bytes": 12,
+      "sha256": "46eeeedc969f106320d874ff0cb0c5c1ea169952665865f64b8f5318d626c8a3"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-rate-efficiency-01/candidate-request.txt",
+      "bytes": 77,
+      "sha256": "60d2e14c8d655aadda76a77dcd768c6933989b4d4cd7a4517c703fda923ffac6"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-rate-efficiency-01/candidate-stats.jsonl",
+      "bytes": 50855,
+      "sha256": "1b413590ff5f8d9583a15074037110f2d56af2916f9ded01dc7ce24ae022ee5a"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-rate-efficiency-01/candidate-stats.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-rate-efficiency-01/candidate.json",
+      "bytes": 331,
+      "sha256": "b9a0c5415ed429cfd0e496e8bb2b33ad4a016710eca4fd26f7a99c91f8941933"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-rate-efficiency-01/candidate.pb",
+      "bytes": 156556,
+      "sha256": "242f0b2e636fb41ccacaa79d954635ae2b8e7e218b9d576af417cf5b01b6b97a"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-rate-efficiency-01/existing-search-at-start.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-rate-efficiency-01/existing-search.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-rate-efficiency-01/protocol.json",
+      "bytes": 573,
+      "sha256": "71b286f98d07312a0c287504f8f91629497df8d3e9f02ffa4b1886381e266850"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-rate-efficiency-01/query-before.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-rate-efficiency-01/restore-ack.txt",
+      "bytes": 12,
+      "sha256": "46eeeedc969f106320d874ff0cb0c5c1ea169952665865f64b8f5318d626c8a3"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-rate-efficiency-01/restore-request.txt",
+      "bytes": 76,
+      "sha256": "2601d3041169167d32a2f9bb30ddc16277fd6e06864b1342f35c775c0c7dd820"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-rate-efficiency-01/restored-stats.jsonl",
+      "bytes": 25464,
+      "sha256": "acbd1894286bc21d793b901b30374280f8ecb41232bed295d96575383c18e27f"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-rate-efficiency-01/restored-stats.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-rate-efficiency-01/restored.json",
+      "bytes": 329,
+      "sha256": "f27a73c00e8c9a9bc94ece79aaeb9092e8de76a23aea1285415723ba7811eaf2"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-rate-efficiency-01/restored.pb",
+      "bytes": 156558,
+      "sha256": "bfbaa31d1a54ceb132177cd6f464a173e6d350a1524ec2207a473025a5891e0a"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-rate-efficiency-01/run.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-rate-efficiency-01/run.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-rate-efficiency-01/run.sh",
+      "bytes": 2812,
+      "sha256": "97ce70a5e9971faffda9c6327428ce0b8712d433df75e323c4159d7a587904f4"
+    },
+    {
+      "path": "/tmp/cse180-rate-efficiency-analysis-20261202/analyze.rb",
+      "bytes": 5114,
+      "sha256": "42085f55bd06d3d0890cbe858ca6887174d16d9b2ba7038d76bb7bd700ac7c92"
+    },
+    {
+      "path": "/tmp/cse180-rate-efficiency-analysis-20261202/analysis.json",
+      "bytes": 5411,
+      "sha256": "4e4954710da231e6caea68904dd032d72ccfb51f02d54b38509c0322ee3e2771"
+    },
+    {
+      "path": "/tmp/cse180-gz-rate-api-20261202/manifest.json",
+      "bytes": 4072,
+      "sha256": "2f9c9d888ed5141b0839dab5ef1a84b27233008cb5276e4994de072ae1b9b0a3"
+    },
+    {
+      "path": "/tmp/cse180-gz-rate-api-20261202/README.md",
+      "bytes": 7188,
+      "sha256": "f3776f38c95e4fde7f4e96d6d965def0ca01bee6d10418841ca368368970143e"
+    },
+    {
+      "path": "/tmp/cse180-gz-rate-api-20261202/physics_snapshot.cpp",
+      "bytes": 6155,
+      "sha256": "9abb43a2f29c79e886345f5c23eeb271eb855d0aeb507284e1811229d162f676"
+    },
+    {
+      "path": "/tmp/cse180-gz-rate-api-20261202/CMakeLists.txt",
+      "bytes": 443,
+      "sha256": "694949cde5562169c1d02dbd48cdded6e38caee77eb84000cf042da13aa23538"
+    },
+    {
+      "path": "/tmp/cse180-gz-rate-api-20261202/build/physics_snapshot",
+      "bytes": 1241320,
+      "sha256": "a43ad24388e562f1bccc9b77324a77d34336f3ec7bbd7e3dd89e37bc65d40164"
+    },
+    {
+      "path": "/tmp/cse180-gz-rate-api-20261202/configure.log",
+      "bytes": 12802,
+      "sha256": "f8c3e386f42b7c78b49064ea0500c8cbb83a539cf248bd4a74ec02bdbc29d94a"
+    },
+    {
+      "path": "/tmp/cse180-gz-rate-api-20261202/build.log",
+      "bytes": 166,
+      "sha256": "b842773ac2bb754e6534cf921e081f6fc855834b8d0ca65a229321953d898285"
+    },
+    {
+      "path": "/tmp/cse180-gz-rate-api-20261202/self-test.json",
+      "bytes": 58,
+      "sha256": "1e7819d759de485a55ffcc0d4c4754edc62cb30cf5c7bec5f7e6637850299006"
+    },
+    {
+      "path": "/tmp/cse180-gz-rate-api-20261202/SimulationRunner.cc",
+      "bytes": 50151,
+      "sha256": "b1b4fc9d2ae64f37567c94a016db6bdced3c54c06b8809a2e75ad8a1a5df6658"
+    },
+    {
+      "path": "/tmp/cse180-gz-rate-api-20261202/UserCommands.cc",
+      "bytes": 56502,
+      "sha256": "f2c2cfc71f3d0896d1bb4f0fb9c5f61293f73a7a226785208eca6857b672b2fc"
+    },
+    {
+      "path": "/tmp/cse180-gz-rate-api-20261202/SceneBroadcaster.cc",
+      "bytes": 49044,
+      "sha256": "37ad0e1cee35c41b71bd53db719eebacd83410d38e83d6407a2c4f463aa2a5d5"
+    },
+    {
+      "path": "/opt/ros/jazzy/opt/gz_msgs_vendor/share/gz/gz-msgs10/protos/gz/msgs/physics.proto",
+      "bytes": 1913,
+      "sha256": "33a276599d521ecfea29d43a83662c423cd7bd739ce66f0207bfbb821d31c220"
+    },
+    {
+      "path": "/opt/ros/jazzy/opt/gz_msgs_vendor/share/gz/gz-msgs10/protos/gz/msgs/serialized_map.proto",
+      "bytes": 2182,
+      "sha256": "72518562d1e84b3088a15762bd3908f07c07010828c2b2b7e42edac519db0f16"
+    },
+    {
+      "path": "/opt/ros/jazzy/include/nav2_behaviors/timed_behavior.hpp",
+      "bytes": 9432,
+      "sha256": "17616ea367f798607a17c34e64e32bca6dda6a679560bb05173a18494d72dd22"
+    }
+  ]
+}
