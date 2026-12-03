@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "gate_id": "A4",
+  "status": "PASS",
+  "source_identity": "9df914eff7fb3b392d304bee9d4e5b49290f95eeb15444d72a981e563c8bdb82",
+  "source_commit": "0484a594376f1d200d0af7414e75644df725087b",
+  "scenario_id": "default-world",
+  "observed_at_utc": "2026-12-03T10:34:37.029284Z",
+  "summary": "Actual current-source live C++ contract metrics alltrue; current source/SimTime/camera/AMCL/map/TF verified.",
+  "evidence": [
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/depth10-contract-motion-markers-20261203.md",
+      "sha256": "e90f4bcc9eb6814e027dd83ea39b8cb3e996870c8118b90b9c5098e261bf823f",
+      "bytes": 3358
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/data/depth10-contract-motion-markers-20261203.json",
+      "sha256": "8887cfa8e3e7884ebbb5c25c474439e5c35a56fa06b5544ca25397afdf479d3e",
+      "bytes": 18547
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/depth10-live-validation-20261203.md",
+      "sha256": "20fdca4f38d79ef086a139b72ed0f0a18e0c9c9a89976978a8ca727e5d4b5ef6",
+      "bytes": 8048
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-live-regression-01/source-safety-v2.json",
+      "sha256": "1eefb7fc275d1b52feff925d2328de3445ba37b8814ab29c97155432b3833838",
+      "bytes": 222723
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-live-regression-01/search-parameters.yaml",
+      "sha256": "b8d8e957d7083daac1c623b3cf66566f0936e34e0e5cbad621325a3fbf8855d5",
+      "bytes": 1772
+    },
+    {
+      "path": "/tmp/cse180-depth10-trial01-closed-analysis-20261203/independent-review.json",
+      "sha256": "df04a989be8f742e6bcd166ef14121d368f95b29bb683e0fe2bf73c772eb2437",
+      "bytes": 7929
+    }
+  ],
+  "metrics": {
+    "amcl_verified": true,
+    "camera_contract": true,
+    "clock_progression": true,
+    "map_verified": true,
+    "simulated_time": true,
+    "tf_chain": true
+  }
+}

@@ -1,0 +1,568 @@
+{
+  "source_identity": "9df914eff7fb3b392d304bee9d4e5b49290f95eeb15444d72a981e563c8bdb82",
+  "utc": "2026-12-03T10:34:35.817288+00:00",
+  "scope": "A4livecontract; B2kernel+realmarkers+late-subscriber subset; B3measured bounded currentmotion traces with allactualpointadmissionscorroborated. Not fullroute/F3F4epoch/wholetransportcontinuity.",
+  "qualifications": [
+    {
+      "run": "/tmp/cse180-validation/20261203-depth10-live-regression-01",
+      "closed_summary": "/tmp/cse180-depth10-trial01-closed-analysis-20261203/summary.json",
+      "a4_actual_metrics": {
+        "amcl_verified": true,
+        "camera_contract": true,
+        "clock_progression": true,
+        "map_verified": true,
+        "simulated_time": true,
+        "tf_chain": true
+      },
+      "b3_actual_metrics": {
+        "bounded_history": true,
+        "image_time_tf": true,
+        "max_latency_sim_sec": 0.459,
+        "perception_during_motion": true,
+        "preserved_headers": true,
+        "processed_images": 116,
+        "processing_rate_sim_hz": 1.9999652179962089
+      },
+      "history_original_flags": {
+        "pass": true,
+        "all_inputs_available": false,
+        "production_no_fake_points_verified": false,
+        "b3_acceptance_gate_pass_claimed": false
+      },
+      "saved_array_count": 715,
+      "array_arrival_age_sim_sec": {
+        "median": 0.318,
+        "p95": 0.399,
+        "maximum": 0.456
+      },
+      "motion_exposure_metrics": {
+        "arrival_age_sim_sec": {
+          "count": 26,
+          "maximum": 0.396,
+          "median": 0.312,
+          "minimum": 0.23700000000000002,
+          "p95": 0.36600000000000005
+        },
+        "exposure_sim_sec": 12.450000000000188,
+        "exposure_wall_sec": 16.378064229999975,
+        "processed": {
+          "count": 26,
+          "first_source_ns": 15642402000000,
+          "last_source_ns": 15685401000000,
+          "source_span_sim_hz": 0.5814088699737203,
+          "wall_hz": 0.28566356472946763
+        },
+        "processed_per_exposure_sim_sec": 2.088353413654587,
+        "processed_per_exposure_wall_sec": 1.5874891949913936
+      },
+      "actual_admission_crosscheck": "/tmp/cse180-depth10-trial01-closed-analysis-20261203/actual-admission-crosscheck.json",
+      "actual_admission_crosscheck_flags": {
+        "scope": "Bounded CLOSED01 actual-production-admission corroboration; offline eligibility never counts as production admission or reconstructs internal Search input availability. No injected-F4/dropout or marker-reset/reconnect acceptance inferred.",
+        "source_identity": "9df914eff7fb3b392d304bee9d4e5b49290f95eeb15444d72a981e563c8bdb82",
+        "raw_depth_cap_m": 10.0,
+        "logged_map_rounding_euclidean_tolerance_m": 0.0008660264037844386,
+        "actual_logged_admissions": 96,
+        "matched_one_to_one_admissions": 96,
+        "distinct_admitted_source_images": 96,
+        "all_actual_admissions_have_real_NN_same_image_headers_timestamp_matched_depth_CPP_cap10_and_image_time_TF": true,
+        "maximum_logged_vs_raw_CPP_map_difference_m": 0.0007084065408608886,
+        "maximum_depth_delta_ns": 0,
+        "moving_admissions_observed_nearest_odom_within50ms": 54,
+        "rejected_real_boxes_credited_as_admissions_by_this_review": 0
+      },
+      "raw_marker_snapshot_count": 186,
+      "raw_marker_invalid": [],
+      "stable_final_IDs": [
+        {
+          "id": 0,
+          "ADD_messages": 173,
+          "distinct_publish_stamps": 172,
+          "atleast2_snapshots_same_ID": true,
+          "last": {
+            "receipt_ns": 15975963000000,
+            "source_ns": 15975960000000,
+            "frame": "map",
+            "ns": "confirmed_people",
+            "id": 0,
+            "type": 2,
+            "action": 0,
+            "translation": [
+              1.0917062098820352,
+              -0.8821517582332772,
+              0.854513331572664
+            ],
+            "quaternion": [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "scale": [
+              0.35,
+              0.35,
+              0.35
+            ],
+            "color": [
+              0.15000000596046448,
+              0.8999999761581421,
+              0.30000001192092896,
+              1.0
+            ],
+            "lifetime": [
+              0,
+              0
+            ],
+            "frame_locked": false,
+            "texture_resource": "",
+            "text": "person 0 (96 images)",
+            "mesh_resource": "",
+            "mesh_embedded_materials": false
+          }
+        }
+      ],
+      "actual_confirmed_sources": [
+        {
+          "id": 0,
+          "reported_images": 96,
+          "actual_logged_distinct_sources": [
+            15676902000000,
+            15677400000000,
+            15677901000000,
+            15678402000000,
+            15678900000000,
+            15679401000000,
+            15679902000000,
+            15680400000000,
+            15680901000000,
+            15681402000000,
+            15681900000000,
+            15682401000000,
+            15682902000000,
+            15683400000000,
+            15683901000000,
+            15684402000000,
+            15684900000000,
+            15685401000000,
+            15685902000000,
+            15686400000000,
+            15686901000000,
+            15687402000000,
+            15687900000000,
+            15688401000000,
+            15688902000000,
+            15689400000000,
+            15689901000000,
+            15690402000000,
+            15690900000000,
+            15691401000000,
+            15750402000000,
+            15750900000000,
+            15751401000000,
+            15751902000000,
+            15752400000000,
+            15752901000000,
+            15753402000000,
+            15753900000000,
+            15754401000000,
+            15767901000000,
+            15768402000000,
+            15768900000000,
+            15769401000000,
+            15769902000000,
+            15770400000000,
+            15770901000000,
+            15771402000000,
+            15771900000000,
+            15772401000000,
+            15772902000000,
+            15773400000000,
+            15773901000000,
+            15774402000000,
+            15774900000000,
+            15775401000000,
+            15775902000000,
+            15776400000000,
+            15776901000000,
+            15777402000000,
+            15777900000000,
+            15778401000000,
+            15778902000000,
+            15779400000000,
+            15779901000000,
+            15780402000000,
+            15780900000000,
+            15781401000000,
+            15781902000000,
+            15843900000000,
+            15844401000000,
+            15844902000000,
+            15845400000000,
+            15845901000000,
+            15846402000000,
+            15846900000000,
+            15847401000000,
+            15847902000000,
+            15848400000000,
+            15848901000000,
+            15849402000000,
+            15849900000000,
+            15850401000000,
+            15850902000000,
+            15851400000000,
+            15851901000000,
+            15852402000000,
+            15852900000000,
+            15853401000000,
+            15853902000000,
+            15854400000000,
+            15854901000000,
+            15855402000000,
+            15855900000000,
+            15856401000000,
+            15856902000000,
+            15857400000000
+          ],
+          "single_epoch_verified": true,
+          "atleast_two_actual_logged_images": true
+        }
+      ],
+      "raw_reported_losses": 5
+    },
+    {
+      "run": "/tmp/cse180-validation/20261203-depth10-cropped-point-02",
+      "closed_summary": "/tmp/cse180-depth10-trial02-closed-analysis-20261203/summary.json",
+      "a4_actual_metrics": {
+        "amcl_verified": true,
+        "camera_contract": true,
+        "clock_progression": true,
+        "map_verified": true,
+        "simulated_time": true,
+        "tf_chain": true
+      },
+      "b3_actual_metrics": {
+        "bounded_history": true,
+        "image_time_tf": true,
+        "max_latency_sim_sec": 0.465,
+        "perception_during_motion": true,
+        "preserved_headers": true,
+        "processed_images": 115,
+        "processing_rate_sim_hz": 2.0
+      },
+      "history_original_flags": {
+        "pass": true,
+        "all_inputs_available": false,
+        "production_no_fake_points_verified": false,
+        "b3_acceptance_gate_pass_claimed": false
+      },
+      "saved_array_count": 708,
+      "array_arrival_age_sim_sec": {
+        "median": 0.318,
+        "p95": 0.396,
+        "maximum": 0.465
+      },
+      "motion_exposure_metrics": {
+        "arrival_age_sim_sec": {
+          "count": 94,
+          "maximum": 0.465,
+          "median": 0.321,
+          "minimum": 0.21600000000000003,
+          "p95": 0.41700000000000004
+        },
+        "exposure_sim_sec": 47.25300000000152,
+        "exposure_wall_sec": 63.7864304789999,
+        "processed": {
+          "count": 94,
+          "first_source_ns": 16080900000000,
+          "last_source_ns": 16127400000000,
+          "source_span_sim_hz": 2.0,
+          "wall_hz": 1.0328412409396184
+        },
+        "processed_per_exposure_sim_sec": 1.9892916851839455,
+        "processed_per_exposure_wall_sec": 1.4736676640174617
+      },
+      "actual_admission_crosscheck": "/tmp/cse180-depth10-trial02-closed-analysis-20261203/actual-admission-crosscheck.json",
+      "actual_admission_crosscheck_flags": {
+        "scope": "Bounded CLOSED02 actual-production-admission corroboration; offline eligibility never counts as production admission or reconstructs internal Search input availability. No injected-F4/dropout or marker-reset/reconnect acceptance inferred.",
+        "source_identity": "9df914eff7fb3b392d304bee9d4e5b49290f95eeb15444d72a981e563c8bdb82",
+        "raw_depth_cap_m": 10.0,
+        "logged_map_rounding_euclidean_tolerance_m": 0.0008660264037844386,
+        "actual_logged_admissions": 128,
+        "matched_one_to_one_admissions": 128,
+        "distinct_admitted_source_images": 128,
+        "all_actual_admissions_have_real_NN_same_image_headers_timestamp_matched_depth_CPP_cap10_and_image_time_TF": true,
+        "maximum_logged_vs_raw_CPP_map_difference_m": 0.0007721468826809635,
+        "maximum_depth_delta_ns": 0,
+        "moving_admissions_observed_nearest_odom_within50ms": 85,
+        "rejected_real_boxes_credited_as_admissions_by_this_review": 0
+      },
+      "raw_marker_snapshot_count": 218,
+      "raw_marker_invalid": [],
+      "stable_final_IDs": [
+        {
+          "id": 0,
+          "ADD_messages": 211,
+          "distinct_publish_stamps": 211,
+          "atleast2_snapshots_same_ID": true,
+          "last": {
+            "receipt_ns": 16415250000000,
+            "source_ns": 16415250000000,
+            "frame": "map",
+            "ns": "confirmed_people",
+            "id": 0,
+            "type": 2,
+            "action": 0,
+            "translation": [
+              1.1941618960066183,
+              -0.8646381237297406,
+              0.8302477411313666
+            ],
+            "quaternion": [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "scale": [
+              0.35,
+              0.35,
+              0.35
+            ],
+            "color": [
+              0.15000000596046448,
+              0.8999999761581421,
+              0.30000001192092896,
+              1.0
+            ],
+            "lifetime": [
+              0,
+              0
+            ],
+            "frame_locked": false,
+            "texture_resource": "",
+            "text": "person 0 (128 images)",
+            "mesh_resource": "",
+            "mesh_embedded_materials": false
+          }
+        }
+      ],
+      "actual_confirmed_sources": [
+        {
+          "id": 0,
+          "reported_images": 128,
+          "actual_logged_distinct_sources": [
+            16091400000000,
+            16092900000000,
+            16093401000000,
+            16094400000000,
+            16094901000000,
+            16095402000000,
+            16095900000000,
+            16096902000000,
+            16097400000000,
+            16097901000000,
+            16098402000000,
+            16098900000000,
+            16099401000000,
+            16100400000000,
+            16100901000000,
+            16101402000000,
+            16101900000000,
+            16102401000000,
+            16102902000000,
+            16103400000000,
+            16103901000000,
+            16104402000000,
+            16104900000000,
+            16217400000000,
+            16217901000000,
+            16218402000000,
+            16218900000000,
+            16219401000000,
+            16219902000000,
+            16220400000000,
+            16220901000000,
+            16221402000000,
+            16221900000000,
+            16222401000000,
+            16222902000000,
+            16223400000000,
+            16225401000000,
+            16287900000000,
+            16288401000000,
+            16288902000000,
+            16289400000000,
+            16289901000000,
+            16290900000000,
+            16291401000000,
+            16291902000000,
+            16292400000000,
+            16292901000000,
+            16293402000000,
+            16299900000000,
+            16300401000000,
+            16300902000000,
+            16301400000000,
+            16301901000000,
+            16302402000000,
+            16302900000000,
+            16303401000000,
+            16303902000000,
+            16304400000000,
+            16304901000000,
+            16305402000000,
+            16305900000000,
+            16306401000000,
+            16306902000000,
+            16307400000000,
+            16307901000000,
+            16308402000000,
+            16308900000000,
+            16309401000000,
+            16309902000000,
+            16310400000000,
+            16310901000000,
+            16311402000000,
+            16311900000000,
+            16312401000000,
+            16312902000000,
+            16313400000000,
+            16314402000000,
+            16314900000000,
+            16315401000000,
+            16315902000000,
+            16316400000000,
+            16316901000000,
+            16317402000000,
+            16317900000000,
+            16318401000000,
+            16318902000000,
+            16319400000000,
+            16319901000000,
+            16320402000000,
+            16320900000000,
+            16321401000000,
+            16321902000000,
+            16322400000000,
+            16322901000000,
+            16323402000000,
+            16323900000000,
+            16324401000000,
+            16324902000000,
+            16359900000000,
+            16360401000000,
+            16360902000000,
+            16361400000000,
+            16361901000000,
+            16362402000000,
+            16362900000000,
+            16363401000000,
+            16363902000000,
+            16364400000000,
+            16364901000000,
+            16365402000000,
+            16365900000000,
+            16366401000000,
+            16366902000000,
+            16367400000000,
+            16367901000000,
+            16368402000000,
+            16368900000000,
+            16369401000000,
+            16369902000000,
+            16370400000000,
+            16370901000000,
+            16371402000000,
+            16371900000000,
+            16372401000000,
+            16372902000000,
+            16373400000000,
+            16373901000000,
+            16374402000000
+          ],
+          "single_epoch_verified": true,
+          "atleast_two_actual_logged_images": true
+        }
+      ],
+      "raw_reported_losses": 4
+    }
+  ],
+  "marker_late_subscribers": {
+    "utc": "2026-12-03T10:32:06Z",
+    "scope": "Two distinct late-joining C++ reliable/transient-local subscriber instances while the same actual currentSearch publisher runs. Markers-only subset; original wider History flags/exit retained, no wider receiverPASS.",
+    "source_identity": "9df914eff7fb3b392d304bee9d4e5b49290f95eeb15444d72a981e563c8bdb82",
+    "marker_reconnect_subset_pass": true,
+    "observations": [
+      {
+        "trial": 1,
+        "actual_exit": 0,
+        "whole_original_pass": true,
+        "whole_a4_pass": true,
+        "whole_b3_pass": true,
+        "collection_completed": true,
+        "marker_arrays": 18,
+        "deleteall_snapshots": 18,
+        "marker_ids": [
+          "confirmed_people:0"
+        ],
+        "marker_positions": {
+          "confirmed_people:0": {
+            "frame": "map",
+            "stamp_ns": 16988190000000,
+            "x": 1.1619808127524804,
+            "y": -0.8625359689927568,
+            "z": 0.8685922036276577
+          }
+        },
+        "invalid_markers": 0,
+        "original_rejections": {
+          "historical_tf_unavailable": 2,
+          "rgb_header_missing": 1
+        },
+        "actual_owner_survivors": 0,
+        "marker_subset_pass": true
+      },
+      {
+        "trial": 2,
+        "actual_exit": 1,
+        "whole_original_pass": false,
+        "whole_a4_pass": false,
+        "whole_b3_pass": false,
+        "collection_completed": true,
+        "marker_arrays": 5,
+        "deleteall_snapshots": 5,
+        "marker_ids": [
+          "confirmed_people:0"
+        ],
+        "marker_positions": {
+          "confirmed_people:0": {
+            "frame": "map",
+            "stamp_ns": 17002890000000,
+            "x": 1.1633893001644893,
+            "y": -0.8649161491981465,
+            "z": 0.8643034763164478
+          }
+        },
+        "invalid_markers": 0,
+        "original_rejections": {
+          "depth_match_missing": 3
+        },
+        "actual_owner_survivors": 0,
+        "marker_subset_pass": true
+      }
+    ]
+  },
+  "earlier_marker_attempts": {
+    "first_snapshot_count": 4,
+    "second_snapshot_count": 0,
+    "second_joined_after_Search_retired": true,
+    "broader_original_whole_pass_both": false,
+    "not_used_as_reconnect_success": true
+  },
+  "kernel_test_evidence": "Current same-source test_perception XML in B1 evidence: .6inclusiveassociation, two-distinct-imageconfirmation/same-image-duplicate handling andTrackStoreclear; no actualclosepair/epochfault pass inferred.",
+  "remaining_limits": [
+    "Both full default-world scorers remain1/misswalking because smoke only.",
+    "No injectedpositiveTF/depthloss or epochfault acceptance inferred.",
+    "Rawreported5+4loss means completeinputdeliverycontinuityunverified.",
+    "Two15wallmarkerobservers broaderHistoryflags/exits0and1 retained; onlydeclaredmarker subset accepted."
+  ]
+}

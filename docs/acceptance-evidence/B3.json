@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "gate_id": "B3",
+  "status": "PASS",
+  "source_identity": "9df914eff7fb3b392d304bee9d4e5b49290f95eeb15444d72a981e563c8bdb82",
+  "source_commit": "0484a594376f1d200d0af7414e75644df725087b",
+  "scenario_id": "default-world",
+  "observed_at_utc": "2026-12-03T10:34:38.943679Z",
+  "summary": "Two bounded real-motion traces:224actual admissions corroborated to raw NN/RGB/depth10/image-timeTF; actual timing measured. No whole-trace delivery, F4 fault or full-workload claim.",
+  "evidence": [
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/depth10-contract-motion-markers-20261203.md",
+      "sha256": "e90f4bcc9eb6814e027dd83ea39b8cb3e996870c8118b90b9c5098e261bf823f",
+      "bytes": 3358
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/data/depth10-contract-motion-markers-20261203.json",
+      "sha256": "8887cfa8e3e7884ebbb5c25c474439e5c35a56fa06b5544ca25397afdf479d3e",
+      "bytes": 18547
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/depth10-live-validation-20261203.md",
+      "sha256": "20fdca4f38d79ef086a139b72ed0f0a18e0c9c9a89976978a8ca727e5d4b5ef6",
+      "bytes": 8048
+    },
+    {
+      "path": "/tmp/cse180-depth10-trial01-closed-analysis-20261203/actual-admission-crosscheck.json",
+      "sha256": "adb9f0d7d38f2fb286ceb07dbf83035d42a5ede3cffb9d17d5c3d7a6f016acee",
+      "bytes": 43601
+    },
+    {
+      "path": "/tmp/cse180-depth10-trial02-closed-analysis-20261203/actual-admission-crosscheck.json",
+      "sha256": "95fee487c7aefedb35f5533029496f37d3dbd70883f5d56a9d8def3c24b9c463",
+      "bytes": 55791
+    },
+    {
+      "path": "/tmp/cse180-depth10-trial01-closed-analysis-20261203/independent-review.json",
+      "sha256": "df04a989be8f742e6bcd166ef14121d368f95b29bb683e0fe2bf73c772eb2437",
+      "bytes": 7929
+    },
+    {
+      "path": "/tmp/cse180-depth10-trial02-closed-analysis-20261203/independent-review.json",
+      "sha256": "f8626a1281d358ff4e05ab4d3287db56c36cbbd5312fed0c8cd861c143a04098",
+      "bytes": 12809
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-live-regression-01/source-safety-v2.json",
+      "sha256": "1eefb7fc275d1b52feff925d2328de3445ba37b8814ab29c97155432b3833838",
+      "bytes": 222723
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-cropped-point-02/source-safety-v2.json",
+      "sha256": "7a6e321fef49fb637142d60b2f38b3ef1a38749ce9a0889b2481c92442369328",
+      "bytes": 225788
+    }
+  ],
+  "metrics": {
+    "perception_during_motion": true,
+    "image_time_tf": true,
+    "preserved_headers": true,
+    "bounded_history": true,
+    "no_fake_points": true,
+    "processed_images": 1423,
+    "processing_rate_sim_hz": 1.9999652179962089,
+    "max_latency_sim_sec": 0.498,
+    "actual_admissions_checked": 224,
+    "scope": "Bounded observed two motion traces; allactualadmissionsmatched; no untested F3/F4/epoch or wholefull workload claim",
+    "original_history_production_no_fake_points_verified": false
+  }
+}
