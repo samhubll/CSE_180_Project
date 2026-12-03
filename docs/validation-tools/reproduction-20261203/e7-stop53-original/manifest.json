@@ -1,0 +1,269 @@
+{
+  "scope": "FROZEN NEW static capture wrapper; no runtime/source/build/fixture/Git actions",
+  "recorded_utc": "2026-12-03T13:14:29.044362+00:00",
+  "parent_source_identity": "9df914eff7fb3b392d304bee9d4e5b49290f95eeb15444d72a981e563c8bdb82",
+  "private_variant_source_identity": "d4bbdd25ca1e8bac5ec983eccc5ee32079d4828b4faa554fa9d6c8aed5b55e80",
+  "route_index": 52,
+  "global_stop": 53,
+  "source_XY_gate_m": 0.05,
+  "route_modified": false,
+  "fixture": "one newly verified e7-north-female only",
+  "actual_fixture_native_id": null,
+  "actual_fixture_result": null,
+  "launch_approved": false,
+  "runtime_result": null,
+  "acceptance_claimed": false,
+  "E7_pass_claimed": false,
+  "binding_pure_checks": 20,
+  "unchanged_terminal_pure_checks": 8,
+  "all_static_checks_pass": true,
+  "original_E6_capture_checks_preserved": 14,
+  "added_normal_home_and_exact_long_view_checks": 2,
+  "new_files": [
+    {
+      "path": "/tmp/cse180-e7-stop53-current-d4-run-20261203/README.md",
+      "bytes": 4817,
+      "sha256": "5e30fa7fdc5934c9edfa2a32df3c84157a746e5f84b41c8f7c7196896f692e23"
+    },
+    {
+      "path": "/tmp/cse180-e7-stop53-current-d4-run-20261203/bag-qos.yaml",
+      "bytes": 726,
+      "sha256": "b68e8fd35d09ac6c84554747e494f136b430d3efa54de3eee9515ddc94d583b2"
+    },
+    {
+      "path": "/tmp/cse180-e7-stop53-current-d4-run-20261203/binding-tests.json",
+      "bytes": 2894,
+      "sha256": "265fea5761d585f9be2636dce0dea2dfacba4ea9bd98ad9b9267cb1168759b7c"
+    },
+    {
+      "path": "/tmp/cse180-e7-stop53-current-d4-run-20261203/binding-tests.rb",
+      "bytes": 3840,
+      "sha256": "43d1d9e3cfb925bfdd543d0ae658d7818b1cc184fd176c8e7e44725453f31ed9"
+    },
+    {
+      "path": "/tmp/cse180-e7-stop53-current-d4-run-20261203/binding-tests.rb.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-e7-stop53-current-d4-run-20261203/binding-tests.rb.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/cse180-e7-stop53-current-d4-run-20261203/bindings.rb",
+      "bytes": 2988,
+      "sha256": "c7995ac552b1589c9907bfd73f1c22f2f6e1ba84158e1eb95d37afeb7349c7b9"
+    },
+    {
+      "path": "/tmp/cse180-e7-stop53-current-d4-run-20261203/check-closed.rb",
+      "bytes": 5664,
+      "sha256": "16341c2de8c8366750e598a9bb597de012d662dbb9b7fe6a457ff49851ecf521"
+    },
+    {
+      "path": "/tmp/cse180-e7-stop53-current-d4-run-20261203/driver.sh",
+      "bytes": 7872,
+      "sha256": "972bf369526a3e42ed93e95eea679fe21c70b2b6e184ae4d71daab2f4d270c54"
+    },
+    {
+      "path": "/tmp/cse180-e7-stop53-current-d4-run-20261203/preflight.rb",
+      "bytes": 5803,
+      "sha256": "7c14fd678098ba935f5c37c5857704d1ceab066d730b2fd2ae125d4ed7875a34"
+    },
+    {
+      "path": "/tmp/cse180-e7-stop53-current-d4-run-20261203/process.rb",
+      "bytes": 1304,
+      "sha256": "b5d6b9da5fa999347341e43f3911f64c95c717dbb597bc2e456bc49fb4b40089"
+    },
+    {
+      "path": "/tmp/cse180-e7-stop53-current-d4-run-20261203/profile-preflight.sh",
+      "bytes": 5004,
+      "sha256": "c39490952162d16d47cd6f808e5e2167a8c6506b55a33c3dc1a36d758b4ca92b"
+    },
+    {
+      "path": "/tmp/cse180-e7-stop53-current-d4-run-20261203/readiness.rb",
+      "bytes": 1811,
+      "sha256": "bab2377216772c1fbb064847ca285654c88bdc8fffe1026e38d2d3069c69f60a"
+    },
+    {
+      "path": "/tmp/cse180-e7-stop53-current-d4-run-20261203/root-review.example.json",
+      "bytes": 2010,
+      "sha256": "9011b511f17d6acc7aae7978c6eb54250e11c76414e8e36f997e2cb001fd48bb"
+    },
+    {
+      "path": "/tmp/cse180-e7-stop53-current-d4-run-20261203/run.sh",
+      "bytes": 653,
+      "sha256": "7d10b0d36b1fbe09672ad5fb6f80808893983ae791a5dbbb405a0e87b843bee4"
+    },
+    {
+      "path": "/tmp/cse180-e7-stop53-current-d4-run-20261203/signal-owned.rb",
+      "bytes": 364,
+      "sha256": "f73f3dbb30c9ff14fd67a386dcf94e126b0827302681c133a2a3700dc94c3f1f"
+    },
+    {
+      "path": "/tmp/cse180-e7-stop53-current-d4-run-20261203/static-checks.json",
+      "bytes": 4576,
+      "sha256": "99d04c5ea8e92d5b7dbb389725cc2fe1380fbe8d1bdc008d29e12e46ba0f5d05"
+    },
+    {
+      "path": "/tmp/cse180-e7-stop53-current-d4-run-20261203/syntax-driver.sh-DEPTH10.rb",
+      "bytes": 325,
+      "sha256": "fdbf96bb94605896dcd85b289aa238b37286f9cadc51ff9d0b609b46652281b2"
+    },
+    {
+      "path": "/tmp/cse180-e7-stop53-current-d4-run-20261203/syntax-driver.sh-RUBY.rb",
+      "bytes": 153,
+      "sha256": "56e51e1d6036ccd042ca3957e98ee3a45833839477923442156aa99da3bcef97"
+    },
+    {
+      "path": "/tmp/cse180-e7-stop53-current-d4-run-20261203/syntax-profile-preflight.sh-BEHAVIOR.rb",
+      "bytes": 233,
+      "sha256": "7ec829b893ba453421691ac5f899926b2cfc904497398590f53ebb67fadd3f4a"
+    },
+    {
+      "path": "/tmp/cse180-e7-stop53-current-d4-run-20261203/syntax-profile-preflight.sh-BT.rb",
+      "bytes": 247,
+      "sha256": "7bf2f2cad3472d8f32000aff44bf17afd2ca35cc2749758028d66334c932aa4b"
+    },
+    {
+      "path": "/tmp/cse180-e7-stop53-current-d4-run-20261203/syntax-profile-preflight.sh-DETECTOR.rb",
+      "bytes": 270,
+      "sha256": "a725b348a2eab645715af6a6af4844aeaf8cd39378122652d2bea605fda6c8d2"
+    },
+    {
+      "path": "/tmp/cse180-e7-stop53-current-d4-run-20261203/syntax-profile-preflight.sh-GOAL.rb",
+      "bytes": 461,
+      "sha256": "2fb31b87631342c4c74a02a4d0832dc3c35d45eeea37e4b204ed1f1a797e7d65"
+    },
+    {
+      "path": "/tmp/cse180-e7-stop53-current-d4-run-20261203/syntax-profile-preflight.sh-LOADED.rb",
+      "bytes": 1029,
+      "sha256": "196cb650e8798640babe39f84ef61adb3d7e20834d06aed82d73c5977d0ca77e"
+    },
+    {
+      "path": "/tmp/cse180-e7-stop53-current-d4-run-20261203/syntax-profile-preflight.sh-MANAGER.rb",
+      "bytes": 174,
+      "sha256": "eabb77856d3c259bf4282408e3b3b57c5ab0a1bc7bd16bbd7dff1ef2ab801856"
+    },
+    {
+      "path": "/tmp/cse180-e7-stop53-current-d4-run-20261203/syntax-profile-preflight.sh-PROFILE.rb",
+      "bytes": 425,
+      "sha256": "7f47cc1e0bf2f11a576259245176641588098b8ee41db4a3c7e0544fd5bc1c54"
+    },
+    {
+      "path": "/tmp/cse180-e7-stop53-current-d4-run-20261203/terminal-capture-tests.json",
+      "bytes": 1325,
+      "sha256": "57c945de75d2a96dbd506f42036af5e1d445ed6447f97204502701758d38fdce"
+    },
+    {
+      "path": "/tmp/cse180-e7-stop53-current-d4-run-20261203/terminal-capture-tests.rb",
+      "bytes": 2256,
+      "sha256": "f5750b28f45fcdea9fd05571236d740b8d50a7303611adfeee14cef3a9e5c239"
+    },
+    {
+      "path": "/tmp/cse180-e7-stop53-current-d4-run-20261203/terminal-capture-tests.rb.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-e7-stop53-current-d4-run-20261203/terminal-capture-tests.rb.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/cse180-e7-stop53-current-d4-run-20261203/terminal-capture.rb",
+      "bytes": 3090,
+      "sha256": "131d35d6d035ddb09074d2c4a0deb380833030afbb51e1be0b6a6e3c3a8d0794"
+    },
+    {
+      "path": "/tmp/cse180-e7-stop53-current-d4-run-20261203/unapproved-refusal.stderr",
+      "bytes": 426,
+      "sha256": "1f04429377f98294ce0bc8eb94ab5aaf9bb5eb9c0be0c63d554820134c0acd38"
+    },
+    {
+      "path": "/tmp/cse180-e7-stop53-current-d4-run-20261203/wait-ready.rb",
+      "bytes": 973,
+      "sha256": "65c6a3e16b26da2024bcde3b8387e55682d6a8b454e7f6d855c9b03d8c511273"
+    },
+    {
+      "path": "/tmp/cse180-e7-stop53-current-d4-run-20261203/wrapper.diff",
+      "bytes": 19820,
+      "sha256": "e33b7e0be0b6a7a0f6ab02e94cd2457a50958d084e41a8da0e30277f8ba1874c"
+    }
+  ],
+  "external_pins": [
+    {
+      "path": "/tmp/cse180-e5-e6-depth10-9df-prep-20261203/qualification-binding.rb",
+      "bytes": 1109,
+      "sha256": "7f7d8485067f4254df74322ff08b655ad17a9e3a55292feac6e2ea9e02f7c5bb"
+    },
+    {
+      "path": "/tmp/cse180-e5-e6-depth10-9df-prep-20261203/qualification-guards.rb",
+      "bytes": 5574,
+      "sha256": "c67c3c7dc8b71e22efe41fc81fc5b3a7a9ce7fe7e74922bea247993d10ad2bfe"
+    },
+    {
+      "path": "/tmp/cse180-e5-e6-depth10-9df-prep-20261203/qualifications.json",
+      "bytes": 4050,
+      "sha256": "f8f757661eaceeae38643ee4de6062b01bffc253abf521fc4eac8a25e3212fd0"
+    },
+    {
+      "path": "/tmp/cse180-e5-e6-depth10-9df-prep-20261203/check-build.rb",
+      "bytes": 1489,
+      "sha256": "742f1841c1c0b525100861734efdfc490be37e0145c0c3f0c867f1da00ecea4a"
+    },
+    {
+      "path": "/tmp/cse180-e5-e6-depth10-9df-prep-20261203/runtime-tools.json",
+      "bytes": 2942,
+      "sha256": "1059a576ed1a1051571d74515dd3aa81ba13964346111efd9ead4ca93b52facd"
+    },
+    {
+      "path": "/tmp/cse180-e7-long-view-depth10-9df-prep-20261203/build-evidence-manifest.json",
+      "bytes": 3745,
+      "sha256": "9b4f36fffae936540f87d3ad6cce73719e8592e2b2df90a6d8cddaa31592485c"
+    },
+    {
+      "path": "/tmp/cse180-e7-long-view-depth10-9df-prep-20261203/build/e7_long_view",
+      "bytes": 5643424,
+      "sha256": "7005f121f30f30b0e7c8dc03f9e39c6083bec0e3db7f2d8622fd09ad5be4f6dd"
+    },
+    {
+      "path": "/tmp/cse180-e7-long-view-depth10-9df-prep-20261203/build/navigator_worker",
+      "bytes": 11814216,
+      "sha256": "bb3991e2ac6c752012aaeafc16fc88fbb2dc4aff7432bf173307f82b94108d04"
+    },
+    {
+      "path": "/tmp/cse180-e7-placement-collision-20261202/manifest.json",
+      "bytes": 6351,
+      "sha256": "e1ae12ce760cb6ce9a121da7e5f60fba84a94d87d80b5e534d61490ae01debdb"
+    },
+    {
+      "path": "/tmp/cse180-e7-placement-collision-20261202/result/result.json",
+      "bytes": 47205,
+      "sha256": "a62426e34c6d76a8f6be214ca0e7da15b69575c1cbb6a2d5c4f64c66a59e8f78"
+    },
+    {
+      "path": "/tmp/cse180-e7-private-fixtures-20261202/private-catalog.json",
+      "bytes": 8484,
+      "sha256": "162d95070ada22ad6b79178c2037d954bd30d14a4f70a9027f62e2956b679ae9"
+    },
+    {
+      "path": "/tmp/cse180-full-capture-v9-20261202/capture.rb",
+      "bytes": 43258,
+      "sha256": "7bc29e3e0ef74a217992c96d719910edfb272d32bcef1123827e7bace8d6d1ad"
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/scripts/owned-session.sh",
+      "bytes": 5625,
+      "sha256": "0d63f3872d5c99914202b1613a4259ee9c6038afe99638380d51ea54be8e7ed1"
+    }
+  ],
+  "unchanged_copied_helpers": {
+    "bag-qos.yaml": true,
+    "process.rb": true,
+    "signal-owned.rb": true,
+    "wait-ready.rb": true,
+    "terminal-capture.rb": true,
+    "terminal-capture-tests.rb": true
+  }
+}

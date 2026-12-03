@@ -1,0 +1,1779 @@
+{
+  "scope": "STATIC v15 current-source DEFAULT full capture; original CLOSED batch/audit only; no active retry or future-world access",
+  "recorded_utc": "2026-12-03T11:14:16.945347+00:00",
+  "source_identity": "9df914eff7fb3b392d304bee9d4e5b49290f95eeb15444d72a981e563c8bdb82",
+  "capture_plan_id": "full-default74-depth10-evidence-v15",
+  "all16_FULL_manual_flags_false": true,
+  "actual_current_closed_qualifiers_verified": 2,
+  "original_closed_BASIC4_subset_verified": true,
+  "original_actual_batch_exit": 1,
+  "original_actual_owner_exit": 1,
+  "original_all_six_pass": false,
+  "original_F1_incomplete_F2_unrun_retained": true,
+  "original_independent_audit_metadata_pins_verified": 223,
+  "retry_runtime_results_read": false,
+  "retry_actual_outcome": "PENDING_ACTUAL_CLOSED_OWNER0_AND_BOTH_STRICT_CURRENT_CASES",
+  "future9dfworld_read_or_created": false,
+  "full_driver_runtime_UNRUN": true,
+  "runtime_ready": false,
+  "checks": {
+    "static": 24,
+    "syntax": 25,
+    "pure": 206,
+    "all_passed": true
+  },
+  "production_source_edited": false,
+  "ROS_originalworkspace_build_or_Git_called": false,
+  "E7_PASS_claimed": false,
+  "full_coverage": false,
+  "final_acceptance_PASS_claimed": false,
+  "files": [
+    {
+      "path": "/tmp/cse180-full-default-v15-depth10-lineage-20261203/README.md",
+      "bytes": 8811,
+      "sha256": "5d173b5cb25542f44017a934a79dab9c5f80d929e43b0fbd6debd9d78548dcad"
+    },
+    {
+      "path": "/tmp/cse180-full-default-v15-depth10-lineage-20261203/bind-reviewed-files.rb",
+      "bytes": 3118,
+      "sha256": "b3830f68760fc453d916a13b28c35b986b1e4986a49c3ae410ba178faca586af"
+    },
+    {
+      "path": "/tmp/cse180-full-default-v15-depth10-lineage-20261203/check-static.log",
+      "bytes": 204,
+      "sha256": "d903edece95169c0a69717e99ddf93636f55d062c5f6c32c781aedd7ce4f1bac"
+    },
+    {
+      "path": "/tmp/cse180-full-default-v15-depth10-lineage-20261203/check-static.rb",
+      "bytes": 7590,
+      "sha256": "f05aa70b75dbac180b3b1b9b18ad6ac8215bd8ada914be01284f888100f217dd"
+    },
+    {
+      "path": "/tmp/cse180-full-default-v15-depth10-lineage-20261203/closed-original-subset-binding.json",
+      "bytes": 18504,
+      "sha256": "5f8bc8270991697a5779bb511a20e4cad88f1544caf8afa9484269f515891513"
+    },
+    {
+      "path": "/tmp/cse180-full-default-v15-depth10-lineage-20261203/context-v15-self-test.log",
+      "bytes": 1357,
+      "sha256": "027ac0293e6ecba49ff2514b71996e00928e509509e25d06124f8d468ff1e45d"
+    },
+    {
+      "path": "/tmp/cse180-full-default-v15-depth10-lineage-20261203/critical-binding-diff.json",
+      "bytes": 5363,
+      "sha256": "185c610958f5f96698fb810ff0e411398cec9e86085af0a13636586d4b8897fa"
+    },
+    {
+      "path": "/tmp/cse180-full-default-v15-depth10-lineage-20261203/default-context-self-test.log",
+      "bytes": 1357,
+      "sha256": "027ac0293e6ecba49ff2514b71996e00928e509509e25d06124f8d468ff1e45d"
+    },
+    {
+      "path": "/tmp/cse180-full-default-v15-depth10-lineage-20261203/description-self-test.log",
+      "bytes": 1490,
+      "sha256": "2cb20771515eb01b42382140b19b3ea12e1677e6c53ff02cfeb8252f1b0d0f20"
+    },
+    {
+      "path": "/tmp/cse180-full-default-v15-depth10-lineage-20261203/fault-lineage-self-test.log",
+      "bytes": 40,
+      "sha256": "850c69a3c0f83d1fa25d842de72d2d2025a38dd53e9be7e9d5f7c85fb67737a8"
+    },
+    {
+      "path": "/tmp/cse180-full-default-v15-depth10-lineage-20261203/freeze.depth10.DRAFT-NOT-READY.json",
+      "bytes": 16498,
+      "sha256": "cb375e9921e7b0956f057763c75bbcef67515420e44249d787bbc4840c695385"
+    },
+    {
+      "path": "/tmp/cse180-full-default-v15-depth10-lineage-20261203/history-camera-self-test.log",
+      "bytes": 2032,
+      "sha256": "d9092700e5df6e43cc02c6e412891ca25a3ff6c7907118d44687209f6796226c"
+    },
+    {
+      "path": "/tmp/cse180-full-default-v15-depth10-lineage-20261203/inherited-self-test.log",
+      "bytes": 141,
+      "sha256": "40767a63190c93eb71ff32b9356fa3a0fd7d6b00de0a34d785245d821eaa375a"
+    },
+    {
+      "path": "/tmp/cse180-full-default-v15-depth10-lineage-20261203/metadata-self-test.log",
+      "bytes": 83,
+      "sha256": "1b1d435cf01c18075bfd893c5747ccf4a9cac58e32d7d2aca1696c975549f54f"
+    },
+    {
+      "path": "/tmp/cse180-full-default-v15-depth10-lineage-20261203/parent-v13-selected-files.json",
+      "bytes": 7002,
+      "sha256": "10e050a89b9e230ba039ced70998f27244e4d56521b903642e94b54c20d18208"
+    },
+    {
+      "path": "/tmp/cse180-full-default-v15-depth10-lineage-20261203/parent-v14-manifest.json",
+      "bytes": 23504,
+      "sha256": "9897ba95ebdfc75fc00e1071da15ed52317ca5c28af6f41d802beee5b2e10ddc"
+    },
+    {
+      "path": "/tmp/cse180-full-default-v15-depth10-lineage-20261203/postterminal-self-test.log",
+      "bytes": 627,
+      "sha256": "adb88a9cd8c11fafc0d11803f347cf0b264b09c5ecee897cccbec68ae4369a83"
+    },
+    {
+      "path": "/tmp/cse180-full-default-v15-depth10-lineage-20261203/pure-command-receipts.json",
+      "bytes": 1252,
+      "sha256": "774255ed2672d2ff3b977e6899820589079b27b9acfbdef40f8e14fd3681981e"
+    },
+    {
+      "path": "/tmp/cse180-full-default-v15-depth10-lineage-20261203/raw14-self-test.log",
+      "bytes": 102,
+      "sha256": "30467dce5a63b5efad5e13668a5975f07755cf6cda39fda9751aef3e0705cb2e"
+    },
+    {
+      "path": "/tmp/cse180-full-default-v15-depth10-lineage-20261203/runner/README.md",
+      "bytes": 576,
+      "sha256": "66ca45b73f2ce8baf67145e618a4cc9511561ffd015fa809ae839e5fb0fdde3c"
+    },
+    {
+      "path": "/tmp/cse180-full-default-v15-depth10-lineage-20261203/runner/actual-closed-format-metadata.yaml",
+      "bytes": 10898,
+      "sha256": "087dda2a88ef80ef95adc2e73bdafc5b8a30231d12ffdd8719c9485e1232cf67"
+    },
+    {
+      "path": "/tmp/cse180-full-default-v15-depth10-lineage-20261203/runner/bag-qos.yaml",
+      "bytes": 726,
+      "sha256": "b68e8fd35d09ac6c84554747e494f136b430d3efa54de3eee9515ddc94d583b2"
+    },
+    {
+      "path": "/tmp/cse180-full-default-v15-depth10-lineage-20261203/runner/basic-context.rb",
+      "bytes": 2112,
+      "sha256": "c0d12d9a47643f3b2b5fb43d7f7530c5ecb63aae179decaf50225a69112499e8"
+    },
+    {
+      "path": "/tmp/cse180-full-default-v15-depth10-lineage-20261203/runner/build-receipts.rb",
+      "bytes": 2141,
+      "sha256": "ed7c1be9797864039b18cfb512f1f176bd44dd2805ae222d725acb32c8f30e01"
+    },
+    {
+      "path": "/tmp/cse180-full-default-v15-depth10-lineage-20261203/runner/capture.rb",
+      "bytes": 53229,
+      "sha256": "eb12011983c235b5ecf4d36c3c181af15bf4dd5d3a265c85d931b563e4f7dce4"
+    },
+    {
+      "path": "/tmp/cse180-full-default-v15-depth10-lineage-20261203/runner/compression-profile.json",
+      "bytes": 2100,
+      "sha256": "9bf831a399615169b056214199c9a1dfb51cc75e3f9ce406e8c1793584d48899"
+    },
+    {
+      "path": "/tmp/cse180-full-default-v15-depth10-lineage-20261203/runner/current-basic-case.rb",
+      "bytes": 8461,
+      "sha256": "fcfe4d742e0618d945e71a1eb01b80335a1715163e2fc33c2048020f64b3be18"
+    },
+    {
+      "path": "/tmp/cse180-full-default-v15-depth10-lineage-20261203/runner/default-context-self-test.json",
+      "bytes": 1516,
+      "sha256": "c14ca73652500dfbef9f1a6728daf9e3a7ec6b53894fa25d4036fd12f96b5b62"
+    },
+    {
+      "path": "/tmp/cse180-full-default-v15-depth10-lineage-20261203/runner/default-context-self-test.rb",
+      "bytes": 4975,
+      "sha256": "203f98fc6a66c19bce4ce4c954d9b732c813ddbf5501637aa2b277450823e7ed"
+    },
+    {
+      "path": "/tmp/cse180-full-default-v15-depth10-lineage-20261203/runner/default-context.rb",
+      "bytes": 11574,
+      "sha256": "8c47f0e18050a4489140ddbb1de016b5b8d1b458ee75c2fd7d685ae76f6e8078"
+    },
+    {
+      "path": "/tmp/cse180-full-default-v15-depth10-lineage-20261203/runner/description-guards.rb",
+      "bytes": 9127,
+      "sha256": "a9cc4deec5fc87a3d00df3e846c8809096ea5fc5a635faf3e2e50ac22b06049c"
+    },
+    {
+      "path": "/tmp/cse180-full-default-v15-depth10-lineage-20261203/runner/fault-lineage-self-test.json",
+      "bytes": 877,
+      "sha256": "f03f2e07481b09b695d2af7257a3d571111743d9e4912b1f9085d17aab1a0805"
+    },
+    {
+      "path": "/tmp/cse180-full-default-v15-depth10-lineage-20261203/runner/fault-lineage-self-test.rb",
+      "bytes": 3740,
+      "sha256": "07d32aabfce9ea24fd8b3e17c07fde6eef9cd3ae35e9a5f3447c865140a22ca3"
+    },
+    {
+      "path": "/tmp/cse180-full-default-v15-depth10-lineage-20261203/runner/fault-lineage.rb",
+      "bytes": 5562,
+      "sha256": "28d3fa4fa7ba5cf34720b379bf7971c9f20aa19cf9477b5184afa1ecada73300"
+    },
+    {
+      "path": "/tmp/cse180-full-default-v15-depth10-lineage-20261203/runner/freeze-input-paths.json",
+      "bytes": 1290,
+      "sha256": "4f00a9aeeca253e2954bc0ab7f76cba537b1bbf8bdedfa3b16077a5b06a2b8ac"
+    },
+    {
+      "path": "/tmp/cse180-full-default-v15-depth10-lineage-20261203/runner/freeze.example.json",
+      "bytes": 3409,
+      "sha256": "613b0acd0a94ea6c1476ac1e70688c0f67694b3c663c78d636bb1716316a2b86"
+    },
+    {
+      "path": "/tmp/cse180-full-default-v15-depth10-lineage-20261203/runner/fresh-runtime.rb",
+      "bytes": 6736,
+      "sha256": "bc44e0723dd342066f43238be77997dfc36e67d59bb0516e3a6c9d6095f965dd"
+    },
+    {
+      "path": "/tmp/cse180-full-default-v15-depth10-lineage-20261203/runner/history-close.rb",
+      "bytes": 3304,
+      "sha256": "9dec1634a18199f204773baf215c481a43f0827852febe45a902d9a5707f0132"
+    },
+    {
+      "path": "/tmp/cse180-full-default-v15-depth10-lineage-20261203/runner/observe-freeze-inputs.rb",
+      "bytes": 976,
+      "sha256": "784ccd66ac1ff612f9bcdd00e8827b765dc2005841b1454e4e9f8cf3ecc0b543"
+    },
+    {
+      "path": "/tmp/cse180-full-default-v15-depth10-lineage-20261203/runner/offline-self-test.rb",
+      "bytes": 14742,
+      "sha256": "cae6b6f3ba190dcdc6eb139c9f47f6cb87e3bc2ade8d79b90c1522ec71089e61"
+    },
+    {
+      "path": "/tmp/cse180-full-default-v15-depth10-lineage-20261203/runner/postterminal-checks.rb",
+      "bytes": 2898,
+      "sha256": "5c7de9c2882b354fc51ccd7680afe17cd5aee2de18b7d336aa247c9d9c4ab9b3"
+    },
+    {
+      "path": "/tmp/cse180-full-default-v15-depth10-lineage-20261203/runner/postterminal-self-test.json",
+      "bytes": 703,
+      "sha256": "5024ae304a242a15868da23750620fa5527e9804de7598f82bd645a5575807ab"
+    },
+    {
+      "path": "/tmp/cse180-full-default-v15-depth10-lineage-20261203/runner/postterminal-self-test.rb",
+      "bytes": 3264,
+      "sha256": "d19b552a17e9dde09c7be27702f46c833aad3ea41a01ec69aa0cd9fbd8e44004"
+    },
+    {
+      "path": "/tmp/cse180-full-default-v15-depth10-lineage-20261203/runner/qualification-guards.rb",
+      "bytes": 5574,
+      "sha256": "c67c3c7dc8b71e22efe41fc81fc5b3a7a9ce7fe7e74922bea247993d10ad2bfe"
+    },
+    {
+      "path": "/tmp/cse180-full-default-v15-depth10-lineage-20261203/runner/run.sh",
+      "bytes": 239,
+      "sha256": "fcf7a5e0db6324efe051b8794a6a70af96ccf85ce6fc5ce99d6db61e3b2a3b61"
+    },
+    {
+      "path": "/tmp/cse180-full-default-v15-depth10-lineage-20261203/runner/startup-complete.example.json",
+      "bytes": 477,
+      "sha256": "2dd989f9f82e7ff180dc8e01ca1d8369187734a6cbfe6d360186d4fb3826445f"
+    },
+    {
+      "path": "/tmp/cse180-full-default-v15-depth10-lineage-20261203/runner/terminal-capture-self-test.json",
+      "bytes": 2389,
+      "sha256": "c2d8c5182fcbca72372b43fc5e4995822dacda185035a0164db1090dbf179569"
+    },
+    {
+      "path": "/tmp/cse180-full-default-v15-depth10-lineage-20261203/runner/terminal-capture-self-test.rb",
+      "bytes": 3272,
+      "sha256": "34410740d3a3fccbe5717d17d4079157d14e10cc2f4537fc573987ff190cdb2a"
+    },
+    {
+      "path": "/tmp/cse180-full-default-v15-depth10-lineage-20261203/runner/terminal-capture.rb",
+      "bytes": 2713,
+      "sha256": "295ba818a943574c1810e11b3b4469e937d41c88b2117a48a20c8f4a418d73ed"
+    },
+    {
+      "path": "/tmp/cse180-full-default-v15-depth10-lineage-20261203/runner/v10-history-camera-self-test.rb",
+      "bytes": 5258,
+      "sha256": "2bc3b66b7387ef94c953d53c8cc2843b42d1ecdf6b7d28146965bb374adbd1fd"
+    },
+    {
+      "path": "/tmp/cse180-full-default-v15-depth10-lineage-20261203/runner/v7-raw-profile-self-test.rb",
+      "bytes": 1617,
+      "sha256": "aa390188bd718fa2b022b71bcca6b2e7755b0b73969e329818a272174724ded3"
+    },
+    {
+      "path": "/tmp/cse180-full-default-v15-depth10-lineage-20261203/runner/v8-metadata-self-test.json",
+      "bytes": 773,
+      "sha256": "c59dac34cc65fd367e1da761aba9daebff76e2bd68da6d1a82c5f5a098d706d6"
+    },
+    {
+      "path": "/tmp/cse180-full-default-v15-depth10-lineage-20261203/runner/v8-metadata-self-test.rb",
+      "bytes": 2354,
+      "sha256": "5909c44f26e18605efc08faf4e0af03b8a1f1e64c98c96b1f0fc3e272d29460d"
+    },
+    {
+      "path": "/tmp/cse180-full-default-v15-depth10-lineage-20261203/runner/v9-description-self-test.rb",
+      "bytes": 11471,
+      "sha256": "ea78f67283092688a1a6125eef9dde9ee9d3a7f3eb8265224deeedea85a26b7e"
+    },
+    {
+      "path": "/tmp/cse180-full-default-v15-depth10-lineage-20261203/static-checks.json",
+      "bytes": 3243,
+      "sha256": "ed6d50dee92a84f8cef1ca2e608745d1752bcb8e4a38486c8c69b3230643a09c"
+    },
+    {
+      "path": "/tmp/cse180-full-default-v15-depth10-lineage-20261203/syntax-checks.json",
+      "bytes": 3293,
+      "sha256": "dbffbc4d11236418d5857be6aef9414f9c2733d179d619bc546cc02996e0113b"
+    },
+    {
+      "path": "/tmp/cse180-full-default-v15-depth10-lineage-20261203/terminal-capture-self-test.log",
+      "bytes": 1693,
+      "sha256": "dcc007d4d93dab47328517e92b2598c13aae1c9ad47e9c71e3b9eca828cd792b"
+    },
+    {
+      "path": "/tmp/cse180-full-default-v15-depth10-lineage-20261203/verify-freeze.py",
+      "bytes": 697,
+      "sha256": "600a517f98d9560c9bf8efe7ef5ee01ab4dc31b9b723dadc19922d373489cd4e"
+    }
+  ],
+  "external_static_and_CLOSED_pins": [
+    {
+      "path": "/MRTP/CSE180/install/search/lib/search/localization_initializer",
+      "bytes": 963160,
+      "sha256": "4d39e8ab9412a2214f9c8230e8c0d1ad5a94a1bf439f82b69cc6b88f31e6ad0e"
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/search/src/localization_initializer.cpp",
+      "bytes": 7868,
+      "sha256": "91a991e157ed7e3e693d1d296c14bd617002d1abd362de56fbe45046bdcca424"
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/search/include/search/localization_startup.hpp",
+      "bytes": 3115,
+      "sha256": "868085a804b57d89ad988e906003f0b6e4699d9010e3613e080f06d27f7fdc6a"
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/scripts/newcalibrated-description.rb",
+      "bytes": 5527,
+      "sha256": "b697ae5ceb1bd3721362485393f15929940148bb3c82236a9686371cccf8ccb6"
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/search/description/calibration.json",
+      "bytes": 2164,
+      "sha256": "c80cbed440ad69558c777615da38e012dc26f41066f1e53bfeda1a2021982a21"
+    },
+    {
+      "path": "/MRTP/CSE180/install/search/share/search/description/calibration.json",
+      "bytes": 2164,
+      "sha256": "c80cbed440ad69558c777615da38e012dc26f41066f1e53bfeda1a2021982a21"
+    },
+    {
+      "path": "/MRTP/CSE180/install/search/share/search/description/provenance.json",
+      "bytes": 2857,
+      "sha256": "e733bff5381eb85d87d5aa8b7e8c95ec6146018299e8cade1d7456a0013f7390"
+    },
+    {
+      "path": "/MRTP/CSE180/install/search/share/search/description/turtlebot4-stock.urdf",
+      "bytes": 30042,
+      "sha256": "8fbd1fa582209b040f99776b28bc734e9bf164e740ee9246441d79b0e2ffc43b"
+    },
+    {
+      "path": "/MRTP/CSE180/install/search/share/search/description/turtlebot4-calibrated.urdf",
+      "bytes": 30048,
+      "sha256": "b0af7328179cdd38c9fd2bbb81109147253a20c4371253f1f84f2d115d8d0e55"
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/search/launch/warehouse.launch.xml",
+      "bytes": 4368,
+      "sha256": "1c5b07efa3ad66b2409218352a3c790ecfb6d5232bc24f3af8bd3cc9c4e521f2"
+    },
+    {
+      "path": "/MRTP/CSE180/install/search/share/search/launch/warehouse.launch.xml",
+      "bytes": 4368,
+      "sha256": "1c5b07efa3ad66b2409218352a3c790ecfb6d5232bc24f3af8bd3cc9c4e521f2"
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/search/config/warehouse.yaml",
+      "bytes": 12888,
+      "sha256": "5387fb3ce87080f796c20789fd3af6d020ff469e59b7ce7776b8eee80855b7d3"
+    },
+    {
+      "path": "/MRTP/CSE180/install/search/share/search/config/warehouse.yaml",
+      "bytes": 12888,
+      "sha256": "5387fb3ce87080f796c20789fd3af6d020ff469e59b7ce7776b8eee80855b7d3"
+    },
+    {
+      "path": "/tmp/cse180-depth10-current-build-receipt-view-20261203/command-results.json",
+      "bytes": 127,
+      "sha256": "ebbb3817f52bbb41b8af2bfdd8ab8226f062cc50ae7fa4b0525f92cbc8cdbb12"
+    },
+    {
+      "path": "/tmp/cse180-depth10-current-build-receipt-view-20261203/derivation.json",
+      "bytes": 688,
+      "sha256": "63ce70dc412abb80fb3362895302e73a3dd01ce041f0ce6bf495cd62bf6215c7"
+    },
+    {
+      "path": "/tmp/cse180-depth10-current-build-receipt-view-20261203/build.log",
+      "bytes": 207,
+      "sha256": "542cf12eb91d85c3853aa251b94e7a602b04d3d243b1746796f3a6ede36e6992"
+    },
+    {
+      "path": "/tmp/cse180-depth10-current-build-receipt-view-20261203/package-tests.log",
+      "bytes": 46606,
+      "sha256": "597e2a5550db1999618f5f02b1bdba0424b46fbaeacc63bd0b601b7cd0d8a95b"
+    },
+    {
+      "path": "/tmp/cse180-depth10-current-build-receipt-view-20261203/search-tests.log",
+      "bytes": 52,
+      "sha256": "1fc9621e801fbf8e95fe03688a69435c130fd8b7467284e8b5e57e1475cf2fa5"
+    },
+    {
+      "path": "/tmp/cse180-depth10-current-build-receipt-view-20261203/detector-tests.log",
+      "bytes": 50,
+      "sha256": "4ccd88de7b5eefbc8d7250d6f3e74c0956d34f9678406007c8025ea01835cbc3"
+    },
+    {
+      "path": "/tmp/cse180-depth10-current-build-receipt-view-20261203/environment.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/cse180-depth10-current-build-receipt-view-20261203/installed-resources.log",
+      "bytes": 447,
+      "sha256": "5cf8e058c9d1cd0abbdf6dbb7a8981693de0657a95c1caafa1b5968851157db5"
+    },
+    {
+      "path": "/tmp/cse180-depth-cap-comparison-20261203/project-build.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-depth-cap-comparison-20261203/package-tests.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-depth-cap-comparison-20261203/candidate-source-identity.txt",
+      "bytes": 65,
+      "sha256": "036bacc585a72070f7d01855eb25ce391180e537c13b6ef884af36dc722c8205"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-live-regression-01/mission.json",
+      "bytes": 141061,
+      "sha256": "6b821efcb8d3cb9b259d57e9308ddcbe6f69f869a70d933dbd09b3728498baef"
+    },
+    {
+      "path": "/tmp/cse180-depth10-trial01-closed-analysis-20261203/summary.json",
+      "bytes": 122274,
+      "sha256": "bd4eedb39bb411e23a8bb52c21868ebb872f70bffc7bfa069e0ce21036dde6ab"
+    },
+    {
+      "path": "/tmp/cse180-depth10-trial01-closed-analysis-20261203/analysis-driver.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-depth10-trial01-closed-analysis-20261203/closed-final.json",
+      "bytes": 4069,
+      "sha256": "ef5b817edb666211af3619e95e6de4191b2a40b255f9fb70511f48c99b1e2669"
+    },
+    {
+      "path": "/tmp/cse180-depth10-trial01-closed-analysis-20261203/final-review-manifest.json",
+      "bytes": 48414,
+      "sha256": "7169a66d44841deb3b79472eb1ffd7a8d4bb3af194af9290db549b8e35a9f22f"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-live-regression-01/driver.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-depth10-trial01-closed-analysis-20261203/independent-review.json",
+      "bytes": 7929,
+      "sha256": "df04a989be8f742e6bcd166ef14121d368f95b29bb683e0fe2bf73c772eb2437"
+    },
+    {
+      "path": "/tmp/cse180-depth10-trial01-closed-analysis-20261203/actual-admission-crosscheck.json",
+      "bytes": 43601,
+      "sha256": "adb9f0d7d38f2fb286ceb07dbf83035d42a5ede3cffb9d17d5c3d7a6f016acee"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-cropped-point-02/mission.json",
+      "bytes": 165293,
+      "sha256": "6c007564aa8a376428609d54649002023eb085dd3e48b7ecc67bf485911cef44"
+    },
+    {
+      "path": "/tmp/cse180-depth10-trial02-closed-analysis-20261203/summary.json",
+      "bytes": 121278,
+      "sha256": "5a689aa86c56f6510ca493605bc75f9f6127f8cf7894a517a814d3de7f349187"
+    },
+    {
+      "path": "/tmp/cse180-depth10-trial02-closed-analysis-20261203/analysis-driver.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-depth10-trial02-closed-analysis-20261203/closed-final.json",
+      "bytes": 4049,
+      "sha256": "b2c99c94ab431eda68771d4448aaceddd0c159214028afc1ccacb2b661df0593"
+    },
+    {
+      "path": "/tmp/cse180-depth10-trial02-closed-analysis-20261203/final-review-manifest.json",
+      "bytes": 55893,
+      "sha256": "51c08e9a3a19238321dffd4ff07972840aa78e7b7da9941e86f78de7248424db"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-cropped-point-02/driver.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-depth10-trial02-closed-analysis-20261203/independent-review.json",
+      "bytes": 12809,
+      "sha256": "f8626a1281d358ff4e05ab4d3287db56c36cbbd5312fed0c8cd861c143a04098"
+    },
+    {
+      "path": "/tmp/cse180-depth10-trial02-closed-analysis-20261203/actual-admission-crosscheck.json",
+      "bytes": 55791,
+      "sha256": "95fee487c7aefedb35f5533029496f37d3dbd70883f5d56a9d8def3c24b9c463"
+    },
+    {
+      "path": "/tmp/cse180-full-default-independent-v13-a956-20261203/runner/capture.rb",
+      "bytes": 53040,
+      "sha256": "3c49f02a64565a1f4a564dfb6cc26cfd5f0653c5c112c414df891ed5dbf18d5a"
+    },
+    {
+      "path": "/tmp/cse180-full-default-independent-v13-a956-20261203/runner/run.sh",
+      "bytes": 239,
+      "sha256": "fcf7a5e0db6324efe051b8794a6a70af96ccf85ce6fc5ce99d6db61e3b2a3b61"
+    },
+    {
+      "path": "/tmp/cse180-full-default-independent-v13-a956-20261203/runner/description-guards.rb",
+      "bytes": 9127,
+      "sha256": "a9cc4deec5fc87a3d00df3e846c8809096ea5fc5a635faf3e2e50ac22b06049c"
+    },
+    {
+      "path": "/tmp/cse180-full-default-independent-v13-a956-20261203/runner/history-close.rb",
+      "bytes": 3304,
+      "sha256": "9dec1634a18199f204773baf215c481a43f0827852febe45a902d9a5707f0132"
+    },
+    {
+      "path": "/tmp/cse180-full-default-independent-v13-a956-20261203/runner/default-context.rb",
+      "bytes": 12077,
+      "sha256": "f60337ae9596afb46fc0b46f699c98e3561d2c3af8e5df41d78142463e91c524"
+    },
+    {
+      "path": "/tmp/cse180-full-default-independent-v13-a956-20261203/runner/postterminal-checks.rb",
+      "bytes": 2898,
+      "sha256": "5c7de9c2882b354fc51ccd7680afe17cd5aee2de18b7d336aa247c9d9c4ab9b3"
+    },
+    {
+      "path": "/tmp/cse180-full-default-independent-v13-a956-20261203/runner/terminal-capture.rb",
+      "bytes": 2713,
+      "sha256": "295ba818a943574c1810e11b3b4469e937d41c88b2117a48a20c8f4a418d73ed"
+    },
+    {
+      "path": "/tmp/cse180-full-default-independent-v13-a956-20261203/runner/bag-qos.yaml",
+      "bytes": 726,
+      "sha256": "b68e8fd35d09ac6c84554747e494f136b430d3efa54de3eee9515ddc94d583b2"
+    },
+    {
+      "path": "/tmp/cse180-full-default-independent-v13-a956-20261203/runner/compression-profile.json",
+      "bytes": 2100,
+      "sha256": "9bf831a399615169b056214199c9a1dfb51cc75e3f9ce406e8c1793584d48899"
+    },
+    {
+      "path": "/tmp/cse180-full-default-independent-v13-a956-20261203/runner/freeze-input-paths.json",
+      "bytes": 1290,
+      "sha256": "4f00a9aeeca253e2954bc0ab7f76cba537b1bbf8bdedfa3b16077a5b06a2b8ac"
+    },
+    {
+      "path": "/tmp/cse180-full-default-independent-v13-a956-20261203/runner/observe-freeze-inputs.rb",
+      "bytes": 976,
+      "sha256": "784ccd66ac1ff612f9bcdd00e8827b765dc2005841b1454e4e9f8cf3ecc0b543"
+    },
+    {
+      "path": "/tmp/cse180-full-default-independent-v13-a956-20261203/runner/offline-self-test.rb",
+      "bytes": 13645,
+      "sha256": "b18bb892561d08cf8ccb3ec0e2fa6f7e4689e809f76f1e68868c026c51d4f2ff"
+    },
+    {
+      "path": "/tmp/cse180-full-default-independent-v13-a956-20261203/runner/v7-raw-profile-self-test.rb",
+      "bytes": 1617,
+      "sha256": "aa390188bd718fa2b022b71bcca6b2e7755b0b73969e329818a272174724ded3"
+    },
+    {
+      "path": "/tmp/cse180-full-default-independent-v13-a956-20261203/runner/v8-metadata-self-test.rb",
+      "bytes": 2354,
+      "sha256": "5909c44f26e18605efc08faf4e0af03b8a1f1e64c98c96b1f0fc3e272d29460d"
+    },
+    {
+      "path": "/tmp/cse180-full-default-independent-v13-a956-20261203/runner/v9-description-self-test.rb",
+      "bytes": 11471,
+      "sha256": "ea78f67283092688a1a6125eef9dde9ee9d3a7f3eb8265224deeedea85a26b7e"
+    },
+    {
+      "path": "/tmp/cse180-full-default-independent-v13-a956-20261203/runner/v10-history-camera-self-test.rb",
+      "bytes": 5258,
+      "sha256": "2bc3b66b7387ef94c953d53c8cc2843b42d1ecdf6b7d28146965bb374adbd1fd"
+    },
+    {
+      "path": "/tmp/cse180-full-default-independent-v13-a956-20261203/runner/default-context-self-test.rb",
+      "bytes": 5158,
+      "sha256": "e6461187b7991e0510226b1c3b98237979028e60c2a6c70dca40d2bf788aefdc"
+    },
+    {
+      "path": "/tmp/cse180-full-default-independent-v13-a956-20261203/runner/postterminal-self-test.rb",
+      "bytes": 3264,
+      "sha256": "d19b552a17e9dde09c7be27702f46c833aad3ea41a01ec69aa0cd9fbd8e44004"
+    },
+    {
+      "path": "/tmp/cse180-full-default-independent-v13-a956-20261203/runner/terminal-capture-self-test.rb",
+      "bytes": 3272,
+      "sha256": "34410740d3a3fccbe5717d17d4079157d14e10cc2f4537fc573987ff190cdb2a"
+    },
+    {
+      "path": "/tmp/cse180-full-default-independent-v13-a956-20261203/runner/actual-closed-format-metadata.yaml",
+      "bytes": 10898,
+      "sha256": "087dda2a88ef80ef95adc2e73bdafc5b8a30231d12ffdd8719c9485e1232cf67"
+    },
+    {
+      "path": "/tmp/cse180-full-default-independent-v13-a956-20261203/runner/freeze.example.json",
+      "bytes": 3409,
+      "sha256": "613b0acd0a94ea6c1476ac1e70688c0f67694b3c663c78d636bb1716316a2b86"
+    },
+    {
+      "path": "/tmp/cse180-full-default-independent-v13-a956-20261203/runner/startup-complete.example.json",
+      "bytes": 477,
+      "sha256": "2dd989f9f82e7ff180dc8e01ca1d8369187734a6cbfe6d360186d4fb3826445f"
+    },
+    {
+      "path": "/tmp/cse180-depth10-current-basic-v2-static-20261203/prospective-basic-plan.json",
+      "bytes": 4222,
+      "sha256": "195986bb8070fefc3fada7318981537ba13cf8a25b0676f7601feb7551295bfc"
+    },
+    {
+      "path": "/tmp/cse180-depth10-basic-prearm-review-20261203/root-basic-index4-protocol.json",
+      "bytes": 2099,
+      "sha256": "2aa45a4e97f03dd2942afa70c037a4170f39ff7c1487efd5dae64522d6bd0eee"
+    },
+    {
+      "path": "/tmp/cse180-depth10-current-basic-batch01-closed-review-20261203/final-review-manifest.json",
+      "bytes": 54776,
+      "sha256": "e50ff4f2befc4da02a040f49fb94056700aee68267710259b2d515c1026a0a79"
+    },
+    {
+      "path": "/tmp/cse180-depth10-current-basic-batch01-closed-review-20261203/summary.json",
+      "bytes": 52971,
+      "sha256": "8e0c140b8f8767341bbbd86370bd3c067c8727d71e85dc610c7116c3f330fa84"
+    },
+    {
+      "path": "/tmp/cse180-depth10-unreachable-detector-retry-v5-20261203/root-retry-protocol.json",
+      "bytes": 1232,
+      "sha256": "3d68c7217b03b25fadfaa7408067fdf4b24e31a82d758e146c06855e53ca9f0f"
+    },
+    {
+      "path": "/tmp/cse180-depth10-unreachable-detector-retry-v5-20261203/manifest.json",
+      "bytes": 4582,
+      "sha256": "8e6cf918943030dd30367dc67ca3385a21cc55cfa59b8d1bd3c9b3634e87706a"
+    },
+    {
+      "path": "/tmp/cse180-depth10-after-basic-failure-review-20261203/root-closed-batch-diagnostic-review.json",
+      "bytes": 735,
+      "sha256": "3942deed27da9b9d0e4bc908eae3af7c99d7ee50b492637ed2d82f1e3f21048f"
+    },
+    {
+      "path": "/tmp/cse180-depth10-current-basic-batch01-closed-review-20261203/F5/assessment-rerun.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-depth10-current-basic-batch01-closed-review-20261203/F5/assessment-rerun.json",
+      "bytes": 1190,
+      "sha256": "1eb5c05db916130e682f49be6c50179d28b1ad988ce8f27e2f36ede650b50e92"
+    },
+    {
+      "path": "/tmp/cse180-depth10-current-basic-batch01-closed-review-20261203/F5/assessment-rerun.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/cse180-depth10-current-basic-batch01-closed-review-20261203/F5/observer-crosscheck.json",
+      "bytes": 686,
+      "sha256": "b1a065a678e2632c99368a758a69e5509a2dc2a1b2f11731a60a2cba00ca380c"
+    },
+    {
+      "path": "/tmp/cse180-depth10-current-basic-batch01-closed-review-20261203/F5/recovery-default-person-score.exit",
+      "bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "path": "/tmp/cse180-depth10-current-basic-batch01-closed-review-20261203/F5/recovery-default-person-score.json",
+      "bytes": 1314,
+      "sha256": "65a69bbe0c7596e890fe82743061d15cb3d37406b32e6f39d7fd311267d8bbf5"
+    },
+    {
+      "path": "/tmp/cse180-depth10-current-basic-batch01-closed-review-20261203/F5/recovery-default-person-score.log",
+      "bytes": 1314,
+      "sha256": "65a69bbe0c7596e890fe82743061d15cb3d37406b32e6f39d7fd311267d8bbf5"
+    },
+    {
+      "path": "/tmp/cse180-depth10-current-basic-batch01-closed-review-20261203/F6-covariance/assessment-rerun.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-depth10-current-basic-batch01-closed-review-20261203/F6-covariance/assessment-rerun.json",
+      "bytes": 1187,
+      "sha256": "9443248b0e5a9569f59bd1c9c04ed15a1f19731e73f1b0f033e240dd28f703c9"
+    },
+    {
+      "path": "/tmp/cse180-depth10-current-basic-batch01-closed-review-20261203/F6-covariance/assessment-rerun.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/cse180-depth10-current-basic-batch01-closed-review-20261203/F6-covariance/observer-crosscheck.json",
+      "bytes": 672,
+      "sha256": "86e9ce05571723e8dcd5f1fd8c88454ad1c25549189230005dc90dba6e755fb9"
+    },
+    {
+      "path": "/tmp/cse180-depth10-current-basic-batch01-closed-review-20261203/F6-covariance/recovery-default-person-score.exit",
+      "bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "path": "/tmp/cse180-depth10-current-basic-batch01-closed-review-20261203/F6-covariance/recovery-default-person-score.json",
+      "bytes": 1325,
+      "sha256": "bcdc3de310983475218e34f24587b9508f3d385a4ad4b8ae0f28a1a822e5b104"
+    },
+    {
+      "path": "/tmp/cse180-depth10-current-basic-batch01-closed-review-20261203/F6-covariance/recovery-default-person-score.log",
+      "bytes": 1325,
+      "sha256": "bcdc3de310983475218e34f24587b9508f3d385a4ad4b8ae0f28a1a822e5b104"
+    },
+    {
+      "path": "/tmp/cse180-depth10-current-basic-batch01-closed-review-20261203/F7-service/assessment-rerun.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-depth10-current-basic-batch01-closed-review-20261203/F7-service/assessment-rerun.json",
+      "bytes": 1136,
+      "sha256": "1b1c0c5b72640e5244d7a9f535826a1647adcdc337e3b3aa354218aa313ecb71"
+    },
+    {
+      "path": "/tmp/cse180-depth10-current-basic-batch01-closed-review-20261203/F7-service/assessment-rerun.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/cse180-depth10-current-basic-batch01-closed-review-20261203/F7-service/observer-crosscheck.json",
+      "bytes": 674,
+      "sha256": "6ec5f1d40be8ad1e4ee7a9eb99a3c140575f246a8a402c13620b563026f63b43"
+    },
+    {
+      "path": "/tmp/cse180-depth10-current-basic-batch01-closed-review-20261203/F7-service/recovery-default-person-score.exit",
+      "bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "path": "/tmp/cse180-depth10-current-basic-batch01-closed-review-20261203/F7-service/recovery-default-person-score.json",
+      "bytes": 1323,
+      "sha256": "8dad74aadd90753b8db72263a18ca4a3af452d2036775b7b3982120972bd1f29"
+    },
+    {
+      "path": "/tmp/cse180-depth10-current-basic-batch01-closed-review-20261203/F7-service/recovery-default-person-score.log",
+      "bytes": 1323,
+      "sha256": "8dad74aadd90753b8db72263a18ca4a3af452d2036775b7b3982120972bd1f29"
+    },
+    {
+      "path": "/tmp/cse180-depth10-current-basic-batch01-closed-review-20261203/F7-sigint/assessment-rerun.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-depth10-current-basic-batch01-closed-review-20261203/F7-sigint/assessment-rerun.json",
+      "bytes": 1101,
+      "sha256": "cd60b56cd6a2c09e780016e6bb36b67e92ff9942b449dd6523440c83c04b2944"
+    },
+    {
+      "path": "/tmp/cse180-depth10-current-basic-batch01-closed-review-20261203/F7-sigint/assessment-rerun.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/cse180-depth10-current-basic-batch01-closed-review-20261203/F7-sigint/observer-crosscheck.json",
+      "bytes": 674,
+      "sha256": "bf325819be0a8e1aad96c9c950d4861ac7c35bcfb4f1e8c33e7ea4bc4f53b38d"
+    },
+    {
+      "path": "/tmp/cse180-depth10-current-basic-batch01-closed-review-20261203/F7-sigint/recovery-default-person-score.exit",
+      "bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "path": "/tmp/cse180-depth10-current-basic-batch01-closed-review-20261203/F7-sigint/recovery-default-person-score.json",
+      "bytes": 1319,
+      "sha256": "adcfdb81c8c925eaa1063be13c42fcb828b85af3fa3dcb6c3a0c40969003b230"
+    },
+    {
+      "path": "/tmp/cse180-depth10-current-basic-batch01-closed-review-20261203/F7-sigint/recovery-default-person-score.log",
+      "bytes": 1319,
+      "sha256": "adcfdb81c8c925eaa1063be13c42fcb828b85af3fa3dcb6c3a0c40969003b230"
+    },
+    {
+      "path": "/tmp/cse180-depth10-current-basic-batch01-closed-review-20261203/closure-after.json",
+      "bytes": 10481,
+      "sha256": "b5307ef57f5f634d634e0c43c9f13c17623ff01d73864ee108a48fa2300a9798"
+    },
+    {
+      "path": "/tmp/cse180-depth10-current-basic-batch01-closed-review-20261203/closure-before.json",
+      "bytes": 10481,
+      "sha256": "b5307ef57f5f634d634e0c43c9f13c17623ff01d73864ee108a48fa2300a9798"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01-driver-owner/final.exit",
+      "bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01-driver-owner/live-survivor-count",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01-driver-owner/owner.pid",
+      "bytes": 8,
+      "sha256": "244aa8db41017e73dca47788fe11849f09664c97a9d0936fab686660450da5f5"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01-driver-owner/owner.start_ticks",
+      "bytes": 9,
+      "sha256": "7247153ff920b39a8b3b35e4f46ffbdd31ad13ebc5dbaa5ebb6caefaf662acd3"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01-driver-owner/session.ready",
+      "bytes": 25,
+      "sha256": "78ccd1e3a8efe3a7c840e679f305a74e909f949566cd163c6f29c495665d4b04"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/batch.exit",
+      "bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F5-runner.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F5/amcl-lfp-before.yaml",
+      "bytes": 1876,
+      "sha256": "03f3a86d32e40e9b19ac6d775ebd9c5de6bb59c23d37dc51e0f8f8093ec1e7ba"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F5/amcl-lfp-profile-check.json",
+      "bytes": 555,
+      "sha256": "72ca0409f86e182e413fa74bb6c01586bddfa46cd9b611d869861d255e71b9d8"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F5/assessment.json",
+      "bytes": 1190,
+      "sha256": "1eb5c05db916130e682f49be6c50179d28b1ad988ce8f27e2f36ede650b50e92"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F5/bt-before.yaml",
+      "bytes": 1780,
+      "sha256": "2e9582ab7eb2002df34bd52329ea2f0659d69657879d160b807ce41b11567003"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F5/bt-profile-check.json",
+      "bytes": 447,
+      "sha256": "398c0c58483303fc4a8f2400f45fb7015531813c3bea469d54ba97ae80eab0a2"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F5/camera.pid",
+      "bytes": 8,
+      "sha256": "d719e8c75e64902fdf18e6dae0f43eb97a928c233c8311332ebeb6d6b669ad67"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F5/camera/manifest.json",
+      "bytes": 5301,
+      "sha256": "db7d6667022a1863bbec82762c6f5e32fc89337c999ce1cec45a9ce81d75e18b"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F5/capture-review.json",
+      "bytes": 1264,
+      "sha256": "271f1cf2111dcddd6530f0e063c3143060e7072b08c3a715d329faf9d78d096d"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F5/controller-after.yaml",
+      "bytes": 3793,
+      "sha256": "0f083e8643242b4df078b49955aee755729434d9b387aa2c105ad2bd95024ba0"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F5/manifest.json",
+      "bytes": 1448,
+      "sha256": "d796efa61d526411e9d68bab7c305b06a8d9089c8ac5c2f99447b63870df2e86"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F5/mission-process.json",
+      "bytes": 909,
+      "sha256": "0b5e2506bb2839755d232500e77bc9e8910f6e3d306c9ae077546209acd54e2c"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F5/mission.json",
+      "bytes": 4631,
+      "sha256": "97c73c04984520fe97626880f249001a2361fac6ce24fcfa8ce797ab4dbf4c4d"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F5/mission.json.events.jsonl",
+      "bytes": 6130,
+      "sha256": "c0814b6a7edd49dfb854f7991dc2eb1eec8276beda38cfad6c3565f5d6f74770"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F5/mission.pid",
+      "bytes": 8,
+      "sha256": "442e6ddc31543fb78597f2868352dd3f0b5349dedc080716d4d9d031976f2043"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F5/native-poses.meta.json",
+      "bytes": 2285,
+      "sha256": "541dd085efcffe8c0fec8212996045fb0b2a6fb14029f0cf04841b6f222f25aa"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F5/native.pid",
+      "bytes": 8,
+      "sha256": "93eb61d0f39ee728f5897aced38dfbeb3aee73590bc4fd47d25f31f85d41adae"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F5/observer.json",
+      "bytes": 1024790,
+      "sha256": "735fdebb1a56dea2dc2926961f0b077b3ca33efb8edc9857098739f193f2db77"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F5/onset-condition.json",
+      "bytes": 2177,
+      "sha256": "16934447feb27ce8d92b4151630b587eb4f8df0945ad8e4ec018ae15ef3f2155"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F5/owned-capture-1996329.json",
+      "bytes": 1012,
+      "sha256": "a258ac56f94b6fb957bc13b9c1797ce910a2d58f1be638320fdfb65057803c52"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F5/owned-capture-1996535.json",
+      "bytes": 887,
+      "sha256": "00fbd53d25311028ac323111a8fd2bcaa43332d0171ad958a6ff9b34e246422b"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F5/owned-capture-1996538.json",
+      "bytes": 906,
+      "sha256": "6e2111fda4256895d3ff24ae2a10cd27ed73fee7048eaeca856b577e7ea06e2d"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F5/owned-capture-1997961.json",
+      "bytes": 1030,
+      "sha256": "59f902ddcc18e0d9e01d8f37dc72ca8fe20eedba412c8db5f0cd036a692c1ef3"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F5/owned-capture-1998120.json",
+      "bytes": 914,
+      "sha256": "c8ade26cc3e2539d54a48b76e68ada5f2c244ab9abc45de12a694433f6b68740"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F5/owned-capture-1998128.json",
+      "bytes": 924,
+      "sha256": "3b55180dec9fbe6fb624ce30d58010493e8d251c56b6108605361251d6775714"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F5/parameter-restoration-check.json",
+      "bytes": 1265,
+      "sha256": "b7ac29b005c77a123335ce00c94dc131aa2a0c2055aaaa98b42ebb078ff5c435"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F5/raw-bag/metadata.yaml",
+      "bytes": 12411,
+      "sha256": "c2b389abc3378fb1c971e46c92ffa0516d3680a007437fab305ef9c7ad480247"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F5/recorder.pid",
+      "bytes": 8,
+      "sha256": "c91eb7162f096bac005cb117cc7f00ce1237be8a186c7a6034592ba044245428"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F5/recovery/amcl-lfp-before.yaml",
+      "bytes": 1876,
+      "sha256": "03f3a86d32e40e9b19ac6d775ebd9c5de6bb59c23d37dc51e0f8f8093ec1e7ba"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F5/recovery/amcl-lfp-profile-check.json",
+      "bytes": 555,
+      "sha256": "72ca0409f86e182e413fa74bb6c01586bddfa46cd9b611d869861d255e71b9d8"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F5/recovery/bt-before.yaml",
+      "bytes": 1780,
+      "sha256": "2e9582ab7eb2002df34bd52329ea2f0659d69657879d160b807ce41b11567003"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F5/recovery/bt-profile-check.json",
+      "bytes": 447,
+      "sha256": "398c0c58483303fc4a8f2400f45fb7015531813c3bea469d54ba97ae80eab0a2"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F5/recovery/camera.pid",
+      "bytes": 8,
+      "sha256": "f28095f4a71dd307abf654336824397c038e3e96c7997c07893d3ad8a206b4f5"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F5/recovery/camera/manifest.json",
+      "bytes": 5357,
+      "sha256": "da27f8173de91ff83e3742e410309170c462e85b4edad806c3a900978bc20d09"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F5/recovery/controller-after.yaml",
+      "bytes": 3793,
+      "sha256": "0f083e8643242b4df078b49955aee755729434d9b387aa2c105ad2bd95024ba0"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F5/recovery/mission-process.json",
+      "bytes": 918,
+      "sha256": "8fe7247dacef27d52fa843fee7b0f9f5f4b10870b959a6c7cff53c186c67062f"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F5/recovery/mission.json",
+      "bytes": 87302,
+      "sha256": "99cc6dc64f15cc27054a64952fd4a3b01cc704a193732eacc7cbd00148950140"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F5/recovery/mission.json.events.jsonl",
+      "bytes": 93882,
+      "sha256": "2d051ef3cd8a00ec677914dee09958335fe5b65784b32a232b563f3bffac6df1"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F5/recovery/mission.pid",
+      "bytes": 8,
+      "sha256": "5d2e6b5ecccb28f22f48862f56984439ae7ea5e0fab1112a407f82467b780f3c"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F5/recovery/native-poses.meta.json",
+      "bytes": 2311,
+      "sha256": "8479e714c9635857aaa852c968757d8b94e63484645e81b07bac481377b19b87"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F5/recovery/native.pid",
+      "bytes": 8,
+      "sha256": "7371ca034040a5b82ebc7557e2838b83d787914834974adb274c3ef5048653ce"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F5/recovery/parameter-restoration-check.json",
+      "bytes": 1265,
+      "sha256": "1d86f3c28029c0609bb91f28389f2e50b1787aceac3f774efd26008cd389b567"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F5/recovery/raw-bag/metadata.yaml",
+      "bytes": 12618,
+      "sha256": "9fc8e72c3b3b9718ff7560e4ed3f3fc501ec5e952420c9789c4e23996d5507ac"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F5/recovery/recorder.pid",
+      "bytes": 8,
+      "sha256": "6cb87ab5a0431915e8a5caa31a5ee43d409df40454a9ccf2007fa6fcfbac2a88"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F5/zero-guard-10.json",
+      "bytes": 307443,
+      "sha256": "b0469ad4fd1c1a0306de44327cf4e412b9f7194ee11b4ae1e231b5e98b1e5a54"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F5/zero-proof-10.json",
+      "bytes": 600,
+      "sha256": "1432773abc64bc54ee1022509356eaf183fa22835b2f70c46453fd37c65fc941"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F6-covariance-runner.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F6-covariance/amcl-lfp-before.yaml",
+      "bytes": 1876,
+      "sha256": "03f3a86d32e40e9b19ac6d775ebd9c5de6bb59c23d37dc51e0f8f8093ec1e7ba"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F6-covariance/amcl-lfp-profile-check.json",
+      "bytes": 555,
+      "sha256": "72ca0409f86e182e413fa74bb6c01586bddfa46cd9b611d869861d255e71b9d8"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F6-covariance/assessment.json",
+      "bytes": 1187,
+      "sha256": "9443248b0e5a9569f59bd1c9c04ed15a1f19731e73f1b0f033e240dd28f703c9"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F6-covariance/bt-before.yaml",
+      "bytes": 1780,
+      "sha256": "2e9582ab7eb2002df34bd52329ea2f0659d69657879d160b807ce41b11567003"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F6-covariance/bt-profile-check.json",
+      "bytes": 447,
+      "sha256": "398c0c58483303fc4a8f2400f45fb7015531813c3bea469d54ba97ae80eab0a2"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F6-covariance/camera.pid",
+      "bytes": 8,
+      "sha256": "f80e857962e89441598a24d07cc331dca3b091f2bcc051c5ebfb6378cb299a51"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F6-covariance/camera/manifest.json",
+      "bytes": 5355,
+      "sha256": "d2fc869783cafe33014047ebba5f7abf268276abcfc78d937f009c1183ba98d9"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F6-covariance/capture-review.json",
+      "bytes": 1286,
+      "sha256": "639931f3bc151fd8599b4f9fbfd4351c452bee2fdf0f3694634904d02471535e"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F6-covariance/controller-after.yaml",
+      "bytes": 3793,
+      "sha256": "0f083e8643242b4df078b49955aee755729434d9b387aa2c105ad2bd95024ba0"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F6-covariance/localization-fixture.json",
+      "bytes": 2026,
+      "sha256": "0d2205836d0a937c7c69dcfaf404eef49b50bc7d02297aebfc790e8a87eb5fc8"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F6-covariance/manifest.json",
+      "bytes": 1448,
+      "sha256": "ae28373bbf82b4c8962e2bb2cb3f5de5e03b19297dde940081dedfea2d6381af"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F6-covariance/mission-process.json",
+      "bytes": 918,
+      "sha256": "6b0e5bf160c1420979a06947086f6fddbc4224be48456f777785a1cbdfc80193"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F6-covariance/mission.json",
+      "bytes": 46263,
+      "sha256": "dcb9a86aac580795b2f73037fff8ebd2d3f5d40fde65234931b2f782cee282bd"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F6-covariance/mission.json.events.jsonl",
+      "bytes": 50383,
+      "sha256": "1f5903e448172aedd1b822b73160261d71cbc29418c4ebc18e75764155205947"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F6-covariance/mission.pid",
+      "bytes": 8,
+      "sha256": "76fabfe745d75c2661c3dd06d96ea5420a3d169b1c9421d7a90fe0d5b3490580"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F6-covariance/native-poses.meta.json",
+      "bytes": 2310,
+      "sha256": "81916f65382e6e7b04508f611ad2c6466fa437ed7ae57f128de7d94fa4328747"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F6-covariance/native.pid",
+      "bytes": 8,
+      "sha256": "82ab357e85df65c6eb9de1fcd2b0209230878a845ed5ef26eb27741c101d1690"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F6-covariance/observer.json",
+      "bytes": 6803321,
+      "sha256": "abe4e037ae44a6b455c20c0bc4d37aebf6fe6ee228751e30accdc1d07fdfa0e3"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F6-covariance/onset-condition.json",
+      "bytes": 2957,
+      "sha256": "3ab2721c24e5ad7b3a8dbf4716a1ae268d45ed1091b3365916710a5f1eeff691"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F6-covariance/owned-capture-2009979.json",
+      "bytes": 1033,
+      "sha256": "890e94f771708ac54d60b148c425ed2ae277e6bbdeb975e07cd13af08c43959c"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F6-covariance/owned-capture-2010186.json",
+      "bytes": 920,
+      "sha256": "b8a632d0041fd1dc6a50a0701d1b12e4e4a7ca978814726dfb6ba866e8fc486a"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F6-covariance/owned-capture-2010188.json",
+      "bytes": 928,
+      "sha256": "0e8f757086bdd4e69ee4fd04b8676886aa4f37bba28c629209c96efea2f71810"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F6-covariance/owned-capture-2014238.json",
+      "bytes": 1052,
+      "sha256": "f2bae13d9eec42536961c2dd9a6d09ff5367deb4239b8ac8bbb6a54c9352a624"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F6-covariance/owned-capture-2014416.json",
+      "bytes": 947,
+      "sha256": "02ff8f47e2dcec95f5488c01484090add17a3dbe4a5aed65b6aaf3c6b10289b7"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F6-covariance/owned-capture-2014422.json",
+      "bytes": 946,
+      "sha256": "0e543314adff8a8f80031f1bdcfab0226452a3f979d343da6091c363ac57d8ef"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F6-covariance/parameter-restoration-check.json",
+      "bytes": 1265,
+      "sha256": "49df6590685e9bed2b90096cc48a0e96ddd620374f8684f1c39a074a53abf695"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F6-covariance/raw-bag/metadata.yaml",
+      "bytes": 12424,
+      "sha256": "e75ca67a344798faa29372ca93e6d7bcec15450b381ebf35110bf4eed7678405"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F6-covariance/recorder.pid",
+      "bytes": 8,
+      "sha256": "5f50e501bf932d657946a0a75a94808ed506680ef66547c1adae463367be4450"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F6-covariance/recovery/amcl-lfp-before.yaml",
+      "bytes": 1876,
+      "sha256": "03f3a86d32e40e9b19ac6d775ebd9c5de6bb59c23d37dc51e0f8f8093ec1e7ba"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F6-covariance/recovery/amcl-lfp-profile-check.json",
+      "bytes": 555,
+      "sha256": "72ca0409f86e182e413fa74bb6c01586bddfa46cd9b611d869861d255e71b9d8"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F6-covariance/recovery/bt-before.yaml",
+      "bytes": 1780,
+      "sha256": "2e9582ab7eb2002df34bd52329ea2f0659d69657879d160b807ce41b11567003"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F6-covariance/recovery/bt-profile-check.json",
+      "bytes": 447,
+      "sha256": "398c0c58483303fc4a8f2400f45fb7015531813c3bea469d54ba97ae80eab0a2"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F6-covariance/recovery/camera.pid",
+      "bytes": 8,
+      "sha256": "48371012ec839593306231fc6ec080ddb4d187cb076224f97f44dfe3897a0549"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F6-covariance/recovery/camera/manifest.json",
+      "bytes": 5363,
+      "sha256": "13180a091d92eacfb6d28af7e307003f47d3ae6e61e94ad4f0c10c22082597f7"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F6-covariance/recovery/controller-after.yaml",
+      "bytes": 3793,
+      "sha256": "0f083e8643242b4df078b49955aee755729434d9b387aa2c105ad2bd95024ba0"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F6-covariance/recovery/mission-process.json",
+      "bytes": 929,
+      "sha256": "e9f911e6fdd3f207f0861d2312c2e1b8d85e6519c6c304c15f2c83a44b71eaa1"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F6-covariance/recovery/mission.json",
+      "bytes": 57805,
+      "sha256": "d5c85a0628345f6745f1112f71c7862dceecc7f62c6eac3a78530d3b3c306c8d"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F6-covariance/recovery/mission.json.events.jsonl",
+      "bytes": 66696,
+      "sha256": "65714ee5d93fadc97d6f6df17a1ccd905ab697450e7aedd701f469b96378ec5a"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F6-covariance/recovery/mission.pid",
+      "bytes": 8,
+      "sha256": "28e871762afe90d0f038788072a47249222e736943a868d69b61fad32c4652d3"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F6-covariance/recovery/native-poses.meta.json",
+      "bytes": 2331,
+      "sha256": "4f7235dbd2c0583ba856303201a933519b505923c4279ee288b406c580e9588d"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F6-covariance/recovery/native.pid",
+      "bytes": 8,
+      "sha256": "4f2e3e874cd8b5986e907cdd6bf5e89dab2139ea0b9d5cb109303940ff14f846"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F6-covariance/recovery/parameter-restoration-check.json",
+      "bytes": 1265,
+      "sha256": "0fb7a6822537a084fe2f8279d408485daca236fce3382c5f6f2be2a89877b74f"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F6-covariance/recovery/raw-bag/metadata.yaml",
+      "bytes": 12423,
+      "sha256": "bd26f7ee2f9929ebab706a9308cd5e2ad84fa262c987005a8b410390712603a9"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F6-covariance/recovery/recorder.pid",
+      "bytes": 8,
+      "sha256": "ee2d6a52e682e6d2c2d86e712c77852a4d6de4ae4880ac7555b0737f7fa46fd0"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F6-covariance/zero-guard-10.json",
+      "bytes": 215920,
+      "sha256": "2656eb6a5b0690d34c9656d8f305d3e7eb0166f92a5b9d00791a7f17f60678ef"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F6-covariance/zero-proof-10.json",
+      "bytes": 624,
+      "sha256": "5ab6016c31c3bbacadbc2938987796dd0ab1cb267a645c1abaea98d56df4e0a5"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F7-service-runner.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F7-service/amcl-lfp-before.yaml",
+      "bytes": 1876,
+      "sha256": "03f3a86d32e40e9b19ac6d775ebd9c5de6bb59c23d37dc51e0f8f8093ec1e7ba"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F7-service/amcl-lfp-profile-check.json",
+      "bytes": 555,
+      "sha256": "72ca0409f86e182e413fa74bb6c01586bddfa46cd9b611d869861d255e71b9d8"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F7-service/assessment.json",
+      "bytes": 1136,
+      "sha256": "1b1c0c5b72640e5244d7a9f535826a1647adcdc337e3b3aa354218aa313ecb71"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F7-service/bt-before.yaml",
+      "bytes": 1780,
+      "sha256": "2e9582ab7eb2002df34bd52329ea2f0659d69657879d160b807ce41b11567003"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F7-service/bt-profile-check.json",
+      "bytes": 447,
+      "sha256": "398c0c58483303fc4a8f2400f45fb7015531813c3bea469d54ba97ae80eab0a2"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F7-service/camera.pid",
+      "bytes": 8,
+      "sha256": "e50c596a5a6e1a1d150d9114741ac9a4a3aace90ae9a6a95f4de2e4d94ac61d3"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F7-service/camera/manifest.json",
+      "bytes": 5313,
+      "sha256": "cfdef483ad190b5d750e77bec8f1f3064bf67de7074148608b5fe058910e90d0"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F7-service/capture-review.json",
+      "bytes": 1280,
+      "sha256": "6bc62cfbd2586c312ba6c2c249744df610121dbc2ae8b8bb2cfe78bd1e0a7e5e"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F7-service/controller-after.yaml",
+      "bytes": 3793,
+      "sha256": "0f083e8643242b4df078b49955aee755729434d9b387aa2c105ad2bd95024ba0"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F7-service/manifest.json",
+      "bytes": 1459,
+      "sha256": "22b4d0047e39ff430f3d3fb526606f2a8b5114261f24da41ec82fe5cafb90fdd"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F7-service/mission-process.json",
+      "bytes": 917,
+      "sha256": "5230c6ee923805f0b701ee9bb8f64b5e8eacd678ee298a9137afb8ed26baff6b"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F7-service/mission.json",
+      "bytes": 4464,
+      "sha256": "0d9004e6f13987a7d66b8d99ae698e8552629ffc8c15b604896c68e1bfce7bc0"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F7-service/mission.json.events.jsonl",
+      "bytes": 6911,
+      "sha256": "0a28d6481f0cab178152fd3239ad44f47313289ab902647daa0a8886a40a67ba"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F7-service/mission.pid",
+      "bytes": 8,
+      "sha256": "37eb9774bbba430e9902cceaa54c6bca3980c35f0aa474956c6b3f0d1fe24f99"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F7-service/native-poses.meta.json",
+      "bytes": 2303,
+      "sha256": "e33aa12883c4422ec74585868c97ac708a969f4451b011ee1a7e74fa070b1f35"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F7-service/native.pid",
+      "bytes": 8,
+      "sha256": "8592d89f355848b75d4aa429058949b7f7705e36d328bc8e344c40a96c38d523"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F7-service/observer.json",
+      "bytes": 1142427,
+      "sha256": "94be6f49a9980f1b37136568c72145b00515bfe76c41174d03bcf5092464488d"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F7-service/onset-condition.json",
+      "bytes": 2179,
+      "sha256": "0a8c3ce6980690fdadfb6c2787263e895a04fd9fb73e5ec56481683f954b1add"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F7-service/owned-capture-1969080.json",
+      "bytes": 1027,
+      "sha256": "58c3f927aff22d6a9097133887015fa401380c1736dd93cf8f221bdaf8ccc709"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F7-service/owned-capture-1969312.json",
+      "bytes": 910,
+      "sha256": "d8412bc803746f99e41ca91fd11f7151d085ef5c12ec61f191f9117ef21b4f5b"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F7-service/owned-capture-1969317.json",
+      "bytes": 922,
+      "sha256": "2c8e0f00b6c8ebd06654f7bf5ab945007426554668182c9ae0063eee9cb1d084"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F7-service/owned-capture-1970929.json",
+      "bytes": 1046,
+      "sha256": "c2273427691def708195502f154e367aad55203950099534b13a8ce042813bc9"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F7-service/owned-capture-1971168.json",
+      "bytes": 938,
+      "sha256": "c4a8a7f9b2047ece253452d6b53bd627c59bdc193cd088c2a6bc742914f192a0"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F7-service/owned-capture-1971171.json",
+      "bytes": 940,
+      "sha256": "bda64a3c92d02cbb7a5b9fe50d6ded19af28efdfc7ff80d9dbc94eda9bfb1b8a"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F7-service/parameter-restoration-check.json",
+      "bytes": 1265,
+      "sha256": "516c9930e2cd0417ad4add31b8bb69062922b4007bda5cde46dddda2546d6543"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F7-service/raw-bag/metadata.yaml",
+      "bytes": 12410,
+      "sha256": "059dc583fe87b4fa793b96855235976a0ce69d76b5f3b8c936d3f7e1cca7b19f"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F7-service/recorder.pid",
+      "bytes": 8,
+      "sha256": "467388d4d9252e44c952111afb2571f701bbb8ecccadd9ab72a71ec33bbe67de"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F7-service/recovery/amcl-lfp-before.yaml",
+      "bytes": 1876,
+      "sha256": "03f3a86d32e40e9b19ac6d775ebd9c5de6bb59c23d37dc51e0f8f8093ec1e7ba"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F7-service/recovery/amcl-lfp-profile-check.json",
+      "bytes": 555,
+      "sha256": "72ca0409f86e182e413fa74bb6c01586bddfa46cd9b611d869861d255e71b9d8"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F7-service/recovery/bt-before.yaml",
+      "bytes": 1780,
+      "sha256": "2e9582ab7eb2002df34bd52329ea2f0659d69657879d160b807ce41b11567003"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F7-service/recovery/bt-profile-check.json",
+      "bytes": 447,
+      "sha256": "398c0c58483303fc4a8f2400f45fb7015531813c3bea469d54ba97ae80eab0a2"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F7-service/recovery/camera.pid",
+      "bytes": 8,
+      "sha256": "e26f0c470d6531e541ea9337c00c7a96fd3bfbf740e1baef8b18112ee524ad77"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F7-service/recovery/camera/manifest.json",
+      "bytes": 5402,
+      "sha256": "ae8eb6cd547fb3540a8d424d44f0d07ca95d0838d4009aac2aaf5dd97ecbf37d"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F7-service/recovery/controller-after.yaml",
+      "bytes": 3793,
+      "sha256": "0f083e8643242b4df078b49955aee755729434d9b387aa2c105ad2bd95024ba0"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F7-service/recovery/mission-process.json",
+      "bytes": 926,
+      "sha256": "c81b9c3a8bd202a98c4b2e1b8283273d3ea05b716fbd1bf2192920ee36e7bb9d"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F7-service/recovery/mission.json",
+      "bytes": 94119,
+      "sha256": "8e441b1c1fcc9e682c93c17865c254af5fae7be498aa10ba72cfe511d41a7535"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F7-service/recovery/mission.json.events.jsonl",
+      "bytes": 92161,
+      "sha256": "0a4848fc80e88d2bbcf33893c55e52e941c5dd6223e2fe34ebe4b72acf63efae"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F7-service/recovery/mission.pid",
+      "bytes": 8,
+      "sha256": "6f770b36e1df00818582edbfdd764bef4e046830f332763403818e5d5fffe01a"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F7-service/recovery/native-poses.meta.json",
+      "bytes": 2327,
+      "sha256": "cbdc87ac49cff0fccfd389a468565804b485f90bc6163a0cd6bb45b19309b5bc"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F7-service/recovery/native.pid",
+      "bytes": 8,
+      "sha256": "2ec0cb03700b8610c71d48798294685dc9ea74eba55e41593955ce71c1fda3c3"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F7-service/recovery/parameter-restoration-check.json",
+      "bytes": 1265,
+      "sha256": "9dfbf55ad9b2cb458f56b16d9fc14bbad566de3f791cd74b5869e706f6ac92f6"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F7-service/recovery/raw-bag/metadata.yaml",
+      "bytes": 12617,
+      "sha256": "8ad48eebd738288814c8ec303e7d546e1a856cb9876807f10b262d1ef964a4ac"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F7-service/recovery/recorder.pid",
+      "bytes": 8,
+      "sha256": "daf722da4008a784238d1306d5a5a0a210557a91bd3d0775152a273975053c19"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F7-service/zero-guard-10.json",
+      "bytes": 293669,
+      "sha256": "db5562dfe712a616e487f253a32a1f8740d241f6253629c4f52e2994ac2f05e7"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F7-service/zero-proof-10.json",
+      "bytes": 608,
+      "sha256": "444ecd88c203f6e8d26218f60de8408369c9d0b372045e5fe69fc7e53dfea837"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F7-sigint-runner.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F7-sigint/amcl-lfp-before.yaml",
+      "bytes": 1876,
+      "sha256": "03f3a86d32e40e9b19ac6d775ebd9c5de6bb59c23d37dc51e0f8f8093ec1e7ba"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F7-sigint/amcl-lfp-profile-check.json",
+      "bytes": 555,
+      "sha256": "72ca0409f86e182e413fa74bb6c01586bddfa46cd9b611d869861d255e71b9d8"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F7-sigint/assessment.json",
+      "bytes": 1101,
+      "sha256": "cd60b56cd6a2c09e780016e6bb36b67e92ff9942b449dd6523440c83c04b2944"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F7-sigint/bt-before.yaml",
+      "bytes": 1780,
+      "sha256": "2e9582ab7eb2002df34bd52329ea2f0659d69657879d160b807ce41b11567003"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F7-sigint/bt-profile-check.json",
+      "bytes": 447,
+      "sha256": "398c0c58483303fc4a8f2400f45fb7015531813c3bea469d54ba97ae80eab0a2"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F7-sigint/camera.pid",
+      "bytes": 8,
+      "sha256": "b34c05855526367304c723c726c85b5731765b7958dbbcbadd20bfebd376e133"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F7-sigint/camera/manifest.json",
+      "bytes": 5342,
+      "sha256": "b272e1d8c778dfd0d650d94148558751cdff313bf4f69d1b4b895950adf3a575"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F7-sigint/capture-review.json",
+      "bytes": 1278,
+      "sha256": "d7676c7c137afcf44a2f978793a85baa42225a8c16dc6dea328893c8fcc5476f"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F7-sigint/controller-after.yaml",
+      "bytes": 3793,
+      "sha256": "0f083e8643242b4df078b49955aee755729434d9b387aa2c105ad2bd95024ba0"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F7-sigint/manifest.json",
+      "bytes": 1456,
+      "sha256": "cf9d9a44da5f2d3563ea522896cbd6c041f5dd8ef21bd5a6005ac8d25a7f9103"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F7-sigint/mission-process.json",
+      "bytes": 916,
+      "sha256": "195875b105efae5cde2557304392dd626332aaa1ea87fedb4683330a33284a2b"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F7-sigint/mission.json",
+      "bytes": 4339,
+      "sha256": "8f1251a2e5e36ae504676fdd05bc8ab3a7e803e4e050316287861033e38c76ef"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F7-sigint/mission.json.events.jsonl",
+      "bytes": 6971,
+      "sha256": "946bdbeda6ab78e5421f37f5426a0d58d7317b1e3639e0cf994c16c3b1e6c831"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F7-sigint/mission.pid",
+      "bytes": 8,
+      "sha256": "ff609846c23b2c5fc9ea37a07947e115152ecf81db0ab7e5ed96f8e2461fe1fd"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F7-sigint/native-poses.meta.json",
+      "bytes": 2301,
+      "sha256": "0160e72d8ad7b6957628fd474314fe42c29dc4ff7631c813c2e9a4f6d2594c8f"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F7-sigint/native.pid",
+      "bytes": 8,
+      "sha256": "3af96ae119122ccab1dabc782a876dd2b78f61887369e5d402fa782562557ef1"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F7-sigint/observer.json",
+      "bytes": 1031287,
+      "sha256": "b5af49b0ac35149efc05f18a006fb82e17e1ba57f905512b72cd170eca87f5b7"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F7-sigint/onset-condition.json",
+      "bytes": 2183,
+      "sha256": "5c3ee2d92d379b6ff845c24f1a64a624d0f6947b6ab018c501bb043e42a4423b"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F7-sigint/owned-capture-1982360.json",
+      "bytes": 1026,
+      "sha256": "d654df7f2ef46272a2643fd505d20732063b1c9e3f989af715103590aa3c2fc8"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F7-sigint/owned-capture-1982552.json",
+      "bytes": 908,
+      "sha256": "21d6babd06f52d6a5d2d8d6e37832499d806687bf4afb8dd146222e65cfcc4c5"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F7-sigint/owned-capture-1982558.json",
+      "bytes": 920,
+      "sha256": "45e0748610b72289b952aa692966a8538d7eee917d7d58703cf7b22bab4679d9"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F7-sigint/owned-capture-1983878.json",
+      "bytes": 1044,
+      "sha256": "1cc4fe58fc908708136762bcfe08c2a99798ce0d8ac4d5126b522c4ff7ceb935"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F7-sigint/owned-capture-1984177.json",
+      "bytes": 935,
+      "sha256": "3365464e75adfc24fda41597d75fc0ef7ed948b3acbe4b54b68d541d909f52b3"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F7-sigint/owned-capture-1984179.json",
+      "bytes": 938,
+      "sha256": "a43d184e6ce43a4b6d416d64f23d65c542f39e0cd4af6bb5e2a1890edd06e564"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F7-sigint/parameter-restoration-check.json",
+      "bytes": 1265,
+      "sha256": "2c36e9d12fa96bbfd8517ce5401b6a4bb9dd3efae8cce48fa739d79ac88f7bab"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F7-sigint/raw-bag/metadata.yaml",
+      "bytes": 12410,
+      "sha256": "18da73f5904ef3a74dc4905f62a189cce66db5f10e392b867caabbcc1f25c9ed"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F7-sigint/recorder.pid",
+      "bytes": 8,
+      "sha256": "6c31410130174a4b06f59dcc9cd45ca865db585a8273bcfcf15ba4cc0360dc95"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F7-sigint/recovery/amcl-lfp-before.yaml",
+      "bytes": 1876,
+      "sha256": "03f3a86d32e40e9b19ac6d775ebd9c5de6bb59c23d37dc51e0f8f8093ec1e7ba"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F7-sigint/recovery/amcl-lfp-profile-check.json",
+      "bytes": 555,
+      "sha256": "72ca0409f86e182e413fa74bb6c01586bddfa46cd9b611d869861d255e71b9d8"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F7-sigint/recovery/bt-before.yaml",
+      "bytes": 1780,
+      "sha256": "2e9582ab7eb2002df34bd52329ea2f0659d69657879d160b807ce41b11567003"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F7-sigint/recovery/bt-profile-check.json",
+      "bytes": 447,
+      "sha256": "398c0c58483303fc4a8f2400f45fb7015531813c3bea469d54ba97ae80eab0a2"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F7-sigint/recovery/camera.pid",
+      "bytes": 8,
+      "sha256": "5235b35d8e3adc2eebe1c222abeb0a1216d4cb47323844cb25f807ba5a0e8878"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F7-sigint/recovery/camera/manifest.json",
+      "bytes": 5334,
+      "sha256": "a31c6ee907cd1dffff6601487d701cf3cd8c3db4af7d55ce9a123c91d1074335"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F7-sigint/recovery/controller-after.yaml",
+      "bytes": 3793,
+      "sha256": "0f083e8643242b4df078b49955aee755729434d9b387aa2c105ad2bd95024ba0"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F7-sigint/recovery/mission-process.json",
+      "bytes": 925,
+      "sha256": "0158d74b7d51049b0cf61708759c26cffea93afac7a3ebd73f8ec1eb425b9276"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F7-sigint/recovery/mission.json",
+      "bytes": 90574,
+      "sha256": "1dfd5399df24c36a81f60af763c14185dbcdfe3d6d6623faeda2dc09e9422578"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F7-sigint/recovery/mission.json.events.jsonl",
+      "bytes": 93531,
+      "sha256": "23ccc8892ed769bd2e4c0cfaf341360941db3d30e4044227f6862e290f6d8478"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F7-sigint/recovery/mission.pid",
+      "bytes": 8,
+      "sha256": "595f7579bf5084b4662fabdce89f22ad886a4509c57095593e5426d85152a6e1"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F7-sigint/recovery/native-poses.meta.json",
+      "bytes": 2325,
+      "sha256": "d51b33d311fe1ebcc1d41e12db9fccac0a8b865ef8d64695b99bb95bcd21226d"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F7-sigint/recovery/native.pid",
+      "bytes": 8,
+      "sha256": "d7e762059103ae56f099225a79d0c125fcdc45725956d66c3b0f6f58d4bbca26"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F7-sigint/recovery/parameter-restoration-check.json",
+      "bytes": 1265,
+      "sha256": "f63b653eec5bd6673b2d2c37cd5bde52d2e075d0a91dd23aff9d277428e2c35d"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F7-sigint/recovery/raw-bag/metadata.yaml",
+      "bytes": 12620,
+      "sha256": "f8b204b6690d32f3c59ad6b5509eaf80bfd3d55e6c91fe64ba06545d290d6015"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F7-sigint/recovery/recorder.pid",
+      "bytes": 8,
+      "sha256": "b7ba995c0bb2906c1812720c5bf37ddb3df00032de939c614b8cef8e2ce53156"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F7-sigint/zero-guard-10.json",
+      "bytes": 259584,
+      "sha256": "e1586954899cb942f90c2feca9659a5ab650a4b7fe6d5595f86f205acd30a247"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F7-sigint/zero-proof-10.json",
+      "bytes": 608,
+      "sha256": "f845487b7db82fcb40cb74d4a3e6822db20969340d6493dea8e869f8c996520d"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01-driver-owner/process-events.tsv",
+      "bytes": 689887,
+      "sha256": "596b4f6418f5e9e0e5267c721fdf0d9e5cecb06aa8ef179c5592bbdcb9ccf69d"
+    }
+  ]
+}

@@ -1,0 +1,173 @@
+--- frozen-current-E6/run.sh
++++ current-E7-stop53/run.sh
+@@ -1,8 +1,8 @@
+ #!/usr/bin/env bash
+ # Root-owned private validation ONLY. Preparation never executes this file.
+ set -eo pipefail
+-bundle=/tmp/cse180-e5-e6-depth10-9df-prep-20261203/close-pair-run
+-[[ $# == 3 && $1 == --root-reviewed-close-pair-v2 ]] || { printf 'Usage: run.sh --root-reviewed-close-pair-v2 NEW_ABSOLUTE_RUN ACTUAL_REVIEW.json\n' >&2; exit 2; }
++bundle=/tmp/cse180-e7-stop53-current-d4-run-20261203
++[[ $# == 3 && $1 == --root-reviewed-e7-stop53 ]] || { printf 'Usage: run.sh --root-reviewed-e7-stop53 NEW_ABSOLUTE_RUN ACTUAL_REVIEW.json\n' >&2; exit 2; }
+ run=$2; review=$3
+ [[ $run == /* && $review == /* && ! -e $run ]]
+ ruby "$bundle/readiness.rb" "$review"
+--- frozen-current-E6/driver.sh
++++ current-E7-stop53/driver.sh
+@@ -1,6 +1,6 @@
+ #!/usr/bin/env bash
+ set -eo pipefail
+-bundle=/tmp/cse180-e5-e6-depth10-9df-prep-20261203/close-pair-run
++bundle=/tmp/cse180-e7-stop53-current-d4-run-20261203
+ project=/MRTP/CSE180/src/CSE_180_Project
+ run=${1:?new owned run}
+ source /tmp/cse180-validation/runtime-env.bash
+@@ -44,7 +44,7 @@
+ trap cleanup EXIT
+ trap 'exit 130' INT
+ trap 'exit 143' TERM
+-setsid ros2 bag record --use-sim-time --node-name e6_depth10_raw_recorder --disable-keyboard-controls \
++setsid ros2 bag record --use-sim-time --node-name e7_stop53_depth10_raw_recorder --disable-keyboard-controls \
+  --storage sqlite3 --compression-mode file --compression-format zstd --compression-threads 1 --compression-queue-size 2 \
+  --qos-profile-overrides-path "$run/bag-qos.yaml" --max-bag-size 1073741824 --max-bag-duration 900 --max-cache-size 16777216 \
+  --output "$run/raw-bag" --topics /clock /odom /scan /tf /tf_static /map /amcl_pose /cmd_vel \
+@@ -63,21 +63,21 @@
+  -p mission_result_path:="$run/hold.json" -p output_directory:="$run/camera" > "$run/camera.log" 2>&1 & camera_pid=$!;save camera "$camera_pid"
+ ruby "$bundle/wait-ready.rb" "$run/camera.log" 90 camera "$run/camera.token.json" "$run/camera/frames.jsonl"
+ setsid /tmp/cse180-history-source-safety-v2/build/environment_history_probe --ros-args \
+- -r __node:=e6_depth10_source_history -p use_sim_time:=true -p duration_wall_sec:=180.0 \
++ -r __node:=e7_stop53_depth10_source_history -p use_sim_time:=true -p duration_wall_sec:=180.0 \
+  -p warmup_sim_sec:=7.0 -p require_motion:=true -p source_identity:="$variant" \
+  -p output_path:="$run/source-safety-v2.json" > "$run/source-safety-v2.log" 2>&1 & history_pid=$!;save source-safety-v2 "$history_pid"
+ [[ "$parent" == "$(ruby scripts/acceptance-results.rb --identity)" ]]
+ for recorder_name in recorder native camera; do signal_owned "$recorder_name" 0 || exit 124;done
+ setsid flock -n -F /tmp/cse180-project-mission.lock /tmp/cse180-e7-long-view-depth10-9df-prep-20261203/build/e7_long_view --ros-args \
+  -p use_sim_time:=true -p mission_mode:=smoke -p acknowledge_e7_long_view_validation:=true \
+- -p source_identity:="$variant" -p smoke_waypoints:=1 -p smoke_start_index:=17 \
++ -p source_identity:="$variant" -p smoke_waypoints:=1 -p smoke_start_index:=52 \
+  -p view_wall_timeout_sec:=60.0 -p max_depth_m:=10.0 -p min_confidence:=0.5 -p log_measurements:=true \
+  -p mission_output:="$run/hold.json" > "$run/hold.log" 2>&1 & hold_pid=$!;save hold "$hold_pid"
+ # Actual private-node runtime depth/threshold/source binding before capture assessment.
+ timeout --signal=TERM --kill-after=2 20 ros2 param dump /search > "$run/search-parameters.yaml" 2> "$run/search-parameters.stderr"
+ ruby -ryaml - "$run/search-parameters.yaml" "$variant" <<'DEPTH10'
+ p=YAML.safe_load(File.read(ARGV[0])).values.first.fetch('ros__parameters')
+-e={'use_sim_time'=>true,'mission_mode'=>'smoke','source_identity'=>ARGV[1],'smoke_waypoints'=>1,'smoke_start_index'=>17,'max_depth_m'=>10.0,'min_confidence'=>0.5}
++e={'use_sim_time'=>true,'mission_mode'=>'smoke','source_identity'=>ARGV[1],'smoke_waypoints'=>1,'smoke_start_index'=>52,'max_depth_m'=>10.0,'min_confidence'=>0.5}
+ raise 'Actual private depth10/source/route settings wrong' unless e.all?{|k,v|p[k]==v}
+ DEPTH10
+ retiring_hold=false
+--- frozen-current-E6/readiness.rb
++++ current-E7-stop53/readiness.rb
+@@ -1,14 +1,14 @@
+ require 'json';require 'digest'
+-require_relative '../qualification-binding'
+-def ready_for_pair!(review)
+- parent='9df914eff7fb3b392d304bee9d4e5b49290f95eeb15444d72a981e563c8bdb82'
+- %w[current_world_and_fixture_reviewed_by_root fixture_native_id_pose_and_nonpenetration_reviewed_by_root defaults_unchanged_reviewed_by_root root_reviewed_after_two_current9df_qualifications earlier_owned_E7_and_fault_fixtures_removed defaults_native_IDs_and_poses_unchanged current_BASIC_and_other_motion_owners_closed].each{|k|raise 'Root review false/missing: '+k unless review[k]==true}
+- raise 'Wrong current parent' unless review['production_parent_source_identity']==parent
+- load File.expand_path('../check-build.rb',__dir__);current_two_qualifiers!
+- tools=JSON.parse(File.read(File.expand_path('../runtime-tools.json',__dir__)));raise 'Wrong privateD4 variant' unless review['variant_source_identity']==tools['E6_private_variant']
+- actual=review['actual_fixture_native_ids'];raise 'Need two new actual owned fixtureIDs' unless actual.is_a?(Array)&&actual.size==2&&actual.uniq.size==2&&actual.all?{|v|v.is_a?(Integer)&&v>0}
++require '/tmp/cse180-e5-e6-depth10-9df-prep-20261203/qualification-binding'
++require_relative 'bindings'
++def ready_for_stop53!(review)
++ %w[current_world_and_fixture_reviewed_by_root fixture_native_id_pose_and_nonpenetration_reviewed_by_root defaults_unchanged_reviewed_by_root root_reviewed_after_two_current9df_qualifications earlier_owned_E7_and_fault_fixtures_removed defaults_native_IDs_and_poses_unchanged current_BASIC_and_other_motion_owners_closed current_E5_recovery_and_other_motion_owners_closed obstacle_and_prior_fixtures_removed].each{|k|raise 'Root review false/missing: '+k unless review[k]==true}
++ Stop53Binding.contract!(review)
++ load '/tmp/cse180-e5-e6-depth10-9df-prep-20261203/check-build.rb';current_two_qualifiers!
+  path=review['actual_fixture_result'];raise 'Need actual new closed fixture receipt' unless path.is_a?(String)&&path.start_with?('/')&&File.file?(path)&&Digest::SHA256.file(path).hexdigest==review['actual_fixture_result_sha256']
++ f=JSON.parse(File.read(path));a=f.fetch('snapshots').select{|x|File.basename(x['path']).match?(/\Aafter-\d+-pose\.json\z/)}.max_by{|x|x['path']};raise 'Need exact actual post-spawn readback' unless a&&Digest::SHA256.file(a['path']).hexdigest==a['sha256'];Stop53Binding.fixture!(f,JSON.parse(File.read(a['path'])).fetch('pose'),review)
++ body=review['root_actual_body_review'];raise 'Need actual new body/native review pin' unless body.is_a?(Hash)&&body['path'].is_a?(String)&&File.file?(body['path'])&&Digest::SHA256.file(body['path']).hexdigest==body['sha256']
+  raise 'Current source-bound post-placement scene review missing' unless review['fixed_scene_review'].is_a?(String)&&File.file?(review['fixed_scene_review'])
+  true
+ end
+-ready_for_pair!(JSON.parse(File.read(ARGV.fetch(0)))) if $PROGRAM_NAME==__FILE__
++ready_for_stop53!(JSON.parse(File.read(ARGV.fetch(0)))) if $PROGRAM_NAME==__FILE__
+--- frozen-current-E6/preflight.rb
++++ current-E7-stop53/preflight.rb
+@@ -2,7 +2,7 @@
+ run=ARGV.fetch(0);review=JSON.parse(File.read(run+'/root-review.json'))
+ %w[current_world_and_fixture_reviewed_by_root fixture_native_id_pose_and_nonpenetration_reviewed_by_root defaults_unchanged_reviewed_by_root].each{|key|raise "Root review missing: #{key}" unless review[key]==true}
+ require_relative 'readiness'
+-ready_for_pair!(review)
++ready_for_stop53!(review)
+ parent=File.read(run+'/source-identity.txt').strip;variant=File.read(run+'/variant-source-identity.txt').strip
+ Dir.glob('/proc/[0-9]*/cmdline').each do |p|
+  begin
+@@ -15,15 +15,13 @@
+ manifest=JSON.parse(File.read('/tmp/cse180-e7-long-view-depth10-9df-prep-20261203/build-evidence-manifest.json'))
+ manifest.fetch('artifact_pins').each{|f|raise 'Variant frozen input differs: '+f['path'] unless File.file?(f['path'])&&sha.call(f['path'])==f['sha256']}
+ point_manifest=JSON.parse(File.read('/tmp/cse180-e7-placement-collision-20261202/manifest.json'));point_manifest.fetch('artifacts').each{|a|raise 'Point-proof source/input changed: '+a['path'] unless File.file?(a['path'])&&sha.call(a['path'])==a['sha256']}
+-proof='/tmp/cse180-e5-e6-depth10-9df-prep-20261203/geometry-final/result.json'
+-raise 'Point eligibility proof changed' unless sha.call(proof)=='1ccf86bbcab92031a3e0b2cee7d62b017ae1d8c0c22aee4c5fa6add97d0a68fd'
+-geometry=JSON.parse(File.read(proof));pair_bodies=geometry.fetch('cases').select{|c|%w[close-v2-a close-v2-b].include?(c['scenario'])}
+-raise 'Source collision/pair eligibility not proved' unless pair_bodies.size==2&&pair_bodies.all?{|c|c['no_penetration_against_frozen_geometry']==true}&&geometry.dig('pair_mutual_collision_separation','strictly_disjoint')==true&&geometry.dig('pair_mutual_collision_separation','maximum_separating_projection_gap_m')>0.0487
+-fixture=review.fetch('actual_fixture_result');raise 'Actual fixture result must be an absolute closed file' unless fixture.start_with?('/')&&File.file?(fixture)
+-raise 'Fixture result hash differs' unless sha.call(fixture)==review.fetch('actual_fixture_result_sha256')
+-f=JSON.parse(File.read(fixture));raise 'Both pair fixtures not actually verified' unless f['scenario_id']=='close-pair-frontal-separated-v2'&&f['operation']=='--spawn'&&f['exit_code']==0&&f['native_pose_verification_passed']==true&&f.dig('plan','expected_added').is_a?(Array)&&f.dig('plan','expected_added').map{|x|x['model']}.sort==%w[e7_close_pair_v2_a_20261202 e7_close_pair_v2_b_20261202]
++proof='/tmp/cse180-e7-placement-collision-20261202/result/result.json'
++raise 'Point eligibility proof changed' unless sha.call(proof)=='a62426e34c6d76a8f6be214ca0e7da15b69575c1cbb6a2d5c4f64c66a59e8f78'
++female=JSON.parse(File.read(proof)).fetch('cases').find{|c|c['scenario']=='e7-north-female'}
++raise 'Source female collision eligibility not proved' unless female&&female['no_penetration_against_frozen_geometry']==true&&female['nearest_box_projection_gap_m']>0.0288
++fixture=review.fetch('actual_fixture_result');f=JSON.parse(File.read(fixture))
+ actual=f.fetch('snapshots').select{|x|File.basename(x['path']).match?(/\Aafter-\d+-pose\.json\z/)}.max_by{|x|x['path']};raise 'Actual post-spawn pose snapshot missing' unless actual&&sha.call(actual['path'])==actual['sha256']
+-poses=JSON.parse(File.read(actual['path'])).fetch('pose');ids=%w[e7_close_pair_v2_a_20261202 e7_close_pair_v2_b_20261202].map{|n|Integer(poses.find{|x|x['name']==n}.fetch('id'))};raise 'Review IDs not actual current pair IDs' unless ids.sort==review.fetch('actual_fixture_native_ids').sort
++Stop53Binding.fixture!(f,JSON.parse(File.read(actual['path'])).fetch('pose'),review)
+ world=review.fetch('world_root');raise 'Wrong continuing world launch lineage' unless File.read(world+'/source-identity.txt').strip=='a956b5b745fc4079ee8ecf06d872eee29fac03e8632177790c157c422a8de31a'
+ raise 'Fixture receipt predates current world' unless Time.parse(f.fetch('finished_at_utc')).to_i>=File.mtime(world+'/warehouse/session.ready').to_i
+ pid,start,sid=File.read(world+'/warehouse/session.ready').split;x=File.read('/proc/'+pid+'/stat').split(') ',2).last.split
+@@ -36,5 +34,5 @@
+ checks.each{|p,h|raise 'Recorder binary changed' unless File.executable?(p)&&sha.call(p)==h}
+ raise 'Actual current fixed-scene review hash differs' unless sha.call(review.fetch('fixed_scene_review'))==review.fetch('fixed_scene_review_sha256')
+ scene=JSON.parse(File.read(review.fetch('fixed_scene_review')));raise 'Current fixed-source scene differs' unless scene['source_identity']==parent&&scene['world_root']==world&&scene['world_launch_parent_source_identity']=='a956b5b745fc4079ee8ecf06d872eee29fac03e8632177790c157c422a8de31a'&&scene['fixed_include_count']==25&&scene['normal_physics_and_fixed_scene_unchanged']==true
+-protocol={actual_render_visibility_review_pending:true,scope:'PRIVATE one-stop E6 close-pair v2 long-view recording; not production/full acceptance',production_parent_source_identity:parent,variant_source_identity:variant,validation_only:true,acceptance_pass_claimed:false,E7_pass_claimed:false,fixture_result:{path:fixture,sha256:sha.call(fixture)},source_point_eligibility:{path:proof,sha256:sha.call(proof),minimum_fixed_geometry_projection_gap_m:pair_bodies.map{|c|c['nearest_box_projection_gap_m']}.min},current_world_owner:{path:world,pid:pid.to_i,start_ticks:start,sid:sid},global_stop:18,smoke_start_index:17,existing_headings:8,minimum_images_per_heading:20,minimum_dwell_sim_sec:10,settle_sim_sec:0.5,view_wall_cap_sec:60,outer_motion_wall_cap_sec:1800,timeout_cleanup_grace_wall_sec:120,camera_empty_arrays:true,camera_warmup_sim_sec:7,raw_topics:14,compression:profile,truth_never_passed_to_navigation:true,person_scoring_and_ROI_join_pending:true,merge_attribution_pass_claimed:false,merge_attribution_requires_two_images_two_boxes_and_valid_points:true}
++protocol={actual_render_visibility_review_pending:true,scope:'PRIVATE exact retained stop53 one-female long-view recording; not production/full/globalE7 acceptance',production_parent_source_identity:parent,variant_source_identity:variant,validation_only:true,acceptance_pass_claimed:false,E7_pass_claimed:false,fixture_result:{path:fixture,sha256:sha.call(fixture)},source_point_eligibility:{path:proof,sha256:sha.call(proof),minimum_fixed_geometry_projection_gap_m:female['nearest_box_projection_gap_m']},current_world_owner:{path:world,pid:pid.to_i,start_ticks:start,sid:sid},global_stop:53,smoke_start_index:52,retained_source_xy_gate_m:0.05,route_modified:false,existing_headings:8,minimum_images_per_heading:20,minimum_dwell_sim_sec:10,settle_sim_sec:0.5,view_wall_cap_sec:60,outer_motion_wall_cap_sec:1800,timeout_cleanup_grace_wall_sec:120,camera_empty_arrays:true,camera_warmup_sim_sec:7,raw_topics:14,compression:profile,truth_never_passed_to_navigation:true,person_scoring_and_ROI_join_pending:true,positive_fixture_localization_pass_claimed:false,minimum_actual_distinct_fixture_admissions:2,maximum_fixture_horizontal_error_m:0.5,allow_extra_confirmed_tracks:false,empty_scan_does_not_pass_positive_criterion:true}
+ File.write(run+'/protocol.json',JSON.pretty_generate(protocol)+"\n")
+--- frozen-current-E6/check-closed.rb
++++ current-E7-stop53/check-closed.rb
+@@ -7,6 +7,8 @@
+ hold=nil
+ check.call('production_parent_source_unchanged'){x,status=Open3.capture2('ruby','/MRTP/CSE180/src/CSE_180_Project/scripts/acceptance-results.rb','--identity');status.success?&&x.strip==File.read(run+'/source-identity.txt').strip}
+ check.call('diagnostic_one_stop_completed'){hold=JSON.parse(File.read(run+'/hold.json'));hold['source_identity']==variant&&hold['validation_only']==true&&hold['production_parent_source_identity']==File.read(run+'/source-identity.txt').strip&&hold['acceptance_pass_claimed']==false&&hold['status']=='completed'&&hold['views_required']==8&&hold['views_completed']==8&&hold['stopped']==true&&hold.dig('cleanup','worker_reaped')==true&&hold.dig('cleanup','nav2_parameters_restored')==true&&File.read(run+'/hold.exit').strip=='0'}
++check.call('normal_home_and_cleanup_verified'){completed_mission!(hold,variant,'smoke',1,8);true}
++check.call('exact_stop53_long_view_contract'){p=JSON.parse(File.read(run+'/protocol.json'));p['smoke_start_index']==52&&p['global_stop']==53&&p['retained_source_xy_gate_m']==0.05&&hold.fetch('views').size==8&&hold['views'].map{|v|v['heading']}.sort==(0...8).to_a&&hold['views'].all?{|v|v['target']['position_tolerance_m']==0.05&&v['source_stamps'].uniq.size>=20&&v['image_poses'].map{|x|x['source_ns']}.sort==v['source_stamps'].sort&&v['settled_after_ns']-v['stationary_since_ns']==500_000_000&&v['completed_ns']-v['settled_after_ns']>=10_000_000_000&&v['stationary_through_ns']>=v['settled_after_ns']+10_000_000_000}}
+ check.call('actual_post_terminal_stopped_odometry'){d=JSON.parse(File.read(run+'/stopped-odom.json'));s=d.fetch('samples');s.size>=2&&d['pass']==true&&d['source_context_identity']==variant&&s.last['source_ns']-s.first['source_ns']>=3_000_000_000&&s.all?{|x|x['valid']==true&&x['source_ns']<=d['last_clock_ns']&&x['source_ns']>=hold['end_sim_ns']&&Math.hypot(*x['linear_velocity_xyz'].take(2))<=0.02&&x['angular_velocity_xyz'][2].abs<=0.03}&&s.each_cons(2).all?{|a,b|b['source_ns']>a['source_ns']&&b['source_ns']-a['source_ns']<=250_000_000}}
+ check.call('actual_seven_parameter_restoration') do
+  e=File.readlines(run+'/hold.json.events.jsonl').map{|l|JSON.parse(l)}.find{|j|j['event']=='nav2_parameters_snapshotted'};raise 'No snapshot' unless e
+@@ -21,5 +23,5 @@
+ check.call('source_history_v2_complete'){d=JSON.parse(File.read(run+'/source-safety-v2.json'));d['collection_completed']==true&&d['pass']==true&&d['source_context_identity']==variant&&d['source_safety_protocol_version']==2}
+ check.call('fourteen_topic_compressed_metadata'){d=YAML.safe_load(File.read(run+'/raw-bag/metadata.yaml')).fetch('rosbag2_bagfile_information');raw_image_bag_profile!(d)}
+ check.call('owned_children_dead'){Dir.glob(run+'/*.token.json').all?{|p|r=JSON.parse(File.read(p));begin;x=File.read('/proc/'+r['pid'].to_s+'/stat').split(') ',2).last.split;x[19]!=r['start_ticks']||%w[Z X].include?(x[0]);rescue Errno::ENOENT;true;end}}
+-result={scope:'Private diagnostic execution/capture checks only; real ROI/image joins/native scoring pending',checks:checks,errors:errors,diagnostic_capture_checks_pass:checks.values.all?,E7_pass_claimed:false,E6_merge_attribution_pass_claimed:false,merge_witness_status:'UNMEASURED',production_acceptance_claimed:false,root_world_and_detector_not_owned_or_stopped_by_driver:true}
++result={scope:'Private diagnostic execution/capture checks only; real ROI/image joins/native scoring pending',checks:checks,errors:errors,diagnostic_capture_checks_pass:checks.values.all?,E7_pass_claimed:false,positive_fixture_localization_pass_claimed:false,positive_fixture_status:'UNMEASURED_actual_admissions_truth_and_visual_review_pending',production_acceptance_claimed:false,root_world_and_detector_not_owned_or_stopped_by_driver:true}
+ File.write(run+'/aggregate.json',JSON.pretty_generate(result)+"\n");puts JSON.generate(result);exit(checks.values.all? ? 0:1)
+--- frozen-current-E6/root-review.example.json
++++ current-E7-stop53/root-review.example.json
+@@ -1,5 +1,5 @@
+ {
+-  "scope": "NEW current9df depth10 static preparation only; E7 success not a prerequisite; all actual live reviews pending",
++  "scope": "NEW static current9df/D4 exact retained stop53 one-female diagnostic; all live reviews pending, no global E7PASS",
+   "production_parent_source_identity": "9df914eff7fb3b392d304bee9d4e5b49290f95eeb15444d72a981e563c8bdb82",
+   "variant_source_identity": "d4bbdd25ca1e8bac5ec983eccc5ee32079d4828b4faa554fa9d6c8aed5b55e80",
+   "current_world_and_fixture_reviewed_by_root": false,
+@@ -17,7 +17,6 @@
+   "fixed_scene_review": null,
+   "render_visibility_review_pending": true,
+   "acceptance_claimed": false,
+-  "actual_fixture_native_ids": [],
+   "earlier_owned_E7_and_fault_fixtures_removed": false,
+   "defaults_native_IDs_and_poses_unchanged": false,
+   "actual_build_receipt": "/tmp/cse180-depth10-current-build-receipt-view-20261203/command-results.json",
+@@ -28,5 +27,13 @@
+   },
+   "qualification_binding": "/tmp/cse180-e5-e6-depth10-9df-prep-20261203/qualifications.json",
+   "current_BASIC_and_other_motion_owners_closed": false,
+-  "fixed_scene_review_sha256": null
++  "fixed_scene_review_sha256": null,
++  "smoke_start_index": 52,
++  "global_stop": 53,
++  "source_xy_gate_m": 0.05,
++  "actual_fixture_native_id": null,
++  "current_E5_recovery_and_other_motion_owners_closed": false,
++  "obstacle_and_prior_fixtures_removed": false,
++  "root_actual_body_review": null,
++  "E7_pass_claimed": false
+ }

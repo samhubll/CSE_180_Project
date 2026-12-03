@@ -1,0 +1,367 @@
+{
+  "schema_version": 1,
+  "scope": "private prospective E7 fixture preparation only; no live query/mutation or acceptance",
+  "original_helper_preserved_byte_exact": true,
+  "original_main_catalog_unchanged": true,
+  "live_queries_or_mutations": false,
+  "robot_motion_executed": false,
+  "E7_PASS_claimed": false,
+  "bash_syntax_exit": 0,
+  "ruby_planner_syntax_exit": 0,
+  "ruby_verifier_syntax_exit": 0,
+  "offline_results": {
+    "scope": "synthetic offline planner/native-verifier checks only",
+    "actual_live_queries_or_mutations": false,
+    "checks_passed": 23,
+    "cases": [
+      {
+        "name": "e7-north-female exact source plan",
+        "passed": true
+      },
+      {
+        "name": "e7-north-female create exact private name no default request",
+        "passed": true
+      },
+      {
+        "name": "e7-north-female correct body retained",
+        "passed": true
+      },
+      {
+        "name": "e7-north-female native fixture and unchanged default verification",
+        "passed": true
+      },
+      {
+        "name": "e7-north-female changed default ID rejected",
+        "passed": true
+      },
+      {
+        "name": "e7-north-female moved default rejected",
+        "passed": true
+      },
+      {
+        "name": "e7-east-male exact source plan",
+        "passed": true
+      },
+      {
+        "name": "e7-east-male create exact private name no default request",
+        "passed": true
+      },
+      {
+        "name": "e7-east-male correct body retained",
+        "passed": true
+      },
+      {
+        "name": "e7-east-male native fixture and unchanged default verification",
+        "passed": true
+      },
+      {
+        "name": "e7-east-male changed default ID rejected",
+        "passed": true
+      },
+      {
+        "name": "e7-east-male moved default rejected",
+        "passed": true
+      },
+      {
+        "name": "wrong male template for female rejected",
+        "passed": true
+      },
+      {
+        "name": "missing explicit template rejected",
+        "passed": true
+      },
+      {
+        "name": "existing fixture name rejected",
+        "passed": true
+      },
+      {
+        "name": "unowned fixture removal rejected",
+        "passed": true
+      },
+      {
+        "name": "wrong owned native ID rejected",
+        "passed": true
+      },
+      {
+        "name": "private restore plan succeeds",
+        "passed": true
+      },
+      {
+        "name": "restore only removes owned e7 no set_pose",
+        "passed": true
+      },
+      {
+        "name": "removal of original defaults rejected",
+        "passed": true
+      },
+      {
+        "name": "main catalog scenario unavailable privately",
+        "passed": true
+      },
+      {
+        "name": "changed pinned resource rejected",
+        "passed": true
+      },
+      {
+        "name": "missing original default rejected",
+        "passed": true
+      }
+    ],
+    "synthetic_evidence_root": "/tmp/cse180-e7-private-fixtures-20261202/synthetic-offline-20261202-1070264-vpogil",
+    "review_request_note": "Requests generated with synthetic BEFORE defaults; root must review actual current native state before live use."
+  },
+  "source_pins": {
+    "female": {
+      "model_sdf": "/root/.gz/fuel/fuel.gazebosim.org/plateau/models/casual female/1/model.sdf",
+      "model_sdf_sha256": "70a3a24f3b80f6bbd780a05a5a2c10d974e2928bbc50427bb54fcbb000b05222",
+      "source_fuel_uri": "https://fuel.gazebosim.org/1.0/plateau/models/Casual%20Female/1",
+      "resources": [
+        {
+          "path": "/root/.gz/fuel/fuel.gazebosim.org/plateau/models/casual female/1/materials/textures/brown_eye.png",
+          "bytes": 610817,
+          "sha256": "4659691c7295ad6206c78b003e5fd0e5f91dcd53032fa914a229bb48cabe424b"
+        },
+        {
+          "path": "/root/.gz/fuel/fuel.gazebosim.org/plateau/models/casual female/1/materials/textures/casual_female.png",
+          "bytes": 279501,
+          "sha256": "75bce8773b7fbaca854d4f7e3f6b7bef20dbbc38b027e529e026c675d619531e"
+        },
+        {
+          "path": "/root/.gz/fuel/fuel.gazebosim.org/plateau/models/casual female/1/materials/textures/eyebrow002.png",
+          "bytes": 96277,
+          "sha256": "1de4e4cb69b3f4324390219ffbeb17a0b2555104d3211d1ac667655b69b64038"
+        },
+        {
+          "path": "/root/.gz/fuel/fuel.gazebosim.org/plateau/models/casual female/1/materials/textures/eyelashes01.png",
+          "bytes": 91600,
+          "sha256": "4b69c0fff2648874460e9caf80c31413c444218a5c50afebc425aeaa65484a35"
+        },
+        {
+          "path": "/root/.gz/fuel/fuel.gazebosim.org/plateau/models/casual female/1/materials/textures/female_casualsuit01_diffuse.png",
+          "bytes": 3019656,
+          "sha256": "414d46afa55fba09ad0913484d57df2ba6b597dc8193595a13a12436137dc21b"
+        },
+        {
+          "path": "/root/.gz/fuel/fuel.gazebosim.org/plateau/models/casual female/1/materials/textures/female_casualsuit01_normal.png",
+          "bytes": 5744103,
+          "sha256": "7bff7afbbc3f068e06f69abcddc8c2c9ce667ec181e0f2a918f8af78eba12610"
+        },
+        {
+          "path": "/root/.gz/fuel/fuel.gazebosim.org/plateau/models/casual female/1/materials/textures/female_casualsuit02_diffuse.png",
+          "bytes": 4340869,
+          "sha256": "23bd3c8e4df3993fe3bdb849daba7a4dd0476f3a28fd8402cd28abbb26666f49"
+        },
+        {
+          "path": "/root/.gz/fuel/fuel.gazebosim.org/plateau/models/casual female/1/materials/textures/female_casualsuit02_normal.png",
+          "bytes": 1646961,
+          "sha256": "37143dabd78647ca37689f0b65d969c958a962d728dffd94e60c9beacf76a3df"
+        },
+        {
+          "path": "/root/.gz/fuel/fuel.gazebosim.org/plateau/models/casual female/1/materials/textures/ponytail01_diffuse.png",
+          "bytes": 3910782,
+          "sha256": "dcb364300cac06ce8bef91b2f7c0970baf310898bbdd06b0c6b884ee9306eb97"
+        },
+        {
+          "path": "/root/.gz/fuel/fuel.gazebosim.org/plateau/models/casual female/1/materials/textures/shoes05_diffuse.png",
+          "bytes": 1291907,
+          "sha256": "7fe5ea2600f6578cdf017da3392ae13aedabea8e8cc1dd6302a8f57e8fb7e5af"
+        },
+        {
+          "path": "/root/.gz/fuel/fuel.gazebosim.org/plateau/models/casual female/1/materials/textures/tongue01_diffuse.png",
+          "bytes": 625419,
+          "sha256": "3150be398e48e8ba1feac164c3143c16c0b2e959d9ffb6155f0171f59cfb4ea9"
+        },
+        {
+          "path": "/root/.gz/fuel/fuel.gazebosim.org/plateau/models/casual female/1/materials/textures/young_lightskinned_female_diffuse.png",
+          "bytes": 4391156,
+          "sha256": "b2a6ac8cd4f9febdb447368e29c76cd68410bb66e46d9dcfa2d5f75126eea8fc"
+        },
+        {
+          "path": "/root/.gz/fuel/fuel.gazebosim.org/plateau/models/casual female/1/meshes/casual_female.dae",
+          "bytes": 3888035,
+          "sha256": "b0f47228b4a1cfa5026f24f5955d5f2b7cc7f7a770888951041a787b3e51d994"
+        },
+        {
+          "path": "/root/.gz/fuel/fuel.gazebosim.org/plateau/models/casual female/1/model.config",
+          "bytes": 351,
+          "sha256": "19d1bdb5e4a769c9dc48c21ffe9dd5c9c4cb20a198afabe229c2475f2ac9b771"
+        },
+        {
+          "path": "/root/.gz/fuel/fuel.gazebosim.org/plateau/models/casual female/1/model.sdf",
+          "bytes": 706,
+          "sha256": "70a3a24f3b80f6bbd780a05a5a2c10d974e2928bbc50427bb54fcbb000b05222"
+        }
+      ]
+    },
+    "male": {
+      "model_sdf": "/root/.gz/fuel/fuel.gazebosim.org/openrobotics/models/malevisitoronphone/2/model.sdf",
+      "model_sdf_sha256": "c2da242d84552b6383e084a4022bfe14ba9561fbf3f80f789249ecf3a8329447",
+      "source_fuel_uri": "https://fuel.gazebosim.org/1.0/openrobotics/models/MaleVisitorOnPhone/2",
+      "resources": [
+        {
+          "path": "/root/.gz/fuel/fuel.gazebosim.org/openrobotics/models/malevisitoronphone/2/meshes/MaleVisitor.png",
+          "bytes": 1183491,
+          "sha256": "664169d68e9f792beedb9c5fb90f65f47d3bfb674605f37d54679e3fcb6d3b3d"
+        },
+        {
+          "path": "/root/.gz/fuel/fuel.gazebosim.org/openrobotics/models/malevisitoronphone/2/meshes/MaleVisitorStatic.mtl",
+          "bytes": 449,
+          "sha256": "859499b3eebd371fecb18f4d8d1c6db0630341ab461aa22a566991f841d2b80a"
+        },
+        {
+          "path": "/root/.gz/fuel/fuel.gazebosim.org/openrobotics/models/malevisitoronphone/2/meshes/MaleVisitorStatic.obj",
+          "bytes": 175699,
+          "sha256": "5a5508f4adf0b69df858727b8dbce97fc6e735f35c72da9aaf0fc7b364e20db3"
+        },
+        {
+          "path": "/root/.gz/fuel/fuel.gazebosim.org/openrobotics/models/malevisitoronphone/2/meshes/MaleVisitorStatic_Col.mtl",
+          "bytes": 229,
+          "sha256": "5ea6cd44f150bbb4fff10386acdf556c56113d5d8d79af3b1fff2d6199b32200"
+        },
+        {
+          "path": "/root/.gz/fuel/fuel.gazebosim.org/openrobotics/models/malevisitoronphone/2/meshes/MaleVisitorStatic_Col.obj",
+          "bytes": 982,
+          "sha256": "feded16115d772d51b75be16941e5ee376cd92bf1aee6b84f4d21fac4dc47878"
+        },
+        {
+          "path": "/root/.gz/fuel/fuel.gazebosim.org/openrobotics/models/malevisitoronphone/2/meshes/Phone.png",
+          "bytes": 7571,
+          "sha256": "b60b4b932a7232d5449e846caed572f68c2755e0de3dc09da2e7dc622158bda9"
+        },
+        {
+          "path": "/root/.gz/fuel/fuel.gazebosim.org/openrobotics/models/malevisitoronphone/2/model.config",
+          "bytes": 347,
+          "sha256": "e3c8edaa7c1cb0fd73af43386f83c2571553cfcf1975ca86e0ecb540df6448a2"
+        },
+        {
+          "path": "/root/.gz/fuel/fuel.gazebosim.org/openrobotics/models/malevisitoronphone/2/model.sdf",
+          "bytes": 858,
+          "sha256": "c2da242d84552b6383e084a4022bfe14ba9561fbf3f80f789249ecf3a8329447"
+        }
+      ]
+    },
+    "scope": "Exact source SDF, mesh/material/texture bytes; no placement admissibility or visibility claim"
+  },
+  "artifacts": [
+    {
+      "path": "/tmp/cse180-e7-private-fixtures-20261202/scenario-fixture.original.sh",
+      "bytes": 16747,
+      "sha256": "27c12ba30d55b15350fde87b0058c2f3363a406b84f2143c2abae7568d8c1d22"
+    },
+    {
+      "path": "/tmp/cse180-e7-private-fixtures-20261202/offline-results.json",
+      "bytes": 2522,
+      "sha256": "25234195487ddbece4e49f2e7c1eb58f691011d986019c3b372279d214baf05d"
+    },
+    {
+      "path": "/tmp/cse180-e7-private-fixtures-20261202/source-diff.patch",
+      "bytes": 8315,
+      "sha256": "024fb1bdd9784be97abfb19693a23169cc155d505d4d8c7b2144f6b0b1eec5d5"
+    },
+    {
+      "path": "/tmp/cse180-e7-private-fixtures-20261202/planner.extracted.rb",
+      "bytes": 9377,
+      "sha256": "b00327114a40feaeeb5246d475c8792d6f7e7f945d2671405c4f69866e79a05f"
+    },
+    {
+      "path": "/tmp/cse180-e7-private-fixtures-20261202/README.md",
+      "bytes": 8677,
+      "sha256": "94e40d33bd4c700176c7ce793d6bce111a255ef02ca05cfe6350f252b3e191a9"
+    },
+    {
+      "path": "/tmp/cse180-e7-private-fixtures-20261202/prepare.py",
+      "bytes": 6654,
+      "sha256": "45d9aaac6627abb7f08a6f72a8750d20aea6a80e868aa96ed348406ea7807b36"
+    },
+    {
+      "path": "/tmp/cse180-e7-private-fixtures-20261202/source-model-pins.json",
+      "bytes": 6438,
+      "sha256": "8fde6b1525ce1fe892444c5be2a48d5e992481ae4e0c163000bfd7213f0f21bc"
+    },
+    {
+      "path": "/tmp/cse180-e7-private-fixtures-20261202/private-catalog.json",
+      "bytes": 8484,
+      "sha256": "162d95070ada22ad6b79178c2037d954bd30d14a4f70a9027f62e2956b679ae9"
+    },
+    {
+      "path": "/tmp/cse180-e7-private-fixtures-20261202/collision-footprints-for-review.json",
+      "bytes": 1854,
+      "sha256": "edc13e4afacae3b6f99eb231df2ee7ea92e26237c2f6a53e68fc0491bf59f04f"
+    },
+    {
+      "path": "/tmp/cse180-e7-private-fixtures-20261202/offline-checks.rb",
+      "bytes": 6513,
+      "sha256": "6be7f60f3e7dd907e5b9e13a266adf9dfb3d95b7be581686feaf401f64cb6012"
+    },
+    {
+      "path": "/tmp/cse180-e7-private-fixtures-20261202/private-fixture.sh",
+      "bytes": 18424,
+      "sha256": "2bd95039ec8a81e67d7f9414bb96f9fc4638b1b5c9f7fa26071a4a0393758a56"
+    },
+    {
+      "path": "/tmp/cse180-e7-private-fixtures-20261202/verify.extracted.rb",
+      "bytes": 1507,
+      "sha256": "aac39f96d8d4da9391e50a770289502f230c640f01817463cfb6d45bf2817ce7"
+    },
+    {
+      "path": "/tmp/cse180-e7-private-fixtures-20261202/review-requests/e7-east-male/plan.json",
+      "bytes": 5385,
+      "sha256": "97b42b987e86b97e445ac648f199c19c94c026c3607d1bc2896cec9ad978091a"
+    },
+    {
+      "path": "/tmp/cse180-e7-private-fixtures-20261202/review-requests/e7-east-male/service-001.request",
+      "bytes": 1003,
+      "sha256": "9d778fa0a4964364ca0e9f0e6b3bbb1c287d37698e60c1f5774c1130afdc4c27"
+    },
+    {
+      "path": "/tmp/cse180-e7-private-fixtures-20261202/review-requests/e7-east-male/template-resolved.sdf",
+      "bytes": 852,
+      "sha256": "cb267d3babf1cfdca71f74c99c2c0466202e53026615484c5dbaebd63d510985"
+    },
+    {
+      "path": "/tmp/cse180-e7-private-fixtures-20261202/review-requests/e7-north-female/plan.json",
+      "bytes": 6723,
+      "sha256": "3eb78db1de7ecc07fd28f5b98a562b6323ef3a9428e1673c0ae4cef07aabd116"
+    },
+    {
+      "path": "/tmp/cse180-e7-private-fixtures-20261202/review-requests/e7-north-female/service-001.request",
+      "bytes": 957,
+      "sha256": "019090f163c58faedb8d301400d9cb9fc7feeb43256cf41435c8cb66a557aaec"
+    },
+    {
+      "path": "/tmp/cse180-e7-private-fixtures-20261202/review-requests/e7-north-female/template-resolved.sdf",
+      "bytes": 770,
+      "sha256": "35f53dea2e3490d56fae8e664e7a40f30b1b9f1e62a9e4f29496841e943b7892"
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/scripts/scenario-fixture.sh",
+      "bytes": 16747,
+      "sha256": "27c12ba30d55b15350fde87b0058c2f3363a406b84f2143c2abae7568d8c1d22"
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/scenarios.json",
+      "bytes": 9528,
+      "sha256": "6d3b33a55d50e92b40749de9a3e39376402c1d8a2705c7934c6ad3059737780b"
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/search/include/search/coverage_plan.hpp",
+      "bytes": 6240,
+      "sha256": "eef3f912a685eebd3a47612b3f5fe7a6c7d1c1579729643fd449b1acd422409b"
+    },
+    {
+      "path": "/tmp/cse180-e7-practical-plan-20261202/README.md",
+      "bytes": 9430,
+      "sha256": "e3cbb598cca2929593ae475874b9a49c9e188b57c9c6f0a627a21e36d5fa644c"
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/validation-tools/source_image_capture.cpp",
+      "bytes": 46720,
+      "sha256": "ee75e17bf1f6d0ce271bc31298eeb427a6503f46bc834716e15107a4b7d858a8"
+    },
+    {
+      "path": "/tmp/cse180-camera-clock-defer-20261202/build/source_image_capture",
+      "bytes": 9624176,
+      "sha256": "d7657902aee57096767283b0a5968bfa275c3a22e43a0ebe9658f0fcaba78a0e"
+    }
+  ]
+}

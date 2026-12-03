@@ -1,0 +1,28 @@
+{
+  "scope": "Names/locations only; no approval set",
+  "flags": {
+    "top_level": [
+      "source_frozen",
+      "world_fixture_state_reviewed_by_root",
+      "default_world_reviewed_by_root",
+      "combined_fixture_visibility_reviewed_by_root",
+      "legitimate_second_start_reviewed_by_root",
+      "person_truth_stays_validation_only",
+      "goal_checker_runtime_reviewed_by_root"
+    ],
+    "localization_description_freeze": [
+      "initializer_source_ELF_pair_reviewed_by_root",
+      "current_world_startup_complete_reviewed_by_root",
+      "current_world_RSP_description_reviewed_by_root"
+    ],
+    "independent_default_context": [
+      "root_approved_full_default_collection",
+      "actual_prior_NW_closed_and_failed_cleanup_retained_reviewed",
+      "fresh_world_epoch_and_startup_reviewed",
+      "actual_default_scene_and_fixture_absence_reviewed",
+      "actual_post_BASIC4_cleanup_and_current_health_reviewed",
+      "no_other_motion_owner"
+    ]
+  },
+  "all16_flags_false_in_draft": true
+}

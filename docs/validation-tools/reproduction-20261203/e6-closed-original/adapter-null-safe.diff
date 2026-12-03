@@ -1,0 +1,11 @@
+--- attempt01/analyze.py
++++ attempt02/analyze.py
+@@ -151,7 +151,7 @@
+   key=(row['source_ns'],row['box_index']);row['production_CPP_offline_replay']=replay.get(key)
+   if key in replay and replay[key].get('offline_projection_usable') and 'source_time_optical_TF' in row:
+    t=row['source_time_optical_TF'];p=rotate(t['rotation_xyzw'],replay[key]['optical_point_xyz_m']);row['offline_reprojected_map_xyz_m']=[v+w for v,w in zip(t['translation'],p)];assert all(math.isfinite(x) for x in row['offline_reprojected_map_xyz_m'])
+-  row['offline_localization_eligible']=bool(row.get('class_confidence_eligible') and row.get('production_CPP_offline_replay',{}).get('offline_projection_usable') and 'source_time_optical_TF' in row)
++  row['offline_localization_eligible']=bool(row.get('class_confidence_eligible') and (row.get('production_CPP_offline_replay') or {}).get('offline_projection_usable') and 'source_time_optical_TF' in row)
+  for v in hold['views']:
+   sources=v['source_stamps'];selected=[by[s] for s in sources if s in by];heading=v['heading'];waypoint=v['waypoint'];name=f'w{waypoint}_h{heading}.png';contactsheets=out/'contactsheets'/name
+   contactsheet(selected,run,contactsheets,f'w{waypoint} h{heading} ACTUAL NN BOXES ONLY')

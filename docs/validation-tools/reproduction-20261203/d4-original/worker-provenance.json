@@ -1,0 +1,19 @@
+{
+  "scope": "Copied current installed worker; same ELF and source as frozen ancestor. No new worker build or runtime.",
+  "production_parent_source_identity": "9df914eff7fb3b392d304bee9d4e5b49290f95eeb15444d72a981e563c8bdb82",
+  "installed_ELF": {
+    "path": "/MRTP/CSE180/install/search/lib/search/navigator_worker",
+    "bytes": 11814216,
+    "sha256": "bb3991e2ac6c752012aaeafc16fc88fbb2dc4aff7432bf173307f82b94108d04"
+  },
+  "private_copied_ELF": {
+    "path": "/tmp/cse180-e7-long-view-depth10-9df-prep-20261203/navigator_worker",
+    "bytes": 11814216,
+    "sha256": "bb3991e2ac6c752012aaeafc16fc88fbb2dc4aff7432bf173307f82b94108d04"
+  },
+  "unchanged_worker_source": {
+    "path": "/MRTP/CSE180/src/CSE_180_Project/search/src/navigator_worker.cpp",
+    "bytes": 8659,
+    "sha256": "df4a0b29ab812eca09909971b0677a1981b411f66aa8bba8effa5a9ddcdb8d3d"
+  }
+}

@@ -1,0 +1,132 @@
+{
+  "female": {
+    "model_sdf": "/root/.gz/fuel/fuel.gazebosim.org/plateau/models/casual female/1/model.sdf",
+    "model_sdf_sha256": "70a3a24f3b80f6bbd780a05a5a2c10d974e2928bbc50427bb54fcbb000b05222",
+    "source_fuel_uri": "https://fuel.gazebosim.org/1.0/plateau/models/Casual%20Female/1",
+    "resources": [
+      {
+        "path": "/root/.gz/fuel/fuel.gazebosim.org/plateau/models/casual female/1/materials/textures/brown_eye.png",
+        "bytes": 610817,
+        "sha256": "4659691c7295ad6206c78b003e5fd0e5f91dcd53032fa914a229bb48cabe424b"
+      },
+      {
+        "path": "/root/.gz/fuel/fuel.gazebosim.org/plateau/models/casual female/1/materials/textures/casual_female.png",
+        "bytes": 279501,
+        "sha256": "75bce8773b7fbaca854d4f7e3f6b7bef20dbbc38b027e529e026c675d619531e"
+      },
+      {
+        "path": "/root/.gz/fuel/fuel.gazebosim.org/plateau/models/casual female/1/materials/textures/eyebrow002.png",
+        "bytes": 96277,
+        "sha256": "1de4e4cb69b3f4324390219ffbeb17a0b2555104d3211d1ac667655b69b64038"
+      },
+      {
+        "path": "/root/.gz/fuel/fuel.gazebosim.org/plateau/models/casual female/1/materials/textures/eyelashes01.png",
+        "bytes": 91600,
+        "sha256": "4b69c0fff2648874460e9caf80c31413c444218a5c50afebc425aeaa65484a35"
+      },
+      {
+        "path": "/root/.gz/fuel/fuel.gazebosim.org/plateau/models/casual female/1/materials/textures/female_casualsuit01_diffuse.png",
+        "bytes": 3019656,
+        "sha256": "414d46afa55fba09ad0913484d57df2ba6b597dc8193595a13a12436137dc21b"
+      },
+      {
+        "path": "/root/.gz/fuel/fuel.gazebosim.org/plateau/models/casual female/1/materials/textures/female_casualsuit01_normal.png",
+        "bytes": 5744103,
+        "sha256": "7bff7afbbc3f068e06f69abcddc8c2c9ce667ec181e0f2a918f8af78eba12610"
+      },
+      {
+        "path": "/root/.gz/fuel/fuel.gazebosim.org/plateau/models/casual female/1/materials/textures/female_casualsuit02_diffuse.png",
+        "bytes": 4340869,
+        "sha256": "23bd3c8e4df3993fe3bdb849daba7a4dd0476f3a28fd8402cd28abbb26666f49"
+      },
+      {
+        "path": "/root/.gz/fuel/fuel.gazebosim.org/plateau/models/casual female/1/materials/textures/female_casualsuit02_normal.png",
+        "bytes": 1646961,
+        "sha256": "37143dabd78647ca37689f0b65d969c958a962d728dffd94e60c9beacf76a3df"
+      },
+      {
+        "path": "/root/.gz/fuel/fuel.gazebosim.org/plateau/models/casual female/1/materials/textures/ponytail01_diffuse.png",
+        "bytes": 3910782,
+        "sha256": "dcb364300cac06ce8bef91b2f7c0970baf310898bbdd06b0c6b884ee9306eb97"
+      },
+      {
+        "path": "/root/.gz/fuel/fuel.gazebosim.org/plateau/models/casual female/1/materials/textures/shoes05_diffuse.png",
+        "bytes": 1291907,
+        "sha256": "7fe5ea2600f6578cdf017da3392ae13aedabea8e8cc1dd6302a8f57e8fb7e5af"
+      },
+      {
+        "path": "/root/.gz/fuel/fuel.gazebosim.org/plateau/models/casual female/1/materials/textures/tongue01_diffuse.png",
+        "bytes": 625419,
+        "sha256": "3150be398e48e8ba1feac164c3143c16c0b2e959d9ffb6155f0171f59cfb4ea9"
+      },
+      {
+        "path": "/root/.gz/fuel/fuel.gazebosim.org/plateau/models/casual female/1/materials/textures/young_lightskinned_female_diffuse.png",
+        "bytes": 4391156,
+        "sha256": "b2a6ac8cd4f9febdb447368e29c76cd68410bb66e46d9dcfa2d5f75126eea8fc"
+      },
+      {
+        "path": "/root/.gz/fuel/fuel.gazebosim.org/plateau/models/casual female/1/meshes/casual_female.dae",
+        "bytes": 3888035,
+        "sha256": "b0f47228b4a1cfa5026f24f5955d5f2b7cc7f7a770888951041a787b3e51d994"
+      },
+      {
+        "path": "/root/.gz/fuel/fuel.gazebosim.org/plateau/models/casual female/1/model.config",
+        "bytes": 351,
+        "sha256": "19d1bdb5e4a769c9dc48c21ffe9dd5c9c4cb20a198afabe229c2475f2ac9b771"
+      },
+      {
+        "path": "/root/.gz/fuel/fuel.gazebosim.org/plateau/models/casual female/1/model.sdf",
+        "bytes": 706,
+        "sha256": "70a3a24f3b80f6bbd780a05a5a2c10d974e2928bbc50427bb54fcbb000b05222"
+      }
+    ]
+  },
+  "male": {
+    "model_sdf": "/root/.gz/fuel/fuel.gazebosim.org/openrobotics/models/malevisitoronphone/2/model.sdf",
+    "model_sdf_sha256": "c2da242d84552b6383e084a4022bfe14ba9561fbf3f80f789249ecf3a8329447",
+    "source_fuel_uri": "https://fuel.gazebosim.org/1.0/openrobotics/models/MaleVisitorOnPhone/2",
+    "resources": [
+      {
+        "path": "/root/.gz/fuel/fuel.gazebosim.org/openrobotics/models/malevisitoronphone/2/meshes/MaleVisitor.png",
+        "bytes": 1183491,
+        "sha256": "664169d68e9f792beedb9c5fb90f65f47d3bfb674605f37d54679e3fcb6d3b3d"
+      },
+      {
+        "path": "/root/.gz/fuel/fuel.gazebosim.org/openrobotics/models/malevisitoronphone/2/meshes/MaleVisitorStatic.mtl",
+        "bytes": 449,
+        "sha256": "859499b3eebd371fecb18f4d8d1c6db0630341ab461aa22a566991f841d2b80a"
+      },
+      {
+        "path": "/root/.gz/fuel/fuel.gazebosim.org/openrobotics/models/malevisitoronphone/2/meshes/MaleVisitorStatic.obj",
+        "bytes": 175699,
+        "sha256": "5a5508f4adf0b69df858727b8dbce97fc6e735f35c72da9aaf0fc7b364e20db3"
+      },
+      {
+        "path": "/root/.gz/fuel/fuel.gazebosim.org/openrobotics/models/malevisitoronphone/2/meshes/MaleVisitorStatic_Col.mtl",
+        "bytes": 229,
+        "sha256": "5ea6cd44f150bbb4fff10386acdf556c56113d5d8d79af3b1fff2d6199b32200"
+      },
+      {
+        "path": "/root/.gz/fuel/fuel.gazebosim.org/openrobotics/models/malevisitoronphone/2/meshes/MaleVisitorStatic_Col.obj",
+        "bytes": 982,
+        "sha256": "feded16115d772d51b75be16941e5ee376cd92bf1aee6b84f4d21fac4dc47878"
+      },
+      {
+        "path": "/root/.gz/fuel/fuel.gazebosim.org/openrobotics/models/malevisitoronphone/2/meshes/Phone.png",
+        "bytes": 7571,
+        "sha256": "b60b4b932a7232d5449e846caed572f68c2755e0de3dc09da2e7dc622158bda9"
+      },
+      {
+        "path": "/root/.gz/fuel/fuel.gazebosim.org/openrobotics/models/malevisitoronphone/2/model.config",
+        "bytes": 347,
+        "sha256": "e3c8edaa7c1cb0fd73af43386f83c2571553cfcf1975ca86e0ecb540df6448a2"
+      },
+      {
+        "path": "/root/.gz/fuel/fuel.gazebosim.org/openrobotics/models/malevisitoronphone/2/model.sdf",
+        "bytes": 858,
+        "sha256": "c2da242d84552b6383e084a4022bfe14ba9561fbf3f80f789249ecf3a8329447"
+      }
+    ]
+  },
+  "scope": "Exact source SDF, mesh/material/texture bytes; no placement admissibility or visibility claim"
+}

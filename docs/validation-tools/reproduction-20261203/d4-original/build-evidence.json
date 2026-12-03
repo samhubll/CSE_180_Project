@@ -1,0 +1,54 @@
+{
+  "scope": "Actual root-authorized isolated /tmp build, existing pure checks and pre-ROS capabilities only. Live E7/fixture/motion remains UNRUN.",
+  "recorded_utc": "2026-12-03T10:41:45.764703+00:00",
+  "production_parent_source_identity": "9df914eff7fb3b392d304bee9d4e5b49290f95eeb15444d72a981e563c8bdb82",
+  "private_variant_source_identity": "d4bbdd25ca1e8bac5ec983eccc5ee32079d4828b4faa554fa9d6c8aed5b55e80",
+  "exact_command": [
+    "bash",
+    "/tmp/cse180-e7-long-view-depth10-9df-prep-20261203/build-isolated.sh",
+    "--root-reviewed-isolated-build"
+  ],
+  "actual_complete_script_exit": 0,
+  "existing_synthetic_policy_checks_passed": 261,
+  "ctest_suites_passed": 1,
+  "ctest_suites_failed": 0,
+  "preparation147pins_verified_before_and_after_build": true,
+  "preparation_manifest_unchanged": true,
+  "all_compile_translation_units_under_private_directory": true,
+  "original_workspace_not_in_compile_commands": true,
+  "no_original_workspace_build_or_install": true,
+  "compiled_source_max_depth_default_m": 10.0,
+  "depth_default_scope": "Pinned compiled Search input, not a live ROS parameter readback.",
+  "capabilities": {
+    "ROS_initialized": false,
+    "acceptance_pass_claimed": false,
+    "minimum_distinct_images": 20,
+    "minimum_dwell_sim_sec": 10,
+    "one_existing_route_stop_only": true,
+    "production_parent_source_identity": "9df914eff7fb3b392d304bee9d4e5b49290f95eeb15444d72a981e563c8bdb82",
+    "tool": "e7_long_view_variant",
+    "validation_only": true,
+    "variant_source_identity": "d4bbdd25ca1e8bac5ec983eccc5ee32079d4828b4faa554fa9d6c8aed5b55e80",
+    "view_wall_timeout_sec": 60
+  },
+  "private_search_ELF": {
+    "path": "/tmp/cse180-e7-long-view-depth10-9df-prep-20261203/build/e7_long_view",
+    "bytes": 5643424,
+    "sha256": "7005f121f30f30b0e7c8dc03f9e39c6083bec0e3db7f2d8622fd09ad5be4f6dd"
+  },
+  "private_checks_ELF": {
+    "path": "/tmp/cse180-e7-long-view-depth10-9df-prep-20261203/build/e7_long_view_checks",
+    "bytes": 53232,
+    "sha256": "10bbcd9204e95f0e382c064c15476f44bafa4c2b96b5891d73146afa17fb8102"
+  },
+  "adjacent_worker_ELF": {
+    "path": "/tmp/cse180-e7-long-view-depth10-9df-prep-20261203/build/navigator_worker",
+    "bytes": 11814216,
+    "sha256": "bb3991e2ac6c752012aaeafc16fc88fbb2dc4aff7432bf173307f82b94108d04"
+  },
+  "worker_byte_exact_to_current_installed_copied_ELF": true,
+  "production_source_identity_after_build": "9df914eff7fb3b392d304bee9d4e5b49290f95eeb15444d72a981e563c8bdb82",
+  "root_review_scope": "Only this isolated build was authorized; frozen prospective live/fixture approvals remain false.",
+  "actual_new_live_E7": null,
+  "live_acceptance_PASS_claimed": false
+}

@@ -1,0 +1,22 @@
+{
+  "scope": "Synthetic lineage/owner predicates only; no live/actualretry/SQL/control",
+  "passed": 15,
+  "checks": [
+    "actual exit1/fourpass/F1incomplete/F2unrun distinction accepted",
+    "original batch_owner_exit cannotbe rewritten0",
+    "original batch_exit cannotbe rewritten0",
+    "subset cannot become allsix",
+    "manifest allsix cannotbe rewritten",
+    "wrong original source refused",
+    "old F1 maynot be relabelled PASS",
+    "old F2 maynot be relabelled PASS",
+    "original actualindex4 cannot reverttooldprospectiveindex0",
+    "explicit original owner1 retired accepted",
+    "retry owner0 requirement cannot acceptoriginal1",
+    "explicit retry owner0 retired accepted",
+    "survivor receiptrefused",
+    "actual discovered live descendant refused",
+    "supplied false approvals refuse before actualretry access"
+  ],
+  "acceptance_PASS": false
+}

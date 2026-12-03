@@ -1,0 +1,145 @@
+--- parent-source/include/search/mission_controller.hpp
++++ snapshot/include/search/mission_controller.hpp
+@@ -26,6 +26,7 @@
+ #include "search/coverage_plan.hpp"
+ #include "search/mission.hpp"
+ #include "search/heading_feedback.hpp"
++#include "search/e7_long_view_policy.hpp"
+ #include "search/localization_quality.hpp"
+ #include "sensor_msgs/msg/laser_scan.hpp"
+ #include "std_msgs/msg/string.hpp"
+@@ -165,7 +166,7 @@
+   double quality_median_limit_ = 0.20, quality_p90_limit_ = 0.50;
+   geometry_msgs::msg::PoseWithCovarianceStamped amcl_;
+   std::deque<nav_msgs::msg::Odometry> odometry_;
+-  ViewEvidence view_;
++  ViewEvidence view_{e7_validation_long_view_policy()};
+   nlohmann::json view_records_ = nlohmann::json::array();
+   nlohmann::json view_pose_records_ = nlohmann::json::array();
+   nlohmann::json action_records_ = nlohmann::json::array();
+--- parent-source/src/mission_controller.cpp
++++ snapshot/src/mission_controller.cpp
+@@ -25,6 +25,7 @@
+ {
+ // Defined by the small CMake-generated build metadata translation unit.
+ const char * compiled_source_identity();
++const char * validation_parent_source_identity();
+ 
+ namespace
+ {
+@@ -72,7 +73,11 @@
+   if (mode_ != "perception" && mode_ != "full" && mode_ != "smoke") {
+     throw std::runtime_error("mission_mode must be perception, full or smoke");
+   }
+-  enabled_ = mode_ != "perception";
++const bool validation_ack = node_.declare_parameter<bool>("acknowledge_e7_long_view_validation", false);
++if (mode_ != "smoke" || !validation_ack) {
++  throw std::runtime_error("E7 validation variant requires smoke mode and explicit acknowledgement; no production/full acceptance");
++}
++enabled_ = mode_ != "perception";
+   if (!enabled_) {return;}
+   source_identity_ = node_.declare_parameter<std::string>("source_identity",
+       compiled_source_identity());
+@@ -92,7 +97,8 @@
+   if (!probe) {throw std::runtime_error("Cannot write mission evidence");}
+   route_ = search_coverage::warehouse_waypoints();
+   const auto smoke_count = node_.declare_parameter<int>("smoke_waypoints", 2);
+-  const auto smoke_start = node_.declare_parameter<int>("smoke_start_index", 0);
++const auto smoke_start = node_.declare_parameter<int>("smoke_start_index", 0);
++if (smoke_count != 1) {throw std::runtime_error("E7 validation variant requires exactly one existing route stop");}
+   if (mode_ == "smoke") {
+     if (smoke_count < 1 || smoke_start < 0 ||
+       static_cast<std::size_t>(smoke_start + smoke_count) > route_.size())
+@@ -105,6 +111,9 @@
+     "validation_goal_override", std::vector<double>{});
+   const auto acknowledge_validation = node_.declare_parameter<bool>(
+     "acknowledge_validation", false);
++  if (!validation_goal.empty()) {
++    throw std::runtime_error("E7 validation variant permits existing route stops only");
++  }
+   if (!validation_goal.empty()) {
+     if (mode_ != "smoke" || !acknowledge_validation || validation_goal.size() != 3 ||
+       !std::all_of(validation_goal.begin(), validation_goal.end(),
+@@ -120,7 +129,8 @@
+   startup_timeout_ = node_.declare_parameter<double>("readiness_wall_timeout_sec", 90.0);
+   goal_timeout_ = node_.declare_parameter<double>("goal_wall_timeout_sec", 240.0);
+   spin_timeout_ = node_.declare_parameter<double>("spin_wall_timeout_sec", 45.0);
+-  view_timeout_ = node_.declare_parameter<double>("view_wall_timeout_sec", 20.0);
++view_timeout_ = node_.declare_parameter<double>("view_wall_timeout_sec", 60.0);
++if (view_timeout_ != 60.0) {throw std::runtime_error("E7 validation variant fixes view cap at60 wall seconds");}
+   clock_timeout_ = node_.declare_parameter<double>("clock_stall_wall_sec", 3.0);
+   return_xy_ = node_.declare_parameter<double>("home_xy_tolerance_m", 0.25);
+   return_yaw_ = node_.declare_parameter<double>("home_yaw_tolerance_rad", 0.10);
+@@ -255,7 +265,7 @@
+       {"nav2_position_phase_goal_angle_critic_enabled",
+         navigation_goal_policy(0.25).goal_angle_enabled},
+       {"max_amcl_yaw_variance", covariance_yaw_}, {"settle_sim_sec", 0.5},
+-      {"dwell_sim_sec", 2.0}, {"required_distinct_images", 2},
++      {"dwell_sim_sec", 10.0}, {"required_distinct_images", 20},
+       {"max_linear_speed_mps", 0.02}, {"max_angular_speed_rps", 0.03},
+       {"localization_jump_xy_m", 0.5}, {"localization_jump_yaw_rad", 0.35},
+       {"localization_jump_reference", "same_fresh_odom_base_point"},
+@@ -301,7 +311,11 @@
+ void Controller::event(const std::string & name, Json details)
+ {
+   if (!enabled_) {return;}
+-  details["event"] = name;
++details["validation_only"] = true;
++details["production_parent_source_identity"] = validation_parent_source_identity();
++details["variant_source_identity"] = compiled_source_identity();
++details["acceptance_pass_claimed"] = false;
++details["event"] = name;
+   details["state"] = state_;
+   details["sim_ns"] = node_.now().nanoseconds();
+   details["wall_elapsed_sec"] = elapsed(created_);
+@@ -1723,7 +1737,10 @@
+     }
+   }
+   Json result = {{"schema_version", 1}, {"status", status}, {"reason", reason},
+-    {"mode", mode_}, {"source_identity", source_identity_},
++{"mode", mode_}, {"source_identity", source_identity_},
++{"validation_only", true}, {"validation_tool", "e7_long_view_variant"},
++{"production_parent_source_identity", validation_parent_source_identity()},
++{"variant_source_identity", compiled_source_identity()}, {"acceptance_pass_claimed", false},
+     {"home_recorded", home_recorded_}, {"home_epoch_valid", home_epoch_valid_},
+     {"home_navigation_action_succeeded", home_action_succeeded_},
+     {"home", pose_json(home_)}, {"home_xy_tolerance_m", return_xy_},
+--- parent-source/src/search.cpp
++++ snapshot/src/search.cpp
+@@ -7,6 +7,7 @@
+ #include <csignal>
+ #include <deque>
+ #include <map>
++#include <iostream>
+ #include <memory>
+ #include <stdexcept>
+ #include <string>
+@@ -24,6 +25,11 @@
+ #include "visualization_msgs/msg/marker_array.hpp"
+ 
+ namespace perception = search_perception;
++namespace search_mission
++{
++const char * compiled_source_identity();
++const char * validation_parent_source_identity();
++}
+ 
+ class Search : public rclcpp::Node
+ {
+@@ -522,6 +528,16 @@
+ 
+ int main(int argc, char * argv[])
+ {
++  if (argc == 2 && std::string(argv[1]) == "--e7-capabilities") {
++    std::cout << nlohmann::json({{"tool", "e7_long_view_variant"},
++        {"validation_only", true}, {"ROS_initialized", false},
++        {"production_parent_source_identity", search_mission::validation_parent_source_identity()},
++        {"variant_source_identity", search_mission::compiled_source_identity()},
++        {"minimum_distinct_images", 20}, {"minimum_dwell_sim_sec", 10},
++        {"view_wall_timeout_sec", 60}, {"one_existing_route_stop_only", true},
++        {"acceptance_pass_claimed", false}}).dump(2) << '\n';
++    return 0;
++  }
+   rclcpp::init(argc, argv, rclcpp::InitOptions(), rclcpp::SignalHandlerOptions::None);
+   std::signal(SIGINT, interrupt_handler);
+   std::signal(SIGTERM, interrupt_handler);

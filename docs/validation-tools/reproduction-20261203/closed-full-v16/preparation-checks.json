@@ -1,0 +1,42 @@
+{
+  "scope": "Static code, byte-identical current CPP and synthetic guards; no runtime/SQL/future paths read",
+  "static_checks": {
+    "target_binding_unrun": true,
+    "CPP_ROI_source_exact_current_cap10": true,
+    "CPP_perception_source_exact_current": true,
+    "CPP_perception_header_exact_current": true,
+    "CPP_scorer_source_exact_current": true,
+    "ROI_explicit_cap10": true,
+    "whole_driver_guard_present": true,
+    "discovered_tokens_and_writableFD_guard_present": true,
+    "DEFAULT_only_v16_source_protocol": true,
+    "original_camera_and_derivative_provenance_separate": true,
+    "missing_positive_capture_not_relabelled": true,
+    "actual_source_log_admission_authority": true,
+    "history_original_flags_and_duration_retained": true,
+    "actual10wall_sidecar_retained": true,
+    "actual_frozen_v16_capture_manifest_bound": true,
+    "runtime_analysis_bodies_unchanged_from_v14": true
+  },
+  "static_passed": 16,
+  "syntax_files": [
+    "/tmp/cse180-depth10-full74-closed-audit-9df-v16-20261203/actual-admission-crosscheck.py",
+    "/tmp/cse180-depth10-full74-closed-audit-9df-v16-20261203/analyze.py",
+    "/tmp/cse180-depth10-full74-closed-audit-9df-v16-20261203/camera_cdr.rb",
+    "/tmp/cse180-depth10-full74-closed-audit-9df-v16-20261203/check-static.py",
+    "/tmp/cse180-depth10-full74-closed-audit-9df-v16-20261203/closed_guards.rb",
+    "/tmp/cse180-depth10-full74-closed-audit-9df-v16-20261203/decode_selected.rb",
+    "/tmp/cse180-depth10-full74-closed-audit-9df-v16-20261203/guard-derivative.rb",
+    "/tmp/cse180-depth10-full74-closed-audit-9df-v16-20261203/guard-tests.py",
+    "/tmp/cse180-depth10-full74-closed-audit-9df-v16-20261203/independent-restoration.rb",
+    "/tmp/cse180-depth10-full74-closed-audit-9df-v16-20261203/native_geometry.py",
+    "/tmp/cse180-depth10-full74-closed-audit-9df-v16-20261203/prepare_conversion.rb",
+    "/tmp/cse180-depth10-full74-closed-audit-9df-v16-20261203/run-closed.sh",
+    "/tmp/cse180-depth10-full74-closed-audit-9df-v16-20261203/summarize.py",
+    "/tmp/cse180-depth10-full74-closed-audit-9df-v16-20261203/verify-freeze.rb"
+  ],
+  "ownership_checks": 14,
+  "geometry_CPP_ROI_not_rerun": "Unchanged bodies/ELFs; historical v14 receipts retained",
+  "full_run_status": "UNRUN",
+  "acceptance_PASS": false
+}

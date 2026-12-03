@@ -1,0 +1,21 @@
+{
+  "scope": "STATIC current normal full74/592 default-world v16 CLOSED adapter; no actual run read",
+  "status": "PREPARED_UNRUN",
+  "production_source_identity": "9df914eff7fb3b392d304bee9d4e5b49290f95eeb15444d72a981e563c8bdb82",
+  "expected_capture_plan": "full-default74-depth10-evidence-v16",
+  "scenario": "default-world",
+  "normal_distinct_images": 2,
+  "normal_dwell_sim_sec": 2,
+  "settle_sim_sec": 0.5,
+  "positive_PPM_only": true,
+  "raw_credited_RGB_reconstruction_is_derivative_only": true,
+  "raw_topics": 14,
+  "ParticleCloud_recorded": false,
+  "expected_stop_owned_job": "stopped-odom",
+  "expected_stop_json_source_field": "source_context_identity",
+  "whole_mission_B3_auto_PASS": false,
+  "future_full_results_claimed": false,
+  "E7_PASS": false,
+  "full_execution_PASS": false,
+  "project_acceptance_PASS": false
+}

@@ -1,0 +1,290 @@
+{
+  "schema_version": 1,
+  "kind": "static_closed_DEFAULT74_depth10_v15_adapter",
+  "utc": "2026-12-03T11:32:25.577595+00:00",
+  "target_source_identity": "9df914eff7fb3b392d304bee9d4e5b49290f95eeb15444d72a981e563c8bdb82",
+  "target_capture_plan": "full-default74-depth10-evidence-v15",
+  "scenario_id": "default-world",
+  "status": "PREPARED_UNRUN",
+  "full_or_project_acceptance_PASS": false,
+  "E7_PASS": false,
+  "whole_mission_B3_PASS": false,
+  "files": [
+    {
+      "path": "/tmp/cse180-depth10-full74-closed-audit-9df-v15-20261203/README.md",
+      "bytes": 6435,
+      "sha256": "cef5e4d9eb7671cf2337ddb311c573d7eeccc7bce881fde77a06849f0ded7e09",
+      "symlink_target": null
+    },
+    {
+      "path": "/tmp/cse180-depth10-full74-closed-audit-9df-v15-20261203/actual-admission-crosscheck.py",
+      "bytes": 6539,
+      "sha256": "9cf29e4234af05f658862d9a1c8f32fc7f9ce9eff7d1062741a12caab2ba9c7b",
+      "symlink_target": null
+    },
+    {
+      "path": "/tmp/cse180-depth10-full74-closed-audit-9df-v15-20261203/analyze.py",
+      "bytes": 17775,
+      "sha256": "5f312adbc84d40a23ad7050b5c20879a8ff22a8a4ffd23ceae055753f416ea25",
+      "symlink_target": null
+    },
+    {
+      "path": "/tmp/cse180-depth10-full74-closed-audit-9df-v15-20261203/binding-diff.json",
+      "bytes": 1168,
+      "sha256": "6cde4e3cea079f94ced417bdd1f7757928ae09ae6cf54981ea94431395fb5fa1",
+      "symlink_target": null
+    },
+    {
+      "path": "/tmp/cse180-depth10-full74-closed-audit-9df-v15-20261203/binding.json",
+      "bytes": 837,
+      "sha256": "282669ab23cad5481b11dd0607a3ad96c5d48fd9d1216def439b9632c2273564",
+      "symlink_target": null
+    },
+    {
+      "path": "/tmp/cse180-depth10-full74-closed-audit-9df-v15-20261203/build/roi_replay",
+      "bytes": 999240,
+      "sha256": "a8867d996c6a900657360fe211ce73770eeefd52abebe2c96ad87d9186a4cc5f",
+      "symlink_target": "/tmp/cse180-depth-cap-comparison-20261203/build/roi_replay"
+    },
+    {
+      "path": "/tmp/cse180-depth10-full74-closed-audit-9df-v15-20261203/build/score_mission",
+      "bytes": 251240,
+      "sha256": "2d2106d0f0cb3175654547940af2852fb95cf1d5f355ddc5b214e9c466f8bed2",
+      "symlink_target": "/tmp/cse180-install-cache-dec01/search/lib/search/score_mission"
+    },
+    {
+      "path": "/tmp/cse180-depth10-full74-closed-audit-9df-v15-20261203/camera_cdr.rb",
+      "bytes": 2558,
+      "sha256": "5eb46d6d92b646d043585e05fda4d4d7861e3ce86077fb164a69b999ec7a93d5",
+      "symlink_target": null
+    },
+    {
+      "path": "/tmp/cse180-depth10-full74-closed-audit-9df-v15-20261203/capture-binding.json",
+      "bytes": 646,
+      "sha256": "35f86d4f62348a11281e4b3bdb0c70fd5f2b6e09f5aa1683b030c31ce7a3177b",
+      "symlink_target": null
+    },
+    {
+      "path": "/tmp/cse180-depth10-full74-closed-audit-9df-v15-20261203/check-static.py",
+      "bytes": 4597,
+      "sha256": "d56ab489ed7b538b3847cabca9573f395970206109cddd9fe8867b926a480c92",
+      "symlink_target": null
+    },
+    {
+      "path": "/tmp/cse180-depth10-full74-closed-audit-9df-v15-20261203/closed_guards.rb",
+      "bytes": 4967,
+      "sha256": "4cf40d9dd730a15c2cce716c05b7aa1fdbaa7db09e792c49abb6f3029c5f9225",
+      "symlink_target": null
+    },
+    {
+      "path": "/tmp/cse180-depth10-full74-closed-audit-9df-v15-20261203/decode_selected.rb",
+      "bytes": 9095,
+      "sha256": "ebeeff80eb514892f83e153ff8e6a7b9889e9754f147223e5843b6cfdcb73081",
+      "symlink_target": null
+    },
+    {
+      "path": "/tmp/cse180-depth10-full74-closed-audit-9df-v15-20261203/guard-derivative.rb",
+      "bytes": 1081,
+      "sha256": "beb7586a603bbf876d5777c304ce7abe5dbf3993e7d440f633f71e835c48dc24",
+      "symlink_target": null
+    },
+    {
+      "path": "/tmp/cse180-depth10-full74-closed-audit-9df-v15-20261203/guard-tests.json",
+      "bytes": 1084,
+      "sha256": "181982f3a35a20207d66627de79c19f91b3d6119a2ca22651707bbf465bec371",
+      "symlink_target": null
+    },
+    {
+      "path": "/tmp/cse180-depth10-full74-closed-audit-9df-v15-20261203/guard-tests.py",
+      "bytes": 5950,
+      "sha256": "f8c77ea93712aac25349fdc89b645bb2beca5aa757124d1284dd71c2ab9f6f5b",
+      "symlink_target": null
+    },
+    {
+      "path": "/tmp/cse180-depth10-full74-closed-audit-9df-v15-20261203/independent-restoration.rb",
+      "bytes": 1533,
+      "sha256": "102f3ca6f962ccde83733e2e1d52c459f3abd80fb9e1301e22fdf07e9c2e0e13",
+      "symlink_target": null
+    },
+    {
+      "path": "/tmp/cse180-depth10-full74-closed-audit-9df-v15-20261203/native_geometry.py",
+      "bytes": 1651,
+      "sha256": "189bb5c0b070771c3c0a443dd721f2e862d5473dac9534e0edb680a376d3a4b9",
+      "symlink_target": null
+    },
+    {
+      "path": "/tmp/cse180-depth10-full74-closed-audit-9df-v15-20261203/parent/include/search/perception.hpp",
+      "bytes": 3377,
+      "sha256": "7058ddb780c9cca8ba620fec2a1e5264e6c9c7ef23ff7cd7b5595013b5a5e701",
+      "symlink_target": null
+    },
+    {
+      "path": "/tmp/cse180-depth10-full74-closed-audit-9df-v15-20261203/parent/perception.cpp",
+      "bytes": 12314,
+      "sha256": "a9f1c2bc4977bdf6c95c587f7260efa0723dfe7e7d11ce43556409af3f28a28a",
+      "symlink_target": null
+    },
+    {
+      "path": "/tmp/cse180-depth10-full74-closed-audit-9df-v15-20261203/parents/historical-a956-binding.json",
+      "bytes": 619,
+      "sha256": "c49c3bfebbc8624d872871993da49b211da63d21efc62d1aee8230610ca1b93d",
+      "symlink_target": null
+    },
+    {
+      "path": "/tmp/cse180-depth10-full74-closed-audit-9df-v15-20261203/parents/historical-a956-parent-preparation-manifest.json",
+      "bytes": 7296,
+      "sha256": "2ac680598db4638c564e08cdc04461e57dd16dced3f05c8c5a64cde70f8053e7",
+      "symlink_target": null
+    },
+    {
+      "path": "/tmp/cse180-depth10-full74-closed-audit-9df-v15-20261203/parents/historical-a956-preparation-checks.json",
+      "bytes": 1619,
+      "sha256": "e114637185025144215d5b0eb318cecc0743bc96dd8e08082c385f173b843626",
+      "symlink_target": null
+    },
+    {
+      "path": "/tmp/cse180-depth10-full74-closed-audit-9df-v15-20261203/parents/source-parent-pins.json",
+      "bytes": 925,
+      "sha256": "76b42d83414a556859eaacf87a8393dd72f86eb3bd57b2921865c79deb54baa8",
+      "symlink_target": null
+    },
+    {
+      "path": "/tmp/cse180-depth10-full74-closed-audit-9df-v15-20261203/parents/v14-adapter-manifest.json",
+      "bytes": 9924,
+      "sha256": "b38ee5952df5d4847b967f7cb26f8b103ec237079c603656bc32bfeb6d687814",
+      "symlink_target": null
+    },
+    {
+      "path": "/tmp/cse180-depth10-full74-closed-audit-9df-v15-20261203/parents/v14-guard-tests.json",
+      "bytes": 982,
+      "sha256": "9b58ae5c9f858adafafba71989eda695deae80aafa432dd6a6ea9ee43d44a22b",
+      "symlink_target": null
+    },
+    {
+      "path": "/tmp/cse180-depth10-full74-closed-audit-9df-v15-20261203/parents/v14-preparation-checks.json",
+      "bytes": 2288,
+      "sha256": "38710cf402d96c8084ed987611b63a24b7f9deb6df10a937a99e7b34e7232751",
+      "symlink_target": null
+    },
+    {
+      "path": "/tmp/cse180-depth10-full74-closed-audit-9df-v15-20261203/preparation-checks.json",
+      "bytes": 2292,
+      "sha256": "e2419f01802bb2826e98b452997da5b1225300ba67edd5b6e665659148669104",
+      "symlink_target": null
+    },
+    {
+      "path": "/tmp/cse180-depth10-full74-closed-audit-9df-v15-20261203/prepare_conversion.rb",
+      "bytes": 1653,
+      "sha256": "7cd7ce29f996946c5244461b2ca9a65f92e82a1cb4bb18e5b02c6d72a35a969b",
+      "symlink_target": null
+    },
+    {
+      "path": "/tmp/cse180-depth10-full74-closed-audit-9df-v15-20261203/roi_replay.cpp",
+      "bytes": 5207,
+      "sha256": "a9a125e35b1bc9aff2e839aab0d084ccfa343b36f9d93a349cf4d019966e4586",
+      "symlink_target": null
+    },
+    {
+      "path": "/tmp/cse180-depth10-full74-closed-audit-9df-v15-20261203/run-closed.sh",
+      "bytes": 1712,
+      "sha256": "e87573d7bf5d4e414c86604afcb03392213a54c81a96578e910d0922175fd9d0",
+      "symlink_target": null
+    },
+    {
+      "path": "/tmp/cse180-depth10-full74-closed-audit-9df-v15-20261203/scenarios.json",
+      "bytes": 11813,
+      "sha256": "7ca0a8a1a20f68889e0c1b23a2bf92f873249ed04456e0d3666a813f35f56a76",
+      "symlink_target": null
+    },
+    {
+      "path": "/tmp/cse180-depth10-full74-closed-audit-9df-v15-20261203/score_mission.cpp",
+      "bytes": 10688,
+      "sha256": "0dc2e463f2aa46307460c6157ed254b4f348953c52448cfa1afa76e5716682e9",
+      "symlink_target": null
+    },
+    {
+      "path": "/tmp/cse180-depth10-full74-closed-audit-9df-v15-20261203/summarize.py",
+      "bytes": 14410,
+      "sha256": "3d719d97b00255983b1aafdad1e25588a9f855132ae2ad9020d092e0465dfc21",
+      "symlink_target": null
+    },
+    {
+      "path": "/tmp/cse180-depth10-full74-closed-audit-9df-v15-20261203/verify-freeze.rb",
+      "bytes": 515,
+      "sha256": "7db961ac0c4afce0324629dcc13535c677a32512b0d84f28059e59bcfa81528d",
+      "symlink_target": null
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/validation-tools/offline-bag-cdr.rb",
+      "bytes": 3179,
+      "sha256": "159fa8ce8d68a6d23b6c70b34b2ad1656156d547195816a9ce28ecd6da220ec6",
+      "external_static_dependency": true
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/search/src/perception.cpp",
+      "bytes": 12314,
+      "sha256": "a9f1c2bc4977bdf6c95c587f7260efa0723dfe7e7d11ce43556409af3f28a28a",
+      "external_static_dependency": true
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/search/include/search/perception.hpp",
+      "bytes": 3377,
+      "sha256": "7058ddb780c9cca8ba620fec2a1e5264e6c9c7ef23ff7cd7b5595013b5a5e701",
+      "external_static_dependency": true
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/search/test/score_mission.cpp",
+      "bytes": 10688,
+      "sha256": "0dc2e463f2aa46307460c6157ed254b4f348953c52448cfa1afa76e5716682e9",
+      "external_static_dependency": true
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/scripts/owned-session.sh",
+      "bytes": 5625,
+      "sha256": "0d63f3872d5c99914202b1613a4259ee9c6038afe99638380d51ea54be8e7ed1",
+      "external_static_dependency": true
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/scripts/run-mission.sh",
+      "bytes": 4425,
+      "sha256": "f67f00d9cc9d26d4729f2d080020d17f107dce3bc6b5e015d61d71f492c576b5",
+      "external_static_dependency": true
+    },
+    {
+      "path": "/tmp/cse180-depth-cap-comparison-20261203/roi_replay.cpp",
+      "bytes": 5207,
+      "sha256": "a9a125e35b1bc9aff2e839aab0d084ccfa343b36f9d93a349cf4d019966e4586",
+      "external_static_dependency": true
+    },
+    {
+      "path": "/tmp/cse180-validation/runtime-env.bash",
+      "bytes": 3301,
+      "sha256": "81120bd59aae92f73f03a20616062cc70b6ef75122006c9725ad1739067ad236",
+      "external_static_dependency": true
+    },
+    {
+      "path": "/tmp/cse180-full-default-v15-depth10-lineage-20261203/manifest.json",
+      "bytes": 82654,
+      "sha256": "6ba03b3935abab30393b45c537793ec015805a45d5a079b589151fc28ac582b1",
+      "external_static_dependency": true
+    },
+    {
+      "path": "/tmp/cse180-depth10-full74-closed-audit-9df-v14-20261203/manifest.json",
+      "bytes": 9924,
+      "sha256": "b38ee5952df5d4847b967f7cb26f8b103ec237079c603656bc32bfeb6d687814",
+      "external_static_dependency": true
+    }
+  ],
+  "checks": {
+    "static": 16,
+    "syntax": 14,
+    "synthetic_ownership_and_plan": 10,
+    "all_observed_passed": true,
+    "geometry_CPP_ELF_not_rerun": "Bodies and ELF hashes unchanged; exact historical v14 receipts retained"
+  },
+  "actual_future_run_inspected": false,
+  "active_runtime_SQL_or_control_actions": false,
+  "source_of_actual_admission_authority": "actual Search source log, never raw replay eligibility",
+  "external_current_ROI_ELF_reused_without_build_or_execution": true,
+  "only_operational_change": "exact planIDv14\u2192v15 and private bundle path; all criteria unchanged"
+}

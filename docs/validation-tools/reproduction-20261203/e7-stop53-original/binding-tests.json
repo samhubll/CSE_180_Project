@@ -1,0 +1,130 @@
+{
+  "scope": "Pure synthetic source/route/singlefemale readiness only; syntheticID991 is never a planned actualID",
+  "checks_passed": 20,
+  "checks": [
+    {
+      "name": "exactD4 currentparent index52 onefemale accepted",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "name": "other route index refused 17",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "name": "other route index refused 37",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "name": "other route index refused 74",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "name": "historicala956 parent refused",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "name": "oldprivatevariant refused",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "name": "loosenedsourceXYgate refused",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "name": "pairnativeIDs readiness key refused",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "name": "futureactualID missing refused",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "name": "globalE7pass refused",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "name": "productionacceptanceclaim refused",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "name": "actualpairscenario refused",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "name": "twoexpectedbodies refused",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "name": "wrongmaletemplate refused",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "name": "actualwrongnativeID refused",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "name": "movedfixturecatalogpose refused",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "name": "nativeposeoutsideoriginaltolerance refused",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "name": "pairfixtureleftinworld refused",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "name": "loosenedfixtureplacementtolerance refused",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "name": "temporaryobstacleleftinworld refused",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    }
+  ],
+  "live_api_called": false,
+  "actual_fixture_id_approved": false,
+  "launch_approved": false,
+  "E7_pass_claimed": false
+}

@@ -1,0 +1,15 @@
+{
+  "initializer_binary": "/MRTP/CSE180/install/search/lib/search/localization_initializer",
+  "initializer_source": "/MRTP/CSE180/src/CSE_180_Project/search/src/localization_initializer.cpp",
+  "initializer_policy": "/MRTP/CSE180/src/CSE_180_Project/search/include/search/localization_startup.hpp",
+  "generator_source": "/MRTP/CSE180/src/CSE_180_Project/scripts/newcalibrated-description.rb",
+  "source_calibration_spec": "/MRTP/CSE180/src/CSE_180_Project/search/description/calibration.json",
+  "installed_calibration_spec": "/MRTP/CSE180/install/search/share/search/description/calibration.json",
+  "installed_provenance": "/MRTP/CSE180/install/search/share/search/description/provenance.json",
+  "installed_stock_description": "/MRTP/CSE180/install/search/share/search/description/turtlebot4-stock.urdf",
+  "installed_calibrated_description": "/MRTP/CSE180/install/search/share/search/description/turtlebot4-calibrated.urdf",
+  "source_launch": "/MRTP/CSE180/src/CSE_180_Project/search/launch/warehouse.launch.xml",
+  "installed_launch": "/MRTP/CSE180/install/search/share/search/launch/warehouse.launch.xml",
+  "source_profile": "/MRTP/CSE180/src/CSE_180_Project/search/config/warehouse.yaml",
+  "installed_profile": "/MRTP/CSE180/install/search/share/search/config/warehouse.yaml"
+}

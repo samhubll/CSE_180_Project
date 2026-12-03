@@ -1,0 +1,16 @@
+{
+  "scope": "Static v15 capture plan binding only; no actual future full result read",
+  "source_identity": "9df914eff7fb3b392d304bee9d4e5b49290f95eeb15444d72a981e563c8bdb82",
+  "capture_plan_id": "full-default74-depth10-evidence-v15",
+  "capture_manifest": {
+    "path": "/tmp/cse180-full-default-v15-depth10-lineage-20261203/manifest.json",
+    "sha256": "6ba03b3935abab30393b45c537793ec015805a45d5a079b589151fc28ac582b1"
+  },
+  "scenario_id": "default-world",
+  "waypoints": 74,
+  "views": 592,
+  "capture_fresh_world_approvals_allfalse": true,
+  "actual_full_run_read": false,
+  "full_run_status": "UNRUN",
+  "full_or_project_PASS": false
+}

@@ -1,0 +1,1 @@
+p=YAML.safe_load(File.read(ARGV[0])).values.first.fetch('ros__parameters');e={'use_sim_time'=>true,'confidence_threshold'=>0.5,'cpu_threads'=>1,'inference_size'=>640,'max_rate_hz'=>2.0,'device'=>'cpu'};abort 'Actual detector profile differs' unless e.all?{|k,v|p[k]==v}

@@ -1,0 +1,115 @@
+{
+  "syntax_checks": [
+    {
+      "file": "bind-reviewed-files.rb",
+      "actual_exit": 0
+    },
+    {
+      "file": "check-static.rb",
+      "actual_exit": 0
+    },
+    {
+      "file": "logpath-self-test.rb",
+      "actual_exit": 0
+    },
+    {
+      "file": "runner/basic-context.rb",
+      "actual_exit": 0
+    },
+    {
+      "file": "runner/build-receipts.rb",
+      "actual_exit": 0
+    },
+    {
+      "file": "runner/capture.rb",
+      "actual_exit": 0
+    },
+    {
+      "file": "runner/current-basic-case.rb",
+      "actual_exit": 0
+    },
+    {
+      "file": "runner/default-context-self-test.rb",
+      "actual_exit": 0
+    },
+    {
+      "file": "runner/default-context.rb",
+      "actual_exit": 0
+    },
+    {
+      "file": "runner/description-guards.rb",
+      "actual_exit": 0
+    },
+    {
+      "file": "runner/fault-lineage-self-test.rb",
+      "actual_exit": 0
+    },
+    {
+      "file": "runner/fault-lineage.rb",
+      "actual_exit": 0
+    },
+    {
+      "file": "runner/fresh-runtime.rb",
+      "actual_exit": 0
+    },
+    {
+      "file": "runner/history-close.rb",
+      "actual_exit": 0
+    },
+    {
+      "file": "runner/observe-freeze-inputs.rb",
+      "actual_exit": 0
+    },
+    {
+      "file": "runner/offline-self-test.rb",
+      "actual_exit": 0
+    },
+    {
+      "file": "runner/postterminal-checks.rb",
+      "actual_exit": 0
+    },
+    {
+      "file": "runner/postterminal-self-test.rb",
+      "actual_exit": 0
+    },
+    {
+      "file": "runner/qualification-guards.rb",
+      "actual_exit": 0
+    },
+    {
+      "file": "runner/run.sh",
+      "actual_exit": 0
+    },
+    {
+      "file": "runner/terminal-capture-self-test.rb",
+      "actual_exit": 0
+    },
+    {
+      "file": "runner/terminal-capture.rb",
+      "actual_exit": 0
+    },
+    {
+      "file": "runner/v10-history-camera-self-test.rb",
+      "actual_exit": 0
+    },
+    {
+      "file": "runner/v7-raw-profile-self-test.rb",
+      "actual_exit": 0
+    },
+    {
+      "file": "runner/v8-metadata-self-test.rb",
+      "actual_exit": 0
+    },
+    {
+      "file": "runner/v9-description-self-test.rb",
+      "actual_exit": 0
+    },
+    {
+      "file": "verify-freeze.py",
+      "actual_exit": 0,
+      "method": "ast.parse"
+    }
+  ],
+  "all_pass": true,
+  "runtime_called": false
+}

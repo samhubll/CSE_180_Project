@@ -1,0 +1,1 @@
+Offline review script expected marker position field; actual decoded schema uses position_xyz_m. No runtime/canonical changes.

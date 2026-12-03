@@ -1,0 +1,121 @@
+{
+  "scope": "Static source/actualsavedbuild/CLOSEDqualifiers only; Only original CLOSED BASIC metadata read; future/active retry and freshworld NEVER read",
+  "checks_passed": 24,
+  "checks": [
+    {
+      "name": "actual sixcode receipt with saved originals, no syntheticdrivercode",
+      "passed": true
+    },
+    {
+      "name": "current source and installed compiledSearch marker",
+      "passed": true
+    },
+    {
+      "name": "TWO CLOSED current qualifiers independently sealed and checked",
+      "passed": true
+    },
+    {
+      "name": "all13 staticroles remain unchanged",
+      "passed": true
+    },
+    {
+      "name": "unchanged74/592route header",
+      "passed": true
+    },
+    {
+      "name": "all16 FULLmanual flags remainfalse",
+      "passed": true
+    },
+    {
+      "name": "freshworld and actualretry remain unbound; originalfailure explicit",
+      "passed": true
+    },
+    {
+      "name": "unapproved FULL refuses BEFORE retry/newworld reads",
+      "passed": true
+    },
+    {
+      "name": "new world and batch names exact, historicalsource separate",
+      "passed": true
+    },
+    {
+      "name": "actual PREDECLARED index4 protocol pinned, no case result inferred",
+      "passed": true
+    },
+    {
+      "name": "five mainrecorders/fullmission commandblock unchanged apart from read-only startup depthgate",
+      "passed": true
+    },
+    {
+      "name": "unchanged strict helper history-close.rb",
+      "passed": true
+    },
+    {
+      "name": "unchanged strict helper description-guards.rb",
+      "passed": true
+    },
+    {
+      "name": "unchanged strict helper postterminal-checks.rb",
+      "passed": true
+    },
+    {
+      "name": "unchanged strict helper terminal-capture.rb",
+      "passed": true
+    },
+    {
+      "name": "unchanged strict helper bag-qos.yaml",
+      "passed": true
+    },
+    {
+      "name": "unchanged strict helper compression-profile.json",
+      "passed": true
+    },
+    {
+      "name": "normal14topic/1800history/6h and positive-only camera unchanged",
+      "passed": true
+    },
+    {
+      "name": "actualdepth10 startup and postterminal7/10wall gates mandatory",
+      "passed": true
+    },
+    {
+      "name": "currentBASIC retains all critical old strict predicates",
+      "passed": true
+    },
+    {
+      "name": "originalexit1 subset plus NEW closedretry0 enforced; actualindex preserved",
+      "passed": true
+    },
+    {
+      "name": "acceptance/scoringcatalog unchanged and DEFAULT-only",
+      "passed": true
+    },
+    {
+      "name": "scorer sourceELF and .5m twoimage criteria unchanged",
+      "passed": true
+    },
+    {
+      "name": "all inherited and narrow updated pure suites pass",
+      "passed": true
+    }
+  ],
+  "pure_suites": {
+    "base": 68,
+    "raw14": 9,
+    "metadata": 11,
+    "description": 30,
+    "history_camera": 18,
+    "context": 27,
+    "postterminal": 12,
+    "terminal": 16
+  },
+  "current_qualifiers_verified": 2,
+  "all16_FULL_manual_flags_false": true,
+  "original_closed_BASIC_metadata_read": true,
+  "active_retry_results_read": false,
+  "futureworld_read_or_created": false,
+  "ROS_build_Git_called": false,
+  "full_driver_ready": false,
+  "E7_PASS_claimed": false,
+  "final_acceptance_PASS_claimed": false
+}

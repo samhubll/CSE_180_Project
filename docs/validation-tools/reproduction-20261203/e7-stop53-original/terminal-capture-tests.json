@@ -1,0 +1,55 @@
+{
+  "scope": "Pure synthetic predicate only; no processes/ROS/Gazebo/clock/mission PASS",
+  "checks_passed": 8,
+  "checks": [
+    {
+      "name": "matching native completion before hold retirement",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "name": "matching CameraV5 completion before hold retirement",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "name": "missing terminal is premature",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "name": "stale/wrong hold identity refused",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "name": "nonzero capture remains failure",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "name": "capture lacks independently matched terminal",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "name": "raw recorder premature exit never terminal-aware",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "name": "capture from previous run path refused",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    }
+  ],
+  "bounded_hold_wait_and_required_stop_restore_preserved_in_driver": true
+}

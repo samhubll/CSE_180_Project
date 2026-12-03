@@ -1,0 +1,41 @@
+{
+  "parent_source_identity": "9df914eff7fb3b392d304bee9d4e5b49290f95eeb15444d72a981e563c8bdb82",
+  "ELF_SHA256": {
+    "/tmp/cse180-native-capture-v2-20261202/build/native_pose_capture": "a37dea4a333244b44e562dacd84c75e184550b04aacd7e9f5d3e5d86cd8cd0b6",
+    "/tmp/cse180-camera-reliable-v5-20261202/build/source_image_capture": "c679825a86a5d623e78e4c013f640044c68ee964bb9a03da743e0252f8631f0d",
+    "/tmp/cse180-history-source-safety-v2/build/environment_history_probe": "4e57ffdf66c64a816b7d319d70a5c87a3d0d4829b5a6f5f61c1e37d45cdbbfb2",
+    "/MRTP/CSE180/install/search/lib/search/search": "b63a5fd29095dda668ae122ca61d46c296032cc87517ebc94856b7e068671c89",
+    "/tmp/cse180-validation-tools/odom_capture": "dd7f8734a06bb420e7b1cc10a063470adf33de050ce9d7b239dde8b419efbf9f",
+    "/tmp/cse180-validation-tools/cancel_mission": "78e70305731ef6bc571a3f771cbac38149001faaf6fc04367250f449006f253c"
+  },
+  "E5_actual_runner": "/tmp/cse180-e5-e6-depth10-9df-prep-20261203/ordinary-capture/capture.rb",
+  "E6_private_variant": "d4bbdd25ca1e8bac5ec983eccc5ee32079d4828b4faa554fa9d6c8aed5b55e80",
+  "runtime_profile": {
+    "laser_max_range": 20.0,
+    "laser_model_type": "likelihood_field_prob",
+    "alpha4": 0.2,
+    "detector_confidence_threshold": 0.5,
+    "search_min_confidence": 0.5,
+    "search_max_depth_m": 10.0
+  },
+  "actual_build_receipts": {
+    "/tmp/cse180-depth10-current-build-receipt-view-20261203/command-results.json": "ebbb3817f52bbb41b8af2bfdd8ab8226f062cc50ae7fa4b0525f92cbc8cdbb12",
+    "/tmp/cse180-depth10-current-build-receipt-view-20261203/derivation.json": "63ce70dc412abb80fb3362895302e73a3dd01ce041f0ce6bf495cd62bf6215c7"
+  },
+  "production_route_waypoints": 74,
+  "E6_private_route_waypoints": 74,
+  "NW_private75_not_used_or_adopted": true,
+  "actual_private_build_artifacts": {
+    "/tmp/cse180-e7-long-view-depth10-9df-prep-20261203/build-evidence-manifest.json": "9b4f36fffae936540f87d3ad6cce73719e8592e2b2df90a6d8cddaa31592485c",
+    "/tmp/cse180-e7-long-view-depth10-9df-prep-20261203/build-evidence.json": "bbf0eed7bb8da78968153debe49a1a9eb46dfe4e19305d4a81bea1c41056b12d",
+    "/tmp/cse180-e7-long-view-depth10-9df-prep-20261203/capabilities.json": "2c8a9a8643c757c5b93de7e4430da0082d35c51b1a9a88dafc77f48c25b8c62d",
+    "/tmp/cse180-e7-long-view-depth10-9df-prep-20261203/build/e7_long_view": "7005f121f30f30b0e7c8dc03f9e39c6083bec0e3db7f2d8622fd09ad5be4f6dd",
+    "/tmp/cse180-e7-long-view-depth10-9df-prep-20261203/build/navigator_worker": "bb3991e2ac6c752012aaeafc16fc88fbb2dc4aff7432bf173307f82b94108d04"
+  },
+  "world_launch_parent_source_identity": "a956b5b745fc4079ee8ecf06d872eee29fac03e8632177790c157c422a8de31a",
+  "world_root": "/tmp/cse180-validation/20261203-a956-resumed-world-01",
+  "default_scene_baseline": {
+    "path": "/tmp/cse180-depth10-basic-prearm-review-20261203/default-scene-review.json",
+    "sha256": "ba504f66c2fee398a2412832ee42eec9df91a668a98b2ef84bcf8452c2554728"
+  }
+}

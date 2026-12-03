@@ -49,3 +49,5 @@ Remaining concrete inputs/checks:
 2. Source-only durable staging and reproducible recipes for the selected temporary proof packets above, if the submission is expected to reproduce those cited validations.
 3. Actual final ZIP creation, expected paths/integrity/hash receipts and a successful all-six-package build from the separate final extraction. Record actual outputs in `.verification/packaging.json`.
 4. Final current-source acceptance evaluation with every required remaining observation/check honestly resolved. This audit changes no acceptance evidence and supplies no G3 pass.
+
+The later [source reproduction capsule](validation-tools/reproduction-20261203/README.md) now stages the selected v16 capture/decoder, cap10 replay, D4/E6/E7 helpers and collector build recipes as ordinary source files. Original hashes and path-rebasing notes are retained. Its hash/syntax checks passed; the new standalone CMake recipes remain unbuilt, and final report/ZIP/extraction/G3 checks are still pending.

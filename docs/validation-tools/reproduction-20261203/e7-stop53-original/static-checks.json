@@ -1,0 +1,206 @@
+{
+  "scope": "Actual static syntax/pure binding checks only; no nodes/process control/Gazebo/runtime/build",
+  "checks": [
+    {
+      "command": [
+        "bash",
+        "-n",
+        "/tmp/cse180-e7-stop53-current-d4-run-20261203/driver.sh"
+      ],
+      "actual_exit": 0
+    },
+    {
+      "command": [
+        "bash",
+        "-n",
+        "/tmp/cse180-e7-stop53-current-d4-run-20261203/profile-preflight.sh"
+      ],
+      "actual_exit": 0
+    },
+    {
+      "command": [
+        "bash",
+        "-n",
+        "/tmp/cse180-e7-stop53-current-d4-run-20261203/run.sh"
+      ],
+      "actual_exit": 0
+    },
+    {
+      "command": [
+        "ruby",
+        "-c",
+        "/tmp/cse180-e7-stop53-current-d4-run-20261203/binding-tests.rb"
+      ],
+      "actual_exit": 0,
+      "checks_passed": 20
+    },
+    {
+      "command": [
+        "ruby",
+        "-c",
+        "/tmp/cse180-e7-stop53-current-d4-run-20261203/bindings.rb"
+      ],
+      "actual_exit": 0
+    },
+    {
+      "command": [
+        "ruby",
+        "-c",
+        "/tmp/cse180-e7-stop53-current-d4-run-20261203/check-closed.rb"
+      ],
+      "actual_exit": 0
+    },
+    {
+      "command": [
+        "ruby",
+        "-c",
+        "/tmp/cse180-e7-stop53-current-d4-run-20261203/preflight.rb"
+      ],
+      "actual_exit": 0
+    },
+    {
+      "command": [
+        "ruby",
+        "-c",
+        "/tmp/cse180-e7-stop53-current-d4-run-20261203/process.rb"
+      ],
+      "actual_exit": 0
+    },
+    {
+      "command": [
+        "ruby",
+        "-c",
+        "/tmp/cse180-e7-stop53-current-d4-run-20261203/readiness.rb"
+      ],
+      "actual_exit": 0
+    },
+    {
+      "command": [
+        "ruby",
+        "-c",
+        "/tmp/cse180-e7-stop53-current-d4-run-20261203/signal-owned.rb"
+      ],
+      "actual_exit": 0
+    },
+    {
+      "command": [
+        "ruby",
+        "-c",
+        "/tmp/cse180-e7-stop53-current-d4-run-20261203/terminal-capture-tests.rb"
+      ],
+      "actual_exit": 0
+    },
+    {
+      "command": [
+        "ruby",
+        "-c",
+        "/tmp/cse180-e7-stop53-current-d4-run-20261203/terminal-capture.rb"
+      ],
+      "actual_exit": 0
+    },
+    {
+      "command": [
+        "ruby",
+        "-c",
+        "/tmp/cse180-e7-stop53-current-d4-run-20261203/wait-ready.rb"
+      ],
+      "actual_exit": 0
+    },
+    {
+      "command": [
+        "ruby",
+        "-c",
+        "/tmp/cse180-e7-stop53-current-d4-run-20261203/syntax-driver.sh-RUBY.rb"
+      ],
+      "actual_exit": 0
+    },
+    {
+      "command": [
+        "ruby",
+        "-c",
+        "/tmp/cse180-e7-stop53-current-d4-run-20261203/syntax-driver.sh-DEPTH10.rb"
+      ],
+      "actual_exit": 0
+    },
+    {
+      "command": [
+        "ruby",
+        "-c",
+        "/tmp/cse180-e7-stop53-current-d4-run-20261203/syntax-profile-preflight.sh-PROFILE.rb"
+      ],
+      "actual_exit": 0
+    },
+    {
+      "command": [
+        "ruby",
+        "-c",
+        "/tmp/cse180-e7-stop53-current-d4-run-20261203/syntax-profile-preflight.sh-BEHAVIOR.rb"
+      ],
+      "actual_exit": 0
+    },
+    {
+      "command": [
+        "ruby",
+        "-c",
+        "/tmp/cse180-e7-stop53-current-d4-run-20261203/syntax-profile-preflight.sh-GOAL.rb"
+      ],
+      "actual_exit": 0
+    },
+    {
+      "command": [
+        "ruby",
+        "-c",
+        "/tmp/cse180-e7-stop53-current-d4-run-20261203/syntax-profile-preflight.sh-LOADED.rb"
+      ],
+      "actual_exit": 0
+    },
+    {
+      "command": [
+        "ruby",
+        "-c",
+        "/tmp/cse180-e7-stop53-current-d4-run-20261203/syntax-profile-preflight.sh-MANAGER.rb"
+      ],
+      "actual_exit": 0
+    },
+    {
+      "command": [
+        "ruby",
+        "-c",
+        "/tmp/cse180-e7-stop53-current-d4-run-20261203/syntax-profile-preflight.sh-DETECTOR.rb"
+      ],
+      "actual_exit": 0
+    },
+    {
+      "command": [
+        "ruby",
+        "-c",
+        "/tmp/cse180-e7-stop53-current-d4-run-20261203/syntax-profile-preflight.sh-BT.rb"
+      ],
+      "actual_exit": 0
+    },
+    {
+      "command": [
+        "ruby",
+        "/tmp/cse180-e7-stop53-current-d4-run-20261203/binding-tests.rb"
+      ],
+      "actual_exit": 0,
+      "checks_passed": 20
+    },
+    {
+      "command": [
+        "ruby",
+        "/tmp/cse180-e7-stop53-current-d4-run-20261203/terminal-capture-tests.rb"
+      ],
+      "actual_exit": 0,
+      "checks_passed": 8
+    },
+    {
+      "name": "allfalse example refused before build/runtime/readiness work",
+      "actual_exit": 1,
+      "expected_nonzero": true
+    }
+  ],
+  "all_checks_pass": true,
+  "node_or_fixture_launched": false,
+  "E7_pass_claimed": false
+}

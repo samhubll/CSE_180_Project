@@ -1,0 +1,43 @@
+{
+  "scope": "Newv16 plan/path/exactcapturehash binding only; frozenv15 retained",
+  "source_identity": "9df914eff7fb3b392d304bee9d4e5b49290f95eeb15444d72a981e563c8bdb82",
+  "old_plan": "full-default74-depth10-evidence-v15",
+  "new_plan": "full-default74-depth10-evidence-v16",
+  "parent_adapter_manifest": {
+    "path": "/tmp/cse180-depth10-full74-closed-audit-9df-v15-20261203/manifest.json",
+    "bytes": 11856,
+    "sha256": "d909a4637edf9faba3119eb1dde975c8cff2f1daa25b571ebf03a52e28275493"
+  },
+  "new_capture_manifest": {
+    "path": "/tmp/cse180-full-default-v16-depth10-logpath-20261203/manifest.json",
+    "bytes": 87142,
+    "sha256": "63d7c8d0a5f54121d528bfef30419b07b192228a6d358f352b119feea08f7f69"
+  },
+  "new_capture_program": {
+    "path": "/tmp/cse180-full-default-v16-depth10-logpath-20261203/runner/capture.rb",
+    "bytes": 53188,
+    "sha256": "e750ca256658171d440d34e7732e896e236dd41c0d5732e526a75519a55675eb"
+  },
+  "unchanged_analysis_source_bodies": [
+    "analyze.py",
+    "decode_selected.rb",
+    "actual-admission-crosscheck.py",
+    "native_geometry.py",
+    "summarize.py",
+    "roi_replay.cpp",
+    "score_mission.cpp",
+    "camera_cdr.rb",
+    "prepare_conversion.rb",
+    "guard-derivative.rb",
+    "independent-restoration.rb",
+    "verify-freeze.rb",
+    "parent/perception.cpp",
+    "parent/include/search/perception.hpp"
+  ],
+  "all_analysis_bodies_byte_identical_to_v15": true,
+  "closed_guard_delta": "exactplan16 plus matching frozen capture-manifest SHA and protocol capture-source SHA; no guard weakened",
+  "run_wrapper_delta": "private bundle path only",
+  "criteria_changed_or_weakened": false,
+  "actual_run_read": false,
+  "actual_v16_full_result": "UNRUN"
+}

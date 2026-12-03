@@ -1,0 +1,90 @@
+{
+  "scope": "Frozen actual isolated private depth10 long-view build evidence only; no live E7/coverage acceptance.",
+  "production_parent_source_identity": "9df914eff7fb3b392d304bee9d4e5b49290f95eeb15444d72a981e563c8bdb82",
+  "private_variant_source_identity": "d4bbdd25ca1e8bac5ec983eccc5ee32079d4828b4faa554fa9d6c8aed5b55e80",
+  "actual_build_exit": 0,
+  "actual_pure_policy_checks": 261,
+  "live_UNRUN": true,
+  "artifact_pins": [
+    {
+      "path": "/tmp/cse180-e7-long-view-depth10-9df-prep-20261203/preparation-manifest.json",
+      "bytes": 34108,
+      "sha256": "f179808eaabef8e36eb80a10ebb44e736d43f13eeef857885ef02400465ed75b"
+    },
+    {
+      "path": "/tmp/cse180-e7-long-view-depth10-9df-prep-20261203/preparation-freeze-verified-before-build.json",
+      "bytes": 950,
+      "sha256": "286b8cb335336d31930794da8c8829a9ec3a51b539fa58855025edab84c0348f"
+    },
+    {
+      "path": "/tmp/cse180-e7-long-view-depth10-9df-prep-20261203/build-isolated.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-e7-long-view-depth10-9df-prep-20261203/configure.log",
+      "bytes": 2514,
+      "sha256": "398e335ae2ee5f4a26074a8ebc5270d60c35382b74f0f01abb19d6d61081714e"
+    },
+    {
+      "path": "/tmp/cse180-e7-long-view-depth10-9df-prep-20261203/build-checks.log",
+      "bytes": 417,
+      "sha256": "94dfb4cc395a07d5e852491a9a2a36a37520fd6450e2ab6af7c1cb969f79c66a"
+    },
+    {
+      "path": "/tmp/cse180-e7-long-view-depth10-9df-prep-20261203/pure-policy-checks.log",
+      "bytes": 402,
+      "sha256": "51fab3d97d659fa542fa7aef65f4f3ec2493c234a0bfa2510a7d0807af751c74"
+    },
+    {
+      "path": "/tmp/cse180-e7-long-view-depth10-9df-prep-20261203/build.log",
+      "bytes": 569,
+      "sha256": "0045c8190678f13accf96b5c98bf1252949e37ec4630b2a76c2e1ca5b87cf39f"
+    },
+    {
+      "path": "/tmp/cse180-e7-long-view-depth10-9df-prep-20261203/checks.log",
+      "bytes": 369,
+      "sha256": "f7190753d2912c0290690003accba69d29b95d8936af5d4649067c4e1360a0fb"
+    },
+    {
+      "path": "/tmp/cse180-e7-long-view-depth10-9df-prep-20261203/capabilities.json",
+      "bytes": 467,
+      "sha256": "2c8a9a8643c757c5b93de7e4430da0082d35c51b1a9a88dafc77f48c25b8c62d"
+    },
+    {
+      "path": "/tmp/cse180-e7-long-view-depth10-9df-prep-20261203/binary-sha256.txt",
+      "bytes": 276,
+      "sha256": "461dea238305750a4ed8758bf7fcabcf7b668f7184572a4282ad7db07755542d"
+    },
+    {
+      "path": "/tmp/cse180-e7-long-view-depth10-9df-prep-20261203/build-evidence.json",
+      "bytes": 2666,
+      "sha256": "bbf0eed7bb8da78968153debe49a1a9eb46dfe4e19305d4a81bea1c41056b12d"
+    },
+    {
+      "path": "/tmp/cse180-e7-long-view-depth10-9df-prep-20261203/build/compile_commands.json",
+      "bytes": 11314,
+      "sha256": "9f337f6bc5ca7b8e97894fad370cc58f8179c1ea63c14439992e58017cf144e2"
+    },
+    {
+      "path": "/tmp/cse180-e7-long-view-depth10-9df-prep-20261203/build/variant_identity.cpp",
+      "bytes": 272,
+      "sha256": "34f97e4d2ff0bf1cc15e63bd23afdb447e3fd796165df28c792d1c33fe779866"
+    },
+    {
+      "path": "/tmp/cse180-e7-long-view-depth10-9df-prep-20261203/build/e7_long_view",
+      "bytes": 5643424,
+      "sha256": "7005f121f30f30b0e7c8dc03f9e39c6083bec0e3db7f2d8622fd09ad5be4f6dd"
+    },
+    {
+      "path": "/tmp/cse180-e7-long-view-depth10-9df-prep-20261203/build/e7_long_view_checks",
+      "bytes": 53232,
+      "sha256": "10bbcd9204e95f0e382c064c15476f44bafa4c2b96b5891d73146afa17fb8102"
+    },
+    {
+      "path": "/tmp/cse180-e7-long-view-depth10-9df-prep-20261203/build/navigator_worker",
+      "bytes": 11814216,
+      "sha256": "bb3991e2ac6c752012aaeafc16fc88fbb2dc4aff7432bf173307f82b94108d04"
+    }
+  ]
+}

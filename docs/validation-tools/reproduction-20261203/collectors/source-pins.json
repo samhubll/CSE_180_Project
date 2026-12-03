@@ -1,0 +1,11 @@
+{
+  "scope": "Existing exact source inputs; no ELF/build equivalence inferred",
+  "sources": {
+    "native_pose_capture.cpp": "e84b8a6e0c76e8f66785c25261ef9fdb0a995e0ae148bc5897290448b257351f",
+    "source_image_capture_v5.cpp": "2dd50ca11623a0669b6a11deae69bfe6d6b3186d2b858e4ed142f6195eb7998f",
+    "environment_history_probe.cpp": "ff7708afb447d5d3ed5afbb2f997cf5a29fd17ce5323d203fa9521558f6b3c02",
+    "odom_capture.cpp": "0ddc6dece5b96b059dead39ec29dc4d61c6e3d4f381b3ff2f8f1f69d25886e24",
+    "search/src/perception.cpp": "a9f1c2bc4977bdf6c95c587f7260efa0723dfe7e7d11ce43556409af3f28a28a",
+    "search/include/search/perception.hpp": "7058ddb780c9cca8ba620fec2a1e5264e6c9c7ef23ff7cd7b5595013b5a5e701"
+  }
+}

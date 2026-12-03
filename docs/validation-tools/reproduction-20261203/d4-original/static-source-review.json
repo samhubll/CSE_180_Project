@@ -1,0 +1,30 @@
+{
+  "scope": "Actual static copy/zero-fuzz patch/reverse checks only. No build or simulation.",
+  "production_source_identity": "9df914eff7fb3b392d304bee9d4e5b49290f95eeb15444d72a981e563c8bdb82",
+  "private_variant_source_identity": "d4bbdd25ca1e8bac5ec983eccc5ee32079d4828b4faa554fa9d6c8aed5b55e80",
+  "identity_file_count": 73,
+  "parent_compile_inputs": 17,
+  "private_changed_parent_inputs": [
+    "search/include/search/mission_controller.hpp",
+    "search/src/mission_controller.cpp",
+    "search/src/search.cpp"
+  ],
+  "reverse_patch_recovers_every_parent_input": true,
+  "reverse_assembled_full_source_identity": "9df914eff7fb3b392d304bee9d4e5b49290f95eeb15444d72a981e563c8bdb82",
+  "production_route_74_byte_exact": true,
+  "retained_route_index": 52,
+  "retained_route_row": [
+    -4.735,
+    19.655,
+    0.0,
+    0.05
+  ],
+  "perception_and_image_time_depth_cap10_preserved": true,
+  "new_private_header_only_changes_view_dwell_and_distinct_image_requirement": true,
+  "old261_policy_check_source_byte_exact": true,
+  "new_private_build": "UNRUN",
+  "new_pure_policy_tests": "UNRUN",
+  "new_private_ELF": null,
+  "all_execution_approvals_false": true,
+  "acceptance_claimed": false
+}

@@ -1,0 +1,53 @@
+{
+  "storage_identifier": "sqlite3",
+  "compression_mode": "file",
+  "compression_format": "zstd",
+  "compression_threads": 1,
+  "compression_queue_size": 2,
+  "max_bag_size_bytes": 1073741824,
+  "max_bag_duration_sim_sec": 900,
+  "max_cache_size_bytes": 16777216,
+  "installed_package_version": "0.26.11",
+  "artifacts": [
+    {
+      "path": "/opt/ros/jazzy/share/rosbag2_compression_zstd/package.xml",
+      "bytes": 1198,
+      "sha256": "b3b27b7a09406c722437c88e183ef726958b07ce1e211f4c65e3b2db1449a988"
+    },
+    {
+      "path": "/opt/ros/jazzy/share/rosbag2_compression_zstd/plugin_description.xml",
+      "bytes": 519,
+      "sha256": "d82f583270888800c8c9ad0c413f325dae161d5f9f234e7893c188748dd9dab3"
+    },
+    {
+      "path": "/opt/ros/jazzy/share/ament_index/resource_index/rosbag2_compression__pluginlib__plugin/rosbag2_compression_zstd",
+      "bytes": 54,
+      "sha256": "3a13f04b99c07e5b848734a55ca3f92d005cee2817454d3d2fdf069beb610f6d"
+    },
+    {
+      "path": "/opt/ros/jazzy/lib/librosbag2_compression_zstd.so",
+      "bytes": 72944,
+      "sha256": "eae21bb5d04f1dcb5c50ca3f507ffc01db9b8f3ff911697e8aad5ce80ed59c08"
+    },
+    {
+      "path": "/opt/ros/jazzy/lib/python3.12/site-packages/ros2bag/verb/record.py",
+      "bytes": 18940,
+      "sha256": "328efa6b8963612a5cca6988d4d0d4f2065686daea6e8d7f574ee7edb865e74a"
+    },
+    {
+      "path": "/opt/ros/jazzy/lib/python3.12/site-packages/ros2bag/verb/convert.py",
+      "bytes": 1493,
+      "sha256": "232727ea25ad09e06e9c86d976caf2a75b966cc434e559d83d38589f0f5ad082"
+    }
+  ],
+  "live_format_validation_at_template_creation": "Actual closed metadata shape checked; root owns conversion/CDR/source-data assessment; no full-driver validation",
+  "full_integration_at_template_creation": "UNRUN",
+  "canonical_installed_metadata_mode": "FILE",
+  "accepted_equivalent_metadata_modes": [
+    "FILE",
+    "file"
+  ],
+  "canonical_file_artifact_suffix": ".db3.zstd",
+  "installed_files_metadata_path_suffix": ".db3",
+  "actual_closed_metadata_fixture_sha256": "087dda2a88ef80ef95adc2e73bdafc5b8a30231d12ffdd8719c9485e1232cf67"
+}

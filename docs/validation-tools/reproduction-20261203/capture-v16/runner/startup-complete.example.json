@@ -1,0 +1,11 @@
+{
+  "source_identity": "REPLACE_WITH_ACTUAL_PLAIN_HEX_BUILT_CID",
+  "startup_initialization_completed": false,
+  "initializer_process_exit": null,
+  "published_prior_count": null,
+  "fresh_nonzero_covariance_amcl_response_observed": false,
+  "use_sim_time": false,
+  "configured_set_initial_pose": null,
+  "truth_seed_or_runtime_reset": null,
+  "review_note": "PLACEHOLDER ONLY. Root fills from actual closed startup evidence; never infer successful startup from this file."
+}

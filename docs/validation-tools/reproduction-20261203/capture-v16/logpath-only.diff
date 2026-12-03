@@ -1,0 +1,62 @@
+--- frozen-v15/runner/capture.rb
++++ v16/runner/capture.rb
+@@ -429,8 +429,8 @@
+ source_files += %w[build-receipts.rb qualification-guards.rb fresh-runtime.rb current-basic-case.rb].map { |name| File.join(__dir__, name) }
+ source_files += TOOLS.values.flat_map { |binary, source| [binary, File.join(PROJECT, source)] }
+ write_new(File.join(run, 'protocol.json'), {
+-  protocol: 'Independent DEFAULT-only full warehouse 74/592 capture v15/current-depth10 lineage; E7_FAILED_OR_PENDING retained; initializer/calibrated-description static pins; canonical FILE metadata; raw RGB/depth/calibration + file-zstd; native v2; camera v5; template requires root review',
+-  capture_plan_id: 'full-default74-depth10-evidence-v15', collection_independent_of_E7_success: true,
++  protocol: 'Independent DEFAULT-only full warehouse 74/592 capture v16/current-depth10 lineage; E7_FAILED_OR_PENDING retained; initializer/calibrated-description static pins; canonical FILE metadata; raw RGB/depth/calibration + file-zstd; native v2; camera v5; template requires root review',
++  capture_plan_id: 'full-default74-depth10-evidence-v16', collection_independent_of_E7_success: true,
+   E7_coverage_status: 'FAILED_OR_PENDING_RETAINED_NO_PASS', independent_fresh_context: frozen_independent_context,
+   scenario_id: scenario_id, scenario_catalog_version: 2, scenario_catalog_sha256: checksum(scenario_catalog),
+   world_fixture_review: freeze.slice('world_fixture_state_reviewed_by_root', 'default_world_reviewed_by_root',
+@@ -572,7 +572,7 @@
+     reviewed_independent_default_context!(freeze, identity, detector_owner) == frozen_independent_context
+   start.call('mission', ['bash', File.join(PROJECT, 'scripts/run-mission.sh'), 'full', mission_path])
+   wait_for.call(30, 'actual current Search depth10 startup configuration') do
+-    log = File.join(jobs['mission'].directory, 'launch.log')
++    log = mission_path + '.mission.log'
+     File.file?(log) && File.read(log).include?('usable depth=0.3..10.0m')
+   end
+   while jobs['mission'].alive?
+@@ -736,7 +736,7 @@
+   true
+ end
+ check.call('actual_effective_depth10_startup') do
+-  raise 'Actual Search startup maxdepth10 missing' unless File.read(File.join(jobs['mission'].directory,'launch.log')).include?('usable depth=0.3..10.0m')
++  raise 'Actual Search startup maxdepth10 missing' unless File.read(mission_path + '.mission.log').include?('usable depth=0.3..10.0m')
+   true
+ end
+ check.call('persistent_detector_preserved') { raise 'Persistent detector changed' unless verified_alive(detector_token); true }
+@@ -864,7 +864,7 @@
+                  end
+ files = Dir.glob(File.join(run, '**/*')).select { |path| File.file?(path) }
+ write_new(File.join(run, 'aggregate.json'), {
+-  capture_plan_id: 'full-default74-depth10-evidence-v15', collection_independent_of_E7_success: true,
++  capture_plan_id: 'full-default74-depth10-evidence-v16', collection_independent_of_E7_success: true,
+   E7_coverage_status: 'FAILED_OR_PENDING_RETAINED_NO_PASS', independent_fresh_context: frozen_independent_context,
+   source_identity: identity, mode: 'full', scenario_id: scenario_id, scenario_catalog_version: 2,
+   scenario_truth_passed_to_production: false, completed_smoke_runs: smoke_reviews, mission_return_code: mission_rc,
+--- frozen-v15/runner/default-context.rb
++++ v16/runner/default-context.rb
+@@ -4,7 +4,7 @@
+ # Independent DEFAULT evidence collection prerequisites only. No ROS/control/SQL.
+ module IndependentFullDefault
+   WORLD = '/tmp/cse180-validation/20261203-depth10-fresh-world-01'.freeze
+-  PLAN = 'full-default74-depth10-evidence-v15'.freeze
++  PLAN = 'full-default74-depth10-evidence-v16'.freeze
+   FLAGS = %w[root_approved_full_default_collection
+     actual_prior_NW_closed_and_failed_cleanup_retained_reviewed
+     fresh_world_epoch_and_startup_reviewed actual_default_scene_and_fixture_absence_reviewed
+--- frozen-v15/freeze.depth10.DRAFT-NOT-READY.json
++++ v16/freeze.depth10.DRAFT-NOT-READY.json
+@@ -149,7 +149,7 @@
+     "actual_full_mission_transport_or_qualification_review": "PENDING",
+     "historical55_stationary_capture_is_not_current_mission_proof": true
+   },
+-  "capture_plan_id": "full-default74-depth10-evidence-v15",
++  "capture_plan_id": "full-default74-depth10-evidence-v16",
+   "collection_independent_of_E7_success": true,
+   "E7_acceptance_status": "FAILED_OR_PENDING_RETAINED_NO_PASS",
+   "independent_default_context": {

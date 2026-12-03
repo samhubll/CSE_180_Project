@@ -1,0 +1,39 @@
+{
+  "scope": "NEW static current9df/D4 exact retained stop53 one-female diagnostic; all live reviews pending, no global E7PASS",
+  "production_parent_source_identity": "9df914eff7fb3b392d304bee9d4e5b49290f95eeb15444d72a981e563c8bdb82",
+  "variant_source_identity": "d4bbdd25ca1e8bac5ec983eccc5ee32079d4828b4faa554fa9d6c8aed5b55e80",
+  "current_world_and_fixture_reviewed_by_root": false,
+  "fixture_native_id_pose_and_nonpenetration_reviewed_by_root": false,
+  "defaults_unchanged_reviewed_by_root": false,
+  "root_reviewed_after_two_current9df_qualifications": false,
+  "world_root": "/tmp/cse180-validation/20261203-a956-resumed-world-01",
+  "detector_owner": null,
+  "qualification_runs": [
+    "/tmp/cse180-validation/20261203-depth10-live-regression-01",
+    "/tmp/cse180-validation/20261203-depth10-cropped-point-02"
+  ],
+  "actual_fixture_result": null,
+  "actual_fixture_result_sha256": null,
+  "fixed_scene_review": null,
+  "render_visibility_review_pending": true,
+  "acceptance_claimed": false,
+  "earlier_owned_E7_and_fault_fixtures_removed": false,
+  "defaults_native_IDs_and_poses_unchanged": false,
+  "actual_build_receipt": "/tmp/cse180-depth10-current-build-receipt-view-20261203/command-results.json",
+  "world_launch_parent_source_identity": "a956b5b745fc4079ee8ecf06d872eee29fac03e8632177790c157c422a8de31a",
+  "default_scene_baseline": {
+    "path": "/tmp/cse180-depth10-basic-prearm-review-20261203/default-scene-review.json",
+    "sha256": "ba504f66c2fee398a2412832ee42eec9df91a668a98b2ef84bcf8452c2554728"
+  },
+  "qualification_binding": "/tmp/cse180-e5-e6-depth10-9df-prep-20261203/qualifications.json",
+  "current_BASIC_and_other_motion_owners_closed": false,
+  "fixed_scene_review_sha256": null,
+  "smoke_start_index": 52,
+  "global_stop": 53,
+  "source_xy_gate_m": 0.05,
+  "actual_fixture_native_id": null,
+  "current_E5_recovery_and_other_motion_owners_closed": false,
+  "obstacle_and_prior_fixtures_removed": false,
+  "root_actual_body_review": null,
+  "E7_pass_claimed": false
+}

@@ -1,0 +1,440 @@
+{
+  "scope": "Actual source hashes, interpreter syntax and source-only zero-fuzz reconstruction; no CMake configure/compiler/archive/ROS/runtime",
+  "recorded_utc": "2026-12-03T19:58:44.521438+00:00",
+  "syntax_files_checked": 81,
+  "syntax": [
+    {
+      "file": "capture-v16/bind-reviewed-files.rb",
+      "method": "ruby syntax only",
+      "exit": 0
+    },
+    {
+      "file": "capture-v16/check-static.rb",
+      "method": "ruby syntax only",
+      "exit": 0
+    },
+    {
+      "file": "capture-v16/logpath-self-test.rb",
+      "method": "ruby syntax only",
+      "exit": 0
+    },
+    {
+      "file": "capture-v16/runner/basic-context.rb",
+      "method": "ruby syntax only",
+      "exit": 0
+    },
+    {
+      "file": "capture-v16/runner/build-receipts.rb",
+      "method": "ruby syntax only",
+      "exit": 0
+    },
+    {
+      "file": "capture-v16/runner/capture.rb",
+      "method": "ruby syntax only",
+      "exit": 0
+    },
+    {
+      "file": "capture-v16/runner/current-basic-case.rb",
+      "method": "ruby syntax only",
+      "exit": 0
+    },
+    {
+      "file": "capture-v16/runner/default-context-self-test.rb",
+      "method": "ruby syntax only",
+      "exit": 0
+    },
+    {
+      "file": "capture-v16/runner/default-context.rb",
+      "method": "ruby syntax only",
+      "exit": 0
+    },
+    {
+      "file": "capture-v16/runner/description-guards.rb",
+      "method": "ruby syntax only",
+      "exit": 0
+    },
+    {
+      "file": "capture-v16/runner/fault-lineage-self-test.rb",
+      "method": "ruby syntax only",
+      "exit": 0
+    },
+    {
+      "file": "capture-v16/runner/fault-lineage.rb",
+      "method": "ruby syntax only",
+      "exit": 0
+    },
+    {
+      "file": "capture-v16/runner/fresh-runtime.rb",
+      "method": "ruby syntax only",
+      "exit": 0
+    },
+    {
+      "file": "capture-v16/runner/history-close.rb",
+      "method": "ruby syntax only",
+      "exit": 0
+    },
+    {
+      "file": "capture-v16/runner/observe-freeze-inputs.rb",
+      "method": "ruby syntax only",
+      "exit": 0
+    },
+    {
+      "file": "capture-v16/runner/offline-self-test.rb",
+      "method": "ruby syntax only",
+      "exit": 0
+    },
+    {
+      "file": "capture-v16/runner/postterminal-checks.rb",
+      "method": "ruby syntax only",
+      "exit": 0
+    },
+    {
+      "file": "capture-v16/runner/postterminal-self-test.rb",
+      "method": "ruby syntax only",
+      "exit": 0
+    },
+    {
+      "file": "capture-v16/runner/qualification-guards.rb",
+      "method": "ruby syntax only",
+      "exit": 0
+    },
+    {
+      "file": "capture-v16/runner/run.sh",
+      "method": "bash syntax only",
+      "exit": 0
+    },
+    {
+      "file": "capture-v16/runner/terminal-capture-self-test.rb",
+      "method": "ruby syntax only",
+      "exit": 0
+    },
+    {
+      "file": "capture-v16/runner/terminal-capture.rb",
+      "method": "ruby syntax only",
+      "exit": 0
+    },
+    {
+      "file": "capture-v16/runner/v10-history-camera-self-test.rb",
+      "method": "ruby syntax only",
+      "exit": 0
+    },
+    {
+      "file": "capture-v16/runner/v7-raw-profile-self-test.rb",
+      "method": "ruby syntax only",
+      "exit": 0
+    },
+    {
+      "file": "capture-v16/runner/v8-metadata-self-test.rb",
+      "method": "ruby syntax only",
+      "exit": 0
+    },
+    {
+      "file": "capture-v16/runner/v9-description-self-test.rb",
+      "method": "ruby syntax only",
+      "exit": 0
+    },
+    {
+      "file": "capture-v16/verify-freeze.py",
+      "method": "ast.parse",
+      "exit": 0
+    },
+    {
+      "file": "closed-full-v16/actual-admission-crosscheck.py",
+      "method": "ast.parse",
+      "exit": 0
+    },
+    {
+      "file": "closed-full-v16/analyze.py",
+      "method": "ast.parse",
+      "exit": 0
+    },
+    {
+      "file": "closed-full-v16/camera_cdr.rb",
+      "method": "ruby syntax only",
+      "exit": 0
+    },
+    {
+      "file": "closed-full-v16/check-static.py",
+      "method": "ast.parse",
+      "exit": 0
+    },
+    {
+      "file": "closed-full-v16/closed_guards.rb",
+      "method": "ruby syntax only",
+      "exit": 0
+    },
+    {
+      "file": "closed-full-v16/decode_selected.rb",
+      "method": "ruby syntax only",
+      "exit": 0
+    },
+    {
+      "file": "closed-full-v16/guard-derivative.rb",
+      "method": "ruby syntax only",
+      "exit": 0
+    },
+    {
+      "file": "closed-full-v16/guard-tests.py",
+      "method": "ast.parse",
+      "exit": 0
+    },
+    {
+      "file": "closed-full-v16/independent-restoration.rb",
+      "method": "ruby syntax only",
+      "exit": 0
+    },
+    {
+      "file": "closed-full-v16/native_geometry.py",
+      "method": "ast.parse",
+      "exit": 0
+    },
+    {
+      "file": "closed-full-v16/prepare_conversion.rb",
+      "method": "ruby syntax only",
+      "exit": 0
+    },
+    {
+      "file": "closed-full-v16/run-closed.sh",
+      "method": "bash syntax only",
+      "exit": 0
+    },
+    {
+      "file": "closed-full-v16/summarize.py",
+      "method": "ast.parse",
+      "exit": 0
+    },
+    {
+      "file": "closed-full-v16/verify-freeze.rb",
+      "method": "ruby syntax only",
+      "exit": 0
+    },
+    {
+      "file": "e6-closed-original/adapter-v2/analyze.py",
+      "method": "ast.parse",
+      "exit": 0
+    },
+    {
+      "file": "e6-closed-original/adapter-v2/camera_cdr.rb",
+      "method": "ruby syntax only",
+      "exit": 0
+    },
+    {
+      "file": "e6-closed-original/adapter-v2/closed_guards.rb",
+      "method": "ruby syntax only",
+      "exit": 0
+    },
+    {
+      "file": "e6-closed-original/adapter-v2/decode_selected.rb",
+      "method": "ruby syntax only",
+      "exit": 0
+    },
+    {
+      "file": "e6-closed-original/adapter-v2/guard-derivative.rb",
+      "method": "ruby syntax only",
+      "exit": 0
+    },
+    {
+      "file": "e6-closed-original/adapter-v2/native_geometry.py",
+      "method": "ast.parse",
+      "exit": 0
+    },
+    {
+      "file": "e6-closed-original/closed-guard.rb",
+      "method": "ruby syntax only",
+      "exit": 0
+    },
+    {
+      "file": "e6-closed-original/finalize.py",
+      "method": "ast.parse",
+      "exit": 0
+    },
+    {
+      "file": "e6-closed-original/review.py",
+      "method": "ast.parse",
+      "exit": 0
+    },
+    {
+      "file": "e7-stop53-original/binding-tests.rb",
+      "method": "ruby syntax only",
+      "exit": 0
+    },
+    {
+      "file": "e7-stop53-original/bindings.rb",
+      "method": "ruby syntax only",
+      "exit": 0
+    },
+    {
+      "file": "e7-stop53-original/check-closed.rb",
+      "method": "ruby syntax only",
+      "exit": 0
+    },
+    {
+      "file": "e7-stop53-original/driver.sh",
+      "method": "bash syntax only",
+      "exit": 0
+    },
+    {
+      "file": "e7-stop53-original/preflight.rb",
+      "method": "ruby syntax only",
+      "exit": 0
+    },
+    {
+      "file": "e7-stop53-original/process.rb",
+      "method": "ruby syntax only",
+      "exit": 0
+    },
+    {
+      "file": "e7-stop53-original/profile-preflight.sh",
+      "method": "bash syntax only",
+      "exit": 0
+    },
+    {
+      "file": "e7-stop53-original/readiness.rb",
+      "method": "ruby syntax only",
+      "exit": 0
+    },
+    {
+      "file": "e7-stop53-original/run.sh",
+      "method": "bash syntax only",
+      "exit": 0
+    },
+    {
+      "file": "e7-stop53-original/signal-owned.rb",
+      "method": "ruby syntax only",
+      "exit": 0
+    },
+    {
+      "file": "e7-stop53-original/syntax-driver.sh-DEPTH10.rb",
+      "method": "ruby syntax only",
+      "exit": 0
+    },
+    {
+      "file": "e7-stop53-original/syntax-driver.sh-RUBY.rb",
+      "method": "ruby syntax only",
+      "exit": 0
+    },
+    {
+      "file": "e7-stop53-original/syntax-profile-preflight.sh-BEHAVIOR.rb",
+      "method": "ruby syntax only",
+      "exit": 0
+    },
+    {
+      "file": "e7-stop53-original/syntax-profile-preflight.sh-BT.rb",
+      "method": "ruby syntax only",
+      "exit": 0
+    },
+    {
+      "file": "e7-stop53-original/syntax-profile-preflight.sh-DETECTOR.rb",
+      "method": "ruby syntax only",
+      "exit": 0
+    },
+    {
+      "file": "e7-stop53-original/syntax-profile-preflight.sh-GOAL.rb",
+      "method": "ruby syntax only",
+      "exit": 0
+    },
+    {
+      "file": "e7-stop53-original/syntax-profile-preflight.sh-LOADED.rb",
+      "method": "ruby syntax only",
+      "exit": 0
+    },
+    {
+      "file": "e7-stop53-original/syntax-profile-preflight.sh-MANAGER.rb",
+      "method": "ruby syntax only",
+      "exit": 0
+    },
+    {
+      "file": "e7-stop53-original/syntax-profile-preflight.sh-PROFILE.rb",
+      "method": "ruby syntax only",
+      "exit": 0
+    },
+    {
+      "file": "e7-stop53-original/terminal-capture-tests.rb",
+      "method": "ruby syntax only",
+      "exit": 0
+    },
+    {
+      "file": "e7-stop53-original/terminal-capture.rb",
+      "method": "ruby syntax only",
+      "exit": 0
+    },
+    {
+      "file": "e7-stop53-original/wait-ready.rb",
+      "method": "ruby syntax only",
+      "exit": 0
+    },
+    {
+      "file": "fixtures-original/planner.extracted.rb",
+      "method": "ruby syntax only",
+      "exit": 0
+    },
+    {
+      "file": "fixtures-original/private-fixture.sh",
+      "method": "bash syntax only",
+      "exit": 0
+    },
+    {
+      "file": "fixtures-original/scenario-fixture.original.sh",
+      "method": "bash syntax only",
+      "exit": 0
+    },
+    {
+      "file": "fixtures-original/verify.extracted.rb",
+      "method": "ruby syntax only",
+      "exit": 0
+    },
+    {
+      "file": "materialize-d4.py",
+      "method": "ast.parse",
+      "exit": 0
+    },
+    {
+      "file": "support-original/check-build.rb",
+      "method": "ruby syntax only",
+      "exit": 0
+    },
+    {
+      "file": "support-original/qualification-binding.rb",
+      "method": "ruby syntax only",
+      "exit": 0
+    },
+    {
+      "file": "support-original/qualification-guards.rb",
+      "method": "ruby syntax only",
+      "exit": 0
+    },
+    {
+      "file": "verify-capsule.py",
+      "method": "ast.parse",
+      "exit": 0
+    }
+  ],
+  "source_hash_verifier": {
+    "source_and_metadata_files_verified": 167,
+    "collector_and_perception_source_pins": 6,
+    "no_binary_raw_or_symlink": true,
+    "original_v16_manifests_byte_exact": true,
+    "configure_build_archive_runtime_performed": false,
+    "G3_pass_claimed": false
+  },
+  "D4_source_only_reconstruction": {
+    "scope": "Source-only D4 reconstruction; no ELF/build/runtime or current approval",
+    "parent_source_identity": "9df914eff7fb3b392d304bee9d4e5b49290f95eeb15444d72a981e563c8bdb82",
+    "private_source_identity": "d4bbdd25ca1e8bac5ec983eccc5ee32079d4828b4faa554fa9d6c8aed5b55e80",
+    "zero_fuzz_patch_exit": 0,
+    "verified_variant_input_files": 23,
+    "navigator_worker_ELF_copied": false,
+    "external_exact_worker_required_before_original_CMake": true,
+    "expected_historical_worker_sha256": "bb3991e2ac6c752012aaeafc16fc88fbb2dc4aff7432bf173307f82b94108d04",
+    "new_ELF_or_runtime_acceptance_claimed": false
+  },
+  "original_preserved_files": 159,
+  "new_generated_source_recipe_files": 8,
+  "staged_source_metadata_bytes": 1051999,
+  "source_inventory_sha256": "04795a3d55d2d460fbe250c349e358361f6507ba92e14102e529d1ae3747617d",
+  "CMake_configured": false,
+  "collector_or_ROI_build_run": false,
+  "archive_created": false,
+  "active_runtime_or_ledger_access": false,
+  "G3_pass_claimed": false
+}

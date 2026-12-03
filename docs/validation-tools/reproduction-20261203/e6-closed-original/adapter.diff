@@ -1,0 +1,47 @@
+--- frozen-smoke16/decode_selected.rb
++++ closed-E6/decode_selected.rb
+@@ -65,5 +65,5 @@
+  rgb=raw_rgb[t];ar=raw_arrays[t];depthmatch=depth.values.select{|x|(x[:source_ns]-t).abs<=20_000_000&&x[:frame]=='oakd_rgb_camera_optical_frame'}.min_by{|x|(x[:source_ns]-t).abs}
+  {source_ns:t,raw_RGB:rgb,raw_array:ar,raw_depth:depthmatch,raw_source_headers_match:!!(rgb&&ar&&rgb[:source_ns]==ar[:source_ns]&&rgb[:frame]==ar[:frame]),depth_match_within20ms:!depthmatch.nil?,positive_PPM_observed:by.key?(t)}
+ end
+-payload={scope:'Closed captured-source/rawRGB/real-array/depth/TF extraction; raw joins or replay never substitute for actual production decisions',source_identity:variant,parent_source_identity:variant,hold:hold,post_terminal_stop:stop,camera_manifest:camera,frames:frames,credited_raw_inputs:credited_inputs,raw_marker_snapshots:markers,raw_detection_arrays:raw_arrays.values,depth:depth.values,calibration:cal,tf:tf,static:static.uniq,odometry:odom,amcl:amcl,commanded_velocities:commands,raw_parts:partproof,canonical_manifest:proof,credited_sources_missing_saved_PPM:credited.keys-by.keys,input_artifacts:[e7_pin(run+'/mission.json'),e7_pin(run+'/mission.json.mission.log'),e7_pin(run+'/camera/manifest.json'),e7_pin(run+'/camera/frames.jsonl'),e7_pin(__FILE__),e7_pin('/MRTP/CSE180/src/CSE_180_Project/docs/validation-tools/offline-bag-cdr.rb')]}
++payload={scope:'Closed captured-source/rawRGB/real-array/depth/TF extraction; raw joins or replay never substitute for actual production decisions',source_identity:variant,parent_source_identity:PARENT,hold:hold,post_terminal_stop:stop,camera_manifest:camera,frames:frames,credited_raw_inputs:credited_inputs,raw_marker_snapshots:markers,raw_detection_arrays:raw_arrays.values,depth:depth.values,calibration:cal,tf:tf,static:static.uniq,odometry:odom,amcl:amcl,commanded_velocities:commands,raw_parts:partproof,canonical_manifest:proof,credited_sources_missing_saved_PPM:credited.keys-by.keys,input_artifacts:[e7_pin(run+'/hold.json'),e7_pin(run+'/hold.log'),e7_pin(run+'/camera/manifest.json'),e7_pin(run+'/camera/frames.jsonl'),e7_pin(__FILE__),e7_pin('/MRTP/CSE180/src/CSE_180_Project/docs/validation-tools/offline-bag-cdr.rb')]}
+ File.write(out+'/decoded.json',JSON.generate(payload)+"\n");puts JSON.generate({frames:frames.size,credited:credited.size,positive:frames.count{|f|!f['boxes'].empty?},all_raw_RGB_joins:frames.all?{|f|f['raw_rgb_join']},all_raw_array_joins:frames.all?{|f|f['raw_array_join']},depth_payloads:depth.size,E7_pass_claimed:false})
+--- frozen-smoke16/analyze.py
++++ closed-E6/analyze.py
+@@ -84,8 +84,8 @@
+  require(len(set(sources))==len(sources),'duplicate credited source')
+  require(sorted(p['source_ns'] for p in poses)==sorted(sources),'image poses do not match credited sources')
+  require(view['settled_after_ns']-view['stationary_since_ns']==500_000_000,'settle duration differs from0.5sim')
+- require(view['completed_ns']-view['settled_after_ns']>=2_000_000_000,'logged dwell shorter than2sim')
+- require(view['stationary_through_ns']>=view['settled_after_ns']+2_000_000_000,'logged stationary interval shorter than2sim')
++ require(view['completed_ns']-view['settled_after_ns']>=10_000_000_000,'logged dwell shorter than10sim')
++ require(view['stationary_through_ns']>=view['settled_after_ns']+10_000_000_000,'logged stationary interval shorter than10sim')
+  for p in poses:
+   t=p['source_ns'];label=str(t)
+   require(view['settled_after_ns']<t<=view['stationary_through_ns'],label+' outside post-settle stationary source interval')
+@@ -125,7 +125,7 @@
+  if len(sys.argv)!=4:raise SystemExit('Usage analyze.py CLOSED_RUN DECODED_DIRECTORY NEW_REPORT_DIRECTORY')
+  run,decoded,out=map(pathlib.Path,sys.argv[1:]);subprocess.run(['ruby',str(BUNDLE/'closed_guards.rb'),str(run)],check=True);assert not out.exists();out.mkdir();(out/'contactsheets').mkdir()
+  d=json.loads((decoded/'decoded.json').read_text());hold=d['hold'];frames=d['frames'];by={f['source_ns']:f for f in frames};depth=sorted(d['depth'],key=lambda r:r['source_ns']);dt=[v['source_ns'] for v in depth]
+- requests=[];boxrows=[];views=[];log=(run/'mission.json.mission.log').read_text();observations=collections.defaultdict(list);rejections=collections.defaultdict(list)
++ requests=[];boxrows=[];views=[];log=(run/'hold.log').read_text();observations=collections.defaultdict(list);rejections=collections.defaultdict(list)
+  for match in re.finditer(r'Observation source=(\d+)\.(\d{9}) depth_dt_ms=([\d.\-]+) age=([\d.]+)s support=(\d+)/(\d+) map=\(([^)]+)\) id=(\d+) images=(\d+) confirmed=(yes|no)',log):
+   sec,ns,delta,age,valid,total,point,id_,images,confirmed=match.groups();observations[int(sec)*10**9+int(ns)].append(dict(depth_dt_ms=float(delta),age_sim_sec=float(age),valid_pixels=int(valid),total_pixels=int(total),map_xyz_m=list(map(float,point.split(','))),id=int(id_),images=int(images),confirmed=confirmed=='yes'))
+  for match in re.finditer(r'Localization rejection source=(\d+)\.(\d{9}) reason=([^\s]+(?: [^\n\r]*)?)',log):
+@@ -158,13 +158,13 @@
+   poses=[]
+   for p in v['image_poses']:
+    t=p['optical_transform_at_image'];q=quat(t['rotation_xyzw']);assert all(math.isfinite(x) for x in t['translation']);poses.append(dict(source_ns=p['source_ns'],finite_image_time_TF=True,transform=t))
+-  views.append(dict(waypoint=waypoint,heading=heading,distinct_credited_sources=len(set(sources)),minimum2_sources_observed=len(set(sources))>=2,processed_PPMs_at_view=len(selected),all_credited_raw_header_joins=all(r['raw_source_headers_match'] for r in d['credited_raw_inputs'] if r['source_ns'] in sources),source_stamps=sources,
++  views.append(dict(waypoint=waypoint,heading=heading,distinct_credited_sources=len(set(sources)),minimum20_sources_observed=len(set(sources))>=20,processed_PPMs_at_view=len(selected),all_credited_raw_header_joins=all(r['raw_source_headers_match'] for r in d['credited_raw_inputs'] if r['source_ns'] in sources),source_stamps=sources,
+    logged_source_gates=view_source_checks(v),real_box_count=sum(len(f['boxes']) for f in selected),empty_images=sum(not f['boxes'] for f in selected),confidence_scores=[h['score'] for f in selected for b in f['boxes'] for h in b['hypotheses'] if h['class_id']=='person'],source_time_camera_poses=poses,
+    contactsheet=pin(contactsheets) if selected else None,human_visibility_review=dict(status='PENDING_ROOT_VISUAL_REVIEW',body_visible=None,occlusion_description=None,scope='Manual visual notes only; no boxes/goals/depth/localizations generated from annotations.')))
+  positives=[f for f in frames if f['boxes']]
+  for first in range(0,len(positives),20):contactsheet(positives[first:first+20],run,out/'contactsheets'/f'all-positive-{first//20:03d}.png','ACTUAL NN BOXES ONLY')
+  result=dict(configured_pixel_depth_max_m=10.0,scope='Closed validation-only image/realNNbox/ROI/sourceTF reconstruction; not complete coverage or acceptance',source_identity=d['source_identity'],production_parent_source_identity=d['parent_source_identity'],hold_status=hold['status'],actual_post_terminal_stop=d['post_terminal_stop'],actual_capture_driver_exit=(run/'driver.exit').read_text().strip(),views=views,
+-  complete_smoke2_16_source_cohort_observed=hold['status']=='completed' and len(views)==16 and all(sum(v['heading']==i for v in views)==2 for i in range(8)) and all(v['minimum2_sources_observed'] and v['all_credited_raw_header_joins'] and v['logged_source_gates']['logged_source_pose_and_timing_checks_pass'] for v in views),saved_processed_PPM_arrays=len(frames),saved_empty_PPM_arrays=sum(not f['boxes'] for f in frames),saved_nonempty_PPM_arrays=len(positives),all_captured_real_boxes=len(boxrows),
++  complete_diagnostic1_8_long_view_source_cohort_observed=hold['status']=='completed' and len(views)==8 and all(sum(v['heading']==i for v in views)==1 for i in range(8)) and all(v['minimum20_sources_observed'] and v['all_credited_raw_header_joins'] and v['logged_source_gates']['logged_source_pose_and_timing_checks_pass'] for v in views),saved_processed_PPM_arrays=len(frames),saved_empty_PPM_arrays=sum(not f['boxes'] for f in frames),saved_nonempty_PPM_arrays=len(positives),all_captured_real_boxes=len(boxrows),
+   all_raw_RGB_joins_verified=all(f['raw_rgb_join'] for f in frames),all_raw_array_joins_verified=all(f['raw_array_join'] for f in frames),credited_sources_missing_saved_PPM=d['credited_sources_missing_saved_PPM'],
+   actual_production_observations=[dict(source_ns=k,records=v) for k,v in sorted(observations.items())],actual_production_rejections=[dict(source_ns=k,reasons=v) for k,v in sorted(rejections.items())],
+   real_box_records=boxrows,input_artifacts=d['input_artifacts']+[pin(decoded/'decoded.json'),pin(__file__),pin(BUNDLE/'build/roi_replay'),pin(BUNDLE/'parent/perception.cpp'),pin(BUNDLE/'parent/include/search/perception.hpp')],

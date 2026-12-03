@@ -1,0 +1,1 @@
+p=YAML.safe_load(File.read(ARGV[0])).fetch('/bt_navigator').fetch('ros__parameters');raise 'Actual BTprofile differs' unless p['use_sim_time']==true&&p['default_server_timeout']==200&&p['bt_loop_duration']==10&&p['wait_for_service_timeout']==1000

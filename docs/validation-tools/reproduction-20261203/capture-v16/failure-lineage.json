@@ -1,0 +1,27 @@
+{
+  "scope": "Root-reported CLOSED failed v15 attempt; no run/SQL read by this static preparation",
+  "parent_manifest_sha256": "6ba03b3935abab30393b45c537793ec015805a45d5a079b589151fc28ac582b1",
+  "actual_attempt": "/tmp/cse180-validation/20261203-full-default74-depth10-01",
+  "root_reported": {
+    "whole_owner_exit": 12,
+    "driver_exit": 12,
+    "survivors": 0,
+    "mission_status": "cancelled",
+    "views_completed": 0,
+    "views_required": 592,
+    "actions": 0,
+    "reason": "Timeout: actual current Search depth10 startup configuration",
+    "job_exits": {
+      "mission": 143,
+      "native": 1,
+      "cohort": 1,
+      "camera": 1,
+      "bag": 0,
+      "stopped-odom": 0
+    }
+  },
+  "preserve_v15_and_actual_failure": true,
+  "new_world_reset_required_for_this_logpath_change": false,
+  "reuse_world_requires_actual_whole_attempt_closure_and_fresh_root_health_review": true,
+  "actual_run_read_by_preparer": false
+}

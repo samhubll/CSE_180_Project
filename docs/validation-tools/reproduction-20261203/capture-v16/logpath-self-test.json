@@ -1,0 +1,56 @@
+{
+  "scope": "Pure synthetic logs and unchanged real predicates; no active run/SQL/ROS/control/build",
+  "checks_passed": 12,
+  "checks": [
+    {
+      "name": "actual wrapper redirects Search to mission_output.mission.log",
+      "passed": true
+    },
+    {
+      "name": "wrapper tails only final five lines after Search termination",
+      "passed": true
+    },
+    {
+      "name": "capture behavior bytes restore EXACTLY excluding two log paths and plan labels",
+      "passed": true
+    },
+    {
+      "name": "startup wall bound remains exactly30",
+      "passed": true
+    },
+    {
+      "name": "no old mission-owner log reference remains in either depth predicate",
+      "passed": true
+    },
+    {
+      "name": "old startup predicate rejects real split-log layout",
+      "passed": true
+    },
+    {
+      "name": "v16 startup predicate accepts Search log while owner only has wrapper preamble",
+      "passed": true
+    },
+    {
+      "name": "old postterminal depth check also rejects same separated logs",
+      "passed": true
+    },
+    {
+      "name": "v16 final mandatory depth check reads Search log",
+      "passed": true
+    },
+    {
+      "name": "wrong100m cap refused",
+      "passed": true
+    },
+    {
+      "name": "missing Search log never passes startup",
+      "passed": true
+    },
+    {
+      "name": "wrong source refused by unchanged actual pre-motion source condition",
+      "passed": true
+    }
+  ],
+  "actual_v16_run": false,
+  "acceptance_PASS_claimed": false
+}

@@ -1,0 +1,57 @@
+{
+  "source_frozen": false,
+  "world_fixture_state_reviewed_by_root": false,
+  "default_world_reviewed_by_root": false,
+  "combined_fixture_visibility_reviewed_by_root": false,
+  "legitimate_second_start_reviewed_by_root": false,
+  "person_truth_stays_validation_only": false,
+  "scenario_id": "default-world",
+  "scenario_catalog_version": 2,
+  "scenario_catalog_sha256": "6d3b33a55d50e92b40749de9a3e39376402c1d8a2705c7934c6ad3059737780b",
+  "production_identity": "REPLACE_WITH_ACTUAL_FUTURE_BUILT_CID",
+  "completed_smoke_runs": [
+    {
+      "path": "/tmp/cse180-validation/REVIEWED_FIRST_COMPLETED_SMOKE/mission.json",
+      "sha256": "REPLACE_WITH_ACTUAL_COMPLETED_FIRST_SMOKE_SHA256"
+    },
+    {
+      "path": "/tmp/cse180-validation/REVIEWED_SECOND_COMPLETED_SMOKE/mission.json",
+      "sha256": "REPLACE_WITH_ACTUAL_COMPLETED_SECOND_SMOKE_SHA256"
+    }
+  ],
+  "route_waypoints": 74,
+  "route_views": 592,
+  "review_note": "UNVALIDATED v9. Root supplies actual current build/CID, TWO distinct completed16/home/stopped/cleanup plus independent credited-native-accuracy reviews, current-world startup/RSP frozen evidence and every source/ELF/resource hash. Full14-topic motion/source/CDR validation remains pending. No initialpose message count during full required.",
+  "build_run": "/tmp/cse180-validation/REVIEWED_FUTURE_BUILD_RUN",
+  "goal_checker_library_sha256": "REPLACE_WITH_ACTUAL_INSTALLED_LIBSTABLE_GOAL_CHECKER_SHA256",
+  "goal_checker_runtime_reviewed_by_root": false,
+  "goal_checker_runtime_review_note": "UNVERIFIED: root must review actual controller plugin class/effective settle+stopped+XY params and composed-container loaded library mapping after the actual build. Artifact checks alone do not establish runtime loading.",
+  "localization_description_freeze": {
+    "initializer_source_ELF_pair_reviewed_by_root": false,
+    "current_world_startup_complete_reviewed_by_root": false,
+    "current_world_RSP_description_reviewed_by_root": false,
+    "artifact_sha256": {
+      "initializer_binary": "REPLACE_WITH_ACTUAL_REVIEWED_SHA256",
+      "initializer_source": "REPLACE_WITH_ACTUAL_REVIEWED_SHA256",
+      "initializer_policy": "REPLACE_WITH_ACTUAL_REVIEWED_SHA256",
+      "generator_source": "REPLACE_WITH_ACTUAL_REVIEWED_SHA256",
+      "source_calibration_spec": "REPLACE_WITH_ACTUAL_REVIEWED_SHA256",
+      "installed_calibration_spec": "REPLACE_WITH_ACTUAL_REVIEWED_SHA256",
+      "installed_provenance": "REPLACE_WITH_ACTUAL_REVIEWED_SHA256",
+      "installed_stock_description": "REPLACE_WITH_ACTUAL_REVIEWED_SHA256",
+      "installed_calibrated_description": "REPLACE_WITH_ACTUAL_REVIEWED_SHA256",
+      "source_launch": "REPLACE_WITH_ACTUAL_REVIEWED_SHA256",
+      "installed_launch": "REPLACE_WITH_ACTUAL_REVIEWED_SHA256",
+      "source_profile": "REPLACE_WITH_ACTUAL_REVIEWED_SHA256",
+      "installed_profile": "REPLACE_WITH_ACTUAL_REVIEWED_SHA256"
+    },
+    "current_world_review_directory": "/tmp/cse180-validation/REPLACE_CURRENT_WORLD_REVIEW_FREEZE",
+    "review_file_sha256": {
+      "source-identity.txt": "REPLACE_WITH_ACTUAL_REVIEWED_SHA256",
+      "startup-complete.json": "REPLACE_WITH_ACTUAL_REVIEWED_SHA256",
+      "startup-log-excerpt.txt": "REPLACE_WITH_ACTUAL_REVIEWED_SHA256",
+      "actual-robot-description.urdf": "REPLACE_WITH_ACTUAL_REVIEWED_SHA256",
+      "actual-robot-description-check.json": "REPLACE_WITH_ACTUAL_REVIEWED_SHA256"
+    }
+  }
+}

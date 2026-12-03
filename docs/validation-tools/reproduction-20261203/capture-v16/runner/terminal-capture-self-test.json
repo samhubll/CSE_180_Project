@@ -1,0 +1,104 @@
+{
+  "scope": "Synthetic normalfull terminal predicate only; no process/ROS/mission execution",
+  "passed": 16,
+  "checks": [
+    {
+      "name": "matching native can finish before owner retires",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "name": "matching positive-onlyCameraV5 can finish before owner retires",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "name": "no terminal cannot excuse premature native",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "name": "wrongCIDterminal refused",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "name": "wrong fullmode refused",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "name": "short route refused",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "name": "nonzero camera exit refused",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "name": "native missing fullinterval refused",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "name": "native durationfinish is not terminalfinish",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "name": "rawbag premature exit stays fatal",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "name": "history is not a terminal-aware criticalcollector",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "name": "stale mission output path refused",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "name": "partial camera refused",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "name": "camera drops refused",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "name": "wrong positive-only profile refused",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "name": "unclean terminal cannot excuse early exit",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    }
+  ],
+  "actual35wallretirement_runtime_UNRUN": true,
+  "history1800completion_is_not_in_critical_job_list": true
+}

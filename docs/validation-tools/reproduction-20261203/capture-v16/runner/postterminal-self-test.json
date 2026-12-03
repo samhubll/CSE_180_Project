@@ -1,0 +1,18 @@
+{
+  "scope": "Pure exactreadback/stoppedpostterminal metadata only; no ROS/process/fullmission",
+  "passed": 12,
+  "checks": [
+    "allseven actual values compared with originalruntime snapshot",
+    "missioneventsandactualdump hashes retained",
+    "mission cleanuptrue cannot override mismatched actual readback",
+    "no original runtime snapshot refused",
+    "six original fields refused",
+    "foreign fullmission identity refused",
+    "nil original field refused",
+    "actual10wall stopped span after terminal accepted",
+    "preterminal stopped samples refused",
+    "shortwall observation refused",
+    "wrong plannedwall observation refused",
+    "partial stopped observation refused"
+  ]
+}

@@ -1,0 +1,297 @@
+{
+  "source_frozen": false,
+  "world_fixture_state_reviewed_by_root": false,
+  "default_world_reviewed_by_root": false,
+  "combined_fixture_visibility_reviewed_by_root": false,
+  "legitimate_second_start_reviewed_by_root": false,
+  "person_truth_stays_validation_only": false,
+  "scenario_id": "default-world",
+  "scenario_catalog_version": 2,
+  "scenario_catalog_sha256": "7ca0a8a1a20f68889e0c1b23a2bf92f873249ed04456e0d3666a813f35f56a76",
+  "production_identity": "9df914eff7fb3b392d304bee9d4e5b49290f95eeb15444d72a981e563c8bdb82",
+  "completed_smoke_runs": [
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-live-regression-01/mission.json",
+      "sha256": "6b821efcb8d3cb9b259d57e9308ddcbe6f69f869a70d933dbd09b3728498baef"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-cropped-point-02/mission.json",
+      "sha256": "6c007564aa8a376428609d54649002023eb085dd3e48b7ecc67bf485911cef44"
+    }
+  ],
+  "route_waypoints": 74,
+  "route_views": 592,
+  "review_note": "UNAPPROVED v14/currentdepth10 static draft. Actualsame-source build/test+newenv/resource/readers bound. TWO closedcurrentqualifications/currentBASIC4/futurefresh9dfworld/runtime/readbacks pending. a956failures remainhistorical,neverrelabeled.",
+  "build_run": "/tmp/cse180-depth10-current-build-receipt-view-20261203",
+  "goal_checker_library_sha256": "43e5231299b183c3d667d86d54808f98e7e72eeb427420cec3d16c39a880a971",
+  "goal_checker_runtime_reviewed_by_root": false,
+  "goal_checker_runtime_review_note": "UNVERIFIED: root must review actual controller plugin class/effective settle+stopped+XY params and composed-container loaded library mapping after the actual build. Artifact checks alone do not establish runtime loading.",
+  "localization_description_freeze": {
+    "initializer_source_ELF_pair_reviewed_by_root": false,
+    "current_world_startup_complete_reviewed_by_root": false,
+    "current_world_RSP_description_reviewed_by_root": false,
+    "artifact_sha256": {
+      "initializer_binary": "4d39e8ab9412a2214f9c8230e8c0d1ad5a94a1bf439f82b69cc6b88f31e6ad0e",
+      "initializer_source": "91a991e157ed7e3e693d1d296c14bd617002d1abd362de56fbe45046bdcca424",
+      "initializer_policy": "868085a804b57d89ad988e906003f0b6e4699d9010e3613e080f06d27f7fdc6a",
+      "generator_source": "b697ae5ceb1bd3721362485393f15929940148bb3c82236a9686371cccf8ccb6",
+      "source_calibration_spec": "c80cbed440ad69558c777615da38e012dc26f41066f1e53bfeda1a2021982a21",
+      "installed_calibration_spec": "c80cbed440ad69558c777615da38e012dc26f41066f1e53bfeda1a2021982a21",
+      "installed_provenance": "e733bff5381eb85d87d5aa8b7e8c95ec6146018299e8cade1d7456a0013f7390",
+      "installed_stock_description": "8fbd1fa582209b040f99776b28bc734e9bf164e740ee9246441d79b0e2ffc43b",
+      "installed_calibrated_description": "b0af7328179cdd38c9fd2bbb81109147253a20c4371253f1f84f2d115d8d0e55",
+      "source_launch": "1c5b07efa3ad66b2409218352a3c790ecfb6d5232bc24f3af8bd3cc9c4e521f2",
+      "installed_launch": "1c5b07efa3ad66b2409218352a3c790ecfb6d5232bc24f3af8bd3cc9c4e521f2",
+      "source_profile": "5387fb3ce87080f796c20789fd3af6d020ff469e59b7ce7776b8eee80855b7d3",
+      "installed_profile": "5387fb3ce87080f796c20789fd3af6d020ff469e59b7ce7776b8eee80855b7d3"
+    },
+    "current_world_review_directory": "/tmp/cse180-validation/20261203-depth10-fresh-world-01/world-review",
+    "review_file_sha256": {
+      "source-identity.txt": "PENDING_ACTUAL_NEW_FRESH9DF_WORLD_FILE_SHA256",
+      "startup-complete.json": "PENDING_ACTUAL_NEW_FRESH9DF_WORLD_FILE_SHA256",
+      "startup-log-excerpt.txt": "PENDING_ACTUAL_NEW_FRESH9DF_WORLD_FILE_SHA256",
+      "actual-robot-description.urdf": "PENDING_ACTUAL_NEW_FRESH9DF_WORLD_FILE_SHA256",
+      "actual-robot-description-check.json": "PENDING_ACTUAL_NEW_FRESH9DF_WORLD_FILE_SHA256"
+    }
+  },
+  "completed_smoke_native_accuracy_receipt": {
+    "source_identity": "9df914eff7fb3b392d304bee9d4e5b49290f95eeb15444d72a981e563c8bdb82",
+    "qualification_gate_satisfied": true,
+    "actual_qualification_runs": [
+      {
+        "mission": {
+          "path": "/tmp/cse180-validation/20261203-depth10-live-regression-01/mission.json",
+          "sha256": "6b821efcb8d3cb9b259d57e9308ddcbe6f69f869a70d933dbd09b3728498baef"
+        },
+        "summary": {
+          "path": "/tmp/cse180-depth10-trial01-closed-analysis-20261203/summary.json",
+          "sha256": "bd4eedb39bb411e23a8bb52c21868ebb872f70bffc7bfa069e0ce21036dde6ab"
+        },
+        "analysis_driver_exit": {
+          "path": "/tmp/cse180-depth10-trial01-closed-analysis-20261203/analysis-driver.exit",
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        },
+        "closed_guard": {
+          "path": "/tmp/cse180-depth10-trial01-closed-analysis-20261203/closed-final.json",
+          "sha256": "ef5b817edb666211af3619e95e6de4191b2a40b255f9fb70511f48c99b1e2669"
+        },
+        "final_review_manifest": {
+          "path": "/tmp/cse180-depth10-trial01-closed-analysis-20261203/final-review-manifest.json",
+          "sha256": "7169a66d44841deb3b79472eb1ffd7a8d4bb3af194af9290db549b8e35a9f22f"
+        },
+        "capture_driver_exit": {
+          "path": "/tmp/cse180-validation/20261203-depth10-live-regression-01/driver.exit",
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        },
+        "independent_review": {
+          "path": "/tmp/cse180-depth10-trial01-closed-analysis-20261203/independent-review.json",
+          "sha256": "df04a989be8f742e6bcd166ef14121d368f95b29bb683e0fe2bf73c772eb2437"
+        },
+        "actual_admission_crosscheck": {
+          "path": "/tmp/cse180-depth10-trial01-closed-analysis-20261203/actual-admission-crosscheck.json",
+          "sha256": "adb9f0d7d38f2fb286ceb07dbf83035d42a5ede3cffb9d17d5c3d7a6f016acee"
+        },
+        "declared_smoke_start_index": 5
+      },
+      {
+        "mission": {
+          "path": "/tmp/cse180-validation/20261203-depth10-cropped-point-02/mission.json",
+          "sha256": "6c007564aa8a376428609d54649002023eb085dd3e48b7ecc67bf485911cef44"
+        },
+        "summary": {
+          "path": "/tmp/cse180-depth10-trial02-closed-analysis-20261203/summary.json",
+          "sha256": "5a689aa86c56f6510ca493605bc75f9f6127f8cf7894a517a814d3de7f349187"
+        },
+        "analysis_driver_exit": {
+          "path": "/tmp/cse180-depth10-trial02-closed-analysis-20261203/analysis-driver.exit",
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        },
+        "closed_guard": {
+          "path": "/tmp/cse180-depth10-trial02-closed-analysis-20261203/closed-final.json",
+          "sha256": "b2c99c94ab431eda68771d4448aaceddd0c159214028afc1ccacb2b661df0593"
+        },
+        "final_review_manifest": {
+          "path": "/tmp/cse180-depth10-trial02-closed-analysis-20261203/final-review-manifest.json",
+          "sha256": "51c08e9a3a19238321dffd4ff07972840aa78e7b7da9941e86f78de7248424db"
+        },
+        "capture_driver_exit": {
+          "path": "/tmp/cse180-validation/20261203-depth10-cropped-point-02/driver.exit",
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        },
+        "independent_review": {
+          "path": "/tmp/cse180-depth10-trial02-closed-analysis-20261203/independent-review.json",
+          "sha256": "f8626a1281d358ff4e05ab4d3287db56c36cbbd5312fed0c8cd861c143a04098"
+        },
+        "actual_admission_crosscheck": {
+          "path": "/tmp/cse180-depth10-trial02-closed-analysis-20261203/actual-admission-crosscheck.json",
+          "sha256": "95fee487c7aefedb35f5533029496f37d3dbd70883f5d56a9d8def3c24b9c463"
+        },
+        "declared_smoke_start_index": 4
+      }
+    ],
+    "scope": "Actual two independently reviewed CLOSED current16-view qualifiers only; not freshfullworld/fault/full/E7 proof"
+  },
+  "deployed_static_snapshot_receipt": {
+    "status": "PENDING_NEW_ACTUAL_DEPLOYED_REVIEW; static13rolehashesunchanged but SearchELFcurrent9df"
+  },
+  "camera_v5_static_transport_inputs": {
+    "collector_source": "/MRTP/CSE180/src/CSE_180_Project/docs/validation-tools/source_image_capture_v5.cpp",
+    "collector_source_sha256": "2dd50ca11623a0669b6a11deae69bfe6d6b3186d2b858e4ed142f6195eb7998f",
+    "collector_binary": "/tmp/cse180-camera-reliable-v5-20261202/build/source_image_capture",
+    "collector_binary_sha256": "c679825a86a5d623e78e4c013f640044c68ee964bb9a03da743e0252f8631f0d",
+    "recorder_protocol_version": 5,
+    "required_actual_RGB_qos": {
+      "reliability": "reliable",
+      "durability": "volatile",
+      "history": "keep_last",
+      "depth": 50
+    },
+    "actual_full_mission_transport_or_qualification_review": "PENDING",
+    "historical55_stationary_capture_is_not_current_mission_proof": true
+  },
+  "capture_plan_id": "full-default74-depth10-evidence-v16",
+  "collection_independent_of_E7_success": true,
+  "E7_acceptance_status": "FAILED_OR_PENDING_RETAINED_NO_PASS",
+  "independent_default_context": {
+    "root_approved_full_default_collection": false,
+    "actual_prior_NW_closed_and_failed_cleanup_retained_reviewed": false,
+    "fresh_world_epoch_and_startup_reviewed": false,
+    "actual_default_scene_and_fixture_absence_reviewed": false,
+    "actual_post_BASIC4_cleanup_and_current_health_reviewed": false,
+    "no_other_motion_owner": false,
+    "world_root": "/tmp/cse180-validation/20261203-depth10-fresh-world-01",
+    "detector_owner": "/tmp/cse180-validation/20261203-depth10-fresh-world-01/detector-owner",
+    "prior_NW_run_directory": "/tmp/cse180-validation/20261203-e7-nw-a956-01",
+    "post_BASIC_current_controller_dump": null,
+    "post_BASIC_seven_parameter_receipt": null,
+    "post_BASIC_stopped_receipt": null,
+    "post_BASIC_environment_receipt": null,
+    "post_BASIC_default_scene_receipt": null,
+    "actual_BASIC_batch_directory": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01",
+    "actual_BASIC_batch_current_status": "CLOSED_ORIGINAL_BATCH_EXIT1_BASIC4_SUBSET_PASS_F1_INCOMPLETE_F2_UNRUN; NEW_RETRY_PENDING",
+    "historical_parent_source_identity": "a956b5b745fc4079ee8ecf06d872eee29fac03e8632177790c157c422a8de31a",
+    "historical_world_roots": [
+      "/tmp/cse180-validation/20261202-amcl-lfp-proposal-mission-01",
+      "/tmp/cse180-validation/20261203-a956-resumed-world-01"
+    ],
+    "historical_cancelled_full_run": "/tmp/cse180-validation/20261203-full-default74-independent-a956-01",
+    "fresh_runtime_review": null,
+    "current_BASIC_plan": {
+      "path": "/tmp/cse180-depth10-current-basic-v2-static-20261203/prospective-basic-plan.json",
+      "sha256": "195986bb8070fefc3fada7318981537ba13cf8a25b0676f7601feb7551295bfc",
+      "scope": "Frozen v2 source/API only; its originalindex0 plan is NOT the future actual predeclared index4 protocol"
+    },
+    "actual_BASIC_protocol_review": {
+      "path": "/tmp/cse180-depth10-basic-prearm-review-20261203/root-basic-index4-protocol.json",
+      "sha256": "2aa45a4e97f03dd2942afa70c037a4170f39ff7c1487efd5dae64522d6bd0eee",
+      "scope": "ACTUAL_PREDECLARED_INDEX4_PROTOCOL_ONLY; runningbatchoutputsNOTreadorassumedpassed"
+    },
+    "current_fault_lineage": {
+      "original_batch_exit_required": 1,
+      "original_closed_independent_audit": {
+        "path": "/tmp/cse180-depth10-current-basic-batch01-closed-review-20261203/final-review-manifest.json",
+        "sha256": "e50ff4f2befc4da02a040f49fb94056700aee68267710259b2d515c1026a0a79"
+      },
+      "original_closed_independent_summary": {
+        "path": "/tmp/cse180-depth10-current-basic-batch01-closed-review-20261203/summary.json",
+        "sha256": "8e0c140b8f8767341bbbd86370bd3c067c8727d71e85dc610c7116c3f330fa84"
+      },
+      "original_BASIC4_subset_pass": true,
+      "original_all_six_pass": false,
+      "original_F1_failure_retained": true,
+      "original_F2_unrun_retained": true,
+      "retry_directory": "/tmp/cse180-validation/20261203-depth10-unreachable-detector-retry-01",
+      "retry_protocol": {
+        "path": "/tmp/cse180-depth10-unreachable-detector-retry-v5-20261203/root-retry-protocol.json",
+        "sha256": "3d68c7217b03b25fadfaa7408067fdf4b24e31a82d758e146c06855e53ca9f0f"
+      },
+      "retry_static_manifest": {
+        "path": "/tmp/cse180-depth10-unreachable-detector-retry-v5-20261203/manifest.json",
+        "sha256": "8e6cf918943030dd30367dc67ca3385a21cc55cfa59b8d1bd3c9b3634e87706a"
+      },
+      "retry_required_profiles": [
+        "F1",
+        "F2"
+      ],
+      "retry_actual_outcome": "PENDING_ACTUAL_CLOSED_OWNER0_AND_BOTH_STRICT_CURRENT_CASES",
+      "retry_results_inspected": false,
+      "retry_PASS_claimed": false
+    }
+  },
+  "scorer_static": {
+    "binary": "/MRTP/CSE180/install/search/lib/search/score_mission",
+    "binary_sha256": "2d2106d0f0cb3175654547940af2852fb95cf1d5f355ddc5b214e9c466f8bed2",
+    "source": "/MRTP/CSE180/src/CSE_180_Project/search/test/score_mission.cpp",
+    "source_sha256": "0dc2e463f2aa46307460c6157ed254b4f348953c52448cfa1afa76e5716682e9",
+    "scenario_catalog": "/MRTP/CSE180/src/CSE_180_Project/docs/scenarios.json",
+    "scenario_catalog_sha256": "7ca0a8a1a20f68889e0c1b23a2bf92f873249ed04456e0d3666a813f35f56a76",
+    "horizontal_tolerance_m": 0.5,
+    "minimum_distinct_images": 2,
+    "execution": "UNRUN_CURRENTFULL; independent CLOSED default-world scorer remains required"
+  },
+  "post_terminal_stopped_tool": {
+    "binary": "/tmp/cse180-validation-tools/odom_capture",
+    "binary_sha256": "dd7f8734a06bb420e7b1cc10a063470adf33de050ce9d7b239dde8b419efbf9f",
+    "source": "/MRTP/CSE180/src/CSE_180_Project/docs/validation-tools/odom_capture.cpp",
+    "source_sha256": "0ddc6dece5b96b059dead39ec29dc4d61c6e3d4f381b3ff2f8f1f69d25886e24",
+    "duration_wall_sec": 10,
+    "job_key": "stopped-odom",
+    "output": "stopped-odom.json",
+    "actual_owner_exit_report": "stopped-odom.exit.json",
+    "velocity_and_source_span_checked": true,
+    "execution": "UNRUN"
+  },
+  "parent_terminal_capture_predicate": {
+    "path": "/tmp/cse180-e7-north-run-v8-20261203/terminal-capture.rb",
+    "sha256": "131d35d6d035ddb09074d2c4a0deb380833030afbb51e1be0b6a6e3c3a8d0794",
+    "adaptation": "normalfull/currentCID/74/592/positive-onlyfalse; same strictterminal/actual0/35wallretirement; no broader prematureexitexception"
+  },
+  "build_receipt_mode": "actual_same_source_saved_build_tests_plus_new_readers",
+  "build_receipt_files": [
+    {
+      "path": "/tmp/cse180-depth10-current-build-receipt-view-20261203/command-results.json",
+      "sha256": "ebbb3817f52bbb41b8af2bfdd8ab8226f062cc50ae7fa4b0525f92cbc8cdbb12"
+    },
+    {
+      "path": "/tmp/cse180-depth10-current-build-receipt-view-20261203/derivation.json",
+      "sha256": "63ce70dc412abb80fb3362895302e73a3dd01ce041f0ce6bf495cd62bf6215c7"
+    },
+    {
+      "path": "/tmp/cse180-depth10-current-build-receipt-view-20261203/build.log",
+      "sha256": "542cf12eb91d85c3853aa251b94e7a602b04d3d243b1746796f3a6ede36e6992"
+    },
+    {
+      "path": "/tmp/cse180-depth10-current-build-receipt-view-20261203/package-tests.log",
+      "sha256": "597e2a5550db1999618f5f02b1bdba0424b46fbaeacc63bd0b601b7cd0d8a95b"
+    },
+    {
+      "path": "/tmp/cse180-depth10-current-build-receipt-view-20261203/search-tests.log",
+      "sha256": "1fc9621e801fbf8e95fe03688a69435c130fd8b7467284e8b5e57e1475cf2fa5"
+    },
+    {
+      "path": "/tmp/cse180-depth10-current-build-receipt-view-20261203/detector-tests.log",
+      "sha256": "4ccd88de7b5eefbc8d7250d6f3e74c0956d34f9678406007c8025ea01835cbc3"
+    },
+    {
+      "path": "/tmp/cse180-depth10-current-build-receipt-view-20261203/environment.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/cse180-depth10-current-build-receipt-view-20261203/installed-resources.log",
+      "sha256": "5cf8e058c9d1cd0abbdf6dbb7a8981693de0657a95c1caafa1b5968851157db5"
+    },
+    {
+      "path": "/tmp/cse180-depth-cap-comparison-20261203/project-build.exit",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-depth-cap-comparison-20261203/package-tests.exit",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-depth-cap-comparison-20261203/candidate-source-identity.txt",
+      "sha256": "036bacc585a72070f7d01855eb25ce391180e537c13b6ef884af36dc722c8205"
+    }
+  ],
+  "effective_depth10_runtime_readback_required": true
+}

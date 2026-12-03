@@ -1,0 +1,172 @@
+{
+  "scope": "Prepared private one-existing-stop SOUTH-aperture long-view diagnostic; UNBUILT/UNRUN; no route adoption/full/E7 PASS.",
+  "prepared_utc": "2026-12-03T10:35:13.101404+00:00",
+  "production_parent_source_identity": "9df914eff7fb3b392d304bee9d4e5b49290f95eeb15444d72a981e563c8bdb82",
+  "private_variant_source_identity": "d4bbdd25ca1e8bac5ec983eccc5ee32079d4828b4faa554fa9d6c8aed5b55e80",
+  "private_identity_kind": "SHA256 of pinned private source inputs plus current production parent; never productionCID",
+  "status": "UNBUILT_UNRUN",
+  "route": {
+    "production_count": 74,
+    "route_modified": false,
+    "smoke_start_index": 52,
+    "global_stop": 53,
+    "existing_xy": [
+      -4.735,
+      19.655
+    ],
+    "first_heading_rad": 0.0,
+    "heading_count": 8,
+    "heading_step_rad": 0.7853981633974483,
+    "source_xy_gate_m": 0.05,
+    "coordinate_from_existing_source_route_not_fixture": true,
+    "nearby_lattice38of66_count_transferred": false
+  },
+  "private_view_policy": {
+    "minimum_distinct_source_images_per_heading": 20,
+    "minimum_dwell_sim_sec": 10.0,
+    "settle_sim_sec": 0.5,
+    "fixed_view_wall_sec": 60.0,
+    "minimum_source_credited_images_total": 160,
+    "full_mode_forbidden": true,
+    "arbitrary_validation_coordinates_forbidden": true
+  },
+  "unchanged_perception": {
+    "use_sim_time": true,
+    "max_depth_m": 10.0,
+    "min_depth_m": 0.3,
+    "detector_confidence_threshold": 0.5,
+    "search_min_confidence": 0.5,
+    "depth_match_tolerance_ms": 20,
+    "required_central_valid_pixels": 25,
+    "required_central_valid_fraction": 0.25,
+    "merge_distance_m": 0.6,
+    "confirmation_distinct_images": 2,
+    "source_image_time_TF_only": true,
+    "latest_TF_fallback": false
+  },
+  "prospective_Search_arguments": [
+    "--ros-args",
+    "-p",
+    "use_sim_time:=true",
+    "-p",
+    "mission_mode:=smoke",
+    "-p",
+    "source_identity:=d4bbdd25ca1e8bac5ec983eccc5ee32079d4828b4faa554fa9d6c8aed5b55e80",
+    "-p",
+    "acknowledge_e7_long_view_validation:=true",
+    "-p",
+    "smoke_waypoints:=1",
+    "-p",
+    "smoke_start_index:=52",
+    "-p",
+    "view_wall_timeout_sec:=60.0",
+    "-p",
+    "max_depth_m:=10.0",
+    "-p",
+    "min_confidence:=0.5",
+    "-p",
+    "log_measurements:=true",
+    "-p",
+    "mission_output:=ROOT_MUST_SUPPLY_NEW_ABSOLUTE_RESULT.json"
+  ],
+  "current_context_unverified": {
+    "world_root": "/tmp/cse180-validation/20261203-a956-resumed-world-01",
+    "fixture_result": null,
+    "fixture_native_id": null,
+    "detector_owner": null,
+    "no_current_fixture_spawn_or_query_performed": true,
+    "old_fixture_native_id219_not_transferable": true
+  },
+  "root_review": {
+    "isolated_build_reviewed": false,
+    "new_private_ELF_and_checks_verified": false,
+    "current_world_and_profile_reviewed": false,
+    "two_current9df_qualifier_receipts_rechecked": false,
+    "current_BASIC_and_other_motion_owners_closed": false,
+    "actual_fixture_nativeID_pose_body_eligibility_verified": false,
+    "actual_defaults_and_fixed_scene_physics_unchanged": false,
+    "launch_approved": false
+  },
+  "capture_and_safety": {
+    "raw_topic_count": 14,
+    "native_capture": "NativeV2",
+    "source_image_capture": "CameraV5 including empty arrays",
+    "source_history": "HistoryV2",
+    "all_collectors_sim_time_required": true,
+    "exact_current_private_sourceIDs_required": true,
+    "outer_wall_sec": 1800,
+    "cleanup_grace_wall_sec": 120,
+    "owned_cancel_before_TERM": true,
+    "motion_lock_and_exact_PID_start_tokens_required": true,
+    "immediate_fresh_stopped_odom_required": true,
+    "actual_seven_controller_values_restored_required": true,
+    "all_collectors_exit_and_PID_FD_closure_before_SQL": true
+  },
+  "locked_positive_criterion": {
+    "scope": "Existing northern private diagnostic criterion, not globalE7/reliability.",
+    "atleast_distinct_real_source_admissions": 2,
+    "maximum_horizontal_truth_error_m": 0.5,
+    "allow_extra_confirmed_tracks": false,
+    "empty_scan_completion_is_positive_PASS": false,
+    "report_all8headings_all_default_and_fixture_tracks_and_misses": true,
+    "offline_replay_cannot_replace_actual_Search_admission": true
+  },
+  "validation_only_fixture": {
+    "catalog_id": "e7-north-female",
+    "source_catalog": "/tmp/cse180-e7-private-fixtures-20261202/private-catalog.json",
+    "model_sdf_SHA256": "70a3a24f3b80f6bbd780a05a5a2c10d974e2928bbc50427bb54fcbb000b05222",
+    "locked_truth_pose_used_only_by_offline_validation": true,
+    "truth_pose_must_not_generate_Cpp_goals_or_headings": true
+  },
+  "preserved_failures": [
+    "Old Stop38 NN miss / supervisor124 / missing immediate stopped receipt.",
+    "Old NW NN miss / failed return / failed actual seven-value restoration."
+  ],
+  "source_provenance_pins": [
+    {
+      "path": "/tmp/cse180-e7-private-fixtures-20261202/manifest.json",
+      "bytes": 14768,
+      "sha256": "9b24843ed5d6aef445bf9b03e169a7b8684c8182bb35740661c9facb61e40815"
+    },
+    {
+      "path": "/tmp/cse180-e7-private-fixtures-20261202/private-catalog.json",
+      "bytes": 8484,
+      "sha256": "162d95070ada22ad6b79178c2037d954bd30d14a4f70a9027f62e2956b679ae9"
+    },
+    {
+      "path": "/tmp/cse180-e7-private-fixtures-20261202/source-model-pins.json",
+      "bytes": 6438,
+      "sha256": "8fde6b1525ce1fe892444c5be2a48d5e992481ae4e0c163000bfd7213f0f21bc"
+    },
+    {
+      "path": "/tmp/cse180-north-south-aperture-20261203/manifest.json",
+      "bytes": 6030,
+      "sha256": "d616b533d5444be220f19c1c4203cc1f55ec10bf691124bd77acc3ffd3f53ce3"
+    },
+    {
+      "path": "/tmp/cse180-north-south-aperture-20261203/summary.json",
+      "bytes": 2214,
+      "sha256": "df240d71d79708ddd8ca8012871c5a233917a7a5acc3b7e0d74f0cfe2bffbc01"
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/northwest-viewpoint-protocol-20261203.md",
+      "bytes": 4240,
+      "sha256": "9cad99932adfbe23b35a6e35a48c58ffe6c7dd4fc60e91a5264d4fa766103903"
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/e7-north-stop38-visibility-20261203.md",
+      "bytes": 5280,
+      "sha256": "079a3f9397b56786a08f362544d2c70b3d32ae499c324fc04f3bcb6daa385e0f"
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/e7-nw-validation-20261203.md",
+      "bytes": 6596,
+      "sha256": "bbf6cb552762f23bbb9a91e4b74cdd9fa68eb8e5d8d4e7ea8c9c8cfb28a5a1bb"
+    }
+  ],
+  "actual_new_build_exit": null,
+  "actual_new_policy_test_count": null,
+  "actual_new_private_ELF": null,
+  "actual_new_mission": null,
+  "acceptance_PASS_claimed": false
+}

@@ -1,0 +1,20 @@
+{
+  "scope": "Closed actual compression-metadata shape only + synthetic negative mutations; no full acceptance",
+  "checks_passed": 11,
+  "cases": [
+    "ACTUAL installed FILE/originaldb3 metadata compression map accepted",
+    "ACTUAL stationary noSearch metadata is NOT full14 topic PASS",
+    "lowercase equivalent file accepted",
+    "message mode rejected",
+    "nil mode rejected",
+    "wrong format rejected",
+    "uncompressed artifact rejected",
+    "wrong file mapping rejected",
+    "missing file rows rejected",
+    "duplicate artifact paths rejected",
+    "equivalent alreadycompressed file record accepted"
+  ],
+  "actual_format_metadata_compression_shape_accepted": true,
+  "actual_format_full14_contract_pass": false,
+  "live_ROS_or_Gazebo_called": false
+}

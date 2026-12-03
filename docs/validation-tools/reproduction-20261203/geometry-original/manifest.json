@@ -1,0 +1,168 @@
+{
+  "scope": "Only two exact prospective validation source-body placements against frozen static source collision geometry",
+  "no_ROS_Gazebo_live_calls": true,
+  "no_repository_edits": true,
+  "compile_exit": 0,
+  "self_test": {
+    "live_api_called": false,
+    "offline_synthetic_checks_passed": 10
+  },
+  "actual_two_point_analysis_exit": 0,
+  "reproduced_results_equal": true,
+  "live_placed": false,
+  "E7_PASS_claimed": false,
+  "whole_cell_or_yaw_interval_certified": false,
+  "generic_humans_excluded": false,
+  "source_model_resource_pins_reverified": true,
+  "body_root_poses": [
+    {
+      "id": "e7-north-female",
+      "model": "e7_north_female_20261202",
+      "x": -7.045,
+      "y": 21.095,
+      "z": 0.0,
+      "yaw": 3.097959422289935
+    },
+    {
+      "id": "e7-east-male",
+      "model": "e7_east_male_20261202",
+      "x": 14.465,
+      "y": 9.995,
+      "z": 0.0,
+      "yaw": 0.0
+    }
+  ],
+  "ground_plane": "Installed world normal0,0,1/pose0; male minz0 allowed contact,female minz.015, no body vertex belowfloor",
+  "artifacts": [
+    {
+      "path": "/tmp/cse180-boundary-packaged/source-world-scene.json",
+      "bytes": 27126,
+      "sha256": "91bd5cc669b9798f1cc0f2c49d812bb6cccd18b839ab9de65bbc1a3c26eb9f96"
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/coverage-tools/body-occupancy.cpp",
+      "bytes": 17291,
+      "sha256": "34aaac747510d680597466998003ad6a30e2c2cefa625c7df5b1e589cae29480"
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/coverage-boundary-tools/geometry.hpp",
+      "bytes": 10816,
+      "sha256": "802ff54ed8366b6bfb35871c1bcbe14bc316ef4f1b8eca8b37bb3bdc023a43ac"
+    },
+    {
+      "path": "/tmp/cse180-e7-private-fixtures-20261202/private-catalog.json",
+      "bytes": 8484,
+      "sha256": "162d95070ada22ad6b79178c2037d954bd30d14a4f70a9027f62e2956b679ae9"
+    },
+    {
+      "path": "/tmp/cse180-e7-private-fixtures-20261202/collision-footprints-for-review.json",
+      "bytes": 1854,
+      "sha256": "edc13e4afacae3b6f99eb231df2ee7ea92e26237c2f6a53e68fc0491bf59f04f"
+    },
+    {
+      "path": "/opt/ros/jazzy/share/nav2_minimal_tb4_sim/worlds/warehouse.sdf",
+      "bytes": 6471,
+      "sha256": "7f778753349e71e2ad9b029ffeb2937e344b156067e91900a2b569ff33c036a7"
+    },
+    {
+      "path": "/root/.gz/fuel/fuel.gazebosim.org/openrobotics/models/warehouse/5/model.sdf",
+      "bytes": 1499,
+      "sha256": "8a2a1e3cf36d53d676841455c3d244a616230a584f81f6327542063c32973c24"
+    },
+    {
+      "path": "/root/.gz/fuel/fuel.gazebosim.org/movai/models/shelf_big/2/model.sdf",
+      "bytes": 943,
+      "sha256": "0fb3e7441418919d3feb561f33b6d1088c862f9bc4b095e1313bdc5bfe9e49d7"
+    },
+    {
+      "path": "/root/.gz/fuel/fuel.gazebosim.org/movai/models/shelf/1/model.sdf",
+      "bytes": 924,
+      "sha256": "5bd74fe8bda9f9e200150713338385b9b0a7e0d087ab82c48e3ae51c869b69ec"
+    },
+    {
+      "path": "/root/.gz/fuel/fuel.gazebosim.org/openrobotics/models/jersey barrier/6/model.sdf",
+      "bytes": 2058,
+      "sha256": "8ca20acc01547394d9f0a3e5c914c85d3f257a3e809f7e5de35eb2fdb72ed31c"
+    },
+    {
+      "path": "/root/.gz/fuel/fuel.gazebosim.org/openrobotics/models/foldable_chair/3/model.sdf",
+      "bytes": 720,
+      "sha256": "aee1f51c36c70511283b0357d3b396c95edb024c0019f1c1cf0be40fe5dc04dd"
+    },
+    {
+      "path": "/root/.gz/fuel/fuel.gazebosim.org/openrobotics/models/table/4/model.sdf",
+      "bytes": 5355,
+      "sha256": "99fb1778308e10e4c28bf66238e17fc6feef78bc6898c3ab40adfaea6613c2e6"
+    },
+    {
+      "path": "/root/.gz/fuel/fuel.gazebosim.org/openrobotics/models/warehouse/5/meshes/warehouse_colision.stl",
+      "bytes": 159684,
+      "sha256": "78fa7f71edc7ec8347e647ca29a0f347036f8a9c253e502e74f8fc6e1180e0e8"
+    },
+    {
+      "path": "/root/.gz/fuel/fuel.gazebosim.org/plateau/models/casual female/1/model.sdf",
+      "bytes": 706,
+      "sha256": "70a3a24f3b80f6bbd780a05a5a2c10d974e2928bbc50427bb54fcbb000b05222"
+    },
+    {
+      "path": "/root/.gz/fuel/fuel.gazebosim.org/openrobotics/models/malevisitoronphone/2/model.sdf",
+      "bytes": 858,
+      "sha256": "c2da242d84552b6383e084a4022bfe14ba9561fbf3f80f789249ecf3a8329447"
+    },
+    {
+      "path": "/root/.gz/fuel/fuel.gazebosim.org/openrobotics/models/malevisitoronphone/2/meshes/MaleVisitorStatic_Col.obj",
+      "bytes": 982,
+      "sha256": "feded16115d772d51b75be16941e5ee376cd92bf1aee6b84f4d21fac4dc47878"
+    },
+    {
+      "path": "/tmp/cse180-e7-placement-collision-20261202/README.md",
+      "bytes": 5272,
+      "sha256": "a48afaee93fccf8f3b28016a73825270f84f0d8a405f97611c7c94f9a2961053"
+    },
+    {
+      "path": "/tmp/cse180-e7-placement-collision-20261202/check.cpp",
+      "bytes": 7920,
+      "sha256": "3279f31fe0cb6d657393fbf07595a65e7537dce1b2741706981f7556bd2dc4d1"
+    },
+    {
+      "path": "/tmp/cse180-e7-placement-collision-20261202/check",
+      "bytes": 368832,
+      "sha256": "d0f632deea002967c0ad76f26a4048a619fc2fa6691f694e9ac1666fca38f34a"
+    },
+    {
+      "path": "/tmp/cse180-e7-placement-collision-20261202/compile.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/cse180-e7-placement-collision-20261202/self-test.json",
+      "bytes": 63,
+      "sha256": "24dece1a453ea954faf7c6e7d5807830c11f0eb8ee4f1d2b774e980bbdcdc308"
+    },
+    {
+      "path": "/tmp/cse180-e7-placement-collision-20261202/result/result.json",
+      "bytes": 47205,
+      "sha256": "a62426e34c6d76a8f6be214ca0e7da15b69575c1cbb6a2d5c4f64c66a59e8f78"
+    },
+    {
+      "path": "/tmp/cse180-e7-placement-collision-20261202/result/mesh-components.json",
+      "bytes": 5100,
+      "sha256": "c46fe6e15161cbbd9f42177e91d7db6005f38714cbaefef3b1d3e94b620b0de9"
+    },
+    {
+      "path": "/tmp/cse180-e7-placement-collision-20261202/reproduced/result.json",
+      "bytes": 47205,
+      "sha256": "a62426e34c6d76a8f6be214ca0e7da15b69575c1cbb6a2d5c4f64c66a59e8f78"
+    },
+    {
+      "path": "/tmp/cse180-e7-placement-collision-20261202/analysis.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/cse180-e7-placement-collision-20261202/reproduced.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}

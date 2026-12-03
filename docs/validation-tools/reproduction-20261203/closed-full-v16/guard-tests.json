@@ -1,0 +1,63 @@
+{
+  "scope": "Synthetic CLOSED DEFAULT74 five main plus sidecar synthetic ownership/null handling only; no active data",
+  "checks": [
+    {
+      "name": "closed v16 full remains diagnostic-readable withoutPASS",
+      "pass": true
+    },
+    {
+      "name": "combined scenario refused by DEFAULT-only adapter",
+      "pass": true
+    },
+    {
+      "name": "wrong capture source hash refused",
+      "pass": true
+    },
+    {
+      "name": "missing exact capture source pin refused",
+      "pass": true
+    },
+    {
+      "name": "v15 protocol refused by strict v16 adapter",
+      "pass": true
+    },
+    {
+      "name": "wrong production source refused",
+      "pass": true
+    },
+    {
+      "name": "v14 protocol refused by strict v16 adapter",
+      "pass": true
+    },
+    {
+      "name": "old source protocol refused",
+      "pass": true
+    },
+    {
+      "name": "nullable alive flag allowed ONLY with dead exactPID",
+      "pass": true
+    },
+    {
+      "name": "anyselected writableinode refused",
+      "pass": true
+    },
+    {
+      "name": "live discovered descendant refused despite zero survivor receipt",
+      "pass": true
+    },
+    {
+      "name": "missing driver finalreceipt refused",
+      "pass": true
+    },
+    {
+      "name": "unclean raw recorder refused",
+      "pass": true
+    },
+    {
+      "name": "exactlive cohortowner refused",
+      "pass": true
+    }
+  ],
+  "passed": 14,
+  "failed": 0
+}

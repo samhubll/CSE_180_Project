@@ -1,0 +1,21 @@
+{
+  "scope": "Frozen v16 exact capture-plan/source/manifest binding; no actual run read",
+  "source_identity": "9df914eff7fb3b392d304bee9d4e5b49290f95eeb15444d72a981e563c8bdb82",
+  "capture_plan_id": "full-default74-depth10-evidence-v16",
+  "capture_manifest": {
+    "path": "/tmp/cse180-full-default-v16-depth10-logpath-20261203/manifest.json",
+    "sha256": "63d7c8d0a5f54121d528bfef30419b07b192228a6d358f352b119feea08f7f69"
+  },
+  "scenario_id": "default-world",
+  "waypoints": 74,
+  "views": 592,
+  "capture_fresh_world_approvals_allfalse": true,
+  "actual_full_run_read": false,
+  "full_run_status": "UNRUN",
+  "full_or_project_PASS": false,
+  "capture_program": {
+    "path": "/tmp/cse180-full-default-v16-depth10-logpath-20261203/runner/capture.rb",
+    "bytes": 53188,
+    "sha256": "e750ca256658171d440d34e7732e896e236dd41c0d5732e526a75519a55675eb"
+  }
+}
