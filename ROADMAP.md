@@ -370,3 +370,7 @@ Current9df closed fault evidence supports F1/F2/F5/F7: [firstfour and original f
 F4historicalTF, F6guardedpositiveepoch and F3retry03's bounded case/source/stop checks passed current9df independent closed review with ordinary8-view/home recovery. The actual interim evaluator is18/34PASS,16not passed, exit1/INCOMPLETE. F3retry02's failed2/8recovery is retained; retry03's canonicalowner0 and roottool143/missingouterreceipt are both explicit, with noouter0 or transport-fix claim. See [text progress](docs/finish-progress.md) for measured source, raw, Native and cleanup scope.
 
 The positive fixture was removed and all25nonrobotincludes/default people/physics verified. The locked close pair is placed and body-verified; its private C++long-view diagnostic is running, with NN/depth/merging still unverified. Obstacle/coverage checks, full default/combined missions, final report/ZIP/extracted build and final fresh suite remain pending.
+
+### Close-pair diagnostic, December 3
+
+The private D4 diagnostic completed eight long views and home; 39 actual two-box sources corroborate valid depth/image-time TF points within 0.6 m and one stable track. All-four scoring retains one match/three misses/exit1; this is the required limitation diagnostic, not full-search success. [Measured record](docs/depth10-close-pair-validation-20261203.md). The evaluator is 19/34 PASS, 15 not passed, exit1. Pair fixtures are removed; obstacle main/watcher are active and its removal/recovery acceptance remains pending.

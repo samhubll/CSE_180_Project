@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "gate_id": "E6",
+  "status": "PASS",
+  "source_identity": "9df914eff7fb3b392d304bee9d4e5b49290f95eeb15444d72a981e563c8bdb82",
+  "source_commit": "78bd95d31da780ea7cde360a8c7c9b48d671d014",
+  "scenario_id": "close-pair-frontal-separated-v2",
+  "observed_at_utc": "2026-12-03T12:45:13.891862Z",
+  "summary": "Bounded privateD4parent9df closepair diagnostic:39real two-box/source/depth10/imageTF witnesses below.6m withoneadmission+same-source reject; one40-image ID0. All4truths one-to-one scored:1match/3misses/0extras, diagnosticexit1 retained. Not full/person-success/recognition reliability.",
+  "evidence": [
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/depth10-close-pair-validation-20261203.md",
+      "sha256": "7a0ab0f648bea77c37cbf945be165441d134e0f262d6a0e90646662a73f91003",
+      "bytes": 7080
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/data/depth10-close-pair-validation-20261203.json",
+      "sha256": "27e96aa050c34488cae777f83022ad088d68d9162b62e6989408996892933db2",
+      "bytes": 20751
+    },
+    {
+      "path": "/tmp/cse180-depth10-E6-close-pair02-closed-analysis-20261203/final-review-manifest.json",
+      "sha256": "ae3b05cca8c5c849c243efddbd7cb86882c53f35f71b3942e48c1baaa04fc4d5",
+      "bytes": 70676
+    }
+  ],
+  "metrics": {
+    "diagnostic_observed": true,
+    "one_to_one_scored": true,
+    "limitation_reported": true,
+    "production_parent_source_identity": "9df914eff7fb3b392d304bee9d4e5b49290f95eeb15444d72a981e563c8bdb82",
+    "actual_variant_source_identity": "d4bbdd25ca1e8bac5ec983eccc5ee32079d4828b4faa554fa9d6c8aed5b55e80",
+    "private_view_policy": "20distinctsources/10simseconds/heading; normalgeometry/merge/sourceTF unchanged",
+    "actual_qualified_two_box_source_witnesses": 39,
+    "actual_unique_source_admissions": 40,
+    "confirmed_tracks": 1,
+    "all_four_scorer_exit": 1,
+    "one_to_one_matches": 1,
+    "one_to_one_misses": 3,
+    "extra_or_invalid_estimates": 0,
+    "example_unrounded_pair_separation_m": 0.545392747,
+    "full_or_required_person_success_claimed": false,
+    "recognition_reliability_claimed": false,
+    "scope": "Closepairlimitationdiagnosticonly; allfourtruthsone-to-one scoredwithmisses/exit1retained"
+  }
+}

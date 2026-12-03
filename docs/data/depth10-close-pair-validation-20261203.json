@@ -1,0 +1,613 @@
+{
+  "scope": "Actual CLOSED private E6 close-pair diagnostic; validation coordinates only; no full mission or complete coverage claim",
+  "scenario_id": "close-pair-frontal-separated-v2",
+  "diagnostic_measurement_complete": true,
+  "variant_source_identity": "d4bbdd25ca1e8bac5ec983eccc5ee32079d4828b4faa554fa9d6c8aed5b55e80",
+  "production_parent_source_identity": "9df914eff7fb3b392d304bee9d4e5b49290f95eeb15444d72a981e563c8bdb82",
+  "world_launch_parent_source_identity": "a956b5b745fc4079ee8ecf06d872eee29fac03e8632177790c157c422a8de31a",
+  "run": "/tmp/cse180-validation/20261203-depth10-E6-close-pair-02",
+  "analysis": "/tmp/cse180-depth10-E6-close-pair02-closed-analysis-20261203",
+  "actual_exits": {
+    "closed_before_conversion": 0,
+    "offline_convert": 0,
+    "raw_decoder": 0,
+    "offline_analyzer_attempt01": 1,
+    "offline_analyzer_null_safe_attempt02": 0,
+    "final_independent_review": 0,
+    "cpp_all_four_diagnostic_scorer": 1,
+    "closed_final": 0,
+    "derivative_closed_final": 0
+  },
+  "exact_closed_guard": {
+    "scope": "Exact whole closed E6 case PID/start and canonical inode guard before any payload hash/copy/SQL",
+    "run": "/tmp/cse180-validation/20261203-depth10-E6-close-pair-02",
+    "owner": "/tmp/cse180-validation/20261203-depth10-E6-close-pair-02/driver-owner",
+    "owner_final_exit": 0,
+    "driver_exit": 0,
+    "live_survivors": 0,
+    "direct_child_tokens": 6,
+    "ledger_tokens": 389,
+    "selected_files": 389,
+    "selected_inodes": 389,
+    "writable_fds": 0,
+    "closed_guard_pass": true,
+    "SQL_opened": false
+  },
+  "bounded_checks": {
+    "current_D4_private_parent9df_identity": true,
+    "eight_long_views_completed": true,
+    "home_and_cleanup": true,
+    "all_160_Native_sources_in_bounds": true,
+    "post_terminal_stopped_actual": true,
+    "all_seven_actual_restored": true,
+    "all_runtime_profiles_match": true,
+    "every_saved_PPM_rawRGB_and_array_join": true,
+    "all_actual_admissions_raw_NN_CPP10_depth_sourceTF_corroborated": true,
+    "at_least_two_actual_two_box_merge_witnesses": true,
+    "actual_ID0_confirmation_distinct_images40": true,
+    "stable_finite_map_marker_ID0": true,
+    "all_four_score_with_diagnostic_exit1_retained": true
+  },
+  "actual_mission": {
+    "views": 8,
+    "distinct_credited_sources": 160,
+    "per_heading": [
+      {
+        "heading": 0,
+        "sources": 20,
+        "dwell_sim_sec": 10.051
+      },
+      {
+        "heading": 1,
+        "sources": 20,
+        "dwell_sim_sec": 10.048
+      },
+      {
+        "heading": 2,
+        "sources": 20,
+        "dwell_sim_sec": 10.063
+      },
+      {
+        "heading": 3,
+        "sources": 20,
+        "dwell_sim_sec": 10.084000000000001
+      },
+      {
+        "heading": 4,
+        "sources": 20,
+        "dwell_sim_sec": 10.075000000000001
+      },
+      {
+        "heading": 5,
+        "sources": 20,
+        "dwell_sim_sec": 10.042
+      },
+      {
+        "heading": 6,
+        "sources": 20,
+        "dwell_sim_sec": 10.051
+      },
+      {
+        "heading": 7,
+        "sources": 20,
+        "dwell_sim_sec": 10.045
+      }
+    ],
+    "home": {
+      "action_result": "success",
+      "xy_error": 0.004677104956809755,
+      "yaw_error": 0.03493995268485861
+    },
+    "wall_sec": 158.153672266,
+    "sim_sec": 146.562,
+    "people": [
+      {
+        "id": 0,
+        "last_source_ns": 23777400000000,
+        "observations": 40,
+        "x": -4.5044737104452786,
+        "y": -9.021384532935675,
+        "z": 0.8662023307632248
+      }
+    ]
+  },
+  "captured_sources": {
+    "processed": 303,
+    "empty": 244,
+    "positive": 59,
+    "real_NN_boxes": 116,
+    "two_box_source_images": 57,
+    "independently_valid_two_box_candidates": 56,
+    "actual_admitted_duplicate_rejection_merge_sources": 39,
+    "candidate_horizontal_separation_min_m": 0.5118189447611525,
+    "candidate_horizontal_separation_max_m": 0.558099469532526,
+    "minimum_actual_witness_source": 23757900000000,
+    "selected_witnesses": [
+      {
+        "source_ns": 23757900000000,
+        "two_raw_real_boxes": true,
+        "unrounded_horizontal_candidate_separation_m": 0.5453927471445494,
+        "candidate_points": [
+          [
+            -4.474751828942172,
+            -9.019291457709784,
+            0.8666026833341394
+          ],
+          [
+            -5.020144567463629,
+            -9.019388441956373,
+            0.861735301448525
+          ]
+        ],
+        "confidence_scores": [
+          0.8791961073875427,
+          0.8678621649742126
+        ],
+        "supports": [
+          {
+            "valid_pixels": 911,
+            "total_pixels": 1026,
+            "fraction": 0.8879142300194932,
+            "median_depth_m": 3.5429670810699463,
+            "depth_delta_ns": 0
+          },
+          {
+            "valid_pixels": 827,
+            "total_pixels": 896,
+            "fraction": 0.9229910714285714,
+            "median_depth_m": 3.5609428882598877,
+            "depth_delta_ns": 0
+          }
+        ],
+        "actual_admissions": [
+          {
+            "source_ns": 23757900000000,
+            "id": 0,
+            "box_index": 0,
+            "images": 1,
+            "confirmed": false,
+            "rounded_log_point": [
+              -4.475,
+              -9.019,
+              0.867
+            ],
+            "unrounded_independent_candidate": [
+              -4.474751828942172,
+              -9.019291457709784,
+              0.8666026833341394
+            ],
+            "log_rounding_difference_m": 0.000551721853388244,
+            "valid_pixels": 911,
+            "total_pixels": 1026,
+            "depth_delta_ns": 0,
+            "actual_age_sim_sec": 4.533
+          }
+        ],
+        "actual_source_rejections": [
+          "duplicate_box_or_invalid_track"
+        ],
+        "qualifying_actual_merge_witness": true,
+        "PPM": {
+          "path": "/tmp/cse180-validation/20261203-depth10-E6-close-pair-02/camera/images/source_nonempty_23757900000000.ppm",
+          "sha256": "0cc0d30d8464214432b00633727ee11b70c09fa320268d9e836e6c9726b734af"
+        }
+      },
+      {
+        "source_ns": 23758401000000,
+        "two_raw_real_boxes": true,
+        "unrounded_horizontal_candidate_separation_m": 0.5453927471445494,
+        "candidate_points": [
+          [
+            -4.474751828942172,
+            -9.019291457709784,
+            0.8666026833341394
+          ],
+          [
+            -5.020144567463629,
+            -9.019388441956373,
+            0.861735301448525
+          ]
+        ],
+        "confidence_scores": [
+          0.8791961073875427,
+          0.8678621649742126
+        ],
+        "supports": [
+          {
+            "valid_pixels": 911,
+            "total_pixels": 1026,
+            "fraction": 0.8879142300194932,
+            "median_depth_m": 3.5429670810699463,
+            "depth_delta_ns": 0
+          },
+          {
+            "valid_pixels": 827,
+            "total_pixels": 896,
+            "fraction": 0.9229910714285714,
+            "median_depth_m": 3.5609428882598877,
+            "depth_delta_ns": 0
+          }
+        ],
+        "actual_admissions": [
+          {
+            "source_ns": 23758401000000,
+            "id": 0,
+            "box_index": 0,
+            "images": 2,
+            "confirmed": true,
+            "rounded_log_point": [
+              -4.475,
+              -9.019,
+              0.867
+            ],
+            "unrounded_independent_candidate": [
+              -4.474751828942172,
+              -9.019291457709784,
+              0.8666026833341394
+            ],
+            "log_rounding_difference_m": 0.000551721853388244,
+            "valid_pixels": 911,
+            "total_pixels": 1026,
+            "depth_delta_ns": 0,
+            "actual_age_sim_sec": 4.032
+          }
+        ],
+        "actual_source_rejections": [
+          "duplicate_box_or_invalid_track"
+        ],
+        "qualifying_actual_merge_witness": true,
+        "PPM": {
+          "path": "/tmp/cse180-validation/20261203-depth10-E6-close-pair-02/camera/images/source_nonempty_23758401000000.ppm",
+          "sha256": "0cc0d30d8464214432b00633727ee11b70c09fa320268d9e836e6c9726b734af"
+        }
+      }
+    ]
+  },
+  "actual_admissions": {
+    "count": 40,
+    "distinct_sources": 40,
+    "maximum_rounding_difference_m": 0.0006954945673519883,
+    "maximum_depth_delta_ns": 0,
+    "maximum_age_sim_sec": 4.533,
+    "IDs": [
+      0
+    ]
+  },
+  "actual_rejections": {
+    "view_outside_localization_observation_fence": 27,
+    "before_mission_observation_epoch": 2,
+    "view_stale_or_future": 1,
+    "unmatched_depth": 1,
+    "duplicate_box_or_invalid_track": 39,
+    "outside_localization_observation_fence": 8
+  },
+  "native_source_validation": {
+    "sources": 160,
+    "maximum_base_XY_error_m": 0.06541268852837424,
+    "maximum_base_yaw_error_rad": 0.003217719813869646,
+    "maximum_camera_XY_error_m": 0.06637388417900938,
+    "maximum_camera_rotation_error_rad": 0.005449543183121286,
+    "errors": []
+  },
+  "post_terminal_stopped_tail": {
+    "wall_sec": 10.00203516,
+    "samples": 243,
+    "source_span_sim_sec": 8.712,
+    "pass": true
+  },
+  "markers": {
+    "ADDs": 62,
+    "DELETEALLs": 64,
+    "IDs": [
+      0
+    ],
+    "invalids": 0
+  },
+  "all_four_one_to_one_score": {
+    "diagnostic_only": true,
+    "estimate_count": 1,
+    "extra_confirmed_tracks": [],
+    "horizontal_tolerance_m": 0.5,
+    "invalid_estimates": [],
+    "matched_count": 1,
+    "matches": [
+      {
+        "estimate": {
+          "id": 0,
+          "last_source_ns": 23777400000000,
+          "observations": 40,
+          "x": -4.5044737104452786,
+          "y": -9.021384532935675,
+          "z": 0.8662023307632248
+        },
+        "estimate_index": 0,
+        "horizontal_error_m": 0.05852079441149973,
+        "truth": {
+          "id": "close-v2-b",
+          "model": "e7_close_pair_v2_b_20261202",
+          "x": -4.45,
+          "y": -9.0,
+          "yaw": -1.5707963267948966,
+          "z": 0.0
+        },
+        "truth_index": 3
+      }
+    ],
+    "minimum_distinct_images": 2,
+    "misses": [
+      {
+        "id": "default-standing",
+        "model": "Person 1 - Standing",
+        "x": 1.0,
+        "y": -1.0,
+        "yaw": 1.57,
+        "z": 0.0
+      },
+      {
+        "id": "default-walking",
+        "model": "Person 2 - Walking",
+        "x": -12.0,
+        "y": 15.0,
+        "yaw": 0.0,
+        "z": 0.0
+      },
+      {
+        "id": "close-v2-a",
+        "model": "e7_close_pair_v2_a_20261202",
+        "x": -5.0,
+        "y": -9.0,
+        "yaw": -1.5707963267948966,
+        "z": 0.0
+      }
+    ],
+    "mission_completion_pass": false,
+    "mission_path": "/tmp/cse180-validation/20261203-depth10-E6-close-pair-02/hold.json",
+    "mission_status": "completed",
+    "pass": false,
+    "person_scoring_pass": false,
+    "scenario_id": "close-pair-frontal-separated-v2",
+    "scenario_kind": "diagnostic",
+    "source_identity": "d4bbdd25ca1e8bac5ec983eccc5ee32079d4828b4faa554fa9d6c8aed5b55e80",
+    "truth_count": 4
+  },
+  "human_visibility_review": {
+    "receipt": {
+      "path": "/tmp/cse180-depth10-E6-close-pair02-closed-analysis-20261203/visual-review.json",
+      "bytes": 1891,
+      "sha256": "2f869f77be9c5fe95cac720220e949266d204389c36ec13be6a8e97747a022a7"
+    },
+    "two_actual_bodies_visible": true,
+    "distinct_source_images": 2,
+    "pixel_identical_stationary_appearance": true,
+    "not_independent_reliability_trials": true
+  },
+  "original_History_flags_unchanged": {
+    "pass": true,
+    "collection_completed": true,
+    "collection_wall_sec": 180.00057213,
+    "all_inputs_available": false,
+    "post_warmup_history_available": false,
+    "production_no_fake_points_verified": false,
+    "b3_acceptance_gate_pass_claimed": false
+  },
+  "preserved_limitations": {
+    "reported_raw_transport_lost": 3,
+    "owned_process_real_wall_deadline_warning": true,
+    "failed_preflight01_no_Search": true,
+    "first_offline_analysis_null_handling_exit": 1,
+    "second_offline_analysis_exit": 0,
+    "full_workload_or_E7_acceptance_claimed": false,
+    "offline_review_marker_schema_drafting_failures": [
+      1,
+      1
+    ]
+  },
+  "canonical_compressed_raw_hashes_unchanged": true,
+  "source_body_placement": {
+    "native_ids": [
+      223,
+      227
+    ],
+    "root_spacing_m": 0.55,
+    "collision_SAT_projection_gap_m": 0.048778999999999684,
+    "collision_min_Z_m": 0.0,
+    "visual_min_Z_m": -0.001669,
+    "all25_original_nonrobot_native_poses_unchanged": true,
+    "receipt": {
+      "path": "/tmp/cse180-depth10-E6-pair-body-review-20261203/source-body-native-review.json",
+      "bytes": 24349,
+      "sha256": "b3f242fc7eb601f155b23f306e8198409949b2eec0329f16a7436d7243b71453"
+    }
+  },
+  "settings": {
+    "model": "yolov8n.pt",
+    "device": "cpu",
+    "cpu_threads": 1,
+    "image_resolution": [
+      320,
+      240
+    ],
+    "inference_size": 640,
+    "max_detector_rate_hz": 2.0,
+    "detector_confidence_threshold": 0.5,
+    "search_min_confidence": 0.5,
+    "depth_usable_m": [
+      0.3,
+      10.0
+    ],
+    "depth_tolerance_ms": 20,
+    "minimum_central_ROI_support_pixels": 25,
+    "minimum_central_ROI_support_fraction": 0.25,
+    "merge_radius_m": 0.6,
+    "confirmation_distinct_images": 2,
+    "private_view_minimum_images": 20,
+    "private_view_minimum_dwell_sim_sec": 10,
+    "settle_sim_sec": 0.5
+  },
+  "interpretation": "Two separately recognized people with valid premerge map candidates <0.6m remain one actual stable confirmed track. The first candidate increments the track once per source; the second same-source box is rejected rather than counted again. This diagnostic demonstrates the intended merge-distance limitation, not successful separation of close people.",
+  "reliability_claimed": false,
+  "production_acceptance_or_full_mission_claimed": false,
+  "E7_or_complete_coverage_claimed": false,
+  "evidence": [
+    {
+      "path": "/tmp/cse180-depth10-E6-close-pair02-closed-analysis-20261203/independent-review.json",
+      "bytes": 11430,
+      "sha256": "3996e417caf0ee1e3dd41afdf6934f25d26cef6f093d34f89c09d036a71a3297"
+    },
+    {
+      "path": "/tmp/cse180-depth10-E6-close-pair02-closed-analysis-20261203/actual-admission-crosscheck.json",
+      "bytes": 21358,
+      "sha256": "50b904b9ecf6255fdc4fb44f5b26f4ccb95bc3f975ce52ee51452507e94fc5ef"
+    },
+    {
+      "path": "/tmp/cse180-depth10-E6-close-pair02-closed-analysis-20261203/pair-candidate-witnesses.json",
+      "bytes": 99203,
+      "sha256": "90b68ede39759d43be34f295ed82f3cf2ed3f73e5810ae1df79dd5bf30ab12bd"
+    },
+    {
+      "path": "/tmp/cse180-depth10-E6-close-pair02-closed-analysis-20261203/Native-source-checks.json",
+      "bytes": 120338,
+      "sha256": "43871788bd78a5419f8a0a8918009a5c2e0a0fb82d3909bf9b18b7c3404cc53d"
+    },
+    {
+      "path": "/tmp/cse180-depth10-E6-close-pair02-closed-analysis-20261203/profiles-and-restoration.json",
+      "bytes": 6265,
+      "sha256": "625a442e257619bdf426b57fda63faf304f1b5eb4ab31def0b5dffa7838f784e"
+    },
+    {
+      "path": "/tmp/cse180-depth10-E6-close-pair02-closed-analysis-20261203/visual-review.json",
+      "bytes": 1891,
+      "sha256": "2f869f77be9c5fe95cac720220e949266d204389c36ec13be6a8e97747a022a7"
+    },
+    {
+      "path": "/tmp/cse180-depth10-E6-close-pair02-closed-analysis-20261203/witness-image-conversions.json",
+      "bytes": 1141,
+      "sha256": "bcccce7f21fbd347cabf81d1ab2a814c2a932592e33920567629ba89751b6ddc"
+    },
+    {
+      "path": "/tmp/cse180-depth10-E6-close-pair02-closed-analysis-20261203/closed-before-conversion.json",
+      "bytes": 510,
+      "sha256": "9ed3cc7dac52a2a0b487d5180cb8c959362061468ea3e15b523c118c47ec4ff5"
+    },
+    {
+      "path": "/tmp/cse180-depth10-E6-close-pair02-closed-analysis-20261203/closed-final.json",
+      "bytes": 510,
+      "sha256": "9ed3cc7dac52a2a0b487d5180cb8c959362061468ea3e15b523c118c47ec4ff5"
+    },
+    {
+      "path": "/tmp/cse180-depth10-E6-close-pair02-closed-analysis-20261203/derivative-closed-before-SQL.json",
+      "bytes": 152,
+      "sha256": "eaebc4d3364364c399b1d835318ca0e114c6531b5743a153188989d780ca7edd"
+    },
+    {
+      "path": "/tmp/cse180-depth10-E6-close-pair02-closed-analysis-20261203/derivative-closed-final.json",
+      "bytes": 152,
+      "sha256": "eaebc4d3364364c399b1d835318ca0e114c6531b5743a153188989d780ca7edd"
+    },
+    {
+      "path": "/tmp/cse180-depth10-E6-close-pair02-closed-analysis-20261203/failed-preflight01-closure.json",
+      "bytes": 403,
+      "sha256": "d29bbb569065a7ad5359b153909bce802c3281b8cc44c355d4735e855f1a9a26"
+    },
+    {
+      "path": "/tmp/cse180-depth10-E6-close-pair02-closed-analysis-20261203/conversion/input-manifest.json",
+      "bytes": 1184,
+      "sha256": "5853bc52529e2fba25cbe6dfecd15ec22913194c4bc26600ae616f6769b3e405"
+    },
+    {
+      "path": "/tmp/cse180-depth10-E6-close-pair02-closed-analysis-20261203/cpp-all-four-score.json",
+      "bytes": 1624,
+      "sha256": "bf0e2f4c65d5b97846f9c63c45f6120062cfe84d42a9fa1f808c757382867ae4"
+    },
+    {
+      "path": "/tmp/cse180-depth10-E6-close-pair02-closed-analysis-20261203/adapter.diff",
+      "bytes": 8799,
+      "sha256": "70f2d964378ceb42658b3bb4065bd35c58432fbd16733f321da26456eae5a390"
+    },
+    {
+      "path": "/tmp/cse180-depth10-E6-close-pair02-closed-analysis-20261203/adapter-null-safe.diff",
+      "bytes": 1240,
+      "sha256": "919044306f2848b02f3bc6c9ac2f5be3b7e74594853316428573f7eeea8c99ef"
+    },
+    {
+      "path": "/tmp/cse180-depth10-E6-close-pair02-closed-analysis-20261203/review.py",
+      "bytes": 16030,
+      "sha256": "bce02bd05d1588fa679c2c76c0a43ae0f10f40c2eb8867157c53bde3b834bed6"
+    },
+    {
+      "path": "/tmp/cse180-depth10-E6-close-pair02-closed-analysis-20261203/closed-guard.rb",
+      "bytes": 2990,
+      "sha256": "a9c47a0668f775f6fb758838072a3aa8e6470466ee8138ccd85342655ffb1154"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-E6-close-pair-02/hold.json",
+      "bytes": 211729,
+      "sha256": "9b637fa4fce88ed6a3c1a17647fe443aa72a3302069c6b1479df6486f323b721"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-E6-close-pair-02/protocol.json",
+      "bytes": 3946,
+      "sha256": "6bf0572f46bd0dbfc16adaee061fb1047a2df6d6f13fe4baadbb1dd51870ac3d"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-E6-close-pair-02/root-review.json",
+      "bytes": 3572,
+      "sha256": "41d1945f6e378ee0fb7eea10f3c10e3e31a3fea98f3c695a703faffaea580102"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-E6-close-pair-02/aggregate.json",
+      "bytes": 927,
+      "sha256": "88917a702aa97f559e412a3b2e42c2b707a4ce84da53618fb6ac7d642bc9b9d2"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-E6-close-pair-02/hold.log",
+      "bytes": 215314,
+      "sha256": "c9c64fd9f01d668e8b0e7121bcbce81f1c9c72de41792615b6438c7081c02909"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-E6-close-pair-02/recorder.log",
+      "bytes": 4158,
+      "sha256": "e6ae244f366c4b8435f0c133dc9a75dbbaa2d76a24f4a9badb05b0a2a8ba7ce4"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-E6-close-pair-02/driver-owner/launch.log",
+      "bytes": 1054,
+      "sha256": "386b34bf6ab07b6cd984158656e931e27c10dd73394562306c6455cf64588804"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-E6-close-pair-02/camera/manifest.json",
+      "bytes": 5315,
+      "sha256": "d84b6730b3c68eb424b6be4f8225287fc2f47f62d321612e2a47c575cee7f12b"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-E6-close-pair-02/camera/frames.jsonl",
+      "bytes": 240613,
+      "sha256": "c1ad175b398257a4a17ddd93d27d269e4cd651549d51df7a750f1ba0cd825f30"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-E6-close-pair-02/native-poses.meta.json",
+      "bytes": 2232,
+      "sha256": "b1fa5dd8caddd9b205b07f00d41602276232f044b2501fb0c868ebb156467bd4"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-E6-close-pair-02/stopped-odom.json",
+      "bytes": 172246,
+      "sha256": "821513bb5c83c9e22e9c2a72689b62f1faf8ce9628d5abb62dd4da1456e479c3"
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/scenarios.json",
+      "bytes": 11813,
+      "sha256": "7ca0a8a1a20f68889e0c1b23a2bf92f873249ed04456e0d3666a813f35f56a76"
+    },
+    {
+      "path": "/tmp/cse180-depth10-smoke16-closed-audit-9df-20261203/build/roi_replay",
+      "bytes": 999240,
+      "sha256": "a8867d996c6a900657360fe211ce73770eeefd52abebe2c96ad87d9186a4cc5f"
+    },
+    {
+      "path": "/tmp/cse180-depth10-E6-pair-body-review-20261203/source-body-native-review.json",
+      "bytes": 24349,
+      "sha256": "b3f242fc7eb601f155b23f306e8198409949b2eec0329f16a7436d7243b71453"
+    }
+  ]
+}
