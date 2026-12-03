@@ -1,0 +1,496 @@
+{
+  "schema_version": 1,
+  "recorded_utc": "2026-12-03T11:59:47.136854+00:00",
+  "scope": "Read-only current-route critical-path planning and exact joins of existing frozen geometry records; no new visibility/physical-body proof or runtime",
+  "route": {
+    "header": {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/search/include/search/coverage_plan.hpp",
+      "bytes": 6240,
+      "sha256": "eef3f912a685eebd3a47612b3f5fe7a6c7d1c1579729643fd449b1acd422409b"
+    },
+    "stops": 74,
+    "required_views": 592,
+    "unchanged_from_original_audit": true,
+    "current_Search_context_identity": "9df914eff7fb3b392d304bee9d4e5b49290f95eeb15444d72a981e563c8bdb82",
+    "original_audit_source_identity_retained": "a956b5b745fc4079ee8ecf06d872eee29fac03e8632177790c157c422a8de31a",
+    "range_radial_m": [
+      2.7,
+      8.0
+    ],
+    "minimum_optical_depth_m": 2.611,
+    "source_identity_scope": "Original a956 geometry proof is not relabelled as a new9df runtime; unchanged route/input hashes preserve its geometric lineage."
+  },
+  "verified_original_input_entries": 25,
+  "verified_original_input_pins": [
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/assets/coverage-fine-gaps.csv",
+      "bytes": 191963,
+      "sha256": "590193ae69aded7862d9904492d2fdfb90c8bdcf649eb5a4b40dd99524d72cc5"
+    },
+    {
+      "path": "/tmp/cse180-restored74/global-run/unproved.csv",
+      "bytes": 1388652,
+      "sha256": "671c87cec1b428c84f1fe6dde7d2d09db3bdc15e9692607bf6c652eef3857e77"
+    },
+    {
+      "path": "/tmp/cse180-restored74/blockers/refined/unproved.csv",
+      "bytes": 1387201,
+      "sha256": "0e30106ccc01d861e5ecf31faf039d251b2e8d8188b4aaa918bd29b3ea991239"
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/data/coverage-domain-review.json",
+      "bytes": 16573,
+      "sha256": "5ff0f312ca53a62a6055aea552a4b3f020ef3568336552e0b68b523b5ba9dab1"
+    },
+    {
+      "path": "/tmp/cse180-restored74/blockers/body-all/MaleVisitorOnPhone.csv",
+      "bytes": 2032589,
+      "sha256": "10f99760b1f2c37c79d502940033030e486c9d7fc6c0a66f64da6d34f7aa5c6f"
+    },
+    {
+      "path": "/tmp/cse180-restored74/blockers/body-all/casual_female.csv",
+      "bytes": 2033026,
+      "sha256": "ef6931eb196fe4964d48c8c4b7c35ea7e5c63589ddb34d355bf24ae4f02286b3"
+    },
+    {
+      "path": "/tmp/cse180-restored74/blockers/profiles/planar-upper-r0/unproved-only.csv",
+      "bytes": 13375,
+      "sha256": "e982107bbffebee08c7e223dec6ec1b25f26188b5be30ed4b4f862ae556cf18a"
+    },
+    {
+      "path": "/tmp/cse180-restored74/blockers/profiles/wide-upper-r0.46/unproved-only.csv",
+      "bytes": 26680,
+      "sha256": "7a7822b16a5f5d694e0673947dc66e30a4981431a2e557cac769ee3a3cd6e887"
+    },
+    {
+      "path": "/tmp/cse180-restored74/candidate-policies-root-upper/summary.json",
+      "bytes": 7488,
+      "sha256": "5953ccf2ffe2e9cb0e3d61a166d4182238c741b866dc73f96e5ea3557b0ffc3e"
+    },
+    {
+      "path": "/tmp/cse180-restored74/blockers/selection/selection.json",
+      "bytes": 639,
+      "sha256": "63dd944bee3e3fb2aa5b64b9c435142e7e44e4a57faa32b959e54157bf978160"
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/data/coverage-global-audit-restored74.json",
+      "bytes": 4973,
+      "sha256": "442d71ff655b5feee36913ddd9a906eb79cf673c535a085ae493e0ab41000344"
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/search/include/search/coverage_plan.hpp",
+      "bytes": 6240,
+      "sha256": "eef3f912a685eebd3a47612b3f5fe7a6c7d1c1579729643fd449b1acd422409b"
+    },
+    {
+      "path": "/tmp/cse180-restored74/blockers/profiles/planar-upper-r0/unproved-only.csv",
+      "bytes": 13375,
+      "sha256": "e982107bbffebee08c7e223dec6ec1b25f26188b5be30ed4b4f862ae556cf18a"
+    },
+    {
+      "path": "/tmp/cse180-restored74/candidate-policies-root-upper/summary.json",
+      "bytes": 7488,
+      "sha256": "5953ccf2ffe2e9cb0e3d61a166d4182238c741b866dc73f96e5ea3557b0ffc3e"
+    },
+    {
+      "path": "/tmp/cse180-restored74/candidate-policies-root-upper/witnesses.csv",
+      "bytes": 8061,
+      "sha256": "c28586fbb0f4bf5966a2590b9b5b511745ecb78f2c766b113b41b1a56280b506"
+    },
+    {
+      "path": "/tmp/cse180-restored74/blockers/profiles/wide-upper-r0/unproved-only.csv",
+      "bytes": 21001,
+      "sha256": "83e3d332259ea1feb6701a55e37293fa99af883e7420f84933b401743067ff3b"
+    },
+    {
+      "path": "/tmp/cse180-restored74/candidate-policies-wide-root-upper/summary.json",
+      "bytes": 10097,
+      "sha256": "17fa58c826066db1ec8fed19d1f9356bf661e1635c929eea6f632ddd6a305dbc"
+    },
+    {
+      "path": "/tmp/cse180-restored74/candidate-policies-wide-root-upper/witnesses.csv",
+      "bytes": 14256,
+      "sha256": "d0cfc6901f50dbca7eb16968dda4142c245b2124dc54ab4c48959dfa9dd97693"
+    },
+    {
+      "path": "/tmp/cse180-restored74/blockers/profiles/wide-upper-r0.46/unproved-only.csv",
+      "bytes": 26680,
+      "sha256": "7a7822b16a5f5d694e0673947dc66e30a4981431a2e557cac769ee3a3cd6e887"
+    },
+    {
+      "path": "/tmp/cse180-restored74/candidate-policies-wide-cylinder-upper/summary.json",
+      "bytes": 6864,
+      "sha256": "f067faef242696dff05bbf96681bf02dd92feafbe686ac712433c4c285b73b3b"
+    },
+    {
+      "path": "/tmp/cse180-restored74/candidate-policies-wide-cylinder-upper/witnesses.csv",
+      "bytes": 6810,
+      "sha256": "9d7e9763ed5765564c55441d0a325552f2840a24a9992091a8e0300eaf3ac08b"
+    },
+    {
+      "path": "/tmp/cse180-restored74/candidate-policy-summary.json",
+      "bytes": 9314,
+      "sha256": "7b1111e19035673a295581536ad035691065e256392eb520b38afbf1df4f8165"
+    },
+    {
+      "path": "/tmp/cse180-current-blockers/policies.cpp",
+      "bytes": 2688,
+      "sha256": "4f55b523502d751801881a1ad63b55967551ea435b8533680c73724c937c44ea"
+    },
+    {
+      "path": "/tmp/cse180-current-blockers/policies",
+      "bytes": 402224,
+      "sha256": "2454bd47f0792b47d4bb4f20cdda28624bc681a4411ce4e5ddbcd5001e9e1f83"
+    },
+    {
+      "path": "/tmp/cse180-current-blockers/policy-map.json",
+      "bytes": 2502,
+      "sha256": "8c2ee8f376616398d3d96ca9f06cdd627c5aa54194322116d8722f7f17cc4e2f"
+    }
+  ],
+  "nominal": {
+    "missed_cells": 3496,
+    "allocated_gap_area_m2": 3.1464,
+    "components_8_connected": 542,
+    "all_known_free_denominator_retained": 1422292,
+    "missed_reachable_safe_centers": 0,
+    "maximum_missed_center_exact_map_clearance_m": 0.106066017178,
+    "conditional_two_model_accounting": {
+      "MaleVisitorOnPhone": {
+        "whole_cell_outside_warehouse_building_domain": 10,
+        "whole_cell_all_yaw_source_body_collision": 3041,
+        "existing_continuous_2D_fixed_source_LOS": 445
+      },
+      "casual_female": {
+        "whole_cell_all_yaw_source_body_collision": 3051,
+        "existing_continuous_2D_fixed_source_LOS": 445
+      }
+    },
+    "nominal_conditional_unassigned_cells": 0,
+    "zero_is_only_nominal_two_model_taxonomy": true,
+    "no_new_waypoint_required_merely_to_account_for_nominal_subset": true,
+    "body_scope": "Exact declared source collision bodies at groundheight, wholecell/all-yaw; not arbitrary humans or silhouettes",
+    "exterior_proof_scope": "Only10specified male cells have the whole-cell solid north-wall/body-crossing exclusion. Other exterior cells retain separate unresolved scope."
+  },
+  "continuous_scope": {
+    "initial_wholecell_accepted_pose_2D_unproved_cells": 38192,
+    "existing_refinement_additional_certificates": 40,
+    "refined_unproved_cells": 38152,
+    "existing_body_table_join": {
+      "MaleVisitorOnPhone": {
+        "all_yaw_collision_excluded": 34237,
+        "nonexcluded_internal_root_cells": 2575,
+        "nonexcluded_exterior_root_cells": 1340
+      },
+      "casual_female": {
+        "all_yaw_collision_excluded": 35547,
+        "nonexcluded_internal_root_cells": 2250,
+        "nonexcluded_exterior_root_cells": 355
+      }
+    },
+    "nonexcluded_internal_union_cells": 2575,
+    "nonexcluded_exterior_union_cells": 1340,
+    "nonexcluded_does_not_prove_free_body_yaw_or_actual_floor_containment": true,
+    "internal_rectangle_is_not_complete_actual_floor_test": true,
+    "exterior_union_is_not_covered_by_ten_cell_proof": true,
+    "conditional_3D_profiles": {
+      "planar-upper-r0": {
+        "conditional_unproved_cells": 321,
+        "components_4_connected": 19,
+        "all_saved_component_counts_and_bounds_reproduced_from_pinned_CSV": true,
+        "complete_component_record": {
+          "path": "/tmp/cse180-restored74/blockers/profiles/planar-upper-r0/components.json",
+          "bytes": 5280,
+          "sha256": "2a2f0fb924572675de4269293fd78f48c959e394471d4337264c8def78b51a89"
+        },
+        "largest_component": {
+          "cells": 141,
+          "x_bounds_m": [
+            14.045,
+            14.764999999999999
+          ],
+          "y_bounds_m": [
+            9.424999999999997,
+            10.204999999999998
+          ],
+          "example_geometry_root": [
+            14.495,
+            9.994999999999997
+          ]
+        },
+        "scope": "Only same2575 internal subset; unproved sufficient-test domains, not measured missed people or physical placement proof"
+      },
+      "wide-upper-r0.46": {
+        "conditional_unproved_cells": 664,
+        "components_4_connected": 16,
+        "all_saved_component_counts_and_bounds_reproduced_from_pinned_CSV": true,
+        "complete_component_record": {
+          "path": "/tmp/cse180-restored74/blockers/profiles/wide-upper-r0.46/components.json",
+          "bytes": 4446,
+          "sha256": "73116de5fe60b74c1adcbefbe9eacf114771d8b7f84d3b37b0a00adc1d4a492a"
+        },
+        "largest_component": {
+          "cells": 195,
+          "x_bounds_m": [
+            14.045,
+            14.854999999999999
+          ],
+          "y_bounds_m": [
+            9.274999999999999,
+            10.204999999999998
+          ],
+          "example_geometry_root": [
+            14.554999999999998,
+            9.875
+          ]
+        },
+        "scope": "Only same2575 internal subset; unproved sufficient-test domains, not measured missed people or physical placement proof"
+      }
+    },
+    "complete_all_floor_3D_or_ROI_or_recognition_proof": false
+  },
+  "hypothetical_nine_policy_pool": {
+    "summary": {
+      "path": "/tmp/cse180-restored74/candidate-policy-summary.json",
+      "bytes": 9314,
+      "sha256": "7b1111e19035673a295581536ad035691065e256392eb520b38afbf1df4f8165"
+    },
+    "profiles": [
+      {
+        "record": "/tmp/cse180-restored74/candidate-policies-root-upper/summary.json",
+        "target_profile_cells": 321,
+        "hypothetical_union_certified_cells": 255,
+        "hypothetical_remaining_cells": 66,
+        "patch_radius_m": 0.0,
+        "adopted_current_coverage": false
+      },
+      {
+        "record": "/tmp/cse180-restored74/candidate-policies-wide-root-upper/summary.json",
+        "target_profile_cells": 514,
+        "hypothetical_union_certified_cells": 443,
+        "hypothetical_remaining_cells": 71,
+        "patch_radius_m": 0.0,
+        "adopted_current_coverage": false
+      },
+      {
+        "record": "/tmp/cse180-restored74/candidate-policies-wide-cylinder-upper/summary.json",
+        "target_profile_cells": 664,
+        "hypothetical_union_certified_cells": 221,
+        "hypothetical_remaining_cells": 443,
+        "patch_radius_m": 0.46,
+        "adopted_current_coverage": false
+      }
+    ],
+    "wide_patch_total_cells": 664,
+    "wide_patch_union_certificates": 221,
+    "wide_patch_remaining": 443,
+    "wide_patch_remaining_components_4_connected": [
+      {
+        "cells": 195,
+        "bounds_x_m": [
+          14.045,
+          14.855
+        ],
+        "bounds_y_m": [
+          9.275,
+          10.205
+        ]
+      },
+      {
+        "cells": 128,
+        "bounds_x_m": [
+          -11.755,
+          -11.545
+        ],
+        "bounds_y_m": [
+          5.435,
+          6.035
+        ]
+      },
+      {
+        "cells": 66,
+        "bounds_x_m": [
+          -7.195,
+          -6.835
+        ],
+        "bounds_y_m": [
+          20.945,
+          21.185
+        ]
+      },
+      {
+        "cells": 22,
+        "bounds_x_m": [
+          -14.395,
+          -14.155
+        ],
+        "bounds_y_m": [
+          5.465,
+          5.555
+        ]
+      },
+      {
+        "cells": 15,
+        "bounds_x_m": [
+          14.795,
+          14.855
+        ],
+        "bounds_y_m": [
+          3.695,
+          3.905
+        ]
+      },
+      {
+        "cells": 8,
+        "bounds_x_m": [
+          -8.365,
+          -8.245
+        ],
+        "bounds_y_m": [
+          10.325,
+          10.385
+        ]
+      },
+      {
+        "cells": 7,
+        "bounds_x_m": [
+          14.735,
+          14.765
+        ],
+        "bounds_y_m": [
+          3.965,
+          4.085
+        ]
+      },
+      {
+        "cells": 1,
+        "bounds_x_m": [
+          9.935,
+          9.935
+        ],
+        "bounds_y_m": [
+          -23.035,
+          -23.035
+        ]
+      },
+      {
+        "cells": 1,
+        "bounds_x_m": [
+          -6.205,
+          -6.205
+        ],
+        "bounds_y_m": [
+          -21.625,
+          -21.625
+        ]
+      }
+    ],
+    "largest_east195_wide_patch_cells_certified_by_entire_pool": 0,
+    "all_group_joins_are_existing_index_witness_joins_not_new_geometry": true,
+    "current_policy_changes_adopted": false,
+    "global_no_loss_regression_completed_for_adoption": false
+  },
+  "next_geometry_selected_checks": [
+    {
+      "order": 1,
+      "existing_current_stop": 53,
+      "zero_based_index": 52,
+      "xy_m": [
+        -4.735,
+        19.655
+      ],
+      "current_first_yaw_rad": 0.0,
+      "current_gate_m": 0.05,
+      "action": "Measure actual registered camera/depth/NN at unchanged retained south-aperture stop before any new coordinate. Existing nearby finite38of66result is not transferred to exact53pose.",
+      "source": {
+        "path": "/tmp/cse180-north-south-aperture-20261203/README.md",
+        "bytes": 5880,
+        "sha256": "7535b78b68048cc0547c55fffd29fc5ab74ebdac0c7e9b7d48b1c1a3720ff938"
+      }
+    },
+    {
+      "order": 2,
+      "existing_current_stop": 56,
+      "zero_based_index": 55,
+      "xy_m": [
+        13.265,
+        13.055
+      ],
+      "current_first_yaw_rad": 0.0,
+      "current_gate_m": 0.25,
+      "prospective_first_yaw_rad": 0.39269908169872414,
+      "historical_policy_id": "phase22_stop55",
+      "prospective_policy_is_not_adopted": true,
+      "planar_largest141_group_certificates": 141,
+      "broader_root_column_largest195_group_certificates": 190,
+      "wide_patch_largest195_group_certificates": 0,
+      "accepted_disk_map_clearance_lower_bound_m": 1.445,
+      "action": "Bounded alternate-phase diagnostic, then complete no-loss regression before any adoption; it does not resolve broad-patch195."
+    }
+  ],
+  "critical_path": [
+    "Preserve conditional nominal accounting and generic denominator; refine actual body/floor/yaw eligibility on broader nonexcluded internal and exterior sets.",
+    "Use existing geometry-selected stops53and56 for bounded actual camera/depth checks; finite success is not a continuous certificate.",
+    "For feasible residual regions, distinguish conservative enclosing-patch/swept-volume failure from genuine blocked/framing counterexamples, using actual source bodies/visual occluders and justified physical camera/execution domains.",
+    "Select a new reachable fixed-geometry viewpoint only if retained views cannot resolve a demonstrated admissible open region; no new coordinate is proposed here.",
+    "Before adopting a phase/route change, rerun complete no-loss/pose-domain geometry and affected source/runtime/full-route checks. Measure actual NN/central-ROI behavior separately."
+  ],
+  "E7_required_metrics": {
+    "scenario": "geometry",
+    "booleans": [
+      "complete_geometry_analysis",
+      "execution_tolerances_considered",
+      "residuals_individually_explained"
+    ],
+    "zero_metrics": [
+      "unexplained_safe_gap_area_m2",
+      "unexplained_open_gap_area_m2"
+    ],
+    "required_zero_metrics_proved_by_this_record": false
+  },
+  "full_coverage": false,
+  "E7_PASS_claimed": false,
+  "new_geometry_proof_run": false,
+  "recognition_measured": false,
+  "known_person_positions_or_counts_used_to_select_views": false,
+  "production_route_or_source_changed": false,
+  "ROS_Gazebo_SQL_build_Git_actions": false,
+  "raw_helper_final_workspace_packaging_verified": false,
+  "additional_source_pins": [
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/coverage-gap-audit-20261203.md",
+      "bytes": 6776,
+      "sha256": "eb6ab2c6ad15de8ef573c157bf73cbc6397889e4874747f85d416baa542509d6"
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/data/coverage-gap-audit-20261203.json",
+      "bytes": 23616,
+      "sha256": "6284a3d19dcd145f6476cee254d79ea4baae5abe9d25a956d49ca0df03d9a937"
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/coverage-domain-review.md",
+      "bytes": 5041,
+      "sha256": "9021c49fec92f45b6ccf6ae718bc6a907dc05ac00e08406c00d3f7b2deb7a601"
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/coverage-tools/virtual-tf-domain.md",
+      "bytes": 3877,
+      "sha256": "bfee8f087e5e60a0b21197013a1cea40326742995e43e962b35e82e37c970df8"
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/acceptance-requirements.json",
+      "bytes": 9097,
+      "sha256": "b7db4e4d98dfae75c0f24613e7b1024ca4d4e91783466399fbcfd9fbeab9bfcd"
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/scripts/acceptance-results.rb",
+      "bytes": 15236,
+      "sha256": "d3bb46a295fd0d86a61f83e10baf23c1fc45cf281071cc2810520e6484dc6d24"
+    },
+    {
+      "path": "/tmp/cse180-current-coverage-critical-path-20261203.md",
+      "bytes": 10124,
+      "sha256": "c3a24346568520c36e12bf21869bfb3b72230dcf91b1d79ddd49988e5d4103b6"
+    }
+  ]
+}
