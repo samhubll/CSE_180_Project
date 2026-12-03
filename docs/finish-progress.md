@@ -21,11 +21,11 @@ have completed.** Gate counts are not a percentage of time remaining.
    ↓
 [done] Close-pair diagnostic: real two-box/depth/TF merge witnesses, scoring
    ↓
-[HERE] Temporary obstacle mission, then removal and normal recovery
+[HERE] Recovery 02 completed/home; closed obstacle and cleanup audit
    ↓
-[active] Pair removed; barrier watcher armed for the two-stop obstacle run
+[active] Main failed 2/16; barrier removed; recovery 02 completed 16/16/home
    ↓
-[todo] Retained-view visibility tests and unresolved coverage accounting
+[parallel] Resolve coverage accounting and prepare visibility tests
    ↓
 [todo] Full default mission: 74 stops/592 views, score and home
    ↓
@@ -47,8 +47,8 @@ have completed.** Gate counts are not a percentage of time remaining.
 | Historical TF/epoch | F4 and F6 passed closed raw/source/cleanup checks and normal 8-view/home recovery. F4 home errors 0.003759 m/0.065272 rad; F6 home errors 0.003751 m/0.050119 rad. [F4](depth10-positive-historical-tf-validation-20261203.md), [F6](depth10-positive-epoch-validation-20261203.md). Partial observers/pending-queue limitations remain explicit. |
 | Depth loss | Retry 03 passed canonical case API exit 0, 13 assessment checks, primary-stop checks and 8-view/home recovery, with return errors 0.003303 m/0.061850 rad. **Root tool exit 143 and the missing outer receipt remain unresolved**; no outer exit 0 claim. Earlier recovery failed at 2/8 and stays in acceptance history. [Retry 03](depth10-positive-depth-loss-validation-20261203.md), [failure](depth10-depth-recovery-failure-20261203.md). |
 | Receive-side diagnosis | Failed recovery had 40 unmatched Search sources, each with exact recorded depth and image-time TF. The header QoS comparison found no common-window advantage; real Search perception and new staging later retained 80–81 frames. The exact cause/fix is unproved. [Transport](depth10-image-transport-probe-20261203.md), [baselines](depth10-search-perception-transport-baselines-20261203.md). Private callback diagnostics are built, UNRUN; production unchanged. |
-| Close pair | Positive fixture 219 removed; all 25 original includes/default IDs/physics verified. Locked pair 223/227 source/native/body checks passed. Private D4 C++ diagnostic completed 8/8 long views/home, errors 0.004677 m/0.034940 rad, one 40-image track; at least 48 actual two-box sources. Final closure, cap 10 premerge projection/TF and all-four one-to-one diagnostic scoring remain pending. Earlier preflight-schema failure is retained. |
-| Obstacle | Fixed-barrier protocol and false/pending root drafts exist. Current live obstacle run, removal and normal 16-view/home recovery remain unverified. |
+| Close pair | The closed private D4 C++ diagnostic completed 8/8 long views/home, errors 0.004677 m/0.034940 rad, one 40-image track. At least 48 actual two-box sources include 39 qualified depth/image-time TF witnesses with premerge separation below 0.6 m. All-four scoring retains one match, three misses and diagnostic exit 1; this passes the limitation diagnostic, not person-search success. Stop and seven-value restoration passed. Pair 223/227 is removed; fresh all-25/default/physics and A4/stop/settings checks passed. Transport loss, shutdown warning and earlier preflight-schema failure remain explicit. [Measured record](depth10-close-pair-validation-20261203.md). |
+| Obstacle | Main failed at 2/16 with `localization_recovery_wall_timeout` after 276.252454 wall seconds; watcher exited 0. Independent bounded-main checks passed, retaining no home return. The owned barrier was removed and defaults/health rechecked. Recovery 02 completed 16/16 views/home in 413.557 wall seconds with return errors 0.028916 m/0.038899 rad. Its driver and all job owners exited 0 with zero survivors; independent closed-data and current-goal cleanup audits remain pending, so E5 is not yet passed. |
 | Coverage | Production 74/592 unchanged. Nominal 3496 cells/3.1464 m² have conditional two-body accounting, while broader execution/3D domains remain unproved. [Gap audit](coverage-gap-audit-20261203.md), [critical path](coverage-critical-path-20261203.md). Retained 53 then 56 tests precede any geometry-based route change. |
 | Full default | **0 complete.** Parent attempt cancelled at 47/592 after 2 background extras; failed evidence retained. [Failure/fix rationale](full-attempt01-background-depth-20261203.md). Current full run pending. |
 | Added/second start | **0 complete.** Locked five-person scenario, partial/weak visibility and legitimate second localized start remain required. Failed required cases cannot be renamed diagnostics. |
@@ -56,7 +56,7 @@ have completed.** Gate counts are not a percentage of time remaining.
 | Final suite | Latest 19/34 PASS, 15 not passed. Final fresh `bash scripts/acceptance.sh --full` must remain nonzero until every required gate passes. Student oral explanation is a separate manual checklist. |
 
 The latest matrix is
-`/tmp/cse180-depth10-positive-faults-current-acceptance-20261203/acceptance.json`.
+`/tmp/cse180-depth10-close-pair-interim-acceptance-20261203/acceptance.json`.
 F3 uses the predeclared canonical owned-case receipt; the separately reported
 outer exit 143/missing file is preserved, with no fabricated successful outer exit.
 All original partial History/zero-observer flags and adverse outcomes remain
@@ -79,10 +79,18 @@ Historical localization/drive trials, startup and helper failures,
 [Stop38](e7-north-stop38-visibility-20261203.md), [NW](e7-nw-validation-20261203.md)
 and the interrupted full attempt retain their original scope.
 
-Planning allowance remains 12–24 additional active hours, subject to observed
-failures; this is not a countdown or guarantee. The two full routes dominate:
-settling/dwell alone takes 1480 sim seconds per route before travel, turns and
-return. Update after an actual full run. The earlier one-hour checkpoint is
-[a separate closeout](hour-closeout.md), not final completion.
+Plan about 4–5 wall hours per full route, then separate time for closed-data
+auditing. The cancelled parent run achieved 47 views in 1169.707 wall seconds:
+144.65 views/hour, or a simple 4.09-hour extrapolation to 592 views. The two
+current 16-view qualifiers took 450.653–454.307 wall seconds, implying
+4.63–4.67 hours if that short-run rate continued. These are planning
+extrapolations, not measurements of a completed route: travel, retries, CPU load,
+return and different viewpoints can change the rate. Two routes therefore need
+roughly 8–10 wall hours before audits and any reruns. Settling/dwell alone takes
+1480 sim seconds per route before travel, turns and return.
 
-The closed [close-pair diagnostic](depth10-close-pair-validation-20261203.md) now has 39 qualified two-box/source-time witnesses and all-four one-to-one scoring (one match, three misses, diagnostic exit 1 retained). This satisfies the limitation diagnostic, not person-search success. Its eight long views/home, stop and seven-value restoration passed; transport loss and shutdown warning remain explicit. Pair 223/227 is removed, fresh all-25/default/physics and A4/stop/settings checks passed, and E5 main plus watcher are active. Latest matrix: `/tmp/cse180-depth10-close-pair-interim-acceptance-20261203/acceptance.json`, actual exit 1 with 19/34 PASS and 15 not passed.
+The broader allowance remains 12–24 additional active hours, with unresolved
+coverage/visibility and observed failures able to extend it. This is not a
+countdown or completion guarantee. Update after an actual full run. The earlier
+one-hour checkpoint is
+[a separate closeout](hour-closeout.md), not final completion.

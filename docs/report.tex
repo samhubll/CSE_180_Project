@@ -63,9 +63,11 @@ $[1,3,480,640]$ from $320\times240$ RGB. Matched-threshold trials retained
 $0.5$: lowering to $0.35$ did not recover distant side views;
 $0.65$ would suppress some recorded frontal scores. Ten-image criteria
 required at least $8/10$ recognition and $8/10$ localization within $0.5$ m.
-Controlled side repeats at $8.60$--$8.74$ m passed; a favorable frontal
-$19.96$ m case passed, whereas side views at $11.34$ and $13.94$ m missed.
-Near-$2.058$ m cropped views missed. These are conditional trials, not guarantees.
+Historical trials used the old $0.3$--$100$ m sensor-depth profile: side repeats
+at $8.60$--$8.74$ m and a favorable frontal $19.96$ m case passed, whereas side
+views at $11.34$ and $13.94$ m missed. The current node caps depth at $10$ m;
+those old trials do not validate current far-range localization. Coverage uses
+the conditional $2.7$--$8$ m model. Near-$2.058$ m cropped views missed.
 
 During the initial independent representative probe (\ReportProbeWall{} wall s),
 \ReportProcessedCount{} distinct accepted source-matched images gave \ReportRate.
@@ -95,13 +97,14 @@ Recorded home: \ReportHome. Return xy/yaw errors: \ReportReturn.
 Declared return gates are $0.25$ m and $0.10$ rad; stopped flag: \ReportStopped.
 
 \heading{Observed failures and limitations}
-An early smoke run timed out after $90.032$ wall s with no home or action:
-AMCL covariance near $-3\times10^{-11}$ was rejected as negative. A $10^{-9}$
-roundoff allowance fixed that check. Earlier unseeded person error reached
-$0.590$ m despite $10/10$ detections; no-motion updates did not fix it. Small
-covariance does not prove accuracy; scan/map residuals and localization epochs
-are checked. A partial-shelf view at $5.741$ m missed. Unknown-person success
-and full coverage require separate evidence; failed gates remain failed.
+The parent full attempt was cancelled at $47/592$ views after two confirmed
+extras: cropped-person box ROIs sampled background depth. This motivated the
+focused $10$ m cap; current full-route revalidation remains pending. Earlier
+unseeded person error reached $0.590$ m despite $10/10$ detections; no-motion
+updates did not fix it. Small covariance does not prove accuracy; scan/map
+residuals and localization epochs are checked. A partial-shelf view at $5.741$
+m missed. Unknown-person success and full coverage require separate evidence;
+failed gates remain failed.
 
 \newpage
 \begin{center}
