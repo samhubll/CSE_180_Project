@@ -1,0 +1,1228 @@
+{
+  "scope": "Read-only metadata/source inventory; no package script/build/compression/ROS/Git was run; excludes active runtime trees",
+  "recorded_utc": "2026-12-03T13:17:25.889943+00:00",
+  "workspace": "/MRTP/CSE180",
+  "project": "/MRTP/CSE180/src/CSE_180_Project",
+  "packages": [
+    {
+      "name": "search",
+      "source_path": "src/CSE_180_Project/search",
+      "package_xml_sha256": "1e1d4e90bcfe702d09063abba5e4f55a2bbbc718203b37115e533378730afe60",
+      "selected_regular_files": 44,
+      "selected_uncompressed_bytes": 542369,
+      "build_type": "ament_cmake",
+      "declared_dependencies": [
+        "action_msgs",
+        "ament_cmake",
+        "ament_cmake_gtest",
+        "ament_cmake_test",
+        "ament_lint_auto",
+        "ament_lint_common",
+        "gazeboenvs",
+        "geometry_msgs",
+        "launch_ros",
+        "launch_xml",
+        "lifecycle_msgs",
+        "nav2_controller",
+        "nav2_core",
+        "nav2_costmap_2d",
+        "nav2_minimal_tb4_description",
+        "nav2_msgs",
+        "nav_msgs",
+        "navigation",
+        "nlohmann_json",
+        "pluginlib",
+        "rcl_interfaces",
+        "rclcpp",
+        "rclcpp_action",
+        "rclcpp_lifecycle",
+        "ruby",
+        "rviz2",
+        "sensor_msgs",
+        "std_msgs",
+        "std_srvs",
+        "tf2",
+        "tf2_geometry_msgs",
+        "tf2_ros",
+        "vision_msgs",
+        "visualization_msgs",
+        "xacro"
+      ],
+      "selected_files": [
+        {
+          "path": "src/CSE_180_Project/search/CMakeLists.txt",
+          "bytes": 11056,
+          "sha256": "1e576d929fcae4bc3073b441d49f79cd95ebccd5ee8010f77b3cdefd341135ac"
+        },
+        {
+          "path": "src/CSE_180_Project/search/LICENSE",
+          "bytes": 11358,
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        },
+        {
+          "path": "src/CSE_180_Project/search/package.xml",
+          "bytes": 1775,
+          "sha256": "1e1d4e90bcfe702d09063abba5e4f55a2bbbc718203b37115e533378730afe60"
+        },
+        {
+          "path": "src/CSE_180_Project/search/stable_goal_checker_plugin.xml",
+          "bytes": 267,
+          "sha256": "a47e06c6742a2a970406e624a06e0b92763041bde4e01ff65b4e724d64b6b10b"
+        },
+        {
+          "path": "src/CSE_180_Project/search/config/people.rviz",
+          "bytes": 2215,
+          "sha256": "80da82e26d19f72ca3b104a949d809dec4517f59c93fe01f63415520ab753ce8"
+        },
+        {
+          "path": "src/CSE_180_Project/search/config/simulation_lifecycle.yaml",
+          "bytes": 434,
+          "sha256": "ce32ea7cef81acd3a96beb3c4d65dfb6f06e645e0dd2a5e8e74b8234393a564d"
+        },
+        {
+          "path": "src/CSE_180_Project/search/config/warehouse.yaml",
+          "bytes": 12888,
+          "sha256": "5387fb3ce87080f796c20789fd3af6d020ff469e59b7ce7776b8eee80855b7d3"
+        },
+        {
+          "path": "src/CSE_180_Project/search/description/calibration.json",
+          "bytes": 2164,
+          "sha256": "c80cbed440ad69558c777615da38e012dc26f41066f1e53bfeda1a2021982a21"
+        },
+        {
+          "path": "src/CSE_180_Project/search/description/README.md",
+          "bytes": 2263,
+          "sha256": "64dfa6b4512df56301e29eaa87c412dab466e893d9375db7839799e25af47444"
+        },
+        {
+          "path": "src/CSE_180_Project/search/include/search/coverage_plan.hpp",
+          "bytes": 6240,
+          "sha256": "eef3f912a685eebd3a47612b3f5fe7a6c7d1c1579729643fd449b1acd422409b"
+        },
+        {
+          "path": "src/CSE_180_Project/search/include/search/goal_stability.hpp",
+          "bytes": 2681,
+          "sha256": "6a3c55fdaff3eccf6caf4536242f5aede846c85e4c5e1dd30c2d054cd1b904cb"
+        },
+        {
+          "path": "src/CSE_180_Project/search/include/search/heading_feedback.hpp",
+          "bytes": 4009,
+          "sha256": "fa5558a6a20f3514d3160598ff57f0f3e59490a1fb3b240a2b44a44ebeb12ce3"
+        },
+        {
+          "path": "src/CSE_180_Project/search/include/search/localization_quality.hpp",
+          "bytes": 1905,
+          "sha256": "f49b461e450e8ea4cbf3660dc5e4e5b877c1c518bfb428e749c9100c64fb1ce2"
+        },
+        {
+          "path": "src/CSE_180_Project/search/include/search/localization_startup.hpp",
+          "bytes": 3115,
+          "sha256": "868085a804b57d89ad988e906003f0b6e4699d9010e3613e080f06d27f7fdc6a"
+        },
+        {
+          "path": "src/CSE_180_Project/search/include/search/mission.hpp",
+          "bytes": 9078,
+          "sha256": "0fc8e09699456ae56bf94a472ba9574065b482103b5554f8495d0dcfed4ae4f2"
+        },
+        {
+          "path": "src/CSE_180_Project/search/include/search/mission_controller.hpp",
+          "bytes": 8801,
+          "sha256": "e2a355f6beb608c9b04d26cdebb514618612cdb2056617a46647c8276a498707"
+        },
+        {
+          "path": "src/CSE_180_Project/search/include/search/perception.hpp",
+          "bytes": 3377,
+          "sha256": "7058ddb780c9cca8ba620fec2a1e5264e6c9c7ef23ff7cd7b5595013b5a5e701"
+        },
+        {
+          "path": "src/CSE_180_Project/search/include/search/stable_goal_checker.hpp",
+          "bytes": 968,
+          "sha256": "caea094a7e3a6b25ca6a50d0075f3a4d44794e856b6860710255057c9ee1436f"
+        },
+        {
+          "path": "src/CSE_180_Project/search/launch/warehouse.launch.xml",
+          "bytes": 4368,
+          "sha256": "1c5b07efa3ad66b2409218352a3c790ecfb6d5232bc24f3af8bd3cc9c4e521f2"
+        },
+        {
+          "path": "src/CSE_180_Project/search/src/localization_initializer.cpp",
+          "bytes": 7868,
+          "sha256": "91a991e157ed7e3e693d1d296c14bd617002d1abd362de56fbe45046bdcca424"
+        },
+        {
+          "path": "src/CSE_180_Project/search/src/localization_quality.cpp",
+          "bytes": 5280,
+          "sha256": "6fff006adc1ed578a42edeb32e233f680818077d7f5c5d47e619947a0bf2ff0f"
+        },
+        {
+          "path": "src/CSE_180_Project/search/src/mission.cpp",
+          "bytes": 17299,
+          "sha256": "431c7de83a944dfa0327b2b2264db0b080e3e02e0f57f58f9eec7e4e460d25a1"
+        },
+        {
+          "path": "src/CSE_180_Project/search/src/mission_controller.cpp",
+          "bytes": 84037,
+          "sha256": "b85b0cfa3f9d927e8ba576e357ca30d722f12b91da12ee079c6c2449c0dc485e"
+        },
+        {
+          "path": "src/CSE_180_Project/search/src/navigator_worker.cpp",
+          "bytes": 8659,
+          "sha256": "df4a0b29ab812eca09909971b0677a1981b411f66aa8bba8effa5a9ddcdb8d3d"
+        },
+        {
+          "path": "src/CSE_180_Project/search/src/perception.cpp",
+          "bytes": 12314,
+          "sha256": "a9f1c2bc4977bdf6c95c587f7260efa0723dfe7e7d11ce43556409af3f28a28a"
+        },
+        {
+          "path": "src/CSE_180_Project/search/src/search.cpp",
+          "bytes": 24187,
+          "sha256": "8040ece4009c48f7edb9a58706914d8b51c6c503c81e806a5551505ed8b2e619"
+        },
+        {
+          "path": "src/CSE_180_Project/search/src/stable_goal_checker.cpp",
+          "bytes": 3841,
+          "sha256": "3086612f25b31db2872e7cc3d8f9f1b7cc229471cb1fdb269b5bf80112b98a9e"
+        },
+        {
+          "path": "src/CSE_180_Project/search/test/check_coverage_paths.cpp",
+          "bytes": 6257,
+          "sha256": "e7fb8311b009e2e3d1853af8e13a8fa18e36041f2e8f5573ed1b6f8d44c5c03a"
+        },
+        {
+          "path": "src/CSE_180_Project/search/test/coverage_map.cpp",
+          "bytes": 67609,
+          "sha256": "236abaa549c1cbcdb0c7b14c3878cffac959523226fe8ec03b36b750167720f1"
+        },
+        {
+          "path": "src/CSE_180_Project/search/test/environment_probe.cpp",
+          "bytes": 38261,
+          "sha256": "32aca8dc4af13489d3cfbe938a1db08eefb9b5e78dc06600aeb9e5fc9bcc9cb3"
+        },
+        {
+          "path": "src/CSE_180_Project/search/test/live_probe.cpp",
+          "bytes": 12336,
+          "sha256": "dfcc80586e5bf2888c4b0ad711a9d43d42b4162e71d932630566809f9eab8fc4"
+        },
+        {
+          "path": "src/CSE_180_Project/search/test/range_probe.cpp",
+          "bytes": 22311,
+          "sha256": "6136781e24412f5d218897e9429da1b1117e3c05b5423e53bbb70918a258cfb0"
+        },
+        {
+          "path": "src/CSE_180_Project/search/test/score_mission.cpp",
+          "bytes": 10688,
+          "sha256": "0dc2e463f2aa46307460c6157ed254b4f348953c52448cfa1afa76e5716682e9"
+        },
+        {
+          "path": "src/CSE_180_Project/search/test/test_calibrated_description.rb",
+          "bytes": 4246,
+          "sha256": "3a429e1f92decf8decbc708f2950e123d80c112ad4953fd90d02d17fc3fa348a"
+        },
+        {
+          "path": "src/CSE_180_Project/search/test/test_coverage_plan.cpp",
+          "bytes": 14624,
+          "sha256": "4843fa1d319943836a2df2033da3f961a0ec9b3ed635acb7f096b40799b2cef0"
+        },
+        {
+          "path": "src/CSE_180_Project/search/test/test_goal_stability.cpp",
+          "bytes": 6918,
+          "sha256": "948efae99c256570aebd21f663d1498b8fa025a83fbc4510ee627c1389389700"
+        },
+        {
+          "path": "src/CSE_180_Project/search/test/test_heading_feedback.cpp",
+          "bytes": 7476,
+          "sha256": "ea79ab839f0d83c671f6be97518b0c628cc01d57735a3c7a443b5e4d1138b8d3"
+        },
+        {
+          "path": "src/CSE_180_Project/search/test/test_localization_quality.cpp",
+          "bytes": 8663,
+          "sha256": "781fb2dd8396ae1728042d32014f8a46dd15a52bb4de77964c84b113a321309d"
+        },
+        {
+          "path": "src/CSE_180_Project/search/test/test_localization_startup.cpp",
+          "bytes": 4338,
+          "sha256": "57671c4e43d7518c39c0358b1bb57ec42408b0e6abda9c99ac3f94d2607fcc76"
+        },
+        {
+          "path": "src/CSE_180_Project/search/test/test_mission.cpp",
+          "bytes": 50294,
+          "sha256": "fb5fd570404a327acb44496ac29336b975d8d31473293d965ee0730d0840bbff"
+        },
+        {
+          "path": "src/CSE_180_Project/search/test/test_perception.cpp",
+          "bytes": 16882,
+          "sha256": "a9d6593395e9a6c667146fe645a62ba759c70ff46b98151ffdb64828f03b41df"
+        },
+        {
+          "path": "src/CSE_180_Project/search/test/validation_fault.cpp",
+          "bytes": 9874,
+          "sha256": "3ada9bf7615890e6285283fbf287fc5ab6e7c5cf8a0a7f4294fe9626fb141e55"
+        },
+        {
+          "path": "src/CSE_180_Project/search/test/validation_initial_pose.cpp",
+          "bytes": 3663,
+          "sha256": "ebe6735523fc97d81b6f323f465b6187be24283b0233d282b360a267775b57c3"
+        },
+        {
+          "path": "src/CSE_180_Project/search/test/validation_motion.cpp",
+          "bytes": 5482,
+          "sha256": "e492c11ebeec8061cd1b6062866ffe969a193993e4281b47886c2c79c572d71f"
+        }
+      ]
+    },
+    {
+      "name": "detector",
+      "source_path": "src/CSE_180_Project/detector",
+      "package_xml_sha256": "1c32453912612d8cf493c1f7ec36f14271423eed42aed57496334c9bd3911a82",
+      "selected_regular_files": 10,
+      "selected_uncompressed_bytes": 26197,
+      "build_type": "ament_python",
+      "declared_dependencies": [
+        "ament_copyright",
+        "ament_flake8",
+        "ament_pep257",
+        "cv_bridge",
+        "python3-pytest",
+        "rclpy",
+        "sensor_msgs",
+        "vision_msgs"
+      ],
+      "selected_files": [
+        {
+          "path": "src/CSE_180_Project/detector/LICENSE",
+          "bytes": 11358,
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        },
+        {
+          "path": "src/CSE_180_Project/detector/package.xml",
+          "bytes": 776,
+          "sha256": "1c32453912612d8cf493c1f7ec36f14271423eed42aed57496334c9bd3911a82"
+        },
+        {
+          "path": "src/CSE_180_Project/detector/setup.cfg",
+          "bytes": 85,
+          "sha256": "c4658b09218a4566a67e32c98e907fd344ae9731ae9b7865043d320beec9751f"
+        },
+        {
+          "path": "src/CSE_180_Project/detector/setup.py",
+          "bytes": 784,
+          "sha256": "8a042843dfaec8d20319ba839dc2b8a914a42e96a771afefd86350bff3bf4084"
+        },
+        {
+          "path": "src/CSE_180_Project/detector/detector/detector_node.py",
+          "bytes": 10545,
+          "sha256": "c4acbf1e803aa535183a9a61af32ad2de2fed5f139ae6f9eaca268ac402e3652"
+        },
+        {
+          "path": "src/CSE_180_Project/detector/detector/__init__.py",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "src/CSE_180_Project/detector/resource/detector",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "src/CSE_180_Project/detector/test/test_copyright.py",
+          "bytes": 962,
+          "sha256": "ea71bbbc6247b5c14d176ed09f39ee274d563cc9b2ec355828ea451ceff31757"
+        },
+        {
+          "path": "src/CSE_180_Project/detector/test/test_flake8.py",
+          "bytes": 884,
+          "sha256": "37a813a0507f0ce51a2d0b57312d2cc078a0307a3ca85580ea801b0d2f9755d2"
+        },
+        {
+          "path": "src/CSE_180_Project/detector/test/test_pep257.py",
+          "bytes": 803,
+          "sha256": "e8b88d49ee296987b1b40069f81019b5fa09b1aa1bfee9a1faae45bb5cf53eda"
+        }
+      ]
+    },
+    {
+      "name": "gotogoal",
+      "source_path": "src/gotogoal",
+      "package_xml_sha256": "4e17074e9e9a126fd3a801fc878e3a6669750fbd94185ce11110074a82943e3c",
+      "selected_regular_files": 4,
+      "selected_uncompressed_bytes": 16687,
+      "build_type": "ament_cmake",
+      "declared_dependencies": [
+        "ament_cmake",
+        "ament_lint_auto",
+        "ament_lint_common",
+        "geometry_msgs",
+        "nav_msgs",
+        "rclcpp"
+      ],
+      "selected_files": [
+        {
+          "path": "src/gotogoal/CMakeLists.txt",
+          "bytes": 1048,
+          "sha256": "b82ab3d60713cfc1f73526f9757ad265437deac45330045eb6a24abf9a219a8d"
+        },
+        {
+          "path": "src/gotogoal/LICENSE",
+          "bytes": 11358,
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        },
+        {
+          "path": "src/gotogoal/package.xml",
+          "bytes": 726,
+          "sha256": "4e17074e9e9a126fd3a801fc878e3a6669750fbd94185ce11110074a82943e3c"
+        },
+        {
+          "path": "src/gotogoal/src/gotogoal.cpp",
+          "bytes": 3555,
+          "sha256": "368b49d5e222d448a4e054a2f53c2db6f5c1c2a895379742d3969661ec78bbc7"
+        }
+      ]
+    },
+    {
+      "name": "patrol",
+      "source_path": "src/patrol",
+      "package_xml_sha256": "3c8fab16a7acf2e3b5221ee94682933c413a732a876d28486761202aa0812886",
+      "selected_regular_files": 4,
+      "selected_uncompressed_bytes": 18699,
+      "build_type": "ament_cmake",
+      "declared_dependencies": [
+        "ament_cmake",
+        "ament_lint_auto",
+        "ament_lint_common",
+        "geometry_msgs",
+        "nav_msgs",
+        "rclcpp",
+        "sensor_msgs"
+      ],
+      "selected_files": [
+        {
+          "path": "src/patrol/CMakeLists.txt",
+          "bytes": 1085,
+          "sha256": "cea3ae44e720b9a7660034e2b78386d5088b8ac948f238f3005c262768890b22"
+        },
+        {
+          "path": "src/patrol/LICENSE",
+          "bytes": 11358,
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        },
+        {
+          "path": "src/patrol/package.xml",
+          "bytes": 755,
+          "sha256": "3c8fab16a7acf2e3b5221ee94682933c413a732a876d28486761202aa0812886"
+        },
+        {
+          "path": "src/patrol/src/patrol.cpp",
+          "bytes": 5501,
+          "sha256": "b33028f46922c9287a2b4c4d5c06bc2695b8ab61f2d873dcd3dcbf019e6f0f21"
+        }
+      ]
+    },
+    {
+      "name": "safedrive",
+      "source_path": "src/safedrive",
+      "package_xml_sha256": "511aec14b0a862558c63b961033c949e860f3dc44edbdc25c7d0eff36129794a",
+      "selected_regular_files": 4,
+      "selected_uncompressed_bytes": 15401,
+      "build_type": "ament_cmake",
+      "declared_dependencies": [
+        "ament_cmake",
+        "ament_lint_auto",
+        "ament_lint_common",
+        "geometry_msgs",
+        "rclcpp"
+      ],
+      "selected_files": [
+        {
+          "path": "src/safedrive/CMakeLists.txt",
+          "bytes": 1012,
+          "sha256": "d21c8b23a5f1baaf5b3ed1d49dae72d3ea4694bb9bfbdab0e66f0faa096e0efd"
+        },
+        {
+          "path": "src/safedrive/LICENSE",
+          "bytes": 11358,
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        },
+        {
+          "path": "src/safedrive/package.xml",
+          "bytes": 699,
+          "sha256": "511aec14b0a862558c63b961033c949e860f3dc44edbdc25c7d0eff36129794a"
+        },
+        {
+          "path": "src/safedrive/src/safedrive.cpp",
+          "bytes": 2332,
+          "sha256": "0676919da6509a4d903c0dc336c5c599a6d50e063bc205535820d800d0b6af41"
+        }
+      ]
+    },
+    {
+      "name": "scout",
+      "source_path": "src/scout",
+      "package_xml_sha256": "81bb44923684f0dfca56189cdd3d0d48abdeda99a1648c1fac9e11cab8627f6c",
+      "selected_regular_files": 4,
+      "selected_uncompressed_bytes": 21474,
+      "build_type": "ament_cmake",
+      "declared_dependencies": [
+        "ament_cmake",
+        "ament_lint_auto",
+        "ament_lint_common",
+        "geometry_msgs",
+        "rclcpp",
+        "sensor_msgs",
+        "tf2",
+        "tf2_geometry_msgs",
+        "tf2_ros"
+      ],
+      "selected_files": [
+        {
+          "path": "src/scout/CMakeLists.txt",
+          "bytes": 1229,
+          "sha256": "65f475ef9c16f65e19d46b49f27886ab8f21d68c03f25803932ee626e05d4d8b"
+        },
+        {
+          "path": "src/scout/LICENSE",
+          "bytes": 11358,
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        },
+        {
+          "path": "src/scout/package.xml",
+          "bytes": 818,
+          "sha256": "81bb44923684f0dfca56189cdd3d0d48abdeda99a1648c1fac9e11cab8627f6c"
+        },
+        {
+          "path": "src/scout/src/scout.cpp",
+          "bytes": 8069,
+          "sha256": "fc5a06225cba4df8929f977dd565207a940c26073c00259385911e8770d24a9d"
+        }
+      ]
+    }
+  ],
+  "whole_workspace_selected_regular_files": 807,
+  "whole_workspace_selected_uncompressed_bytes": 42508935,
+  "source_symlinks": [],
+  "all_selected_symlinks": [],
+  "external_source_symlinks": [],
+  "pruned_directory_roots": [
+    "build",
+    "install",
+    "log",
+    "setup-logs",
+    "src/CSE_180_Project/.git",
+    "src/CSE_180_Project/log",
+    "src/CSE_180_Project/setup-logs",
+    "src/CSE_180_Project/detector/.pytest_cache",
+    "src/CSE_180_Project/detector/__pycache__",
+    "src/CSE_180_Project/detector/detector/__pycache__",
+    "src/CSE_180_Project/detector/test/__pycache__"
+  ],
+  "required_source_resource_checks": [
+    {
+      "path": "search/CMakeLists.txt",
+      "exists": true,
+      "selected_by_current_exclusions": true,
+      "bytes": 11056
+    },
+    {
+      "path": "search/package.xml",
+      "exists": true,
+      "selected_by_current_exclusions": true,
+      "bytes": 1775
+    },
+    {
+      "path": "search/stable_goal_checker_plugin.xml",
+      "exists": true,
+      "selected_by_current_exclusions": true,
+      "bytes": 267
+    },
+    {
+      "path": "search/include/search/coverage_plan.hpp",
+      "exists": true,
+      "selected_by_current_exclusions": true,
+      "bytes": 6240
+    },
+    {
+      "path": "search/description/calibration.json",
+      "exists": true,
+      "selected_by_current_exclusions": true,
+      "bytes": 2164
+    },
+    {
+      "path": "search/config/warehouse.yaml",
+      "exists": true,
+      "selected_by_current_exclusions": true,
+      "bytes": 12888
+    },
+    {
+      "path": "search/config/simulation_lifecycle.yaml",
+      "exists": true,
+      "selected_by_current_exclusions": true,
+      "bytes": 434
+    },
+    {
+      "path": "search/config/people.rviz",
+      "exists": true,
+      "selected_by_current_exclusions": true,
+      "bytes": 2215
+    },
+    {
+      "path": "search/launch/warehouse.launch.xml",
+      "exists": true,
+      "selected_by_current_exclusions": true,
+      "bytes": 4368
+    },
+    {
+      "path": "detector/setup.py",
+      "exists": true,
+      "selected_by_current_exclusions": true,
+      "bytes": 784
+    },
+    {
+      "path": "detector/setup.cfg",
+      "exists": true,
+      "selected_by_current_exclusions": true,
+      "bytes": 85
+    },
+    {
+      "path": "detector/package.xml",
+      "exists": true,
+      "selected_by_current_exclusions": true,
+      "bytes": 776
+    },
+    {
+      "path": "detector/resource/detector",
+      "exists": true,
+      "selected_by_current_exclusions": true,
+      "bytes": 0
+    },
+    {
+      "path": "detector/detector/detector_node.py",
+      "exists": true,
+      "selected_by_current_exclusions": true,
+      "bytes": 10545
+    },
+    {
+      "path": "scripts/ros-env.bash",
+      "exists": true,
+      "selected_by_current_exclusions": true,
+      "bytes": 745
+    },
+    {
+      "path": "scripts/project.sh",
+      "exists": true,
+      "selected_by_current_exclusions": true,
+      "bytes": 2088
+    },
+    {
+      "path": "scripts/setup-detector.sh",
+      "exists": true,
+      "selected_by_current_exclusions": true,
+      "bytes": 750
+    },
+    {
+      "path": "requirements-detector.txt",
+      "exists": true,
+      "selected_by_current_exclusions": true,
+      "bytes": 151
+    },
+    {
+      "path": "docs/report.tex",
+      "exists": true,
+      "selected_by_current_exclusions": true,
+      "bytes": 7699
+    },
+    {
+      "path": "docs/assets/coverage-plan.png",
+      "exists": true,
+      "selected_by_current_exclusions": true,
+      "bytes": 353442
+    },
+    {
+      "path": "scripts/report-data.rb",
+      "exists": true,
+      "selected_by_current_exclusions": true,
+      "bytes": 12525
+    },
+    {
+      "path": "scripts/render-report.sh",
+      "exists": true,
+      "selected_by_current_exclusions": true,
+      "bytes": 2766
+    },
+    {
+      "path": "scripts/package-workspace.sh",
+      "exists": true,
+      "selected_by_current_exclusions": true,
+      "bytes": 9541
+    },
+    {
+      "path": "README.md",
+      "exists": true,
+      "selected_by_current_exclusions": true,
+      "bytes": 7792
+    },
+    {
+      "path": "SETUP.md",
+      "exists": true,
+      "selected_by_current_exclusions": true,
+      "bytes": 20085
+    },
+    {
+      "path": "docs/demo-checklist.md",
+      "exists": true,
+      "selected_by_current_exclusions": true,
+      "bytes": 5501
+    },
+    {
+      "path": "docs/validation-tools/COLCON_IGNORE",
+      "exists": true,
+      "selected_by_current_exclusions": true,
+      "bytes": 0
+    }
+  ],
+  "missing_required_source_resources": [],
+  "actual_report_pdf": {
+    "path": "/MRTP/CSE180/src/CSE_180_Project/docs/report.pdf",
+    "exists": false
+  },
+  "other_project_PDFs": [],
+  "archived_helper_sources": {
+    "native_pose_capture.cpp": {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/validation-tools/native_pose_capture.cpp",
+      "bytes": 26001,
+      "sha256": "e84b8a6e0c76e8f66785c25261ef9fdb0a995e0ae148bc5897290448b257351f",
+      "selected_for_ZIP": true,
+      "closed_E6_collector_source_sha256": "e84b8a6e0c76e8f66785c25261ef9fdb0a995e0ae148bc5897290448b257351f",
+      "matches_actual_closed_collector_source": true
+    },
+    "source_image_capture.cpp": {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/validation-tools/source_image_capture.cpp",
+      "bytes": 46720,
+      "sha256": "ee75e17bf1f6d0ce271bc31298eeb427a6503f46bc834716e15107a4b7d858a8",
+      "selected_for_ZIP": true,
+      "closed_E6_collector_source_sha256": "2dd50ca11623a0669b6a11deae69bfe6d6b3186d2b858e4ed142f6195eb7998f",
+      "matches_actual_closed_collector_source": false
+    },
+    "source_image_capture_v5.cpp": {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/validation-tools/source_image_capture_v5.cpp",
+      "bytes": 49200,
+      "sha256": "2dd50ca11623a0669b6a11deae69bfe6d6b3186d2b858e4ed142f6195eb7998f",
+      "selected_for_ZIP": true,
+      "closed_E6_collector_source_sha256": "2dd50ca11623a0669b6a11deae69bfe6d6b3186d2b858e4ed142f6195eb7998f",
+      "matches_actual_closed_collector_source": true
+    },
+    "environment_history_probe.cpp": {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/validation-tools/environment_history_probe.cpp",
+      "bytes": 56510,
+      "sha256": "ff7708afb447d5d3ed5afbb2f997cf5a29fd17ce5323d203fa9521558f6b3c02",
+      "selected_for_ZIP": true,
+      "closed_E6_collector_source_sha256": "ff7708afb447d5d3ed5afbb2f997cf5a29fd17ce5323d203fa9521558f6b3c02",
+      "matches_actual_closed_collector_source": true
+    },
+    "offline-bag-cdr.rb": {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/validation-tools/offline-bag-cdr.rb",
+      "bytes": 3179,
+      "sha256": "159fa8ce8d68a6d23b6c70b34b2ad1656156d547195816a9ce28ecd6da220ec6",
+      "selected_for_ZIP": true
+    },
+    "CMakeLists.txt": {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/validation-tools/CMakeLists.txt",
+      "bytes": 8137,
+      "sha256": "7f7fcc2e1182a30e0e1a73baf53cf2345d025017963f9f8371d0f038ef780a26",
+      "selected_for_ZIP": true
+    }
+  },
+  "external_dependencies": [
+    {
+      "path": "/opt/ros/jazzy/setup.bash",
+      "exists": true,
+      "kind": "file",
+      "archived_by_workspace_script": false
+    },
+    {
+      "path": "/MRTP/MRTP/install/setup.bash",
+      "exists": true,
+      "kind": "file",
+      "archived_by_workspace_script": false
+    },
+    {
+      "path": "/opt/cse180-project-venv/bin/python3",
+      "exists": true,
+      "kind": "file",
+      "archived_by_workspace_script": false
+    },
+    {
+      "path": "/opt/cse180-models/yolov8n.pt",
+      "exists": true,
+      "kind": "file",
+      "archived_by_workspace_script": false
+    },
+    {
+      "path": "/root/.gz/fuel/fuel.gazebosim.org",
+      "exists": true,
+      "kind": "directory",
+      "archived_by_workspace_script": false
+    },
+    {
+      "path": "/opt/ros/jazzy/share/nav2_minimal_tb4_sim/worlds/warehouse.sdf",
+      "exists": true,
+      "kind": "file",
+      "archived_by_workspace_script": false
+    },
+    {
+      "path": "/opt/ros/jazzy/share/nav2_bringup/maps/warehouse.yaml",
+      "exists": true,
+      "kind": "file",
+      "archived_by_workspace_script": false
+    }
+  ],
+  "dependency_CMake_cache_paths": {
+    "navigation_DIR": "/MRTP/MRTP/install/navigation/share/navigation/cmake",
+    "nav2_minimal_tb4_description_DIR": "/opt/ros/jazzy/share/nav2_minimal_tb4_description/cmake",
+    "nav2_core_DIR": "/opt/ros/jazzy/share/nav2_core/cmake"
+  },
+  "packaging_command_dependencies": {
+    "zip": "/usr/bin/zip",
+    "unzip": "/usr/bin/unzip",
+    "ruby": "/usr/bin/ruby",
+    "timeout": "/usr/bin/timeout",
+    "sha256sum": "/usr/bin/sha256sum",
+    "pdflatex": "/usr/bin/pdflatex",
+    "pdfinfo": "/usr/bin/pdfinfo",
+    "pdftoppm": "/usr/bin/pdftoppm"
+  },
+  "selected_ancillary_workspace_files": [
+    {
+      "path": "Lab4-console.txt",
+      "bytes": 1130
+    },
+    {
+      "path": "Lab4-results.txt",
+      "bytes": 7488
+    },
+    {
+      "path": "README-scout.txt",
+      "bytes": 2834
+    },
+    {
+      "path": "Scout-report.txt",
+      "bytes": 11784
+    },
+    {
+      "path": ".vscode/settings.json",
+      "bytes": 136
+    },
+    {
+      "path": "scout_evidence/bridge_configuration_source.txt",
+      "bytes": 1641
+    },
+    {
+      "path": "scout_evidence/clock-experiment.json",
+      "bytes": 3258
+    },
+    {
+      "path": "scout_evidence/Clock-experiment.txt",
+      "bytes": 3408
+    },
+    {
+      "path": "scout_evidence/concurrent-commands.txt",
+      "bytes": 732
+    },
+    {
+      "path": "scout_evidence/concurrent-odom.txt",
+      "bytes": 120584
+    },
+    {
+      "path": "scout_evidence/concurrent-tf-odom.txt",
+      "bytes": 2370
+    },
+    {
+      "path": "scout_evidence/frames_2026-10-28_19.45.23.gv",
+      "bytes": 6000
+    },
+    {
+      "path": "scout_evidence/frames_2026-10-28_19.45.23.pdf",
+      "bytes": 21167
+    },
+    {
+      "path": "scout_evidence/frame_publishers_audit.json",
+      "bytes": 17292
+    },
+    {
+      "path": "scout_evidence/frame_publishers_audit.txt",
+      "bytes": 531
+    },
+    {
+      "path": "scout_evidence/interface_laser_scan.command.txt",
+      "bytes": 47
+    },
+    {
+      "path": "scout_evidence/interface_laser_scan.txt",
+      "bytes": 1670
+    },
+    {
+      "path": "scout_evidence/interface_odometry.command.txt",
+      "bytes": 43
+    },
+    {
+      "path": "scout_evidence/interface_odometry.txt",
+      "bytes": 1050
+    },
+    {
+      "path": "scout_evidence/interface_twist.command.txt",
+      "bytes": 45
+    },
+    {
+      "path": "scout_evidence/interface_twist.txt",
+      "bytes": 182
+    },
+    {
+      "path": "scout_evidence/isolated-results.json",
+      "bytes": 28761
+    },
+    {
+      "path": "scout_evidence/isolated-scout.log",
+      "bytes": 1485
+    },
+    {
+      "path": "scout_evidence/isolated-summary.json",
+      "bytes": 961
+    },
+    {
+      "path": "scout_evidence/live-check-console.txt",
+      "bytes": 3370
+    },
+    {
+      "path": "scout_evidence/live-results.json",
+      "bytes": 4224
+    },
+    {
+      "path": "scout_evidence/no-sim-time-scout.log",
+      "bytes": 785
+    },
+    {
+      "path": "scout_evidence/node_info_amcl.command.txt",
+      "bytes": 22
+    },
+    {
+      "path": "scout_evidence/node_info_amcl.txt",
+      "bytes": 1730
+    },
+    {
+      "path": "scout_evidence/node_info_bridge_ros_gz.command.txt",
+      "bytes": 31
+    },
+    {
+      "path": "scout_evidence/node_info_bridge_ros_gz.txt",
+      "bytes": 1158
+    },
+    {
+      "path": "scout_evidence/node_info_robot_state_publisher.command.txt",
+      "bytes": 39
+    },
+    {
+      "path": "scout_evidence/node_info_robot_state_publisher.txt",
+      "bytes": 1074
+    },
+    {
+      "path": "scout_evidence/node_list.command.txt",
+      "bytes": 16
+    },
+    {
+      "path": "scout_evidence/node_list.txt",
+      "bytes": 604
+    },
+    {
+      "path": "scout_evidence/odom_once.command.txt",
+      "bytes": 30
+    },
+    {
+      "path": "scout_evidence/odom_once.txt",
+      "bytes": 1052
+    },
+    {
+      "path": "scout_evidence/package-checks.txt",
+      "bytes": 51
+    },
+    {
+      "path": "scout_evidence/readiness_odom.txt",
+      "bytes": 109
+    },
+    {
+      "path": "scout_evidence/robot_odometry_source.txt",
+      "bytes": 1763
+    },
+    {
+      "path": "scout_evidence/scan_once.command.txt",
+      "bytes": 60
+    },
+    {
+      "path": "scout_evidence/scan_once.txt",
+      "bytes": 3608
+    },
+    {
+      "path": "scout_evidence/scout-console.txt",
+      "bytes": 867
+    },
+    {
+      "path": "scout_evidence/simulation.log",
+      "bytes": 62982
+    },
+    {
+      "path": "scout_evidence/start-odom.txt",
+      "bytes": 1023
+    },
+    {
+      "path": "scout_evidence/start-pose-and-extrinsic.json",
+      "bytes": 2577
+    },
+    {
+      "path": "scout_evidence/teleop-console.txt",
+      "bytes": 2958
+    },
+    {
+      "path": "scout_evidence/TF-exploration.txt",
+      "bytes": 7795
+    },
+    {
+      "path": "scout_evidence/tf2_echo_base_link_rplidar_link.command.txt",
+      "bytes": 50
+    },
+    {
+      "path": "scout_evidence/tf2_echo_base_link_rplidar_link.txt",
+      "bytes": 2498
+    },
+    {
+      "path": "scout_evidence/tf2_echo_odom_base_link.command.txt",
+      "bytes": 42
+    },
+    {
+      "path": "scout_evidence/tf2_echo_odom_base_link.txt",
+      "bytes": 2523
+    },
+    {
+      "path": "scout_evidence/topic_info_cmd_vel.command.txt",
+      "bytes": 29
+    },
+    {
+      "path": "scout_evidence/topic_info_cmd_vel.txt",
+      "bytes": 1396
+    },
+    {
+      "path": "scout_evidence/topic_info_odom.command.txt",
+      "bytes": 26
+    },
+    {
+      "path": "scout_evidence/topic_info_odom.txt",
+      "bytes": 1395
+    },
+    {
+      "path": "scout_evidence/topic_info_scan.command.txt",
+      "bytes": 26
+    },
+    {
+      "path": "scout_evidence/topic_info_scan.txt",
+      "bytes": 2323
+    },
+    {
+      "path": "scout_evidence/topic_info_tf.command.txt",
+      "bytes": 24
+    },
+    {
+      "path": "scout_evidence/topic_info_tf.txt",
+      "bytes": 5387
+    },
+    {
+      "path": "scout_evidence/topic_info_tf_static.command.txt",
+      "bytes": 31
+    },
+    {
+      "path": "scout_evidence/topic_info_tf_static.txt",
+      "bytes": 5063
+    },
+    {
+      "path": "scout_evidence/topic_list.command.txt",
+      "bytes": 20
+    },
+    {
+      "path": "scout_evidence/topic_list.txt",
+      "bytes": 4958
+    },
+    {
+      "path": "scout_evidence/view_frames.command.txt",
+      "bytes": 32
+    },
+    {
+      "path": "scout_evidence/view_frames.txt",
+      "bytes": 6637
+    },
+    {
+      "path": "scout_evidence/clock-probe-ros-logs/scout_1642_1793217045155.log",
+      "bytes": 785
+    },
+    {
+      "path": "scout_evidence/isolated-ros-logs/scout_1424_1793216866789.log",
+      "bytes": 1186
+    }
+  ],
+  "archive_created": false,
+  "G3_pass_claimed": false,
+  "external_static_warehouse_asset_URIs": [
+    "\n        https://fuel.gazebosim.org/1.0/MovAi/models/shelf\n      ",
+    "\n        https://fuel.gazebosim.org/1.0/MovAi/models/shelf_big\n      ",
+    "\n        https://fuel.gazebosim.org/1.0/OpenRobotics/models/Chair\n      ",
+    "\n        https://fuel.gazebosim.org/1.0/OpenRobotics/models/Table\n      ",
+    "\n        https://fuel.gazebosim.org/1.0/OpenRobotics/models/Warehouse\n      ",
+    "\n        https://fuel.gazebosim.org/1.0/OpenRobotics/models/foldable_chair\n      ",
+    "\n      https://fuel.gazebosim.org/1.0/OpenRobotics/models/Jersey Barrier\n      ",
+    "\n      https://fuel.gazebosim.org/1.0/OpenRobotics/models/MaleVisitorOnPhone\n      ",
+    "\n      https://fuel.gazebosim.org/1.0/plateau/models/Casual female\n      "
+  ],
+  "external_calibrated_upstream_xacros": [
+    {
+      "path": "/opt/ros/jazzy/share/nav2_minimal_tb4_description/urdf/icreate/bumper.urdf.xacro",
+      "exists": true,
+      "matches_pinned_hash": true
+    },
+    {
+      "path": "/opt/ros/jazzy/share/nav2_minimal_tb4_description/urdf/icreate/caster.urdf.xacro",
+      "exists": true,
+      "matches_pinned_hash": true
+    },
+    {
+      "path": "/opt/ros/jazzy/share/nav2_minimal_tb4_description/urdf/icreate/common_properties.urdf.xacro",
+      "exists": true,
+      "matches_pinned_hash": true
+    },
+    {
+      "path": "/opt/ros/jazzy/share/nav2_minimal_tb4_description/urdf/icreate/create3.urdf.xacro",
+      "exists": true,
+      "matches_pinned_hash": true
+    },
+    {
+      "path": "/opt/ros/jazzy/share/nav2_minimal_tb4_description/urdf/icreate/sensors/imu.urdf.xacro",
+      "exists": true,
+      "matches_pinned_hash": true
+    },
+    {
+      "path": "/opt/ros/jazzy/share/nav2_minimal_tb4_description/urdf/icreate/wheel.urdf.xacro",
+      "exists": true,
+      "matches_pinned_hash": true
+    },
+    {
+      "path": "/opt/ros/jazzy/share/nav2_minimal_tb4_description/urdf/sensors/camera_bracket.urdf.xacro",
+      "exists": true,
+      "matches_pinned_hash": true
+    },
+    {
+      "path": "/opt/ros/jazzy/share/nav2_minimal_tb4_description/urdf/sensors/oakd.urdf.xacro",
+      "exists": true,
+      "matches_pinned_hash": true
+    },
+    {
+      "path": "/opt/ros/jazzy/share/nav2_minimal_tb4_description/urdf/sensors/rplidar.urdf.xacro",
+      "exists": true,
+      "matches_pinned_hash": true
+    },
+    {
+      "path": "/opt/ros/jazzy/share/nav2_minimal_tb4_description/urdf/standard/tower_sensor_plate.urdf.xacro",
+      "exists": true,
+      "matches_pinned_hash": true
+    },
+    {
+      "path": "/opt/ros/jazzy/share/nav2_minimal_tb4_description/urdf/standard/tower_standoff.urdf.xacro",
+      "exists": true,
+      "matches_pinned_hash": true
+    },
+    {
+      "path": "/opt/ros/jazzy/share/nav2_minimal_tb4_description/urdf/standard/turtlebot4.urdf.xacro",
+      "exists": true,
+      "matches_pinned_hash": true
+    },
+    {
+      "path": "/opt/ros/jazzy/share/nav2_minimal_tb4_description/urdf/standard/weight_block.urdf.xacro",
+      "exists": true,
+      "matches_pinned_hash": true
+    }
+  ],
+  "private_validation_packet_readiness": [
+    {
+      "path": "/tmp/cse180-e7-long-view-depth10-9df-prep-20261203",
+      "exists": true,
+      "purpose": "D4 source snapshots/private delta/CMake/identity/20-image10sim policy",
+      "inside_workspace": false,
+      "included_by_package_script": false,
+      "only_directory_metadata_inspected_by_this_audit": true
+    },
+    {
+      "path": "/tmp/cse180-e7-stop53-current-d4-run-20261203",
+      "exists": true,
+      "purpose": "current single-female stop53 owned capture wrapper/bindings/pure checks",
+      "inside_workspace": false,
+      "included_by_package_script": false,
+      "only_directory_metadata_inspected_by_this_audit": true
+    },
+    {
+      "path": "/tmp/cse180-depth10-smoke16-closed-audit-9df-20261203",
+      "exists": true,
+      "purpose": "explicit cap10 C++ ROI replay/CMake plus source-TF/raw RGB/depth decoder and analysis",
+      "inside_workspace": false,
+      "included_by_package_script": false,
+      "only_directory_metadata_inspected_by_this_audit": true
+    },
+    {
+      "path": "/tmp/cse180-depth10-E6-close-pair02-closed-analysis-20261203",
+      "exists": true,
+      "purpose": "actual E6 local adapter null correction, source-corroboration/Native/scoring analysis and visual receipts",
+      "inside_workspace": false,
+      "included_by_package_script": false,
+      "only_directory_metadata_inspected_by_this_audit": true
+    },
+    {
+      "path": "/tmp/cse180-depth10-F4-armed-prephase-v3-static-20261203",
+      "exists": true,
+      "purpose": "current F4 armed-prephase wrapper; extracted arming helper already staged",
+      "inside_workspace": false,
+      "included_by_package_script": false,
+      "only_directory_metadata_inspected_by_this_audit": true
+    },
+    {
+      "path": "/tmp/cse180-depth10-positive-faults-v2-static-20261203",
+      "exists": true,
+      "purpose": "current positive F3/F6 source-bound context/fixture capture wrappers; generic fault sources staged separately",
+      "inside_workspace": false,
+      "included_by_package_script": false,
+      "only_directory_metadata_inspected_by_this_audit": true
+    },
+    {
+      "path": "/tmp/cse180-full-default-v15-depth10-lineage-20261203",
+      "exists": true,
+      "purpose": "latest full-v15 owned capture/guards/protocol source packet; actual full result remains separate",
+      "inside_workspace": false,
+      "included_by_package_script": false,
+      "only_directory_metadata_inspected_by_this_audit": true
+    }
+  ],
+  "report_render_command": "bash scripts/render-report.sh FULL.json DEFAULT_WORLD_SCORE.json ENV.json COVERAGE.json docs/report.pdf",
+  "supported_final_package_command": "bash scripts/package-workspace.sh",
+  "no_extracted_build_is_final_acceptance": false,
+  "script_report_path_guard_limitation": "Archive path guard accepts any project PDF. Final acceptance still requires the actual <=2-page docs/report.pdf and its inspected provenance; no placeholder/draft PDF may be substituted.",
+  "current_missing_or_unverified_inputs": [
+    "Actual current-source default full-run mission/score/environment/coverage inputs for the report, final PDF/provenance/page renders and visual inspection",
+    "Source-only durable copies/build/rebase recipes for selected current /tmp validation packets needed to reproduce cited validation; ignored setup-logs archives are not included by this ZIP",
+    "Actual final ZIP/hash/integrity/expected-path receipts and separate all-six-package extraction build from final contents",
+    "Current-source final acceptance results; historical source-build/checkpoint ZIP results do not establish these checks"
+  ],
+  "current_project_source_identity": "9df914eff7fb3b392d304bee9d4e5b49290f95eeb15444d72a981e563c8bdb82",
+  "package_source_hashing_scope": "All70 selected regular source-package files, about641kB; no large raw/model/archive content hashed.",
+  "packaging_script": {
+    "path": "scripts/package-workspace.sh",
+    "sha256": "d957d15359fa841c7f1150f3b16d113d7ae8e3b4d771e99269aef70b493872f2",
+    "executed_by_this_review": false,
+    "default_external_MRTP": "/MRTP/MRTP",
+    "default_output_directory": "/MRTP/submissions",
+    "default_extracted_build_timeout_wall_sec": 2400,
+    "supported_command": "bash scripts/package-workspace.sh",
+    "no_extracted_build_option_returns_incomplete": true
+  },
+  "portable_project_environment_note": "package-workspace.sh sources the explicit external MRTP overlay for its extraction build. To run scripts/project.sh manually from a relocated extraction, set CSE180_MRTP_SETUP=/MRTP/MRTP/install/setup.bash because its default otherwise expects sibling ../MRTP."
+}
