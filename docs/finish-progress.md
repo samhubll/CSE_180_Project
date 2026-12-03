@@ -12,14 +12,14 @@ runs and use a new evidence path for each attempt.
 [implemented; parent qualified] Mission and short scan/home runs
 [parent passed; current-source repeat pending] Basic fault runs
    |
-   +--> YOU ARE HERE: depth-limit fix built; live 16-view regression recording
+   +--> YOU ARE HERE: exact cropped-point regression (second 16-view run)
    |
 [retry pending] Full default mission: 74 stops / 592 views, scoring and home
 [todo] Remaining positive-input and localization-epoch fault cases
 [todo] Obstacle response and close-person merge diagnostic
 [todo] Resolve or justify remaining coverage gaps
 [todo] Full added-person mission with a second legitimate starting pose
-[todo] Actual RViz markers and Gazebo-motion observation
+[done on current 9df] Actual RViz markers and Gazebo-motion observation
 [todo] Actual <=2-page report, rendering and visual inspection
 [todo] Whole six-package workspace ZIP, extraction and fresh build
 [todo] Final conjunctive 34-gate acceptance test
@@ -35,8 +35,8 @@ unit, preserving failures and keeping raw logs out of Git.
 
 | Work | Current observed state |
 | --- | --- |
-| Build and scoped checks | Current candidate `9df914ef` (`b07e910`) applies the 10 m localization-depth default. The prescribed build and scoped checks passed 218 Search tests and 3 detector tests with one existing skip. Live regression, current-source qualifications, faults and full runs remain pending. [Receipt](localization-depth-limit-candidate-20261203.md). |
-| Perception | Source-time C++ implementation retained. Historical parent-a956 frontal fixtures produced finite localizations and a visible stable-ID marker. The first parent full attempt exposed background-depth extras. Current 9df live regression is recording; no current live pass is claimed. |
+| Build and scoped checks | Current candidate `9df914ef` (`b07e910`) applies the 10 m localization-depth default. The prescribed build and scoped checks passed 218 Search tests and 3 detector tests with one existing skip. First16/home runtime completed; independent audit and the exact cropped-point second run are pending. Faults and full runs remain pending. [Receipt](localization-depth-limit-candidate-20261203.md). |
+| Perception | Source-time C++ implementation retained. Historical parent-a956 frontal fixtures produced finite localizations and a visible stable-ID marker. The first parent full attempt exposed background-depth extras. Current 9df first16/home runtime completed with one confirmed track from96images. Independent raw/source/accuracy audit and second exact-point run remain pending. |
 | Transit, scan, return integration | Historical parent a956 passed both closed16-view/home short qualifications: credited Native xy maxima0.058115/0.064229m, all captures/source guards/stopped cleanup/actual7restore passed. [Measured record](amcl-lfp-proposal-repeated-short-validation-20261203.md). These sequential shorts prove no positive person, full route or complete coverage; earlier failures remain historical. |
 | Full default search | **0 completed**; [first attempt](full-attempt01-background-depth-20261203.md) cancelled47/592 after two confirmed background-depth extras. Clean stopped/cancelled capture retained; bounded-depth fix and fresh full run pending. |
 | Combined unknown-person/second-home search | **0 completed**; declared five-person full run pending. |
@@ -126,3 +126,5 @@ full missions, positive-input faults, coverage resolution, report and final ZIP
 remain required.
 
 Current live regression uses the unchanged existing route at indices 5–6, two stops and 16 views, with ordinary C++ navigation and return to its actual localized start. The continuing world retains the parent a956 launch context; new Search/detector owners use 9df. The predeclared protocol requires closed raw camera/depth/TF capture, independent credited robot-pose checks, visible finite person localization, no unmatched confirmed tracks, actual home/stopped cleanup and seven-parameter restoration. Results remain pending until those checks finish. Runtime evidence: `/tmp/cse180-validation/20261203-depth10-live-regression-01`.
+
+Observed current9df GUI evidence now supports G4: actual RViz map/localization/green marker and two Gazebo robot views during C++home return were inspected. See [the record](depth10-gui-observation-20261203.md). First adjacent-stop runtime closed with all six owned exits0 and no survivors; the second normal16-view run at indices4–5 is recording. The first protocol's imprecise failure-stop description is explicitly corrected in the second protocol; original evidence is retained.

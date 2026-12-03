@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "gate_id": "G4",
+  "status": "PASS",
+  "source_identity": "d7a069b7a8c2c703fc39720d019685d9112e17e747b225e27687180854cbdd2b",
+  "source_commit": "c9eee668adf01134eb5428fdb3801e063a9867d6",
+  "scenario_id": "observed-demo",
+  "observed_at_utc": "2026-12-02T13:29:15.140555Z",
+  "summary": "Root visually inspected actual map/localization/greenconfirmedmarker and Gazebo controlledturn sequence; nativeC++ recorded.495radmotion; bothMRTPactions succeeded. Separate fromfullmission.",
+  "evidence": [
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/assets/hour-demo-confirmed.png",
+      "sha256": "ed2762172395d020ff8b3ddc9a3bd1895aded9db2605290a449599febfc49ac1",
+      "bytes": 493229
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/assets/hour-demo-turn.png",
+      "sha256": "56f6f07cc08dbe89e1ce463faf1cb510bae39fd72369bb6e5fb8efc19e177b29",
+      "bytes": 493394
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-hour-frontal-stationary-01/gui-motion/native.meta.json",
+      "sha256": "ee8c311b557cab128dbb61a0a559539d50226fbd9c5fc3a5f8b9f4ccf166e5a2",
+      "bytes": 2147
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-hour-frontal-stationary-01/gui-motion/plus.json",
+      "sha256": "8798c8e803d2f443fa1325fab1eb2a14013ec7c042afc83b1a25f497181f8ff8",
+      "bytes": 539
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-hour-frontal-stationary-01/gui-motion/minus.json",
+      "sha256": "ca680c732064e40e52087cda2772afa980a843a52b0b1f3987db6d84a788fceb",
+      "bytes": 555
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-hour-frontal-stationary-01/gui-motion/frame-10.utc.txt",
+      "sha256": "9afbac6bf956e1e65ee060a0dabea735da708bf4d16d36afab6f4849d5676901",
+      "bytes": 31
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-hour-frontal-stationary-01/gui-motion/frame-20.utc.txt",
+      "sha256": "51e6cdc31c0795e29b62c0ac5f456a5d24b00ff10ccd512203c2ebdba473a8f8",
+      "bytes": 31
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-hour-frontal-stationary-01/rviz-log-through-gui-review.txt",
+      "sha256": "5ddc52c8725ad326e2f0b1aaf543ada52bf0cdea16c857fa5e0ff1ffc90a761b",
+      "bytes": 580
+    }
+  ],
+  "metrics": {
+    "rviz_map": true,
+    "rviz_localization": true,
+    "rviz_confirmed_markers": true,
+    "gazebo_motion": true,
+    "scope": "Actual separately observed Gazebo/RViz perception demonstration only; no full-mission/home/coverage/PDF claim",
+    "native_yaw_span_rad": 0.49472540972833756,
+    "temporary_fixture_only": true
+  }
+}

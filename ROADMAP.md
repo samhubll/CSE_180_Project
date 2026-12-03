@@ -5,6 +5,10 @@ report confirmed positions in `map`, and return to the starting pose.
 The assignment in `README.md` is the specification. Submission is due
 December 11 at 11:59 pm, with a demonstration during the assigned lab.
 
+The current text progress map and remaining sequence are in
+[finish-progress.md](docs/finish-progress.md). Historical session entries below
+retain their original scope; final acceptance must match the current source.
+
 ## Verified starting point
 
 - [x] Repository is inside `/MRTP/CSE180/src`; the original assignment README is preserved.
@@ -30,8 +34,8 @@ mission controller, supervised MRTP action workers, readiness/localization
 checks, image-time scan-credit gates and recorded-home return logic. Default
 `search` remains perception-only; full and smoke modes are explicit. This
 new implementation still needs complete runtime acceptance. Unknown-person
-coverage, achieved home return and final mission/report/archive results are
-not yet verified. See
+coverage, full-route home return and final mission/report/archive results are
+not yet verified. Short scan/home results have separate recorded scope. See
 [sensor inspection](docs/sensor-contract.md), [implementation policy](docs/perception.md)
 and [actual validation](docs/perception-validation.md). The
 [December 1 implementation record](docs/implementation-progress.md) preserves
@@ -332,3 +336,28 @@ whose independent extracted build passed. Strict final audit remains incomplete:
 8/34PASS,26requirednotpassed. Full missions are0/2. No milestone4–6 completion
 box is checked; localization, full scenarios, remaining coverage/fault checks,
 actual report PDF and final submission packaging still require observed success.
+
+### December 3: depth-limit regression and current progress map
+
+The first 74-stop default full attempt was cancelled after47/592views when
+cropped-person boxes produced two background-depth confirmed extras. Its failed
+score and cleanup evidence are retained. A focused10m operational depth cap
+keeps the timestamp-matched central-ROI median, support rules and image-time TF;
+it does not claim reliable10m recognition or expand the8m coverage model.
+Current source9df passed the prescribed build and218Search checks; detector
+reported3checks with one existing skip.
+
+- [x] Observe current-source RViz map/localization/confirmed marker and Gazebo
+  robot motion. [Actual GUI evidence](docs/depth10-gui-observation-20261203.md)
+  supports G4 only, independently of full-mission success.
+- [ ] Complete independent audit of both current-source16-view/home qualifiers.
+  The first adjacent-stop run completed16/16, returned with0.058535m/0.021945rad
+  errors, stopped and restored all seven controller values. The exact cropped
+  failure-stop regression is recording; neither result is a full mission.
+- [ ] Repeat affected faults, both complete scored full scenarios, remaining
+  coverage checks, final PDF and whole-workspace packaging, then the final
+  conjunctive34-gate test.
+
+Parent a956's9/34matrix is historical after the depth-limit behavior change.
+No new aggregate count or milestone4–6 completion is claimed here. The
+[current text roadmap](docs/finish-progress.md) marks the active step.
