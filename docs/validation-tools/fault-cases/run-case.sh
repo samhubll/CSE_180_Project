@@ -54,7 +54,17 @@ sha256sum "${BASH_SOURCE[0]}" "$fault_cases_dir/common.bash" "$helper" "$observe
 mission_pid=; observer_pid=; history_pid=; guard_pid=; fixture_pid=
 stop_pid=; stop_record=; stopped_by_us=false; paused_by_us=false; clean_exit=false
 record() { ruby "$helper" record "$run/injection.jsonl" "$1" "$run"; }
-alive() { [[ -n ${1:-} ]] && kill -0 "$1" 2>/dev/null && [[ "$(ruby "$helper" state "$1" 2>/dev/null || true)" != Z ]]; }
+alive() {
+ local pid=${1:-} state
+ [[ -n "$pid" ]] && kill -0 "$pid" 2>/dev/null || return 1
+ # The child may disappear between kill -0 and reading /proc. Recheck PID
+ # presence after an unavailable state; keep waiting if it is still present.
+ if state=$(ruby "$helper" state "$pid" 2>/dev/null) && [[ -n "$state" ]]; then
+  [[ "$state" != Z && "$state" != X ]]
+ else
+  kill -0 "$pid" 2>/dev/null
+ fi
+}
 wait_owned() {
  local pid=$1 seconds=$2 destination=$3 began=$SECONDS
  while alive "$pid" && (( SECONDS-began < seconds )); do sleep 0.1; done
@@ -211,8 +221,12 @@ case "$profile" in
 esac
 ruby "$helper" wait mission-result "$run" 160 "$run/terminal-observed.json"
 # Preserve source-loss observations BEFORE resuming STOPped inputs.
-if alive "$history_pid"; then kill -TERM "$history_pid";fi
+if alive "$history_pid"; then record history_TERM_command;kill -TERM "$history_pid";fi
+# A finalized JSON file does not prove that the C++ collector has retired.
+# Keep its interrupted result intact and bound the real process wait separately.
+record history_retirement_wait_started
 wait_owned "$history_pid" 8 "$run/source-history.exit"
+record history_retirement_wait_completed
 history_pid=
 restore_faults
 wait_owned "$mission_pid" 12 "$run/mission.exit"
