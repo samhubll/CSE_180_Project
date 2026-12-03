@@ -1,0 +1,629 @@
+{
+  "created_utc": "2026-12-03T12:16:28.143768+00:00",
+  "scope": "Actual CLOSED real Search stationary perception-mode transport baselines only; no mission execution or QoS fault-cause claim",
+  "source_context_identity": "9df914eff7fb3b392d304bee9d4e5b49290f95eeb15444d72a981e563c8bdb82",
+  "closure": {
+    "utc": "2026-12-03T12:14:42.693643+00:00",
+    "scope": "Closure verified BEFORE reading measurement commands/logs/parameters or hashing/copying selected CLOSED trees",
+    "all_closed": true,
+    "runs": [
+      {
+        "run": "/tmp/cse180-validation/20261203-depth10-search-perception-transport-01",
+        "owner": "/tmp/cse180-validation/20261203-depth10-search-perception-transport-01-driver-owner",
+        "actual_driver_exit": 0,
+        "actual_owner_exit": 0,
+        "survivors": 0,
+        "exact_owned_tokens": [
+          {
+            "pid": 2102157,
+            "start_ticks": "15228462",
+            "token_source": "owner",
+            "retired": true
+          },
+          {
+            "pid": 2102163,
+            "start_ticks": "15228473",
+            "token_source": "owned-discovery",
+            "retired": true
+          },
+          {
+            "pid": 2102167,
+            "start_ticks": "15228479",
+            "token_source": "search-process",
+            "retired": true
+          },
+          {
+            "pid": 2102168,
+            "start_ticks": "15228479",
+            "token_source": "owned-discovery",
+            "retired": true
+          },
+          {
+            "pid": 2102175,
+            "start_ticks": "15228498",
+            "token_source": "owned-discovery",
+            "retired": true
+          },
+          {
+            "pid": 2102177,
+            "start_ticks": "15228499",
+            "token_source": "owned-discovery",
+            "retired": true
+          },
+          {
+            "pid": 2102797,
+            "start_ticks": "15231534",
+            "token_source": "owned-discovery",
+            "retired": true
+          },
+          {
+            "pid": 2102803,
+            "start_ticks": "15231536",
+            "token_source": "owned-discovery",
+            "retired": true
+          },
+          {
+            "pid": 2102896,
+            "start_ticks": "15231954",
+            "token_source": "owned-discovery",
+            "retired": true
+          }
+        ],
+        "selected_inodes": 21,
+        "writable_FDs": [],
+        "SQL_opened": false
+      },
+      {
+        "run": "/tmp/cse180-validation/20261203-depth10-search-perception-alone-01",
+        "owner": "/tmp/cse180-validation/20261203-depth10-search-perception-alone-01-driver-owner",
+        "actual_driver_exit": 0,
+        "actual_owner_exit": 0,
+        "survivors": 0,
+        "exact_owned_tokens": [
+          {
+            "pid": 2107095,
+            "start_ticks": "15257600",
+            "token_source": "owner",
+            "retired": true
+          },
+          {
+            "pid": 2107103,
+            "start_ticks": "15257614",
+            "token_source": "owned-discovery",
+            "retired": true
+          },
+          {
+            "pid": 2107108,
+            "start_ticks": "15257622",
+            "token_source": "search-process",
+            "retired": true
+          },
+          {
+            "pid": 2107109,
+            "start_ticks": "15257622",
+            "token_source": "owned-discovery",
+            "retired": true
+          },
+          {
+            "pid": 2107112,
+            "start_ticks": "15257634",
+            "token_source": "owned-discovery",
+            "retired": true
+          },
+          {
+            "pid": 2107619,
+            "start_ticks": "15260147",
+            "token_source": "owned-discovery",
+            "retired": true
+          }
+        ],
+        "selected_inodes": 15,
+        "writable_FDs": [],
+        "SQL_opened": false
+      }
+    ],
+    "SQL_opened": false
+  },
+  "runs": [
+    {
+      "run": "/tmp/cse180-validation/20261203-depth10-search-perception-transport-01",
+      "duration_requested_wall_sec": 30,
+      "command_argv": [
+        "/MRTP/CSE180/install/search/lib/search/search",
+        "--ros-args",
+        "-p",
+        "use_sim_time:=true",
+        "-p",
+        "mission_mode:=perception",
+        "-p",
+        "min_confidence:=0.5",
+        "-p",
+        "log_measurements:=true"
+      ],
+      "actual_owner_driver_Search_exit": [
+        0,
+        0,
+        0
+      ],
+      "status_samples": [
+        {
+          "wall_log_epoch_sec": 1796299437.716812,
+          "images": 8,
+          "observations": 0,
+          "confirmed": 0,
+          "pending": 0,
+          "depth_buffer": 41
+        },
+        {
+          "wall_log_epoch_sec": 1796299442.7168894,
+          "images": 18,
+          "observations": 0,
+          "confirmed": 0,
+          "pending": 0,
+          "depth_buffer": 80
+        },
+        {
+          "wall_log_epoch_sec": 1796299447.7133634,
+          "images": 28,
+          "observations": 0,
+          "confirmed": 0,
+          "pending": 0,
+          "depth_buffer": 80
+        },
+        {
+          "wall_log_epoch_sec": 1796299452.7132668,
+          "images": 38,
+          "observations": 0,
+          "confirmed": 0,
+          "pending": 0,
+          "depth_buffer": 81
+        },
+        {
+          "wall_log_epoch_sec": 1796299457.7156515,
+          "images": 48,
+          "observations": 0,
+          "confirmed": 0,
+          "pending": 0,
+          "depth_buffer": 80
+        },
+        {
+          "wall_log_epoch_sec": 1796299462.7129343,
+          "images": 58,
+          "observations": 0,
+          "confirmed": 0,
+          "pending": 0,
+          "depth_buffer": 81
+        }
+      ],
+      "depth_buffer_occupancies": [
+        41,
+        80,
+        80,
+        81,
+        80,
+        81
+      ],
+      "logged_cumulative_rejections_at_last_report": {
+        "depth_header_or_age": 2,
+        "stale_future_or_clock_not_ready": 1
+      },
+      "source_context_identity": "9df914eff7fb3b392d304bee9d4e5b49290f95eeb15444d72a981e563c8bdb82",
+      "source_context_basis": "Compiled source identity receipt and actual executable command; perception mode has no mission-only source_identity parameter",
+      "Search_callback_per_source_receipts_or_receive_counters_available": false,
+      "mission_executed": false,
+      "actual_parameter_readback": {
+        "use_sim_time": true,
+        "mission_mode": "perception",
+        "min_confidence": 0.5,
+        "log_measurements": true,
+        "min_depth_m": 0.3,
+        "max_depth_m": 10.0,
+        "depth_tolerance_sec": 0.02,
+        "max_detection_age_sec": 5.0
+      },
+      "source_identity_parameter_absent_expected_in_perception": true,
+      "header_reference": {
+        "actual_wall_sec": 30.001124868,
+        "topics": {
+          "/rgbd_camera/depth_image": {
+            "common_window_lower_ns": 22264002000000,
+            "common_window_upper_ns": 22293201000000,
+            "independent_common_window_observed_union_count": 293,
+            "raw_probe_full_observed_union_count": 295,
+            "publishers": [
+              {
+                "namespace": "/",
+                "node": "bridge_gz_ros_camera_depth",
+                "offered_qos": {
+                  "depth": 0,
+                  "durability": "volatile",
+                  "history": "other",
+                  "reliability": "reliable"
+                },
+                "type": "sensor_msgs/msg/Image"
+              }
+            ]
+          },
+          "/rgbd_camera/image": {
+            "common_window_lower_ns": 22265202000000,
+            "common_window_upper_ns": 22293201000000,
+            "independent_common_window_observed_union_count": 281,
+            "raw_probe_full_observed_union_count": 281,
+            "publishers": [
+              {
+                "namespace": "/",
+                "node": "bridge_gz_ros_camera_image",
+                "offered_qos": {
+                  "depth": 0,
+                  "durability": "volatile",
+                  "history": "other",
+                  "reliability": "reliable"
+                },
+                "type": "sensor_msgs/msg/Image"
+              }
+            ]
+          }
+        },
+        "subscriptions": [
+          {
+            "topic": "/rgbd_camera/depth_image",
+            "profile": "BE5",
+            "callbacks": 293,
+            "distinct_sources": 293,
+            "source_span_rate_hz": 9.931972789115646,
+            "wall_rate_hz": 9.766477717877752,
+            "maximum_forward_header_gap_sim_sec": 0.30000000000000004,
+            "arrival_age_sim_sec": {
+              "count": 293,
+              "maximum": 0.528,
+              "median": 0.018000000000000002,
+              "minimum": 0.009000000000000001,
+              "p95": 0.030000000000000002
+            },
+            "invalid_header": 0,
+            "unexpected_frame": 0,
+            "sample_limit_overflow": 0,
+            "duplicates": 0,
+            "reordered": 0,
+            "clock_unavailable": 0,
+            "actual_subscription_qos": {
+              "depth": 5,
+              "durability": "volatile",
+              "history": "keep_last",
+              "reliability": "best_effort"
+            },
+            "matched_publisher_count": 1,
+            "common_window_distinct": 291,
+            "common_window_fraction_of_observed_union": 0.9931740614334471
+          },
+          {
+            "topic": "/rgbd_camera/depth_image",
+            "profile": "BE50",
+            "callbacks": 292,
+            "distinct_sources": 292,
+            "source_span_rate_hz": 9.931401658646461,
+            "wall_rate_hz": 9.733128267351619,
+            "maximum_forward_header_gap_sim_sec": 0.30000000000000004,
+            "arrival_age_sim_sec": {
+              "count": 291,
+              "maximum": 0.33,
+              "median": 0.018000000000000002,
+              "minimum": 0.006,
+              "p95": 0.027000000000000003
+            },
+            "invalid_header": 0,
+            "unexpected_frame": 0,
+            "sample_limit_overflow": 0,
+            "duplicates": 0,
+            "reordered": 0,
+            "clock_unavailable": 1,
+            "actual_subscription_qos": {
+              "depth": 50,
+              "durability": "volatile",
+              "history": "keep_last",
+              "reliability": "best_effort"
+            },
+            "matched_publisher_count": 1,
+            "common_window_distinct": 291,
+            "common_window_fraction_of_observed_union": 0.9931740614334471
+          },
+          {
+            "topic": "/rgbd_camera/depth_image",
+            "profile": "R5",
+            "callbacks": 293,
+            "distinct_sources": 293,
+            "source_span_rate_hz": 10.000342477482105,
+            "wall_rate_hz": 9.766450091729302,
+            "maximum_forward_header_gap_sim_sec": 0.10200000000000001,
+            "arrival_age_sim_sec": {
+              "count": 291,
+              "maximum": 0.321,
+              "median": 0.018000000000000002,
+              "minimum": 0.006,
+              "p95": 0.027000000000000003
+            },
+            "invalid_header": 0,
+            "unexpected_frame": 0,
+            "sample_limit_overflow": 0,
+            "duplicates": 0,
+            "reordered": 0,
+            "clock_unavailable": 2,
+            "actual_subscription_qos": {
+              "depth": 5,
+              "durability": "volatile",
+              "history": "keep_last",
+              "reliability": "reliable"
+            },
+            "matched_publisher_count": 1,
+            "common_window_distinct": 293,
+            "common_window_fraction_of_observed_union": 1.0
+          },
+          {
+            "topic": "/rgbd_camera/depth_image",
+            "profile": "R50",
+            "callbacks": 293,
+            "distinct_sources": 293,
+            "source_span_rate_hz": 10.000342477482105,
+            "wall_rate_hz": 9.766442947409168,
+            "maximum_forward_header_gap_sim_sec": 0.10200000000000001,
+            "arrival_age_sim_sec": {
+              "count": 291,
+              "maximum": 0.321,
+              "median": 0.018000000000000002,
+              "minimum": 0.006,
+              "p95": 0.027000000000000003
+            },
+            "invalid_header": 0,
+            "unexpected_frame": 0,
+            "sample_limit_overflow": 0,
+            "duplicates": 0,
+            "reordered": 0,
+            "clock_unavailable": 2,
+            "actual_subscription_qos": {
+              "depth": 50,
+              "durability": "volatile",
+              "history": "keep_last",
+              "reliability": "reliable"
+            },
+            "matched_publisher_count": 1,
+            "common_window_distinct": 293,
+            "common_window_fraction_of_observed_union": 1.0
+          },
+          {
+            "topic": "/rgbd_camera/image",
+            "profile": "BE5",
+            "callbacks": 280,
+            "distinct_sources": 280,
+            "source_span_rate_hz": 9.964641594342654,
+            "wall_rate_hz": 9.33311268206103,
+            "maximum_forward_header_gap_sim_sec": 0.201,
+            "arrival_age_sim_sec": {
+              "count": 280,
+              "maximum": 0.12000000000000001,
+              "median": 0.018000000000000002,
+              "minimum": 0.006,
+              "p95": 0.030000000000000002
+            },
+            "invalid_header": 0,
+            "unexpected_frame": 0,
+            "sample_limit_overflow": 0,
+            "duplicates": 0,
+            "reordered": 0,
+            "clock_unavailable": 0,
+            "actual_subscription_qos": {
+              "depth": 5,
+              "durability": "volatile",
+              "history": "keep_last",
+              "reliability": "best_effort"
+            },
+            "matched_publisher_count": 1,
+            "common_window_distinct": 280,
+            "common_window_fraction_of_observed_union": 0.99644128113879
+          },
+          {
+            "topic": "/rgbd_camera/image",
+            "profile": "BE50",
+            "callbacks": 280,
+            "distinct_sources": 280,
+            "source_span_rate_hz": 9.964641594342654,
+            "wall_rate_hz": 9.333106769366575,
+            "maximum_forward_header_gap_sim_sec": 0.201,
+            "arrival_age_sim_sec": {
+              "count": 280,
+              "maximum": 0.12000000000000001,
+              "median": 0.018000000000000002,
+              "minimum": 0.006,
+              "p95": 0.030000000000000002
+            },
+            "invalid_header": 0,
+            "unexpected_frame": 0,
+            "sample_limit_overflow": 0,
+            "duplicates": 0,
+            "reordered": 0,
+            "clock_unavailable": 0,
+            "actual_subscription_qos": {
+              "depth": 50,
+              "durability": "volatile",
+              "history": "keep_last",
+              "reliability": "best_effort"
+            },
+            "matched_publisher_count": 1,
+            "common_window_distinct": 280,
+            "common_window_fraction_of_observed_union": 0.99644128113879
+          },
+          {
+            "topic": "/rgbd_camera/image",
+            "profile": "R5",
+            "callbacks": 281,
+            "distinct_sources": 281,
+            "source_span_rate_hz": 10.000357155612699,
+            "wall_rate_hz": 9.36643407250706,
+            "maximum_forward_header_gap_sim_sec": 0.10200000000000001,
+            "arrival_age_sim_sec": {
+              "count": 281,
+              "maximum": 0.33,
+              "median": 0.018000000000000002,
+              "minimum": 0.006,
+              "p95": 0.030000000000000002
+            },
+            "invalid_header": 0,
+            "unexpected_frame": 0,
+            "sample_limit_overflow": 0,
+            "duplicates": 0,
+            "reordered": 0,
+            "clock_unavailable": 0,
+            "actual_subscription_qos": {
+              "depth": 5,
+              "durability": "volatile",
+              "history": "keep_last",
+              "reliability": "reliable"
+            },
+            "matched_publisher_count": 1,
+            "common_window_distinct": 281,
+            "common_window_fraction_of_observed_union": 1.0
+          },
+          {
+            "topic": "/rgbd_camera/image",
+            "profile": "R50",
+            "callbacks": 281,
+            "distinct_sources": 281,
+            "source_span_rate_hz": 10.000357155612699,
+            "wall_rate_hz": 9.36642883742777,
+            "maximum_forward_header_gap_sim_sec": 0.10200000000000001,
+            "arrival_age_sim_sec": {
+              "count": 281,
+              "maximum": 0.333,
+              "median": 0.018000000000000002,
+              "minimum": 0.006,
+              "p95": 0.030000000000000002
+            },
+            "invalid_header": 0,
+            "unexpected_frame": 0,
+            "sample_limit_overflow": 0,
+            "duplicates": 0,
+            "reordered": 0,
+            "clock_unavailable": 0,
+            "actual_subscription_qos": {
+              "depth": 50,
+              "durability": "volatile",
+              "history": "keep_last",
+              "reliability": "reliable"
+            },
+            "matched_publisher_count": 1,
+            "common_window_distinct": 281,
+            "common_window_fraction_of_observed_union": 1.0
+          }
+        ],
+        "source_sets_preserved_in_closed_copy": true,
+        "Search_callback_delivery_not_measured_by_reference": true
+      }
+    },
+    {
+      "run": "/tmp/cse180-validation/20261203-depth10-search-perception-alone-01",
+      "duration_requested_wall_sec": 25,
+      "command_argv": [
+        "/MRTP/CSE180/install/search/lib/search/search",
+        "--ros-args",
+        "-p",
+        "use_sim_time:=true",
+        "-p",
+        "mission_mode:=perception",
+        "-p",
+        "min_confidence:=0.5",
+        "-p",
+        "log_measurements:=true"
+      ],
+      "actual_owner_driver_Search_exit": [
+        0,
+        0,
+        0
+      ],
+      "status_samples": [
+        {
+          "wall_log_epoch_sec": 1796299729.0889843,
+          "images": 9,
+          "observations": 0,
+          "confirmed": 0,
+          "pending": 0,
+          "depth_buffer": 44
+        },
+        {
+          "wall_log_epoch_sec": 1796299734.0853512,
+          "images": 19,
+          "observations": 0,
+          "confirmed": 0,
+          "pending": 0,
+          "depth_buffer": 80
+        },
+        {
+          "wall_log_epoch_sec": 1796299739.085721,
+          "images": 29,
+          "observations": 0,
+          "confirmed": 0,
+          "pending": 0,
+          "depth_buffer": 80
+        },
+        {
+          "wall_log_epoch_sec": 1796299744.0846062,
+          "images": 39,
+          "observations": 0,
+          "confirmed": 0,
+          "pending": 0,
+          "depth_buffer": 80
+        }
+      ],
+      "depth_buffer_occupancies": [
+        44,
+        80,
+        80,
+        80
+      ],
+      "logged_cumulative_rejections_at_last_report": {
+        "depth_header_or_age": 3
+      },
+      "source_context_identity": "9df914eff7fb3b392d304bee9d4e5b49290f95eeb15444d72a981e563c8bdb82",
+      "source_context_basis": "Compiled source identity receipt and actual executable command; perception mode has no mission-only source_identity parameter",
+      "Search_callback_per_source_receipts_or_receive_counters_available": false,
+      "mission_executed": false,
+      "separate_parameter_dump_available": false,
+      "parameters_supported_by_saved_command_and_startup_log_only": true
+    }
+  ],
+  "durable_ignored_copy": {
+    "path": "/MRTP/CSE180/src/CSE_180_Project/setup-logs/transport-baselines-20261203",
+    "manifest": {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/setup-logs/transport-baselines-20261203/copy-manifest.json",
+      "bytes": 24239,
+      "sha256": "66bd966c535036b858ec9011a2910c358aafea163d71bb573127806ebdb6bb01"
+    },
+    "copied_files": 54,
+    "copied_bytes": 373513,
+    "all_sources_before_after_and_copies_SHA_verified": true
+  },
+  "criterion_preserved_as_original_predeclared_baseline_only": {
+    "path": "/tmp/cse180-depth10-qos-comparison-criterion-20261203.json",
+    "bytes": 995,
+    "sha256": "31d62357ce76119ec39896da91357c0c34dcf99c000f8ca24d027b7eea3606cb"
+  },
+  "limits": [
+    "Neither baseline reproduces a mission controller/recovery workload, robot motion, fault injection or positive-person source admission.",
+    "Depth-buffer occupancies are periodic retained counts, not callback receipt counts or proof of complete per-source delivery. No Search callback receipt counters exist in these logs.",
+    "Separate header-reader callbacks are not Search callbacks; observed source union is not complete publisher truth.",
+    "30wall reference run and25wall Search-alone run differ in time and workload. Their counts cannot isolate a QoS, executor, controller or DDS cause.",
+    "Perception mode intentionally omits mission-only source_identity; the first actual dump verifies the numerical source-time/depth/confidence tuple. Alone has command/startup logs but no separate parameter dump.",
+    "Startup cumulative depth-header/age rejections remain2 and3; one stale/future/clock rejection in the reference run is retained, not hidden.",
+    "No Search receive-loss reproduction or absence claim, no QoS efficacy/cause, no recognition reliability, no mission/E7/coverage/project PASS."
+  ],
+  "SQL_opened": false,
+  "new_CPP_build_or_ROS_execution_by_review_agent": false,
+  "mission_PASS_claimed": false,
+  "QoS_fault_cause_or_Search_efficacy_claimed": false,
+  "closure_after_copy": {
+    "utc": "2026-12-03T12:17:01.820047+00:00",
+    "scope": "Recheck exact original CLOSED owners/tokens and original selected writable inodes AFTER copy; no active evidence selected",
+    "all_original_tokens_retired": true,
+    "selected_inodes": 36,
+    "writable_FDs": [],
+    "SQL_opened": false
+  }
+}

@@ -1,0 +1,216 @@
+{
+  "schema_version": 1,
+  "kind": "actual_closed_positive_faults_archive_integrity_only",
+  "scope": "Historical9df F4retry02/F6epoch01 declared bounded checks and FAILED F3retry02 recovery retained. No whole-workspaceZIP/G3/full/E7/coverage acceptance.",
+  "archive": "/MRTP/CSE180/src/CSE_180_Project/setup-logs/evidence-archives/cse180-depth10-positive-faults-20261203/archive.tar.gz",
+  "archive_bytes": 911313799,
+  "archive_sha256": "a6f9365e518830c10708e0e5233d0808c70f9cc1ca79b74e0443080800ec0b12",
+  "source_identity": "9df914eff7fb3b392d304bee9d4e5b49290f95eeb15444d72a981e563c8bdb82",
+  "runs": [
+    {
+      "name": "F3-failed-retry02",
+      "path": "/tmp/cse180-validation/20261203-depth10-positive-F3-02",
+      "actual_owner_exit": 1
+    },
+    {
+      "name": "F4-retry02",
+      "path": "/tmp/cse180-depth10-F4-armed-prephase-v3-static-20261203/depth10_F4_02",
+      "actual_owner_exit": 0
+    },
+    {
+      "name": "F6-epoch01",
+      "path": "/tmp/cse180-depth10-positive-faults-v2-static-20261203/depth10_F6_epoch_01",
+      "actual_owner_exit": 0
+    }
+  ],
+  "selected_files": 1144,
+  "selected_bytes": 2332586391,
+  "archived_members": 1150,
+  "exclusions": 0,
+  "canonical_raw_SQLite_CDR_and_PPM_complete": true,
+  "gzip_integrity_actual_exit": 0,
+  "all_member_names_bytes_SHA_verified": true,
+  "all_sources_rehashed_unchanged": true,
+  "process_and_FD_guards_before_after_pass": true,
+  "original_F3_failure_and_partial_flags_preserved": true,
+  "active_stage02_or_mutable_fixture_ledger_selected": false,
+  "SQL_opened": false,
+  "ROS_build_Git_actions": false,
+  "actual_exit": 0,
+  "utc": "2026-12-03T12:17:22.445202+00:00",
+  "canonical_case_inventory": [
+    {
+      "case": "F3-failed-retry02",
+      "run": "/tmp/cse180-validation/20261203-depth10-positive-F3-02",
+      "actual_owner_exit": 1,
+      "selected_canonical_case_files": 288,
+      "canonical_case_bytes": 702356740,
+      "raw_bag_files": 4,
+      "raw_SQLite_files": 2,
+      "source_PPMs": 174
+    },
+    {
+      "case": "F4-retry02",
+      "run": "/tmp/cse180-depth10-F4-armed-prephase-v3-static-20261203/depth10_F4_02",
+      "actual_owner_exit": 0,
+      "selected_canonical_case_files": 272,
+      "canonical_case_bytes": 704269604,
+      "raw_bag_files": 4,
+      "raw_SQLite_files": 2,
+      "source_PPMs": 176
+    },
+    {
+      "case": "F6-epoch01",
+      "run": "/tmp/cse180-depth10-positive-faults-v2-static-20261203/depth10_F6_epoch_01",
+      "actual_owner_exit": 0,
+      "selected_canonical_case_files": 321,
+      "canonical_case_bytes": 867011699,
+      "raw_bag_files": 4,
+      "raw_SQLite_files": 2,
+      "source_PPMs": 218
+    }
+  ],
+  "before_exact_tokens_per_case": {
+    "F3-failed-retry02": 11,
+    "F4-retry02": 679,
+    "F6-epoch01": 554
+  },
+  "after_exact_tokens_per_case": {
+    "F3-failed-retry02": 11,
+    "F4-retry02": 679,
+    "F6-epoch01": 554
+  },
+  "resource_scope": {
+    "scope": "Archive-process-only resource restriction; no ROS/simulator process touched",
+    "utc": "2026-12-03T12:15:01.350973+00:00",
+    "rows": [
+      {
+        "pid": 2113910,
+        "start_ticks": "15290505",
+        "nice": 19,
+        "before_CPU_affinity": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "after_CPU_affinity": [
+          0
+        ]
+      },
+      {
+        "pid": 2114069,
+        "start_ticks": "15291159",
+        "nice": 19,
+        "before_CPU_affinity": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "after_CPU_affinity": [
+          0
+        ]
+      }
+    ]
+  },
+  "archive_creation_command": "python3 /tmp/cse180-archive-depth10-positive-faults-20261203.py",
+  "archive_creation_script": {
+    "path": "/tmp/cse180-archive-depth10-positive-faults-20261203.py",
+    "bytes": 15593,
+    "sha256": "85133e52303400e71b20bc8cf36bddaed783268dd65316917145d5d5ce0fa08f"
+  },
+  "prior_reused_archive_helpers": {
+    "path": "/tmp/cse180-archive-closed-depth10-a956-20261203.py",
+    "bytes": 15372,
+    "sha256": "c0cea2c2de997547068f8e85d0a572d77b378f4893ec012ffad44540ccc0ca0e"
+  },
+  "receipt_pins": [
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/setup-logs/evidence-archives/cse180-depth10-positive-faults-20261203/result.json",
+      "bytes": 1404,
+      "sha256": "b053c77b24e06697e0464aeaf5ddc92487e0c7f3917df43d61b07fb01ccd29e2"
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/setup-logs/evidence-archives/cse180-depth10-positive-faults-20261203/source-manifest.json",
+      "bytes": 438460,
+      "sha256": "df25d4b8e9dc12a12808d228cfeb826af56439e8929af9cf3a2988526d5b1890"
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/setup-logs/evidence-archives/cse180-depth10-positive-faults-20261203/member-verification.json",
+      "bytes": 336769,
+      "sha256": "fd3e9f2776ac6537fe122cae6ab2490712193d49431dfe2d6c361cd68e09140f"
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/setup-logs/evidence-archives/cse180-depth10-positive-faults-20261203/before-process-closure.json",
+      "bytes": 190522,
+      "sha256": "489fea7f9eb5d73c32448336a02a9cae61e89e6dd2845d790d82be13fbce3257"
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/setup-logs/evidence-archives/cse180-depth10-positive-faults-20261203/after-process-closure.json",
+      "bytes": 190522,
+      "sha256": "86ad6c9274ed65694e7c178a0d2cc3f4b94c06d0aa665c05b39b89b27324bc96"
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/setup-logs/evidence-archives/cse180-depth10-positive-faults-20261203/before-selected-FD-closure.json",
+      "bytes": 201,
+      "sha256": "97133ca08cf8f26bdfd9d392a89496e9ec003d40fda006b44e0c5bc1be44d297"
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/setup-logs/evidence-archives/cse180-depth10-positive-faults-20261203/after-selected-FD-closure.json",
+      "bytes": 201,
+      "sha256": "c22557d7fcbfb18f98a531b24873e0449ffa009f90b69aeb1b88287136ba05e1"
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/setup-logs/evidence-archives/cse180-depth10-positive-faults-20261203/source-unchanged.json",
+      "bytes": 117,
+      "sha256": "e86c52b527fae7237ad6fe045ae3fc42b44f0c5f5f9ff1066cb6d9902a6adf87"
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/setup-logs/evidence-archives/cse180-depth10-positive-faults-20261203/gzip-integrity.json",
+      "bytes": 249,
+      "sha256": "48533f01082d7cd38e12555815600ecf3679a1e045f2ae951e1ef8e717d4f631"
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/setup-logs/evidence-archives/cse180-depth10-positive-faults-20261203/archive-resource-receipt.json",
+      "bytes": 676,
+      "sha256": "3459366be9a59dfc328203669dc9775e403cca6a34f879ecd21cff580638aedb"
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/setup-logs/evidence-archives/cse180-depth10-positive-faults-20261203/exclusions.json",
+      "bytes": 214,
+      "sha256": "57a2253300eff22e9c942ffd734843c585a5e5338bc7fb37e76500943bab3485"
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/setup-logs/evidence-archives/cse180-depth10-positive-faults-20261203/earlier-F4-startup-absence-context.json",
+      "bytes": 213,
+      "sha256": "7e08bbaaad1fa3b0e04fc60e8b3d08ca6014809807d2c4b0237dce23ec3f8d75"
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/setup-logs/evidence-archives/cse180-depth10-positive-faults-20261203/README.md",
+      "bytes": 2462,
+      "sha256": "1ad56ffd51d2b996f186902789cb1663a11ec3e44faf3675086c1d089861e002"
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/setup-logs/evidence-archives/cse180-depth10-positive-faults-20261203/archive-driver.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/setup-logs/evidence-archives/cse180-depth10-positive-faults-20261203/archive.sha256",
+      "bytes": 81,
+      "sha256": "4e7aa7a416a0dacb058105a069c4ab58b2c474e9b156b3ce85b8e4fa6eb3ea89"
+    }
+  ],
+  "archive_member_metadata_scope": "All selected sources plus six precompression archive-metadata sidecars. Later verification/resource sidecars are durable siblings pinned here.",
+  "runtime_failure_reclassification_performed": false,
+  "source_history_false_flags_preserved": true
+}
