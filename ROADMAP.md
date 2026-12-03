@@ -9,6 +9,32 @@ The current text progress map and remaining sequence are in
 [finish-progress.md](docs/finish-progress.md). Historical session entries below
 retain their original scope; final acceptance must match the current source.
 
+## Active assignment closeout — revised December 3
+
+The user explicitly replaced `CODEX_FINISH.md` with the original assignment in
+`README.md` as the completion scope. The current text map is
+[finish-progress.md](docs/finish-progress.md). Historical extended acceptance
+records remain unchanged; they are not an additional 34-gate delivery condition.
+
+- [x] Implement/build the C++ search and Python detector, with simulated time.
+- [x] Inspect sensors/TF/Nav2 and measure detector range/settings.
+- [x] Choose hardcoded warehouse waypoints and save the annotated map.
+- [x] Verify median-depth projection, source-image TF, merging and RViz markers.
+- [ ] Finish the actual default full search, find both people within about
+  0.5 m, record false positives/counts and return to the starting pose.
+- [ ] Run and record added-person trials, including partial shelf occlusion
+  and a weak-coverage area; state observed misses and limitations honestly.
+- [ ] Produce and visually inspect the report PDF, at most two pages, with
+  inspection answers, map, detector settings/range, actual default error table
+  and one observed failure/cause.
+- [ ] Package the whole workspace, verify the ZIP/extraction build and provide
+  the final demonstration commands and explanation checklist.
+
+The current default run is active. Added trials can use bounded existing route
+subsets; no second full mission, second-start test or further fault/proof campaign
+is required. The older milestone/session entries below preserve their original
+scope and do not claim unobserved full-search success.
+
 ## Verified starting point
 
 - [x] Repository is inside `/MRTP/CSE180/src`; the original assignment README is preserved.

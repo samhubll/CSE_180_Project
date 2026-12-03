@@ -1,5 +1,12 @@
 # Project setup
 
+The active completion scope is the original assignment in [README.md](README.md),
+as requested by the user on December 3. The C++ mission/perception implementation
+and detector are built; the current default full run, added-person observations,
+actual two-page report and whole-workspace ZIP still need their observed results.
+See [the current progress map](docs/finish-progress.md). Historical
+`CODEX_FINISH.md` fault/proof campaigns are preserved as optional evidence.
+
 The C++ `search` node now contains perception and an explicit autonomous mission
 controller. Its default mode remains **stationary perception**. Full-route
 execution, scored unknown-person scenarios, home return, the final report and
@@ -327,13 +334,14 @@ A zero fixture exit means a fault was injected, not that mission handling
 passed. The separate `validation_initial_pose` helper is never production
 recovery; any truth-seeded controlled trial stays explicitly labeled.
 
-## Full acceptance, report and submission ZIP
+## Assignment report and submission ZIP; optional extended acceptance
 
 ```bash
+# Optional extended CODEX_FINISH suite; separate from assignment delivery:
 bash scripts/acceptance.sh --full --output-dir setup-logs/final-acceptance
 ```
 
-Full mode runs a fresh build/scoped checks and evaluates the 34 required A–G
+The optional historical full suite runs a fresh build/scoped checks and evaluates its 34 A–G
 gates against hashed, source-identified scenario artifacts. It writes
 `acceptance.json` and `acceptance.md`. Any required FAIL, BLOCKED, pending or
 stale evidence returns nonzero. `--automated` can report automated success
