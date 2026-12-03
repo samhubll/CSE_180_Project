@@ -1,0 +1,1352 @@
+{
+  "scope": "Independent CLOSED BASIC4 review only; no SQLite/ROS/Gazebo or truth supplied to production",
+  "source_identity": "a956b5b745fc4079ee8ecf06d872eee29fac03e8632177790c157c422a8de31a",
+  "all_four_closed_cases_reviewed": true,
+  "current_complete_fault_groups": [
+    "F5",
+    "F7"
+  ],
+  "F6_covariance_only_positive_epoch_still_unperformed": true,
+  "full_missions_completed": 0,
+  "E7_and_overall_acceptance_PASS_claimed": false,
+  "selected_closed_inodes_checked_no_writers": 2509,
+  "cases": [
+    {
+      "profile": "F7-service",
+      "closed_root_review_pass": true,
+      "fault": {
+        "status": "cancelled",
+        "reason": "cancel_service",
+        "views_completed": 0,
+        "views_required": 8,
+        "wall_duration": 13.955417664,
+        "sim_duration": 9.183,
+        "stopped": true,
+        "cleanup": {
+          "cancellation_responses_received": true,
+          "nav2_parameters_restored": true,
+          "worker_reaped": true
+        }
+      },
+      "selected_goal_UUID": "f55ea296d4f7d96a7d97deb65ff9d90d",
+      "expected_observed_action_terminal": "canceled",
+      "observer_stopped_span_sim_sec": 15.840000000000002,
+      "observer_pass": true,
+      "observer_original_flags": {
+        "action_channels": {
+          "navigate": {
+            "messages": 3,
+            "observation_status": "OBSERVED"
+          },
+          "spin": {
+            "messages": 0,
+            "observation_status": "UNVERIFIED"
+          }
+        },
+        "criteria": {
+          "max_angular_rps": 0.03,
+          "max_cmd_component": 1e-06,
+          "max_final_odom_wall_age_sec": 1.0,
+          "max_goal_records": 4096,
+          "max_linear_mps": 0.02,
+          "max_odom_age_sim_sec": 0.5,
+          "max_odom_gap_sim_sec": 0.3,
+          "max_samples_per_stream": 60000,
+          "minimum_zero_sim_sec": 3.0
+        },
+        "invalid_post_terminal_commands": 0,
+        "invalid_post_terminal_odom": 0,
+        "nonzero_post_terminal_commands": 0,
+        "nonzero_post_terminal_odom": 0,
+        "observed_executing_goals_without_terminal": 0,
+        "status": "PASS"
+      },
+      "recovery": {
+        "status": "completed",
+        "wall_duration": 260.051321469,
+        "sim_duration": 242.715,
+        "views_completed": 8,
+        "views_required": 8,
+        "return": {
+          "action_result": "success",
+          "xy_error": 0.07412946431976879,
+          "yaw_error": 0.05503853705008366
+        },
+        "stopped": true,
+        "cleanup": {
+          "cancellation_responses_received": true,
+          "nav2_parameters_restored": true,
+          "worker_reaped": true
+        }
+      },
+      "source_history_original_flags": {
+        "pass": false,
+        "collection_completed": false,
+        "interrupted": true,
+        "collection_wall_sec": 14.250106919,
+        "planned_collection_wall_sec": 600.0,
+        "a4_contract_pass": false,
+        "b3_motion_source_contract_pass": false,
+        "production_no_fake_points_verified": false
+      },
+      "recording_scopes": [
+        {
+          "path": "/tmp/cse180-validation/20261203-amcl-lfp-fresh-basic-fault-battery-01/a956-basic4-01-F7-service",
+          "actual_seven_restored": true,
+          "native_recording_checks": true,
+          "camera_images": 31,
+          "camera_empty": 31,
+          "camera_positive": 0
+        },
+        {
+          "path": "/tmp/cse180-validation/20261203-amcl-lfp-fresh-basic-fault-battery-01/a956-basic4-01-F7-service/recovery",
+          "actual_seven_restored": true,
+          "native_recording_checks": true,
+          "camera_images": 496,
+          "camera_empty": 496,
+          "camera_positive": 0
+        }
+      ],
+      "separate_zero_proofs": [
+        {
+          "schema_version": 1,
+          "pass_fresh_continuous_zero_window": true,
+          "mission_end_sim_ns": 738921000000,
+          "zero_start_ns": 745416000000,
+          "zero_through_ns": 754164000000,
+          "continuous_zero_sim_sec": 8.748000000000001,
+          "invalid_samples": 0,
+          "earlier_nonzero_samples": 0,
+          "source_gaps": 0,
+          "guard_overall_status": "UNVERIFIED",
+          "guard_overall_status_is_not_relabelled": true,
+          "raw_guard_path": "/tmp/cse180-validation/20261203-amcl-lfp-fresh-basic-fault-battery-01/a956-basic4-01-F7-service/zero-guard-10.json",
+          "raw_guard_sha256": "3670503ebe1d2b88f984852e76935e8062f74f352cb633bdc61b8fc37db447ab"
+        }
+      ],
+      "raw14_metadata_counts": [
+        {
+          "path": "/tmp/cse180-validation/20261203-amcl-lfp-fresh-basic-fault-battery-01/a956-basic4-01-F7-service",
+          "terminal": "cancelled",
+          "seven_actual_parameters_restored": true,
+          "raw_topic_counts": {
+            "/search/mission_status": 5,
+            "/map": 1,
+            "/clock": 10230,
+            "/tf": 1744,
+            "/cmd_vel": 140,
+            "/amcl_pose": 6,
+            "/odom": 833,
+            "/rgbd_camera/camera_info": 298,
+            "/rgbd_camera/depth_image": 297,
+            "/tf_static": 1,
+            "/people/markers": 3,
+            "/scan": 295,
+            "/rgbd_camera/image": 308,
+            "/people/detections": 56
+          },
+          "camera_images": 31,
+          "native_status": "cancelled",
+          "native_protocol": 2,
+          "camera_protocol": 5
+        },
+        {
+          "path": "/tmp/cse180-validation/20261203-amcl-lfp-fresh-basic-fault-battery-01/a956-basic4-01-F7-service/recovery",
+          "terminal": "completed",
+          "seven_actual_parameters_restored": true,
+          "raw_topic_counts": {
+            "/search/mission_status": 43,
+            "/clock": 87684,
+            "/tf": 15064,
+            "/map": 1,
+            "/amcl_pose": 499,
+            "/odom": 7273,
+            "/rgbd_camera/camera_info": 2617,
+            "/rgbd_camera/image": 2621,
+            "/people/detections": 522,
+            "/rgbd_camera/depth_image": 2610,
+            "/tf_static": 1,
+            "/people/markers": 53,
+            "/scan": 2609,
+            "/cmd_vel": 3952
+          },
+          "camera_images": 496,
+          "native_status": "completed",
+          "native_protocol": 2,
+          "camera_protocol": 5
+        }
+      ]
+    },
+    {
+      "profile": "F7-sigint",
+      "closed_root_review_pass": true,
+      "fault": {
+        "status": "cancelled",
+        "reason": "SIGINT_or_SIGTERM",
+        "views_completed": 0,
+        "views_required": 8,
+        "wall_duration": 7.904045904,
+        "sim_duration": 5.679,
+        "stopped": true,
+        "cleanup": {
+          "cancellation_responses_received": true,
+          "nav2_parameters_restored": true,
+          "worker_reaped": true
+        }
+      },
+      "selected_goal_UUID": "ebe2d112b55e2f23970532cdb7943674",
+      "expected_observed_action_terminal": "canceled",
+      "observer_stopped_span_sim_sec": 17.856,
+      "observer_pass": true,
+      "observer_original_flags": {
+        "action_channels": {
+          "navigate": {
+            "messages": 3,
+            "observation_status": "OBSERVED"
+          },
+          "spin": {
+            "messages": 0,
+            "observation_status": "UNVERIFIED"
+          }
+        },
+        "criteria": {
+          "max_angular_rps": 0.03,
+          "max_cmd_component": 1e-06,
+          "max_final_odom_wall_age_sec": 1.0,
+          "max_goal_records": 4096,
+          "max_linear_mps": 0.02,
+          "max_odom_age_sim_sec": 0.5,
+          "max_odom_gap_sim_sec": 0.3,
+          "max_samples_per_stream": 60000,
+          "minimum_zero_sim_sec": 3.0
+        },
+        "invalid_post_terminal_commands": 0,
+        "invalid_post_terminal_odom": 0,
+        "nonzero_post_terminal_commands": 0,
+        "nonzero_post_terminal_odom": 0,
+        "observed_executing_goals_without_terminal": 0,
+        "status": "PASS"
+      },
+      "recovery": {
+        "status": "completed",
+        "wall_duration": 277.002765135,
+        "sim_duration": 257.748,
+        "views_completed": 8,
+        "views_required": 8,
+        "return": {
+          "action_result": "success",
+          "xy_error": 0.05153159884189464,
+          "yaw_error": 0.05611654984224601
+        },
+        "stopped": true,
+        "cleanup": {
+          "cancellation_responses_received": true,
+          "nav2_parameters_restored": true,
+          "worker_reaped": true
+        }
+      },
+      "source_history_original_flags": {
+        "pass": false,
+        "collection_completed": false,
+        "interrupted": true,
+        "collection_wall_sec": 8.750103261,
+        "planned_collection_wall_sec": 600.0,
+        "a4_contract_pass": true,
+        "b3_motion_source_contract_pass": false,
+        "production_no_fake_points_verified": false
+      },
+      "recording_scopes": [
+        {
+          "path": "/tmp/cse180-validation/20261203-amcl-lfp-fresh-basic-fault-battery-01/a956-basic4-01-F7-sigint",
+          "actual_seven_restored": true,
+          "native_recording_checks": true,
+          "camera_images": 24,
+          "camera_empty": 24,
+          "camera_positive": 0
+        },
+        {
+          "path": "/tmp/cse180-validation/20261203-amcl-lfp-fresh-basic-fault-battery-01/a956-basic4-01-F7-sigint/recovery",
+          "actual_seven_restored": true,
+          "native_recording_checks": true,
+          "camera_images": 526,
+          "camera_empty": 526,
+          "camera_positive": 0
+        }
+      ],
+      "separate_zero_proofs": [
+        {
+          "schema_version": 1,
+          "pass_fresh_continuous_zero_window": true,
+          "mission_end_sim_ns": 1087269000000,
+          "zero_start_ns": 1094724000000,
+          "zero_through_ns": 1104480000000,
+          "continuous_zero_sim_sec": 9.756,
+          "invalid_samples": 0,
+          "earlier_nonzero_samples": 0,
+          "source_gaps": 0,
+          "guard_overall_status": "UNVERIFIED",
+          "guard_overall_status_is_not_relabelled": true,
+          "raw_guard_path": "/tmp/cse180-validation/20261203-amcl-lfp-fresh-basic-fault-battery-01/a956-basic4-01-F7-sigint/zero-guard-10.json",
+          "raw_guard_sha256": "e8b4cd267cfd5802c8d09c2ddf7d639e65de891c8b4cf12fa806172166ded7dd"
+        }
+      ],
+      "raw14_metadata_counts": [
+        {
+          "path": "/tmp/cse180-validation/20261203-amcl-lfp-fresh-basic-fault-battery-01/a956-basic4-01-F7-sigint",
+          "terminal": "cancelled",
+          "seven_actual_parameters_restored": true,
+          "raw_topic_counts": {
+            "/people/markers": 2,
+            "/clock": 9518,
+            "/tf": 1610,
+            "/rgbd_camera/camera_info": 274,
+            "/scan": 268,
+            "/tf_static": 1,
+            "/rgbd_camera/depth_image": 253,
+            "/odom": 767,
+            "/amcl_pose": 2,
+            "/map": 1,
+            "/people/detections": 54,
+            "/rgbd_camera/image": 255,
+            "/cmd_vel": 71,
+            "/search/mission_status": 5
+          },
+          "camera_images": 24,
+          "native_status": "cancelled",
+          "native_protocol": 2,
+          "camera_protocol": 5
+        },
+        {
+          "path": "/tmp/cse180-validation/20261203-amcl-lfp-fresh-basic-fault-battery-01/a956-basic4-01-F7-sigint/recovery",
+          "terminal": "completed",
+          "seven_actual_parameters_restored": true,
+          "raw_topic_counts": {
+            "/people/markers": 56,
+            "/map": 1,
+            "/clock": 92446,
+            "/tf": 15893,
+            "/amcl_pose": 554,
+            "/odom": 7688,
+            "/rgbd_camera/camera_info": 2766,
+            "/rgbd_camera/image": 2775,
+            "/people/detections": 552,
+            "/rgbd_camera/depth_image": 2761,
+            "/tf_static": 1,
+            "/scan": 2759,
+            "/cmd_vel": 4121,
+            "/search/mission_status": 48
+          },
+          "camera_images": 526,
+          "native_status": "completed",
+          "native_protocol": 2,
+          "camera_protocol": 5
+        }
+      ]
+    },
+    {
+      "profile": "F5",
+      "closed_root_review_pass": true,
+      "fault": {
+        "status": "failed",
+        "reason": "simulation_clock_stalled",
+        "views_completed": 0,
+        "views_required": 8,
+        "wall_duration": 18.108507733,
+        "sim_duration": 4.533,
+        "stopped": true,
+        "cleanup": {
+          "cancellation_responses_received": true,
+          "nav2_parameters_restored": true,
+          "worker_reaped": true
+        }
+      },
+      "selected_goal_UUID": "1b981adb30e19f30ba0db5fef3a788e3",
+      "expected_observed_action_terminal": "canceled",
+      "observer_stopped_span_sim_sec": 16.992,
+      "observer_pass": true,
+      "observer_original_flags": {
+        "action_channels": {
+          "navigate": {
+            "messages": 3,
+            "observation_status": "OBSERVED"
+          },
+          "spin": {
+            "messages": 0,
+            "observation_status": "UNVERIFIED"
+          }
+        },
+        "criteria": {
+          "max_angular_rps": 0.03,
+          "max_cmd_component": 1e-06,
+          "max_final_odom_wall_age_sec": 1.0,
+          "max_goal_records": 4096,
+          "max_linear_mps": 0.02,
+          "max_odom_age_sim_sec": 0.5,
+          "max_odom_gap_sim_sec": 0.3,
+          "max_samples_per_stream": 60000,
+          "minimum_zero_sim_sec": 3.0
+        },
+        "invalid_post_terminal_commands": 0,
+        "invalid_post_terminal_odom": 0,
+        "nonzero_post_terminal_commands": 0,
+        "nonzero_post_terminal_odom": 0,
+        "observed_executing_goals_without_terminal": 0,
+        "status": "PASS"
+      },
+      "recovery": {
+        "status": "completed",
+        "wall_duration": 279.754017539,
+        "sim_duration": 266.77500000000003,
+        "views_completed": 8,
+        "views_required": 8,
+        "return": {
+          "action_result": "success",
+          "xy_error": 0.07261825700733615,
+          "yaw_error": 0.06574503199932025
+        },
+        "stopped": true,
+        "cleanup": {
+          "cancellation_responses_received": true,
+          "nav2_parameters_restored": true,
+          "worker_reaped": true
+        }
+      },
+      "source_history_original_flags": {
+        "pass": false,
+        "collection_completed": false,
+        "interrupted": true,
+        "collection_wall_sec": 18.930099539,
+        "planned_collection_wall_sec": 600.0,
+        "a4_contract_pass": true,
+        "b3_motion_source_contract_pass": false,
+        "production_no_fake_points_verified": false
+      },
+      "recording_scopes": [
+        {
+          "path": "/tmp/cse180-validation/20261203-amcl-lfp-fresh-basic-fault-battery-01/a956-basic4-01-F5",
+          "actual_seven_restored": true,
+          "native_recording_checks": true,
+          "camera_images": 27,
+          "camera_empty": 27,
+          "camera_positive": 0
+        },
+        {
+          "path": "/tmp/cse180-validation/20261203-amcl-lfp-fresh-basic-fault-battery-01/a956-basic4-01-F5/recovery",
+          "actual_seven_restored": true,
+          "native_recording_checks": true,
+          "camera_images": 548,
+          "camera_empty": 548,
+          "camera_positive": 0
+        }
+      ],
+      "separate_zero_proofs": [
+        {
+          "schema_version": 1,
+          "pass_fresh_continuous_zero_window": true,
+          "mission_end_sim_ns": 1442094000000,
+          "zero_start_ns": 1449036000000,
+          "zero_through_ns": 1458576000000,
+          "continuous_zero_sim_sec": 9.540000000000001,
+          "invalid_samples": 0,
+          "earlier_nonzero_samples": 0,
+          "source_gaps": 0,
+          "guard_overall_status": "UNVERIFIED",
+          "guard_overall_status_is_not_relabelled": true,
+          "raw_guard_path": "/tmp/cse180-validation/20261203-amcl-lfp-fresh-basic-fault-battery-01/a956-basic4-01-F5/zero-guard-10.json",
+          "raw_guard_sha256": "b6ab6045d28f2a9ca2d6e83ea99e803418311209719598a7128e23e6103d5fcd"
+        }
+      ],
+      "raw14_metadata_counts": [
+        {
+          "path": "/tmp/cse180-validation/20261203-amcl-lfp-fresh-basic-fault-battery-01/a956-basic4-01-F5",
+          "terminal": "failed",
+          "seven_actual_parameters_restored": true,
+          "raw_topic_counts": {
+            "/people/markers": 4,
+            "/map": 1,
+            "/clock": 13166,
+            "/tf": 1641,
+            "/cmd_vel": 132,
+            "/amcl_pose": 3,
+            "/odom": 785,
+            "/rgbd_camera/camera_info": 281,
+            "/rgbd_camera/image": 290,
+            "/people/detections": 56,
+            "/rgbd_camera/depth_image": 275,
+            "/tf_static": 1,
+            "/scan": 274,
+            "/search/mission_status": 5
+          },
+          "camera_images": 27,
+          "native_status": "failed",
+          "native_protocol": 2,
+          "camera_protocol": 5
+        },
+        {
+          "path": "/tmp/cse180-validation/20261203-amcl-lfp-fresh-basic-fault-battery-01/a956-basic4-01-F5/recovery",
+          "terminal": "completed",
+          "seven_actual_parameters_restored": true,
+          "raw_topic_counts": {
+            "/search/mission_status": 49,
+            "/clock": 96301,
+            "/tf": 16550,
+            "/rgbd_camera/camera_info": 2878,
+            "/scan": 2872,
+            "/tf_static": 1,
+            "/rgbd_camera/depth_image": 2858,
+            "/people/markers": 56,
+            "/odom": 8000,
+            "/amcl_pose": 559,
+            "/map": 1,
+            "/people/detections": 575,
+            "/rgbd_camera/image": 2860,
+            "/cmd_vel": 4103
+          },
+          "camera_images": 548,
+          "native_status": "completed",
+          "native_protocol": 2,
+          "camera_protocol": 5
+        }
+      ]
+    },
+    {
+      "profile": "F6-covariance",
+      "closed_root_review_pass": true,
+      "fault": {
+        "status": "failed",
+        "reason": "invalid_or_uncertain_amcl_extreme_planar_variance",
+        "views_completed": 1,
+        "views_required": 8,
+        "wall_duration": 103.051707717,
+        "sim_duration": 99.27300000000001,
+        "stopped": true,
+        "cleanup": {
+          "cancellation_responses_received": true,
+          "nav2_parameters_restored": true,
+          "worker_reaped": true
+        }
+      },
+      "selected_goal_UUID": "aaab675f36b74618a7b08a935fb7653a",
+      "expected_observed_action_terminal": "succeeded",
+      "observer_stopped_span_sim_sec": 16.164,
+      "observer_pass": true,
+      "observer_original_flags": {
+        "action_channels": {
+          "navigate": {
+            "messages": 2,
+            "observation_status": "OBSERVED"
+          },
+          "spin": {
+            "messages": 6,
+            "observation_status": "OBSERVED"
+          }
+        },
+        "criteria": {
+          "max_angular_rps": 0.03,
+          "max_cmd_component": 1e-06,
+          "max_final_odom_wall_age_sec": 1.0,
+          "max_goal_records": 4096,
+          "max_linear_mps": 0.02,
+          "max_odom_age_sim_sec": 0.5,
+          "max_odom_gap_sim_sec": 0.3,
+          "max_samples_per_stream": 60000,
+          "minimum_zero_sim_sec": 3.0
+        },
+        "invalid_post_terminal_commands": 0,
+        "invalid_post_terminal_odom": 0,
+        "nonzero_post_terminal_commands": 0,
+        "nonzero_post_terminal_odom": 0,
+        "observed_executing_goals_without_terminal": 0,
+        "status": "PASS"
+      },
+      "recovery": {
+        "status": "completed",
+        "wall_duration": 95.855571202,
+        "sim_duration": 85.72800000000001,
+        "views_completed": 8,
+        "views_required": 8,
+        "return": {
+          "action_result": "success",
+          "xy_error": 0.019865514425947778,
+          "yaw_error": 0.05763641515697705
+        },
+        "stopped": true,
+        "cleanup": {
+          "cancellation_responses_received": true,
+          "nav2_parameters_restored": true,
+          "worker_reaped": true
+        }
+      },
+      "source_history_original_flags": {
+        "pass": false,
+        "collection_completed": false,
+        "interrupted": true,
+        "collection_wall_sec": 104.42012221,
+        "planned_collection_wall_sec": 600.0,
+        "a4_contract_pass": false,
+        "b3_motion_source_contract_pass": false,
+        "production_no_fake_points_verified": false
+      },
+      "recording_scopes": [
+        {
+          "path": "/tmp/cse180-validation/20261203-amcl-lfp-fresh-basic-fault-battery-01/a956-basic4-01-F6-covariance",
+          "actual_seven_restored": true,
+          "native_recording_checks": true,
+          "camera_images": 207,
+          "camera_empty": 207,
+          "camera_positive": 0
+        },
+        {
+          "path": "/tmp/cse180-validation/20261203-amcl-lfp-fresh-basic-fault-battery-01/a956-basic4-01-F6-covariance/recovery",
+          "actual_seven_restored": true,
+          "native_recording_checks": true,
+          "camera_images": 189,
+          "camera_empty": 189,
+          "camera_positive": 0
+        }
+      ],
+      "separate_zero_proofs": [
+        {
+          "schema_version": 1,
+          "pass_fresh_continuous_zero_window": true,
+          "mission_end_sim_ns": 1900575000000,
+          "zero_start_ns": 1907352000000,
+          "zero_through_ns": 1916100000000,
+          "continuous_zero_sim_sec": 8.748000000000001,
+          "invalid_samples": 0,
+          "earlier_nonzero_samples": 0,
+          "source_gaps": 0,
+          "guard_overall_status": "UNVERIFIED",
+          "guard_overall_status_is_not_relabelled": true,
+          "raw_guard_path": "/tmp/cse180-validation/20261203-amcl-lfp-fresh-basic-fault-battery-01/a956-basic4-01-F6-covariance/zero-guard-10.json",
+          "raw_guard_sha256": "6de84b78425b66d747fcfbd46d49725434c72303eaf3903b5f2791cfb1346689"
+        }
+      ],
+      "raw14_metadata_counts": [
+        {
+          "path": "/tmp/cse180-validation/20261203-amcl-lfp-fresh-basic-fault-battery-01/a956-basic4-01-F6-covariance",
+          "terminal": "failed",
+          "seven_actual_parameters_restored": true,
+          "raw_topic_counts": {
+            "/people/markers": 21,
+            "/clock": 39789,
+            "/tf": 6823,
+            "/map": 1,
+            "/amcl_pose": 273,
+            "/odom": 3288,
+            "/rgbd_camera/camera_info": 1182,
+            "/rgbd_camera/image": 1165,
+            "/people/detections": 236,
+            "/scan": 1176,
+            "/tf_static": 1,
+            "/rgbd_camera/depth_image": 1163,
+            "/cmd_vel": 1746,
+            "/search/mission_status": 13
+          },
+          "camera_images": 207,
+          "native_status": "failed",
+          "native_protocol": 2,
+          "camera_protocol": 5
+        },
+        {
+          "path": "/tmp/cse180-validation/20261203-amcl-lfp-fresh-basic-fault-battery-01/a956-basic4-01-F6-covariance/recovery",
+          "terminal": "completed",
+          "seven_actual_parameters_restored": true,
+          "raw_topic_counts": {
+            "/search/mission_status": 42,
+            "/clock": 36491,
+            "/tf": 6257,
+            "/rgbd_camera/camera_info": 1067,
+            "/people/detections": 217,
+            "/rgbd_camera/image": 1081,
+            "/odom": 3018,
+            "/amcl_pose": 102,
+            "/map": 1,
+            "/tf_static": 1,
+            "/rgbd_camera/depth_image": 1067,
+            "/people/markers": 20,
+            "/cmd_vel": 664,
+            "/scan": 1065
+          },
+          "camera_images": 189,
+          "native_status": "completed",
+          "native_protocol": 2,
+          "camera_protocol": 5
+        }
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "/tmp/cse180-validation/20261203-a956-basic4-batch-01/batch.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-basic4-complete-audit-20261203/audit.py",
+      "bytes": 6473,
+      "sha256": "aa831e98d1720741ba464bea0fd1f05262ee16b429e8260b626dc6a06a94867b"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-amcl-lfp-fresh-basic-fault-battery-01/a956-basic4-01-F7-service/mission.json",
+      "bytes": 5236,
+      "sha256": "16aced3a388ee819a6d05562bcad8fa57ad3c7d2791d212d57168510ac3b780a"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-amcl-lfp-fresh-basic-fault-battery-01/a956-basic4-01-F7-service/mission.exit",
+      "bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-amcl-lfp-fresh-basic-fault-battery-01/a956-basic4-01-F7-service/mission.json.events.jsonl",
+      "bytes": 6641,
+      "sha256": "6ef60f7695170870203e4120a54cd1896a39024edfb5f5296d8024581e05be1f"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-amcl-lfp-fresh-basic-fault-battery-01/a956-basic4-01-F7-service/parameter-restoration-check.json",
+      "bytes": 1265,
+      "sha256": "52ab15247d0ac3a6feb503ede30e4d514031bb9ed4726f706366787aed862704"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-amcl-lfp-fresh-basic-fault-battery-01/a956-basic4-01-F7-service/controller-after.yaml",
+      "bytes": 3793,
+      "sha256": "0f083e8643242b4df078b49955aee755729434d9b387aa2c105ad2bd95024ba0"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-amcl-lfp-fresh-basic-fault-battery-01/a956-basic4-01-F7-service/native-poses.meta.json",
+      "bytes": 2302,
+      "sha256": "3478ac988a6bc61d940d8a280f1b65146b7cd1df49ded9239465ecf2171a886d"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-amcl-lfp-fresh-basic-fault-battery-01/a956-basic4-01-F7-service/camera/manifest.json",
+      "bytes": 5301,
+      "sha256": "8e33adda96a952e462b23547b79b9f3337c08392836ad1018b6760976618530f"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-amcl-lfp-fresh-basic-fault-battery-01/a956-basic4-01-F7-service/raw-bag/metadata.yaml",
+      "bytes": 12407,
+      "sha256": "a5716508bd20871e13289560cd9332e1ecdeccb1c4472cdd3b299f1180e71448"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-amcl-lfp-fresh-basic-fault-battery-01/a956-basic4-01-F7-service/recorder.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-amcl-lfp-fresh-basic-fault-battery-01/a956-basic4-01-F7-service/native-poses.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-amcl-lfp-fresh-basic-fault-battery-01/a956-basic4-01-F7-service/camera.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-amcl-lfp-fresh-basic-fault-battery-01/a956-basic4-01-F7-service/recovery/mission.json",
+      "bytes": 82821,
+      "sha256": "eb6f8a59a2c8474e369bd24ff846e6a78c240fc31f736c0858ec0607836ba000"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-amcl-lfp-fresh-basic-fault-battery-01/a956-basic4-01-F7-service/recovery/mission.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-amcl-lfp-fresh-basic-fault-battery-01/a956-basic4-01-F7-service/recovery/mission.json.events.jsonl",
+      "bytes": 84424,
+      "sha256": "8aa3e563abc063b5f8fc5bb6a1ead1a2ae52adc892e79dd6ee3bb80211260de9"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-amcl-lfp-fresh-basic-fault-battery-01/a956-basic4-01-F7-service/recovery/parameter-restoration-check.json",
+      "bytes": 1265,
+      "sha256": "c3eea26c9a1980e303164e17331f2dc1f3b7100844b46fe4fa0d0974f346853c"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-amcl-lfp-fresh-basic-fault-battery-01/a956-basic4-01-F7-service/recovery/controller-after.yaml",
+      "bytes": 3793,
+      "sha256": "0f083e8643242b4df078b49955aee755729434d9b387aa2c105ad2bd95024ba0"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-amcl-lfp-fresh-basic-fault-battery-01/a956-basic4-01-F7-service/recovery/native-poses.meta.json",
+      "bytes": 2329,
+      "sha256": "613257fb8294e5c421e05f4aca5e4f3156f4cc72081bb77b2d4ac6e6b6b96d61"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-amcl-lfp-fresh-basic-fault-battery-01/a956-basic4-01-F7-service/recovery/camera/manifest.json",
+      "bytes": 5323,
+      "sha256": "7b441a9d4f326ae47b1d064b68286db165d17d5c93017974a582b6357f68d11d"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-amcl-lfp-fresh-basic-fault-battery-01/a956-basic4-01-F7-service/recovery/raw-bag/metadata.yaml",
+      "bytes": 12611,
+      "sha256": "ebb49d69e3e5d522b4370421ac61a3a7f6097c46e29712e3456c5719f017f0f4"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-amcl-lfp-fresh-basic-fault-battery-01/a956-basic4-01-F7-service/recovery/recorder.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-amcl-lfp-fresh-basic-fault-battery-01/a956-basic4-01-F7-service/recovery/native-poses.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-amcl-lfp-fresh-basic-fault-battery-01/a956-basic4-01-F7-service/recovery/camera.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-a956-basic4-batch-01/F7-service/sequential-guard.json",
+      "bytes": 4027,
+      "sha256": "0b5d7845f308f6ba3d814bb980159b22d2d3fb62710797d169abbb6bf88f5493"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-a956-basic4-batch-01/F7-service/runner-result.json",
+      "bytes": 707,
+      "sha256": "cbd4ca94c438e47e1d8af7d3ca9e32c5aed4122d5fd64e28ae1ec31296667414"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-a956-basic4-batch-01/F7-service/driver.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-amcl-lfp-fresh-basic-fault-battery-01/a956-basic4-01-F7-service/assessment.json",
+      "bytes": 1083,
+      "sha256": "83574fc00619232d25c0196507075e2e43a5020b51549e78bab4b9561c4ae502"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-amcl-lfp-fresh-basic-fault-battery-01/a956-basic4-01-F7-service/observer.json",
+      "bytes": 1130026,
+      "sha256": "d30a3e9dab3a0cd6d7d9c5fa962dea73c1dda14d3dd076a6bbe57736f6ec1cfe"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-amcl-lfp-fresh-basic-fault-battery-01/a956-basic4-01-F7-service/source-history.json",
+      "bytes": 46309,
+      "sha256": "b8b96be171fa83d4349d23aaea781312d631dd3f54ee7b8d6c35baf1e2a63c04"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-amcl-lfp-fresh-basic-fault-battery-01/a956-basic4-01-F7-service/capture-review.json",
+      "bytes": 1288,
+      "sha256": "de4b2bac3007aeb2f1d9da91797c4e8162685c705b9369cc094c87b0f54ba44f"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-amcl-lfp-fresh-basic-fault-battery-01/a956-basic4-01-F7-service/injection.jsonl",
+      "bytes": 1229,
+      "sha256": "671fd4782027b895be4695b7662769a6b6c89f14842d085ab6875e5708c87b6c"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-amcl-lfp-fresh-basic-fault-battery-01/a956-basic4-01-F7-service/onset-condition.json",
+      "bytes": 2522,
+      "sha256": "171138d45e2c90da1ee57e3ec1cff15494f6af6b4ef1165796efd8df86819d3e"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-amcl-lfp-fresh-basic-fault-battery-01/a956-basic4-01-F7-service/cancel-request.json",
+      "bytes": 2003,
+      "sha256": "859c2c419ee8a6d76d843599e0e4eb2b9214db42a49362606c7d926f48048b18"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-amcl-lfp-fresh-basic-fault-battery-01/a956-basic4-01-F7-service/zero-proof-10.json",
+      "bytes": 619,
+      "sha256": "5b4da9ed6528a47a2cc12c75754ba0ca32ddad212a3917f663a6062969de84d3"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-amcl-lfp-fresh-basic-fault-battery-01/a956-basic4-01-F7-sigint/mission.json",
+      "bytes": 4249,
+      "sha256": "093de165437f3a0b40db86845cc500fdbcc9e43dfee93e737106cd643d418538"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-amcl-lfp-fresh-basic-fault-battery-01/a956-basic4-01-F7-sigint/mission.exit",
+      "bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-amcl-lfp-fresh-basic-fault-battery-01/a956-basic4-01-F7-sigint/mission.json.events.jsonl",
+      "bytes": 6097,
+      "sha256": "1916c95a7b9f89fc19bf01de7f40649f377c5ebf664b9760f3641b9e202c48f6"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-amcl-lfp-fresh-basic-fault-battery-01/a956-basic4-01-F7-sigint/parameter-restoration-check.json",
+      "bytes": 1265,
+      "sha256": "3df2578fe158c04e46e3a0b484e0d3cb94e60481454c6ea2314e8311b2d1f081"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-amcl-lfp-fresh-basic-fault-battery-01/a956-basic4-01-F7-sigint/controller-after.yaml",
+      "bytes": 3793,
+      "sha256": "0f083e8643242b4df078b49955aee755729434d9b387aa2c105ad2bd95024ba0"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-amcl-lfp-fresh-basic-fault-battery-01/a956-basic4-01-F7-sigint/native-poses.meta.json",
+      "bytes": 2305,
+      "sha256": "8034824bc2eab627c091088b9f5802186016e5f0ca807b707861475b8294d9e6"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-amcl-lfp-fresh-basic-fault-battery-01/a956-basic4-01-F7-sigint/camera/manifest.json",
+      "bytes": 5308,
+      "sha256": "b0161d4ddaa5da513dd9348fc5fef44e88af3658dbd191ec0320853aa110c5be"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-amcl-lfp-fresh-basic-fault-battery-01/a956-basic4-01-F7-sigint/raw-bag/metadata.yaml",
+      "bytes": 12407,
+      "sha256": "21c488a4068c8dd1f8d85f9cb29256452ce92903a04a9243c26166bb6cad4f75"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-amcl-lfp-fresh-basic-fault-battery-01/a956-basic4-01-F7-sigint/recorder.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-amcl-lfp-fresh-basic-fault-battery-01/a956-basic4-01-F7-sigint/native-poses.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-amcl-lfp-fresh-basic-fault-battery-01/a956-basic4-01-F7-sigint/camera.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-amcl-lfp-fresh-basic-fault-battery-01/a956-basic4-01-F7-sigint/recovery/mission.json",
+      "bytes": 85962,
+      "sha256": "25de330b82982ad4358e85deca30c33422c82f99cdeb3230ff5d323e1892f868"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-amcl-lfp-fresh-basic-fault-battery-01/a956-basic4-01-F7-sigint/recovery/mission.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-amcl-lfp-fresh-basic-fault-battery-01/a956-basic4-01-F7-sigint/recovery/mission.json.events.jsonl",
+      "bytes": 90187,
+      "sha256": "fd6d5fb470e86ec5b6425dc524d4f571b0e37ef88677a1150711e2680be48e65"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-amcl-lfp-fresh-basic-fault-battery-01/a956-basic4-01-F7-sigint/recovery/parameter-restoration-check.json",
+      "bytes": 1265,
+      "sha256": "fd9281bbe62a54d5708fb6879b39758f66fa9126fb5406ac0911896c75b7e6e0"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-amcl-lfp-fresh-basic-fault-battery-01/a956-basic4-01-F7-sigint/recovery/controller-after.yaml",
+      "bytes": 3793,
+      "sha256": "0f083e8643242b4df078b49955aee755729434d9b387aa2c105ad2bd95024ba0"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-amcl-lfp-fresh-basic-fault-battery-01/a956-basic4-01-F7-sigint/recovery/native-poses.meta.json",
+      "bytes": 2328,
+      "sha256": "39850a46f67360ab63715b0ddd7466b09fb82c58bd8b313bb462e9e3488db7f7"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-amcl-lfp-fresh-basic-fault-battery-01/a956-basic4-01-F7-sigint/recovery/camera/manifest.json",
+      "bytes": 5358,
+      "sha256": "fd080d488b2998a45909635415ba720831613ab8060628c054f43cecad4a47e0"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-amcl-lfp-fresh-basic-fault-battery-01/a956-basic4-01-F7-sigint/recovery/raw-bag/metadata.yaml",
+      "bytes": 12614,
+      "sha256": "cf956eaee7f84869c1bc5dc8b4c3248c6df6bc74189eb30fa299c818aedafd67"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-amcl-lfp-fresh-basic-fault-battery-01/a956-basic4-01-F7-sigint/recovery/recorder.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-amcl-lfp-fresh-basic-fault-battery-01/a956-basic4-01-F7-sigint/recovery/native-poses.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-amcl-lfp-fresh-basic-fault-battery-01/a956-basic4-01-F7-sigint/recovery/camera.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-a956-basic4-batch-01/F7-sigint/sequential-guard.json",
+      "bytes": 4014,
+      "sha256": "960b4485ee889fd6675d017f89954b321a22754ac627fed920b7bacc8b76cd2c"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-a956-basic4-batch-01/F7-sigint/runner-result.json",
+      "bytes": 703,
+      "sha256": "28e57ccdb71d9cac3c95b070ea4697c606824548056e2f0a1624aecbb0bcc7f5"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-a956-basic4-batch-01/F7-sigint/driver.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-amcl-lfp-fresh-basic-fault-battery-01/a956-basic4-01-F7-sigint/assessment.json",
+      "bytes": 1048,
+      "sha256": "17a4f0b92b85ac98e4a5beea4dc93b6558e92936c57f816f1d7e1ae0a32c98ad"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-amcl-lfp-fresh-basic-fault-battery-01/a956-basic4-01-F7-sigint/observer.json",
+      "bytes": 970728,
+      "sha256": "af67f1e860f487517539502ba44eaa97603cbba7cab9b086071173f9fa6a8124"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-amcl-lfp-fresh-basic-fault-battery-01/a956-basic4-01-F7-sigint/source-history.json",
+      "bytes": 33070,
+      "sha256": "2f0bfef931e7c3e754569945df22d0aadae7278ab2282e203dfef95f58c95691"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-amcl-lfp-fresh-basic-fault-battery-01/a956-basic4-01-F7-sigint/capture-review.json",
+      "bytes": 1286,
+      "sha256": "c79ece12425869235ac04b687d34e89a304761b0506386c251b40da5f06d0412"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-amcl-lfp-fresh-basic-fault-battery-01/a956-basic4-01-F7-sigint/injection.jsonl",
+      "bytes": 1208,
+      "sha256": "fae10209259b0522af9b8a03a5d5cfd695a6760188b900064e242cc456970ca9"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-amcl-lfp-fresh-basic-fault-battery-01/a956-basic4-01-F7-sigint/onset-condition.json",
+      "bytes": 2200,
+      "sha256": "72836942faacc384b1966e485aade38b0c73c35d5d323876e1174010d5006cc2"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-amcl-lfp-fresh-basic-fault-battery-01/a956-basic4-01-F7-sigint/zero-proof-10.json",
+      "bytes": 609,
+      "sha256": "0280dc380d360f19d06c87dcaa4ea920788a1e0483517c2d5af4002930e8a0da"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-amcl-lfp-fresh-basic-fault-battery-01/a956-basic4-01-F5/mission.json",
+      "bytes": 4508,
+      "sha256": "99b3ef46fb6823ec5095d1af96147a01b1e0acfc2479a67f86205551ab92f472"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-amcl-lfp-fresh-basic-fault-battery-01/a956-basic4-01-F5/mission.exit",
+      "bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-amcl-lfp-fresh-basic-fault-battery-01/a956-basic4-01-F5/mission.json.events.jsonl",
+      "bytes": 6997,
+      "sha256": "68dd35261d3f06db9b84800cb2e238a7537fe4d604ba3a0036e1b9558931a6ec"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-amcl-lfp-fresh-basic-fault-battery-01/a956-basic4-01-F5/parameter-restoration-check.json",
+      "bytes": 1265,
+      "sha256": "5b1e5f6a54e751f3fed636e4b85d95af1d0ddaaad4575b47f3cd88c31ae5e7e4"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-amcl-lfp-fresh-basic-fault-battery-01/a956-basic4-01-F5/controller-after.yaml",
+      "bytes": 3793,
+      "sha256": "0f083e8643242b4df078b49955aee755729434d9b387aa2c105ad2bd95024ba0"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-amcl-lfp-fresh-basic-fault-battery-01/a956-basic4-01-F5/native-poses.meta.json",
+      "bytes": 2289,
+      "sha256": "b1fc5c0b2f47a1c86edc77269331ab419618f400fd8ba5691fa220e307a590e9"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-amcl-lfp-fresh-basic-fault-battery-01/a956-basic4-01-F5/camera/manifest.json",
+      "bytes": 5328,
+      "sha256": "0d49893ae1c52dcdf76ad226b393eae564fc1eb583da8f0f7d59828161087fb4"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-amcl-lfp-fresh-basic-fault-battery-01/a956-basic4-01-F5/raw-bag/metadata.yaml",
+      "bytes": 12409,
+      "sha256": "521e0cf50e2cf047696d85485805cd2de5dfad090a26dca12d31cd8cae026d0e"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-amcl-lfp-fresh-basic-fault-battery-01/a956-basic4-01-F5/recorder.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-amcl-lfp-fresh-basic-fault-battery-01/a956-basic4-01-F5/native-poses.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-amcl-lfp-fresh-basic-fault-battery-01/a956-basic4-01-F5/camera.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-amcl-lfp-fresh-basic-fault-battery-01/a956-basic4-01-F5/recovery/mission.json",
+      "bytes": 86566,
+      "sha256": "d187a2e7817935f3a2ffc313bb4e0fa3601f4e7ab1a8aa0cb6a6b64946ccfc4b"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-amcl-lfp-fresh-basic-fault-battery-01/a956-basic4-01-F5/recovery/mission.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-amcl-lfp-fresh-basic-fault-battery-01/a956-basic4-01-F5/recovery/mission.json.events.jsonl",
+      "bytes": 94696,
+      "sha256": "7a1c794884e9d025274800d5066511dc782ebd8d7124fa3970dfc8a9b8dbff61"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-amcl-lfp-fresh-basic-fault-battery-01/a956-basic4-01-F5/recovery/parameter-restoration-check.json",
+      "bytes": 1265,
+      "sha256": "3124fb6af22dce03e6e2b42beef6e084cb913eb56fd4e76a3c181c79a168c82e"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-amcl-lfp-fresh-basic-fault-battery-01/a956-basic4-01-F5/recovery/controller-after.yaml",
+      "bytes": 3793,
+      "sha256": "0f083e8643242b4df078b49955aee755729434d9b387aa2c105ad2bd95024ba0"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-amcl-lfp-fresh-basic-fault-battery-01/a956-basic4-01-F5/recovery/native-poses.meta.json",
+      "bytes": 2314,
+      "sha256": "5d06e44e09f80dcb275b548711729b97ed896b359cb8d87b261747c990bc50a3"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-amcl-lfp-fresh-basic-fault-battery-01/a956-basic4-01-F5/recovery/camera/manifest.json",
+      "bytes": 5321,
+      "sha256": "f0ae182acd9c2181f4a87d22f65114c3d156733a158316b4650542fc1e5fae52"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-amcl-lfp-fresh-basic-fault-battery-01/a956-basic4-01-F5/recovery/raw-bag/metadata.yaml",
+      "bytes": 12614,
+      "sha256": "ee5919e122b5b20907b4748c2244f88fa1b1af8e57f6574b77824600333d316d"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-amcl-lfp-fresh-basic-fault-battery-01/a956-basic4-01-F5/recovery/recorder.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-amcl-lfp-fresh-basic-fault-battery-01/a956-basic4-01-F5/recovery/native-poses.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-amcl-lfp-fresh-basic-fault-battery-01/a956-basic4-01-F5/recovery/camera.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-a956-basic4-batch-01/F5/sequential-guard.json",
+      "bytes": 3933,
+      "sha256": "7b87bfc647014f2b9f3f7018956a0d17321818b4305f82246ee598bc6f0ff3ff"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-a956-basic4-batch-01/F5/runner-result.json",
+      "bytes": 676,
+      "sha256": "1692454939ab5cca39e44c30d8620cf3342ef56db1a882e4005c5927ff2e3bea"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-a956-basic4-batch-01/F5/driver.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-amcl-lfp-fresh-basic-fault-battery-01/a956-basic4-01-F5/assessment.json",
+      "bytes": 1137,
+      "sha256": "355d94043e7c9858247e061d71b0a3d2c77b70af94208a698c7f22e86324f167"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-amcl-lfp-fresh-basic-fault-battery-01/a956-basic4-01-F5/observer.json",
+      "bytes": 1086255,
+      "sha256": "01d0fc1b920f42f3f9cc211a55f986850aaf77588c7afbc41420f1e09b956890"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-amcl-lfp-fresh-basic-fault-battery-01/a956-basic4-01-F5/source-history.json",
+      "bytes": 43945,
+      "sha256": "ab0f4dd4cfdbba172c15a28435b7fb7b4bb3002a35f1fd91b129318a846e63d1"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-amcl-lfp-fresh-basic-fault-battery-01/a956-basic4-01-F5/capture-review.json",
+      "bytes": 1272,
+      "sha256": "79679d47140f8cb5e2917a39c58a8bc145298c90dfaa7311b18746ee590d1e32"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-amcl-lfp-fresh-basic-fault-battery-01/a956-basic4-01-F5/injection.jsonl",
+      "bytes": 2834,
+      "sha256": "87f6c6ac4502167db4b77cacc7b08849620180d4234c495b7296279906be1fc6"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-amcl-lfp-fresh-basic-fault-battery-01/a956-basic4-01-F5/onset-condition.json",
+      "bytes": 2496,
+      "sha256": "ddcb70d25594a8cfadba59633fd47ed280932d40d19e32f4404ef524c8ff64c8"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-amcl-lfp-fresh-basic-fault-battery-01/a956-basic4-01-F5/pause.reply",
+      "bytes": 12,
+      "sha256": "46eeeedc969f106320d874ff0cb0c5c1ea169952665865f64b8f5318d626c8a3"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-amcl-lfp-fresh-basic-fault-battery-01/a956-basic4-01-F5/unpause.reply",
+      "bytes": 12,
+      "sha256": "46eeeedc969f106320d874ff0cb0c5c1ea169952665865f64b8f5318d626c8a3"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-amcl-lfp-fresh-basic-fault-battery-01/a956-basic4-01-F5/zero-proof-10.json",
+      "bytes": 614,
+      "sha256": "462f7193e83a2840468d7bd11a32919947c125cf20bff5e01d8f790c1512abe3"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-amcl-lfp-fresh-basic-fault-battery-01/a956-basic4-01-F6-covariance/mission.json",
+      "bytes": 35770,
+      "sha256": "4cb5b60d6763de910a2ff1c4707058ab6ac1285d5166daf22ca39a3d37c83fe1"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-amcl-lfp-fresh-basic-fault-battery-01/a956-basic4-01-F6-covariance/mission.exit",
+      "bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-amcl-lfp-fresh-basic-fault-battery-01/a956-basic4-01-F6-covariance/mission.json.events.jsonl",
+      "bytes": 50489,
+      "sha256": "cc68b6dc7fa78b9c0cdb7519be52005b0f8c9d0d45ed7ff5dda5a48b8160405b"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-amcl-lfp-fresh-basic-fault-battery-01/a956-basic4-01-F6-covariance/parameter-restoration-check.json",
+      "bytes": 1265,
+      "sha256": "7e5cb2b598fdc510fc3e5850425ae3a11463b4e57349ddd2c6b329592778b742"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-amcl-lfp-fresh-basic-fault-battery-01/a956-basic4-01-F6-covariance/controller-after.yaml",
+      "bytes": 3793,
+      "sha256": "0f083e8643242b4df078b49955aee755729434d9b387aa2c105ad2bd95024ba0"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-amcl-lfp-fresh-basic-fault-battery-01/a956-basic4-01-F6-covariance/native-poses.meta.json",
+      "bytes": 2313,
+      "sha256": "e695bec796dd6eb821bce649e57d26bb6f080e64d47b81023d011d734cbcb2b1"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-amcl-lfp-fresh-basic-fault-battery-01/a956-basic4-01-F6-covariance/camera/manifest.json",
+      "bytes": 5319,
+      "sha256": "cb9f4a33df77923bf31c20a368e91e01454c0f1d4fe7a5d86638c790cb0172e2"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-amcl-lfp-fresh-basic-fault-battery-01/a956-basic4-01-F6-covariance/raw-bag/metadata.yaml",
+      "bytes": 12422,
+      "sha256": "493762a88136d9d88c64297e0cfefee891042b349948e51207c90f1010233bdd"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-amcl-lfp-fresh-basic-fault-battery-01/a956-basic4-01-F6-covariance/recorder.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-amcl-lfp-fresh-basic-fault-battery-01/a956-basic4-01-F6-covariance/native-poses.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-amcl-lfp-fresh-basic-fault-battery-01/a956-basic4-01-F6-covariance/camera.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-amcl-lfp-fresh-basic-fault-battery-01/a956-basic4-01-F6-covariance/recovery/mission.json",
+      "bytes": 58271,
+      "sha256": "29b5b39f49fde3ca42f35acc0005024ad1e740306556231f1624c7e4aafb5da8"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-amcl-lfp-fresh-basic-fault-battery-01/a956-basic4-01-F6-covariance/recovery/mission.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-amcl-lfp-fresh-basic-fault-battery-01/a956-basic4-01-F6-covariance/recovery/mission.json.events.jsonl",
+      "bytes": 67278,
+      "sha256": "a26d1c40b461886527e67472d25612847acc7124e7407b1dae97604e246456f5"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-amcl-lfp-fresh-basic-fault-battery-01/a956-basic4-01-F6-covariance/recovery/parameter-restoration-check.json",
+      "bytes": 1265,
+      "sha256": "3a64480c9b18cf1113868daf7fd140b9a019d82a581c7638f93176600d85379c"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-amcl-lfp-fresh-basic-fault-battery-01/a956-basic4-01-F6-covariance/recovery/controller-after.yaml",
+      "bytes": 3793,
+      "sha256": "0f083e8643242b4df078b49955aee755729434d9b387aa2c105ad2bd95024ba0"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-amcl-lfp-fresh-basic-fault-battery-01/a956-basic4-01-F6-covariance/recovery/native-poses.meta.json",
+      "bytes": 2334,
+      "sha256": "86320b906132554d6d6dd4db6db4c00a7e7bb7b76c8bdcf35491a8d1340bef54"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-amcl-lfp-fresh-basic-fault-battery-01/a956-basic4-01-F6-covariance/recovery/camera/manifest.json",
+      "bytes": 5329,
+      "sha256": "4fac5d57f87f88faef5902644dd1b57d63ea7c026500fa8db4f1a1f2aafc6aab"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-amcl-lfp-fresh-basic-fault-battery-01/a956-basic4-01-F6-covariance/recovery/raw-bag/metadata.yaml",
+      "bytes": 12421,
+      "sha256": "1fd8352e685bdc36e17712a997b0b4f91fcd04e7bf3a923807b0b56a91de4a83"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-amcl-lfp-fresh-basic-fault-battery-01/a956-basic4-01-F6-covariance/recovery/recorder.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-amcl-lfp-fresh-basic-fault-battery-01/a956-basic4-01-F6-covariance/recovery/native-poses.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-amcl-lfp-fresh-basic-fault-battery-01/a956-basic4-01-F6-covariance/recovery/camera.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-a956-basic4-batch-01/F6-covariance/sequential-guard.json",
+      "bytes": 4064,
+      "sha256": "f1d6c2889716423575fd52d581de93b3ac20885f77c7a8d8987527d74c685a20"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-a956-basic4-batch-01/F6-covariance/runner-result.json",
+      "bytes": 714,
+      "sha256": "f187297bbaffa338ea0099be6053afbc31a2464a2b0e685975e991d9c0983af5"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-a956-basic4-batch-01/F6-covariance/driver.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-amcl-lfp-fresh-basic-fault-battery-01/a956-basic4-01-F6-covariance/assessment.json",
+      "bytes": 1134,
+      "sha256": "d0e4c99553f0fb6e5228ff2bc9f2562062c3d0734cd4404e82f5ce7f0a1426d8"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-amcl-lfp-fresh-basic-fault-battery-01/a956-basic4-01-F6-covariance/observer.json",
+      "bytes": 5127274,
+      "sha256": "8e8367ba9b28e93f0da6daf335028e1dfcafceef77102d7902934e94ebd92e41"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-amcl-lfp-fresh-basic-fault-battery-01/a956-basic4-01-F6-covariance/source-history.json",
+      "bytes": 333496,
+      "sha256": "bb4ea9f59e1964a8497aa2cddc26abf35941cc176555a61ef81f17ebfca3c802"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-amcl-lfp-fresh-basic-fault-battery-01/a956-basic4-01-F6-covariance/capture-review.json",
+      "bytes": 1294,
+      "sha256": "cc2effb1aef0e9ecc426dd9e1f37d1259ed98c1bfcbff57c2e4c891edf63f368"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-amcl-lfp-fresh-basic-fault-battery-01/a956-basic4-01-F6-covariance/injection.jsonl",
+      "bytes": 1242,
+      "sha256": "1f1d7d10f03d9603bc749ac601f097b4516ffa704c904f5fbece1c9dc0e5fa5f"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-amcl-lfp-fresh-basic-fault-battery-01/a956-basic4-01-F6-covariance/localization-fixture.json",
+      "bytes": 2021,
+      "sha256": "585d34ed78b343f89cb5d2d09b5b6259a62c69cae46492ef15b7b48f58bcb0db"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-amcl-lfp-fresh-basic-fault-battery-01/a956-basic4-01-F6-covariance/onset-condition.json",
+      "bytes": 2966,
+      "sha256": "f138c7768528a87ae4a4ba272d0097e5a149a7d9d1632a9f84c6c0e4f17be00f"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-amcl-lfp-fresh-basic-fault-battery-01/a956-basic4-01-F6-covariance/zero-proof-10.json",
+      "bytes": 625,
+      "sha256": "9e0e5fd341fe8fbda10b7580fb64213814ce7c4a7dcc266c98dcc0c5ca6c6771"
+    }
+  ],
+  "recorded_utc": "2026-12-03T09:11:06.881984+00:00"
+}

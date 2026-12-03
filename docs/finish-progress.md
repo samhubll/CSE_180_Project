@@ -4,6 +4,34 @@ This tracker records observed completion, not code presence. Update it after
 each integration result or completed acceptance group. Keep historical failed
 runs and use a new evidence path for each attempt.
 
+## Current roadmap
+
+```text
+[done] Sensor contract and source-time C++ perception
+[done] Detector measurements and initial warehouse coverage plan
+[done] Mission implementation and qualified short scan/home runs
+[done] Basic fault runs: service cancel, SIGINT, clock and covariance
+   |
+   +--> YOU ARE HERE: full-default recording preflight; F5/F7 reviewed
+   |
+[next] Full default mission: 74 stops / 592 views, scoring and home
+[todo] Remaining positive-input and localization-epoch fault cases
+[todo] Obstacle response and close-person merge diagnostic
+[todo] Resolve or justify remaining coverage gaps
+[todo] Full added-person mission with a second legitimate starting pose
+[todo] Actual RViz markers and Gazebo-motion observation
+[todo] Actual <=2-page report, rendering and visual inspection
+[todo] Whole six-package workspace ZIP, extraction and fresh build
+[todo] Final conjunctive 34-gate acceptance test
+```
+
+The basic batch exited0 and all four per-case sequential guards passed. Closed review now supports F5 and F7; covariance alone does not
+complete the positive localization-epoch case. The recorded matrix is9/34 PASS
+with25 required gates not passed. No full mission is complete. The current
+planning allowance is12–24 additional active hours, subject to observed failures;
+it is not a finish-time guarantee. Commit and push each completed evidence/code
+unit, preserving failures and keeping raw logs out of Git.
+
 | Work | Current observed state |
 | --- | --- |
 | Build and scoped checks | Candidatea956b5b7 tests course alpha4=.2 alongside LFP after parent8a failed its second accuracy qualification. Fresh prescribed build/scoped checks passed217 Search tests and3 detector tests with one existing skip. Overall remains7/34 PASS,27 not passed. [Receipt](amcl-lfp-proposal-candidate.md). |
@@ -11,12 +39,12 @@ runs and use a new evidence path for each attempt.
 | Transit, scan, return integration | Currenta956 passed both closed16-view/home short qualifications: credited Native xy maxima0.058115/0.064229m, all captures/source guards/stopped cleanup/actual7restore passed. [Measured record](amcl-lfp-proposal-repeated-short-validation-20261203.md). These sequential shorts prove no positive person, full route or complete coverage; earlier failures remain historical. |
 | Full default search | **0 completed**; complete route/person scoring/home evidence pending. |
 | Combined unknown-person/second-home search | **0 completed**; declared five-person full run pending. |
-| Controlled fault scenarios | Currenta956 [service cancellation](fault-F7-service-a956-validation-20261203.md) passed its action/stop/capture checks and8-view/home recovery; SIGINT is running, so the fullF7group remains pending. Historical713F1 remains historical; positive epochF6 and other current fault groups are unverified. |
+| Controlled fault scenarios | Currenta956 [four-case batch](basic-faults-a956-validation-20261203.md) passed closed review: F5 and both F7 methods, each with8-view/home recovery and actual seven-parameter readbacks. Covariance failed safely after one pre-injection view; positive epochF6 and other fault groups remain unverified. |
 | Obstacle and close-pair scenarios | Required observed checks pending. |
 | Coverage | Current74-stop geometry retains3496 nominal misses/3.1464m² and unresolved continuous/3D/recognition scope. The [gap audit](coverage-gap-audit-20261203.md) conditionally accounts for the nominal cells without changing that denominator. Both Stop38 and the private northwest test missed the northern fixture. Neither the75-stop northwest nor84-stop proposal is adopted. |
 | Final PDF | Required actual full-mission table and final rendered PDF pending. |
 | Whole-workspace ZIP | Six-package UNFINISHED checkpoint ZIP verified; separate extracted build passed all6 packages in21m32s atd7a069b7. Final PDF/submission G3 remain pending. |
-| Final acceptance | Candidatea956b5b7 automated mode passed, with7/34 gates PASS and27 required checks not passed. Overall acceptance remainsINCOMPLETE; automated-mode exit0 does not certify the required live observations. |
+| Final acceptance | Currenta956b5b7 has9/34 gates PASS after reviewed F5/F7 evidence;25 required checks are not passed. Full evaluate-only mode exited1/INCOMPLETE. This is an interim matrix, not the final fresh-build acceptance run. |
 
 The historical **AMCL8 candidate** passed one short mission, following retained failures;
 the subsequent tight-stop failure means repeatability is not established.
