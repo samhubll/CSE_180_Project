@@ -1,0 +1,438 @@
+{
+  "a4_contract_pass": true,
+  "a4_metrics": {
+    "amcl_verified": true,
+    "camera_contract": true,
+    "clock_progression": true,
+    "map_verified": true,
+    "simulated_time": true,
+    "tf_chain": true
+  },
+  "amcl": {
+    "age_sim_sec": 0.312,
+    "covariance": [
+      0.00012308371443647825,
+      0.00021248856087652257,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.00021248856087652257,
+      0.0005797733733743371,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      3.254732866564545e-05
+    ],
+    "frame": "map",
+    "position_xy": [
+      0.6058231384444475,
+      -15.876504380958526
+    ],
+    "samples": 428,
+    "stamp_ns": 8112402000000,
+    "valid": true
+  },
+  "amcl_publishers": [
+    {
+      "message_type": "geometry_msgs/msg/PoseWithCovarianceStamped",
+      "node": "//amcl",
+      "qos_depth": 0,
+      "qos_durability": 1,
+      "qos_durability_name": "TRANSIENT_LOCAL",
+      "qos_history": 3,
+      "qos_reliability": 1,
+      "qos_reliability_name": "RELIABLE"
+    }
+  ],
+  "arrival_age_sim_sec": {
+    "count": 204,
+    "maximum": 0.45,
+    "median": 0.315,
+    "minimum": 0.24600000000000002,
+    "p95": 0.36900000000000005
+  },
+  "b3_metrics": {
+    "bounded_history": false,
+    "image_time_tf": false,
+    "max_latency_sim_sec": 0.45,
+    "no_fake_points": true,
+    "perception_during_motion": true,
+    "preserved_headers": false,
+    "processed_images": 204,
+    "processing_rate_sim_hz": 2.000019704627632
+  },
+  "b3_motion_source_contract_pass": false,
+  "box_header_mismatches": 0,
+  "calibration": {
+    "d": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "frame": "oakd_rgb_camera_optical_frame",
+    "k": [
+      221.76500407999384,
+      0.0,
+      160.0,
+      0.0,
+      221.76500407999382,
+      120.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "p": [
+      221.76500407999384,
+      0.0,
+      160.0,
+      0.0,
+      0.0,
+      221.76500407999382,
+      120.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    "r": [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "samples": 1041,
+    "stamp_ns": 8112702000000,
+    "valid": true
+  },
+  "clock_last_progress_wall_age_sec": 0.003099817,
+  "clock_progressions": 11667,
+  "clock_rewinds": 0,
+  "collection_completed": true,
+  "collection_wall_sec": 120.002454408,
+  "configured_amcl_topic": "/amcl_pose",
+  "deleteall_snapshots": 25,
+  "depth": {
+    "bigendian": 0,
+    "encoding": "32FC1",
+    "frame": "oakd_rgb_camera_optical_frame",
+    "height": 240,
+    "step": 1280,
+    "width": 320
+  },
+  "depth_delta_sec": {
+    "count": 204,
+    "maximum": 0.0,
+    "median": 0.0,
+    "minimum": 0.0,
+    "p95": 0.0
+  },
+  "depth_sample": {
+    "finite_positive_pixels": 76480,
+    "maximum_finite_m": 37.55701446533203,
+    "minimum_finite_m": 0.4468398988246918,
+    "nan_pixels": 0,
+    "nonpositive_pixels": 0,
+    "positive_infinity_pixels": 320,
+    "source_ns": 8009502000000,
+    "units_basis": "32FC1 depth from separately verified Gazebo RGB-D sensor uses meters"
+  },
+  "detection_depth_matches": 204,
+  "detection_rgb_header_matches": 204,
+  "duplicate_or_reordered_arrays": 0,
+  "empty_processed_arrays": 204,
+  "final_amcl_graph": {
+    "/amcl": [
+
+    ],
+    "/amcl_pose": [
+      "geometry_msgs/msg/PoseWithCovarianceStamped"
+    ]
+  },
+  "first_clock_ns": 8008701000000,
+  "hypothetical_3m_ray_displacement_m": {
+    "count": 204,
+    "maximum": 0.39946368358450884,
+    "median": 0.11204490291384858,
+    "minimum": 0.020182850694550884,
+    "p95": 0.2932172526370434
+  },
+  "hypothetical_ray_is_localization_accuracy": false,
+  "image_latest_yaw_difference_rad": {
+    "count": 204,
+    "maximum": 0.132215720681009,
+    "median": 0.01679439688278571,
+    "minimum": 0.00034274376084852953,
+    "p95": 0.09953224290750867
+  },
+  "initial_amcl_graph": {
+    "/amcl": [
+
+    ],
+    "/amcl_pose": [
+
+    ]
+  },
+  "interpretation": "This independent collector checks received data and image-time TF availability. Production-localization behavior must additionally be corroborated by search logs/tests; it cannot certify GUI rendering, truth accuracy or mission success.",
+  "interrupted": false,
+  "interruption_signal": 0,
+  "invalid_inputs": {
+    "calibration": 0,
+    "depth": 0,
+    "odometry": 0,
+    "rgb": 0
+  },
+  "invalid_markers": 0,
+  "last_clock_ns": 8112714000000,
+  "limits": {
+    "array_retry_wall_sec": 2,
+    "final_drain_wall_sec": 1,
+    "header_history_sim_sec": 12,
+    "header_samples_per_stream": 1600,
+    "marker_ids": 1024,
+    "odometry_samples": 1600,
+    "pending_arrays": 128,
+    "recorded_array_samples": 20000,
+    "tf_cache_sim_sec": 12
+  },
+  "malformed_arrays": 0,
+  "map": {
+    "frame": "map",
+    "height": 1674,
+    "origin": [
+      -15.1,
+      -25.0
+    ],
+    "resolution_m": 0.029999999329447746,
+    "valid": true,
+    "width": 1006
+  },
+  "map_publishers": [
+    {
+      "message_type": "nav_msgs/msg/OccupancyGrid",
+      "node": "//map_server",
+      "qos_depth": 0,
+      "qos_durability": 1,
+      "qos_durability_name": "TRANSIENT_LOCAL",
+      "qos_history": 3,
+      "qos_reliability": 1,
+      "qos_reliability_name": "RELIABLE"
+    }
+  ],
+  "marker_arrays": 25,
+  "marker_ids": [
+
+  ],
+  "marker_positions": {
+  },
+  "motion_goals_sent": false,
+  "node_parameters": {
+    "/navigator": {
+      "request_sent": true,
+      "values": {
+        "use_sim_time": true
+      }
+    },
+    "/person_detector": {
+      "request_sent": true,
+      "values": {
+        "confidence_threshold": 0.5,
+        "cpu_threads": 1,
+        "inference_size": 640,
+        "max_rate_hz": 2.0,
+        "use_sim_time": true
+      }
+    },
+    "/search": {
+      "request_sent": true,
+      "values": {
+        "depth_tolerance_sec": 0.02,
+        "max_detection_age_sec": 5.0,
+        "min_confidence": 0.5,
+        "use_sim_time": true
+      }
+    }
+  },
+  "pass": false,
+  "phase_measurements": {
+    "motion": {
+      "arrival_age_sim_sec": {
+        "count": 204,
+        "maximum": 0.45,
+        "median": 0.315,
+        "minimum": 0.24600000000000002,
+        "p95": 0.36900000000000005
+      },
+      "exposure_sim_sec": 103.10700000000361,
+      "exposure_wall_sec": 119.54374122600001,
+      "processed": {
+        "count": 204,
+        "first_source_ns": 8009901000000,
+        "last_source_ns": 8111400000000,
+        "source_span_sim_hz": 2.000019704627632,
+        "wall_hz": 1.6857737659082122
+      },
+      "processed_per_exposure_sim_sec": 1.9785271611044144,
+      "processed_per_exposure_wall_sec": 1.7064883356321736
+    },
+    "stationary": {
+      "arrival_age_sim_sec": {
+        "count": 0
+      },
+      "exposure_sim_sec": 0.0,
+      "exposure_wall_sec": 0.0,
+      "processed": {
+        "count": 0,
+        "first_source_ns": 0,
+        "last_source_ns": 0,
+        "source_span_sim_hz": 0.0,
+        "wall_hz": 0.0
+      },
+      "processed_per_exposure_sim_sec": 0.0,
+      "processed_per_exposure_wall_sec": 0.0
+    }
+  },
+  "planned_collection_wall_sec": 120.0,
+  "read_only": true,
+  "registration_note": "Matching metadata/timestamps are observed here; shared RGB-D sensor registration requires the separately recorded active model inspection.",
+  "rejections": {
+    "rgb_header_missing": 1
+  },
+  "require_motion": true,
+  "rgb": {
+    "bigendian": 0,
+    "encoding": "rgb8",
+    "frame": "oakd_rgb_camera_optical_frame",
+    "height": 240,
+    "step": 960,
+    "width": 320
+  },
+  "schema_version": 1,
+  "source_identity": "67be38ea2c04770e557f8a5b053fc6e7f9d8eccfee940f168d9dd390b83d561b",
+  "streams": {
+    "depth": {
+      "count": 1032,
+      "first_source_ns": 8009502000000,
+      "last_source_ns": 8112600000000,
+      "source_span_sim_hz": 10.000193990184096,
+      "wall_hz": 8.528031992241544
+    },
+    "odometry": {
+      "count": 2889,
+      "first_source_ns": 8008704000000,
+      "last_source_ns": 8112672000000,
+      "source_span_sim_hz": 27.77777777777778,
+      "wall_hz": 23.873531420141298
+    },
+    "processed": {
+      "count": 204,
+      "first_source_ns": 8009901000000,
+      "last_source_ns": 8111400000000,
+      "source_span_sim_hz": 2.000019704627632,
+      "wall_hz": 1.6857737659082122
+    },
+    "rgb": {
+      "count": 1032,
+      "first_source_ns": 8009502000000,
+      "last_source_ns": 8112600000000,
+      "source_span_sim_hz": 10.000193990184096,
+      "wall_hz": 8.528031992241544
+    }
+  },
+  "tf_chain": {
+    "base_link_from_oakd_rgb_camera_optical_frame": {
+      "available": true,
+      "finite": true,
+      "rotation_xyzw": [
+        -0.5,
+        0.4999999999999999,
+        -0.5,
+        0.5000000000000001
+      ],
+      "stamp_ns": 0,
+      "translation": [
+        -0.05960000000000001,
+        0.0,
+        0.24353
+      ]
+    },
+    "map_from_odom": {
+      "available": true,
+      "finite": true,
+      "rotation_xyzw": [
+        0.0,
+        0.0,
+        0.8173957080874511,
+        0.576076606364305
+      ],
+      "stamp_ns": 8113600000000,
+      "translation": [
+        4.117533102300399,
+        -22.415035855725833,
+        0.0
+      ]
+    },
+    "odom_from_base_link": {
+      "available": true,
+      "finite": true,
+      "rotation_xyzw": [
+        0.0,
+        0.0,
+        0.9423359180181914,
+        0.3346685190047197
+      ],
+      "stamp_ns": 8112672000000,
+      "translation": [
+        7.343760817723399,
+        1.1042023417329163,
+        0.0
+      ]
+    }
+  },
+  "thresholds_consistent": true,
+  "timestamp_tf_success": 204,
+  "use_sim_time": true,
+  "wall_duration_sec": 121.012679237,
+  "warmup_sources_before_history": 2,
+  "summary_provenance": {
+    "raw_path": "/tmp/cse180-validation/20261203-assignment-default-full-04/performance.json",
+    "raw_sha256": "7c7b389b2a6464db0c1375f82feec318b528ea0c1c2c225b4b37976560fe5ece",
+    "processed_records_omitted": 204,
+    "collection_exit_code": 1,
+    "owner_exit_code": 1,
+    "owner_live_survivors": 0,
+    "scope": "actual120s_motion_observer_window_not_complete_mission"
+  }
+}

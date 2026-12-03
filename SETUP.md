@@ -8,10 +8,10 @@ See [the current progress map](docs/finish-progress.md). Historical
 `CODEX_FINISH.md` fault/proof campaigns are preserved as optional evidence.
 
 The C++ `search` node now contains perception and an explicit autonomous mission
-controller. Its default mode remains **stationary perception**. Full-route
-execution, scored unknown-person scenarios, home return, the final report and
-submission ZIP still need the final observed acceptance checks. Implemented
-code and an earlier passing perception test are not full-mission evidence.
+controller. Its default mode remains **stationary perception**. The default
+full-route search and home return, bounded ordinary/partly hidden/weak-coverage
+observations, the final report and submission ZIP need their recorded results.
+Implemented code and an earlier passing perception test are not full-mission evidence.
 See [ROADMAP.md](ROADMAP.md) and the [implementation record](docs/implementation-progress.md).
 
 ## Environment and build
@@ -83,7 +83,8 @@ The helper includes the course launch through `search/launch/warehouse.launch.xm
 It applies a bounded 15-second simulated-environment bond grace to the two
 lifecycle managers, with simulated time enabled. Search retains its independent
 three-second wall watchdog. See [the launch record](docs/lifecycle-launch-validation.md)
-for the retained clock-pause failure and required live repeat.
+for the retained clock-pause failure and its historical validation plan; that
+fault campaign is optional under the original assignment scope.
 
 The project RViz configuration shows `/map`, TF/localization and reliable,
 transient-local `/people/markers` in fixed frame `map`. Confirmed people are
@@ -179,11 +180,12 @@ diagnostics and do not drive readiness. This explicitly changed domain needs
 fresh live validation; its numeric residual/support thresholds are unchanged.
 The current profile uses `likelihood_field_prob` after a bounded stationary
 [scoring comparison](docs/amcl-likelihood-scoring-diagnostic-20261202.md).
-The current candidate also tests the course alpha4=0.2 proposal spread after
+The retained qualification record also tests the course alpha4=0.2 proposal spread after
 the retained [repeat-qualification failure](docs/amcl-lfp-repeated-short-validation-20261202.md).
-Fresh-start and full-route reliability still require the current candidate
-checks. Small covariance and scan agreement are useful diagnostics, not truth
-accuracy proof. Pose jumps/clock rewinds explicitly invalidate incompatible epochs,
+Those candidate qualification campaigns are historical; current full-route
+behavior must be reported from the actual default run. Small covariance and
+scan agreement are useful diagnostics, not truth accuracy proof.
+Pose jumps/clock rewinds explicitly invalidate incompatible epochs,
 quarantine perception state and prevent successful completion. Production
 never queries Gazebo truth or invokes the validation-only pose initializer.
 
@@ -200,8 +202,8 @@ MRTP `Spin` to the required heading. The position action uses the existing
 inner xy margin and a 3.2 rad yaw allowance. Actual view/home acceptance still
 requires the declared xy/yaw gates, stopped motion and fresh source-time
 evidence. Normal heading alignment has its own bounded action; failures and
-pose corrections retain the shared retry budget. This sequence needs fresh
-live validation after the retained coupled-goal failure.
+pose corrections retain the shared retry budget. The actual default full run
+must provide execution evidence; the coupled-goal failure is retained history.
 
 A view requires the waypoint's actual xy gate (0.25 m ordinary, 0.05 m for
 tight goals and 0.03 m at the bounded pocket viewpoint), yaw error at most
@@ -214,6 +216,11 @@ old-heading frames cannot complete a view. Movement resets its evidence.
 
 Perception preserves the bounded 8-second/160-frame depth history, 20 ms
 matching tolerance, central-ROI median/support checks and source-time TF.
+Usable pixel depth is limited to 0.3–10 m. After image-time TF and before
+tracking, configurable `min_person_height_m=-0.25` and
+`max_person_height_m=2.5` bounds reject implausible map heights. This assumes
+floor-standing people on the flat map at z=0; elevated people may be rejected
+and false points within the band remain possible.
 There is no latest-TF localization fallback. Accepted map observations merge
 within 0.6 m and confirm after two distinct source images; markers retain
 stable IDs within a compatible session. At the last view, bounded delayed
@@ -302,9 +309,11 @@ bash scripts/measure-trial.sh "$TRIAL_LABEL" "$TARGET_MODEL" \
 ```
 
 Production never reads the independent [scenario catalog](docs/scenarios.json).
-The predeclared [protocol v2](docs/added-placement-protocol.md) combines the
-three added placements and second-home check in one full five-person run;
-individual visibility evidence and unchanged scoring remain required.
+The [protocol v2](docs/added-placement-protocol.md), which combines three added
+placements and a second-home check in one full five-person run, is preserved
+as an **optional historical campaign**. The original-assignment delivery uses
+bounded ordinary, partly hidden and weak-coverage observations with honest
+outcomes; it does not require that combined run or a second starting pose.
 
 Score actual complete or failed results with the C++ one-to-one scorer:
 
@@ -317,9 +326,11 @@ It reports misses/extras and requires at least two source images and at most
 0.5 m horizontal error per one-to-one match. A failed/short mission cannot
 produce a full-search scoring PASS. The scorer's synthetic `--self-test`
 checks mechanics only. The combined added-person search and close-pair
-diagnostic each need actual evidence.
+diagnostic are optional historical experiments, not assignment completion
+requirements; their existing outcomes remain unchanged.
 
-The C++ uncertainty fixture and other bounded injections are documented in
+Optional historical fault experiments, including the C++ uncertainty fixture
+and other bounded injections, are documented in
 [failure-test-protocol.md](docs/failure-test-protocol.md). For example, during
 an independently started active mission:
 
@@ -342,21 +353,29 @@ bash scripts/acceptance.sh --full --output-dir setup-logs/final-acceptance
 ```
 
 The optional historical full suite runs a fresh build/scoped checks and evaluates its 34 A–G
-gates against hashed, source-identified scenario artifacts. It writes
-`acceptance.json` and `acceptance.md`. Any required FAIL, BLOCKED, pending or
-stale evidence returns nonzero. `--automated` can report automated success
+gates against hashed, source-identified scenario artifacts. Those gates are
+not the original-assignment completion checklist. It writes
+`acceptance.json` and `acceptance.md`. A gate required by that optional suite
+with FAIL, BLOCKED, pending or stale evidence returns nonzero. `--automated`
+can report automated success
 with **OVERALL INCOMPLETE**; `--evaluate-only` explicitly skips build/test
-reruns. Neither option replaces full observed missions. The student's oral
-explanation remains a separate [manual demo checklist](docs/demo-checklist.md).
+reruns. Neither option replaces the observed default full mission. The student's
+oral explanation remains a separate [manual demo checklist](docs/demo-checklist.md).
 
 The intended final PDF is `docs/report.pdf`, with editable `docs/report.tex`.
 After measured full-mission results have been inserted, build and inspect it:
 
 ```bash
-(cd docs && pdflatex -interaction=nonstopmode -halt-on-error report.tex)
+# Replace these paths with the actual completed default run and its score.
+bash scripts/render-report.sh "$FULL_RESULT" "$DEFAULT_SCORE" \
+  "$ENVIRONMENT_RESULT" docs/assets/coverage-metrics.json docs/report.pdf
 pdfinfo docs/report.pdf
-pdftoppm -png -r 120 docs/report.pdf setup-logs/final/report-page
 ```
+
+The renderer creates the data macros from those actual inputs, compiles twice,
+checks the page count/overfull boxes and prints the retained PNG render directory.
+Inspect those pages; running LaTeX directly without the generated macros is not
+the complete report command.
 
 Verify at most two pages, every required section, actual full-world results,
 and legible/unclipped rendered pages. Report source alone is not PDF/layout

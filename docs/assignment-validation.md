@@ -149,3 +149,32 @@ matched or accepted by Search. No repeat was run to turn that flag green.
 The partial Search estimates above are separate from this observer window;
 completed full-search scoring remains pending. The raw observer JSON is
 `/tmp/cse180-validation/20261203-assignment-default-full-03/performance.json`.
+
+## Default-world run 04: active
+
+The normal full launcher is now running the height-filter build (`67be38ea…`):
+
+```bash
+bash scripts/project.sh mission full \
+  /tmp/cse180-validation/20261203-assignment-default-full-04/mission.json
+```
+
+The ordinary fixture was verified absent before startup, leaving the two native
+default people. Startup recorded the actual localized home. The full result,
+default one-to-one accuracy and recorded-home return are still **unverified**.
+
+One read-only C++ `environment_probe` collected 120.002454 wall seconds during
+motion with simulated time and the same source identity. It received 204 distinct
+processed source stamps at **2.000020 simulated Hz / 1.685774 wall Hz**.
+Source-to-arrival age was **0.315 / 0.369 / 0.450 simulated seconds**
+(median / p95 / maximum). Both confidence thresholds were 0.5. Camera, map,
+AMCL, clock, TF and simulated-time contract checks were true.
+
+Its broader result remained **false**, with one `rgb_header_missing` rejection;
+the collection and owner exited **1**, with zero owned survivors. Preserve this
+independent-receiver limitation rather than treating the performance window as
+an all-input matching PASS. No repeat was run to turn the flag green.
+The [aggregate observer evidence](data/assignment-full04-performance-summary-20261203.json)
+retains every aggregate field, flags and the original JSON hash; the 204 detailed
+image records remain in the raw run directory. This short observer is not a
+full-route success result.

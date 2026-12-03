@@ -29,7 +29,13 @@ results remain unchanged.
 [next] Final assignment checklist and demonstration commands
 ```
 
-The latest run, `/tmp/cse180-validation/20261203-assignment-default-full-03`,
+Run 04 is now active at
+`/tmp/cse180-validation/20261203-assignment-default-full-04`, using the normal
+launcher and the height-filter build. Only the two original people were present
+in the verified fixture-removal snapshot. Its full result and return remain
+unverified until it finishes.
+
+The prior run, `/tmp/cse180-validation/20261203-assignment-default-full-03`,
 was deliberately cancelled at **144/592 views**, after **3737.374282146 wall
 seconds**, when it confirmed a two-image false track at map height **3.287 m**.
 Its standing-person estimate had **0.147777 m horizontal error** from 494 images.
