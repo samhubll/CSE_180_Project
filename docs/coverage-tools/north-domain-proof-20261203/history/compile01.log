@@ -1,0 +1,7 @@
+/tmp/cse180-e7-constructive-geometry-options-20261203/north-proof/prove-broader-north.cpp: In function ‘int main(int, char**)’:
+/tmp/cse180-e7-constructive-geometry-options-20261203/north-proof/prove-broader-north.cpp:14:78: error: lvalue required as left operand of assignment
+   14 |  for(auto t:tris){for(auto v:{t.a,t.b,t.c}){for(int k=0;k<3;k++){buildinglo[k]=std::min(buildinglo[k],v[k]);buildinghi[k]=std::max(buildinghi[k],v[k]);}}if(t.a.y==t.b.y&&t.a.y==t.c.y&&t.a.y>24.9)northplanes.push_back(t.a.y);}
+      |                                                                  ~~~~~~~~~~~~^
+/tmp/cse180-e7-constructive-geometry-options-20261203/north-proof/prove-broader-north.cpp:14:121: error: lvalue required as left operand of assignment
+   14 |  for(auto t:tris){for(auto v:{t.a,t.b,t.c}){for(int k=0;k<3;k++){buildinglo[k]=std::min(buildinglo[k],v[k]);buildinghi[k]=std::max(buildinghi[k],v[k]);}}if(t.a.y==t.b.y&&t.a.y==t.c.y&&t.a.y>24.9)northplanes.push_back(t.a.y);}
+      |                                                                                                             ~~~~~~~~~~~~^

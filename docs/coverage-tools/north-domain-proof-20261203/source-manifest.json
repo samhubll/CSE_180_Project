@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "recorded_utc": "2026-12-03T19:46:54.758175+00:00",
+  "scope": "Durable source-only proof/support/recipe/filtered current cell tables/results/receipts; external source models and build ELFs excluded",
+  "source_files_and_records": 20,
+  "all_artifacts_regular_no_symlinks_or_ELFs": true,
+  "COLCON_IGNORE": "COLCON_IGNORE",
+  "files": [
+    {
+      "relative_path": "COLCON_IGNORE",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relative_path": "README.md",
+      "bytes": 3765,
+      "sha256": "07cbbcb61d858ad0c9376f430d459a8df791d12d1798d41c1957260702cf1c91"
+    },
+    {
+      "relative_path": "history/actual-compiled-source.cpp",
+      "bytes": 7595,
+      "sha256": "0edeb352de64c5e1838da5bf8ab18eec602ac4d48068699cf45c07a4925b629b"
+    },
+    {
+      "relative_path": "history/compile01-failed.cpp",
+      "bytes": 7515,
+      "sha256": "d8b71f8d06c5c7d43a311be9eb3c4b9778d345d7996c5c29a8eeb454c0dabf42"
+    },
+    {
+      "relative_path": "history/compile01.exit",
+      "bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "relative_path": "history/compile01.log",
+      "bytes": 1118,
+      "sha256": "8e179940d15c6433d17ef8c284d142a81321a6eea43d69448c21f5ebba19b7b6"
+    },
+    {
+      "relative_path": "inputs/exterior-female.csv",
+      "bytes": 18323,
+      "sha256": "df1c5a816e8850e94a46f56148b904702c5c66a3302f85c4a0c76979c3f658e8"
+    },
+    {
+      "relative_path": "inputs/exterior-male.csv",
+      "bytes": 73431,
+      "sha256": "0d16af6a02189196b8aa69468c5f2c8b22da3e814574bd70ab5f7b0fcb9c3f5f"
+    },
+    {
+      "relative_path": "inputs/resource-pins.json",
+      "bytes": 2335,
+      "sha256": "8207d99ad71ad892b21231567bfc4cdf748f2c7ef807203044a4f8a50fe8865c"
+    },
+    {
+      "relative_path": "inputs/source-bodies.json",
+      "bytes": 1739,
+      "sha256": "95201c0b9727c843e59d2556982b880011869deaa2652659fe1db8fa02732af4"
+    },
+    {
+      "relative_path": "inputs/source-world-scene.json",
+      "bytes": 27126,
+      "sha256": "91bd5cc669b9798f1cc0f2c49d812bb6cccd18b839ab9de65bbc1a3c26eb9f96"
+    },
+    {
+      "relative_path": "prove-broader-north.cpp",
+      "bytes": 7565,
+      "sha256": "188fe5fbbb14b17e36648c8403e75511a3e965c9345115b30d85bfb6bd95ce3d"
+    },
+    {
+      "relative_path": "records/actual-result.json",
+      "bytes": 3541,
+      "sha256": "a10276abc3f4095929989bff6c19d4a9519aa4550a80ab59f527eae390dc7b63"
+    },
+    {
+      "relative_path": "records/original-proof-receipt.json",
+      "bytes": 4142,
+      "sha256": "1e5e8221f67f5cd6bc98e1c19c3c2421f035d398bccfa04a784fb0906c9a0dcc"
+    },
+    {
+      "relative_path": "records/portable-replay.json",
+      "bytes": 4327,
+      "sha256": "fccbac09545e8bb0a238152b4ccfedf69d951fcbaa1faf3765f5f599dfe81b27"
+    },
+    {
+      "relative_path": "records/selected-union-crosscheck.json",
+      "bytes": 269,
+      "sha256": "d1cdc620265502e5be131508c3ebd9e2d0474dcaa4827e1bd11a9231a0f6ae47"
+    },
+    {
+      "relative_path": "records/source-provenance.json",
+      "bytes": 2774,
+      "sha256": "75f9cd8c979a85d235d137ff79ca75359266ff6bc2295e0b10a24809187eaed5"
+    },
+    {
+      "relative_path": "reproduce.py",
+      "bytes": 4425,
+      "sha256": "0c88c78240d86713147551595c17afa7e44d28e7ff79f39b6a59fba30b300edc"
+    },
+    {
+      "relative_path": "support/coverage-boundary-tools/geometry.hpp",
+      "bytes": 10816,
+      "sha256": "802ff54ed8366b6bfb35871c1bcbe14bc316ef4f1b8eca8b37bb3bdc023a43ac"
+    },
+    {
+      "relative_path": "support/coverage-tools/body-occupancy.cpp",
+      "bytes": 17291,
+      "sha256": "34aaac747510d680597466998003ad6a30e2c2cefa625c7df5b1e589cae29480"
+    }
+  ]
+}

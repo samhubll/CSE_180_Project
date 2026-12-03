@@ -1,0 +1,104 @@
+{
+  "utc": "2026-12-03T19:45:13.999795+00:00",
+  "scope": "Actual source-only portable replay: isolated one-process C++ build and proof, no ROS/runtime/control/original-workspace build",
+  "compile_command": [
+    "nice",
+    "-n15",
+    "g++",
+    "-std=c++17",
+    "-O1",
+    "-Wall",
+    "-Wextra",
+    "-Wpedantic",
+    "/MRTP/CSE180/src/CSE_180_Project/docs/coverage-tools/north-domain-proof-20261203/prove-broader-north.cpp",
+    "-o",
+    "/tmp/cse180-north-domain-portable-replay-20261203/prove-broader-north"
+  ],
+  "build_exit": 0,
+  "proof_command": [
+    "nice",
+    "-n15",
+    "/tmp/cse180-north-domain-portable-replay-20261203/prove-broader-north",
+    "/tmp/cse180-north-domain-portable-replay-20261203/source-world-scene.json",
+    "/tmp/cse180-north-domain-portable-replay-20261203/source-bodies.json",
+    "/MRTP/CSE180/src/CSE_180_Project/docs/coverage-tools/north-domain-proof-20261203/inputs/exterior-male.csv",
+    "/MRTP/CSE180/src/CSE_180_Project/docs/coverage-tools/north-domain-proof-20261203/inputs/exterior-female.csv",
+    "/tmp/cse180-north-domain-portable-replay-20261203/proof"
+  ],
+  "proof_exit": 0,
+  "result_byte_identical_to_original": true,
+  "exact_selected_1695_body_records_SHA_identical": true,
+  "source": {
+    "path": "/MRTP/CSE180/src/CSE_180_Project/docs/coverage-tools/north-domain-proof-20261203/prove-broader-north.cpp",
+    "bytes": 7565,
+    "sha256": "188fe5fbbb14b17e36648c8403e75511a3e965c9345115b30d85bfb6bd95ce3d"
+  },
+  "binary": {
+    "path": "/tmp/cse180-north-domain-portable-replay-20261203/prove-broader-north",
+    "bytes": 389784,
+    "sha256": "1fc782746bc25597c9dd612bb43dba1b924f579661ee29d3315e4608e5574b9a"
+  },
+  "result": {
+    "path": "/tmp/cse180-north-domain-portable-replay-20261203/proof/result.json",
+    "bytes": 3541,
+    "sha256": "a10276abc3f4095929989bff6c19d4a9519aa4550a80ab59f527eae390dc7b63"
+  },
+  "selected_records": {
+    "path": "/tmp/cse180-north-domain-portable-replay-20261203/proof/selected-cells.json",
+    "bytes": 109829,
+    "sha256": "ebac63c8e6c8204ae667772162cf6efc69791ab5e5e0816603f4d0205a7d24d8"
+  },
+  "resources_verified_before_and_after": [
+    {
+      "path": "/root/.gz/fuel/fuel.gazebosim.org/movai/models/shelf/1/model.sdf",
+      "bytes": 924,
+      "sha256": "5bd74fe8bda9f9e200150713338385b9b0a7e0d087ab82c48e3ae51c869b69ec"
+    },
+    {
+      "path": "/root/.gz/fuel/fuel.gazebosim.org/movai/models/shelf_big/2/model.sdf",
+      "bytes": 943,
+      "sha256": "0fb3e7441418919d3feb561f33b6d1088c862f9bc4b095e1313bdc5bfe9e49d7"
+    },
+    {
+      "path": "/root/.gz/fuel/fuel.gazebosim.org/openrobotics/models/foldable_chair/3/model.sdf",
+      "bytes": 720,
+      "sha256": "aee1f51c36c70511283b0357d3b396c95edb024c0019f1c1cf0be40fe5dc04dd"
+    },
+    {
+      "path": "/root/.gz/fuel/fuel.gazebosim.org/openrobotics/models/jersey barrier/6/model.sdf",
+      "bytes": 2058,
+      "sha256": "8ca20acc01547394d9f0a3e5c914c85d3f257a3e809f7e5de35eb2fdb72ed31c"
+    },
+    {
+      "path": "/root/.gz/fuel/fuel.gazebosim.org/openrobotics/models/malevisitoronphone/2/meshes/MaleVisitorStatic_Col.obj",
+      "bytes": 982,
+      "sha256": "feded16115d772d51b75be16941e5ee376cd92bf1aee6b84f4d21fac4dc47878"
+    },
+    {
+      "path": "/root/.gz/fuel/fuel.gazebosim.org/openrobotics/models/malevisitoronphone/2/model.sdf",
+      "bytes": 858,
+      "sha256": "c2da242d84552b6383e084a4022bfe14ba9561fbf3f80f789249ecf3a8329447"
+    },
+    {
+      "path": "/root/.gz/fuel/fuel.gazebosim.org/openrobotics/models/table/4/model.sdf",
+      "bytes": 5355,
+      "sha256": "99fb1778308e10e4c28bf66238e17fc6feef78bc6898c3ab40adfaea6613c2e6"
+    },
+    {
+      "path": "/root/.gz/fuel/fuel.gazebosim.org/openrobotics/models/warehouse/5/meshes/warehouse_colision.stl",
+      "bytes": 159684,
+      "sha256": "78fa7f71edc7ec8347e647ca29a0f347036f8a9c253e502e74f8fc6e1180e0e8"
+    },
+    {
+      "path": "/root/.gz/fuel/fuel.gazebosim.org/openrobotics/models/warehouse/5/model.sdf",
+      "bytes": 1499,
+      "sha256": "8a2a1e3cf36d53d676841455c3d244a616230a584f81f6327542063c32973c24"
+    },
+    {
+      "path": "/root/.gz/fuel/fuel.gazebosim.org/plateau/models/casual female/1/model.sdf",
+      "bytes": 706,
+      "sha256": "70a3a24f3b80f6bbd780a05a5a2c10d974e2928bbc50427bb54fcbb000b05222"
+    }
+  ],
+  "E7_PASS_claimed": false
+}

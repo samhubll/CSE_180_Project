@@ -1,0 +1,59 @@
+{
+  "scope": "Exact source-only durable copy. Portable C++ changes one include path only; current body tables retain verbatim selected rows from original frozen full CSVs.",
+  "original_proof_manifest": {
+    "path": "/tmp/cse180-e7-constructive-geometry-options-20261203/final-review-manifest.json",
+    "bytes": 8713,
+    "sha256": "cad1b67c4c43b3968f2c2b537471c21dae5b1c9578f762ed82cf4b31fe897d09"
+  },
+  "actual_compiled_source": {
+    "path": "/tmp/cse180-e7-constructive-geometry-options-20261203/north-proof/prove-broader-north.cpp",
+    "bytes": 7595,
+    "sha256": "0edeb352de64c5e1838da5bf8ab18eec602ac4d48068699cf45c07a4925b629b"
+  },
+  "portable_source": {
+    "path": "/MRTP/CSE180/src/CSE_180_Project/docs/coverage-tools/north-domain-proof-20261203/prove-broader-north.cpp",
+    "bytes": 7565,
+    "sha256": "188fe5fbbb14b17e36648c8403e75511a3e965c9345115b30d85bfb6bd95ce3d"
+  },
+  "only_source_delta": {
+    "old_include": "#include \"/MRTP/CSE180/src/CSE_180_Project/docs/coverage-tools/body-occupancy.cpp\"",
+    "new_include": "#include \"support/coverage-tools/body-occupancy.cpp\"",
+    "all_other_source_bytes_identical": true
+  },
+  "full_original_body_tables": [
+    {
+      "path": "/tmp/cse180-restored74/blockers/body-all/MaleVisitorOnPhone.csv",
+      "bytes": 2032589,
+      "sha256": "10f99760b1f2c37c79d502940033030e486c9d7fc6c0a66f64da6d34f7aa5c6f"
+    },
+    {
+      "path": "/tmp/cse180-restored74/blockers/body-all/casual_female.csv",
+      "bytes": 2033026,
+      "sha256": "ef6931eb196fe4964d48c8c4b7c35ea7e5c63589ddb34d355bf24ae4f02286b3"
+    }
+  ],
+  "staged_filtered_tables": [
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/coverage-tools/north-domain-proof-20261203/inputs/exterior-male.csv",
+      "bytes": 73431,
+      "sha256": "0d16af6a02189196b8aa69468c5f2c8b22da3e814574bd70ab5f7b0fcb9c3f5f"
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/coverage-tools/north-domain-proof-20261203/inputs/exterior-female.csv",
+      "bytes": 18323,
+      "sha256": "df1c5a816e8850e94a46f56148b904702c5c66a3302f85c4a0c76979c3f658e8"
+    }
+  ],
+  "original_selected_cells_json_sha256": "ebac63c8e6c8204ae667772162cf6efc69791ab5e5e0816603f4d0205a7d24d8",
+  "original_result_sha256": "a10276abc3f4095929989bff6c19d4a9519aa4550a80ab59f527eae390dc7b63",
+  "standalone_original_successful_compile_exit": 0,
+  "original_compile01_failed_exit": 1,
+  "original_two_proof_exits": [
+    0,
+    0
+  ],
+  "resources_copied_into_repo": false,
+  "build_ELFs_staged": false,
+  "COLCON_IGNORE_parent": "/MRTP/CSE180/src/CSE_180_Project/docs/coverage-tools/north-domain-proof-20261203/COLCON_IGNORE",
+  "COLCON_IGNORE_note": "No existing marker covered this new directory; added a marker inside this new source-only proof unit."
+}

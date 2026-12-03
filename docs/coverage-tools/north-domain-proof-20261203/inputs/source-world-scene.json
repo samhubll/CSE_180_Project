@@ -1,0 +1,1620 @@
+[
+  {
+    "name": "warehouse",
+    "uri": "https://fuel.gazebosim.org/1.0/OpenRobotics/models/Warehouse",
+    "model_sdf": "/root/.gz/fuel/fuel.gazebosim.org/openrobotics/models/warehouse/5/model.sdf",
+    "world_pose": [
+      0.0,
+      0.0,
+      -0.1,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "static": true,
+    "model_pose": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "collisions": [
+      {
+        "name": "warehouse_collision",
+        "link_pose": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "collision_pose": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "type": "mesh",
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "path": "/root/.gz/fuel/fuel.gazebosim.org/openrobotics/models/warehouse/5/meshes/warehouse_colision.stl"
+      }
+    ]
+  },
+  {
+    "name": "shelf_big_0",
+    "uri": "https://fuel.gazebosim.org/1.0/MovAi/models/shelf_big",
+    "model_sdf": "/root/.gz/fuel/fuel.gazebosim.org/movai/models/shelf_big/2/model.sdf",
+    "world_pose": [
+      -8.5,
+      -13.0,
+      0.0,
+      0.0,
+      -0.0,
+      0.0
+    ],
+    "static": true,
+    "model_pose": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "collisions": [
+      {
+        "name": "shelf_big_chassi_collision",
+        "link_pose": [
+          -0.5,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "collision_pose": [
+          0.0,
+          0.0,
+          3.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "type": "box",
+        "size": [
+          2.1,
+          18.0,
+          6.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "shelf_big_1",
+    "uri": "https://fuel.gazebosim.org/1.0/MovAi/models/shelf_big",
+    "model_sdf": "/root/.gz/fuel/fuel.gazebosim.org/movai/models/shelf_big/2/model.sdf",
+    "world_pose": [
+      6.5,
+      -13.0,
+      0.0,
+      0.0,
+      -0.0,
+      0.0
+    ],
+    "static": true,
+    "model_pose": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "collisions": [
+      {
+        "name": "shelf_big_chassi_collision",
+        "link_pose": [
+          -0.5,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "collision_pose": [
+          0.0,
+          0.0,
+          3.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "type": "box",
+        "size": [
+          2.1,
+          18.0,
+          6.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "shelf_big_2",
+    "uri": "https://fuel.gazebosim.org/1.0/MovAi/models/shelf_big",
+    "model_sdf": "/root/.gz/fuel/fuel.gazebosim.org/movai/models/shelf_big/2/model.sdf",
+    "world_pose": [
+      -1.5,
+      -13.0,
+      0.0,
+      0.0,
+      -0.0,
+      0.0
+    ],
+    "static": true,
+    "model_pose": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "collisions": [
+      {
+        "name": "shelf_big_chassi_collision",
+        "link_pose": [
+          -0.5,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "collision_pose": [
+          0.0,
+          0.0,
+          3.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "type": "box",
+        "size": [
+          2.1,
+          18.0,
+          6.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "shelf_3",
+    "uri": "https://fuel.gazebosim.org/1.0/MovAi/models/shelf",
+    "model_sdf": "/root/.gz/fuel/fuel.gazebosim.org/movai/models/shelf/1/model.sdf",
+    "world_pose": [
+      13.5,
+      4.5,
+      0.0,
+      0.0,
+      -0.0,
+      0.0
+    ],
+    "static": true,
+    "model_pose": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "collisions": [
+      {
+        "name": "shelf_chassi_collision",
+        "link_pose": [
+          -0.5,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "collision_pose": [
+          0.0,
+          0.0,
+          0.9,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "type": "box",
+        "size": [
+          3.6,
+          0.6,
+          1.8
+        ]
+      }
+    ]
+  },
+  {
+    "name": "shelf_4",
+    "uri": "https://fuel.gazebosim.org/1.0/MovAi/models/shelf",
+    "model_sdf": "/root/.gz/fuel/fuel.gazebosim.org/movai/models/shelf/1/model.sdf",
+    "world_pose": [
+      10.0,
+      4.5,
+      0.0,
+      0.0,
+      -0.0,
+      0.0
+    ],
+    "static": true,
+    "model_pose": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "collisions": [
+      {
+        "name": "shelf_chassi_collision",
+        "link_pose": [
+          -0.5,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "collision_pose": [
+          0.0,
+          0.0,
+          0.9,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "type": "box",
+        "size": [
+          3.6,
+          0.6,
+          1.8
+        ]
+      }
+    ]
+  },
+  {
+    "name": "shelf_5",
+    "uri": "https://fuel.gazebosim.org/1.0/MovAi/models/shelf",
+    "model_sdf": "/root/.gz/fuel/fuel.gazebosim.org/movai/models/shelf/1/model.sdf",
+    "world_pose": [
+      13.5,
+      -21.0,
+      0.0,
+      0.0,
+      -0.0,
+      0.0
+    ],
+    "static": true,
+    "model_pose": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "collisions": [
+      {
+        "name": "shelf_chassi_collision",
+        "link_pose": [
+          -0.5,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "collision_pose": [
+          0.0,
+          0.0,
+          0.9,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "type": "box",
+        "size": [
+          3.6,
+          0.6,
+          1.8
+        ]
+      }
+    ]
+  },
+  {
+    "name": "shelf_6",
+    "uri": "https://fuel.gazebosim.org/1.0/MovAi/models/shelf",
+    "model_sdf": "/root/.gz/fuel/fuel.gazebosim.org/movai/models/shelf/1/model.sdf",
+    "world_pose": [
+      13.5,
+      -15.0,
+      0.0,
+      0.0,
+      -0.0,
+      0.0
+    ],
+    "static": true,
+    "model_pose": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "collisions": [
+      {
+        "name": "shelf_chassi_collision",
+        "link_pose": [
+          -0.5,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "collision_pose": [
+          0.0,
+          0.0,
+          0.9,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "type": "box",
+        "size": [
+          3.6,
+          0.6,
+          1.8
+        ]
+      }
+    ]
+  },
+  {
+    "name": "shelf_7",
+    "uri": "https://fuel.gazebosim.org/1.0/MovAi/models/shelf",
+    "model_sdf": "/root/.gz/fuel/fuel.gazebosim.org/movai/models/shelf/1/model.sdf",
+    "world_pose": [
+      0.4,
+      -2.0,
+      0.0,
+      0.0,
+      -0.0,
+      0.0
+    ],
+    "static": true,
+    "model_pose": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "collisions": [
+      {
+        "name": "shelf_chassi_collision",
+        "link_pose": [
+          -0.5,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "collision_pose": [
+          0.0,
+          0.0,
+          0.9,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "type": "box",
+        "size": [
+          3.6,
+          0.6,
+          1.8
+        ]
+      }
+    ]
+  },
+  {
+    "name": "shelf_big_3",
+    "uri": "https://fuel.gazebosim.org/1.0/MovAi/models/shelf_big",
+    "model_sdf": "/root/.gz/fuel/fuel.gazebosim.org/movai/models/shelf_big/2/model.sdf",
+    "world_pose": [
+      3.5,
+      9.5,
+      0.0,
+      0.0,
+      0.0,
+      1.57
+    ],
+    "static": true,
+    "model_pose": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "collisions": [
+      {
+        "name": "shelf_big_chassi_collision",
+        "link_pose": [
+          -0.5,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "collision_pose": [
+          0.0,
+          0.0,
+          3.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "type": "box",
+        "size": [
+          2.1,
+          18.0,
+          6.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "shelf_big_4",
+    "uri": "https://fuel.gazebosim.org/1.0/MovAi/models/shelf_big",
+    "model_sdf": "/root/.gz/fuel/fuel.gazebosim.org/movai/models/shelf_big/2/model.sdf",
+    "world_pose": [
+      -1.3,
+      18.5,
+      0.0,
+      0.0,
+      0.0,
+      1.57
+    ],
+    "static": true,
+    "model_pose": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "collisions": [
+      {
+        "name": "shelf_big_chassi_collision",
+        "link_pose": [
+          -0.5,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "collision_pose": [
+          0.0,
+          0.0,
+          3.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "type": "box",
+        "size": [
+          2.1,
+          18.0,
+          6.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "shelf_0",
+    "uri": "https://fuel.gazebosim.org/1.0/MovAi/models/shelf",
+    "model_sdf": "/root/.gz/fuel/fuel.gazebosim.org/movai/models/shelf/1/model.sdf",
+    "world_pose": [
+      -10.0,
+      21.5,
+      0.0,
+      0.0,
+      -0.0,
+      1.57
+    ],
+    "static": true,
+    "model_pose": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "collisions": [
+      {
+        "name": "shelf_chassi_collision",
+        "link_pose": [
+          -0.5,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "collision_pose": [
+          0.0,
+          0.0,
+          0.9,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "type": "box",
+        "size": [
+          3.6,
+          0.6,
+          1.8
+        ]
+      }
+    ]
+  },
+  {
+    "name": "shelf_1",
+    "uri": "https://fuel.gazebosim.org/1.0/MovAi/models/shelf",
+    "model_sdf": "/root/.gz/fuel/fuel.gazebosim.org/movai/models/shelf/1/model.sdf",
+    "world_pose": [
+      -7.0,
+      23.6,
+      0.0,
+      0.0,
+      -0.0,
+      1.57
+    ],
+    "static": true,
+    "model_pose": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "collisions": [
+      {
+        "name": "shelf_chassi_collision",
+        "link_pose": [
+          -0.5,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "collision_pose": [
+          0.0,
+          0.0,
+          0.9,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "type": "box",
+        "size": [
+          3.6,
+          0.6,
+          1.8
+        ]
+      }
+    ]
+  },
+  {
+    "name": "shelf_2",
+    "uri": "https://fuel.gazebosim.org/1.0/MovAi/models/shelf",
+    "model_sdf": "/root/.gz/fuel/fuel.gazebosim.org/movai/models/shelf/1/model.sdf",
+    "world_pose": [
+      -4.0,
+      21.5,
+      0.0,
+      0.0,
+      -0.0,
+      1.57
+    ],
+    "static": true,
+    "model_pose": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "collisions": [
+      {
+        "name": "shelf_chassi_collision",
+        "link_pose": [
+          -0.5,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "collision_pose": [
+          0.0,
+          0.0,
+          0.9,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "type": "box",
+        "size": [
+          3.6,
+          0.6,
+          1.8
+        ]
+      }
+    ]
+  },
+  {
+    "name": "barrier_0",
+    "uri": "https://fuel.gazebosim.org/1.0/OpenRobotics/models/Jersey Barrier",
+    "model_sdf": "/root/.gz/fuel/fuel.gazebosim.org/openrobotics/models/jersey barrier/6/model.sdf",
+    "world_pose": [
+      -10.4,
+      14.75,
+      0.0,
+      0.0,
+      0.0,
+      1.57
+    ],
+    "static": true,
+    "model_pose": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "collisions": [
+      {
+        "name": "upright",
+        "link_pose": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "collision_pose": [
+          0.0,
+          0.0,
+          0.5715,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "type": "box",
+        "size": [
+          4.06542,
+          0.3063,
+          1.143
+        ]
+      },
+      {
+        "name": "base",
+        "link_pose": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "collision_pose": [
+          0.0,
+          0.0,
+          0.032258,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "type": "box",
+        "size": [
+          4.06542,
+          0.8107,
+          0.064516
+        ]
+      },
+      {
+        "name": "base2",
+        "link_pose": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "collision_pose": [
+          0.0,
+          0.0,
+          0.1,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "type": "box",
+        "size": [
+          4.06542,
+          0.65,
+          0.1
+        ]
+      },
+      {
+        "name": "base3",
+        "link_pose": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "collision_pose": [
+          0.0,
+          0.0,
+          0.2,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "type": "box",
+        "size": [
+          4.06542,
+          0.5,
+          0.1
+        ]
+      },
+      {
+        "name": "left-angle",
+        "link_pose": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "collision_pose": [
+          0.0,
+          -0.224,
+          0.2401,
+          0.9,
+          0.0,
+          0.0
+        ],
+        "type": "box",
+        "size": [
+          4.06542,
+          0.5,
+          0.064516
+        ]
+      },
+      {
+        "name": "right-angle",
+        "link_pose": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "collision_pose": [
+          0.0,
+          0.224,
+          0.2401,
+          -0.9,
+          0.0,
+          0.0
+        ],
+        "type": "box",
+        "size": [
+          4.06542,
+          0.5,
+          0.064516
+        ]
+      }
+    ]
+  },
+  {
+    "name": "barrier_1",
+    "uri": "https://fuel.gazebosim.org/1.0/OpenRobotics/models/Jersey Barrier",
+    "model_sdf": "/root/.gz/fuel/fuel.gazebosim.org/openrobotics/models/jersey barrier/6/model.sdf",
+    "world_pose": [
+      -10.4,
+      10.5,
+      0.0,
+      0.0,
+      0.0,
+      1.57
+    ],
+    "static": true,
+    "model_pose": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "collisions": [
+      {
+        "name": "upright",
+        "link_pose": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "collision_pose": [
+          0.0,
+          0.0,
+          0.5715,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "type": "box",
+        "size": [
+          4.06542,
+          0.3063,
+          1.143
+        ]
+      },
+      {
+        "name": "base",
+        "link_pose": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "collision_pose": [
+          0.0,
+          0.0,
+          0.032258,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "type": "box",
+        "size": [
+          4.06542,
+          0.8107,
+          0.064516
+        ]
+      },
+      {
+        "name": "base2",
+        "link_pose": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "collision_pose": [
+          0.0,
+          0.0,
+          0.1,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "type": "box",
+        "size": [
+          4.06542,
+          0.65,
+          0.1
+        ]
+      },
+      {
+        "name": "base3",
+        "link_pose": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "collision_pose": [
+          0.0,
+          0.0,
+          0.2,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "type": "box",
+        "size": [
+          4.06542,
+          0.5,
+          0.1
+        ]
+      },
+      {
+        "name": "left-angle",
+        "link_pose": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "collision_pose": [
+          0.0,
+          -0.224,
+          0.2401,
+          0.9,
+          0.0,
+          0.0
+        ],
+        "type": "box",
+        "size": [
+          4.06542,
+          0.5,
+          0.064516
+        ]
+      },
+      {
+        "name": "right-angle",
+        "link_pose": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "collision_pose": [
+          0.0,
+          0.224,
+          0.2401,
+          -0.9,
+          0.0,
+          0.0
+        ],
+        "type": "box",
+        "size": [
+          4.06542,
+          0.5,
+          0.064516
+        ]
+      }
+    ]
+  },
+  {
+    "name": "barrier_2",
+    "uri": "https://fuel.gazebosim.org/1.0/OpenRobotics/models/Jersey Barrier",
+    "model_sdf": "/root/.gz/fuel/fuel.gazebosim.org/openrobotics/models/jersey barrier/6/model.sdf",
+    "world_pose": [
+      -10.4,
+      6.5,
+      0.0,
+      0.0,
+      0.0,
+      1.57
+    ],
+    "static": true,
+    "model_pose": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "collisions": [
+      {
+        "name": "upright",
+        "link_pose": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "collision_pose": [
+          0.0,
+          0.0,
+          0.5715,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "type": "box",
+        "size": [
+          4.06542,
+          0.3063,
+          1.143
+        ]
+      },
+      {
+        "name": "base",
+        "link_pose": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "collision_pose": [
+          0.0,
+          0.0,
+          0.032258,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "type": "box",
+        "size": [
+          4.06542,
+          0.8107,
+          0.064516
+        ]
+      },
+      {
+        "name": "base2",
+        "link_pose": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "collision_pose": [
+          0.0,
+          0.0,
+          0.1,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "type": "box",
+        "size": [
+          4.06542,
+          0.65,
+          0.1
+        ]
+      },
+      {
+        "name": "base3",
+        "link_pose": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "collision_pose": [
+          0.0,
+          0.0,
+          0.2,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "type": "box",
+        "size": [
+          4.06542,
+          0.5,
+          0.1
+        ]
+      },
+      {
+        "name": "left-angle",
+        "link_pose": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "collision_pose": [
+          0.0,
+          -0.224,
+          0.2401,
+          0.9,
+          0.0,
+          0.0
+        ],
+        "type": "box",
+        "size": [
+          4.06542,
+          0.5,
+          0.064516
+        ]
+      },
+      {
+        "name": "right-angle",
+        "link_pose": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "collision_pose": [
+          0.0,
+          0.224,
+          0.2401,
+          -0.9,
+          0.0,
+          0.0
+        ],
+        "type": "box",
+        "size": [
+          4.06542,
+          0.5,
+          0.064516
+        ]
+      }
+    ]
+  },
+  {
+    "name": "barrier_3",
+    "uri": "https://fuel.gazebosim.org/1.0/OpenRobotics/models/Jersey Barrier",
+    "model_sdf": "/root/.gz/fuel/fuel.gazebosim.org/openrobotics/models/jersey barrier/6/model.sdf",
+    "world_pose": [
+      -12.85,
+      4.85,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "static": true,
+    "model_pose": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "collisions": [
+      {
+        "name": "upright",
+        "link_pose": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "collision_pose": [
+          0.0,
+          0.0,
+          0.5715,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "type": "box",
+        "size": [
+          4.06542,
+          0.3063,
+          1.143
+        ]
+      },
+      {
+        "name": "base",
+        "link_pose": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "collision_pose": [
+          0.0,
+          0.0,
+          0.032258,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "type": "box",
+        "size": [
+          4.06542,
+          0.8107,
+          0.064516
+        ]
+      },
+      {
+        "name": "base2",
+        "link_pose": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "collision_pose": [
+          0.0,
+          0.0,
+          0.1,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "type": "box",
+        "size": [
+          4.06542,
+          0.65,
+          0.1
+        ]
+      },
+      {
+        "name": "base3",
+        "link_pose": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "collision_pose": [
+          0.0,
+          0.0,
+          0.2,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "type": "box",
+        "size": [
+          4.06542,
+          0.5,
+          0.1
+        ]
+      },
+      {
+        "name": "left-angle",
+        "link_pose": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "collision_pose": [
+          0.0,
+          -0.224,
+          0.2401,
+          0.9,
+          0.0,
+          0.0
+        ],
+        "type": "box",
+        "size": [
+          4.06542,
+          0.5,
+          0.064516
+        ]
+      },
+      {
+        "name": "right-angle",
+        "link_pose": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "collision_pose": [
+          0.0,
+          0.224,
+          0.2401,
+          -0.9,
+          0.0,
+          0.0
+        ],
+        "type": "box",
+        "size": [
+          4.06542,
+          0.5,
+          0.064516
+        ]
+      }
+    ]
+  },
+  {
+    "name": "fchair_0",
+    "uri": "https://fuel.gazebosim.org/1.0/OpenRobotics/models/foldable_chair",
+    "model_sdf": "/root/.gz/fuel/fuel.gazebosim.org/openrobotics/models/foldable_chair/3/model.sdf",
+    "world_pose": [
+      -11.5,
+      6.4,
+      0.0,
+      0.0,
+      -0.0,
+      -1.8
+    ],
+    "static": true,
+    "model_pose": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "collisions": [
+      {
+        "name": "collision",
+        "link_pose": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "collision_pose": [
+          0.0,
+          0.05,
+          0.4,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "type": "box",
+        "size": [
+          0.5,
+          0.5,
+          0.8
+        ]
+      }
+    ]
+  },
+  {
+    "name": "fchair1",
+    "uri": "https://fuel.gazebosim.org/1.0/OpenRobotics/models/foldable_chair",
+    "model_sdf": "/root/.gz/fuel/fuel.gazebosim.org/openrobotics/models/foldable_chair/3/model.sdf",
+    "world_pose": [
+      -14.0,
+      6.5,
+      0.0,
+      0.0,
+      -0.0,
+      1.9
+    ],
+    "static": true,
+    "model_pose": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "collisions": [
+      {
+        "name": "collision",
+        "link_pose": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "collision_pose": [
+          0.0,
+          0.05,
+          0.4,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "type": "box",
+        "size": [
+          0.5,
+          0.5,
+          0.8
+        ]
+      }
+    ]
+  },
+  {
+    "name": "table0",
+    "uri": "https://fuel.gazebosim.org/1.0/OpenRobotics/models/Table",
+    "model_sdf": "/root/.gz/fuel/fuel.gazebosim.org/openrobotics/models/table/4/model.sdf",
+    "world_pose": [
+      -12.7,
+      6.5,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "static": true,
+    "model_pose": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "collisions": [
+      {
+        "name": "surface",
+        "link_pose": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "collision_pose": [
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "type": "box",
+        "size": [
+          1.5,
+          0.8,
+          0.03
+        ]
+      },
+      {
+        "name": "front_left_leg",
+        "link_pose": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "collision_pose": [
+          0.68,
+          0.38,
+          0.5,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "type": "cylinder",
+        "radius": 0.02,
+        "length": 1.0
+      },
+      {
+        "name": "front_right_leg",
+        "link_pose": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "collision_pose": [
+          0.68,
+          -0.38,
+          0.5,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "type": "cylinder",
+        "radius": 0.02,
+        "length": 1.0
+      },
+      {
+        "name": "back_right_leg",
+        "link_pose": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "collision_pose": [
+          -0.68,
+          -0.38,
+          0.5,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "type": "cylinder",
+        "radius": 0.02,
+        "length": 1.0
+      },
+      {
+        "name": "back_left_leg",
+        "link_pose": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "collision_pose": [
+          -0.68,
+          0.38,
+          0.5,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "type": "cylinder",
+        "radius": 0.02,
+        "length": 1.0
+      }
+    ]
+  }
+]

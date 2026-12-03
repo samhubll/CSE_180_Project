@@ -1,0 +1,8 @@
+{
+  "scope": "Independent exact selected-output set join, no model placement inputs",
+  "male_unique_cells": 1340,
+  "female_unique_cells": 355,
+  "female_subset_of_male": true,
+  "exterior_union_unique_cells": 1340,
+  "both_complete_cohorts_solid_wall_proved": true
+}

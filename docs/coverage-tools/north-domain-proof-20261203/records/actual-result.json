@@ -1,0 +1,138 @@
+{
+  "E7_PASS_claimed": false,
+  "actual_checks_passed": 1717,
+  "bodies": [
+    {
+      "all_whole_cells_all_yaws_cannot_enter_source_warehouse_interior": true,
+      "all_yaw_anchor_invariant": true,
+      "anchor_halfspace_margin_m": 0.04112928246835024,
+      "axis_anchor": [
+        0.0,
+        0.0,
+        1.7
+      ],
+      "body": "MaleVisitorOnPhone",
+      "body_z_bounds_m": [
+        -0.0,
+        1.745403
+      ],
+      "boundary_triangles_overlapping_prism": 0,
+      "continuous_solid_wall_prism_proved": true,
+      "crossing_t_upper_bound": 0.9537042793112275,
+      "north_wall_component": 2,
+      "north_wall_component_triangles": 196,
+      "outdoor_ground_absence_claimed": false,
+      "root_XY_bounds": [
+        [
+          -14.8,
+          25.099999999999994,
+          0.0
+        ],
+        [
+          14.959999999999999,
+          25.22,
+          0.0
+        ]
+      ],
+      "root_square_half_side_m": 0.015,
+      "selected_cells": 1340,
+      "two_component_membership_rays": [
+        true,
+        true
+      ],
+      "wall_prism": [
+        [
+          -14.990740955862245,
+          24.96250057220459,
+          -1e-07
+        ],
+        [
+          14.998148271172449,
+          24.987500190734863,
+          1.7454031
+        ]
+      ],
+      "whole_square_minimum_north_gap_m": 0.09999999999999432
+    },
+    {
+      "all_whole_cells_all_yaws_cannot_enter_source_warehouse_interior": true,
+      "all_yaw_anchor_invariant": true,
+      "anchor_halfspace_margin_m": 0.08500000000000019,
+      "axis_anchor": [
+        0.0,
+        0.0,
+        1.7
+      ],
+      "body": "casual_female",
+      "body_z_bounds_m": [
+        0.015000000000000013,
+        1.7850000000000001
+      ],
+      "boundary_triangles_overlapping_prism": 0,
+      "continuous_solid_wall_prism_proved": true,
+      "crossing_t_upper_bound": 0.9537042793112275,
+      "north_wall_component": 2,
+      "north_wall_component_triangles": 196,
+      "outdoor_ground_absence_claimed": false,
+      "root_XY_bounds": [
+        [
+          -14.8,
+          25.129999999999995,
+          0.0
+        ],
+        [
+          -8.29,
+          25.22,
+          0.0
+        ]
+      ],
+      "root_square_half_side_m": 0.015,
+      "selected_cells": 355,
+      "two_component_membership_rays": [
+        true,
+        true
+      ],
+      "wall_prism": [
+        [
+          -14.990740955862245,
+          24.96250057220459,
+          0.014999900000000014
+        ],
+        [
+          13.921772765158488,
+          24.987500190734863,
+          1.7850001000000002
+        ]
+      ],
+      "whole_square_minimum_north_gap_m": 0.12999999999999545
+    }
+  ],
+  "closed_components": 19,
+  "exterior_union_cells_domain_explained": 1340,
+  "full_coverage": false,
+  "generic_all_known_free_denominator_retained": 1422292,
+  "generic_nominal_gap_area_m2_unchanged": 3.1464,
+  "interior2575_or3D664_resolved": false,
+  "north_inner_used": 24.950000762939453,
+  "north_outer": 25.0,
+  "north_planes": [
+    24.94999885559082,
+    24.950000762939453,
+    25.0
+  ],
+  "scope": "Continuous exact source north-wall/convex-body crossing proof for complete broader exterior cohorts; groundz0, whole03mroot squares, allyaw; no arbitrary-body/outdoor-floor/recognition/E7 claim",
+  "unexplained_exterior_union_cells_within_these_two_source_body_classes": 0,
+  "warehouse_mesh_bounds": [
+    [
+      -15.0,
+      -25.0,
+      -0.0014310836791992243
+    ],
+    [
+      15.0,
+      25.0,
+      12.498570823669434
+    ]
+  ],
+  "warehouse_mesh_triangles": 3192
+}

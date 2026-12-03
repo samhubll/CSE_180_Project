@@ -1,0 +1,103 @@
+{
+  "utc": "2026-12-03T19:39:11.665085+00:00",
+  "scope": "Actually run bounded standalone C++ proof and exact repeat; no ROS/Gazebo/production/sourceidentity changes",
+  "actual_standalone_build_exit": 0,
+  "compile01_failure_preserved": true,
+  "commands": [
+    {
+      "command": [
+        "nice",
+        "-n15",
+        "/tmp/cse180-e7-constructive-geometry-options-20261203/north-proof/prove-broader-north",
+        "/tmp/cse180-boundary-packaged/source-world-scene.json",
+        "/tmp/cse180-body-occupancy/source-bodies.json",
+        "/tmp/cse180-restored74/blockers/body-all/MaleVisitorOnPhone.csv",
+        "/tmp/cse180-restored74/blockers/body-all/casual_female.csv",
+        "/tmp/cse180-e7-constructive-geometry-options-20261203/north-proof/proof-01"
+      ],
+      "actual_exit": 0,
+      "wall_sec": 0.11686189199099317
+    },
+    {
+      "command": [
+        "nice",
+        "-n15",
+        "/tmp/cse180-e7-constructive-geometry-options-20261203/north-proof/prove-broader-north",
+        "/tmp/cse180-boundary-packaged/source-world-scene.json",
+        "/tmp/cse180-body-occupancy/source-bodies.json",
+        "/tmp/cse180-restored74/blockers/body-all/MaleVisitorOnPhone.csv",
+        "/tmp/cse180-restored74/blockers/body-all/casual_female.csv",
+        "/tmp/cse180-e7-constructive-geometry-options-20261203/north-proof/proof-02"
+      ],
+      "actual_exit": 0,
+      "wall_sec": 0.22123851600917988
+    }
+  ],
+  "proof_results_byte_identical_repeat": true,
+  "input_pins_verified_before_and_after": [
+    {
+      "path": "/tmp/cse180-boundary-packaged/source-world-scene.json",
+      "bytes": 27126,
+      "sha256": "91bd5cc669b9798f1cc0f2c49d812bb6cccd18b839ab9de65bbc1a3c26eb9f96"
+    },
+    {
+      "path": "/tmp/cse180-body-occupancy/source-bodies.json",
+      "bytes": 1739,
+      "sha256": "95201c0b9727c843e59d2556982b880011869deaa2652659fe1db8fa02732af4"
+    },
+    {
+      "path": "/tmp/cse180-restored74/blockers/body-all/MaleVisitorOnPhone.csv",
+      "bytes": 2032589,
+      "sha256": "10f99760b1f2c37c79d502940033030e486c9d7fc6c0a66f64da6d34f7aa5c6f"
+    },
+    {
+      "path": "/tmp/cse180-restored74/blockers/body-all/casual_female.csv",
+      "bytes": 2033026,
+      "sha256": "ef6931eb196fe4964d48c8c4b7c35ea7e5c63589ddb34d355bf24ae4f02286b3"
+    },
+    {
+      "path": "/root/.gz/fuel/fuel.gazebosim.org/openrobotics/models/warehouse/5/meshes/warehouse_colision.stl",
+      "bytes": 159684,
+      "sha256": "78fa7f71edc7ec8347e647ca29a0f347036f8a9c253e502e74f8fc6e1180e0e8"
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/coverage-tools/body-occupancy.cpp",
+      "bytes": 17291,
+      "sha256": "34aaac747510d680597466998003ad6a30e2c2cefa625c7df5b1e589cae29480"
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/coverage-boundary-tools/geometry.hpp",
+      "bytes": 10816,
+      "sha256": "802ff54ed8366b6bfb35871c1bcbe14bc316ef4f1b8eca8b37bb3bdc023a43ac"
+    },
+    {
+      "path": "/root/.gz/fuel/fuel.gazebosim.org/openrobotics/models/malevisitoronphone/2/model.sdf",
+      "bytes": 858,
+      "sha256": "c2da242d84552b6383e084a4022bfe14ba9561fbf3f80f789249ecf3a8329447"
+    },
+    {
+      "path": "/root/.gz/fuel/fuel.gazebosim.org/openrobotics/models/malevisitoronphone/2/meshes/MaleVisitorStatic_Col.obj",
+      "bytes": 982,
+      "sha256": "feded16115d772d51b75be16941e5ee376cd92bf1aee6b84f4d21fac4dc47878"
+    },
+    {
+      "path": "/root/.gz/fuel/fuel.gazebosim.org/plateau/models/casual female/1/model.sdf",
+      "bytes": 706,
+      "sha256": "70a3a24f3b80f6bbd780a05a5a2c10d974e2928bbc50427bb54fcbb000b05222"
+    }
+  ],
+  "source_and_binary": [
+    {
+      "path": "/tmp/cse180-e7-constructive-geometry-options-20261203/north-proof/prove-broader-north.cpp",
+      "bytes": 7595,
+      "sha256": "0edeb352de64c5e1838da5bf8ab18eec602ac4d48068699cf45c07a4925b629b"
+    },
+    {
+      "path": "/tmp/cse180-e7-constructive-geometry-options-20261203/north-proof/prove-broader-north",
+      "bytes": 389784,
+      "sha256": "1fc782746bc25597c9dd612bb43dba1b924f579661ee29d3315e4608e5574b9a"
+    }
+  ],
+  "all_proofs_exit0": true,
+  "E7_PASS_claimed": false
+}
