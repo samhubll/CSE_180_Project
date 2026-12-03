@@ -31,9 +31,17 @@ camera inspected there. Recheck registration before remapping sensor topics.
   head can delay later arrays until its age limit; all queues are bounded.
 - Sample the central 50% of each box dimension, then clip that region to image
   bounds. Require at least 25 valid pixels and at least 25% valid support.
-  Reject nonfinite, nonpositive and out-of-range samples. Defaults use the
-  observed sensor clip interval 0.3 to 100 meters; these are sensor limits,
-  not measured person-detection ranges. Use the valid-depth median (mean of
+  Reject nonfinite, nonpositive and out-of-range samples. The sensor clip
+  interval remains 0.3 to 100 meters. Search now defaults to **0.3–10 m** for
+  localization: the interrupted full attempt projected cropped-person boxes
+  onto an 18–19 m background wall and confirmed extra tracks. The 10 m cap
+  leaves a margin around the route's measured conservative 8 m range; it is
+  not a claim of reliable recognition at 10 m. Reapply the unchanged 25-pixel/
+  25% support requirement after range filtering, rejecting a box when too
+  little usable foreground remains. This candidate needs fresh live checks.
+  The generic depth-decoder API retains its sensor-range default for explicit
+  validation callers; the node's operational limit is separately configured.
+  Use the valid-depth median (mean of
   the two middle values for even support), and the center of the clipped
   discrete pixel region as `(u,v)`. This is a surface estimate, not a fitted
   anatomical center.

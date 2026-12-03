@@ -49,7 +49,9 @@ public:
     min_confidence_ = declare_parameter<double>("min_confidence", 0.5);
     log_measurements_ = declare_parameter<bool>("log_measurements", false);
     depth_options_.min_depth_m = declare_parameter<double>("min_depth_m", 0.3);
-    depth_options_.max_depth_m = declare_parameter<double>("max_depth_m", 100.0);
+    // The sensor reaches 100 m, but far background can dominate a cropped
+    // person's ROI. Keep a margin around the planned 8 m observation range.
+    depth_options_.max_depth_m = declare_parameter<double>("max_depth_m", 10.0);
     if (optical_frame_.empty() || !std::isfinite(match_tolerance_) ||
       match_tolerance_ < 0 || match_tolerance_ > 0.1 ||
       !std::isfinite(max_age_) || max_age_ <= 0 || max_age_ > 7 ||
@@ -188,8 +190,9 @@ public:
     status_timer_ = create_wall_timer(std::chrono::seconds(5), [this]() {status();});
     RCLCPP_INFO(get_logger(),
       "Perception ready; mission_mode selects perception/full/smoke. depth tolerance=%.3fs, max age=%.1fs; "
-      "depth history <=160 frames/8s; merge=0.6m, confirm=2 distinct images",
-      match_tolerance_, max_age_);
+      "depth history <=160 frames/8s; usable depth=%.1f..%.1fm; "
+      "merge=0.6m, confirm=2 distinct images",
+      match_tolerance_, max_age_, depth_options_.min_depth_m, depth_options_.max_depth_m);
   }
 
   bool finished() const {return mission_ && mission_->finished();}

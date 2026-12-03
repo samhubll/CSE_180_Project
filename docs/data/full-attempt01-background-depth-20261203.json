@@ -1,0 +1,455 @@
+{
+  "scope": "Actual interrupted FULL-route attempt, not a completed full mission; background-depth contamination diagnosis",
+  "source_identity": "a956b5b745fc4079ee8ecf06d872eee29fac03e8632177790c157c422a8de31a",
+  "status": "cancelled",
+  "reason": "cancel_service",
+  "views_completed": 47,
+  "views_required": 592,
+  "wall_duration": 1169.70686848,
+  "sim_duration": 874.1070000000001,
+  "final_people": [
+    {
+      "id": 0,
+      "last_source_ns": 14098902000000,
+      "observations": 111,
+      "x": 1.0869867650945462,
+      "y": -0.9023156586322532,
+      "z": 0.7954490021923599
+    },
+    {
+      "id": 2,
+      "last_source_ns": 13870401000000,
+      "observations": 2,
+      "x": -14.667351727224016,
+      "y": 4.207315808726143,
+      "z": 3.9696741428779574
+    },
+    {
+      "id": 5,
+      "last_source_ns": 13937400000000,
+      "observations": 2,
+      "x": -14.897279886143561,
+      "y": 6.004534836143256,
+      "z": 4.046685098142067
+    }
+  ],
+  "stopped": true,
+  "cleanup": {
+    "cancellation_responses_received": true,
+    "nav2_parameters_restored": true,
+    "worker_reaped": true
+  },
+  "driver_exit": 12,
+  "actual_CPP_one_to_one_score": {
+    "diagnostic_only": false,
+    "estimate_count": 3,
+    "extra_confirmed_tracks": [
+      {
+        "id": 2,
+        "last_source_ns": 13870401000000,
+        "observations": 2,
+        "x": -14.667351727224016,
+        "y": 4.207315808726143,
+        "z": 3.9696741428779574
+      },
+      {
+        "id": 5,
+        "last_source_ns": 13937400000000,
+        "observations": 2,
+        "x": -14.897279886143561,
+        "y": 6.004534836143256,
+        "z": 4.046685098142067
+      }
+    ],
+    "horizontal_tolerance_m": 0.5,
+    "invalid_estimates": [],
+    "matched_count": 1,
+    "matches": [
+      {
+        "estimate": {
+          "id": 0,
+          "last_source_ns": 14098902000000,
+          "observations": 111,
+          "x": 1.0869867650945462,
+          "y": -0.9023156586322532,
+          "z": 0.7954490021923599
+        },
+        "estimate_index": 0,
+        "horizontal_error_m": 0.13080110033965409,
+        "truth": {
+          "id": "default-standing",
+          "model": "Person 1 - Standing",
+          "x": 1.0,
+          "y": -1.0,
+          "yaw": 1.57,
+          "z": 0.0
+        },
+        "truth_index": 0
+      }
+    ],
+    "minimum_distinct_images": 2,
+    "misses": [
+      {
+        "id": "default-walking",
+        "model": "Person 2 - Walking",
+        "x": -12.0,
+        "y": 15.0,
+        "yaw": 0.0,
+        "z": 0.0
+      }
+    ],
+    "mission_completion_pass": false,
+    "mission_path": "/tmp/cse180-validation/20261203-full-default74-independent-a956-01/mission.json",
+    "mission_status": "cancelled",
+    "pass": false,
+    "person_scoring_pass": false,
+    "scenario_id": "default-world",
+    "scenario_kind": "required_success",
+    "source_identity": "a956b5b745fc4079ee8ecf06d872eee29fac03e8632177790c157c422a8de31a",
+    "truth_count": 2
+  },
+  "actual_selected_background_records": [
+    {
+      "source_ns": 13833402000000,
+      "box_index": 0,
+      "real_box": {
+        "center_x": 205.33050537109375,
+        "center_y": 76.35188293457031,
+        "frame": "oakd_rgb_camera_optical_frame",
+        "hypotheses": [
+          {
+            "class_id": "person",
+            "score": 0.5647152662277222
+          }
+        ],
+        "size_x": 107.625244140625,
+        "size_y": 152.60818481445312,
+        "source_ns": 13833402000000,
+        "theta": 0.0
+      },
+      "depth_delta_ns": 0,
+      "central_support": {
+        "clipped_central_ROI_xyxy": [
+          178,
+          38,
+          233,
+          115
+        ],
+        "valid_pixels": 4014,
+        "total_pixels": 4235,
+        "valid_fraction": 0.9478158205430933,
+        "production_support_threshold_satisfied": true
+      },
+      "production_CPP_offline_replay": {
+        "box_index": 0,
+        "median_depth_m": 18.105127334594727,
+        "offline_depth_usable": true,
+        "offline_projection_usable": true,
+        "optical_point_xyz_m": [
+          3.6738471583319683,
+          -3.592206110369036,
+          18.105127334594727
+        ],
+        "source_ns": 13833402000000,
+        "total_pixels": 4235,
+        "u": 205.0,
+        "v": 76.0,
+        "valid_fraction": 0.9478158205430933,
+        "valid_pixels": 4014
+      },
+      "offline_reprojected_map_xyz_m": [
+        -14.857516723940329,
+        4.34796136528063,
+        3.8357361103690435
+      ],
+      "actual_production_observations_at_source": [
+        {
+          "depth_dt_ms": 0.0,
+          "age_sim_sec": 0.363,
+          "valid_pixels": 4014,
+          "total_pixels": 4235,
+          "map_xyz_m": [
+            -14.858,
+            4.348,
+            3.836
+          ],
+          "id": 2,
+          "images": 1,
+          "confirmed": false
+        }
+      ]
+    },
+    {
+      "source_ns": 13869900000000,
+      "box_index": 0,
+      "real_box": {
+        "center_x": 214.28414916992188,
+        "center_y": 74.29438781738281,
+        "frame": "oakd_rgb_camera_optical_frame",
+        "hypotheses": [
+          {
+            "class_id": "person",
+            "score": 0.5115658044815063
+          }
+        ],
+        "size_x": 61.785400390625,
+        "size_y": 148.58877563476562,
+        "source_ns": 13869900000000,
+        "theta": 0.0
+      },
+      "depth_delta_ns": 0,
+      "central_support": {
+        "clipped_central_ROI_xyxy": [
+          198,
+          37,
+          230,
+          112
+        ],
+        "valid_pixels": 2109,
+        "total_pixels": 2400,
+        "valid_fraction": 0.87875,
+        "production_support_threshold_satisfied": true
+      },
+      "production_CPP_offline_replay": {
+        "box_index": 0,
+        "median_depth_m": 18.881122589111328,
+        "offline_depth_usable": true,
+        "offline_projection_usable": true,
+        "optical_point_xyz_m": [
+          4.555002096512414,
+          -3.9164504007396466,
+          18.881122589111328
+        ],
+        "source_ns": 13869900000000,
+        "total_pixels": 2400,
+        "u": 213.5,
+        "v": 74.0,
+        "valid_fraction": 0.87875,
+        "valid_pixels": 2109
+      },
+      "offline_reprojected_map_xyz_m": [
+        -14.882168586720198,
+        6.23813021260508,
+        4.159980400739651
+      ],
+      "actual_production_observations_at_source": [
+        {
+          "depth_dt_ms": 0.0,
+          "age_sim_sec": 0.42,
+          "valid_pixels": 2109,
+          "total_pixels": 2400,
+          "map_xyz_m": [
+            -14.882,
+            6.238,
+            4.16
+          ],
+          "id": 5,
+          "images": 1,
+          "confirmed": false
+        }
+      ]
+    },
+    {
+      "source_ns": 13870401000000,
+      "box_index": 0,
+      "real_box": {
+        "center_x": 178.85289001464844,
+        "center_y": 73.56761169433594,
+        "frame": "oakd_rgb_camera_optical_frame",
+        "hypotheses": [
+          {
+            "class_id": "person",
+            "score": 0.5760951042175293
+          }
+        ],
+        "size_x": 111.75115966796875,
+        "size_y": 147.13522338867188,
+        "source_ns": 13870401000000,
+        "theta": 0.0
+      },
+      "depth_delta_ns": 0,
+      "central_support": {
+        "clipped_central_ROI_xyxy": [
+          150,
+          36,
+          207,
+          111
+        ],
+        "valid_pixels": 4149,
+        "total_pixels": 4275,
+        "valid_fraction": 0.9705263157894737,
+        "production_support_threshold_satisfied": true
+      },
+      "production_CPP_offline_replay": {
+        "box_index": 0,
+        "median_depth_m": 18.213428497314453,
+        "offline_depth_usable": true,
+        "offline_projection_usable": true,
+        "optical_point_xyz_m": [
+          1.4783293437651817,
+          -3.860082175386864,
+          18.213428497314453
+        ],
+        "source_ns": 13870401000000,
+        "total_pixels": 4275,
+        "u": 178.0,
+        "v": 73.0,
+        "valid_fraction": 0.9705263157894737,
+        "valid_pixels": 4149
+      },
+      "offline_reprojected_map_xyz_m": [
+        -14.477186730507706,
+        4.066670252171658,
+        4.103612175386871
+      ],
+      "actual_production_observations_at_source": [
+        {
+          "depth_dt_ms": 0.0,
+          "age_sim_sec": 0.333,
+          "valid_pixels": 4149,
+          "total_pixels": 4275,
+          "map_xyz_m": [
+            -14.477,
+            4.067,
+            4.104
+          ],
+          "id": 2,
+          "images": 2,
+          "confirmed": true
+        }
+      ]
+    },
+    {
+      "source_ns": 13937400000000,
+      "box_index": 0,
+      "real_box": {
+        "center_x": 244.42208862304688,
+        "center_y": 75.30043029785156,
+        "frame": "oakd_rgb_camera_optical_frame",
+        "hypotheses": [
+          {
+            "class_id": "person",
+            "score": 0.6288223266601562
+          }
+        ],
+        "size_x": 65.10797119140625,
+        "size_y": 150.60086059570312,
+        "source_ns": 13937400000000,
+        "theta": 0.0
+      },
+      "depth_delta_ns": 0,
+      "central_support": {
+        "clipped_central_ROI_xyxy": [
+          228,
+          37,
+          261,
+          113
+        ],
+        "valid_pixels": 2282,
+        "total_pixels": 2508,
+        "valid_fraction": 0.9098883572567783,
+        "production_support_threshold_satisfied": true
+      },
+      "production_CPP_offline_replay": {
+        "box_index": 0,
+        "median_depth_m": 17.984214782714844,
+        "offline_depth_usable": true,
+        "offline_projection_usable": true,
+        "optical_point_xyz_m": [
+          6.812048853312874,
+          -3.689859795544474,
+          17.984214782714844
+        ],
+        "source_ns": 13937400000000,
+        "total_pixels": 2508,
+        "u": 244.0,
+        "v": 74.5,
+        "valid_fraction": 0.9098883572567783,
+        "valid_pixels": 2282
+      },
+      "offline_reprojected_map_xyz_m": [
+        -14.912391185566944,
+        5.770939459681429,
+        3.933389795544475
+      ],
+      "actual_production_observations_at_source": [
+        {
+          "depth_dt_ms": 0.0,
+          "age_sim_sec": 0.264,
+          "valid_pixels": 2282,
+          "total_pixels": 2508,
+          "map_xyz_m": [
+            -14.912,
+            5.771,
+            3.933
+          ],
+          "id": 5,
+          "images": 2,
+          "confirmed": true
+        }
+      ]
+    }
+  ],
+  "source_PPM_visual_review": "First selected real source shows a near cropped person; its central ROI samples the far wall. Do not label the class detection itself a hallucination. Other boxes were not all visually labelled.",
+  "source_RGB_array_joins": {
+    "positive_arrays": 120,
+    "real_boxes": 122,
+    "all_saved_RGB_verified": true,
+    "all_saved_array_verified": true
+  },
+  "new_depth_limit_candidate_m": 10.0,
+  "coverage_measured_conservative_radial_range_max_m": 8.0,
+  "candidate_is_not_live_validated_or_final_reliability_proof": true,
+  "known_person_positions_used_only_for_validation_scoring": true,
+  "original_null_owner_receipts_preserved": true,
+  "new_schema_adapter_requires_actual_retired_PID_and_zero_survivors_and_no_writable_FDs": true,
+  "full_mission_or_overall_PASS_claimed": false,
+  "artifacts": [
+    {
+      "path": "/tmp/cse180-validation/20261203-full-default74-independent-a956-01/mission.json",
+      "bytes": 518268,
+      "sha256": "3345223258ece7a7afe58b93fb0c93751966c4635bb63a186d8092aee559477c"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-full-default74-independent-a956-01/driver.exit",
+      "bytes": 3,
+      "sha256": "a1fb50e6c86fae1679ef3351296fd6713411a08cf8dd1790a4fd05fae8688164"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-full-default74-independent-a956-01/person-score.json",
+      "bytes": 1661,
+      "sha256": "9910a69f326ce71d11e0a5077d994d76be08071bdc588799b71315eb1483539f"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-full-default74-independent-a956-01/stopped-odom.json",
+      "bytes": 161209,
+      "sha256": "286db8dcc3a1cb3974fbc7aeea9989b8443fc3fc123f43dbc3fca98986d682e0"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-full-default74-independent-a956-01/parameter-restoration-check.json",
+      "bytes": 1617,
+      "sha256": "7577bda8f1a1981d29e1ba1bd5eb4c5bda4bba1e4ec5af976a1ad885c9aae4bf"
+    },
+    {
+      "path": "/tmp/cse180-full-default74-attempt01-closed-20261203/report/analysis.json",
+      "bytes": 670188,
+      "sha256": "a973535a3574dc994382c0f85ce49c4ec0e1763dc5fd7cce41a00295177d180f"
+    },
+    {
+      "path": "/tmp/cse180-full-default74-attempt01-closed-20261203/derivative-closed-before-SQL.json",
+      "bytes": 152,
+      "sha256": "59520ea66893277de0fa8fecdbccaa01c6b474bf66579c570a719591f3c75f67"
+    },
+    {
+      "path": "/tmp/cse180-full-default74-attempt01-closure-review.json",
+      "bytes": 4101,
+      "sha256": "7b58748354b956f429f00147ac14d8e06d9109b5b660f008c9a6f45f2d18df40"
+    },
+    {
+      "path": "/tmp/cse180-full-default74-cancelled-closed-audit-a956-20261203/manifest.json",
+      "bytes": 7988,
+      "sha256": "876327ecc15cadcb963800c6f032b491b2474519a3b7f5afea12ae0df1165c16"
+    }
+  ],
+  "recorded_utc": "2026-12-03T09:53:24.051167+00:00"
+}

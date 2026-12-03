@@ -157,6 +157,37 @@ TEST(Depth, EvenMedianAveragesCentralValues)
   EXPECT_DOUBLE_EQ(sample->depth_m, 3);
 }
 
+TEST(Depth, LocalizationRangeRemovesFarBackgroundButStillRequiresForegroundSupport)
+{
+  auto image = image32();
+  fill(image, 18);
+  // A cropped person occupies only one quarter of the central ROI. The far
+  // wall dominates the sensor-valid median, as in the recorded full attempt.
+  for (uint32_t v = 5; v < 10; ++v) {
+    for (uint32_t u = 5; u < 10; ++u) {
+      pixel(image, u, v, 2);
+    }
+  }
+  const auto sensor_sample = sp::sample_depth(image, box());
+  ASSERT_TRUE(sensor_sample);
+  EXPECT_DOUBLE_EQ(sensor_sample->depth_m, 18);
+
+  sp::DepthOptions localization;
+  localization.max_depth_m = 10;
+  const auto foreground = sp::sample_depth(image, box(), localization);
+  ASSERT_TRUE(foreground);
+  EXPECT_DOUBLE_EQ(foreground->depth_m, 2);
+  EXPECT_EQ(foreground->valid_pixels, 25U);
+  EXPECT_EQ(foreground->total_pixels, 100U);
+  pixel(image, 5, 5, 18);
+  EXPECT_FALSE(sp::sample_depth(image, box(), localization));
+
+  fill(image, 10);
+  EXPECT_TRUE(sp::sample_depth(image, box(), localization));
+  fill(image, 10.01);
+  EXPECT_FALSE(sp::sample_depth(image, box(), localization));
+}
+
 TEST(Depth, HandlesPaddedBigEndianFloatAndMillimetreImages)
 {
   for (bool big_endian : {false, true}) {
