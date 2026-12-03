@@ -3,15 +3,15 @@
   "gate_id": "B3",
   "status": "PASS",
   "source_identity": "9df914eff7fb3b392d304bee9d4e5b49290f95eeb15444d72a981e563c8bdb82",
-  "source_commit": "0484a594376f1d200d0af7414e75644df725087b",
+  "source_commit": "c705f52a390874550e0d766f61bd37a76ac77ce9",
   "scenario_id": "default-world",
   "observed_at_utc": "2026-12-03T10:34:38.943679Z",
   "summary": "Two bounded real-motion traces:224actual admissions corroborated to raw NN/RGB/depth10/image-timeTF; actual timing measured. No whole-trace delivery, F4 fault or full-workload claim.",
   "evidence": [
     {
       "path": "/MRTP/CSE180/src/CSE_180_Project/docs/depth10-contract-motion-markers-20261203.md",
-      "sha256": "e90f4bcc9eb6814e027dd83ea39b8cb3e996870c8118b90b9c5098e261bf823f",
-      "bytes": 3358
+      "sha256": "9943c3a66b4226cd443b185b70c12161e2e63ac4c00b45b5e7dcc6819e220918",
+      "bytes": 3881
     },
     {
       "path": "/MRTP/CSE180/src/CSE_180_Project/docs/data/depth10-contract-motion-markers-20261203.json",
@@ -66,5 +66,7 @@
     "actual_admissions_checked": 224,
     "scope": "Bounded observed two motion traces; allactualadmissionsmatched; no untested F3/F4/epoch or wholefull workload claim",
     "original_history_production_no_fake_points_verified": false
-  }
+  },
+  "evidence_rebound_at_utc": "2026-12-03T11:14:28.371000Z",
+  "evidence_rebinding_note": "Public review document received an interim-evaluation paragraph after first hash binding. Rebound final document hashes; actual measurements, sources and PASS criteria unchanged. Old record retained in history."
 }

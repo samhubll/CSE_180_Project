@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "gate_id": "B2",
+  "status": "PASS",
+  "source_identity": "9df914eff7fb3b392d304bee9d4e5b49290f95eeb15444d72a981e563c8bdb82",
+  "source_commit": "0484a594376f1d200d0af7414e75644df725087b",
+  "scenario_id": "default-world",
+  "observed_at_utc": "2026-12-03T10:34:37.973365Z",
+  "summary": "Current core tests plus actual stable full-snapshot DELETEALL/ADD stream and two distinct late-joining C++ subscribers. Broader marker-observer History outcomes0/1 retained.",
+  "evidence": [
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/depth10-contract-motion-markers-20261203.md",
+      "sha256": "e90f4bcc9eb6814e027dd83ea39b8cb3e996870c8118b90b9c5098e261bf823f",
+      "bytes": 3358
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/data/depth10-contract-motion-markers-20261203.json",
+      "sha256": "8887cfa8e3e7884ebbb5c25c474439e5c35a56fa06b5544ca25397afdf479d3e",
+      "bytes": 18547
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/depth10-live-validation-20261203.md",
+      "sha256": "20fdca4f38d79ef086a139b72ed0f0a18e0c9c9a89976978a8ca727e5d4b5ef6",
+      "bytes": 8048
+    },
+    {
+      "path": "/tmp/cse180-depth10-trial01-closed-analysis-20261203/summary.json",
+      "sha256": "bd4eedb39bb411e23a8bb52c21868ebb872f70bffc7bfa069e0ce21036dde6ab",
+      "bytes": 122274
+    },
+    {
+      "path": "/tmp/cse180-depth10-basic-marker-reconnect-20261203/actual-positive-onset.json",
+      "sha256": "a3c24e549d9116e3de39011ef63e9714d5702d483eff854f9ff1934077e070da",
+      "bytes": 579
+    },
+    {
+      "path": "/tmp/cse180-depth10-basic-marker-reconnect-20261203/marker-subset-review.json",
+      "sha256": "888e398d63a57172d1bcb999cc59e6c669d621d4b1bf86218577e2b5f3334588",
+      "bytes": 1901
+    },
+    {
+      "path": "/tmp/cse180-depth10-basic-marker-reconnect-20261203/observer-1.json",
+      "sha256": "538e4213dcccf82925c7ccc6f52c5126a01d8a8ff597c30187cd6ffedcb45c38",
+      "bytes": 47784
+    },
+    {
+      "path": "/tmp/cse180-depth10-basic-marker-reconnect-20261203/observer-2.json",
+      "sha256": "9bbabccd602d2637473be9f4f9a4805e982e0bb3a5e7dfa1529c2b754653b6d7",
+      "bytes": 51148
+    },
+    {
+      "path": "/tmp/cse180-depth10-basic-marker-reconnect-20261203/observer-1.exit",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "bytes": 2
+    },
+    {
+      "path": "/tmp/cse180-depth10-basic-marker-reconnect-20261203/observer-2.exit",
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "bytes": 2
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/acceptance-evidence/B1.json",
+      "sha256": "ee5d336add14daa1d6d66ee0dd69d2b53920eb12dd96fd923c364bfd2a8b296f",
+      "bytes": 2136
+    }
+  ],
+  "metrics": {
+    "stable_ids": true,
+    "marker_reset": true,
+    "marker_reconnect": true,
+    "distinct_confirmation": true,
+    "merge_boundary": true,
+    "epoch_fault_PASS_claimed": false,
+    "actual_close_pair_PASS_claimed": false
+  }
+}

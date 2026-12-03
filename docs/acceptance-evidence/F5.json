@@ -2,26 +2,36 @@
   "schema_version": 1,
   "gate_id": "F5",
   "status": "PASS",
-  "source_identity": "a956b5b745fc4079ee8ecf06d872eee29fac03e8632177790c157c422a8de31a",
-  "source_commit": "273c9944ad656320b60c98c5e7aea67594f04dcf",
+  "source_identity": "9df914eff7fb3b392d304bee9d4e5b49290f95eeb15444d72a981e563c8bdb82",
+  "source_commit": "c705f52a390874550e0d766f61bd37a76ac77ce9",
   "scenario_id": "failure-clock",
-  "observed_at_utc": "2026-12-03T09:12:02.519095Z",
-  "summary": "Actual controlled clock interruption triggered wall-watchdog failure, independently stopped/cancelled and recovered8/8/home.",
+  "observed_at_utc": "2026-12-03T11:13:38.014164Z",
+  "summary": "Current9df independent closed case proofs: actual action/stop/cleanup, actual7 values and ordinary8-view/home recovery; whole originalbatch exit1 retained.",
   "evidence": [
     {
-      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/basic-faults-a956-validation-20261203.md",
-      "sha256": "e8c3eb562d081b58bdf2edbf1f8cca6077c57da387ad34018228083aa72de3a1",
-      "bytes": 3811
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/depth10-basic-faults-validation-20261203.md",
+      "sha256": "6cdf4b93ae37278650b32663c337b654722115605a1a52150299c9a231ddce2a",
+      "bytes": 9216
     },
     {
-      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/data/basic-faults-a956-validation-20261203.json",
-      "sha256": "164fd549cfe212b9e87eac6793d40c5d66cc73e8e49d0d60f2d975e6f7113fb3",
-      "bytes": 56632
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/data/depth10-basic-faults-validation-20261203.json",
+      "sha256": "5d109cef238376332809958fa8930c9cc629e0227fb6c65db49149eb73ac970d",
+      "bytes": 28664
     },
     {
-      "path": "/tmp/cse180-validation/20261203-a956-basic4-batch-01/batch.exit",
-      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
-      "bytes": 2
+      "path": "/tmp/cse180-depth10-current-basic-batch01-closed-review-20261203/summary.json",
+      "sha256": "8e0c140b8f8767341bbbd86370bd3c067c8727d71e85dc610c7116c3f330fa84",
+      "bytes": 52971
+    },
+    {
+      "path": "/tmp/cse180-depth10-current-basic-batch01-closed-review-20261203/closure-before.json",
+      "sha256": "b5307ef57f5f634d634e0c43c9f13c17623ff01d73864ee108a48fa2300a9798",
+      "bytes": 10481
+    },
+    {
+      "path": "/tmp/cse180-depth10-current-basic-batch01-closed-review-20261203/final-review-manifest.json",
+      "sha256": "e50ff4f2befc4da02a040f49fb94056700aee68267710259b2d515c1026a0a79",
+      "bytes": 54776
     }
   ],
   "metrics": {
@@ -30,10 +40,9 @@
     "no_false_success": true,
     "stopped": true,
     "cleanup_verified": true,
-    "positive_localization_epoch_test_included": false,
-    "source_history_B3_PASS_claimed": false,
-    "reviewed_profiles": [
-      "F5"
-    ]
+    "scope": "Actual firstfourclosedsubset only; originalwholebatch1/F1partial/F2unrun retained. CurrentF1/F2retryseparate/pending.",
+    "original_whole_batch_exit": 1,
+    "positive_epoch_F6_PASS_claimed": false,
+    "source_history_B3_PASS_claimed": false
   }
 }

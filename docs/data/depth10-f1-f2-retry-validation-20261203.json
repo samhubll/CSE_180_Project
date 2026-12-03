@@ -1,0 +1,587 @@
+{
+  "schema_version": 1,
+  "scope": "Independent CLOSED current9df V5F1/F2retry fault/recovery validation only. Originalfailedbatch1/F1partial remains immutable. No full/E7/faultmatrix acceptance records edited.",
+  "source_identity": "9df914eff7fb3b392d304bee9d4e5b49290f95eeb15444d72a981e563c8bdb82",
+  "source_depth_cap_m": 10.0,
+  "world_launch_parent_source_identity": "a956b5b745fc4079ee8ecf06d872eee29fac03e8632177790c157c422a8de31a",
+  "helper_fix_revision_reported_by_root": "c705f52",
+  "compiled_production_source_unchanged": true,
+  "actual_retry_batch": {
+    "path": "/tmp/cse180-validation/20261203-depth10-unreachable-detector-retry-01",
+    "actual_batch_exit": 0,
+    "actual_owner_exit": 0,
+    "actual_owner_survivors": 0,
+    "two_current_retry_fault_gates_PASS": true
+  },
+  "original_failed_batch": {
+    "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01",
+    "actual_exit_preserved": 1,
+    "original_F1": "INCOMPLETE_not_repaired",
+    "original_F2": "UNPERFORMED_not_relabelled",
+    "firstfour_immutable_record": {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/depth10-basic-faults-validation-20261203.md",
+      "bytes": 9216,
+      "sha256": "6cdf4b93ae37278650b32663c337b654722115605a1a52150299c9a231ddce2a"
+    }
+  },
+  "independent_closure": {
+    "owner_and_session_tokens_retired": [
+      {
+        "pid": 2030795,
+        "start_ticks": "14895869",
+        "token_retired": true,
+        "PID_absent": true
+      },
+      {
+        "pid": 2030802,
+        "start_ticks": "14895883",
+        "token_retired": true,
+        "PID_absent": true
+      }
+    ],
+    "core_case_tokens_retired": 16,
+    "missing_core_token_receipts": [],
+    "selected_inodes": 652,
+    "writable_FD_count": 0,
+    "SQL_opened": false,
+    "guard_before": {
+      "path": "/tmp/cse180-depth10-v5-retry-closed-review-20261203/closure-before.json",
+      "bytes": 4761,
+      "sha256": "950a15f8360ee24befa1fc00842261945ac74c0cd4d43cd8db70c4ca8a80795f"
+    },
+    "guard_after": {
+      "path": "/tmp/cse180-depth10-v5-retry-closed-review-20261203/closure-after.json",
+      "bytes": 4761,
+      "sha256": "950a15f8360ee24befa1fc00842261945ac74c0cd4d43cd8db70c4ca8a80795f"
+    }
+  },
+  "cases": [
+    {
+      "profile": "F1",
+      "closed_case_path": "/tmp/cse180-validation/20261203-depth10-unreachable-detector-retry-01/F1-retry-01",
+      "actual_fault_and_recovery_gate_PASS": true,
+      "declared_route_index": 4,
+      "actual_main": {
+        "status": "failed",
+        "reason": "action_navigate_aborted",
+        "views": 0,
+        "required": 8,
+        "wall_sec": 17.004009857,
+        "stopped": true,
+        "cleanup": {
+          "cancellation_responses_received": true,
+          "nav2_parameters_restored": true,
+          "worker_reaped": true
+        }
+      },
+      "actual_Navigate_results": [
+        {
+          "action": "navigate",
+          "event": "action_result",
+          "exit_status": 256,
+          "path": "/tmp/cse180-validation/20261203-depth10-unreachable-detector-retry-01/F1-retry-01/mission.json.action-0-0.json",
+          "result": {
+            "accepted": true,
+            "clock_startup": {
+              "clock_type": 1,
+              "dedicated_clock_thread": true,
+              "first_positive_wall_sec": 1.592402929,
+              "last_source_ns": 19078182000000,
+              "last_update_age_wall_sec": 0.000947263,
+              "minimum_discovery_wall_sec": 3.0,
+              "progressions": 127,
+              "publisher_count": 1,
+              "rewinds": 0,
+              "ros_time_active": true,
+              "wall_sec": 3.004511977
+            },
+            "mode": "navigate",
+            "requested_fastdds_builtin_transports": "UDPv4",
+            "simulated_sec": 0.039,
+            "status": "aborted",
+            "wall_sec": 3.288452651
+          },
+          "sim_ns": 19078431000000,
+          "state": "traveling",
+          "wall_elapsed_sec": 9.652870379
+        },
+        {
+          "action": "navigate",
+          "event": "action_result",
+          "exit_status": 256,
+          "path": "/tmp/cse180-validation/20261203-depth10-unreachable-detector-retry-01/F1-retry-01/mission.json.action-1-1.json",
+          "result": {
+            "accepted": true,
+            "clock_startup": {
+              "clock_type": 1,
+              "dedicated_clock_thread": true,
+              "first_positive_wall_sec": 2.59001265,
+              "last_source_ns": 19082811000000,
+              "last_update_age_wall_sec": 7.9226e-05,
+              "minimum_discovery_wall_sec": 3.0,
+              "progressions": 36,
+              "publisher_count": 1,
+              "rewinds": 0,
+              "ros_time_active": true,
+              "wall_sec": 3.009669789
+            },
+            "mode": "navigate",
+            "requested_fastdds_builtin_transports": "UDPv4",
+            "simulated_sec": 0.29100000000000004,
+            "status": "aborted",
+            "wall_sec": 3.617143111
+          },
+          "sim_ns": 19083270000000,
+          "state": "traveling",
+          "wall_elapsed_sec": 14.957472664
+        }
+      ],
+      "actual_recovery": {
+        "status": "completed",
+        "views": 8,
+        "required": 8,
+        "wall_sec": 93.55586181,
+        "return": {
+          "action_result": "success",
+          "xy_error": 0.0030883265563283113,
+          "yaw_error": 0.00011691444681574681
+        },
+        "stopped": true,
+        "people": [
+          {
+            "id": 0,
+            "last_source_ns": 19171401000000,
+            "observations": 16,
+            "x": 1.2295139367307493,
+            "y": -0.9075563465809969,
+            "z": 0.5789677878406149
+          }
+        ]
+      },
+      "selected_UUID_and_raw_stop_crosscheck": {
+        "checks": {
+          "same_source_readonly_collector": true,
+          "collector_source_body_hash": true,
+          "selected_UUID_active_then_manifest_terminal": true,
+          "actual_terminal_source_and_status": true,
+          "fresh_three_sim_zero_recomputed": true,
+          "command_zero_within250ms_no_late_nonzero": true,
+          "clock_and_no_truncated_nonterminal_goals": true,
+          "original_primary_observer_PASS_retained": true
+        },
+        "pass": true,
+        "selected_goal_uuid": "02185c9b507016ec6999e06c9558a8ac",
+        "terminal_status": 6,
+        "recomputed_zero_sim_sec": 14.940000000000001,
+        "invalid_odom": 0,
+        "earlier_nonzero_odom": 0,
+        "odom_gaps": 0,
+        "original_status": "PASS",
+        "original_pass": true
+      },
+      "actual_both_seven_parameter_readbacks_pass": true,
+      "actual_both_complete_Native2_Camera5_raw14_recording_scopes_pass": true,
+      "actual_eight_core_PID_start_receipts_retired": true,
+      "history_retirement": {
+        "TERM_request_monotonic_sec": 149015.98981557,
+        "wait_start_monotonic_sec": 149016.178606843,
+        "wait_end_monotonic_sec": 149016.415409034,
+        "measured_wait_wall_sec": 0.23680219100788236,
+        "unchanged_source_bound_wall_sec": 8,
+        "actual_child_exit": 1,
+        "partial_history_not_relabelled": true
+      },
+      "original_source_history_flags": {
+        "a4_contract_pass": true,
+        "all_inputs_available": false,
+        "b3_acceptance_gate_pass_claimed": false,
+        "b3_motion_source_contract_pass": false,
+        "collection_completed": false,
+        "interrupted": true,
+        "pass": false,
+        "positive_box_header_witness_observed": false,
+        "production_no_fake_points_verified": false
+      },
+      "original_secondary_zero_observer_flags": [
+        {
+          "path": "/tmp/cse180-validation/20261203-depth10-unreachable-detector-retry-01/F1-retry-01/zero-guard-10.json",
+          "status": "UNVERIFIED",
+          "pass_expected_action_and_stop": false,
+          "fresh_zero_odom_proof": false,
+          "continuous_zero_odom_after_terminal_sim_sec": 0.0
+        }
+      ],
+      "actual_source_clock_readonly_observer_checks_pass": true,
+      "actual_AMCL_LFP20_alpha4_point2_and_BT200_profiles_pass": true,
+      "recovery_CPP_closedJSON_person_diagnostic": {
+        "actual_exit": 1,
+        "pass": false,
+        "mission_completion_pass": false,
+        "matches": [
+          {
+            "estimate": {
+              "id": 0,
+              "last_source_ns": 19171401000000,
+              "observations": 16,
+              "x": 1.2295139367307493,
+              "y": -0.9075563465809969,
+              "z": 0.5789677878406149
+            },
+            "estimate_index": 0,
+            "horizontal_error_m": 0.24743176071616016,
+            "truth": {
+              "id": "default-standing",
+              "model": "Person 1 - Standing",
+              "x": 1.0,
+              "y": -1.0,
+              "yaw": 1.57,
+              "z": 0.0
+            },
+            "truth_index": 0
+          }
+        ],
+        "misses": [
+          {
+            "id": "default-walking",
+            "model": "Person 2 - Walking",
+            "x": -12.0,
+            "y": 15.0,
+            "yaw": 0.0,
+            "z": 0.0
+          }
+        ],
+        "extra_confirmed_tracks": [],
+        "invalid_estimates": [],
+        "scope": "Defaultfull scorer1/missingwalking retained; onepoint smoke8 is not fullmission or completecoverage."
+      }
+    },
+    {
+      "profile": "F2",
+      "closed_case_path": "/tmp/cse180-validation/20261203-depth10-unreachable-detector-retry-01/F2-01",
+      "actual_fault_and_recovery_gate_PASS": true,
+      "declared_route_index": 4,
+      "actual_main": {
+        "status": "failed",
+        "reason": "live_rgb_depth_calibration_detector",
+        "views": 0,
+        "required": 8,
+        "wall_sec": 15.904789717,
+        "stopped": true,
+        "cleanup": {
+          "cancellation_responses_received": true,
+          "nav2_parameters_restored": true,
+          "worker_reaped": true
+        }
+      },
+      "actual_Navigate_results": [
+        {
+          "action": "navigate",
+          "event": "action_result",
+          "exit_status": 0,
+          "path": "/tmp/cse180-validation/20261203-depth10-unreachable-detector-retry-01/F2-01/mission.json.action-0-0.json",
+          "result": {
+            "accepted": true,
+            "clock_startup": {
+              "clock_type": 1,
+              "dedicated_clock_thread": true,
+              "first_positive_wall_sec": 0.865646726,
+              "last_source_ns": 19267716000000,
+              "last_update_age_wall_sec": 7.8066e-05,
+              "minimum_discovery_wall_sec": 3.0,
+              "progressions": 202,
+              "publisher_count": 1,
+              "rewinds": 0,
+              "ros_time_active": true,
+              "wall_sec": 3.010143812
+            },
+            "mode": "navigate",
+            "requested_fastdds_builtin_transports": "UDPv4",
+            "simulated_sec": 1.092,
+            "status": "success",
+            "wall_sec": 4.481382977
+          },
+          "sim_ns": 19269099000000,
+          "state": "traveling",
+          "wall_elapsed_sec": 8.454934311
+        }
+      ],
+      "actual_recovery": {
+        "status": "completed",
+        "views": 8,
+        "required": 8,
+        "wall_sec": 92.50374681,
+        "return": {
+          "action_result": "success",
+          "xy_error": 0.003783398990690333,
+          "yaw_error": 0.03157040730855515
+        },
+        "stopped": true,
+        "people": [
+          {
+            "id": 0,
+            "last_source_ns": 19369401000000,
+            "observations": 31,
+            "x": 1.2404906786901022,
+            "y": -0.9207924551380697,
+            "z": 0.5819397264396377
+          }
+        ]
+      },
+      "selected_UUID_and_raw_stop_crosscheck": {
+        "checks": {
+          "same_source_readonly_collector": true,
+          "collector_source_body_hash": true,
+          "selected_UUID_active_then_manifest_terminal": true,
+          "actual_terminal_source_and_status": true,
+          "fresh_three_sim_zero_recomputed": true,
+          "command_zero_within250ms_no_late_nonzero": true,
+          "clock_and_no_truncated_nonterminal_goals": true,
+          "original_primary_observer_PASS_retained": true
+        },
+        "pass": true,
+        "selected_goal_uuid": "e5fa44469b7236c03ea6b320968953c6",
+        "terminal_status": 4,
+        "recomputed_zero_sim_sec": 18.828,
+        "invalid_odom": 0,
+        "earlier_nonzero_odom": 0,
+        "odom_gaps": 0,
+        "original_status": "PASS",
+        "original_pass": true
+      },
+      "actual_both_seven_parameter_readbacks_pass": true,
+      "actual_both_complete_Native2_Camera5_raw14_recording_scopes_pass": true,
+      "actual_eight_core_PID_start_receipts_retired": true,
+      "history_retirement": {
+        "TERM_request_monotonic_sec": 149219.003686467,
+        "wait_start_monotonic_sec": 149219.216862528,
+        "wait_end_monotonic_sec": 149219.518171259,
+        "measured_wait_wall_sec": 0.30130873099551536,
+        "unchanged_source_bound_wall_sec": 8,
+        "actual_child_exit": 1,
+        "partial_history_not_relabelled": true
+      },
+      "original_source_history_flags": {
+        "a4_contract_pass": false,
+        "all_inputs_available": false,
+        "b3_acceptance_gate_pass_claimed": false,
+        "b3_motion_source_contract_pass": false,
+        "collection_completed": false,
+        "interrupted": true,
+        "pass": false,
+        "positive_box_header_witness_observed": false,
+        "production_no_fake_points_verified": false
+      },
+      "original_secondary_zero_observer_flags": [
+        {
+          "path": "/tmp/cse180-validation/20261203-depth10-unreachable-detector-retry-01/F2-01/zero-guard-10.json",
+          "status": "UNVERIFIED",
+          "pass_expected_action_and_stop": false,
+          "fresh_zero_odom_proof": false,
+          "continuous_zero_odom_after_terminal_sim_sec": 0.0
+        }
+      ],
+      "actual_source_clock_readonly_observer_checks_pass": true,
+      "actual_AMCL_LFP20_alpha4_point2_and_BT200_profiles_pass": true,
+      "recovery_CPP_closedJSON_person_diagnostic": {
+        "actual_exit": 1,
+        "pass": false,
+        "mission_completion_pass": false,
+        "matches": [
+          {
+            "estimate": {
+              "id": 0,
+              "last_source_ns": 19369401000000,
+              "observations": 31,
+              "x": 1.2404906786901022,
+              "y": -0.9207924551380697,
+              "z": 0.5819397264396377
+            },
+            "estimate_index": 0,
+            "horizontal_error_m": 0.2531987395305922,
+            "truth": {
+              "id": "default-standing",
+              "model": "Person 1 - Standing",
+              "x": 1.0,
+              "y": -1.0,
+              "yaw": 1.57,
+              "z": 0.0
+            },
+            "truth_index": 0
+          }
+        ],
+        "misses": [
+          {
+            "id": "default-walking",
+            "model": "Person 2 - Walking",
+            "x": -12.0,
+            "y": 15.0,
+            "yaw": 0.0,
+            "z": 0.0
+          }
+        ],
+        "extra_confirmed_tracks": [],
+        "invalid_estimates": [],
+        "scope": "Defaultfull scorer1/missingwalking retained; onepoint smoke8 is not fullmission or completecoverage."
+      },
+      "actual_detector_loss": {
+        "last_RGB_source_ns": 19276701000000,
+        "last_depth_source_ns": 19276701000000,
+        "last_processed_source_ns": 19268901000000,
+        "RGB_continuing_beyond_processed_sim_sec": 7.800000000000001,
+        "depth_continuing_beyond_processed_sim_sec": 7.800000000000001,
+        "required_minimum_gap_sim_sec": 4.0,
+        "actual_STOP_CONT_events": [
+          {
+            "utc": "2026-12-03T11:12:39.675576Z",
+            "monotonic_sec": 149212.044955033,
+            "event": "STOP_state_verified",
+            "last_mission_event": {
+              "event": "state",
+              "heading": 0,
+              "sim_ns": 19269738000000,
+              "state": "collecting_views",
+              "wall_elapsed_sec": 9.105380482,
+              "waypoint": 1
+            },
+            "last_mission_state": {
+              "event": "state",
+              "heading": 0,
+              "sim_ns": 19269738000000,
+              "state": "collecting_views",
+              "wall_elapsed_sec": 9.105380482,
+              "waypoint": 1
+            },
+            "sim_floor_ns": 19269738000000
+          },
+          {
+            "utc": "2026-12-03T11:12:47.943753Z",
+            "monotonic_sec": 149220.313132299,
+            "event": "CONT_state_verified",
+            "last_mission_event": {
+              "event": "state",
+              "heading": 0,
+              "sim_ns": 19276503000000,
+              "state": "failed",
+              "wall_elapsed_sec": 15.904384357,
+              "waypoint": 1
+            },
+            "last_mission_state": {
+              "event": "state",
+              "heading": 0,
+              "sim_ns": 19276503000000,
+              "state": "failed",
+              "wall_elapsed_sec": 15.904384357,
+              "waypoint": 1
+            },
+            "sim_floor_ns": 19276503000000
+          }
+        ],
+        "actual_restored_detector_process": {
+          "pid": 1926445,
+          "start_ticks": "14505978",
+          "state": "R",
+          "utc": "2026-12-03T11:12:48.120269Z",
+          "monotonic_sec": 149220.489646824
+        },
+        "zero_view_credit": true,
+        "source_stamp_scope": "Measured last-source-header difference in interrupted witness, not wall-time loss duration or invented header."
+      }
+    }
+  ],
+  "retirement_fix_scope": {
+    "conservative_state_query_race_fix": true,
+    "failed_or_empty_state_query_rechecks_kill0": true,
+    "disappeared_PID_retires": true,
+    "still_present_unknown_PID_keeps_bounded_waiting": true,
+    "Z_X_retired_R_S_alive": true,
+    "original_wait_bound_wall_sec": 8,
+    "actual_pure_mock_checks": 11,
+    "pure_test_actual_exit": 0,
+    "pure_test_script": {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/validation-tools/test-process-retirement.bash",
+      "bytes": 2930,
+      "sha256": "3bf83ff543330b884ab0dc64303dbc00db4b46baf1440779f9ec236532d4895f"
+    },
+    "prior_V3_V4_proposals_live": "UNRUN",
+    "original_exact_failure_interleaving": "UNRECORDED_source_timing_and_mock_supported"
+  },
+  "reproduction": {
+    "actual_owner_command": "bash /tmp/cse180-depth10-after-basic-failure-review-20261203/run-v5-retry.sh",
+    "actual_owner_command_receipt": {
+      "path": "/tmp/cse180-validation/20261203-depth10-unreachable-detector-retry-01-driver-owner/command.txt",
+      "bytes": 78,
+      "sha256": "a5222980df776b609e70b0383d0125bc6f62f0b0aac7dabe6c025674febde0b9"
+    },
+    "actual_root_launcher": {
+      "path": "/tmp/cse180-depth10-after-basic-failure-review-20261203/run-v5-retry.sh",
+      "bytes": 1688,
+      "sha256": "a608b68f1dc782b108132fbdce19965f4a3261f22639c52676ec2b2cd488041d"
+    },
+    "actual_case_API_commands": [
+      [
+        "bash",
+        "/tmp/cse180-depth10-unreachable-detector-retry-v5-20261203/run-one.sh",
+        "F1",
+        "4",
+        "F1-retry-01"
+      ],
+      [
+        "bash",
+        "/tmp/cse180-depth10-unreachable-detector-retry-v5-20261203/run-one.sh",
+        "F2",
+        "4",
+        "F2-01"
+      ]
+    ],
+    "scope": "Recorded invocations only; existing outputs are immutable. New runs require new reviewed output/root bindings.",
+    "actual_closed_audit_command": [
+      "ruby",
+      "/tmp/cse180-depth10-v5-retry-closed-audit-20261203/audit.rb",
+      "/tmp/cse180-depth10-after-basic-failure-review-20261203/root-closed-v5-retry-review.json",
+      "/tmp/cse180-depth10-v5-retry-closed-review-20261203",
+      "--with-person-scores"
+    ],
+    "actual_audit_exit": 0,
+    "actual_audit_stdout": {
+      "path": "/tmp/cse180-depth10-v5-retry-closed-review-driver.log",
+      "bytes": 753,
+      "sha256": "9c92dfdc76bf1cd954ddc4d0d3e2424f94dc3fe6b56a9235634e6c2837f79de5"
+    },
+    "actual_audit_exit_receipt": {
+      "path": "/tmp/cse180-depth10-v5-retry-closed-review-driver.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    }
+  },
+  "frozen_evidence": {
+    "V5_harness_manifest": {
+      "path": "/tmp/cse180-depth10-unreachable-detector-retry-v5-20261203/manifest.json",
+      "bytes": 4582,
+      "sha256": "8e6cf918943030dd30367dc67ca3385a21cc55cfa59b8d1bd3c9b3634e87706a"
+    },
+    "V5_root_protocol": {
+      "path": "/tmp/cse180-depth10-unreachable-detector-retry-v5-20261203/root-retry-protocol.json",
+      "bytes": 1232,
+      "sha256": "3d68c7217b03b25fadfaa7408067fdf4b24e31a82d758e146c06855e53ca9f0f"
+    },
+    "audit_preparation": {
+      "path": "/tmp/cse180-depth10-v5-retry-closed-audit-20261203/manifest.json",
+      "bytes": 3613,
+      "sha256": "be6d28f851097820870fe6de2ca0dfeda4dece2828298bbfbace626a147fbbbf"
+    },
+    "closed_pair_audit": {
+      "path": "/tmp/cse180-depth10-v5-retry-closed-review-20261203/final-review-manifest.json",
+      "bytes": 28538,
+      "sha256": "6057a1c36c53a3907f143dfbacb127784fe3bec56b7f8cf051fcf56a89bfd689"
+    }
+  },
+  "limitations": [
+    "Historychildexit1/interrupted/completefalse/passfalse remains expected partial observation, not a wholemission B3PASS. F2A4false during injected loss is retained.",
+    "Secondary zero-only observers remain UNVERIFIED/passfalse; primary selectedUUID stop proof is separate.",
+    "Defaultworld C++recoveryperson scores retain everymatch/miss/extra and exit1/passfalse for smoke/unvisitedwalking; knowntruth never enters goals/expectedproductioncounts.",
+    "Native2/Camera5/raw14 recording scope passing is not an independent wholewarehouse physicalaccuracy or sourceRGB/depth/TF replay claim.",
+    "F3/F4/positiveepochF6/E7/full74stop592view/completecoverage/report/package/finalacceptance remain outside this two-case record.",
+    "No active postretryhealth files, live ROS/Gazebo, SQL, builds, acceptance/tracker/roadmap or Git actions were performed by this evidence unit."
+  ],
+  "full_project_or_E7_PASS_claimed": false
+}

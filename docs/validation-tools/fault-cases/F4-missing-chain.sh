@@ -24,7 +24,17 @@ RUBY
 capture_amcl_profile "$run"
 sha256sum "${BASH_SOURCE[0]}" "$fault_cases_dir/common.bash" "$helper" "$probe" "$CSE180_WS/install/search/lib/search/search" > "$run/input-sha256.txt"
 search_pid=;probe_pid=
-alive(){ [[ -n ${1:-} ]]&&kill -0 "$1" 2>/dev/null&&[[ "$(ruby "$helper" state "$1" 2>/dev/null||true)" != Z ]]; }
+alive() {
+ local pid=${1:-} state
+ [[ -n "$pid" ]] && kill -0 "$pid" 2>/dev/null || return 1
+ # The child may disappear between kill -0 and reading /proc. Recheck PID
+ # presence after an unavailable state; keep waiting if it is still present.
+ if state=$(ruby "$helper" state "$pid" 2>/dev/null) && [[ -n "$state" ]]; then
+  [[ "$state" != Z && "$state" != X ]]
+ else
+  kill -0 "$pid" 2>/dev/null
+ fi
+}
 wait_owned(){ local pid=$1 seconds=$2 output=$3 began=$SECONDS;while alive "$pid"&&((SECONDS-began<seconds));do sleep 0.1;done;if alive "$pid";then echo unverified_timeout > "$output";return 1;fi;local rc;if wait "$pid";then rc=0;else rc=$?;fi;printf '%s\n' "$rc" > "$output"; }
 cleanup(){ local rc=$?;trap - EXIT INT TERM;set +e;if alive "$search_pid";then kill -INT "$search_pid";wait_owned "$search_pid" 10 "$run/abort-search.exit";fi;if alive "$probe_pid";then kill -TERM "$probe_pid";wait_owned "$probe_pid" 8 "$run/abort-probe.exit";fi;exit "$rc"; }
 trap cleanup EXIT

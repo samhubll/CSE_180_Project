@@ -360,5 +360,7 @@ reported3checks with one existing skip.
   conjunctive34-gate test.
 
 Parent a956's9/34matrix is historical after the depth-limit behavior change.
-The current interim matrix is11/34PASS and23not passed, including actual same-source build/scoped receipts, live contract, bounded motion/marker checks and current observed GUI. [Receipt derivation](docs/depth10-build-receipts-20261203.md) distinguishes the original test execution from new read-only checks. No milestone4–6 completion or final fresh acceptance is claimed. The
+The current interim matrix is15/34PASS and19not passed, including actual same-source build/scoped receipts, live contract, bounded motion/marker checks and current observed GUI. [Receipt derivation](docs/depth10-build-receipts-20261203.md) distinguishes the original test execution from new read-only checks. No milestone4–6 completion or final fresh acceptance is claimed. The
 [current text roadmap](docs/finish-progress.md) marks the active step.
+
+Current9df closed fault evidence supports F1/F2/F5/F7: [firstfour and original failed wrapper](docs/depth10-basic-faults-validation-20261203.md), [successful F1/F2 retry](docs/depth10-f1-f2-retry-validation-20261203.md). The covariance result does not complete positive-epoch F6. Original batch1/partial flags and source-timing correction remain; positive faults, full missions, coverage, final report/archive and fresh full acceptance remain unverified.

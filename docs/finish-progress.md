@@ -1,7 +1,7 @@
 # Finish progress
 
 Current implementation: source `9df914ef…` with the operational10m localization
-depth limit. The latest observed matrix is **11/34PASS;23not passed**.
+depth limit. The latest observed matrix is **15/34PASS;19not passed**.
 `--full --evaluate-only` exited1/INCOMPLETE. No full mission has completed.
 A gate count is not a percentage of time remaining.
 
@@ -16,15 +16,15 @@ A gate count is not a percentage of time remaining.
    ↓
 [done] Current live contract, bounded-motion and marker/GUI checks
    ↓
-[HERE] Current-source fault batch and recovery checks
+[done] Basic faults and recovery; original failed wrapper attempt retained
    ├─ service cancellation ........ passed sequential case checks
    ├─ Ctrl+C ...................... passed sequential case checks
    ├─ clock pause ................. passed sequential case checks
-   ├─ covariance loss ............. running
-   ├─ unreachable goal ............ queued
-   └─ detector interruption ....... queued
+   ├─ covariance loss ............. passed closed case checks
+   ├─ unreachable goal ............ passed independently checked retry
+   └─ detector interruption ....... passed independently checked retry
    ↓
-[todo] Positive depth loss, historical TF loss and localization-epoch fault
+[HERE] Positive depth loss, historical TF loss and localization-epoch fault
    ↓
 [todo] Temporary obstacle and close-person diagnostic
    ↓
@@ -41,10 +41,7 @@ A gate count is not a percentage of time remaining.
 [todo] Fresh final conjunctive 34-gate acceptance test
 ```
 
-The covariance test above is not the positive localization-epoch test. Each
-fault case must restore inputs/parameters and complete its ordinary recovery
-before the next starts. The final independent fault audit waits for the whole
-batch and its owned processes to close. No active SQLite is read.
+The covariance test above is not the positive localization-epoch test. Both fault batches are closed and independently reviewed: firstfour cases passed in the original batch, whose F1 wrapper race caused a retained global exit1; the separate F1/F2 retry passed. Every accepted fault case restored inputs/parameters and completed an8-view/home recovery. No active SQLite is read.
 
 | Work | Current observed state and evidence |
 | --- | --- |
@@ -52,15 +49,15 @@ batch and its owned processes to close. No active SQLite is read.
 | Source-time perception | Two normal16-view/home runs passed all20 declared checks each. All224actual admissions matched realNN/sourceRGB, depth within0ms and C++cap10 projection with image-time TF. Standing-person errors0.149326/0.236689m;0extra tracks. [Measured record](depth10-live-validation-20261203.md). |
 | Navigation/scan/home | Current two-stop qualifiers completed16/16each and stopped/restored all7controller values. Home XY/yaw errors0.058535m/0.021945rad and0.080701m/0.035817rad. Independent credited Native maxima0.062381/0.055670m. These are short subsets. |
 | Motion contract and markers | Current A4/B2/B3/G4 evidence supports live inputs, measured bounded-motion source correctness, stable/reset snapshots, late C++subscribers and actual RViz/Gazebo rendering. [Scope and original flags](depth10-contract-motion-markers-20261203.md), [GUI evidence](depth10-gui-observation-20261203.md). |
-| Current fault batch | Service/SIGINT/clock cases have actual runner0 and8-view/home recoveries. Covariance, unreachable and detector cases follow under the predeclared existingindex4/normal0.05m goal tolerance. Current fault acceptance awaits independent closure review. |
-| Positive fault cases | Depth-relay loss, unavailable historicalTF and guarded0.8m epoch-discontinuity cases have static preparation. Required real positive-input/marker/reset/recovery evidence is pending. |
+| Current basic faults | Service/SIGINT/clock/covariance passed closed review; F1/F2 passed the later retry. Original batch exit1 and interrupted History flags remain. [Original/firstfour record](depth10-basic-faults-validation-20261203.md), [retry record](depth10-f1-f2-retry-validation-20261203.md). F5/F7/F1/F2 acceptance is registered. |
+| Positive fault cases | A controlled frontal-person fixture is placed and verified in Gazebo; staging at existing routeindex17 is running. Source-body/native review is separate from upcoming realRGB/NN preconditions. Depth-relay loss, historicalTF and guarded0.8m epoch evidence remain pending. |
 | Obstacle/close pair | Source-bound test preparation exists; fixtures have not been placed and no current runtime result is claimed. Close-pair merge attribution requires two genuine NNboxes with usable depth in two images. |
 | Coverage | Production remains74stops/592views. Nominal known-free misses remain3496cells/3.1464m², with continuous/3D/recognition limits. [Gap audit](coverage-gap-audit-20261203.md). Stop38/NW northern-fixture misses remain; neither75nor84stop proposal is adopted. Retained stop53 diagnostic is prepared, UNRUN. |
 | Full default search | **0completed.** [Parent attempt01](full-attempt01-background-depth-20261203.md) cancelled47/592 after2background-depth extras; actual failed score/cleanup retained. Fresh current full attempt pending. |
 | Combined added-person/second-start search | **0completed.** Locked five-person full scenario and legitimate second start remain required. No failed required case may be renamed diagnostic. |
 | Final PDF | Source/tooling exist; the actual completed full-mission table and final rendered/inspected PDF remain pending. |
 | Workspace package | Historical UNFINISHED six-package ZIP/extracted build is a checkpoint. The final report/package and new separate extracted build are pending. Validation evidence archives are separate. |
-| Final acceptance | Current interim11/34PASS,23not passed. Final fresh `bash scripts/acceptance.sh --full` remains required; all required failures or pending checks must keep its exit nonzero. |
+| Final acceptance | Current interim15/34PASS,19not passed. Final fresh `bash scripts/acceptance.sh --full` remains required; all required failures or pending checks must keep its exit nonzero. |
 
 The route is chosen from map/shelf geometry and measured conditional2.7–8m
 range, not person locations. The10m pixel-depth limit does not widen the range
@@ -88,3 +85,5 @@ archival run in parallel. Completed code/documentation/evidence units are
 committed and pushed to `origin/main`; raw logs, model blobs and generated
 archives remain ignored. Final oral explanation remains a separate student
 demonstration checklist and is never automatically certified.
+
+The source-query retirement race is fixed in the validation helpers with the original8-second bound and11pure regression checks. A4/B2/B3 final document hashes were rebound after an appended note invalidated their earlier hashes; actual measurements were unchanged and both interim matrices are retained. The latest evaluator exited1 with15/34PASS and19not passed. Postretry A4/stop10/actual7/default-scene checks passed; its broader stationary environment result1/startupTFrejection remains explicit.

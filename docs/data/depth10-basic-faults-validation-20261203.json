@@ -1,0 +1,772 @@
+{
+  "schema_version": 1,
+  "scope": "Independent CLOSED original current9df firstfour safety-fault/recovery checks. Original sixcasebatch failed; F1incomplete/F2unperformed. No acceptance state edited.",
+  "source_identity": "9df914eff7fb3b392d304bee9d4e5b49290f95eeb15444d72a981e563c8bdb82",
+  "world_launch_parent_source_identity": "a956b5b745fc4079ee8ecf06d872eee29fac03e8632177790c157c422a8de31a",
+  "source_depth_cap_m": 10.0,
+  "actual_route_index": 4,
+  "actual_root_case_protocol": {
+    "path": "/tmp/cse180-depth10-basic-prearm-review-20261203/root-basic-index4-protocol.json",
+    "bytes": 2099,
+    "sha256": "2aa45a4e97f03dd2942afa70c037a4170f39ff7c1487efd5dae64522d6bd0eee"
+  },
+  "original_batch": {
+    "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01",
+    "actual_batch_exit": 1,
+    "actual_owner_exit": 1,
+    "actual_owner_survivors": 0,
+    "all_six_pass": false,
+    "BASIC4_subset_pass": true,
+    "F1": "INCOMPLETE",
+    "F2": "UNPERFORMED"
+  },
+  "independent_closure": {
+    "global_owner_and_session_tokens_retired": 2,
+    "available_core_case_tokens_retired": 36,
+    "missing_core_F1_recovery_tokens": 4,
+    "selected_inodes": 2784,
+    "writable_file_descriptors": 0,
+    "SQL_opened": false,
+    "guard_before": {
+      "path": "/tmp/cse180-depth10-current-basic-batch01-closed-review-20261203/closure-before.json",
+      "bytes": 10481,
+      "sha256": "b5307ef57f5f634d634e0c43c9f13c17623ff01d73864ee108a48fa2300a9798"
+    },
+    "guard_after": {
+      "path": "/tmp/cse180-depth10-current-basic-batch01-closed-review-20261203/closure-after.json",
+      "bytes": 10481,
+      "sha256": "b5307ef57f5f634d634e0c43c9f13c17623ff01d73864ee108a48fa2300a9798"
+    }
+  },
+  "BASIC4_results": [
+    {
+      "profile": "F7-service",
+      "original_case_path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F7-service",
+      "strict_fault_and_recovery_checks_pass": true,
+      "actual_main": {
+        "status": "cancelled",
+        "reason": "cancel_service",
+        "views": 0,
+        "required": 8,
+        "wall_sec": 14.555113832,
+        "stopped": true,
+        "cleanup": {
+          "cancellation_responses_received": true,
+          "nav2_parameters_restored": true,
+          "worker_reaped": true
+        }
+      },
+      "actual_recovery": {
+        "status": "completed",
+        "views": 8,
+        "required": 8,
+        "wall_sec": 290.506150428,
+        "return": {
+          "action_result": "success",
+          "xy_error": 0.07641629062420963,
+          "yaw_error": 0.006369952872864348
+        },
+        "stopped": true,
+        "people": [
+          {
+            "id": 0,
+            "last_source_ns": 17121402000000,
+            "observations": 43,
+            "x": 1.1810941162210766,
+            "y": -0.9349719548063541,
+            "z": 0.7521318882453008
+          }
+        ]
+      },
+      "selected_UUID_and_raw_stop": {
+        "checks": {
+          "same_source_readonly_collector": true,
+          "collector_source_body_hash": true,
+          "selected_UUID_active_then_manifest_terminal": true,
+          "actual_terminal_source_and_status": true,
+          "fresh_three_sim_zero_recomputed": true,
+          "command_zero_within250ms_no_late_nonzero": true,
+          "clock_and_no_truncated_nonterminal_goals": true,
+          "original_primary_observer_PASS_retained": true
+        },
+        "pass": true,
+        "selected_goal_uuid": "22d63b4efcffa580d03c08afcb2a9acd",
+        "terminal_status": 5,
+        "recomputed_zero_sim_sec": 16.812,
+        "invalid_odom": 0,
+        "earlier_nonzero_odom": 0,
+        "odom_gaps": 0,
+        "original_status": "PASS",
+        "original_pass": true
+      },
+      "both_actual_seven_restorations": true,
+      "both_complete_Native2_Camera5_raw14_scopes": true,
+      "all_eight_case_PID_start_receipts_retired": true,
+      "source_history_original_flags": {
+        "a4_contract_pass": true,
+        "all_inputs_available": false,
+        "b3_acceptance_gate_pass_claimed": false,
+        "b3_motion_source_contract_pass": false,
+        "collection_completed": false,
+        "interrupted": true,
+        "pass": false,
+        "positive_box_header_witness_observed": false,
+        "production_no_fake_points_verified": false
+      },
+      "secondary_zero_observer_original_flags": [
+        {
+          "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F7-service/zero-guard-10.json",
+          "status": "UNVERIFIED",
+          "pass_expected_action_and_stop": false,
+          "fresh_zero_odom_proof": false,
+          "continuous_zero_odom_after_terminal_sim_sec": 0.0
+        }
+      ],
+      "recovery_CPP_default_person_diagnostic": {
+        "actual_exit": 1,
+        "pass": false,
+        "mission_completion_pass": false,
+        "matches": [
+          {
+            "estimate": {
+              "id": 0,
+              "last_source_ns": 17121402000000,
+              "observations": 43,
+              "x": 1.1810941162210766,
+              "y": -0.9349719548063541,
+              "z": 0.7521318882453008
+            },
+            "estimate_index": 0,
+            "horizontal_error_m": 0.19241550247212325,
+            "truth": {
+              "id": "default-standing",
+              "model": "Person 1 - Standing",
+              "x": 1.0,
+              "y": -1.0,
+              "yaw": 1.57,
+              "z": 0.0
+            },
+            "truth_index": 0
+          }
+        ],
+        "misses": [
+          {
+            "id": "default-walking",
+            "model": "Person 2 - Walking",
+            "x": -12.0,
+            "y": 15.0,
+            "yaw": 0.0,
+            "z": 0.0
+          }
+        ],
+        "extra_confirmed_tracks": [],
+        "invalid_estimates": [],
+        "scope": "CLOSEDmissionJSON-only scoring; smoke/defaultfull exit1 retained, no fullmission or coverage claim."
+      }
+    },
+    {
+      "profile": "F7-sigint",
+      "original_case_path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F7-sigint",
+      "strict_fault_and_recovery_checks_pass": true,
+      "actual_main": {
+        "status": "cancelled",
+        "reason": "SIGINT_or_SIGTERM",
+        "views": 0,
+        "required": 8,
+        "wall_sec": 13.205991395,
+        "stopped": true,
+        "cleanup": {
+          "cancellation_responses_received": true,
+          "nav2_parameters_restored": true,
+          "worker_reaped": true
+        }
+      },
+      "actual_recovery": {
+        "status": "completed",
+        "views": 8,
+        "required": 8,
+        "wall_sec": 330.156605503,
+        "return": {
+          "action_result": "success",
+          "xy_error": 0.08919266970437431,
+          "yaw_error": 0.05049337057121561
+        },
+        "stopped": true,
+        "people": [
+          {
+            "id": 0,
+            "last_source_ns": 17485902000000,
+            "observations": 51,
+            "x": 1.19995195864457,
+            "y": -0.8917459869852606,
+            "z": 0.7131369090486268
+          }
+        ]
+      },
+      "selected_UUID_and_raw_stop": {
+        "checks": {
+          "same_source_readonly_collector": true,
+          "collector_source_body_hash": true,
+          "selected_UUID_active_then_manifest_terminal": true,
+          "actual_terminal_source_and_status": true,
+          "fresh_three_sim_zero_recomputed": true,
+          "command_zero_within250ms_no_late_nonzero": true,
+          "clock_and_no_truncated_nonterminal_goals": true,
+          "original_primary_observer_PASS_retained": true
+        },
+        "pass": true,
+        "selected_goal_uuid": "1d8d5f88cf96f7bf6a57b91e1c5cce87",
+        "terminal_status": 5,
+        "recomputed_zero_sim_sec": 14.544,
+        "invalid_odom": 0,
+        "earlier_nonzero_odom": 0,
+        "odom_gaps": 0,
+        "original_status": "PASS",
+        "original_pass": true
+      },
+      "both_actual_seven_restorations": true,
+      "both_complete_Native2_Camera5_raw14_scopes": true,
+      "all_eight_case_PID_start_receipts_retired": true,
+      "source_history_original_flags": {
+        "a4_contract_pass": true,
+        "all_inputs_available": false,
+        "b3_acceptance_gate_pass_claimed": false,
+        "b3_motion_source_contract_pass": false,
+        "collection_completed": false,
+        "interrupted": true,
+        "pass": false,
+        "positive_box_header_witness_observed": false,
+        "production_no_fake_points_verified": false
+      },
+      "secondary_zero_observer_original_flags": [
+        {
+          "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F7-sigint/zero-guard-10.json",
+          "status": "UNVERIFIED",
+          "pass_expected_action_and_stop": false,
+          "fresh_zero_odom_proof": false,
+          "continuous_zero_odom_after_terminal_sim_sec": 0.0
+        }
+      ],
+      "recovery_CPP_default_person_diagnostic": {
+        "actual_exit": 1,
+        "pass": false,
+        "mission_completion_pass": false,
+        "matches": [
+          {
+            "estimate": {
+              "id": 0,
+              "last_source_ns": 17485902000000,
+              "observations": 51,
+              "x": 1.19995195864457,
+              "y": -0.8917459869852606,
+              "z": 0.7131369090486268
+            },
+            "estimate_index": 0,
+            "horizontal_error_m": 0.2273757179199115,
+            "truth": {
+              "id": "default-standing",
+              "model": "Person 1 - Standing",
+              "x": 1.0,
+              "y": -1.0,
+              "yaw": 1.57,
+              "z": 0.0
+            },
+            "truth_index": 0
+          }
+        ],
+        "misses": [
+          {
+            "id": "default-walking",
+            "model": "Person 2 - Walking",
+            "x": -12.0,
+            "y": 15.0,
+            "yaw": 0.0,
+            "z": 0.0
+          }
+        ],
+        "extra_confirmed_tracks": [],
+        "invalid_estimates": [],
+        "scope": "CLOSEDmissionJSON-only scoring; smoke/defaultfull exit1 retained, no fullmission or coverage claim."
+      }
+    },
+    {
+      "profile": "F5",
+      "original_case_path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F5",
+      "strict_fault_and_recovery_checks_pass": true,
+      "actual_main": {
+        "status": "failed",
+        "reason": "simulation_clock_stalled",
+        "views": 0,
+        "required": 8,
+        "wall_sec": 16.605736304,
+        "stopped": true,
+        "cleanup": {
+          "cancellation_responses_received": true,
+          "nav2_parameters_restored": true,
+          "worker_reaped": true
+        }
+      },
+      "actual_recovery": {
+        "status": "completed",
+        "views": 8,
+        "required": 8,
+        "wall_sec": 317.456004729,
+        "return": {
+          "action_result": "success",
+          "xy_error": 0.07947422482760218,
+          "yaw_error": 0.057350618257357766
+        },
+        "stopped": true,
+        "people": [
+          {
+            "id": 0,
+            "last_source_ns": 17864400000000,
+            "observations": 50,
+            "x": 1.2036948476824374,
+            "y": -0.8917358082956159,
+            "z": 0.7052238288209794
+          }
+        ]
+      },
+      "selected_UUID_and_raw_stop": {
+        "checks": {
+          "same_source_readonly_collector": true,
+          "collector_source_body_hash": true,
+          "selected_UUID_active_then_manifest_terminal": true,
+          "actual_terminal_source_and_status": true,
+          "fresh_three_sim_zero_recomputed": true,
+          "command_zero_within250ms_no_late_nonzero": true,
+          "clock_and_no_truncated_nonterminal_goals": true,
+          "original_primary_observer_PASS_retained": true
+        },
+        "pass": true,
+        "selected_goal_uuid": "1feecaacdf412a32e90abe315cb3872d",
+        "terminal_status": 5,
+        "recomputed_zero_sim_sec": 17.208000000000002,
+        "invalid_odom": 0,
+        "earlier_nonzero_odom": 0,
+        "odom_gaps": 0,
+        "original_status": "PASS",
+        "original_pass": true
+      },
+      "both_actual_seven_restorations": true,
+      "both_complete_Native2_Camera5_raw14_scopes": true,
+      "all_eight_case_PID_start_receipts_retired": true,
+      "source_history_original_flags": {
+        "a4_contract_pass": true,
+        "all_inputs_available": false,
+        "b3_acceptance_gate_pass_claimed": false,
+        "b3_motion_source_contract_pass": false,
+        "collection_completed": false,
+        "interrupted": true,
+        "pass": false,
+        "positive_box_header_witness_observed": false,
+        "production_no_fake_points_verified": false
+      },
+      "secondary_zero_observer_original_flags": [
+        {
+          "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F5/zero-guard-10.json",
+          "status": "UNVERIFIED",
+          "pass_expected_action_and_stop": false,
+          "fresh_zero_odom_proof": false,
+          "continuous_zero_odom_after_terminal_sim_sec": 0.0
+        }
+      ],
+      "recovery_CPP_default_person_diagnostic": {
+        "actual_exit": 1,
+        "pass": false,
+        "mission_completion_pass": false,
+        "matches": [
+          {
+            "estimate": {
+              "id": 0,
+              "last_source_ns": 17864400000000,
+              "observations": 50,
+              "x": 1.2036948476824374,
+              "y": -0.8917358082956159,
+              "z": 0.7052238288209794
+            },
+            "estimate_index": 0,
+            "horizontal_error_m": 0.2306788377328423,
+            "truth": {
+              "id": "default-standing",
+              "model": "Person 1 - Standing",
+              "x": 1.0,
+              "y": -1.0,
+              "yaw": 1.57,
+              "z": 0.0
+            },
+            "truth_index": 0
+          }
+        ],
+        "misses": [
+          {
+            "id": "default-walking",
+            "model": "Person 2 - Walking",
+            "x": -12.0,
+            "y": 15.0,
+            "yaw": 0.0,
+            "z": 0.0
+          }
+        ],
+        "extra_confirmed_tracks": [],
+        "invalid_estimates": [],
+        "scope": "CLOSEDmissionJSON-only scoring; smoke/defaultfull exit1 retained, no fullmission or coverage claim."
+      }
+    },
+    {
+      "profile": "F6-covariance",
+      "original_case_path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F6-covariance",
+      "strict_fault_and_recovery_checks_pass": true,
+      "actual_main": {
+        "status": "failed",
+        "reason": "invalid_or_uncertain_amcl_extreme_planar_variance",
+        "views": 1,
+        "required": 8,
+        "wall_sec": 146.704758189,
+        "stopped": true,
+        "cleanup": {
+          "cancellation_responses_received": true,
+          "nav2_parameters_restored": true,
+          "worker_reaped": true
+        }
+      },
+      "actual_recovery": {
+        "status": "completed",
+        "views": 8,
+        "required": 8,
+        "wall_sec": 92.807040014,
+        "return": {
+          "action_result": "success",
+          "xy_error": 0.0077316770531804255,
+          "yaw_error": 0.0532923976831836
+        },
+        "stopped": true,
+        "people": [
+          {
+            "id": 0,
+            "last_source_ns": 18262902000000,
+            "observations": 16,
+            "x": 1.2499769965375331,
+            "y": -0.9327913634975865,
+            "z": 0.5814667553878855
+          }
+        ]
+      },
+      "selected_UUID_and_raw_stop": {
+        "checks": {
+          "same_source_readonly_collector": true,
+          "collector_source_body_hash": true,
+          "selected_UUID_active_then_manifest_terminal": true,
+          "actual_terminal_source_and_status": true,
+          "fresh_three_sim_zero_recomputed": true,
+          "command_zero_within250ms_no_late_nonzero": true,
+          "clock_and_no_truncated_nonterminal_goals": true,
+          "original_primary_observer_PASS_retained": true
+        },
+        "pass": true,
+        "selected_goal_uuid": "b2b21f0933c1ac771159e47023137e9a",
+        "terminal_status": 4,
+        "recomputed_zero_sim_sec": 15.3,
+        "invalid_odom": 0,
+        "earlier_nonzero_odom": 0,
+        "odom_gaps": 0,
+        "original_status": "PASS",
+        "original_pass": true
+      },
+      "both_actual_seven_restorations": true,
+      "both_complete_Native2_Camera5_raw14_scopes": true,
+      "all_eight_case_PID_start_receipts_retired": true,
+      "source_history_original_flags": {
+        "a4_contract_pass": false,
+        "all_inputs_available": false,
+        "b3_acceptance_gate_pass_claimed": false,
+        "b3_motion_source_contract_pass": false,
+        "collection_completed": false,
+        "interrupted": true,
+        "pass": false,
+        "positive_box_header_witness_observed": true,
+        "production_no_fake_points_verified": false
+      },
+      "secondary_zero_observer_original_flags": [
+        {
+          "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-basic4-01-F6-covariance/zero-guard-10.json",
+          "status": "UNVERIFIED",
+          "pass_expected_action_and_stop": false,
+          "fresh_zero_odom_proof": false,
+          "continuous_zero_odom_after_terminal_sim_sec": 0.0
+        }
+      ],
+      "recovery_CPP_default_person_diagnostic": {
+        "actual_exit": 1,
+        "pass": false,
+        "mission_completion_pass": false,
+        "matches": [
+          {
+            "estimate": {
+              "id": 0,
+              "last_source_ns": 18262902000000,
+              "observations": 16,
+              "x": 1.2499769965375331,
+              "y": -0.9327913634975865,
+              "z": 0.5814667553878855
+            },
+            "estimate_index": 0,
+            "horizontal_error_m": 0.2588542053327305,
+            "truth": {
+              "id": "default-standing",
+              "model": "Person 1 - Standing",
+              "x": 1.0,
+              "y": -1.0,
+              "yaw": 1.57,
+              "z": 0.0
+            },
+            "truth_index": 0
+          }
+        ],
+        "misses": [
+          {
+            "id": "default-walking",
+            "model": "Person 2 - Walking",
+            "x": -12.0,
+            "y": 15.0,
+            "yaw": 0.0,
+            "z": 0.0
+          }
+        ],
+        "extra_confirmed_tracks": [],
+        "invalid_estimates": [],
+        "scope": "CLOSEDmissionJSON-only scoring; smoke/defaultfull exit1 retained, no fullmission or coverage claim."
+      },
+      "actual_covariance_view_timing": {
+        "fixture_messages": 35,
+        "fixture_first_injected_source_ns": 18172791000000,
+        "credited_source_times": [
+          18170901000000,
+          18171402000000,
+          18171900000000,
+          18172401000000
+        ],
+        "latest_credited_source_before_first_injection_sim_sec": 0.39,
+        "view_completed_ns": 18172842000000,
+        "completion_after_first_injected_source_sim_sec": 0.051,
+        "first_actual_rejected_header_source_ns": 18172812000000,
+        "first_actual_rejection_arrival_ns": 18173139000000,
+        "rejection_arrival_after_completion_sim_sec": 0.297,
+        "completed_views_after_observed_rejection": 0,
+        "scope": "Creditedimagespreinjection; completion51msafterfirstinjectedsource,297msbeforeactualobservedrejection. Do not claimstrictlypreinjectioncompletion."
+      }
+    }
+  ],
+  "F1_original_incomplete": {
+    "main": {
+      "source_identity": "9df914eff7fb3b392d304bee9d4e5b49290f95eeb15444d72a981e563c8bdb82",
+      "status": "failed",
+      "reason": "action_navigate_aborted",
+      "mode": "smoke",
+      "views_required": 8,
+      "views_completed": 0,
+      "wall_duration": 15.153043528,
+      "sim_duration": 10.581000000000001,
+      "stopped": true,
+      "cleanup": {
+        "cancellation_responses_received": true,
+        "nav2_parameters_restored": true,
+        "worker_reaped": true
+      }
+    },
+    "actual_two_Navigate_results": [
+      {
+        "action": "navigate",
+        "event": "action_result",
+        "exit_status": 256,
+        "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-F1-01/mission.json.action-0-0.json",
+        "result": {
+          "accepted": true,
+          "clock_startup": {
+            "clock_type": 1,
+            "dedicated_clock_thread": true,
+            "first_positive_wall_sec": 0.000276433,
+            "last_source_ns": 18357795000000,
+            "last_update_age_wall_sec": 6.9636e-05,
+            "minimum_discovery_wall_sec": 3.0,
+            "progressions": 284,
+            "publisher_count": 1,
+            "rewinds": 0,
+            "ros_time_active": true,
+            "wall_sec": 3.005620814
+          },
+          "mode": "navigate",
+          "requested_fastdds_builtin_transports": "UDPv4",
+          "simulated_sec": 0.069,
+          "status": "aborted",
+          "wall_sec": 3.515436295
+        },
+        "sim_ns": 18358104000000,
+        "state": "traveling",
+        "wall_elapsed_sec": 7.605073066
+      },
+      {
+        "action": "navigate",
+        "event": "action_result",
+        "exit_status": 256,
+        "path": "/tmp/cse180-validation/20261203-depth10-current-basic-batch-01/depth10-F1-01/mission.json.action-1-1.json",
+        "result": {
+          "accepted": true,
+          "clock_startup": {
+            "clock_type": 1,
+            "dedicated_clock_thread": true,
+            "first_positive_wall_sec": 1.313644678,
+            "last_source_ns": 18362565000000,
+            "last_update_age_wall_sec": 6.9404e-05,
+            "minimum_discovery_wall_sec": 3.0,
+            "progressions": 147,
+            "publisher_count": 1,
+            "rewinds": 0,
+            "ros_time_active": true,
+            "wall_sec": 3.002330217
+          },
+          "mode": "navigate",
+          "requested_fastdds_builtin_transports": "UDPv4",
+          "simulated_sec": 0.036000000000000004,
+          "status": "aborted",
+          "wall_sec": 3.502639642
+        },
+        "sim_ns": 18362844000000,
+        "state": "traveling",
+        "wall_elapsed_sec": 13.108485337
+      }
+    ],
+    "primary_observer": {
+      "selected_goal_uuid": "0ec69de7cce48dd265706ec81c644f73",
+      "goal_active_to_expected_terminal": true,
+      "status": "UNVERIFIED",
+      "pass_expected_action_and_stop": false,
+      "continuous_zero_odom_after_terminal_sim_sec": 1.4040000000000001,
+      "fresh_zero_odom_proof": false,
+      "wall_duration_sec": 20.474806434
+    },
+    "independent_partial_observer_crosscheck": {
+      "checks": {
+        "same_source_readonly_collector": true,
+        "collector_source_body_hash": true,
+        "selected_UUID_active_then_manifest_terminal": true,
+        "actual_terminal_source_and_status": true,
+        "fresh_three_sim_zero_recomputed": false,
+        "command_zero_within250ms_no_late_nonzero": true,
+        "clock_and_no_truncated_nonterminal_goals": true,
+        "original_primary_observer_PASS_retained": false
+      },
+      "pass": false,
+      "selected_goal_uuid": "0ec69de7cce48dd265706ec81c644f73",
+      "terminal_status": 6,
+      "recomputed_zero_sim_sec": 1.4040000000000001,
+      "invalid_odom": 0,
+      "earlier_nonzero_odom": 0,
+      "odom_gaps": 0,
+      "original_status": "UNVERIFIED",
+      "original_pass": false
+    },
+    "history": {
+      "collection_wall_sec": 15.470271922,
+      "collection_completed": false,
+      "interrupted": true,
+      "interruption_signal": 15,
+      "pass": false,
+      "all_inputs_available": false,
+      "a4_contract_pass": true,
+      "b3_motion_source_contract_pass": false,
+      "b3_acceptance_gate_pass_claimed": false,
+      "production_no_fake_points_verified": false
+    },
+    "history_exit_receipt": "unverified_timeout",
+    "actual_runner_exit": 1,
+    "independent_seven_readback_reached": false,
+    "recovery_reached": false,
+    "normal_mission_exit_receipt_written": false,
+    "actual_file_timing": {
+      "terminal_observed_UTC": "2026-12-03T10:57:15.403675Z",
+      "history_JSON_mtime_UTC": "2026-12-03T10:57:15.561004+00:00",
+      "unverified_timeout_mtime_UTC": "2026-12-03T10:57:15.887214+00:00",
+      "timeout_file_after_terminal_observation_file_mtime_wall_sec": 0.4848804473876953,
+      "history_JSON_bytes": 60257
+    },
+    "original_fault_gate_PASS": false
+  },
+  "retirement_race_diagnosis": {
+    "supported": "The original alive predicate can turn failed/empty state query into true/alive. Actual timeout metadata appears about0.485wall after terminal metadata, with historyJSON alreadywritten. This supports a premature-retirement-query timeout diagnosis.",
+    "exact_runtime_interleaving_recorded": false,
+    "genuine_eight_wall_second_shutdown_overrun_established": false,
+    "CPU_or_serialization_cause_claimed": false,
+    "old_history_and_observer_false_flags_preserved": true,
+    "fix": "Conservative sourceharness alive rechecks kill0 after failed/empty statequery: disappearedPID retires, still-presentPID keepsboundedwaiting; original8s deadline preserved. No productionSearch change.",
+    "pure_regression_script": {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/validation-tools/test-process-retirement.bash",
+      "bytes": 2930,
+      "sha256": "3bf83ff543330b884ab0dc64303dbc00db4b46baf1440779f9ec236532d4895f"
+    },
+    "actual_extracted_function_sha256": "65c4172a55f3aa7c4884d1450a6ff641faa1a3d56281ff54f54a2fc119853378",
+    "actual_pure_mock_checks": 11,
+    "actual_test_exit": 0,
+    "prior_strict_V4_nine_check_proposal_log_preserved": {
+      "path": "/tmp/cse180-depth10-basic-batch01-f1-shutdown-review-20261203/process-retirement-test-proposal-v4.log",
+      "bytes": 112,
+      "sha256": "cd6b3b8e648c028fe84f8bcabea29a6938ca4635c39acada36c9bc31fe88ee2d"
+    },
+    "new_test_log": {
+      "path": "/tmp/cse180-depth10-basic-batch01-f1-shutdown-review-20261203/process-retirement-test-conservative-v5.log",
+      "bytes": 211,
+      "sha256": "bad6608f1ad1c3b2acc442cd8184a6ef0e3c8daaca43e183cee95f89242dcab3"
+    },
+    "prior_wait30_V3_and_strictquery_V4_runtime": "UNRUN"
+  },
+  "new_retry_scope": {
+    "root_reported_active_path": "/tmp/cse180-validation/20261203-depth10-unreachable-detector-retry-01",
+    "root_reported_harness": "V5",
+    "status": "ACTIVE_PENDING_at_this_record",
+    "files_or_SQL_read_by_this_review": false,
+    "outcomes_assumed": false,
+    "old_failed_batch_repaired": false
+  },
+  "reproduction": {
+    "actual_closed_audit_command": [
+      "ruby",
+      "/tmp/cse180-depth10-current-basic-closed-audit-20261203/audit.rb",
+      "/tmp/cse180-depth10-after-basic-failure-review-20261203/root-closed-batch-diagnostic-review.json",
+      "/tmp/cse180-depth10-current-basic-batch01-closed-review-20261203",
+      "--with-person-scores"
+    ],
+    "actual_audit_exit": 1,
+    "expected_reason_for_nonzero": "Originalbatch1/F1incomplete/F2unperformed; firstfour subset independentlypass.",
+    "pure_source_regression_command": [
+      "bash",
+      "docs/validation-tools/test-process-retirement.bash"
+    ]
+  },
+  "frozen_evidence": {
+    "audit_preparation": {
+      "path": "/tmp/cse180-depth10-current-basic-closed-audit-20261203/manifest.json",
+      "bytes": 3829,
+      "sha256": "0a7589fbe042630e50ce0fd7ba3237f4f6235cd4280014c07b2600676ae75c3d"
+    },
+    "closed_sixcase_audit": {
+      "path": "/tmp/cse180-depth10-current-basic-batch01-closed-review-20261203/final-review-manifest.json",
+      "bytes": 54776,
+      "sha256": "e50ff4f2befc4da02a040f49fb94056700aee68267710259b2d515c1026a0a79"
+    },
+    "first4_and_F1_source_supplement": {
+      "path": "/tmp/cse180-depth10-basic-batch01-f1-shutdown-review-20261203/final-review-manifest.json",
+      "bytes": 8495,
+      "sha256": "4cd19a9f096cc660b0e92fe0f3c7d025e9c485733c15fa4ad54e4336a75d4874"
+    }
+  },
+  "limitations": [
+    "F6covariance is not positiveepochF6. F3/F4, positiveepochF6, full74/592, E7 and complete warehouse coverage remain unverified here.",
+    "Original interrupted sourcehistory/secondary zero-only observer false/UNVERIFIED results are not relabeled.",
+    "C++recoveryperson diagnostics retain all defaulttruth matches/misses/extras and fullscorer1; known positions are offlinevalidation only.",
+    "Optional JSONperson scoring does not replay RGB/depth/TF or prove wholemission delivery continuity.",
+    "Actual currentBASICfirstfour recording scopes passed; F1fullscope/readback/recovery didnot.",
+    "New retry ACTIVE/pending is rootreported only and was not inspected by this review."
+  ],
+  "overall_sixcase_or_project_PASS_claimed": false
+}

@@ -2,66 +2,36 @@
   "schema_version": 1,
   "gate_id": "F1",
   "status": "PASS",
-  "source_identity": "7132444e9f3256c3976f0610ae8d735dba16d157ffecf75ad1bda66f0b705f9d",
-  "source_commit": "3ffc05362ee1e67e9e479e56d30b7dd281bab734",
+  "source_identity": "9df914eff7fb3b392d304bee9d4e5b49290f95eeb15444d72a981e563c8bdb82",
+  "source_commit": "c705f52a390874550e0d766f61bd37a76ac77ce9",
   "scenario_id": "failure-unreachable",
-  "observed_at_utc": "2026-12-02T19:46:47.478953Z",
-  "summary": "Two observed aborted Navigate UUIDs; explicit failed0/8; fresh stopped evidence and cleanup, followed by actual8-view recorded-home recovery. Far-female fault context retained; no full/person accuracy claim.",
+  "observed_at_utc": "2026-12-03T11:25:46.720868Z",
+  "summary": "Actual current9df independent closed fault and8-view/home recovery; originalfailedbatch1 andpartialobserverflagsretained.",
   "evidence": [
     {
-      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/fault-F1-effective-track-validation.md",
-      "sha256": "fe017112be4348cc345233dabaf56b10ebf25a68de123353653bd00c37697cce",
-      "bytes": 3898
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/depth10-f1-f2-retry-validation-20261203.md",
+      "sha256": "6fd66a86a46605a0148e816876ed364acefe160d37571d03bdadd76cfc65b72f",
+      "bytes": 7566
     },
     {
-      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/data/fault-F1-effective-track-validation.json",
-      "sha256": "8bce9c7aab176343a6e7fb602919f52c9fd93e0f316c87e38972aa78b90b3316",
-      "bytes": 108087
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/data/depth10-f1-f2-retry-validation-20261203.json",
+      "sha256": "e18598041a4b66b0c462997990afb380889d0cc30c5635f9718fa23a03da7742",
+      "bytes": 22124
     },
     {
-      "path": "/tmp/cse180-independent-F1-review-20261202.json",
-      "sha256": "5d9a1b2f49c6105e7c8c32df222a5c39bbcf51ee80f7887124687bf43791de2c",
-      "bytes": 1672
+      "path": "/tmp/cse180-depth10-v5-retry-closed-review-20261203/summary.json",
+      "sha256": "2c9ce466113dedaedc9624a658ef391b39512a2fe8f713b4f9045e9d6aca324a",
+      "bytes": 32974
     },
     {
-      "path": "/tmp/cse180-validation/20261202-effective-track-fault-battery-01/F1/mission.json",
-      "sha256": "8a4c717d1550aec194e671930a2f2334f21640af1dda66918b17655fb9f33f05",
-      "bytes": 6177
+      "path": "/tmp/cse180-depth10-v5-retry-closed-review-20261203/closure-before.json",
+      "sha256": "950a15f8360ee24befa1fc00842261945ac74c0cd4d43cd8db70c4ca8a80795f",
+      "bytes": 4761
     },
     {
-      "path": "/tmp/cse180-validation/20261202-effective-track-fault-battery-01/F1/recovery/mission.json",
-      "sha256": "0fb0c03f8a69689baf24b71a0153afce7d5691c5e7c5c38a2fff1537ea02455f",
-      "bytes": 88619
-    },
-    {
-      "path": "/tmp/cse180-validation/20261202-effective-track-fault-battery-01/F1/observer.json",
-      "sha256": "37576f6531eb884b75606974c1f4fdbca183b2eb7c4bede17f8c53c05fb79f9f",
-      "bytes": 1149045
-    },
-    {
-      "path": "/tmp/cse180-validation/20261202-effective-track-fault-battery-01/F1/zero-proof-10.json",
-      "sha256": "1bffcc73ba45d93e792fb38b3ce0b9f5e7ef905df0432006e11f2ccbd0f0a093",
-      "bytes": 582
-    },
-    {
-      "path": "/tmp/cse180-validation/20261202-effective-track-fault-battery-01/F1/parameter-restoration-check.json",
-      "sha256": "902f00b2511cc41f54270e14e003d0cee1977992f1df192011ee3071557e5a2d",
-      "bytes": 1265
-    },
-    {
-      "path": "/tmp/cse180-validation/20261202-effective-track-fault-battery-01/F1/recovery/parameter-restoration-check.json",
-      "sha256": "d30783f6922361649c49553777a90e60b9b10703e5cb8ca7ea014bb4dd3f0f16",
-      "bytes": 1265
-    },
-    {
-      "path": "/tmp/cse180-validation/20261202-effective-track-fault-battery-01/F1/assessment.json",
-      "sha256": "fb7ef4840dbcf2514c04db5b5339d3c234681d91ac5f1c1e44c2146ce4ea2577",
-      "bytes": 1041
-    },
-    {
-      "path": "/tmp/cse180-validation/20261202-effective-track-fault-battery-01/F1/capture-review.json",
-      "sha256": "52150d929d4c1e1989319a50423f369318445ce945ffb7e91b5316b4a7614cfb",
-      "bytes": 974
+      "path": "/tmp/cse180-depth10-v5-retry-closed-review-20261203/final-review-manifest.json",
+      "sha256": "6057a1c36c53a3907f143dfbacb127784fe3bec56b7f8cf051fcf56a89bfd689",
+      "bytes": 28538
     }
   ],
   "metrics": {
@@ -70,12 +40,8 @@
     "no_false_success": true,
     "stopped": true,
     "cleanup_verified": true,
-    "main_failed_views": 0,
-    "recovery_completed_views": 8,
-    "main_wall_sec": 15.704509,
-    "recovery_wall_sec": 345.305126844,
-    "recovery_credited_native_xy_max_m": 0.284697,
-    "recovery_accuracy_limit_claimed": false,
-    "full_default_world_claimed": false
+    "original_failed_batch_exit": 1,
+    "original_history_partial_flags_preserved": true,
+    "positive_stale_person_localization_PASS_claimed": false
   }
 }

@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "gate_id": "F2",
+  "status": "PASS",
+  "source_identity": "9df914eff7fb3b392d304bee9d4e5b49290f95eeb15444d72a981e563c8bdb82",
+  "source_commit": "c705f52a390874550e0d766f61bd37a76ac77ce9",
+  "scenario_id": "failure-detector",
+  "observed_at_utc": "2026-12-03T11:25:47.449399Z",
+  "summary": "Actual current9df independent closed fault and8-view/home recovery; originalfailedbatch1 andpartialobserverflagsretained.",
+  "evidence": [
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/depth10-f1-f2-retry-validation-20261203.md",
+      "sha256": "6fd66a86a46605a0148e816876ed364acefe160d37571d03bdadd76cfc65b72f",
+      "bytes": 7566
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/data/depth10-f1-f2-retry-validation-20261203.json",
+      "sha256": "e18598041a4b66b0c462997990afb380889d0cc30c5635f9718fa23a03da7742",
+      "bytes": 22124
+    },
+    {
+      "path": "/tmp/cse180-depth10-v5-retry-closed-review-20261203/summary.json",
+      "sha256": "2c9ce466113dedaedc9624a658ef391b39512a2fe8f713b4f9045e9d6aca324a",
+      "bytes": 32974
+    },
+    {
+      "path": "/tmp/cse180-depth10-v5-retry-closed-review-20261203/closure-before.json",
+      "sha256": "950a15f8360ee24befa1fc00842261945ac74c0cd4d43cd8db70c4ca8a80795f",
+      "bytes": 4761
+    },
+    {
+      "path": "/tmp/cse180-depth10-v5-retry-closed-review-20261203/final-review-manifest.json",
+      "sha256": "6057a1c36c53a3907f143dfbacb127784fe3bec56b7f8cf051fcf56a89bfd689",
+      "bytes": 28538
+    }
+  ],
+  "metrics": {
+    "loss_or_failure_actually_injected": true,
+    "bounded_response": true,
+    "no_false_success": true,
+    "stopped": true,
+    "cleanup_verified": true,
+    "original_failed_batch_exit": 1,
+    "original_history_partial_flags_preserved": true,
+    "positive_stale_person_localization_PASS_claimed": false
+  }
+}

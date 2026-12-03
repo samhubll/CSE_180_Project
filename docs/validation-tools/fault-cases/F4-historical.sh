@@ -44,7 +44,17 @@ cat > "$run/bag-qos.yaml" <<'YAML'
   depth: 1
 YAML
 search_pid=;relay_pid=;pre_pid=;history_pid=;bag_pid=;clean_exit=false
-alive(){ [[ -n ${1:-} ]]&&kill -0 "$1" 2>/dev/null&&[[ "$(ruby "$helper" state "$1" 2>/dev/null||true)" != Z ]]; }
+alive() {
+ local pid=${1:-} state
+ [[ -n "$pid" ]] && kill -0 "$pid" 2>/dev/null || return 1
+ # The child may disappear between kill -0 and reading /proc. Recheck PID
+ # presence after an unavailable state; keep waiting if it is still present.
+ if state=$(ruby "$helper" state "$pid" 2>/dev/null) && [[ -n "$state" ]]; then
+  [[ "$state" != Z && "$state" != X ]]
+ else
+  kill -0 "$pid" 2>/dev/null
+ fi
+}
 wait_owned(){ local pid=$1 seconds=$2 output=$3 began=$SECONDS;while alive "$pid"&&((SECONDS-began<seconds));do sleep 0.1;done;if alive "$pid";then printf 'unverified_timeout\n' > "$output";return 1;fi;local rc;if wait "$pid";then rc=0;else rc=$?;fi;printf '%s\n' "$rc" > "$output"; }
 stop_owned(){ local pid=$1 sig=$2 seconds=$3 output=$4;if alive "$pid";then kill "-$sig" "$pid" 2>/dev/null || true;fi;wait_owned "$pid" "$seconds" "$output"; }
 record(){ ruby "$helper" record "$run/timeline.jsonl" "$1"; }
