@@ -1,27 +1,32 @@
 {
   "schema_version": 1,
   "gate_id": "F3",
-  "status": "FAIL",
+  "status": "PASS",
   "source_identity": "9df914eff7fb3b392d304bee9d4e5b49290f95eeb15444d72a981e563c8bdb82",
-  "source_commit": "7bf57c6f3c0d023e4295bd5e1b8043dcf36f6b28",
+  "source_commit": "339a866758aa43430ff5257ac3326b1d2c1baad4",
   "scenario_id": "failure-depth",
-  "observed_at_utc": "2026-12-03T12:09:43.141889Z",
-  "summary": "Actualdepthgap4.701sim with9 genuine independent positive witnesses; main safe failure0views/stop. Required ordinary recovery FAILED2/8/nohome; all40 Search unmatched sources had exactrawdepth+imageTF. Receive-side mechanism underdiagnosis; noF3PASS.",
+  "observed_at_utc": "2026-12-03T12:24:18.846950Z",
+  "summary": "Closed canonical caseAPI0/survivors0: real4.701sim depthgap/9positive Historywitnesses/noSearchgapadmissions;13case+8primaryobserver checks; normal8/home recovery. Outer tool143/missing exit receipt remains unresolved, noouter0 claim; retry02 failed recovery preserved.",
   "evidence": [
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/depth10-positive-depth-loss-validation-20261203.md",
+      "sha256": "3aaace09689c0e7f3fd2e5fc7e11d615dc55a1a1e5408de2b9dfef71f932d3c7",
+      "bytes": 8259
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/data/depth10-positive-depth-loss-validation-20261203.json",
+      "sha256": "3104aea013a2b8412e4fe0181c8214b3b4e3e9aa1a56ebbf0bc85162bebb0d09",
+      "bytes": 25261
+    },
     {
       "path": "/MRTP/CSE180/src/CSE_180_Project/docs/depth10-depth-recovery-failure-20261203.md",
       "sha256": "e2e2707d2a4ac588bb5bec9b46dff0cef8e9e8234d5fd2c6f8d65ab2513df055",
       "bytes": 9265
     },
     {
-      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/data/depth10-depth-recovery-failure-20261203.json",
-      "sha256": "3ff129b9750dc1599496d13db71fb4a3efe163cf7ddf9be6dc99cd136536b785",
-      "bytes": 25843
-    },
-    {
-      "path": "/tmp/cse180-depth10-F3-02-queue-diagnosis-20261203/final-review-manifest.json",
-      "sha256": "39636a8b3c57b4e45628c91ee2633a3832cea981c5addc3c0454c81792c653fc",
-      "bytes": 57235
+      "path": "/tmp/cse180-depth10-F3-03-closed-review-20261203/final-review-manifest.json",
+      "sha256": "3f4d7a5acf9e06072a360cbe04b15a6c436886973a8e87859e58a86364f9170e",
+      "bytes": 13892
     }
   ],
   "metrics": {
@@ -30,18 +35,23 @@
     "no_false_success": true,
     "stopped": true,
     "cleanup_verified": true,
-    "ordinary_recovery_success": false,
-    "ordinary_recovery_views_completed": 2,
+    "case_owner_canonical_requested_exit": 0,
+    "case_owner_canonical_final_exit": 0,
+    "case_owner_survivors": 0,
+    "outer_tool_session_exit": 143,
+    "outer_driver_receipt_present": false,
+    "outer_supervision_status": "UNRESOLVED; not an outer0 claim",
+    "ordinary_recovery_success": true,
+    "ordinary_recovery_views_completed": 8,
     "ordinary_recovery_views_required": 8,
-    "ordinary_recovery_reason": "view_evidence_timeout_collecting",
-    "ordinary_recovery_home_return": false,
-    "actual_gap_sim_sec": 4.701,
-    "independent_positive_gap_sources": 9,
-    "production_main_gap_rejection_reason": "outside_localization_observation_fence afterfinalization",
-    "recovery_production_unmatched_depth_sources": 40,
-    "all_recovery_unmatched_sources_have_exact_raw_depth": true,
-    "all_recovery_unmatched_sources_have_raw_image_time_TF": true,
-    "Search_internal_callback_delivery": "UNVERIFIED",
-    "scope": "OverallcaseFAILretainedbecauseordinaryrecoveryfailed; receive-sidecauseunproved"
+    "ordinary_recovery_home_xy_error_m": 0.0033026718461717673,
+    "ordinary_recovery_home_yaw_error_rad": 0.06184967192122204,
+    "actual_depth_gap_sim_sec": 4.701,
+    "independent_positive_missing_depth_sources": 9,
+    "production_gap_admissions": 0,
+    "main_stop_fresh_sim_sec": 20.412,
+    "original_failed_recovery_preserved": true,
+    "receive_side_failure_cause_or_fix": "UNPROVED; unchangedproduction source",
+    "scope": "ScopedcaseAPI/source/primary-stop/normal8home PASS; outerreceipt143/missing remainsseparateuncertainty, nofull/projectclaim"
   }
 }

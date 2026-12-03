@@ -1,7 +1,7 @@
 # Finish progress
 
 Current implementation: source `9df914ef…` with the operational10m localization
-depth limit. The latest observed matrix is **17/34PASS;17not passed**.
+depth limit. The latest observed matrix is **18/34PASS;16not passed**.
 `--full --evaluate-only` exited1/INCOMPLETE. No full mission has completed.
 A gate count is not a percentage of time remaining.
 
@@ -26,9 +26,11 @@ A gate count is not a percentage of time remaining.
    ↓
 [done] Historical TF loss and positive epoch/home/track/marker invalidation
    ↓
-[HERE] Diagnose depth-loss recovery: actual unmatched depth, failed2/8views
+[done] Depth-loss retry03 bounded data checks + normal8-view/home recovery
    ↓
-[todo] Temporary obstacle and close-person diagnostic
+[HERE] Close-pair recognition/depth/merge diagnostic (private C++long-view policy)
+   ↓
+[todo] Temporary obstacle and normal recovery
    ↓
 [todo] Remaining coverage/visibility validation and gap accounting
    ↓
@@ -59,7 +61,7 @@ The covariance test above is not the positive localization-epoch test. Both faul
 | Combined added-person/second-start search | **0completed.** Locked five-person full scenario and legitimate second start remain required. No failed required case may be renamed diagnostic. |
 | Final PDF | Source/tooling exist; the actual completed full-mission table and final rendered/inspected PDF remain pending. |
 | Workspace package | Historical UNFINISHED six-package ZIP/extracted build is a checkpoint. The final report/package and new separate extracted build are pending. Validation evidence archives are separate. |
-| Final acceptance | Current interim17/34PASS,17not passed. Final fresh `bash scripts/acceptance.sh --full` remains required; all required failures or pending checks must keep its exit nonzero. |
+| Final acceptance | Current interim18/34PASS,16not passed. Final fresh `bash scripts/acceptance.sh --full` remains required; all required failures or pending checks must keep its exit nonzero. |
 
 The route is chosen from map/shelf geometry and measured conditional2.7–8m
 range, not person locations. The10m pixel-depth limit does not widen the range
@@ -90,8 +92,10 @@ demonstration checklist and is never automatically certified.
 
 [Positive staging](depth10-positive-staging-20261203.md) and [two failed fault startups](depth10-positive-fault-startup-failures-20261203.md) are recorded separately. The localization-epoch case closed0 with an8-view/home recovery (0.003751m/0.050119rad) and independent raw review. F4retry02 also passed closed review and8/home (0.003759m/0.065272rad). Their acceptance records are registered. F3retry02 closed1 after its recovery failed2/8; no F3pass is claimed. No movement owner remains while that capture is diagnosed. [The retained F3failure](depth10-depth-recovery-failure-20261203.md) now has an explicitFAIL acceptance record. RawRGB/depth/TF are valid for all40production unmatched sources; the lightweight QoS comparison found all four profiles equally healthy. RealSearchperception-only runs reached80–81retained depth frames, including a25wall-second run without the header reference. Mission-only callback diagnostics are being prepared; no production fix is claimed.
 
-The source-query retirement race is fixed in the validation helpers with the original8-second bound and11pure regression checks. A4/B2/B3 final document hashes were rebound after an appended note invalidated their earlier hashes; actual measurements were unchanged and both interim matrices are retained. The latest evaluator exited1 with17/34PASS and17not passed. Postretry A4/stop10/actual7/default-scene checks passed; its broader stationary environment result1/startupTFrejection remains explicit.
+The source-query retirement race is fixed in the validation helpers with the original8-second bound and11pure regression checks. A4/B2/B3 final document hashes were rebound after an appended note invalidated their earlier hashes; actual measurements were unchanged and both interim matrices are retained. The latest evaluator exited1 with18/34PASS and16not passed. Postretry A4/stop10/actual7/default-scene checks passed; its broader stationary environment result1/startupTFrejection remains explicit.
 
 Current positive fault records: [historical TF](depth10-positive-historical-tf-validation-20261203.md) and [localization epoch](depth10-positive-epoch-validation-20261203.md). The latest evaluation is `/tmp/cse180-depth10-positive-tf-epoch-interim-acceptance-20261203/acceptance.json`, actualexit1/INCOMPLETE. It reuses the same-source build evidence; this is not the final fresh suite.
 
 [The controlled header-transport comparison](depth10-image-transport-probe-20261203.md) observed identical common-window sources underBE5/BE50/R5/R50; it provides no measured QoS advantage or Search fix. Subsequent realSearchperception-only runs retained80–81depth frames (one25wall-second run without the reference). A new mission-enabled staging run also retained80–81, then intentionally cancelled after1/8valid views with nohome claim. The unchanged fullF3retry03 is active after fresh actualpositive preconditions. A private metadata-only callback diagnostic build is ready, UNRUN; production9df remains unchanged.
+
+The latest actual evaluator is `/tmp/cse180-depth10-positive-faults-current-acceptance-20261203/acceptance.json`:18/34PASS,16not passed, actualexit1/INCOMPLETE. F3retry03 passed the canonical caseAPI/13assessment/primary-stop/8home checks; [the record](depth10-positive-depth-loss-validation-20261203.md) preserves roottool143/missingouterreceipt, so noouter0 or solvedtransportcause is claimed. Its earlier failed recovery is retained in the acceptance history. Ownedpositive219 was removed and all25nonrobotincludes/defaultIDs/physics rechecked; the locked E6pair223/227 is now placed/body-verified and its privateD4 C++run is active. NN/two-box ROI/merge results remain pending.

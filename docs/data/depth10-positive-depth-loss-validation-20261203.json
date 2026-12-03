@@ -1,0 +1,753 @@
+{
+  "schema_version": 1,
+  "scope": "Independent current9df CLOSED F3retry03 bounded fault/recovery data checks; outer tool exit143 unresolved; prior02failure preserved",
+  "source_identity": "9df914eff7fb3b392d304bee9d4e5b49290f95eeb15444d72a981e563c8bdb82",
+  "independent_F3_fault_and_recovery_data_checks_pass": true,
+  "case_API_exit_receipt": "/tmp/cse180-validation/20261203-depth10-positive-F3-03-driver-owner/final.exit",
+  "case_API_owner_requested_exit": 0,
+  "case_API_owner_final_exit": 0,
+  "case_API_owner_survivors": 0,
+  "outer_execution_evidence": {
+    "root_tool_session": 73204,
+    "actual_root_tool_exit_reported_by_root": 143,
+    "expected_outer_driver_exit_path": "/tmp/cse180-validation/20261203-depth10-positive-F3-03-driver.exit",
+    "outer_driver_exit_receipt_present": false,
+    "outer_exit_zero_claimed": false,
+    "scope": "Owner canonical0 binds caseAPI; root outer supervision143 remains unresolved"
+  },
+  "global_or_outer_supervision_exit_zero_claimed": false,
+  "original_candidate_assessment_checks": {
+    "identity_matches": true,
+    "explicit_expected_mission_status": true,
+    "incomplete_not_false_success": true,
+    "mission_reported_cleanup": true,
+    "independent_selected_action_and_stop": true,
+    "observed_injection_precondition": true,
+    "failure_reason_matches_declared_profile": true,
+    "first_missing_view_not_credited": true,
+    "stop_and_continue_actually_recorded": true,
+    "target_process_restored": true,
+    "depth_loss_with_rgb_continuing": true,
+    "source_tagged_unmatched_depth_observed": true,
+    "ordinary_recovery_completed": true
+  },
+  "independent_primary_selected_action_and_stop": {
+    "checks": {
+      "same_source_readonly_collector": true,
+      "collector_source_body_hash": true,
+      "selected_UUID_active_then_manifest_terminal": true,
+      "actual_terminal_source_and_status": true,
+      "fresh_three_sim_zero_recomputed": true,
+      "command_zero_within250ms_no_late_nonzero": true,
+      "clock_and_no_truncated_nonterminal_goals": true,
+      "original_primary_observer_PASS_retained": true
+    },
+    "pass": true,
+    "selected_goal_uuid": "96664b06fe619210b0a640c43ff58f0d",
+    "terminal_status": 4,
+    "recomputed_zero_sim_sec": 20.412000000000003,
+    "invalid_odom": 0,
+    "earlier_nonzero_odom": 0,
+    "odom_gaps": 0,
+    "original_status": "PASS",
+    "original_pass": true
+  },
+  "strict_current_case_proof": {
+    "scope": "Post-unit sequential-launch guard only; independent detailed evidence/acceptance remains separate",
+    "source_identity": "9df914eff7fb3b392d304bee9d4e5b49290f95eeb15444d72a981e563c8bdb82",
+    "profile": "F3",
+    "checks": {
+      "actual_fault_incomplete_and_strict_observer_assessment": true,
+      "actual_eight_view_recorded_home_recovery": true,
+      "both_actual_seven_parameter_restorations": true,
+      "both_full_recording_scopes_closed_and_metadata_valid": true,
+      "eight_owned_process_PID_receipts_absent": true
+    },
+    "pass": true,
+    "acceptance_PASS_claimed": false,
+    "pids": [
+      {
+        "pid": 2112881,
+        "start_ticks": "15286012",
+        "receipt": "/tmp/cse180-validation/20261203-depth10-positive-F3-03/owned-capture-2112881.json",
+        "absent": true
+      },
+      {
+        "pid": 2113073,
+        "start_ticks": "15286923",
+        "receipt": "/tmp/cse180-validation/20261203-depth10-positive-F3-03/owned-capture-2113073.json",
+        "absent": true
+      },
+      {
+        "pid": 2113078,
+        "start_ticks": "15286937",
+        "receipt": "/tmp/cse180-validation/20261203-depth10-positive-F3-03/owned-capture-2113078.json",
+        "absent": true
+      },
+      {
+        "pid": 2113404,
+        "start_ticks": "15288301",
+        "receipt": "/tmp/cse180-validation/20261203-depth10-positive-F3-03/mission-process.json",
+        "absent": true
+      },
+      {
+        "pid": 2114685,
+        "start_ticks": "15293232",
+        "receipt": "/tmp/cse180-validation/20261203-depth10-positive-F3-03/owned-capture-2114685.json",
+        "absent": true
+      },
+      {
+        "pid": 2114888,
+        "start_ticks": "15294229",
+        "receipt": "/tmp/cse180-validation/20261203-depth10-positive-F3-03/owned-capture-2114888.json",
+        "absent": true
+      },
+      {
+        "pid": 2114903,
+        "start_ticks": "15294246",
+        "receipt": "/tmp/cse180-validation/20261203-depth10-positive-F3-03/owned-capture-2114903.json",
+        "absent": true
+      },
+      {
+        "pid": 2115145,
+        "start_ticks": "15295406",
+        "receipt": "/tmp/cse180-validation/20261203-depth10-positive-F3-03/recovery/mission-process.json",
+        "absent": true
+      }
+    ],
+    "scopes": [
+      {
+        "path": "/tmp/cse180-validation/20261203-depth10-positive-F3-03",
+        "terminal": "failed",
+        "seven_actual_parameters_restored": true,
+        "raw_topic_counts": {
+          "/people/markers": 14,
+          "/search/mission_status": 7,
+          "/clock": 13191,
+          "/map": 1,
+          "/amcl_pose": 3,
+          "/odom": 1062,
+          "/rgbd_camera/camera_info": 381,
+          "/tf": 2244,
+          "/validation/f3/depth_image": 166,
+          "/rgbd_camera/depth_image": 380,
+          "/tf_static": 1,
+          "/scan": 378,
+          "/cmd_vel": 87,
+          "/rgbd_camera/image": 386,
+          "/people/detections": 73
+        },
+        "camera_images": 44,
+        "native_status": "failed",
+        "native_protocol": 2,
+        "camera_protocol": 5
+      },
+      {
+        "path": "/tmp/cse180-validation/20261203-depth10-positive-F3-03/recovery",
+        "terminal": "completed",
+        "seven_actual_parameters_restored": true,
+        "raw_topic_counts": {
+          "/search/mission_status": 40,
+          "/map": 1,
+          "/clock": 35273,
+          "/tf": 6050,
+          "/cmd_vel": 716,
+          "/amcl_pose": 103,
+          "/odom": 2921,
+          "/rgbd_camera/camera_info": 1050,
+          "/rgbd_camera/image": 1060,
+          "/people/detections": 208,
+          "/scan": 1042,
+          "/tf_static": 1,
+          "/rgbd_camera/depth_image": 1033,
+          "/people/markers": 45
+        },
+        "camera_images": 174,
+        "native_status": "completed",
+        "native_protocol": 2,
+        "camera_protocol": 5
+      }
+    ]
+  },
+  "main_and_recovery": {
+    "main": {
+      "status": "failed",
+      "reason": "live_rgb_depth_calibration_detector",
+      "wall_duration": 16.80573709,
+      "sim_duration": 12.495000000000001,
+      "views_completed": 0,
+      "views_required": 8,
+      "return_result": {
+        "action_result": "unverified",
+        "xy_error": -1.0,
+        "yaw_error": -1.0
+      },
+      "home_epoch_valid": true,
+      "home_navigation_action_succeeded": false,
+      "stopped_self_reported": true,
+      "cleanup": {
+        "cancellation_responses_received": true,
+        "nav2_parameters_restored": true,
+        "worker_reaped": true
+      },
+      "all_seven_restored": true,
+      "mission_exit": "1",
+      "processing_age_sim_sec": {
+        "count": 10,
+        "minimum": 0.28800000000000003,
+        "median": 0.312,
+        "maximum": 0.339
+      },
+      "retained_depth_buffer_occupancy": [
+        26,
+        62,
+        62
+      ],
+      "actual_credited_sources": [],
+      "credited_view_image_pose_and_timing_checks": [],
+      "camera": {
+        "recording_only_pass": true,
+        "captured_images": 44,
+        "nonempty_images": 44,
+        "empty_images": 0,
+        "dropped_by_reason": {},
+        "collection_completed": true,
+        "interrupted": false,
+        "latency_sim_sec": {
+          "count": 44,
+          "minimum": 0.252,
+          "median": 0.28800000000000003,
+          "maximum": 0.378
+        },
+        "every_saved_PPM_hash_and_header_verified": true
+      },
+      "native": {
+        "recording_checks_pass": true,
+        "mission_interval_covered": true,
+        "protocol": 2,
+        "collection_completed": true,
+        "interrupted": false,
+        "recorded_samples": 1676,
+        "mission_pass_claimed": false
+      }
+    },
+    "recovery": {
+      "status": "completed",
+      "reason": "all_required_views_and_home_verified",
+      "wall_duration": 97.003978284,
+      "sim_duration": 81.552,
+      "views_completed": 8,
+      "views_required": 8,
+      "return_result": {
+        "action_result": "success",
+        "xy_error": 0.0033026718461717673,
+        "yaw_error": 0.06184967192122204
+      },
+      "home_epoch_valid": true,
+      "home_navigation_action_succeeded": true,
+      "stopped_self_reported": true,
+      "cleanup": {
+        "cancellation_responses_received": true,
+        "nav2_parameters_restored": true,
+        "worker_reaped": true
+      },
+      "all_seven_restored": true,
+      "mission_exit": "0",
+      "processing_age_sim_sec": {
+        "count": 140,
+        "minimum": 0.24600000000000002,
+        "median": 0.312,
+        "maximum": 0.45
+      },
+      "retained_depth_buffer_occupancy": [
+        14,
+        56,
+        80,
+        80,
+        80,
+        80,
+        81,
+        80,
+        81,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        81,
+        80
+      ],
+      "actual_credited_sources": [
+        22923402000000,
+        22923900000000,
+        22924401000000,
+        22924902000000,
+        22931901000000,
+        22932402000000,
+        22932900000000,
+        22933401000000,
+        22940400000000,
+        22940901000000,
+        22941402000000,
+        22948902000000,
+        22949400000000,
+        22949901000000,
+        22957401000000,
+        22957902000000,
+        22958400000000,
+        22965402000000,
+        22965900000000,
+        22966401000000,
+        22966902000000,
+        22973400000000,
+        22973901000000,
+        22974402000000,
+        22974900000000,
+        22981902000000,
+        22982400000000,
+        22982901000000
+      ],
+      "credited_view_image_pose_and_timing_checks": [
+        {
+          "logged_source_pose_and_timing_checks_pass": true,
+          "errors": [],
+          "scope": "Actual credited image-time records plus logged interval endpoints; not every internal control update"
+        },
+        {
+          "logged_source_pose_and_timing_checks_pass": true,
+          "errors": [],
+          "scope": "Actual credited image-time records plus logged interval endpoints; not every internal control update"
+        },
+        {
+          "logged_source_pose_and_timing_checks_pass": true,
+          "errors": [],
+          "scope": "Actual credited image-time records plus logged interval endpoints; not every internal control update"
+        },
+        {
+          "logged_source_pose_and_timing_checks_pass": true,
+          "errors": [],
+          "scope": "Actual credited image-time records plus logged interval endpoints; not every internal control update"
+        },
+        {
+          "logged_source_pose_and_timing_checks_pass": true,
+          "errors": [],
+          "scope": "Actual credited image-time records plus logged interval endpoints; not every internal control update"
+        },
+        {
+          "logged_source_pose_and_timing_checks_pass": true,
+          "errors": [],
+          "scope": "Actual credited image-time records plus logged interval endpoints; not every internal control update"
+        },
+        {
+          "logged_source_pose_and_timing_checks_pass": true,
+          "errors": [],
+          "scope": "Actual credited image-time records plus logged interval endpoints; not every internal control update"
+        },
+        {
+          "logged_source_pose_and_timing_checks_pass": true,
+          "errors": [],
+          "scope": "Actual credited image-time records plus logged interval endpoints; not every internal control update"
+        }
+      ],
+      "camera": {
+        "recording_only_pass": true,
+        "captured_images": 174,
+        "nonempty_images": 42,
+        "empty_images": 132,
+        "dropped_by_reason": {},
+        "collection_completed": true,
+        "interrupted": false,
+        "latency_sim_sec": {
+          "count": 174,
+          "minimum": 0.21300000000000002,
+          "median": 0.29100000000000004,
+          "maximum": 0.41400000000000003
+        },
+        "every_saved_PPM_hash_and_header_verified": true
+      },
+      "native": {
+        "recording_checks_pass": true,
+        "mission_interval_covered": true,
+        "protocol": 2,
+        "collection_completed": true,
+        "interrupted": false,
+        "recorded_samples": 5812,
+        "mission_pass_claimed": false
+      }
+    }
+  },
+  "positive_source_crosscheck": {
+    "before_search_sources": [
+      22843401000000,
+      22843902000000
+    ],
+    "last_observed_private_depth_source_ns": 22857402000000,
+    "actual_gap_sources": [
+      22860402000000,
+      22860900000000,
+      22861401000000,
+      22861902000000,
+      22862400000000,
+      22862901000000,
+      22863402000000,
+      22863900000000,
+      22864401000000
+    ],
+    "actual_search_admissions_at_gap_sources": [],
+    "actual_Search_reasons_at_gap_sources": {
+      "22860402000000": [
+        "view_outside_localization_observation_fence",
+        "outside_localization_observation_fence"
+      ],
+      "22860900000000": [
+        "view_outside_localization_observation_fence",
+        "outside_localization_observation_fence"
+      ],
+      "22861401000000": [
+        "view_outside_localization_observation_fence",
+        "outside_localization_observation_fence"
+      ],
+      "22861902000000": [
+        "view_outside_localization_observation_fence",
+        "outside_localization_observation_fence"
+      ],
+      "22862400000000": [
+        "view_outside_localization_observation_fence",
+        "outside_localization_observation_fence"
+      ],
+      "22862901000000": [
+        "view_outside_localization_observation_fence",
+        "outside_localization_observation_fence"
+      ],
+      "22863402000000": [
+        "view_outside_localization_observation_fence",
+        "outside_localization_observation_fence"
+      ],
+      "22863900000000": [
+        "view_outside_localization_observation_fence",
+        "outside_localization_observation_fence"
+      ],
+      "22864401000000": [
+        "view_outside_localization_observation_fence",
+        "outside_localization_observation_fence"
+      ]
+    },
+    "scope": "Exact PPM/NN headers + independent missingdepth witnesses; actual Search log suppression is separate. No forced production depthreason or wholeB3/noFakePoint claim."
+  },
+  "measured_source_gap": {
+    "scope": "Actual new detector sources during owned relay STOP, final depth/RGB rejection check separate",
+    "last_complete_relay_source_ns": 22857201000000,
+    "actual_detector": {
+      "source_ns": 22861902000000,
+      "frame_id": "oakd_rgb_camera_optical_frame",
+      "source_shape": [
+        240,
+        320
+      ],
+      "inference_shape_nchw": [
+        1,
+        3,
+        480,
+        640
+      ],
+      "inference_dtype": "torch.float32",
+      "inference_size": 640,
+      "model_path": "/opt/cse180-models/yolov8n.pt",
+      "ultralytics_version": "8.3.228",
+      "device": "cpu",
+      "cpu_threads_requested": 1,
+      "cpu_threads_actual": 1,
+      "confidence_threshold": 0.5,
+      "max_rate_hz": 2.0,
+      "prediction_wall_ms": 184.65239298529923,
+      "callback_wall_ms": 185.56862001423724,
+      "model_speed_ms": {
+        "preprocess": 5.564627004787326,
+        "inference": 176.0546779842116,
+        "postprocess": 1.1171410151291639
+      },
+      "node_clock_age_sim_sec": 0.099,
+      "node_clock_may_lag_during_inference": true,
+      "detection_count": 1,
+      "confidences": [
+        0.8490898013114929
+      ]
+    },
+    "source_gap_sim_sec": 4.7010000000000005,
+    "acceptance_PASS_claimed": false
+  },
+  "relay_wire_independent_rerun": {
+    "scope": "Offline actual serialized input/output byte equality only, no acceptance",
+    "all_recorded_output_headers_payloads_match_actual_input": true,
+    "recorded_output": 166,
+    "canonical_sources": 380,
+    "malformed": 0,
+    "unmatched_outputs": [],
+    "acceptance_PASS_claimed": false,
+    "limitation": "Missing canonical bag samples are unmatched/UNVERIFIED, never assumed to prove equality.",
+    "hashes": {
+      "/tmp/cse180-validation/20261203-depth10-positive-F3-03/raw-bag/raw-bag_0.db3": "1bf8ee2f79d034aaf551bfc815761d5fff90ac3e70cf560160cc795b5c8ce2cb"
+    }
+  },
+  "relay_returned_same_PID_start_state": {
+    "pid": 2113276,
+    "start_ticks": "15287812",
+    "state": "S",
+    "argv": [
+      "/tmp/cse180-final-fault-prep-20261202/build/depth_relay",
+      "--ros-args",
+      "-p",
+      "use_sim_time:=true",
+      "-p",
+      "acknowledge_validation:=true",
+      "-p",
+      "source_identity:=9df914eff7fb3b392d304bee9d4e5b49290f95eeb15444d72a981e563c8bdb82",
+      "-p",
+      "duration_wall_sec:=900.0",
+      "-p",
+      "output_directory:=/tmp/cse180-validation/20261203-depth10-positive-F3-03/depth-relay"
+    ],
+    "utc": "2026-12-03T12:14:10.070507Z",
+    "monotonic_sec": 152902.671376318
+  },
+  "source_history_original": {
+    "exit": "1",
+    "pass": false,
+    "collection_completed": false,
+    "interrupted": true,
+    "interruption_signal": 15,
+    "all_inputs_available": false,
+    "production_no_fake_points_verified": false,
+    "b3_acceptance_gate_pass_claimed": false,
+    "a4_contract_pass": false
+  },
+  "secondary_zero_only_original": {
+    "schema_version": 1,
+    "pass_fresh_continuous_zero_window": true,
+    "mission_end_sim_ns": 22864917000000,
+    "zero_start_ns": 22875372000000,
+    "zero_through_ns": 22884696000000,
+    "continuous_zero_sim_sec": 9.324,
+    "invalid_samples": 0,
+    "earlier_nonzero_samples": 0,
+    "source_gaps": 0,
+    "guard_overall_status": "UNVERIFIED",
+    "guard_overall_status_is_not_relabelled": true,
+    "raw_guard_path": "/tmp/cse180-validation/20261203-depth10-positive-F3-03/zero-guard-10.json",
+    "raw_guard_sha256": "0a8ba72c38b12e1f4e89d3e634addf80c9d68653451ef2cdb465b384c6b5d5b3"
+  },
+  "all_saved_source_PPMs_verified": 218,
+  "scope_limits": {
+    "prior02_failure_unmodified": true,
+    "no_production_or_criteria_change": true,
+    "prior_receive_side_loss_exact_cause_proven": false,
+    "new_transport_fix_claimed": false,
+    "whole_B3_no_fake_points_full_E7_coverage_or_final_acceptance_PASS_claimed": false,
+    "recovery_independent_postterminal_three_sim_stop_PASS_claimed": false
+  },
+  "closure_before": {
+    "scope": "Wholecase/PIDstart/noWritableFD proof before any SQL",
+    "owner_tokens": [
+      {
+        "pid": 2112325,
+        "start_ticks": "15283743",
+        "token_retired": true,
+        "PID_absent": true
+      },
+      {
+        "pid": 2112369,
+        "start_ticks": "15283955",
+        "token_retired": true,
+        "PID_absent": true
+      }
+    ],
+    "case_and_relay_tokens": [
+      {
+        "pid": 2113404,
+        "start_ticks": "15288301",
+        "token_retired": true,
+        "PID_absent": true,
+        "receipt": "/tmp/cse180-validation/20261203-depth10-positive-F3-03/mission-process.json"
+      },
+      {
+        "pid": 2112881,
+        "start_ticks": "15286012",
+        "token_retired": true,
+        "PID_absent": true,
+        "receipt": "/tmp/cse180-validation/20261203-depth10-positive-F3-03/owned-capture-2112881.json"
+      },
+      {
+        "pid": 2113073,
+        "start_ticks": "15286923",
+        "token_retired": true,
+        "PID_absent": true,
+        "receipt": "/tmp/cse180-validation/20261203-depth10-positive-F3-03/owned-capture-2113073.json"
+      },
+      {
+        "pid": 2113078,
+        "start_ticks": "15286937",
+        "token_retired": true,
+        "PID_absent": true,
+        "receipt": "/tmp/cse180-validation/20261203-depth10-positive-F3-03/owned-capture-2113078.json"
+      },
+      {
+        "pid": 2115145,
+        "start_ticks": "15295406",
+        "token_retired": true,
+        "PID_absent": true,
+        "receipt": "/tmp/cse180-validation/20261203-depth10-positive-F3-03/recovery/mission-process.json"
+      },
+      {
+        "pid": 2114685,
+        "start_ticks": "15293232",
+        "token_retired": true,
+        "PID_absent": true,
+        "receipt": "/tmp/cse180-validation/20261203-depth10-positive-F3-03/owned-capture-2114685.json"
+      },
+      {
+        "pid": 2114888,
+        "start_ticks": "15294229",
+        "token_retired": true,
+        "PID_absent": true,
+        "receipt": "/tmp/cse180-validation/20261203-depth10-positive-F3-03/owned-capture-2114888.json"
+      },
+      {
+        "pid": 2114903,
+        "start_ticks": "15294246",
+        "token_retired": true,
+        "PID_absent": true,
+        "receipt": "/tmp/cse180-validation/20261203-depth10-positive-F3-03/owned-capture-2114903.json"
+      },
+      {
+        "pid": 2113276,
+        "start_ticks": "15287812",
+        "token_retired": true,
+        "PID_absent": true
+      }
+    ],
+    "actual_runner_exit": 0,
+    "owner_survivors": 0,
+    "FD_guard": {
+      "selected_inodes": 348,
+      "writable_FDs": [],
+      "inspection_errors": [],
+      "SQL_opened": false
+    },
+    "SQL_opened": false
+  },
+  "closure_after": {
+    "scope": "Wholecase/PIDstart/noWritableFD proof before any SQL",
+    "owner_tokens": [
+      {
+        "pid": 2112325,
+        "start_ticks": "15283743",
+        "token_retired": true,
+        "PID_absent": true
+      },
+      {
+        "pid": 2112369,
+        "start_ticks": "15283955",
+        "token_retired": true,
+        "PID_absent": true
+      }
+    ],
+    "case_and_relay_tokens": [
+      {
+        "pid": 2113404,
+        "start_ticks": "15288301",
+        "token_retired": true,
+        "PID_absent": true,
+        "receipt": "/tmp/cse180-validation/20261203-depth10-positive-F3-03/mission-process.json"
+      },
+      {
+        "pid": 2112881,
+        "start_ticks": "15286012",
+        "token_retired": true,
+        "PID_absent": true,
+        "receipt": "/tmp/cse180-validation/20261203-depth10-positive-F3-03/owned-capture-2112881.json"
+      },
+      {
+        "pid": 2113073,
+        "start_ticks": "15286923",
+        "token_retired": true,
+        "PID_absent": true,
+        "receipt": "/tmp/cse180-validation/20261203-depth10-positive-F3-03/owned-capture-2113073.json"
+      },
+      {
+        "pid": 2113078,
+        "start_ticks": "15286937",
+        "token_retired": true,
+        "PID_absent": true,
+        "receipt": "/tmp/cse180-validation/20261203-depth10-positive-F3-03/owned-capture-2113078.json"
+      },
+      {
+        "pid": 2115145,
+        "start_ticks": "15295406",
+        "token_retired": true,
+        "PID_absent": true,
+        "receipt": "/tmp/cse180-validation/20261203-depth10-positive-F3-03/recovery/mission-process.json"
+      },
+      {
+        "pid": 2114685,
+        "start_ticks": "15293232",
+        "token_retired": true,
+        "PID_absent": true,
+        "receipt": "/tmp/cse180-validation/20261203-depth10-positive-F3-03/owned-capture-2114685.json"
+      },
+      {
+        "pid": 2114888,
+        "start_ticks": "15294229",
+        "token_retired": true,
+        "PID_absent": true,
+        "receipt": "/tmp/cse180-validation/20261203-depth10-positive-F3-03/owned-capture-2114888.json"
+      },
+      {
+        "pid": 2114903,
+        "start_ticks": "15294246",
+        "token_retired": true,
+        "PID_absent": true,
+        "receipt": "/tmp/cse180-validation/20261203-depth10-positive-F3-03/owned-capture-2114903.json"
+      },
+      {
+        "pid": 2113276,
+        "start_ticks": "15287812",
+        "token_retired": true,
+        "PID_absent": true
+      }
+    ],
+    "actual_runner_exit": 0,
+    "owner_survivors": 0,
+    "FD_guard": {
+      "selected_inodes": 348,
+      "writable_FDs": [],
+      "inspection_errors": [],
+      "SQL_opened": false
+    },
+    "SQL_opened": false
+  },
+  "commands": {
+    "actual_capture_owner_command": "timeout --signal=INT --kill-after=120 1800 bash /tmp/cse180-depth10-positive-faults-v3-F3-only-static-20261203/F3/run-case.sh --acknowledge-gazebo-validation F3 /tmp/cse180-validation/20261203-depth10-positive-F3-03 /tmp/cse180-validation/20261203-depth10-detector-owner-01 17 /tmp/cse180-final-fault-prep-20261202/build/depth_relay",
+    "closed_audit": "ruby /tmp/cse180-depth10-F3-03-closed-audit-20261203/review.rb /tmp/cse180-depth10-F3-03-root-message-review-20261203.json /tmp/cse180-depth10-F3-03-closed-review-20261203",
+    "closed_audit_actual_exit": 0,
+    "wire_check_actual_exit": 0
+  },
+  "original_failure_link": "docs/depth10-depth-recovery-failure-20261203.md",
+  "frozen_supplement_manifest": {
+    "path": "/tmp/cse180-depth10-F3-03-supplement-20261203/final-review-manifest.json",
+    "bytes": 65885,
+    "sha256": "bcaa4b13fc93f145cce4cc7a21d174689c085fd74510fd33d9eaf9b14d61ec9b"
+  },
+  "frozen_thin_review_manifest": {
+    "path": "/tmp/cse180-depth10-F3-03-closed-review-20261203/final-review-manifest.json",
+    "bytes": 13892,
+    "sha256": "3f4d7a5acf9e06072a360cbe04b15a6c436886973a8e87859e58a86364f9170e"
+  },
+  "frozen_adapter_manifest": {
+    "path": "/tmp/cse180-depth10-F3-03-closed-audit-20261203/manifest.json",
+    "bytes": 3209,
+    "sha256": "88addeffed135494907c32e7d0aa969f68b42a84a2ac97c6f9678151c5f0e6bb"
+  }
+}
