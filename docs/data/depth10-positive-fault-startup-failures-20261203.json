@@ -1,0 +1,492 @@
+{
+  "utc": "2026-12-03T11:38:43Z",
+  "source_identity": "9df914eff7fb3b392d304bee9d4e5b49290f95eeb15444d72a981e563c8bdb82",
+  "scope": "Actual two closed failed positive fault setup attempts, no acceptance credit",
+  "closures": [
+    {
+      "case": "F3",
+      "run": "/tmp/cse180-depth10-positive-faults-v2-static-20261203/depth10_F3_01",
+      "owner": "/tmp/cse180-validation/20261203-depth10-positive-F3-01-driver-owner",
+      "actual_outer_exit": 1,
+      "retired_PID_start_tokens": 60,
+      "zero_survivors": true,
+      "selected_inodes": 55,
+      "writable_FDs": [],
+      "SQL_opened": false,
+      "Search_motion_started": false,
+      "fault_acceptance_PASS": false,
+      "files": [
+        {
+          "path": "/tmp/cse180-depth10-positive-faults-v2-static-20261203/depth10_F3_01/ORCHESTRATION_INCOMPLETE.txt",
+          "sha256": "fd70866765aa0228550937ebe4a759947560559c7812a797cd750a70d9b26f45"
+        },
+        {
+          "path": "/tmp/cse180-depth10-positive-faults-v2-static-20261203/depth10_F3_01/aborted-bag.exit",
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        },
+        {
+          "path": "/tmp/cse180-depth10-positive-faults-v2-static-20261203/depth10_F3_01/aborted-camera.exit",
+          "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+        },
+        {
+          "path": "/tmp/cse180-depth10-positive-faults-v2-static-20261203/depth10_F3_01/aborted-native.exit",
+          "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+        },
+        {
+          "path": "/tmp/cse180-depth10-positive-faults-v2-static-20261203/depth10_F3_01/aborted-relay.exit",
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        },
+        {
+          "path": "/tmp/cse180-depth10-positive-faults-v2-static-20261203/depth10_F3_01/actual-positive-before-fault.json",
+          "sha256": "af0039f84af6ec21a249dfd7a24f127609f7632ccd45c9a54778a99baa7e35d8"
+        },
+        {
+          "path": "/tmp/cse180-depth10-positive-faults-v2-static-20261203/depth10_F3_01/amcl-before.exit",
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        },
+        {
+          "path": "/tmp/cse180-depth10-positive-faults-v2-static-20261203/depth10_F3_01/amcl-before.json",
+          "sha256": "4a95ffec9e10eff3280f2a75baceaf9a654aab997d184ec2ab38b8606197989d"
+        },
+        {
+          "path": "/tmp/cse180-depth10-positive-faults-v2-static-20261203/depth10_F3_01/amcl-before.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "/tmp/cse180-depth10-positive-faults-v2-static-20261203/depth10_F3_01/amcl-before.yaml",
+          "sha256": "03f3a86d32e40e9b19ac6d775ebd9c5de6bb59c23d37dc51e0f8f8093ec1e7ba"
+        },
+        {
+          "path": "/tmp/cse180-depth10-positive-faults-v2-static-20261203/depth10_F3_01/amcl-lfp-before.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "/tmp/cse180-depth10-positive-faults-v2-static-20261203/depth10_F3_01/amcl-lfp-before.yaml",
+          "sha256": "03f3a86d32e40e9b19ac6d775ebd9c5de6bb59c23d37dc51e0f8f8093ec1e7ba"
+        },
+        {
+          "path": "/tmp/cse180-depth10-positive-faults-v2-static-20261203/depth10_F3_01/amcl-lfp-profile-check.json",
+          "sha256": "72ca0409f86e182e413fa74bb6c01586bddfa46cd9b611d869861d255e71b9d8"
+        },
+        {
+          "path": "/tmp/cse180-depth10-positive-faults-v2-static-20261203/depth10_F3_01/bag-qos.yaml",
+          "sha256": "a78204f9371efaa67b575c6920b38ea9d1c3a319f01c448fb3cafc79ffd35db9"
+        },
+        {
+          "path": "/tmp/cse180-depth10-positive-faults-v2-static-20261203/depth10_F3_01/bt-before.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "/tmp/cse180-depth10-positive-faults-v2-static-20261203/depth10_F3_01/bt-before.yaml",
+          "sha256": "2e9582ab7eb2002df34bd52329ea2f0659d69657879d160b807ce41b11567003"
+        },
+        {
+          "path": "/tmp/cse180-depth10-positive-faults-v2-static-20261203/depth10_F3_01/bt-profile-check.json",
+          "sha256": "398c0c58483303fc4a8f2400f45fb7015531813c3bea469d54ba97ae80eab0a2"
+        },
+        {
+          "path": "/tmp/cse180-depth10-positive-faults-v2-static-20261203/depth10_F3_01/camera/frames.jsonl",
+          "sha256": "43ac0b745a7cb8369a03426756c572fbe58ca693bd5b52ace4afc31a936ab212"
+        },
+        {
+          "path": "/tmp/cse180-depth10-positive-faults-v2-static-20261203/depth10_F3_01/camera/images/source_nonempty_20642400000000.ppm",
+          "sha256": "b1615beb5ef09966cd6c3f85a991c2ce2e77f7539288320e5cd47b919d57383b"
+        },
+        {
+          "path": "/tmp/cse180-depth10-positive-faults-v2-static-20261203/depth10_F3_01/camera/images/source_nonempty_20642901000000.ppm",
+          "sha256": "b1615beb5ef09966cd6c3f85a991c2ce2e77f7539288320e5cd47b919d57383b"
+        },
+        {
+          "path": "/tmp/cse180-depth10-positive-faults-v2-static-20261203/depth10_F3_01/camera/images/source_nonempty_20643402000000.ppm",
+          "sha256": "b1615beb5ef09966cd6c3f85a991c2ce2e77f7539288320e5cd47b919d57383b"
+        },
+        {
+          "path": "/tmp/cse180-depth10-positive-faults-v2-static-20261203/depth10_F3_01/camera/manifest.json",
+          "sha256": "94b78f199863e2e6ab47ca5ab9cf942f552b6fcc837415def8633c688c26c4f0"
+        },
+        {
+          "path": "/tmp/cse180-depth10-positive-faults-v2-static-20261203/depth10_F3_01/camera.log",
+          "sha256": "7030e18d527a90cdfff9829fd910168d9e763f12254c4db6bdbd4e5a8966127f"
+        },
+        {
+          "path": "/tmp/cse180-depth10-positive-faults-v2-static-20261203/depth10_F3_01/camera.pid",
+          "sha256": "cf658c803f0efc83307d52c9342f1a840ebc335d7ed53088806e2b6d579bcc9b"
+        },
+        {
+          "path": "/tmp/cse180-depth10-positive-faults-v2-static-20261203/depth10_F3_01/depth-process.json",
+          "sha256": "d1b01f42eb46117d65d7c8e3cd52704120ac29a4c0aebd415f798b2a6a633918"
+        },
+        {
+          "path": "/tmp/cse180-depth10-positive-faults-v2-static-20261203/depth10_F3_01/depth-relay/forwarded.jsonl",
+          "sha256": "6ee57249eb8abe7443e5daaab939f2726f0b59bf9d5d3455a7cfc9e5df15503a"
+        },
+        {
+          "path": "/tmp/cse180-depth10-positive-faults-v2-static-20261203/depth10_F3_01/depth-relay/manifest.json",
+          "sha256": "955f92dc68d100aa3ed6cecad21bc9b685956e4e9d12dbd4a64095fe1bb98fe2"
+        },
+        {
+          "path": "/tmp/cse180-depth10-positive-faults-v2-static-20261203/depth10_F3_01/depth-relay.log",
+          "sha256": "c636e82300a163c23f17d27d709b2174614d1c5da8b56027011ca4f0618ef654"
+        },
+        {
+          "path": "/tmp/cse180-depth10-positive-faults-v2-static-20261203/depth10_F3_01/depth-relay.pid",
+          "sha256": "7fe840ccc0e97ea77a1c25bd949253ecbdf4ab74d4ff52d595b7731762a2cc0e"
+        },
+        {
+          "path": "/tmp/cse180-depth10-positive-faults-v2-static-20261203/depth10_F3_01/detector-performance-before.json",
+          "sha256": "1a8de3d27e54f3b3840872e45bab2787376b6039c70213858ae657013684aeda"
+        },
+        {
+          "path": "/tmp/cse180-depth10-positive-faults-v2-static-20261203/depth10_F3_01/detector-process.json",
+          "sha256": "a1652102772990502caac2dd15ed71249c4f7b66f18de885d61aec09a8d8202f"
+        },
+        {
+          "path": "/tmp/cse180-depth10-positive-faults-v2-static-20261203/depth10_F3_01/existing-search.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "/tmp/cse180-depth10-positive-faults-v2-static-20261203/depth10_F3_01/input-sha256.txt",
+          "sha256": "3c0db94c8961958ff95550504402d6fbd884f220a3f52d1522380fb018751c33"
+        },
+        {
+          "path": "/tmp/cse180-depth10-positive-faults-v2-static-20261203/depth10_F3_01/manifest.json",
+          "sha256": "2f1d86df3bcd1bad046fb56bf5f45d8deea583ded53e6fea6a4c3c5675454b07"
+        },
+        {
+          "path": "/tmp/cse180-depth10-positive-faults-v2-static-20261203/depth10_F3_01/native-poses.jsonl",
+          "sha256": "e4bfa623d1fa9f4034e8dce8ff5a03fdb88a22ceb6b10885a3408a64eecad8b0"
+        },
+        {
+          "path": "/tmp/cse180-depth10-positive-faults-v2-static-20261203/depth10_F3_01/native-poses.log",
+          "sha256": "660e69382a01ecf02c7635fe530d72a71bdc80f6fe4b01fe3cd163736dcaa184"
+        },
+        {
+          "path": "/tmp/cse180-depth10-positive-faults-v2-static-20261203/depth10_F3_01/native-poses.meta.json",
+          "sha256": "d917ffe6a712783844343fee2c31841e958c071067e03a99de9993a869e8050b"
+        },
+        {
+          "path": "/tmp/cse180-depth10-positive-faults-v2-static-20261203/depth10_F3_01/native.pid",
+          "sha256": "ce2a81ac46825fa325c619e261cb8a514abc532692e6f0047731a146f7ca794d"
+        },
+        {
+          "path": "/tmp/cse180-depth10-positive-faults-v2-static-20261203/depth10_F3_01/owned-capture-2065701.json",
+          "sha256": "55821d39109e837d297c118aa671c9d930f7d11c1b79423fea4561916e57333e"
+        },
+        {
+          "path": "/tmp/cse180-depth10-positive-faults-v2-static-20261203/depth10_F3_01/owned-capture-2065941.json",
+          "sha256": "1b05cb8f8e77d29fcd6988c7210fe2850fbd6ee3ab05079f5fb1c6a1a11b56b7"
+        },
+        {
+          "path": "/tmp/cse180-depth10-positive-faults-v2-static-20261203/depth10_F3_01/owned-capture-2065949.json",
+          "sha256": "23df54a242081615a15b3b53f25d8991317e60be4355c4ad20282ed370459b0a"
+        },
+        {
+          "path": "/tmp/cse180-depth10-positive-faults-v2-static-20261203/depth10_F3_01/raw-bag/metadata.yaml",
+          "sha256": "b42c6786576796f787ba9ec964959db9539a7046227719800bfac013650304d8"
+        },
+        {
+          "path": "/tmp/cse180-depth10-positive-faults-v2-static-20261203/depth10_F3_01/raw-bag/raw-bag_0.db3",
+          "sha256": "2dbdc2c370656d74e9a62a84387d871686b0e528974d082cb378f1d5feece282"
+        },
+        {
+          "path": "/tmp/cse180-depth10-positive-faults-v2-static-20261203/depth10_F3_01/recorder.log",
+          "sha256": "ac6bbd9d3eb01c840eb91177556a0d08d2661bdc098e333ea09783695eea8046"
+        },
+        {
+          "path": "/tmp/cse180-depth10-positive-faults-v2-static-20261203/depth10_F3_01/recorder.pid",
+          "sha256": "4727a3b4d11596b7716cccd1116be91775845881838baf64a9b34f195def5a79"
+        },
+        {
+          "path": "/tmp/cse180-validation/20261203-depth10-positive-F3-01-driver-owner/command.txt",
+          "sha256": "41fdadc6a8d93c000e3e6a9a1e434c9dcd79cf57badacb64e70ccc58605b700d"
+        },
+        {
+          "path": "/tmp/cse180-validation/20261203-depth10-positive-F3-01-driver-owner/final.exit",
+          "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+        },
+        {
+          "path": "/tmp/cse180-validation/20261203-depth10-positive-F3-01-driver-owner/launch.log",
+          "sha256": "1dbb3edc5b8ca6997f7acae6ced45cbb7214ae5030f8f5b38ac65977a0af76a4"
+        },
+        {
+          "path": "/tmp/cse180-validation/20261203-depth10-positive-F3-01-driver-owner/live-survivor-count",
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        },
+        {
+          "path": "/tmp/cse180-validation/20261203-depth10-positive-F3-01-driver-owner/owner.pid",
+          "sha256": "c40308b8caf09f43e64d7c33a415d6ac58c67a29235cd33dfe77cf938552ef10"
+        },
+        {
+          "path": "/tmp/cse180-validation/20261203-depth10-positive-F3-01-driver-owner/owner.start_ticks",
+          "sha256": "52453375ce65c8211613590d917fa0b1528ad0873a9797442ce71a9f82ea49eb"
+        },
+        {
+          "path": "/tmp/cse180-validation/20261203-depth10-positive-F3-01-driver-owner/process-events.tsv",
+          "sha256": "fb0df1a0576c3aa4faa0c47d7a0d6bd843e5fa9f2f21a2415c151e7f2dacde09"
+        },
+        {
+          "path": "/tmp/cse180-validation/20261203-depth10-positive-F3-01-driver-owner/requested-exit.status",
+          "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+        },
+        {
+          "path": "/tmp/cse180-validation/20261203-depth10-positive-F3-01-driver-owner/session.ready",
+          "sha256": "be1a19a747a51bbc06f0cf4ea09701fc0d3c8c99da175536ffb18cf998706069"
+        },
+        {
+          "path": "/tmp/cse180-validation/20261203-depth10-positive-F3-01-driver-owner/survivors.tsv",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "case": "F4",
+      "run": "/tmp/cse180-depth10-positive-faults-v2-static-20261203/depth10_F4_01",
+      "owner": "/tmp/cse180-validation/20261203-depth10-positive-F4-01-driver-owner",
+      "actual_outer_exit": 1,
+      "retired_PID_start_tokens": 53,
+      "zero_survivors": true,
+      "selected_inodes": 49,
+      "writable_FDs": [],
+      "SQL_opened": false,
+      "Search_motion_started": false,
+      "fault_acceptance_PASS": false,
+      "files": [
+        {
+          "path": "/tmp/cse180-depth10-positive-faults-v2-static-20261203/depth10_F4_01/ORCHESTRATION_INCOMPLETE.txt",
+          "sha256": "b7986b806184284c74c3a48f1885d15d84e131d926d11dfde7037cd3b4cffa50"
+        },
+        {
+          "path": "/tmp/cse180-depth10-positive-faults-v2-static-20261203/depth10_F4_01/abort-history.exit",
+          "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+        },
+        {
+          "path": "/tmp/cse180-depth10-positive-faults-v2-static-20261203/depth10_F4_01/abort-recorder-shutdown.json",
+          "sha256": "b7580d6356c06da4cfd0470fa966ab0bea39e3883466da06ab631b14468e4089"
+        },
+        {
+          "path": "/tmp/cse180-depth10-positive-faults-v2-static-20261203/depth10_F4_01/abort-recorder.exit",
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        },
+        {
+          "path": "/tmp/cse180-depth10-positive-faults-v2-static-20261203/depth10_F4_01/abort-search.exit",
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        },
+        {
+          "path": "/tmp/cse180-depth10-positive-faults-v2-static-20261203/depth10_F4_01/actual-positive-performance.json",
+          "sha256": "d37c1badcaa5389b0bc9818ad25f89c6c4ff09b60bb1758f51c30365dd53df10"
+        },
+        {
+          "path": "/tmp/cse180-depth10-positive-faults-v2-static-20261203/depth10_F4_01/amcl-before.exit",
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        },
+        {
+          "path": "/tmp/cse180-depth10-positive-faults-v2-static-20261203/depth10_F4_01/amcl-before.json",
+          "sha256": "fddad3fb0a50378f7c78414d92b4378b28cf7f4148b824e6770c92fea1343833"
+        },
+        {
+          "path": "/tmp/cse180-depth10-positive-faults-v2-static-20261203/depth10_F4_01/amcl-before.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "/tmp/cse180-depth10-positive-faults-v2-static-20261203/depth10_F4_01/amcl-before.yaml",
+          "sha256": "03f3a86d32e40e9b19ac6d775ebd9c5de6bb59c23d37dc51e0f8f8093ec1e7ba"
+        },
+        {
+          "path": "/tmp/cse180-depth10-positive-faults-v2-static-20261203/depth10_F4_01/amcl-lfp-before.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "/tmp/cse180-depth10-positive-faults-v2-static-20261203/depth10_F4_01/amcl-lfp-before.yaml",
+          "sha256": "03f3a86d32e40e9b19ac6d775ebd9c5de6bb59c23d37dc51e0f8f8093ec1e7ba"
+        },
+        {
+          "path": "/tmp/cse180-depth10-positive-faults-v2-static-20261203/depth10_F4_01/amcl-lfp-profile-check.json",
+          "sha256": "72ca0409f86e182e413fa74bb6c01586bddfa46cd9b611d869861d255e71b9d8"
+        },
+        {
+          "path": "/tmp/cse180-depth10-positive-faults-v2-static-20261203/depth10_F4_01/bag-qos.yaml",
+          "sha256": "0039a124cb607c76b92f699fbe3785e8faf769014b2a74f74a1f3658ee4e6957"
+        },
+        {
+          "path": "/tmp/cse180-depth10-positive-faults-v2-static-20261203/depth10_F4_01/bt-before.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "/tmp/cse180-depth10-positive-faults-v2-static-20261203/depth10_F4_01/bt-before.yaml",
+          "sha256": "2e9582ab7eb2002df34bd52329ea2f0659d69657879d160b807ce41b11567003"
+        },
+        {
+          "path": "/tmp/cse180-depth10-positive-faults-v2-static-20261203/depth10_F4_01/bt-profile-check.json",
+          "sha256": "398c0c58483303fc4a8f2400f45fb7015531813c3bea469d54ba97ae80eab0a2"
+        },
+        {
+          "path": "/tmp/cse180-depth10-positive-faults-v2-static-20261203/depth10_F4_01/detector-process.json",
+          "sha256": "111cf5311bf0848b3a752c18f4060f03fed9aa096bcf5ebaca13200802043f51"
+        },
+        {
+          "path": "/tmp/cse180-depth10-positive-faults-v2-static-20261203/depth10_F4_01/existing-relays.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "/tmp/cse180-depth10-positive-faults-v2-static-20261203/depth10_F4_01/existing-search.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "/tmp/cse180-depth10-positive-faults-v2-static-20261203/depth10_F4_01/history.json",
+          "sha256": "b56c0ba7166f9b2acbb7ede1ad048073842a00edef94b240df35247de5a0f50a"
+        },
+        {
+          "path": "/tmp/cse180-depth10-positive-faults-v2-static-20261203/depth10_F4_01/history.log",
+          "sha256": "b56c0ba7166f9b2acbb7ede1ad048073842a00edef94b240df35247de5a0f50a"
+        },
+        {
+          "path": "/tmp/cse180-depth10-positive-faults-v2-static-20261203/depth10_F4_01/history.pid",
+          "sha256": "60547d419ccd4c81322c6b83753915ed9d02280622bc23cd60d53bbdae285d2a"
+        },
+        {
+          "path": "/tmp/cse180-depth10-positive-faults-v2-static-20261203/depth10_F4_01/input-sha256.txt",
+          "sha256": "836c34f2b854a3a036cee6fd58149b957aa999c4eb0a66e335383d298a3bb020"
+        },
+        {
+          "path": "/tmp/cse180-depth10-positive-faults-v2-static-20261203/depth10_F4_01/manifest.json",
+          "sha256": "b85bac176409a29bcb642456f95346242ca7b6baafe450019c667bd0e001cec3"
+        },
+        {
+          "path": "/tmp/cse180-depth10-positive-faults-v2-static-20261203/depth10_F4_01/prephase-proof.json",
+          "sha256": "ebc1e627d048d230e69ced2ce161551f195aace3d4c0d5fd98b2e7cd97714bb2"
+        },
+        {
+          "path": "/tmp/cse180-depth10-positive-faults-v2-static-20261203/depth10_F4_01/prephase.exit",
+          "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+        },
+        {
+          "path": "/tmp/cse180-depth10-positive-faults-v2-static-20261203/depth10_F4_01/prephase.json",
+          "sha256": "ce54f669c9dbc9ed4043c04674c4eaade0898d207bfcf6390bba400c12b56917"
+        },
+        {
+          "path": "/tmp/cse180-depth10-positive-faults-v2-static-20261203/depth10_F4_01/prephase.log",
+          "sha256": "ce54f669c9dbc9ed4043c04674c4eaade0898d207bfcf6390bba400c12b56917"
+        },
+        {
+          "path": "/tmp/cse180-depth10-positive-faults-v2-static-20261203/depth10_F4_01/prephase.pid",
+          "sha256": "76454c0bac01765c75c25fa3100460fa9fb55316e72008aad7bed87f86ba1499"
+        },
+        {
+          "path": "/tmp/cse180-depth10-positive-faults-v2-static-20261203/depth10_F4_01/raw-bag/metadata.yaml",
+          "sha256": "ef6812c7b149f4e55530b5819c5d801c8732ba8fe34edb850955c45652f2be27"
+        },
+        {
+          "path": "/tmp/cse180-depth10-positive-faults-v2-static-20261203/depth10_F4_01/raw-bag/raw-bag_0.db3",
+          "sha256": "d84900b1a9025590436870095ae21359cb975bdac14bae673fde418b382c2c70"
+        },
+        {
+          "path": "/tmp/cse180-depth10-positive-faults-v2-static-20261203/depth10_F4_01/recorder-ready.json",
+          "sha256": "d0bb5eac9e038d249be3558ff62f293509f73b7044ada1db98f2f01c8d129dc1"
+        },
+        {
+          "path": "/tmp/cse180-depth10-positive-faults-v2-static-20261203/depth10_F4_01/recorder.log",
+          "sha256": "220c259cfc8be227401355f4893cc3795b1f3ddbb76a27784bc295f366bfe131"
+        },
+        {
+          "path": "/tmp/cse180-depth10-positive-faults-v2-static-20261203/depth10_F4_01/recorder.pid",
+          "sha256": "2f4f502f1d5b232e2812f8421182ef4126e025ff87d6c951605e49028b0b5145"
+        },
+        {
+          "path": "/tmp/cse180-depth10-positive-faults-v2-static-20261203/depth10_F4_01/search-process.json",
+          "sha256": "c29dca6953537e1dbf50fc46da18effef9438449be8abd6cfbc810b9edf071d8"
+        },
+        {
+          "path": "/tmp/cse180-depth10-positive-faults-v2-static-20261203/depth10_F4_01/search.log",
+          "sha256": "9b58885b31a3b9affab43b16517059cc49d81d61c66b9e19682923485f00bd87"
+        },
+        {
+          "path": "/tmp/cse180-depth10-positive-faults-v2-static-20261203/depth10_F4_01/search.pid",
+          "sha256": "e063412c35d09907bfff8d65a6ed85da6478145c6edd916bb5a2d362aa41792f"
+        },
+        {
+          "path": "/tmp/cse180-depth10-positive-faults-v2-static-20261203/depth10_F4_01/timeline.jsonl",
+          "sha256": "9fcc2319e8a9062371d75ed86b4c8bd2dbc1b7b56859326808728fba954b616a"
+        },
+        {
+          "path": "/tmp/cse180-validation/20261203-depth10-positive-F4-01-driver-owner/command.txt",
+          "sha256": "ff4299a6ccc5bbb40f69edc1beed5e5e1bd2cfb678132f049fb244d2811ffd36"
+        },
+        {
+          "path": "/tmp/cse180-validation/20261203-depth10-positive-F4-01-driver-owner/final.exit",
+          "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+        },
+        {
+          "path": "/tmp/cse180-validation/20261203-depth10-positive-F4-01-driver-owner/launch.log",
+          "sha256": "1dbb3edc5b8ca6997f7acae6ced45cbb7214ae5030f8f5b38ac65977a0af76a4"
+        },
+        {
+          "path": "/tmp/cse180-validation/20261203-depth10-positive-F4-01-driver-owner/live-survivor-count",
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        },
+        {
+          "path": "/tmp/cse180-validation/20261203-depth10-positive-F4-01-driver-owner/owner.pid",
+          "sha256": "dc065a04510d73df327f4adfb5336cf2b762786dd7f42c0e0506ef3790075b5a"
+        },
+        {
+          "path": "/tmp/cse180-validation/20261203-depth10-positive-F4-01-driver-owner/owner.start_ticks",
+          "sha256": "c03eb53f53a072081ec5bfd050f5c047d71c367c2649c4e7d2fab916548e5c1e"
+        },
+        {
+          "path": "/tmp/cse180-validation/20261203-depth10-positive-F4-01-driver-owner/process-events.tsv",
+          "sha256": "f6fffb672a61c93e37b4507f5d19962b8a28dbfc3461ead161e8f95ab1743cc4"
+        },
+        {
+          "path": "/tmp/cse180-validation/20261203-depth10-positive-F4-01-driver-owner/requested-exit.status",
+          "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+        },
+        {
+          "path": "/tmp/cse180-validation/20261203-depth10-positive-F4-01-driver-owner/session.ready",
+          "sha256": "f37c7ce201846abdad804d2c6a7ff5366a38162a0412f5aa8e9d1282c863bcc5"
+        },
+        {
+          "path": "/tmp/cse180-validation/20261203-depth10-positive-F4-01-driver-owner/survivors.tsv",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    }
+  ],
+  "closed_review_pin": {
+    "path": "/tmp/cse180-depth10-positive-fault-startup-failures-20261203/closed-review.json",
+    "sha256": "faa1090841951d3ae256ae96ec22a77513ac6a3fa1229f4b796b86dab193858e"
+  },
+  "F3": {
+    "reason": "NameError: undefined pid in adapted relay executable-identity check; before Search startup/relay STOP",
+    "actual_fresh_positive_sources": [
+      20642400000000,
+      20642901000000
+    ],
+    "fault_injection_started": false,
+    "acceptance_PASS": false
+  },
+  "F4": {
+    "reason": "Insufficient actual matched positive prephase sources; collector started receiving after five of six detector samples",
+    "actual_prephase_checks": {
+      "partial_nonpassing": true,
+      "actual_positive_matched_sources": false,
+      "dynamic_map_odom_missing": true,
+      "dynamic_odom_base_missing": true,
+      "normal_static_optical_mount_available": true
+    },
+    "matched_positive_sources": [
+      20702400000000
+    ],
+    "required_matched_sources": 2,
+    "first_received_rgb_ns": 20702001000000,
+    "six_detector_sources": [
+      20699901000000,
+      20700402000000,
+      20700900000000,
+      20701401000000,
+      20701902000000,
+      20702400000000
+    ],
+    "TF_relay_started": false,
+    "recovery_started": false,
+    "acceptance_PASS": false
+  }
+}

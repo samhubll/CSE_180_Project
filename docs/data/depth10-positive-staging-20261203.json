@@ -1,0 +1,388 @@
+{
+  "utc": "2026-12-03T11:37:52.614661+00:00",
+  "scope": "Independent CLOSED cancelled stage17 stationary-positive prerequisite only; no mission/fault/coverage/acceptance credit",
+  "source_identity": "9df914eff7fb3b392d304bee9d4e5b49290f95eeb15444d72a981e563c8bdb82",
+  "run": "/tmp/cse180-validation/20261203-depth10-positive-stage17-01",
+  "closed_before_review": {
+    "receipt": {
+      "path": "/tmp/cse180-depth10-positive-stage17-closed-review-20261203/closure.json",
+      "bytes": 19077,
+      "sha256": "02e257b90eec43aafb358c92f25b0cc8f41c2bd405538b557a69d807e4b89ee8"
+    },
+    "exact_retired_PID_start_tokens": 125,
+    "selected_inodes": 380,
+    "outer_driver_exit": 0,
+    "outer_survivors": 0,
+    "selected_writable_FDs": [],
+    "SQL_opened": false
+  },
+  "staging": {
+    "zero_based_route_index": 17,
+    "existing_target_xyz_yaw": [
+      -4.5,
+      -12.5,
+      0,
+      1.571
+    ],
+    "normal_position_tolerance_m": 0.25,
+    "actual_navigation_action_succeeded": true,
+    "arrival_localized_map_pose_xy_yaw": [
+      -4.528542042478378,
+      -12.464139433110832,
+      1.5158063693526849
+    ],
+    "arrival_xy_error_m": 0.04583261334955743,
+    "arrival_yaw_error_rad": 0.055193630647315084,
+    "arrival_sim_ns": 20399577000000,
+    "collecting_state_sim_ns": 20400156000000,
+    "actual_status": "cancelled",
+    "actual_reason": "cancel_service",
+    "views_completed": 0,
+    "views_required": 8,
+    "home_return_attempted_or_verified": false,
+    "mission_or_fault_acceptance_credit": 0,
+    "mission_original_exit": 1,
+    "driver_actual_exit": 0,
+    "stopped": true,
+    "cleanup": {
+      "cancellation_responses_received": true,
+      "nav2_parameters_restored": true,
+      "worker_reaped": true
+    },
+    "final_validation_only_native_pose": {
+      "source_ns": 20403651000000,
+      "xyz": [
+        -4.558890006790347,
+        -12.51572018792253,
+        -0.004449648673910916
+      ],
+      "yaw_rad": 1.5104685769746584
+    }
+  },
+  "stopped_and_restoration": {
+    "selected_goal_UUID": "6b127f132adc438abb745caf78bcba27",
+    "observer_original_status": "PASS",
+    "observer_original_exit": 0,
+    "selected_action_and_stop_pass": true,
+    "continuous_zero_odom_after_terminal_sim_sec": 15.552000000000001,
+    "separate_zero_guard_original_status": "UNVERIFIED",
+    "separate_zero_guard_original_exit": 1,
+    "separate_zero_only_subset_pass": true,
+    "all_seven_actual_original_controller_values_restored": true,
+    "actual_restored_values": {
+      "general_goal_checker.xy_goal_tolerance": 0.25,
+      "general_goal_checker.yaw_goal_tolerance": 0.25,
+      "general_goal_checker.stateful": true,
+      "progress_checker.required_movement_radius": 0.5,
+      "FollowPath.GoalAngleCritic.threshold_to_consider": 0.5,
+      "FollowPath.PathAngleCritic.threshold_to_consider": 0.5,
+      "FollowPath.GoalAngleCritic.enabled": true
+    }
+  },
+  "source_camera": {
+    "saved_processed_arrays": 316,
+    "saved_positive_arrays": 79,
+    "all_saved_PPM_size_SHA_and_array_box_headers_verified": true,
+    "stationary_positive_sources": [
+      {
+        "source_ns": 20400402000000,
+        "PPM": {
+          "path": "/tmp/cse180-validation/20261203-depth10-positive-stage17-01/camera/images/source_nonempty_20400402000000.ppm",
+          "bytes": 230415,
+          "sha256": "b1615beb5ef09966cd6c3f85a991c2ce2e77f7539288320e5cd47b919d57383b"
+        },
+        "array_and_box_source_header_exact": true,
+        "frame": "oakd_rgb_camera_optical_frame",
+        "bbox_center_xy": [
+          115.87422943115234,
+          80.92646026611328
+        ],
+        "bbox_size_xy": [
+          32.65434265136719,
+          113.38505554199219
+        ],
+        "confidence": 0.8714925050735474,
+        "arrival_age_sim_sec": 0.27,
+        "captured_after_settled_collecting_state": true,
+        "seconds_after_collecting_state": 0.24600000000000002,
+        "validation_only_native_robot_pose": {
+          "xyz": [
+            -4.558890006790347,
+            -12.51572018792253,
+            -0.004449648673910916
+          ],
+          "yaw_rad": 1.5104685769746584,
+          "brackets_ns": [
+            20400399000000,
+            20400417000000
+          ]
+        },
+        "stationary_raw_odom_brackets": [
+          {
+            "source_ns": 20400372000000,
+            "linear_speed": 0.0,
+            "angular_speed": 0.0,
+            "finite": true
+          },
+          {
+            "source_ns": 20400408000000,
+            "linear_speed": 0.0,
+            "angular_speed": 0.0,
+            "finite": true
+          }
+        ],
+        "actual_Search_observation": {
+          "depth_delta_ms": 0.0,
+          "decision_age_sim_sec": 0.324,
+          "valid_depth_pixels": 955,
+          "total_central_ROI_pixels": 1044,
+          "logged_rounded_map_xyz": [
+            -5.027,
+            -9.018,
+            0.86
+          ],
+          "stable_id": 0,
+          "distinct_image_observations": 72,
+          "confirmed": true
+        }
+      },
+      {
+        "source_ns": 20400900000000,
+        "PPM": {
+          "path": "/tmp/cse180-validation/20261203-depth10-positive-stage17-01/camera/images/source_nonempty_20400900000000.ppm",
+          "bytes": 230415,
+          "sha256": "b1615beb5ef09966cd6c3f85a991c2ce2e77f7539288320e5cd47b919d57383b"
+        },
+        "array_and_box_source_header_exact": true,
+        "frame": "oakd_rgb_camera_optical_frame",
+        "bbox_center_xy": [
+          115.87422943115234,
+          80.92646026611328
+        ],
+        "bbox_size_xy": [
+          32.65434265136719,
+          113.38505554199219
+        ],
+        "confidence": 0.8714925050735474,
+        "arrival_age_sim_sec": 0.303,
+        "captured_after_settled_collecting_state": true,
+        "seconds_after_collecting_state": 0.744,
+        "validation_only_native_robot_pose": {
+          "xyz": [
+            -4.558890006790347,
+            -12.51572018792253,
+            -0.004449648673910916
+          ],
+          "yaw_rad": 1.5104685769746584,
+          "brackets_ns": [
+            20400894000000,
+            20400909000000
+          ]
+        },
+        "stationary_raw_odom_brackets": [
+          {
+            "source_ns": 20400876000000,
+            "linear_speed": 0.0,
+            "angular_speed": 0.0,
+            "finite": true
+          },
+          {
+            "source_ns": 20400912000000,
+            "linear_speed": 0.0,
+            "angular_speed": 0.0,
+            "finite": true
+          }
+        ],
+        "actual_Search_observation": {
+          "depth_delta_ms": 0.0,
+          "decision_age_sim_sec": 0.333,
+          "valid_depth_pixels": 955,
+          "total_central_ROI_pixels": 1044,
+          "logged_rounded_map_xyz": [
+            -5.027,
+            -9.018,
+            0.86
+          ],
+          "stable_id": 0,
+          "distinct_image_observations": 73,
+          "confirmed": true
+        }
+      }
+    ],
+    "two_source_pixel_appearance_identical": true,
+    "identical_pixels_are_not_independent_appearances_or_reliability_trials": true
+  },
+  "final_actual_Search_people": [
+    {
+      "id": 0,
+      "last_source_ns": 20400900000000,
+      "observations": 73,
+      "x": -5.014684983934312,
+      "y": -8.972837352110096,
+      "z": 0.8331331497753206
+    }
+  ],
+  "photo": {
+    "asset": {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/assets/depth10-positive-staging-20261203.png",
+      "bytes": 67673,
+      "sha256": "8ac1aa317573e32b0e9f2c75dda7431282f2248ebade12020ac422fa5fa60662"
+    },
+    "exact_source_PPM": {
+      "path": "/tmp/cse180-validation/20261203-depth10-positive-stage17-01/camera/images/source_nonempty_20400900000000.ppm",
+      "bytes": 230415,
+      "sha256": "b1615beb5ef09966cd6c3f85a991c2ce2e77f7539288320e5cd47b919d57383b"
+    },
+    "lossless_RGB_pixels_equal": true,
+    "visual_inspection": "Actual source image shows the frontal phone-holding person with head and both feet visible; no crop or artificial annotation added.",
+    "visibility_scope": "Only this observed stationary view; not broad coverage or reliability"
+  },
+  "body_placement_prior_review": {
+    "path": "/tmp/cse180-depth10-positive-native-body-review-20261203/source-body-native-review.json",
+    "bytes": 14349,
+    "sha256": "55467fe4d83771656ee3156d4c30c71f8917fae0850be930cd1582f92a0e354b"
+  },
+  "stationary_real_positive_prerequisite_supported": true,
+  "limits": [
+    "Stage was deliberately cancelled before any required view earned credit and did not return home.",
+    "Exact source-image/array headers, PPM bytes, native pose/odom timing and logged Search support/points are checked; no rawSQLite RGB/depth/TF replay was performed in this review.",
+    "Two image stamps share identical pixel appearance; no reliability, range-boundary or complete-coverage inference.",
+    "Native pose and fixture positions remain validation only; production goals use existing geometry route.",
+    "Positive depth/TF/epoch fault outcomes are separate, with their original missing-prerequisite/failure flags retained."
+  ],
+  "acceptance_PASS_claimed": false,
+  "SQL_opened": false,
+  "ROS_build_Git_or_runtime_mutations": false,
+  "source_pins": [
+    {
+      "path": "/tmp/cse180-depth10-positive-stage17-closed-review-20261203/closure.json",
+      "bytes": 19077,
+      "sha256": "02e257b90eec43aafb358c92f25b0cc8f41c2bd405538b557a69d807e4b89ee8"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-positive-stage17-01/manifest.json",
+      "bytes": 466,
+      "sha256": "375035ccc8940dee1e45099b6ca145adee7b8c0181fd8dd6843f5756ceed5bc2"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-positive-stage17-01/mission.json",
+      "bytes": 47739,
+      "sha256": "ec3b139872a36b76c0cc3968c1cf0cd98c7b81e07c149b591a23f01362301182"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-positive-stage17-01/mission.json.events.jsonl",
+      "bytes": 28056,
+      "sha256": "4744c4a0d32724a330af944a59fbcf1553952930539d509dc5ab540dad051c1e"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-positive-stage17-01/staging-review.json",
+      "bytes": 443,
+      "sha256": "b32301f49603df4bba60bdde7d924554e91b285d37022f80d059e18fee2889ae"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-positive-stage17-01/native-poses.meta.json",
+      "bytes": 2244,
+      "sha256": "71993a5e42b5a027db898e7cc151725aba100d9a419555481aba4430342f5bbd"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-positive-stage17-01/native-poses.jsonl",
+      "bytes": 3375175,
+      "sha256": "c9f3bbf180def245980e3841374d921cd1a08a67c571965b62408edb2ef58c3e"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-positive-stage17-01/observer.json",
+      "bytes": 7730707,
+      "sha256": "5e958e483e564968f8ba6f1ac022d23adc8fd74e6f08ce3f92d435916f655bdd"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-positive-stage17-01/zero-proof-10.json",
+      "bytes": 589,
+      "sha256": "03e422efb99a034c35558efe10e031ea53b359f38e4e43175beccd817fe0b4d4"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-positive-stage17-01/zero-guard-10.json",
+      "bytes": 302934,
+      "sha256": "863177724448a2113a58216e23eda4cc248119e830a5f672fe425aacab34b20b"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-positive-stage17-01/parameter-restoration-check.json",
+      "bytes": 1265,
+      "sha256": "d5705b9f93776fea45b908a9f39bfdd313000b9b6eed5bf828726393a7c5625d"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-positive-stage17-01/controller-after.yaml",
+      "bytes": 3793,
+      "sha256": "0f083e8643242b4df078b49955aee755729434d9b387aa2c105ad2bd95024ba0"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-positive-stage17-01/camera/manifest.json",
+      "bytes": 5360,
+      "sha256": "ad9fd7bcb46509abe0f3b86d3bfc5e61ec7a34c78d047948469b4d0bc268cb71"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-positive-stage17-01/camera/frames.jsonl",
+      "bytes": 240018,
+      "sha256": "d65d2cdd41449ba474b4e3564bd4b1f38706f7ef32465b42ed44cb16b1ffdddf"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-positive-stage17-01/mission.log",
+      "bytes": 55328,
+      "sha256": "7629f7f142f205ef14b7226577565dcd4a6ddc58c199901de0e38dccf1fc380a"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-positive-stage17-01/mission.json.action-0-0.json",
+      "bytes": 550,
+      "sha256": "38511f4200b6d6c9d138a16167691ce7e4d530472d1ce80ec7256f2f5fc9bfc1"
+    },
+    {
+      "path": "/tmp/cse180-depth10-positive-native-body-review-20261203/source-body-native-review.json",
+      "bytes": 14349,
+      "sha256": "55467fe4d83771656ee3156d4c30c71f8917fae0850be930cd1582f92a0e354b"
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/assets/depth10-positive-staging-20261203.png",
+      "bytes": 67673,
+      "sha256": "8ac1aa317573e32b0e9f2c75dda7431282f2248ebade12020ac422fa5fa60662"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-positive-stage17-01/driver.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-positive-stage17-01/mission.exit",
+      "bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-positive-stage17-01/native-poses.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-positive-stage17-01/camera.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-positive-stage17-01/recorder.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-positive-stage17-01/observer.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-positive-stage17-01/zero-guard-10.exit",
+      "bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    }
+  ],
+  "independent_closed_review": {
+    "path": "/tmp/cse180-depth10-positive-stage17-closed-review-20261203/review.json",
+    "bytes": 14513,
+    "sha256": "40b897bc85359643d78cd6afbc77b6c13da1f420fe0a909c361699aa47cefc15"
+  }
+}
