@@ -56,3 +56,19 @@ Run 03 is **in progress**. Default scoring, final estimates/counts, home error
 and duration remain pending. After it closes, added-person trials will use the
 existing isolated fixtures and bounded observations, followed by the actual
 two-page report and whole-workspace ZIP/extraction build.
+
+### Run 03 performance window
+
+The existing C++ observer completed its 120-second collection and retired with
+zero survivors. It received **222 distinct processed source-image stamps**:
+1.999964 simulated Hz / 1.834591 wall Hz. Source-to-arrival latency was
+0.291 / 0.339 / 0.429 simulated seconds (median / p95 / maximum). The camera,
+map, AMCL, clock, TF and simulated-time metadata checks were true.
+
+The observer's broader `pass` flag remains **false**, with two
+`rgb_header_missing` observations. This independent receiver could not match
+those RGB frames; the count/rate paragraph does not claim all its frames were
+matched or accepted by Search. No repeat was run to turn that flag green.
+Actual full-run localization accuracy will come from the final Search estimates
+and independent default-world scoring, still pending. The raw observer JSON is
+`/tmp/cse180-validation/20261203-assignment-default-full-03/performance.json`.
