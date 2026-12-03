@@ -1,0 +1,2686 @@
+{
+  "schema_version": 1,
+  "scope": "CLOSED privateNWone-stop failedmission andfixturemiss; defaulttracklegitimate; no full/E7/coverage PASS",
+  "source_identity": "e57fb8a43fe23562412ff718834a2e56304d10d3723f7a3d08b9b60bb4c716ba",
+  "production_parent_source_identity": "a956b5b745fc4079ee8ecf06d872eee29fac03e8632177790c157c422a8de31a",
+  "route_scope": {
+    "production_route_waypoints": 74,
+    "private_route_waypoints": 75,
+    "private_index": 74,
+    "fixed_private_xy": [
+      -10.9,
+      24.0
+    ],
+    "heading_offset_rad": 0,
+    "coordinate_selection_fixture_independent": true,
+    "coordinate_selection_proof": {
+      "path": "/tmp/cse180-north-geometry-options-20261203/manifest.json",
+      "bytes": 1439,
+      "sha256": "ba67d72bafbe03bc85822bbd8a50775e0a70836c8de4af14b892119b5b405050"
+    },
+    "production_route_adopted": false
+  },
+  "actual_mission": {
+    "status": "failed",
+    "reason": "current_and_image_time_tf",
+    "views_completed": 8,
+    "views_required": 8,
+    "wall_duration": 704.753271737,
+    "sim_duration": 578.046,
+    "return": {
+      "action_result": "unverified",
+      "xy_error": -1.0,
+      "yaw_error": -1.0
+    },
+    "stopped": true,
+    "cleanup": {
+      "cancellation_responses_received": false,
+      "nav2_parameters_restored": false,
+      "worker_reaped": true
+    },
+    "start_sim_ns": 3304230000000,
+    "end_sim_ns": 3882276000000
+  },
+  "actual_execution_checks": {
+    "same_bound_private75_and_parent74": true,
+    "actual_driver_hold_and_four_capture_exit0": false,
+    "internal_eight_heading_twenty_source_cohort": false,
+    "all_saved_RGB_array_header_PPM_joins": true,
+    "actual_home_action_stopped_cleanup": false,
+    "independent_actual_post_terminal_stop": true,
+    "independent_actual7_restore": false,
+    "all_credited_Native_0_25m_0_10rad": true
+  },
+  "actual_exits": {
+    "driver": 1,
+    "hold": 1,
+    "recorder": 0,
+    "native": 0,
+    "camera": 0,
+    "stopped-odom": 0
+  },
+  "collection_vs_mission_completion": "Actual8headings/160distinctcredits observed; complete_eightheadinghelperfalsebecauseinternalholdfailed, notmissingviews",
+  "views": [
+    {
+      "heading": 0,
+      "distinct_sources": 20,
+      "real_box_count": 0,
+      "empty_images": 20,
+      "confidence_scores": [],
+      "first_source_ns": 3618900000000,
+      "last_source_ns": 3628401000000,
+      "logged_source_gates": {
+        "logged_source_pose_and_timing_checks_pass": true,
+        "errors": [],
+        "scope": "Actual credited image-time records plus logged interval endpoints; not every internal control update"
+      }
+    },
+    {
+      "heading": 1,
+      "distinct_sources": 20,
+      "real_box_count": 0,
+      "empty_images": 20,
+      "confidence_scores": [],
+      "first_source_ns": 3634902000000,
+      "last_source_ns": 3644400000000,
+      "logged_source_gates": {
+        "logged_source_pose_and_timing_checks_pass": true,
+        "errors": [],
+        "scope": "Actual credited image-time records plus logged interval endpoints; not every internal control update"
+      }
+    },
+    {
+      "heading": 2,
+      "distinct_sources": 20,
+      "real_box_count": 0,
+      "empty_images": 20,
+      "confidence_scores": [],
+      "first_source_ns": 3656400000000,
+      "last_source_ns": 3665901000000,
+      "logged_source_gates": {
+        "logged_source_pose_and_timing_checks_pass": true,
+        "errors": [],
+        "scope": "Actual credited image-time records plus logged interval endpoints; not every internal control update"
+      }
+    },
+    {
+      "heading": 3,
+      "distinct_sources": 20,
+      "real_box_count": 0,
+      "empty_images": 20,
+      "confidence_scores": [],
+      "first_source_ns": 3672900000000,
+      "last_source_ns": 3682401000000,
+      "logged_source_gates": {
+        "logged_source_pose_and_timing_checks_pass": true,
+        "errors": [],
+        "scope": "Actual credited image-time records plus logged interval endpoints; not every internal control update"
+      }
+    },
+    {
+      "heading": 4,
+      "distinct_sources": 20,
+      "real_box_count": 0,
+      "empty_images": 20,
+      "confidence_scores": [],
+      "first_source_ns": 3688902000000,
+      "last_source_ns": 3698400000000,
+      "logged_source_gates": {
+        "logged_source_pose_and_timing_checks_pass": true,
+        "errors": [],
+        "scope": "Actual credited image-time records plus logged interval endpoints; not every internal control update"
+      }
+    },
+    {
+      "heading": 5,
+      "distinct_sources": 20,
+      "real_box_count": 20,
+      "empty_images": 0,
+      "confidence_scores": [
+        0.8298521041870117,
+        0.8298521041870117,
+        0.8298521041870117,
+        0.8298521041870117,
+        0.8298521041870117,
+        0.8298521041870117,
+        0.8298521041870117,
+        0.8298521041870117,
+        0.8298521041870117,
+        0.8298521041870117,
+        0.8298521041870117,
+        0.8298521041870117,
+        0.8298521041870117,
+        0.8298521041870117,
+        0.8298521041870117,
+        0.8298521041870117,
+        0.8298521041870117,
+        0.8298521041870117,
+        0.8298521041870117,
+        0.8298521041870117
+      ],
+      "first_source_ns": 3704901000000,
+      "last_source_ns": 3714402000000,
+      "logged_source_gates": {
+        "logged_source_pose_and_timing_checks_pass": true,
+        "errors": [],
+        "scope": "Actual credited image-time records plus logged interval endpoints; not every internal control update"
+      }
+    },
+    {
+      "heading": 6,
+      "distinct_sources": 20,
+      "real_box_count": 20,
+      "empty_images": 0,
+      "confidence_scores": [
+        0.8433305621147156,
+        0.8433305621147156,
+        0.8433305621147156,
+        0.8433305621147156,
+        0.8433305621147156,
+        0.8433305621147156,
+        0.8433305621147156,
+        0.8433305621147156,
+        0.8433305621147156,
+        0.8433305621147156,
+        0.8433305621147156,
+        0.8433305621147156,
+        0.8433305621147156,
+        0.8433305621147156,
+        0.8433305621147156,
+        0.8433305621147156,
+        0.8433305621147156,
+        0.8433305621147156,
+        0.8433305621147156,
+        0.8433305621147156
+      ],
+      "first_source_ns": 3720900000000,
+      "last_source_ns": 3730401000000,
+      "logged_source_gates": {
+        "logged_source_pose_and_timing_checks_pass": true,
+        "errors": [],
+        "scope": "Actual credited image-time records plus logged interval endpoints; not every internal control update"
+      }
+    },
+    {
+      "heading": 7,
+      "distinct_sources": 20,
+      "real_box_count": 0,
+      "empty_images": 20,
+      "confidence_scores": [],
+      "first_source_ns": 3737400000000,
+      "last_source_ns": 3746901000000,
+      "logged_source_gates": {
+        "logged_source_pose_and_timing_checks_pass": true,
+        "errors": [],
+        "scope": "Actual credited image-time records plus logged interval endpoints; not every internal control update"
+      }
+    }
+  ],
+  "source_recording": {
+    "counts": {
+      "captured_frames": 1166,
+      "captured_empty": 1059,
+      "captured_positive": 107,
+      "all_real_boxes": 107,
+      "credited_sources": 160,
+      "credited_real_boxes": 40,
+      "all_actual_production_observation_sources": 105,
+      "credited_actual_production_observation_sources": 40,
+      "actual_confirmed_records": 104
+    },
+    "all_raw_RGB_joins_verified": true,
+    "all_raw_array_joins_verified": true,
+    "raw_recorder_reported_transport_lost": 575,
+    "loss_warning_lines": [
+      "[WARN] [1796275996.061511936] [e7_nw_a956_private75_raw_recorder]: Number of messages lost on the transport layer: 575"
+    ],
+    "which_unrecorded_messages_or_topics": "UNVERIFIED",
+    "capturedPPMjoins_are_not_an_entire_lossless_recording_claim": true,
+    "actual_all_box_confidence_samples": [
+      0.8359974026679993,
+      0.8559595942497253,
+      0.8717052340507507,
+      0.9021400809288025,
+      0.8432934880256653,
+      0.8901201486587524,
+      0.8841744661331177,
+      0.8792465925216675,
+      0.8125087022781372,
+      0.8059903979301453,
+      0.8470501899719238,
+      0.8688809871673584,
+      0.845698893070221,
+      0.8190577030181885,
+      0.854732871055603,
+      0.854732871055603,
+      0.8677991032600403,
+      0.8710693120956421,
+      0.8707424402236938,
+      0.8695587515830994,
+      0.8563867807388306,
+      0.8563867807388306,
+      0.8563867807388306,
+      0.8563867807388306,
+      0.8563867807388306,
+      0.8563867807388306,
+      0.8563867807388306,
+      0.8563867807388306,
+      0.8020066618919373,
+      0.8350264430046082,
+      0.8602041006088257,
+      0.8536760210990906,
+      0.8614732027053833,
+      0.8614732027053833,
+      0.8614732027053833,
+      0.8614732027053833,
+      0.8614732027053833,
+      0.8614732027053833,
+      0.8614732027053833,
+      0.8669041991233826,
+      0.8812173008918762,
+      0.548371434211731,
+      0.8298521041870117,
+      0.8298521041870117,
+      0.8298521041870117,
+      0.8298521041870117,
+      0.8298521041870117,
+      0.8298521041870117,
+      0.8298521041870117,
+      0.8298521041870117,
+      0.8298521041870117,
+      0.8298521041870117,
+      0.8298521041870117,
+      0.8298521041870117,
+      0.8298521041870117,
+      0.8298521041870117,
+      0.8298521041870117,
+      0.8298521041870117,
+      0.8298521041870117,
+      0.8298521041870117,
+      0.8298521041870117,
+      0.8298521041870117,
+      0.8298521041870117,
+      0.8298521041870117,
+      0.8298521041870117,
+      0.8298521041870117,
+      0.8298521041870117,
+      0.8298521041870117,
+      0.8298521041870117,
+      0.8298521041870117,
+      0.8690028786659241,
+      0.8707062005996704,
+      0.869010329246521,
+      0.8454070687294006,
+      0.8433305621147156,
+      0.8433305621147156,
+      0.8433305621147156,
+      0.8433305621147156,
+      0.8433305621147156,
+      0.8433305621147156,
+      0.8433305621147156,
+      0.8433305621147156,
+      0.8433305621147156,
+      0.8433305621147156,
+      0.8433305621147156,
+      0.8433305621147156,
+      0.8433305621147156,
+      0.8433305621147156,
+      0.8433305621147156,
+      0.8433305621147156,
+      0.8433305621147156,
+      0.8433305621147156,
+      0.8433305621147156,
+      0.8433305621147156,
+      0.8433305621147156,
+      0.8433305621147156,
+      0.8433305621147156,
+      0.8433305621147156,
+      0.8433305621147156,
+      0.8433305621147156,
+      0.8433305621147156,
+      0.8433305621147156,
+      0.8198938965797424,
+      0.8583686947822571,
+      0.8615537881851196,
+      0.5029848217964172,
+      0.7960471510887146
+    ],
+    "actual_all_box_confidence_min": 0.5029848217964172,
+    "actual_all_box_confidence_max": 0.9021400809288025
+  },
+  "all_three_truth_one_to_one_scoring": {
+    "truth": [
+      {
+        "model": "e7_north_female_20261202",
+        "native_id": 219,
+        "role": "private_fixture",
+        "x": -7.045,
+        "y": 21.095,
+        "z": 0.0
+      },
+      {
+        "model": "Person 1 - Standing",
+        "native_id": 128,
+        "role": "default",
+        "x": 1.0,
+        "y": -1.0,
+        "z": 0.0
+      },
+      {
+        "model": "Person 2 - Walking",
+        "native_id": 132,
+        "role": "default",
+        "x": -12.0,
+        "y": 15.0,
+        "z": 0.0
+      }
+    ],
+    "association": {
+      "matches": [
+        {
+          "truth": {
+            "model": "e7_north_female_20261202",
+            "native_id": 219,
+            "role": "private_fixture",
+            "x": -7.045,
+            "y": 21.095,
+            "z": 0.0
+          },
+          "matched_track": null,
+          "horizontal_error_m": null
+        },
+        {
+          "truth": {
+            "model": "Person 1 - Standing",
+            "native_id": 128,
+            "role": "default",
+            "x": 1.0,
+            "y": -1.0,
+            "z": 0.0
+          },
+          "matched_track": null,
+          "horizontal_error_m": null
+        },
+        {
+          "truth": {
+            "model": "Person 2 - Walking",
+            "native_id": 132,
+            "role": "default",
+            "x": -12.0,
+            "y": 15.0,
+            "z": 0.0
+          },
+          "matched_track": {
+            "id": 0,
+            "last_source_ns": 3735402000000,
+            "observations": 105,
+            "x": -11.95836683356557,
+            "y": 15.255205044433389,
+            "z": 0.8312627005245753
+          },
+          "horizontal_error_m": 0.25857868290252545
+        }
+      ],
+      "extras": [],
+      "matched_truth_count": 1,
+      "total_matched_horizontal_error_m": 0.25857868290252545,
+      "matching_radius_m": 0.5,
+      "policy": "maxcardinality then mintotalhorizontalerror; stableIDs deterministic; defaults legitimate"
+    },
+    "fixture_final_confirmed_track_within0_5m": false,
+    "fixture_positive_witness_all_admitted_atleast2sources": false,
+    "fixture_positive_witness_credited_atleast2sources": false,
+    "fixture_actual_admitted_source_count": 0,
+    "fixture_actual_credited_source_count": 0,
+    "sourcecount_single_epoch_verified": true,
+    "pertrack_source_provenance": [
+      {
+        "id": 0,
+        "reported_distinct_observations": 105,
+        "actual_logged_distinct_sources": [
+          3550902000000,
+          3551400000000,
+          3551901000000,
+          3552402000000,
+          3552900000000,
+          3553401000000,
+          3553902000000,
+          3554400000000,
+          3554901000000,
+          3595401000000,
+          3595902000000,
+          3596400000000,
+          3596901000000,
+          3597402000000,
+          3597900000000,
+          3598401000000,
+          3598902000000,
+          3599400000000,
+          3599901000000,
+          3600402000000,
+          3600900000000,
+          3601401000000,
+          3601902000000,
+          3602400000000,
+          3602901000000,
+          3603402000000,
+          3603900000000,
+          3604401000000,
+          3604902000000,
+          3605400000000,
+          3605901000000,
+          3606402000000,
+          3606900000000,
+          3607401000000,
+          3607902000000,
+          3608400000000,
+          3608901000000,
+          3609402000000,
+          3609900000000,
+          3610401000000,
+          3610902000000,
+          3703902000000,
+          3704400000000,
+          3704901000000,
+          3705402000000,
+          3705900000000,
+          3706401000000,
+          3706902000000,
+          3707400000000,
+          3707901000000,
+          3708402000000,
+          3708900000000,
+          3709401000000,
+          3709902000000,
+          3710400000000,
+          3710901000000,
+          3711402000000,
+          3711900000000,
+          3712401000000,
+          3712902000000,
+          3713400000000,
+          3713901000000,
+          3714402000000,
+          3714900000000,
+          3715401000000,
+          3715902000000,
+          3716400000000,
+          3716901000000,
+          3717402000000,
+          3717900000000,
+          3718401000000,
+          3718902000000,
+          3719400000000,
+          3719901000000,
+          3720402000000,
+          3720900000000,
+          3721401000000,
+          3721902000000,
+          3722400000000,
+          3722901000000,
+          3723402000000,
+          3723900000000,
+          3724401000000,
+          3724902000000,
+          3725400000000,
+          3725901000000,
+          3726402000000,
+          3726900000000,
+          3727401000000,
+          3727902000000,
+          3728400000000,
+          3728901000000,
+          3729402000000,
+          3729900000000,
+          3730401000000,
+          3730902000000,
+          3731400000000,
+          3731901000000,
+          3732402000000,
+          3732900000000,
+          3733401000000,
+          3733902000000,
+          3734400000000,
+          3734901000000,
+          3735402000000
+        ],
+        "IDs_may_repeat_across_epochs_unverified": false
+      }
+    ],
+    "whole107boxes_individually_visually_labelled": false
+  },
+  "Native_credited_base": {
+    "base_horizontal_map_native_error_m": 0.23139652058888727,
+    "base_yaw_map_native_error_rad": 0.011042056682968315,
+    "camera_horizontal_discrepancy_m": 0.23027563994732733,
+    "native_base_tilt_deg": 0.2519960516879593
+  },
+  "h7_actual_physical_geometry": {
+    "source_count": 20,
+    "camera_root_horizontal_range_m": [
+      4.9091852248863725,
+      4.9091852248863725
+    ],
+    "first_source_ns": 3737400000000,
+    "first_camera_xyz_m": [
+      -11.093777466567051,
+      23.871238570163154,
+      0.2388158664027838
+    ],
+    "first_native_base_xyz_m": [
+      -11.049021043352331,
+      23.830277946932323,
+      -0.0044496486739873
+    ],
+    "root_relative_horizontal_bearing_rad": -0.14011271575736176,
+    "source_model_local_camera_azimuth_rad": -0.5574294390285074,
+    "source_model_facing_convention_inferred": false,
+    "body_visibility_fraction_measured": false
+  },
+  "actual_stopped_proof": {
+    "observed": true,
+    "source_context_identity": "e57fb8a43fe23562412ff718834a2e56304d10d3723f7a3d08b9b60bb4c716ba",
+    "source_identity_field_used": "source_context_identity",
+    "samples": 218,
+    "actual_metadata_pass": true,
+    "actual_exit": "0",
+    "scope": "Independent stopped samples after terminal only; no action or coverage success inferred"
+  },
+  "independent_seven_readbacks": {
+    "scope": "Independent actual7 readback vs originalruntime snapshot; missing/failure retained",
+    "all_seven_restored": false,
+    "errors": [
+      "undefined method `values' for nil:NilClass"
+    ],
+    "values": {}
+  },
+  "TF_return_diagnosis": {
+    "scope": "CLOSED boundedsource/receipt TFhorizon andactualfailure diagnostics; upstreamcauseUNVERIFIED, no wallclock/suspend attribution",
+    "source_identity": "e57fb8a43fe23562412ff718834a2e56304d10d3723f7a3d08b9b60bb4c716ba",
+    "hold_reason": "current_and_image_time_tf",
+    "finalizing_event": {
+      "acceptance_pass_claimed": false,
+      "event": "state",
+      "heading": 0,
+      "production_parent_source_identity": "a956b5b745fc4079ee8ecf06d872eee29fac03e8632177790c157c422a8de31a",
+      "sim_ns": 3879963000000,
+      "state": "finalizing",
+      "validation_only": true,
+      "variant_source_identity": "e57fb8a43fe23562412ff718834a2e56304d10d3723f7a3d08b9b60bb4c716ba",
+      "wall_elapsed_sec": 699.717382038,
+      "waypoint": 2
+    },
+    "last_scan_sourceTF_wait": {
+      "acceptance_pass_claimed": false,
+      "age_sim_sec": 0.14700000000000002,
+      "event": "scan_waiting_for_source_tf",
+      "pending": 6,
+      "production_parent_source_identity": "a956b5b745fc4079ee8ecf06d872eee29fac03e8632177790c157c422a8de31a",
+      "sim_ns": 3879549000000,
+      "source_ns": 3879402000000,
+      "state": "returning_home",
+      "tf_wait_attempts": 70,
+      "validation_only": true,
+      "variant_source_identity": "e57fb8a43fe23562412ff718834a2e56304d10d3723f7a3d08b9b60bb4c716ba",
+      "wall_elapsed_sec": 699.107137913
+    },
+    "recorded_dynamic_edges": {
+      "map->odom": {
+        "count": 5962,
+        "last_source_ns": 3879301000000,
+        "last_receipt_ns": 3878400000000,
+        "last_five": [
+          {
+            "source_ns": 3878902000000,
+            "receipt_ns": 3878016000000
+          },
+          {
+            "source_ns": 3879001000000,
+            "receipt_ns": 3878091000000
+          },
+          {
+            "source_ns": 3879100000000,
+            "receipt_ns": 3878217000000
+          },
+          {
+            "source_ns": 3879202000000,
+            "receipt_ns": 3878328000000
+          },
+          {
+            "source_ns": 3879301000000,
+            "receipt_ns": 3878400000000
+          }
+        ],
+        "maximum_source_gap_in_failure_plusminus4sim_ns": 102000000
+      },
+      "odom->base_link": {
+        "count": 19778,
+        "last_source_ns": 3995244000000,
+        "last_receipt_ns": 3995244000000,
+        "last_five": [
+          {
+            "source_ns": 3995100000000,
+            "receipt_ns": 3995100000000
+          },
+          {
+            "source_ns": 3995136000000,
+            "receipt_ns": 3995136000000
+          },
+          {
+            "source_ns": 3995172000000,
+            "receipt_ns": 3995172000000
+          },
+          {
+            "source_ns": 3995208000000,
+            "receipt_ns": 3995211000000
+          },
+          {
+            "source_ns": 3995244000000,
+            "receipt_ns": 3995244000000
+          }
+        ],
+        "maximum_source_gap_in_failure_plusminus4sim_ns": 36000000
+      }
+    },
+    "recorded_map_horizon_age_at_finalizing_sec": 0.662,
+    "current_pose_CPP_staleness_limit_sec": 0.3,
+    "waiting_scan_past_recorded_mapTF_horizon_sec": 0.101,
+    "AMCL_last_five": [
+      {
+        "source_ns": 3877500000000,
+        "receipt_ns": 3877608000000
+      },
+      {
+        "source_ns": 3877701000000,
+        "receipt_ns": 3877803000000
+      },
+      {
+        "source_ns": 3877902000000,
+        "receipt_ns": 3878007000000
+      },
+      {
+        "source_ns": 3878100000000,
+        "receipt_ns": 3878217000000
+      },
+      {
+        "source_ns": 3878202000000,
+        "receipt_ns": 3878328000000
+      }
+    ],
+    "odom_recorded_last_source_ns": 3995244000000,
+    "odom_max_source_gap_near_failure_ns": 36000000,
+    "raw_post_terminal_odometry_diagnostic": {
+      "scope": "Independent rawodomfirst3sim afterholdterminal, notretroactive replacement of intended capture/readback",
+      "count": 84,
+      "first_source_ns": 3882276000000,
+      "last_source_ns": 3885264000000,
+      "maximum_source_gap_ns": 36000000,
+      "maximum_linear_speed_mps": 0.0,
+      "maximum_yaw_speed_radps": 0.0
+    },
+    "world_owner_closed_verified": true,
+    "world_log_writers": [],
+    "later_world_collisionmonitor_heartbeat_log": [
+      {
+        "line": 3065,
+        "text": "[component_container_isolated-7] [ERROR] [1796275875.237085745] [lifecycle_manager_navigation]: CRITICAL FAILURE: SERVER collision_monitor IS DOWN after not receiving a heartbeat for 15000 ms. Shutting down related nodes."
+      }
+    ],
+    "Search_failed_log": [
+      "[INFO] [1796267175.157516252] [search]: Mission result failed: current_and_image_time_tf; 8/8 views, /tmp/cse180-validation/20261203-e7-nw-a956-01/hold.json"
+    ],
+    "recorded_transport_loss_warning_lines": [
+      "[WARN] [1796275996.061511936] [e7_nw_a956_private75_raw_recorder]: Number of messages lost on the transport layer: 575"
+    ],
+    "raw_recorder_reported_transport_lost": 575,
+    "interpretation": "Recorded map->odom stops while odom->base_link andodomcontinue. ActualSearch reports sourceTFwait and thencurrentpose readinessfailure; data consistent with expiredmapTFhorizon. Recorder loss575 means raw absence alone cannotprove exactlywhatSearchcacheheld orwhyAMCLbroadcaststopped. Later lifecycle heartbeatshutdown is separatelyretained, never asserted as precedingSearchfailure; hostwallclockjump/suspendcausalityunproved.",
+    "current_pose_source_code": "search/src/mission_controller.cpp current_pose/pose_at/ready; no productionedit",
+    "inputs": [
+      {
+        "path": "/tmp/cse180-e7-nw-a956-closed-analysis-20261203/decoded/decoded.json",
+        "bytes": 31510459,
+        "sha256": "3662069f03b5658e7e30ff8cc7ec67c68c0a6f994546f8fc7620106f505e6bc5"
+      },
+      {
+        "path": "/tmp/cse180-validation/20261203-e7-nw-a956-01/hold.json",
+        "bytes": 300269,
+        "sha256": "5bff9d34f5b3233d3402fa03c7fc370d147d939d7293253fe8d598b6a547b6ee"
+      },
+      {
+        "path": "/tmp/cse180-validation/20261203-e7-nw-a956-01/hold.json.events.jsonl",
+        "bytes": 334925,
+        "sha256": "362829ff4b77f17a0146354e4668f129f3b12614b704bbb05967714a07d08b8b"
+      },
+      {
+        "path": "/tmp/cse180-validation/20261203-e7-nw-a956-01/hold.log",
+        "bytes": 345735,
+        "sha256": "e91cb0cb9a27637ce13ecaf3e5f09f69a3570a53b3357f1c0daffe3d46cf8d13"
+      },
+      {
+        "path": "/tmp/cse180-validation/20261203-e7-nw-a956-01/recorder.log",
+        "bytes": 5255,
+        "sha256": "b91753db102d86a84a0a28a2187efcde358115d711ec7b6bf3214191c65be652"
+      },
+      {
+        "path": "/tmp/cse180-validation/20261202-amcl-lfp-proposal-mission-01/warehouse/launch.log",
+        "bytes": 392784,
+        "sha256": "e844559aef86e215b7cc5926f19135e16016053569f30309d1d4a57ac2721105"
+      },
+      {
+        "path": "/tmp/cse180-validation/20261202-amcl-lfp-proposal-mission-01/warehouse/owner.pid",
+        "bytes": 8,
+        "sha256": "c844263c918424367d46efd8a0e106f8f756386727dc5e973d50b9e9adab2850"
+      },
+      {
+        "path": "/tmp/cse180-validation/20261202-amcl-lfp-proposal-mission-01/warehouse/owner.start_ticks",
+        "bytes": 9,
+        "sha256": "3501bf0812c3e2477dc80e5e199712fce9859b27fa1e1d81c28b2a6f6eac45e6"
+      },
+      {
+        "path": "/tmp/cse180-validation/20261202-amcl-lfp-proposal-mission-01/warehouse/live-survivor-count",
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      {
+        "path": "/tmp/cse180-e7-nw-return-tf-diagnosis-20261203/analyze.py",
+        "bytes": 5754,
+        "sha256": "cfa2ced5ff82df29623547bfd73e0f5f55738e04a9208f06286425c4ca20605a"
+      }
+    ],
+    "diagnostic_PASS_does_not_change_failed_mission": true
+  },
+  "offline_threshold_experiment": {
+    "scope": "OFFLINE post-NMS confidence diagnostic on20actualCLOSED h7sourcePPMs; no liveNN/Search setting or count change",
+    "model_path": "/opt/cse180-models/yolov8n.pt",
+    "model_sha256": "f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36",
+    "ultralytics_version": "8.3.228",
+    "torch_version": "2.7.1+cpu",
+    "device": "cpu",
+    "CPU_threads_actual": 1,
+    "source_resolution": [
+      320,
+      240
+    ],
+    "inference_size": 640,
+    "actual_tensor_shapes": [
+      [
+        1,
+        3,
+        480,
+        640
+      ]
+    ],
+    "actual_dtype_samples": [
+      "torch.float32"
+    ],
+    "unique_source_pixel_hashes": 1,
+    "twenty_distinct_headers_not_independent_visual_trials": true,
+    "summary": {
+      "0.5": {
+        "distinct_source_images": 20,
+        "images_with_candidates": 0,
+        "candidate_boxes": 0,
+        "confidence_samples": [],
+        "prediction_wall_ms": {
+          "min": 125.90059598733205,
+          "median": 151.83584900660207,
+          "max": 1275.2152369939722
+        },
+        "not_live_processing_Hz": true,
+        "actual_false_positive_count": "UNVERIFIED_PENDING_VISUAL_REVIEW",
+        "private_fixture_recognition_count": "UNVERIFIED_PENDING_VISUAL_REVIEW"
+      },
+      "0.3": {
+        "distinct_source_images": 20,
+        "images_with_candidates": 0,
+        "candidate_boxes": 0,
+        "confidence_samples": [],
+        "prediction_wall_ms": {
+          "min": 128.3420469990233,
+          "median": 139.4592240030761,
+          "max": 161.71986200788524
+        },
+        "not_live_processing_Hz": true,
+        "actual_false_positive_count": "UNVERIFIED_PENDING_VISUAL_REVIEW",
+        "private_fixture_recognition_count": "UNVERIFIED_PENDING_VISUAL_REVIEW"
+      },
+      "0.1": {
+        "distinct_source_images": 20,
+        "images_with_candidates": 0,
+        "candidate_boxes": 0,
+        "confidence_samples": [],
+        "prediction_wall_ms": {
+          "min": 126.10040299477987,
+          "median": 144.6908154975972,
+          "max": 152.33872400131077
+        },
+        "not_live_processing_Hz": true,
+        "actual_false_positive_count": "UNVERIFIED_PENDING_VISUAL_REVIEW",
+        "private_fixture_recognition_count": "UNVERIFIED_PENDING_VISUAL_REVIEW"
+      }
+    },
+    "actual60_prediction_records": [
+      {
+        "source_ns": 3737400000000,
+        "threshold": 0.5,
+        "ppm_path": "/tmp/cse180-validation/20261203-e7-nw-a956-01/camera/images/source_empty_3737400000000.ppm",
+        "ppm_sha256": "ea7171e387f511b1c4a79a27aaa9f9ecec1dbda8fef6382a6a547c50b969a7c1",
+        "live_processed_array_boxes_at0_5": [],
+        "offline_post_NMS_person_boxes": [],
+        "prediction_wall_ms": 1275.2152369939722,
+        "model_speed_ms": {
+          "preprocess": 71.79514000017662,
+          "inference": 185.81667898979504,
+          "postprocess": 0.9615150047466159
+        },
+        "observed_inference_shapes_this_call": [
+          [
+            1,
+            3,
+            480,
+            640
+          ]
+        ],
+        "dtype": "torch.float32",
+        "actual_CPU_threads": 1,
+        "first_model_predict_call": true,
+        "lower_threshold_boxes_not_live_Search_observations": false
+      },
+      {
+        "source_ns": 3737901000000,
+        "threshold": 0.5,
+        "ppm_path": "/tmp/cse180-validation/20261203-e7-nw-a956-01/camera/images/source_empty_3737901000000.ppm",
+        "ppm_sha256": "ea7171e387f511b1c4a79a27aaa9f9ecec1dbda8fef6382a6a547c50b969a7c1",
+        "live_processed_array_boxes_at0_5": [],
+        "offline_post_NMS_person_boxes": [],
+        "prediction_wall_ms": 173.33559899998363,
+        "model_speed_ms": {
+          "preprocess": 1.1691629915731028,
+          "inference": 171.24494300514925,
+          "postprocess": 0.39051100611686707
+        },
+        "observed_inference_shapes_this_call": [
+          [
+            1,
+            3,
+            480,
+            640
+          ]
+        ],
+        "dtype": "torch.float32",
+        "actual_CPU_threads": 1,
+        "first_model_predict_call": false,
+        "lower_threshold_boxes_not_live_Search_observations": false
+      },
+      {
+        "source_ns": 3738402000000,
+        "threshold": 0.5,
+        "ppm_path": "/tmp/cse180-validation/20261203-e7-nw-a956-01/camera/images/source_empty_3738402000000.ppm",
+        "ppm_sha256": "ea7171e387f511b1c4a79a27aaa9f9ecec1dbda8fef6382a6a547c50b969a7c1",
+        "live_processed_array_boxes_at0_5": [],
+        "offline_post_NMS_person_boxes": [],
+        "prediction_wall_ms": 140.43320799828507,
+        "model_speed_ms": {
+          "preprocess": 1.0757489944808185,
+          "inference": 137.95670999388676,
+          "postprocess": 1.1170700017828494
+        },
+        "observed_inference_shapes_this_call": [
+          [
+            1,
+            3,
+            480,
+            640
+          ]
+        ],
+        "dtype": "torch.float32",
+        "actual_CPU_threads": 1,
+        "first_model_predict_call": false,
+        "lower_threshold_boxes_not_live_Search_observations": false
+      },
+      {
+        "source_ns": 3738900000000,
+        "threshold": 0.5,
+        "ppm_path": "/tmp/cse180-validation/20261203-e7-nw-a956-01/camera/images/source_empty_3738900000000.ppm",
+        "ppm_sha256": "ea7171e387f511b1c4a79a27aaa9f9ecec1dbda8fef6382a6a547c50b969a7c1",
+        "live_processed_array_boxes_at0_5": [],
+        "offline_post_NMS_person_boxes": [],
+        "prediction_wall_ms": 140.6531009997707,
+        "model_speed_ms": {
+          "preprocess": 2.337679994525388,
+          "inference": 137.4008739949204,
+          "postprocess": 0.4771509993588552
+        },
+        "observed_inference_shapes_this_call": [
+          [
+            1,
+            3,
+            480,
+            640
+          ]
+        ],
+        "dtype": "torch.float32",
+        "actual_CPU_threads": 1,
+        "first_model_predict_call": false,
+        "lower_threshold_boxes_not_live_Search_observations": false
+      },
+      {
+        "source_ns": 3739401000000,
+        "threshold": 0.5,
+        "ppm_path": "/tmp/cse180-validation/20261203-e7-nw-a956-01/camera/images/source_empty_3739401000000.ppm",
+        "ppm_sha256": "ea7171e387f511b1c4a79a27aaa9f9ecec1dbda8fef6382a6a547c50b969a7c1",
+        "live_processed_array_boxes_at0_5": [],
+        "offline_post_NMS_person_boxes": [],
+        "prediction_wall_ms": 151.0855569940759,
+        "model_speed_ms": {
+          "preprocess": 1.3511569995898753,
+          "inference": 148.34362499823328,
+          "postprocess": 1.0643220011843368
+        },
+        "observed_inference_shapes_this_call": [
+          [
+            1,
+            3,
+            480,
+            640
+          ]
+        ],
+        "dtype": "torch.float32",
+        "actual_CPU_threads": 1,
+        "first_model_predict_call": false,
+        "lower_threshold_boxes_not_live_Search_observations": false
+      },
+      {
+        "source_ns": 3739902000000,
+        "threshold": 0.5,
+        "ppm_path": "/tmp/cse180-validation/20261203-e7-nw-a956-01/camera/images/source_empty_3739902000000.ppm",
+        "ppm_sha256": "ea7171e387f511b1c4a79a27aaa9f9ecec1dbda8fef6382a6a547c50b969a7c1",
+        "live_processed_array_boxes_at0_5": [],
+        "offline_post_NMS_person_boxes": [],
+        "prediction_wall_ms": 138.8422400050331,
+        "model_speed_ms": {
+          "preprocess": 1.2623710063053295,
+          "inference": 136.89588400302455,
+          "postprocess": 0.35260801087133586
+        },
+        "observed_inference_shapes_this_call": [
+          [
+            1,
+            3,
+            480,
+            640
+          ]
+        ],
+        "dtype": "torch.float32",
+        "actual_CPU_threads": 1,
+        "first_model_predict_call": false,
+        "lower_threshold_boxes_not_live_Search_observations": false
+      },
+      {
+        "source_ns": 3740400000000,
+        "threshold": 0.5,
+        "ppm_path": "/tmp/cse180-validation/20261203-e7-nw-a956-01/camera/images/source_empty_3740400000000.ppm",
+        "ppm_sha256": "ea7171e387f511b1c4a79a27aaa9f9ecec1dbda8fef6382a6a547c50b969a7c1",
+        "live_processed_array_boxes_at0_5": [],
+        "offline_post_NMS_person_boxes": [],
+        "prediction_wall_ms": 155.75676699518226,
+        "model_speed_ms": {
+          "preprocess": 2.027857000939548,
+          "inference": 152.6248489972204,
+          "postprocess": 0.744465010939166
+        },
+        "observed_inference_shapes_this_call": [
+          [
+            1,
+            3,
+            480,
+            640
+          ]
+        ],
+        "dtype": "torch.float32",
+        "actual_CPU_threads": 1,
+        "first_model_predict_call": false,
+        "lower_threshold_boxes_not_live_Search_observations": false
+      },
+      {
+        "source_ns": 3740901000000,
+        "threshold": 0.5,
+        "ppm_path": "/tmp/cse180-validation/20261203-e7-nw-a956-01/camera/images/source_empty_3740901000000.ppm",
+        "ppm_sha256": "ea7171e387f511b1c4a79a27aaa9f9ecec1dbda8fef6382a6a547c50b969a7c1",
+        "live_processed_array_boxes_at0_5": [],
+        "offline_post_NMS_person_boxes": [],
+        "prediction_wall_ms": 151.28176999860443,
+        "model_speed_ms": {
+          "preprocess": 2.5682340055936947,
+          "inference": 147.06693300104234,
+          "postprocess": 1.1340339988237247
+        },
+        "observed_inference_shapes_this_call": [
+          [
+            1,
+            3,
+            480,
+            640
+          ]
+        ],
+        "dtype": "torch.float32",
+        "actual_CPU_threads": 1,
+        "first_model_predict_call": false,
+        "lower_threshold_boxes_not_live_Search_observations": false
+      },
+      {
+        "source_ns": 3741402000000,
+        "threshold": 0.5,
+        "ppm_path": "/tmp/cse180-validation/20261203-e7-nw-a956-01/camera/images/source_empty_3741402000000.ppm",
+        "ppm_sha256": "ea7171e387f511b1c4a79a27aaa9f9ecec1dbda8fef6382a6a547c50b969a7c1",
+        "live_processed_array_boxes_at0_5": [],
+        "offline_post_NMS_person_boxes": [],
+        "prediction_wall_ms": 163.51112301344983,
+        "model_speed_ms": {
+          "preprocess": 2.210735998232849,
+          "inference": 160.45652200409677,
+          "postprocess": 0.3806320019066334
+        },
+        "observed_inference_shapes_this_call": [
+          [
+            1,
+            3,
+            480,
+            640
+          ]
+        ],
+        "dtype": "torch.float32",
+        "actual_CPU_threads": 1,
+        "first_model_predict_call": false,
+        "lower_threshold_boxes_not_live_Search_observations": false
+      },
+      {
+        "source_ns": 3741900000000,
+        "threshold": 0.5,
+        "ppm_path": "/tmp/cse180-validation/20261203-e7-nw-a956-01/camera/images/source_empty_3741900000000.ppm",
+        "ppm_sha256": "ea7171e387f511b1c4a79a27aaa9f9ecec1dbda8fef6382a6a547c50b969a7c1",
+        "live_processed_array_boxes_at0_5": [],
+        "offline_post_NMS_person_boxes": [],
+        "prediction_wall_ms": 152.01565300230868,
+        "model_speed_ms": {
+          "preprocess": 2.6038600044557825,
+          "inference": 148.79014898906462,
+          "postprocess": 0.41197398968506604
+        },
+        "observed_inference_shapes_this_call": [
+          [
+            1,
+            3,
+            480,
+            640
+          ]
+        ],
+        "dtype": "torch.float32",
+        "actual_CPU_threads": 1,
+        "first_model_predict_call": false,
+        "lower_threshold_boxes_not_live_Search_observations": false
+      },
+      {
+        "source_ns": 3742401000000,
+        "threshold": 0.5,
+        "ppm_path": "/tmp/cse180-validation/20261203-e7-nw-a956-01/camera/images/source_empty_3742401000000.ppm",
+        "ppm_sha256": "ea7171e387f511b1c4a79a27aaa9f9ecec1dbda8fef6382a6a547c50b969a7c1",
+        "live_processed_array_boxes_at0_5": [],
+        "offline_post_NMS_person_boxes": [],
+        "prediction_wall_ms": 154.1099559981376,
+        "model_speed_ms": {
+          "preprocess": 1.6226980078499764,
+          "inference": 151.7588779970538,
+          "postprocess": 0.3785940061789006
+        },
+        "observed_inference_shapes_this_call": [
+          [
+            1,
+            3,
+            480,
+            640
+          ]
+        ],
+        "dtype": "torch.float32",
+        "actual_CPU_threads": 1,
+        "first_model_predict_call": false,
+        "lower_threshold_boxes_not_live_Search_observations": false
+      },
+      {
+        "source_ns": 3742902000000,
+        "threshold": 0.5,
+        "ppm_path": "/tmp/cse180-validation/20261203-e7-nw-a956-01/camera/images/source_empty_3742902000000.ppm",
+        "ppm_sha256": "ea7171e387f511b1c4a79a27aaa9f9ecec1dbda8fef6382a6a547c50b969a7c1",
+        "live_processed_array_boxes_at0_5": [],
+        "offline_post_NMS_person_boxes": [],
+        "prediction_wall_ms": 151.65604501089547,
+        "model_speed_ms": {
+          "preprocess": 1.3579280057456344,
+          "inference": 149.4345310056815,
+          "postprocess": 0.41048099228646606
+        },
+        "observed_inference_shapes_this_call": [
+          [
+            1,
+            3,
+            480,
+            640
+          ]
+        ],
+        "dtype": "torch.float32",
+        "actual_CPU_threads": 1,
+        "first_model_predict_call": false,
+        "lower_threshold_boxes_not_live_Search_observations": false
+      },
+      {
+        "source_ns": 3743400000000,
+        "threshold": 0.5,
+        "ppm_path": "/tmp/cse180-validation/20261203-e7-nw-a956-01/camera/images/source_empty_3743400000000.ppm",
+        "ppm_sha256": "ea7171e387f511b1c4a79a27aaa9f9ecec1dbda8fef6382a6a547c50b969a7c1",
+        "live_processed_array_boxes_at0_5": [],
+        "offline_post_NMS_person_boxes": [],
+        "prediction_wall_ms": 125.90059598733205,
+        "model_speed_ms": {
+          "preprocess": 1.058071997249499,
+          "inference": 124.2723780014785,
+          "postprocess": 0.3728220035554841
+        },
+        "observed_inference_shapes_this_call": [
+          [
+            1,
+            3,
+            480,
+            640
+          ]
+        ],
+        "dtype": "torch.float32",
+        "actual_CPU_threads": 1,
+        "first_model_predict_call": false,
+        "lower_threshold_boxes_not_live_Search_observations": false
+      },
+      {
+        "source_ns": 3743901000000,
+        "threshold": 0.5,
+        "ppm_path": "/tmp/cse180-validation/20261203-e7-nw-a956-01/camera/images/source_empty_3743901000000.ppm",
+        "ppm_sha256": "ea7171e387f511b1c4a79a27aaa9f9ecec1dbda8fef6382a6a547c50b969a7c1",
+        "live_processed_array_boxes_at0_5": [],
+        "offline_post_NMS_person_boxes": [],
+        "prediction_wall_ms": 147.62819599127397,
+        "model_speed_ms": {
+          "preprocess": 1.3934369926573709,
+          "inference": 144.85330300522037,
+          "postprocess": 1.1323170037940145
+        },
+        "observed_inference_shapes_this_call": [
+          [
+            1,
+            3,
+            480,
+            640
+          ]
+        ],
+        "dtype": "torch.float32",
+        "actual_CPU_threads": 1,
+        "first_model_predict_call": false,
+        "lower_threshold_boxes_not_live_Search_observations": false
+      },
+      {
+        "source_ns": 3744402000000,
+        "threshold": 0.5,
+        "ppm_path": "/tmp/cse180-validation/20261203-e7-nw-a956-01/camera/images/source_empty_3744402000000.ppm",
+        "ppm_sha256": "ea7171e387f511b1c4a79a27aaa9f9ecec1dbda8fef6382a6a547c50b969a7c1",
+        "live_processed_array_boxes_at0_5": [],
+        "offline_post_NMS_person_boxes": [],
+        "prediction_wall_ms": 149.09637700475287,
+        "model_speed_ms": {
+          "preprocess": 2.1915139950579032,
+          "inference": 145.88762899802532,
+          "postprocess": 0.5753250006819144
+        },
+        "observed_inference_shapes_this_call": [
+          [
+            1,
+            3,
+            480,
+            640
+          ]
+        ],
+        "dtype": "torch.float32",
+        "actual_CPU_threads": 1,
+        "first_model_predict_call": false,
+        "lower_threshold_boxes_not_live_Search_observations": false
+      },
+      {
+        "source_ns": 3744900000000,
+        "threshold": 0.5,
+        "ppm_path": "/tmp/cse180-validation/20261203-e7-nw-a956-01/camera/images/source_empty_3744900000000.ppm",
+        "ppm_sha256": "ea7171e387f511b1c4a79a27aaa9f9ecec1dbda8fef6382a6a547c50b969a7c1",
+        "live_processed_array_boxes_at0_5": [],
+        "offline_post_NMS_person_boxes": [],
+        "prediction_wall_ms": 138.1621539912885,
+        "model_speed_ms": {
+          "preprocess": 2.2024859936209396,
+          "inference": 135.16267600061838,
+          "postprocess": 0.530384000740014
+        },
+        "observed_inference_shapes_this_call": [
+          [
+            1,
+            3,
+            480,
+            640
+          ]
+        ],
+        "dtype": "torch.float32",
+        "actual_CPU_threads": 1,
+        "first_model_predict_call": false,
+        "lower_threshold_boxes_not_live_Search_observations": false
+      },
+      {
+        "source_ns": 3745401000000,
+        "threshold": 0.5,
+        "ppm_path": "/tmp/cse180-validation/20261203-e7-nw-a956-01/camera/images/source_empty_3745401000000.ppm",
+        "ppm_sha256": "ea7171e387f511b1c4a79a27aaa9f9ecec1dbda8fef6382a6a547c50b969a7c1",
+        "live_processed_array_boxes_at0_5": [],
+        "offline_post_NMS_person_boxes": [],
+        "prediction_wall_ms": 163.80762899643742,
+        "model_speed_ms": {
+          "preprocess": 1.8252989975735545,
+          "inference": 160.39980501227546,
+          "postprocess": 1.2865879980381578
+        },
+        "observed_inference_shapes_this_call": [
+          [
+            1,
+            3,
+            480,
+            640
+          ]
+        ],
+        "dtype": "torch.float32",
+        "actual_CPU_threads": 1,
+        "first_model_predict_call": false,
+        "lower_threshold_boxes_not_live_Search_observations": false
+      },
+      {
+        "source_ns": 3745902000000,
+        "threshold": 0.5,
+        "ppm_path": "/tmp/cse180-validation/20261203-e7-nw-a956-01/camera/images/source_empty_3745902000000.ppm",
+        "ppm_sha256": "ea7171e387f511b1c4a79a27aaa9f9ecec1dbda8fef6382a6a547c50b969a7c1",
+        "live_processed_array_boxes_at0_5": [],
+        "offline_post_NMS_person_boxes": [],
+        "prediction_wall_ms": 161.53148100420367,
+        "model_speed_ms": {
+          "preprocess": 2.0641360024455935,
+          "inference": 158.70641999936197,
+          "postprocess": 0.3852319932775572
+        },
+        "observed_inference_shapes_this_call": [
+          [
+            1,
+            3,
+            480,
+            640
+          ]
+        ],
+        "dtype": "torch.float32",
+        "actual_CPU_threads": 1,
+        "first_model_predict_call": false,
+        "lower_threshold_boxes_not_live_Search_observations": false
+      },
+      {
+        "source_ns": 3746400000000,
+        "threshold": 0.5,
+        "ppm_path": "/tmp/cse180-validation/20261203-e7-nw-a956-01/camera/images/source_empty_3746400000000.ppm",
+        "ppm_sha256": "ea7171e387f511b1c4a79a27aaa9f9ecec1dbda8fef6382a6a547c50b969a7c1",
+        "live_processed_array_boxes_at0_5": [],
+        "offline_post_NMS_person_boxes": [],
+        "prediction_wall_ms": 163.1352990079904,
+        "model_speed_ms": {
+          "preprocess": 2.097409000271,
+          "inference": 160.04993100068532,
+          "postprocess": 0.701984012266621
+        },
+        "observed_inference_shapes_this_call": [
+          [
+            1,
+            3,
+            480,
+            640
+          ]
+        ],
+        "dtype": "torch.float32",
+        "actual_CPU_threads": 1,
+        "first_model_predict_call": false,
+        "lower_threshold_boxes_not_live_Search_observations": false
+      },
+      {
+        "source_ns": 3746901000000,
+        "threshold": 0.5,
+        "ppm_path": "/tmp/cse180-validation/20261203-e7-nw-a956-01/camera/images/source_empty_3746901000000.ppm",
+        "ppm_sha256": "ea7171e387f511b1c4a79a27aaa9f9ecec1dbda8fef6382a6a547c50b969a7c1",
+        "live_processed_array_boxes_at0_5": [],
+        "offline_post_NMS_person_boxes": [],
+        "prediction_wall_ms": 163.27538099722005,
+        "model_speed_ms": {
+          "preprocess": 2.180384995881468,
+          "inference": 159.86667200922966,
+          "postprocess": 0.86568298866041
+        },
+        "observed_inference_shapes_this_call": [
+          [
+            1,
+            3,
+            480,
+            640
+          ]
+        ],
+        "dtype": "torch.float32",
+        "actual_CPU_threads": 1,
+        "first_model_predict_call": false,
+        "lower_threshold_boxes_not_live_Search_observations": false
+      },
+      {
+        "source_ns": 3737400000000,
+        "threshold": 0.3,
+        "ppm_path": "/tmp/cse180-validation/20261203-e7-nw-a956-01/camera/images/source_empty_3737400000000.ppm",
+        "ppm_sha256": "ea7171e387f511b1c4a79a27aaa9f9ecec1dbda8fef6382a6a547c50b969a7c1",
+        "live_processed_array_boxes_at0_5": [],
+        "offline_post_NMS_person_boxes": [],
+        "prediction_wall_ms": 147.7630949957529,
+        "model_speed_ms": {
+          "preprocess": 1.342137999017723,
+          "inference": 145.268373991712,
+          "postprocess": 0.9038900025188923
+        },
+        "observed_inference_shapes_this_call": [
+          [
+            1,
+            3,
+            480,
+            640
+          ]
+        ],
+        "dtype": "torch.float32",
+        "actual_CPU_threads": 1,
+        "first_model_predict_call": false,
+        "lower_threshold_boxes_not_live_Search_observations": true
+      },
+      {
+        "source_ns": 3737901000000,
+        "threshold": 0.3,
+        "ppm_path": "/tmp/cse180-validation/20261203-e7-nw-a956-01/camera/images/source_empty_3737901000000.ppm",
+        "ppm_sha256": "ea7171e387f511b1c4a79a27aaa9f9ecec1dbda8fef6382a6a547c50b969a7c1",
+        "live_processed_array_boxes_at0_5": [],
+        "offline_post_NMS_person_boxes": [],
+        "prediction_wall_ms": 147.17574100359343,
+        "model_speed_ms": {
+          "preprocess": 1.2883159943157807,
+          "inference": 144.49829199293163,
+          "postprocess": 1.1391389998607337
+        },
+        "observed_inference_shapes_this_call": [
+          [
+            1,
+            3,
+            480,
+            640
+          ]
+        ],
+        "dtype": "torch.float32",
+        "actual_CPU_threads": 1,
+        "first_model_predict_call": false,
+        "lower_threshold_boxes_not_live_Search_observations": true
+      },
+      {
+        "source_ns": 3738402000000,
+        "threshold": 0.3,
+        "ppm_path": "/tmp/cse180-validation/20261203-e7-nw-a956-01/camera/images/source_empty_3738402000000.ppm",
+        "ppm_sha256": "ea7171e387f511b1c4a79a27aaa9f9ecec1dbda8fef6382a6a547c50b969a7c1",
+        "live_processed_array_boxes_at0_5": [],
+        "offline_post_NMS_person_boxes": [],
+        "prediction_wall_ms": 136.8136420060182,
+        "model_speed_ms": {
+          "preprocess": 1.560759003041312,
+          "inference": 134.60109700099565,
+          "postprocess": 0.4287729971110821
+        },
+        "observed_inference_shapes_this_call": [
+          [
+            1,
+            3,
+            480,
+            640
+          ]
+        ],
+        "dtype": "torch.float32",
+        "actual_CPU_threads": 1,
+        "first_model_predict_call": false,
+        "lower_threshold_boxes_not_live_Search_observations": true
+      },
+      {
+        "source_ns": 3738900000000,
+        "threshold": 0.3,
+        "ppm_path": "/tmp/cse180-validation/20261203-e7-nw-a956-01/camera/images/source_empty_3738900000000.ppm",
+        "ppm_sha256": "ea7171e387f511b1c4a79a27aaa9f9ecec1dbda8fef6382a6a547c50b969a7c1",
+        "live_processed_array_boxes_at0_5": [],
+        "offline_post_NMS_person_boxes": [],
+        "prediction_wall_ms": 139.515372007736,
+        "model_speed_ms": {
+          "preprocess": 1.288166007725522,
+          "inference": 137.59477200801484,
+          "postprocess": 0.41380099719390273
+        },
+        "observed_inference_shapes_this_call": [
+          [
+            1,
+            3,
+            480,
+            640
+          ]
+        ],
+        "dtype": "torch.float32",
+        "actual_CPU_threads": 1,
+        "first_model_predict_call": false,
+        "lower_threshold_boxes_not_live_Search_observations": true
+      },
+      {
+        "source_ns": 3739401000000,
+        "threshold": 0.3,
+        "ppm_path": "/tmp/cse180-validation/20261203-e7-nw-a956-01/camera/images/source_empty_3739401000000.ppm",
+        "ppm_sha256": "ea7171e387f511b1c4a79a27aaa9f9ecec1dbda8fef6382a6a547c50b969a7c1",
+        "live_processed_array_boxes_at0_5": [],
+        "offline_post_NMS_person_boxes": [],
+        "prediction_wall_ms": 135.8695609960705,
+        "model_speed_ms": {
+          "preprocess": 1.0700239945435897,
+          "inference": 134.11677099065855,
+          "postprocess": 0.4642049898393452
+        },
+        "observed_inference_shapes_this_call": [
+          [
+            1,
+            3,
+            480,
+            640
+          ]
+        ],
+        "dtype": "torch.float32",
+        "actual_CPU_threads": 1,
+        "first_model_predict_call": false,
+        "lower_threshold_boxes_not_live_Search_observations": true
+      },
+      {
+        "source_ns": 3739902000000,
+        "threshold": 0.3,
+        "ppm_path": "/tmp/cse180-validation/20261203-e7-nw-a956-01/camera/images/source_empty_3739902000000.ppm",
+        "ppm_sha256": "ea7171e387f511b1c4a79a27aaa9f9ecec1dbda8fef6382a6a547c50b969a7c1",
+        "live_processed_array_boxes_at0_5": [],
+        "offline_post_NMS_person_boxes": [],
+        "prediction_wall_ms": 139.40307599841617,
+        "model_speed_ms": {
+          "preprocess": 1.8660659989109263,
+          "inference": 136.8982989952201,
+          "postprocess": 0.3688180004246533
+        },
+        "observed_inference_shapes_this_call": [
+          [
+            1,
+            3,
+            480,
+            640
+          ]
+        ],
+        "dtype": "torch.float32",
+        "actual_CPU_threads": 1,
+        "first_model_predict_call": false,
+        "lower_threshold_boxes_not_live_Search_observations": true
+      },
+      {
+        "source_ns": 3740400000000,
+        "threshold": 0.3,
+        "ppm_path": "/tmp/cse180-validation/20261203-e7-nw-a956-01/camera/images/source_empty_3740400000000.ppm",
+        "ppm_sha256": "ea7171e387f511b1c4a79a27aaa9f9ecec1dbda8fef6382a6a547c50b969a7c1",
+        "live_processed_array_boxes_at0_5": [],
+        "offline_post_NMS_person_boxes": [],
+        "prediction_wall_ms": 139.00727999862283,
+        "model_speed_ms": {
+          "preprocess": 1.138623003498651,
+          "inference": 137.26516700990032,
+          "postprocess": 0.4049339913763106
+        },
+        "observed_inference_shapes_this_call": [
+          [
+            1,
+            3,
+            480,
+            640
+          ]
+        ],
+        "dtype": "torch.float32",
+        "actual_CPU_threads": 1,
+        "first_model_predict_call": false,
+        "lower_threshold_boxes_not_live_Search_observations": true
+      },
+      {
+        "source_ns": 3740901000000,
+        "threshold": 0.3,
+        "ppm_path": "/tmp/cse180-validation/20261203-e7-nw-a956-01/camera/images/source_empty_3740901000000.ppm",
+        "ppm_sha256": "ea7171e387f511b1c4a79a27aaa9f9ecec1dbda8fef6382a6a547c50b969a7c1",
+        "live_processed_array_boxes_at0_5": [],
+        "offline_post_NMS_person_boxes": [],
+        "prediction_wall_ms": 132.91173400648404,
+        "model_speed_ms": {
+          "preprocess": 1.1500889959279448,
+          "inference": 130.57102300808765,
+          "postprocess": 0.9645509999245405
+        },
+        "observed_inference_shapes_this_call": [
+          [
+            1,
+            3,
+            480,
+            640
+          ]
+        ],
+        "dtype": "torch.float32",
+        "actual_CPU_threads": 1,
+        "first_model_predict_call": false,
+        "lower_threshold_boxes_not_live_Search_observations": true
+      },
+      {
+        "source_ns": 3741402000000,
+        "threshold": 0.3,
+        "ppm_path": "/tmp/cse180-validation/20261203-e7-nw-a956-01/camera/images/source_empty_3741402000000.ppm",
+        "ppm_sha256": "ea7171e387f511b1c4a79a27aaa9f9ecec1dbda8fef6382a6a547c50b969a7c1",
+        "live_processed_array_boxes_at0_5": [],
+        "offline_post_NMS_person_boxes": [],
+        "prediction_wall_ms": 133.33176598825958,
+        "model_speed_ms": {
+          "preprocess": 1.0627849987940863,
+          "inference": 130.83856098819524,
+          "postprocess": 1.0371600073995069
+        },
+        "observed_inference_shapes_this_call": [
+          [
+            1,
+            3,
+            480,
+            640
+          ]
+        ],
+        "dtype": "torch.float32",
+        "actual_CPU_threads": 1,
+        "first_model_predict_call": false,
+        "lower_threshold_boxes_not_live_Search_observations": true
+      },
+      {
+        "source_ns": 3741900000000,
+        "threshold": 0.3,
+        "ppm_path": "/tmp/cse180-validation/20261203-e7-nw-a956-01/camera/images/source_empty_3741900000000.ppm",
+        "ppm_sha256": "ea7171e387f511b1c4a79a27aaa9f9ecec1dbda8fef6382a6a547c50b969a7c1",
+        "live_processed_array_boxes_at0_5": [],
+        "offline_post_NMS_person_boxes": [],
+        "prediction_wall_ms": 139.1052649996709,
+        "model_speed_ms": {
+          "preprocess": 1.4476710057351738,
+          "inference": 136.27935000113212,
+          "postprocess": 1.0851469996850938
+        },
+        "observed_inference_shapes_this_call": [
+          [
+            1,
+            3,
+            480,
+            640
+          ]
+        ],
+        "dtype": "torch.float32",
+        "actual_CPU_threads": 1,
+        "first_model_predict_call": false,
+        "lower_threshold_boxes_not_live_Search_observations": true
+      },
+      {
+        "source_ns": 3742401000000,
+        "threshold": 0.3,
+        "ppm_path": "/tmp/cse180-validation/20261203-e7-nw-a956-01/camera/images/source_empty_3742401000000.ppm",
+        "ppm_sha256": "ea7171e387f511b1c4a79a27aaa9f9ecec1dbda8fef6382a6a547c50b969a7c1",
+        "live_processed_array_boxes_at0_5": [],
+        "offline_post_NMS_person_boxes": [],
+        "prediction_wall_ms": 161.71986200788524,
+        "model_speed_ms": {
+          "preprocess": 1.8903110030805692,
+          "inference": 157.64259100251365,
+          "postprocess": 1.8524980114307255
+        },
+        "observed_inference_shapes_this_call": [
+          [
+            1,
+            3,
+            480,
+            640
+          ]
+        ],
+        "dtype": "torch.float32",
+        "actual_CPU_threads": 1,
+        "first_model_predict_call": false,
+        "lower_threshold_boxes_not_live_Search_observations": true
+      },
+      {
+        "source_ns": 3742902000000,
+        "threshold": 0.3,
+        "ppm_path": "/tmp/cse180-validation/20261203-e7-nw-a956-01/camera/images/source_empty_3742902000000.ppm",
+        "ppm_sha256": "ea7171e387f511b1c4a79a27aaa9f9ecec1dbda8fef6382a6a547c50b969a7c1",
+        "live_processed_array_boxes_at0_5": [],
+        "offline_post_NMS_person_boxes": [],
+        "prediction_wall_ms": 147.82766699499916,
+        "model_speed_ms": {
+          "preprocess": 1.9538950000423938,
+          "inference": 145.05030900181737,
+          "postprocess": 0.4092719900654629
+        },
+        "observed_inference_shapes_this_call": [
+          [
+            1,
+            3,
+            480,
+            640
+          ]
+        ],
+        "dtype": "torch.float32",
+        "actual_CPU_threads": 1,
+        "first_model_predict_call": false,
+        "lower_threshold_boxes_not_live_Search_observations": true
+      },
+      {
+        "source_ns": 3743400000000,
+        "threshold": 0.3,
+        "ppm_path": "/tmp/cse180-validation/20261203-e7-nw-a956-01/camera/images/source_empty_3743400000000.ppm",
+        "ppm_sha256": "ea7171e387f511b1c4a79a27aaa9f9ecec1dbda8fef6382a6a547c50b969a7c1",
+        "live_processed_array_boxes_at0_5": [],
+        "offline_post_NMS_person_boxes": [],
+        "prediction_wall_ms": 133.57090100180358,
+        "model_speed_ms": {
+          "preprocess": 1.29232500330545,
+          "inference": 131.59684400307015,
+          "postprocess": 0.45802799286320806
+        },
+        "observed_inference_shapes_this_call": [
+          [
+            1,
+            3,
+            480,
+            640
+          ]
+        ],
+        "dtype": "torch.float32",
+        "actual_CPU_threads": 1,
+        "first_model_predict_call": false,
+        "lower_threshold_boxes_not_live_Search_observations": true
+      },
+      {
+        "source_ns": 3743901000000,
+        "threshold": 0.3,
+        "ppm_path": "/tmp/cse180-validation/20261203-e7-nw-a956-01/camera/images/source_empty_3743901000000.ppm",
+        "ppm_sha256": "ea7171e387f511b1c4a79a27aaa9f9ecec1dbda8fef6382a6a547c50b969a7c1",
+        "live_processed_array_boxes_at0_5": [],
+        "offline_post_NMS_person_boxes": [],
+        "prediction_wall_ms": 130.03056799061596,
+        "model_speed_ms": {
+          "preprocess": 1.5184960066108033,
+          "inference": 127.8489609976532,
+          "postprocess": 0.380883997422643
+        },
+        "observed_inference_shapes_this_call": [
+          [
+            1,
+            3,
+            480,
+            640
+          ]
+        ],
+        "dtype": "torch.float32",
+        "actual_CPU_threads": 1,
+        "first_model_predict_call": false,
+        "lower_threshold_boxes_not_live_Search_observations": true
+      },
+      {
+        "source_ns": 3744402000000,
+        "threshold": 0.3,
+        "ppm_path": "/tmp/cse180-validation/20261203-e7-nw-a956-01/camera/images/source_empty_3744402000000.ppm",
+        "ppm_sha256": "ea7171e387f511b1c4a79a27aaa9f9ecec1dbda8fef6382a6a547c50b969a7c1",
+        "live_processed_array_boxes_at0_5": [],
+        "offline_post_NMS_person_boxes": [],
+        "prediction_wall_ms": 128.3420469990233,
+        "model_speed_ms": {
+          "preprocess": 1.2512450048234314,
+          "inference": 126.2962049950147,
+          "postprocess": 0.5291099951136857
+        },
+        "observed_inference_shapes_this_call": [
+          [
+            1,
+            3,
+            480,
+            640
+          ]
+        ],
+        "dtype": "torch.float32",
+        "actual_CPU_threads": 1,
+        "first_model_predict_call": false,
+        "lower_threshold_boxes_not_live_Search_observations": true
+      },
+      {
+        "source_ns": 3744900000000,
+        "threshold": 0.3,
+        "ppm_path": "/tmp/cse180-validation/20261203-e7-nw-a956-01/camera/images/source_empty_3744900000000.ppm",
+        "ppm_sha256": "ea7171e387f511b1c4a79a27aaa9f9ecec1dbda8fef6382a6a547c50b969a7c1",
+        "live_processed_array_boxes_at0_5": [],
+        "offline_post_NMS_person_boxes": [],
+        "prediction_wall_ms": 142.39163699676283,
+        "model_speed_ms": {
+          "preprocess": 2.0381020003696904,
+          "inference": 139.54291099798866,
+          "postprocess": 0.5781149957329035
+        },
+        "observed_inference_shapes_this_call": [
+          [
+            1,
+            3,
+            480,
+            640
+          ]
+        ],
+        "dtype": "torch.float32",
+        "actual_CPU_threads": 1,
+        "first_model_predict_call": false,
+        "lower_threshold_boxes_not_live_Search_observations": true
+      },
+      {
+        "source_ns": 3745401000000,
+        "threshold": 0.3,
+        "ppm_path": "/tmp/cse180-validation/20261203-e7-nw-a956-01/camera/images/source_empty_3745401000000.ppm",
+        "ppm_sha256": "ea7171e387f511b1c4a79a27aaa9f9ecec1dbda8fef6382a6a547c50b969a7c1",
+        "live_processed_array_boxes_at0_5": [],
+        "offline_post_NMS_person_boxes": [],
+        "prediction_wall_ms": 148.16233000601642,
+        "model_speed_ms": {
+          "preprocess": 1.3715599925490096,
+          "inference": 146.21558200451545,
+          "postprocess": 0.34315399534534663
+        },
+        "observed_inference_shapes_this_call": [
+          [
+            1,
+            3,
+            480,
+            640
+          ]
+        ],
+        "dtype": "torch.float32",
+        "actual_CPU_threads": 1,
+        "first_model_predict_call": false,
+        "lower_threshold_boxes_not_live_Search_observations": true
+      },
+      {
+        "source_ns": 3745902000000,
+        "threshold": 0.3,
+        "ppm_path": "/tmp/cse180-validation/20261203-e7-nw-a956-01/camera/images/source_empty_3745902000000.ppm",
+        "ppm_sha256": "ea7171e387f511b1c4a79a27aaa9f9ecec1dbda8fef6382a6a547c50b969a7c1",
+        "live_processed_array_boxes_at0_5": [],
+        "offline_post_NMS_person_boxes": [],
+        "prediction_wall_ms": 156.1768929968821,
+        "model_speed_ms": {
+          "preprocess": 1.7493280029157177,
+          "inference": 153.19053799612448,
+          "postprocess": 0.7525200053351
+        },
+        "observed_inference_shapes_this_call": [
+          [
+            1,
+            3,
+            480,
+            640
+          ]
+        ],
+        "dtype": "torch.float32",
+        "actual_CPU_threads": 1,
+        "first_model_predict_call": false,
+        "lower_threshold_boxes_not_live_Search_observations": true
+      },
+      {
+        "source_ns": 3746400000000,
+        "threshold": 0.3,
+        "ppm_path": "/tmp/cse180-validation/20261203-e7-nw-a956-01/camera/images/source_empty_3746400000000.ppm",
+        "ppm_sha256": "ea7171e387f511b1c4a79a27aaa9f9ecec1dbda8fef6382a6a547c50b969a7c1",
+        "live_processed_array_boxes_at0_5": [],
+        "offline_post_NMS_person_boxes": [],
+        "prediction_wall_ms": 149.99618899310008,
+        "model_speed_ms": {
+          "preprocess": 1.720194995868951,
+          "inference": 146.8180539959576,
+          "postprocess": 0.9987950033973902
+        },
+        "observed_inference_shapes_this_call": [
+          [
+            1,
+            3,
+            480,
+            640
+          ]
+        ],
+        "dtype": "torch.float32",
+        "actual_CPU_threads": 1,
+        "first_model_predict_call": false,
+        "lower_threshold_boxes_not_live_Search_observations": true
+      },
+      {
+        "source_ns": 3746901000000,
+        "threshold": 0.3,
+        "ppm_path": "/tmp/cse180-validation/20261203-e7-nw-a956-01/camera/images/source_empty_3746901000000.ppm",
+        "ppm_sha256": "ea7171e387f511b1c4a79a27aaa9f9ecec1dbda8fef6382a6a547c50b969a7c1",
+        "live_processed_array_boxes_at0_5": [],
+        "offline_post_NMS_person_boxes": [],
+        "prediction_wall_ms": 155.0684120011283,
+        "model_speed_ms": {
+          "preprocess": 2.3686970089329407,
+          "inference": 151.68169200478587,
+          "postprocess": 0.6490459927590564
+        },
+        "observed_inference_shapes_this_call": [
+          [
+            1,
+            3,
+            480,
+            640
+          ]
+        ],
+        "dtype": "torch.float32",
+        "actual_CPU_threads": 1,
+        "first_model_predict_call": false,
+        "lower_threshold_boxes_not_live_Search_observations": true
+      },
+      {
+        "source_ns": 3737400000000,
+        "threshold": 0.1,
+        "ppm_path": "/tmp/cse180-validation/20261203-e7-nw-a956-01/camera/images/source_empty_3737400000000.ppm",
+        "ppm_sha256": "ea7171e387f511b1c4a79a27aaa9f9ecec1dbda8fef6382a6a547c50b969a7c1",
+        "live_processed_array_boxes_at0_5": [],
+        "offline_post_NMS_person_boxes": [],
+        "prediction_wall_ms": 142.16873499390204,
+        "model_speed_ms": {
+          "preprocess": 1.7769240075722337,
+          "inference": 139.07104899408296,
+          "postprocess": 0.9291049937019125
+        },
+        "observed_inference_shapes_this_call": [
+          [
+            1,
+            3,
+            480,
+            640
+          ]
+        ],
+        "dtype": "torch.float32",
+        "actual_CPU_threads": 1,
+        "first_model_predict_call": false,
+        "lower_threshold_boxes_not_live_Search_observations": true
+      },
+      {
+        "source_ns": 3737901000000,
+        "threshold": 0.1,
+        "ppm_path": "/tmp/cse180-validation/20261203-e7-nw-a956-01/camera/images/source_empty_3737901000000.ppm",
+        "ppm_sha256": "ea7171e387f511b1c4a79a27aaa9f9ecec1dbda8fef6382a6a547c50b969a7c1",
+        "live_processed_array_boxes_at0_5": [],
+        "offline_post_NMS_person_boxes": [],
+        "prediction_wall_ms": 150.6016460043611,
+        "model_speed_ms": {
+          "preprocess": 2.38283998623956,
+          "inference": 146.6765989898704,
+          "postprocess": 0.9764940041350201
+        },
+        "observed_inference_shapes_this_call": [
+          [
+            1,
+            3,
+            480,
+            640
+          ]
+        ],
+        "dtype": "torch.float32",
+        "actual_CPU_threads": 1,
+        "first_model_predict_call": false,
+        "lower_threshold_boxes_not_live_Search_observations": true
+      },
+      {
+        "source_ns": 3738402000000,
+        "threshold": 0.1,
+        "ppm_path": "/tmp/cse180-validation/20261203-e7-nw-a956-01/camera/images/source_empty_3738402000000.ppm",
+        "ppm_sha256": "ea7171e387f511b1c4a79a27aaa9f9ecec1dbda8fef6382a6a547c50b969a7c1",
+        "live_processed_array_boxes_at0_5": [],
+        "offline_post_NMS_person_boxes": [],
+        "prediction_wall_ms": 151.71892500075046,
+        "model_speed_ms": {
+          "preprocess": 2.1571280085481703,
+          "inference": 148.7351809919346,
+          "postprocess": 0.606945002800785
+        },
+        "observed_inference_shapes_this_call": [
+          [
+            1,
+            3,
+            480,
+            640
+          ]
+        ],
+        "dtype": "torch.float32",
+        "actual_CPU_threads": 1,
+        "first_model_predict_call": false,
+        "lower_threshold_boxes_not_live_Search_observations": true
+      },
+      {
+        "source_ns": 3738900000000,
+        "threshold": 0.1,
+        "ppm_path": "/tmp/cse180-validation/20261203-e7-nw-a956-01/camera/images/source_empty_3738900000000.ppm",
+        "ppm_sha256": "ea7171e387f511b1c4a79a27aaa9f9ecec1dbda8fef6382a6a547c50b969a7c1",
+        "live_processed_array_boxes_at0_5": [],
+        "offline_post_NMS_person_boxes": [],
+        "prediction_wall_ms": 152.33872400131077,
+        "model_speed_ms": {
+          "preprocess": 1.283724996028468,
+          "inference": 150.29380600026343,
+          "postprocess": 0.508257988258265
+        },
+        "observed_inference_shapes_this_call": [
+          [
+            1,
+            3,
+            480,
+            640
+          ]
+        ],
+        "dtype": "torch.float32",
+        "actual_CPU_threads": 1,
+        "first_model_predict_call": false,
+        "lower_threshold_boxes_not_live_Search_observations": true
+      },
+      {
+        "source_ns": 3739401000000,
+        "threshold": 0.1,
+        "ppm_path": "/tmp/cse180-validation/20261203-e7-nw-a956-01/camera/images/source_empty_3739401000000.ppm",
+        "ppm_sha256": "ea7171e387f511b1c4a79a27aaa9f9ecec1dbda8fef6382a6a547c50b969a7c1",
+        "live_processed_array_boxes_at0_5": [],
+        "offline_post_NMS_person_boxes": [],
+        "prediction_wall_ms": 151.80026699090376,
+        "model_speed_ms": {
+          "preprocess": 1.6167110006790608,
+          "inference": 149.48943100171164,
+          "postprocess": 0.45629699889104813
+        },
+        "observed_inference_shapes_this_call": [
+          [
+            1,
+            3,
+            480,
+            640
+          ]
+        ],
+        "dtype": "torch.float32",
+        "actual_CPU_threads": 1,
+        "first_model_predict_call": false,
+        "lower_threshold_boxes_not_live_Search_observations": true
+      },
+      {
+        "source_ns": 3739902000000,
+        "threshold": 0.1,
+        "ppm_path": "/tmp/cse180-validation/20261203-e7-nw-a956-01/camera/images/source_empty_3739902000000.ppm",
+        "ppm_sha256": "ea7171e387f511b1c4a79a27aaa9f9ecec1dbda8fef6382a6a547c50b969a7c1",
+        "live_processed_array_boxes_at0_5": [],
+        "offline_post_NMS_person_boxes": [],
+        "prediction_wall_ms": 150.17140000418294,
+        "model_speed_ms": {
+          "preprocess": 1.0825799981830642,
+          "inference": 148.31469699856825,
+          "postprocess": 0.5326810060068965
+        },
+        "observed_inference_shapes_this_call": [
+          [
+            1,
+            3,
+            480,
+            640
+          ]
+        ],
+        "dtype": "torch.float32",
+        "actual_CPU_threads": 1,
+        "first_model_predict_call": false,
+        "lower_threshold_boxes_not_live_Search_observations": true
+      },
+      {
+        "source_ns": 3740400000000,
+        "threshold": 0.1,
+        "ppm_path": "/tmp/cse180-validation/20261203-e7-nw-a956-01/camera/images/source_empty_3740400000000.ppm",
+        "ppm_sha256": "ea7171e387f511b1c4a79a27aaa9f9ecec1dbda8fef6382a6a547c50b969a7c1",
+        "live_processed_array_boxes_at0_5": [],
+        "offline_post_NMS_person_boxes": [],
+        "prediction_wall_ms": 144.4510010041995,
+        "model_speed_ms": {
+          "preprocess": 1.8837800016626716,
+          "inference": 140.53283000248484,
+          "postprocess": 1.175256009446457
+        },
+        "observed_inference_shapes_this_call": [
+          [
+            1,
+            3,
+            480,
+            640
+          ]
+        ],
+        "dtype": "torch.float32",
+        "actual_CPU_threads": 1,
+        "first_model_predict_call": false,
+        "lower_threshold_boxes_not_live_Search_observations": true
+      },
+      {
+        "source_ns": 3740901000000,
+        "threshold": 0.1,
+        "ppm_path": "/tmp/cse180-validation/20261203-e7-nw-a956-01/camera/images/source_empty_3740901000000.ppm",
+        "ppm_sha256": "ea7171e387f511b1c4a79a27aaa9f9ecec1dbda8fef6382a6a547c50b969a7c1",
+        "live_processed_array_boxes_at0_5": [],
+        "offline_post_NMS_person_boxes": [],
+        "prediction_wall_ms": 143.21439899504185,
+        "model_speed_ms": {
+          "preprocess": 1.4428899885388091,
+          "inference": 140.9968929947354,
+          "postprocess": 0.5102289869682863
+        },
+        "observed_inference_shapes_this_call": [
+          [
+            1,
+            3,
+            480,
+            640
+          ]
+        ],
+        "dtype": "torch.float32",
+        "actual_CPU_threads": 1,
+        "first_model_predict_call": false,
+        "lower_threshold_boxes_not_live_Search_observations": true
+      },
+      {
+        "source_ns": 3741402000000,
+        "threshold": 0.1,
+        "ppm_path": "/tmp/cse180-validation/20261203-e7-nw-a956-01/camera/images/source_empty_3741402000000.ppm",
+        "ppm_sha256": "ea7171e387f511b1c4a79a27aaa9f9ecec1dbda8fef6382a6a547c50b969a7c1",
+        "live_processed_array_boxes_at0_5": [],
+        "offline_post_NMS_person_boxes": [],
+        "prediction_wall_ms": 144.93062999099493,
+        "model_speed_ms": {
+          "preprocess": 1.3653210044139996,
+          "inference": 142.35496500623412,
+          "postprocess": 0.9841480059549212
+        },
+        "observed_inference_shapes_this_call": [
+          [
+            1,
+            3,
+            480,
+            640
+          ]
+        ],
+        "dtype": "torch.float32",
+        "actual_CPU_threads": 1,
+        "first_model_predict_call": false,
+        "lower_threshold_boxes_not_live_Search_observations": true
+      },
+      {
+        "source_ns": 3741900000000,
+        "threshold": 0.1,
+        "ppm_path": "/tmp/cse180-validation/20261203-e7-nw-a956-01/camera/images/source_empty_3741900000000.ppm",
+        "ppm_sha256": "ea7171e387f511b1c4a79a27aaa9f9ecec1dbda8fef6382a6a547c50b969a7c1",
+        "live_processed_array_boxes_at0_5": [],
+        "offline_post_NMS_person_boxes": [],
+        "prediction_wall_ms": 143.70697899721563,
+        "model_speed_ms": {
+          "preprocess": 1.1376789916539565,
+          "inference": 141.7942400003085,
+          "postprocess": 0.5736409948440269
+        },
+        "observed_inference_shapes_this_call": [
+          [
+            1,
+            3,
+            480,
+            640
+          ]
+        ],
+        "dtype": "torch.float32",
+        "actual_CPU_threads": 1,
+        "first_model_predict_call": false,
+        "lower_threshold_boxes_not_live_Search_observations": true
+      },
+      {
+        "source_ns": 3742401000000,
+        "threshold": 0.1,
+        "ppm_path": "/tmp/cse180-validation/20261203-e7-nw-a956-01/camera/images/source_empty_3742401000000.ppm",
+        "ppm_sha256": "ea7171e387f511b1c4a79a27aaa9f9ecec1dbda8fef6382a6a547c50b969a7c1",
+        "live_processed_array_boxes_at0_5": [],
+        "offline_post_NMS_person_boxes": [],
+        "prediction_wall_ms": 126.10040299477987,
+        "model_speed_ms": {
+          "preprocess": 1.4163279993226752,
+          "inference": 123.83259700436611,
+          "postprocess": 0.6388000037986785
+        },
+        "observed_inference_shapes_this_call": [
+          [
+            1,
+            3,
+            480,
+            640
+          ]
+        ],
+        "dtype": "torch.float32",
+        "actual_CPU_threads": 1,
+        "first_model_predict_call": false,
+        "lower_threshold_boxes_not_live_Search_observations": true
+      },
+      {
+        "source_ns": 3742902000000,
+        "threshold": 0.1,
+        "ppm_path": "/tmp/cse180-validation/20261203-e7-nw-a956-01/camera/images/source_empty_3742902000000.ppm",
+        "ppm_sha256": "ea7171e387f511b1c4a79a27aaa9f9ecec1dbda8fef6382a6a547c50b969a7c1",
+        "live_processed_array_boxes_at0_5": [],
+        "offline_post_NMS_person_boxes": [],
+        "prediction_wall_ms": 142.48997400864027,
+        "model_speed_ms": {
+          "preprocess": 1.270414999453351,
+          "inference": 140.485241994611,
+          "postprocess": 0.5112100043334067
+        },
+        "observed_inference_shapes_this_call": [
+          [
+            1,
+            3,
+            480,
+            640
+          ]
+        ],
+        "dtype": "torch.float32",
+        "actual_CPU_threads": 1,
+        "first_model_predict_call": false,
+        "lower_threshold_boxes_not_live_Search_observations": true
+      },
+      {
+        "source_ns": 3743400000000,
+        "threshold": 0.1,
+        "ppm_path": "/tmp/cse180-validation/20261203-e7-nw-a956-01/camera/images/source_empty_3743400000000.ppm",
+        "ppm_sha256": "ea7171e387f511b1c4a79a27aaa9f9ecec1dbda8fef6382a6a547c50b969a7c1",
+        "live_processed_array_boxes_at0_5": [],
+        "offline_post_NMS_person_boxes": [],
+        "prediction_wall_ms": 145.71681400411762,
+        "model_speed_ms": {
+          "preprocess": 1.1798110062954947,
+          "inference": 143.73805800278205,
+          "postprocess": 0.5857950018253177
+        },
+        "observed_inference_shapes_this_call": [
+          [
+            1,
+            3,
+            480,
+            640
+          ]
+        ],
+        "dtype": "torch.float32",
+        "actual_CPU_threads": 1,
+        "first_model_predict_call": false,
+        "lower_threshold_boxes_not_live_Search_observations": true
+      },
+      {
+        "source_ns": 3743901000000,
+        "threshold": 0.1,
+        "ppm_path": "/tmp/cse180-validation/20261203-e7-nw-a956-01/camera/images/source_empty_3743901000000.ppm",
+        "ppm_sha256": "ea7171e387f511b1c4a79a27aaa9f9ecec1dbda8fef6382a6a547c50b969a7c1",
+        "live_processed_array_boxes_at0_5": [],
+        "offline_post_NMS_person_boxes": [],
+        "prediction_wall_ms": 149.23404999717604,
+        "model_speed_ms": {
+          "preprocess": 1.2105070054531097,
+          "inference": 147.32950800680555,
+          "postprocess": 0.4743790050270036
+        },
+        "observed_inference_shapes_this_call": [
+          [
+            1,
+            3,
+            480,
+            640
+          ]
+        ],
+        "dtype": "torch.float32",
+        "actual_CPU_threads": 1,
+        "first_model_predict_call": false,
+        "lower_threshold_boxes_not_live_Search_observations": true
+      },
+      {
+        "source_ns": 3744402000000,
+        "threshold": 0.1,
+        "ppm_path": "/tmp/cse180-validation/20261203-e7-nw-a956-01/camera/images/source_empty_3744402000000.ppm",
+        "ppm_sha256": "ea7171e387f511b1c4a79a27aaa9f9ecec1dbda8fef6382a6a547c50b969a7c1",
+        "live_processed_array_boxes_at0_5": [],
+        "offline_post_NMS_person_boxes": [],
+        "prediction_wall_ms": 143.6192069959361,
+        "model_speed_ms": {
+          "preprocess": 1.133942001615651,
+          "inference": 141.77619499969296,
+          "postprocess": 0.507199001731351
+        },
+        "observed_inference_shapes_this_call": [
+          [
+            1,
+            3,
+            480,
+            640
+          ]
+        ],
+        "dtype": "torch.float32",
+        "actual_CPU_threads": 1,
+        "first_model_predict_call": false,
+        "lower_threshold_boxes_not_live_Search_observations": true
+      },
+      {
+        "source_ns": 3744900000000,
+        "threshold": 0.1,
+        "ppm_path": "/tmp/cse180-validation/20261203-e7-nw-a956-01/camera/images/source_empty_3744900000000.ppm",
+        "ppm_sha256": "ea7171e387f511b1c4a79a27aaa9f9ecec1dbda8fef6382a6a547c50b969a7c1",
+        "live_processed_array_boxes_at0_5": [],
+        "offline_post_NMS_person_boxes": [],
+        "prediction_wall_ms": 148.37026099849027,
+        "model_speed_ms": {
+          "preprocess": 1.143150991993025,
+          "inference": 146.43856200564187,
+          "postprocess": 0.578267005039379
+        },
+        "observed_inference_shapes_this_call": [
+          [
+            1,
+            3,
+            480,
+            640
+          ]
+        ],
+        "dtype": "torch.float32",
+        "actual_CPU_threads": 1,
+        "first_model_predict_call": false,
+        "lower_threshold_boxes_not_live_Search_observations": true
+      },
+      {
+        "source_ns": 3745401000000,
+        "threshold": 0.1,
+        "ppm_path": "/tmp/cse180-validation/20261203-e7-nw-a956-01/camera/images/source_empty_3745401000000.ppm",
+        "ppm_sha256": "ea7171e387f511b1c4a79a27aaa9f9ecec1dbda8fef6382a6a547c50b969a7c1",
+        "live_processed_array_boxes_at0_5": [],
+        "offline_post_NMS_person_boxes": [],
+        "prediction_wall_ms": 137.5560340093216,
+        "model_speed_ms": {
+          "preprocess": 1.3816889986628667,
+          "inference": 135.10577801207546,
+          "postprocess": 0.7984230032889172
+        },
+        "observed_inference_shapes_this_call": [
+          [
+            1,
+            3,
+            480,
+            640
+          ]
+        ],
+        "dtype": "torch.float32",
+        "actual_CPU_threads": 1,
+        "first_model_predict_call": false,
+        "lower_threshold_boxes_not_live_Search_observations": true
+      },
+      {
+        "source_ns": 3745902000000,
+        "threshold": 0.1,
+        "ppm_path": "/tmp/cse180-validation/20261203-e7-nw-a956-01/camera/images/source_empty_3745902000000.ppm",
+        "ppm_sha256": "ea7171e387f511b1c4a79a27aaa9f9ecec1dbda8fef6382a6a547c50b969a7c1",
+        "live_processed_array_boxes_at0_5": [],
+        "offline_post_NMS_person_boxes": [],
+        "prediction_wall_ms": 131.24966699979268,
+        "model_speed_ms": {
+          "preprocess": 2.80357500014361,
+          "inference": 127.64321098802611,
+          "postprocess": 0.41981699177995324
+        },
+        "observed_inference_shapes_this_call": [
+          [
+            1,
+            3,
+            480,
+            640
+          ]
+        ],
+        "dtype": "torch.float32",
+        "actual_CPU_threads": 1,
+        "first_model_predict_call": false,
+        "lower_threshold_boxes_not_live_Search_observations": true
+      },
+      {
+        "source_ns": 3746400000000,
+        "threshold": 0.1,
+        "ppm_path": "/tmp/cse180-validation/20261203-e7-nw-a956-01/camera/images/source_empty_3746400000000.ppm",
+        "ppm_sha256": "ea7171e387f511b1c4a79a27aaa9f9ecec1dbda8fef6382a6a547c50b969a7c1",
+        "live_processed_array_boxes_at0_5": [],
+        "offline_post_NMS_person_boxes": [],
+        "prediction_wall_ms": 140.5579209967982,
+        "model_speed_ms": {
+          "preprocess": 1.0995049960911274,
+          "inference": 138.79685300344136,
+          "postprocess": 0.46132800343912095
+        },
+        "observed_inference_shapes_this_call": [
+          [
+            1,
+            3,
+            480,
+            640
+          ]
+        ],
+        "dtype": "torch.float32",
+        "actual_CPU_threads": 1,
+        "first_model_predict_call": false,
+        "lower_threshold_boxes_not_live_Search_observations": true
+      },
+      {
+        "source_ns": 3746901000000,
+        "threshold": 0.1,
+        "ppm_path": "/tmp/cse180-validation/20261203-e7-nw-a956-01/camera/images/source_empty_3746901000000.ppm",
+        "ppm_sha256": "ea7171e387f511b1c4a79a27aaa9f9ecec1dbda8fef6382a6a547c50b969a7c1",
+        "live_processed_array_boxes_at0_5": [],
+        "offline_post_NMS_person_boxes": [],
+        "prediction_wall_ms": 150.2582499961136,
+        "model_speed_ms": {
+          "preprocess": 1.2440089922165498,
+          "inference": 148.3122000063304,
+          "postprocess": 0.4892230062978342
+        },
+        "observed_inference_shapes_this_call": [
+          [
+            1,
+            3,
+            480,
+            640
+          ]
+        ],
+        "dtype": "torch.float32",
+        "actual_CPU_threads": 1,
+        "first_model_predict_call": false,
+        "lower_threshold_boxes_not_live_Search_observations": true
+      }
+    ],
+    "actual_visual_review": {
+      "scope": "Review ofactualOFFLINEh7 outputs only; no liveparameterchange orrangeclaim",
+      "all60actualpredictions_complete": true,
+      "thresholds": [
+        0.5,
+        0.3,
+        0.1
+      ],
+      "candidateboxes_each_threshold": [
+        0,
+        0,
+        0
+      ],
+      "emitted_falsecandidate_boxes_each_threshold": [
+        0,
+        0,
+        0
+      ],
+      "falsepositive_rate_over_visible_truths_measured": false,
+      "privatefixture_candidates_each_threshold": [
+        0,
+        0,
+        0
+      ],
+      "unique_source_pixel_inputs": 1,
+      "twenty_distinct_headers_not_independent_visual_trials": true,
+      "sourceimage_visual_note": "Viewed all20-imagecontactsheet atconf.1: shelving, narrowblue/body-like sliver atprojectedregion; fullbodyvisibility/occlusionfraction unverified. No modelcandidateexists tolabel asactualfalsebox.",
+      "whole_capture107boxes_individually_visually_labelled": false,
+      "threshold_adoption_supported": false,
+      "live_Search_below0_5_verified": false,
+      "E7_PASS": false
+    },
+    "source_image": {
+      "scope": "Lossless formatconversion of actual firsth7 sourcePPM; no annotation/contentediting",
+      "source_ns": 3737400000000,
+      "frame": {
+        "array_frame": "oakd_rgb_camera_optical_frame",
+        "array_source_ns": 3737400000000,
+        "arrival_clock_ns": 3737715000000,
+        "arrival_latency_sim_sec": 0.315,
+        "arrival_wall_sec": 538.20105617,
+        "boxes": [],
+        "capture_empty_arrays_policy": true,
+        "empty_detection_array": true,
+        "encoding": "rgb8",
+        "exact_header_match": true,
+        "file": "images/source_empty_3737400000000.ppm",
+        "frame": "oakd_rgb_camera_optical_frame",
+        "height": 240,
+        "is_bigendian": 0,
+        "ppm_bytes": 230415,
+        "ppm_sha256": "ea7171e387f511b1c4a79a27aaa9f9ecec1dbda8fef6382a6a547c50b969a7c1",
+        "saved_clock_ns": 3737724000000,
+        "source_context_identity": "e57fb8a43fe23562412ff718834a2e56304d10d3723f7a3d08b9b60bb4c716ba",
+        "source_ns": 3737400000000,
+        "step": 960,
+        "width": 320,
+        "raw_rgb_join": true,
+        "raw_array_join": true,
+        "credited_pose": {
+          "angular_speed": 0.0,
+          "base_transform_at_image": {
+            "rotation_xyzw": [
+              0.0,
+              0.0,
+              -0.3666754321262361,
+              0.9303489278088292
+            ],
+            "translation": [
+              -10.951254183383599,
+              24.032646402226074,
+              0.0
+            ]
+          },
+          "linear_speed": 0.0,
+          "optical_transform_at_image": {
+            "rotation_xyzw": [
+              0.28183674784129675,
+              -0.6485121799675326,
+              0.6485121799675326,
+              -0.28183674784129675
+            ],
+            "translation": [
+              -10.994827639378622,
+              24.073309824765868,
+              0.24352999999999997
+            ]
+          },
+          "source_ns": 3737400000000,
+          "source_time_3d_tf_available": true,
+          "x": -10.951254183383599,
+          "y": 24.032646402226074,
+          "yaw": -0.7508660593079098,
+          "waypoint": 1,
+          "heading": 7
+        }
+      },
+      "original_ppm": "/tmp/cse180-validation/20261203-e7-nw-a956-01/camera/images/source_empty_3737400000000.ppm",
+      "png": "/MRTP/CSE180/src/CSE_180_Project/docs/assets/e7-nw-heading7-20261203.png",
+      "png_sha256": "2d3a9f8219aeb8e2a99a8deabec0e61c5e0d0eefd5fa975d019b6ee8f7138c4d",
+      "decoded_pixels_equal": true
+    },
+    "live_NN_and_Search_thresholds_unchanged": 0.5,
+    "live_acceptance_below0_5_claimed": false,
+    "threshold_adoption_justified": false
+  },
+  "limitations": {
+    "privatefixture_recognized": false,
+    "actual_extra_confirmed_track_count": 0,
+    "fullmissions_completed": 0,
+    "E7_PASS": false,
+    "complete_coverage": false,
+    "actual_RViz_positive_marker_proof": false,
+    "sourceTF_upstream_cause_known": false,
+    "wallclock_jump_or_host_suspend_cause_proved": false,
+    "recognition_range_reliability_proved": false,
+    "whole_trace_lossless": false,
+    "old_Stop38failedharness_and8afailedrepeat_preserved": true,
+    "knownpositions_only_validation": true
+  },
+  "artifacts": [
+    {
+      "path": "/tmp/cse180-e7-nw-a956-closed-analysis-20261203/final-review-manifest.json",
+      "bytes": 60204,
+      "sha256": "d0d525b214eb551b50f26ec3e6ad8c871187e9c8539a4ccd05d8ecd17bcc3f86"
+    },
+    {
+      "path": "/tmp/cse180-e7-nw-a956-closed-analysis-20261203/summary.json",
+      "bytes": 4987,
+      "sha256": "a403f2310e0e19d8d94ce57714419abbc0f0a9b2e9e493eea543dcabb458d239"
+    },
+    {
+      "path": "/tmp/cse180-e7-nw-a956-closed-analysis-20261203/report/analysis.json",
+      "bytes": 596094,
+      "sha256": "88bf58283da69a9fa4d777ddbd855232ba272e0a4ffc6c67acf70930c65f6b96"
+    },
+    {
+      "path": "/tmp/cse180-e7-nw-a956-closed-analysis-20261203/native-geometry.json",
+      "bytes": 807916,
+      "sha256": "c6fef7af2c0333f5ccc1333b035bbcf0ea6687fb6cb1d5daf97555c120c5a5df"
+    },
+    {
+      "path": "/tmp/cse180-e7-nw-a956-closed-analysis-20261203/people-score.json",
+      "bytes": 112639,
+      "sha256": "96ab6648e0b5dcd0c5d0b3822faa50918a744aa1891d471734e007a106e41b0e"
+    },
+    {
+      "path": "/tmp/cse180-e7-nw-a956-closed-analysis-20261203/people-score.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-e7-nw-a956-closed-analysis-20261203/independent-seven-restore.json",
+      "bytes": 218,
+      "sha256": "2ab4139ec5b8af7f92b7cdb98c0e7c22f7551ff8145a02240e4b977ae0642692"
+    },
+    {
+      "path": "/tmp/cse180-e7-nw-a956-closed-analysis-20261203/derivative-closed-before-SQL.json",
+      "bytes": 152,
+      "sha256": "15cfe3b70778a3329d5dfb8ea6308b2b30ade1d023742620ba896f09cdc875c9"
+    },
+    {
+      "path": "/tmp/cse180-e7-nw-a956-closed-analysis-20261203/closed-after-convert.json",
+      "bytes": 525,
+      "sha256": "872e376d363e5ed249e393bf97ae892aee2eedd30a0b36c742ed7db4f2e11553"
+    },
+    {
+      "path": "/tmp/cse180-e7-nw-threshold-results-20261203/results.json",
+      "bytes": 56052,
+      "sha256": "b31af0dc804fe244cabea6cfb6eed7eb091a08755f2d85b26f1f381378ba2a84"
+    },
+    {
+      "path": "/tmp/cse180-e7-nw-threshold-results-20261203/visual-review.json",
+      "bytes": 952,
+      "sha256": "9918c14afe153f346817b745d68d09bbd134b52d7d067f51888e6e76238828d6"
+    },
+    {
+      "path": "/tmp/cse180-e7-nw-threshold-results-20261203/first-source-image.json",
+      "bytes": 2239,
+      "sha256": "c300eb149082feececbcda6f5f04250d4b19904aa782e2b5228e5184bfcebdb7"
+    },
+    {
+      "path": "/tmp/cse180-e7-nw-threshold-results-20261203/final-review-manifest.json",
+      "bytes": 1505,
+      "sha256": "e9add5b06bc13668739ac4d7619eaede23f7c7679b650ac67e0cb5da5b327443"
+    },
+    {
+      "path": "/tmp/cse180-e7-nw-return-tf-diagnosis-20261203/result.json",
+      "bytes": 7319,
+      "sha256": "c700db98558244fd656dc14521f8b801fea926e66490cf0eebc8da27619dd84c"
+    },
+    {
+      "path": "/tmp/cse180-e7-nw-return-tf-diagnosis-20261203/final-review-manifest.json",
+      "bytes": 478,
+      "sha256": "fa6e5ba67b2b384b5da8a419bc5f2b959172a6294dec8a14bbeadb6fc3366fb0"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-e7-nw-a956-01/hold.json",
+      "bytes": 300269,
+      "sha256": "5bff9d34f5b3233d3402fa03c7fc370d147d939d7293253fe8d598b6a547b6ee"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-e7-nw-a956-01/hold.json.events.jsonl",
+      "bytes": 334925,
+      "sha256": "362829ff4b77f17a0146354e4668f129f3b12614b704bbb05967714a07d08b8b"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-e7-nw-a956-01/protocol.json",
+      "bytes": 3894,
+      "sha256": "c61351463899b3fef082be55bbfaa3982d4ef87c83c4cb60591e846f76d1bc82"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-e7-nw-a956-01/root-review.json",
+      "bytes": 3271,
+      "sha256": "6bac514fb030288b4b66ca5b9f87035780f1faa3a5568c6364d69a906fcbf6fc"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-e7-nw-a956-01/recorder.log",
+      "bytes": 5255,
+      "sha256": "b91753db102d86a84a0a28a2187efcde358115d711ec7b6bf3214191c65be652"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-e7-nw-a956-01/stopped-odom.json",
+      "bytes": 153988,
+      "sha256": "89da7aa4352ea7286fb4951bc9d543b3fc2a78096a1bbb56e3a6f2ebeb859a51"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-e7-nw-a956-01/stopped-odom.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-e7-nw-a956-01/controller-after.yaml",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-e7-nw-a956-01/controller-after.stderr",
+      "bytes": 15,
+      "sha256": "d2ec1b6927ff2b5ace76dd3d8eac2fa0f0843a120277206a95189014eb45113f"
+    },
+    {
+      "path": "/tmp/cse180-e7-nw-threshold-run-20261203.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-e7-nw-threshold-run-20261203.log",
+      "bytes": 1841,
+      "sha256": "302e70355cae8d04e99b0da9254c2ccd80d53bd81a505ac556aff8a79137b7d8"
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/assets/e7-nw-heading7-20261203.png",
+      "bytes": 79156,
+      "sha256": "2d3a9f8219aeb8e2a99a8deabec0e61c5e0d0eefd5fa975d019b6ee8f7138c4d"
+    },
+    {
+      "path": "/tmp/cse180-nw-public-packet-20261203.py",
+      "bytes": 7082,
+      "sha256": "340db7851b939fb9f5f8ab30d3531104c5a73d4792e60555c5ea57bbbb56566c"
+    }
+  ]
+}

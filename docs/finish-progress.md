@@ -13,7 +13,7 @@ runs and use a new evidence path for each attempt.
 | Combined unknown-person/second-home search | **0 completed**; declared five-person full run pending. |
 | Controlled fault scenarios | Historical713 **F1 passed** with8-view/home recovery; its credited-image native error reached0.284697m. That diagnostic is retained. Fault groups need currenta956b5b7 evidence; earlier source results remain historical. |
 | Obstacle and close-pair scenarios | Required observed checks pending. |
-| Coverage | Current74-stop geometry retains3496 nominal misses/3.1464m² and unresolved continuous/3D/recognition scope. The exterior-domain review accounts for10 cells conditionally; it does not change the generic denominator or establish complete coverage. Actual Stop38 missed the northern fixture; a geometry-selected northwest diagnostic is running privately. The84-stop proposal remains unadopted. |
+| Coverage | Current74-stop geometry retains3496 nominal misses/3.1464m² and unresolved continuous/3D/recognition scope. The [gap audit](coverage-gap-audit-20261203.md) conditionally accounts for the nominal cells without changing that denominator. Both Stop38 and the private northwest test missed the northern fixture. Neither the75-stop northwest nor84-stop proposal is adopted. |
 | Final PDF | Required actual full-mission table and final rendered PDF pending. |
 | Whole-workspace ZIP | Six-package UNFINISHED checkpoint ZIP verified; separate extracted build passed all6 packages in21m32s atd7a069b7. Final PDF/submission G3 remain pending. |
 | Final acceptance | Candidatea956b5b7 automated mode passed, with7/34 gates PASS and27 required checks not passed. Overall acceptance remainsINCOMPLETE; automated-mode exit0 does not certify the required live observations. |
@@ -78,6 +78,20 @@ from a terminal-recorder race. Northern160credited arrays had0boxes;9later
 return detections were default-standing and were fenced from Search.
 [Closed evidence](e7-north-stop38-visibility-20261203.md) supports shelf
 occlusion rather than range/FOV/depth shortage. The preexisting geometry
-proposal northwest point is undergoing the private
-[predeclared diagnostic](northwest-viewpoint-protocol-20261203.md); production74stops stay
-unchanged and no E7/coverage pass is claimed. Full-route, faults, coverage, report and final ZIP remain required.
+proposal northwest point completed its private
+[predeclared diagnostic](northwest-viewpoint-protocol-20261203.md): all8headings/
+160sources were collected, but the fixture was missed and return failed at
+`current_and_image_time_tf`. The default walking track had0.258579m error and
+no extras across the three validation truths. Offline confidence0.5/0.3/0.1
+each produced0/20heading7candidates from one unique pixel appearance. The
+[closed record](e7-nw-validation-20261203.md) retains575raw transport losses,
+failed cleanup and unverified home. Production74stops and confidence0.5 remain
+unchanged; no E7/coverage pass is claimed.
+
+The impaired old world was subsequently stopped with zero owned survivors,
+after verified private-fixture removal. A fresh a956 default world now uses a
+separate clock epoch and normal launch prior; its initialization does not repair
+the failed old-world restoration. Independent basic faults and the default full
+mission can collect their own evidence while coverage remains pending. Both
+full missions, positive-input faults, coverage resolution, report and final ZIP
+remain required.
