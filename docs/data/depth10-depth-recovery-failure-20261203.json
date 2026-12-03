@@ -1,0 +1,849 @@
+{
+  "schema_version": 1,
+  "kind": "closed_failed_fault_and_recovery_diagnostic",
+  "source_identity": "9df914eff7fb3b392d304bee9d4e5b49290f95eeb15444d72a981e563c8bdb82",
+  "F3_fault_and_recovery_PASS": false,
+  "actual_case_owner_exit": 1,
+  "actual_case_owner_survivors": 0,
+  "scope": "Actual closed F3-02; earlier startup failure and all failed recovery outcomes remain unchanged. No new acceptance registration.",
+  "main_and_recovery": {
+    "main": {
+      "status": "failed",
+      "reason": "live_rgb_depth_calibration_detector",
+      "views_completed": 0,
+      "views_required": 8,
+      "wall_duration": 15.702958447,
+      "sim_duration": 12.576,
+      "start_sim_ns": 21251679000000,
+      "end_sim_ns": 21264255000000,
+      "home_navigation_action_succeeded": false,
+      "return_record": {
+        "action_result": "unverified",
+        "xy_error": -1.0,
+        "yaw_error": -1.0
+      },
+      "cleanup": {
+        "cancellation_responses_received": true,
+        "nav2_parameters_restored": true,
+        "worker_reaped": true
+      },
+      "stopped_self_reported": true,
+      "all_seven_restored": true,
+      "exits": {
+        "mission": "1",
+        "recorder": "0",
+        "native-poses": "0",
+        "camera": "0"
+      },
+      "actions": [
+        {
+          "action": "navigate",
+          "heading": 0,
+          "outcome": "success",
+          "target": {
+            "position_tolerance_m": 0.25,
+            "x": -4.5,
+            "y": -12.5,
+            "yaw": 1.571
+          },
+          "wall_sec": 5.218420817,
+          "waypoint": 1
+        }
+      ],
+      "processing_records": [
+        {
+          "age_sim_sec": 0.306,
+          "arrival_ns": 21252207000000,
+          "source_ns": 21251901000000,
+          "state": "traveling"
+        },
+        {
+          "age_sim_sec": 0.315,
+          "arrival_ns": 21252717000000,
+          "source_ns": 21252402000000,
+          "state": "traveling"
+        },
+        {
+          "age_sim_sec": 0.30000000000000004,
+          "arrival_ns": 21253200000000,
+          "source_ns": 21252900000000,
+          "state": "traveling"
+        },
+        {
+          "age_sim_sec": 0.28200000000000003,
+          "arrival_ns": 21253683000000,
+          "source_ns": 21253401000000,
+          "state": "traveling"
+        },
+        {
+          "age_sim_sec": 0.336,
+          "arrival_ns": 21254238000000,
+          "source_ns": 21253902000000,
+          "state": "traveling"
+        },
+        {
+          "age_sim_sec": 0.28800000000000003,
+          "arrival_ns": 21254688000000,
+          "source_ns": 21254400000000,
+          "state": "traveling"
+        },
+        {
+          "age_sim_sec": 0.36600000000000005,
+          "arrival_ns": 21255267000000,
+          "source_ns": 21254901000000,
+          "state": "traveling"
+        },
+        {
+          "age_sim_sec": 0.35100000000000003,
+          "arrival_ns": 21255753000000,
+          "source_ns": 21255402000000,
+          "state": "traveling"
+        },
+        {
+          "age_sim_sec": 0.33,
+          "arrival_ns": 21256230000000,
+          "source_ns": 21255900000000,
+          "state": "traveling"
+        },
+        {
+          "age_sim_sec": 0.35700000000000004,
+          "arrival_ns": 21256758000000,
+          "source_ns": 21256401000000,
+          "state": "settling"
+        }
+      ],
+      "processing_age_sim_sec": {
+        "count": 10,
+        "minimum": 0.28200000000000003,
+        "median": 0.3225,
+        "maximum": 0.36600000000000005
+      },
+      "camera": {
+        "captured_images": 42,
+        "nonempty_images": 42,
+        "empty_images": 0,
+        "latency_sim_sec": {
+          "count": 42,
+          "minimum": 0.24300000000000002,
+          "median": 0.2745,
+          "maximum": 0.453
+        },
+        "dropped_by_reason": {},
+        "recording_only_pass": true,
+        "recording_status": "complete_after_matching_terminal",
+        "all_saved_PPM_hashes_and_headers_verified": true
+      }
+    },
+    "recovery": {
+      "status": "failed",
+      "reason": "view_evidence_timeout_collecting",
+      "views_completed": 2,
+      "views_required": 8,
+      "wall_duration": 68.301512978,
+      "sim_duration": 61.416000000000004,
+      "start_sim_ns": 21309168000000,
+      "end_sim_ns": 21370584000000,
+      "home_navigation_action_succeeded": false,
+      "return_record": {
+        "action_result": "unverified",
+        "xy_error": -1.0,
+        "yaw_error": -1.0
+      },
+      "cleanup": {
+        "cancellation_responses_received": true,
+        "nav2_parameters_restored": true,
+        "worker_reaped": true
+      },
+      "stopped_self_reported": true,
+      "all_seven_restored": true,
+      "exits": {
+        "mission": "1",
+        "recorder": "0",
+        "native-poses": "0",
+        "camera": "0"
+      },
+      "actions": [
+        {
+          "action": "navigate",
+          "heading": 0,
+          "outcome": "success",
+          "target": {
+            "position_tolerance_m": 0.25,
+            "x": -4.5,
+            "y": -12.5,
+            "yaw": 1.571
+          },
+          "wall_sec": 5.313268727,
+          "waypoint": 1
+        },
+        {
+          "action": "spin",
+          "heading": 1,
+          "outcome": "success",
+          "target": {
+            "position_tolerance_m": 0.25,
+            "x": -4.5,
+            "y": -12.5,
+            "yaw": 2.356398163397448
+          },
+          "wall_sec": 6.499928653,
+          "waypoint": 1
+        },
+        {
+          "action": "spin",
+          "heading": 2,
+          "outcome": "success",
+          "target": {
+            "position_tolerance_m": 0.25,
+            "x": -4.5,
+            "y": -12.5,
+            "yaw": -3.14138898038469
+          },
+          "wall_sec": 6.099926019,
+          "waypoint": 1
+        }
+      ],
+      "processing_records": [
+        {
+          "age_sim_sec": 4.509,
+          "arrival_ns": 21326409000000,
+          "source_ns": 21321900000000,
+          "state": "collecting_views"
+        },
+        {
+          "age_sim_sec": 4.008,
+          "arrival_ns": 21326409000000,
+          "source_ns": 21322401000000,
+          "state": "collecting_views"
+        },
+        {
+          "age_sim_sec": 3.507,
+          "arrival_ns": 21326409000000,
+          "source_ns": 21322902000000,
+          "state": "collecting_views"
+        },
+        {
+          "age_sim_sec": 4.518000000000001,
+          "arrival_ns": 21333918000000,
+          "source_ns": 21329400000000,
+          "state": "collecting_views"
+        },
+        {
+          "age_sim_sec": 4.017,
+          "arrival_ns": 21333918000000,
+          "source_ns": 21329901000000,
+          "state": "collecting_views"
+        },
+        {
+          "age_sim_sec": 4.539000000000001,
+          "arrival_ns": 21338439000000,
+          "source_ns": 21333900000000,
+          "state": "collecting_views"
+        },
+        {
+          "age_sim_sec": 4.524,
+          "arrival_ns": 21343425000000,
+          "source_ns": 21338901000000,
+          "state": "collecting_views"
+        },
+        {
+          "age_sim_sec": 4.5120000000000005,
+          "arrival_ns": 21350913000000,
+          "source_ns": 21346401000000,
+          "state": "collecting_views"
+        },
+        {
+          "age_sim_sec": 4.542000000000001,
+          "arrival_ns": 21351942000000,
+          "source_ns": 21347400000000,
+          "state": "collecting_views"
+        },
+        {
+          "age_sim_sec": 4.503,
+          "arrival_ns": 21357405000000,
+          "source_ns": 21352902000000,
+          "state": "collecting_views"
+        }
+      ],
+      "processing_age_sim_sec": {
+        "count": 10,
+        "minimum": 3.507,
+        "median": 4.5105,
+        "maximum": 4.542000000000001
+      },
+      "camera": {
+        "captured_images": 132,
+        "nonempty_images": 53,
+        "empty_images": 79,
+        "latency_sim_sec": {
+          "count": 132,
+          "minimum": 0.24300000000000002,
+          "median": 0.273,
+          "maximum": 0.399
+        },
+        "dropped_by_reason": {},
+        "recording_only_pass": true,
+        "recording_status": "complete_after_matching_terminal",
+        "all_saved_PPM_hashes_and_headers_verified": true
+      }
+    }
+  },
+  "main_depth_gap": {
+    "source_gap_sim_sec": 4.7010000000000005,
+    "last_complete_relay_source_ns": 21256701000000,
+    "positive_missing_depth_witness_count": 9,
+    "witnesses": [
+      {
+        "source_ns": 21259902000000,
+        "actual_boxes": 1,
+        "confidence_scores": [
+          0.8954422473907471
+        ],
+        "actual_Search_reasons": [
+          "view_outside_localization_observation_fence",
+          "outside_localization_observation_fence"
+        ],
+        "actual_Search_admission": false
+      },
+      {
+        "source_ns": 21260400000000,
+        "actual_boxes": 1,
+        "confidence_scores": [
+          0.8954422473907471
+        ],
+        "actual_Search_reasons": [
+          "view_outside_localization_observation_fence",
+          "outside_localization_observation_fence"
+        ],
+        "actual_Search_admission": false
+      },
+      {
+        "source_ns": 21260901000000,
+        "actual_boxes": 1,
+        "confidence_scores": [
+          0.8954422473907471
+        ],
+        "actual_Search_reasons": [
+          "view_outside_localization_observation_fence",
+          "outside_localization_observation_fence"
+        ],
+        "actual_Search_admission": false
+      },
+      {
+        "source_ns": 21261402000000,
+        "actual_boxes": 1,
+        "confidence_scores": [
+          0.8954422473907471
+        ],
+        "actual_Search_reasons": [
+          "view_outside_localization_observation_fence",
+          "outside_localization_observation_fence"
+        ],
+        "actual_Search_admission": false
+      },
+      {
+        "source_ns": 21261900000000,
+        "actual_boxes": 1,
+        "confidence_scores": [
+          0.8954422473907471
+        ],
+        "actual_Search_reasons": [
+          "view_outside_localization_observation_fence",
+          "outside_localization_observation_fence"
+        ],
+        "actual_Search_admission": false
+      },
+      {
+        "source_ns": 21262401000000,
+        "actual_boxes": 1,
+        "confidence_scores": [
+          0.8954422473907471
+        ],
+        "actual_Search_reasons": [
+          "view_outside_localization_observation_fence",
+          "outside_localization_observation_fence"
+        ],
+        "actual_Search_admission": false
+      },
+      {
+        "source_ns": 21262902000000,
+        "actual_boxes": 1,
+        "confidence_scores": [
+          0.8954422473907471
+        ],
+        "actual_Search_reasons": [
+          "view_outside_localization_observation_fence",
+          "outside_localization_observation_fence"
+        ],
+        "actual_Search_admission": false
+      },
+      {
+        "source_ns": 21263400000000,
+        "actual_boxes": 1,
+        "confidence_scores": [
+          0.8954422473907471
+        ],
+        "actual_Search_reasons": [
+          "view_outside_localization_observation_fence",
+          "outside_localization_observation_fence"
+        ],
+        "actual_Search_admission": false
+      },
+      {
+        "source_ns": 21263901000000,
+        "actual_boxes": 1,
+        "confidence_scores": [
+          0.8954422473907471
+        ],
+        "actual_Search_reasons": [
+          "view_outside_localization_observation_fence",
+          "outside_localization_observation_fence"
+        ],
+        "actual_Search_admission": false
+      }
+    ],
+    "independent_history_missing_depth_vs_production_fence_rejection_are_distinct": true,
+    "relay_STOP_CONT": true,
+    "relay_restored": true,
+    "serialized_output_matches_recorded_input": {
+      "scope": "Offline actual serialized input/output byte equality only, no acceptance",
+      "all_recorded_output_headers_payloads_match_actual_input": true,
+      "recorded_output": 96,
+      "canonical_sources": 346,
+      "malformed": 0,
+      "unmatched_outputs": [],
+      "acceptance_PASS_claimed": false,
+      "limitation": "Missing canonical bag samples are unmatched/UNVERIFIED, never assumed to prove equality.",
+      "hashes": {
+        "/tmp/cse180-validation/20261203-depth10-positive-F3-02/raw-bag/raw-bag_0.db3": "493bca8b52a18516041416d68765db56d48fb5cce3e02f803c21a03fc25ee16a"
+      }
+    }
+  },
+  "closure": {
+    "scope": "Wholecase/PIDstart/noWritableFD proof before any SQL",
+    "owner_tokens": [
+      {
+        "pid": 2081615,
+        "start_ticks": "15120788",
+        "token_retired": true,
+        "PID_absent": true
+      },
+      {
+        "pid": 2081656,
+        "start_ticks": "15120971",
+        "token_retired": true,
+        "PID_absent": true
+      }
+    ],
+    "case_and_relay_tokens": [
+      {
+        "pid": 2082748,
+        "start_ticks": "15125305",
+        "token_retired": true,
+        "PID_absent": true,
+        "receipt": "/tmp/cse180-validation/20261203-depth10-positive-F3-02/mission-process.json"
+      },
+      {
+        "pid": 2082213,
+        "start_ticks": "15123051",
+        "token_retired": true,
+        "PID_absent": true,
+        "receipt": "/tmp/cse180-validation/20261203-depth10-positive-F3-02/owned-capture-2082213.json"
+      },
+      {
+        "pid": 2082423,
+        "start_ticks": "15124003",
+        "token_retired": true,
+        "PID_absent": true,
+        "receipt": "/tmp/cse180-validation/20261203-depth10-positive-F3-02/owned-capture-2082423.json"
+      },
+      {
+        "pid": 2082431,
+        "start_ticks": "15124020",
+        "token_retired": true,
+        "PID_absent": true,
+        "receipt": "/tmp/cse180-validation/20261203-depth10-positive-F3-02/owned-capture-2082431.json"
+      },
+      {
+        "pid": 2084293,
+        "start_ticks": "15131426",
+        "token_retired": true,
+        "PID_absent": true,
+        "receipt": "/tmp/cse180-validation/20261203-depth10-positive-F3-02/recovery/mission-process.json"
+      },
+      {
+        "pid": 2083901,
+        "start_ticks": "15129665",
+        "token_retired": true,
+        "PID_absent": true,
+        "receipt": "/tmp/cse180-validation/20261203-depth10-positive-F3-02/owned-capture-2083901.json"
+      },
+      {
+        "pid": 2084099,
+        "start_ticks": "15130593",
+        "token_retired": true,
+        "PID_absent": true,
+        "receipt": "/tmp/cse180-validation/20261203-depth10-positive-F3-02/owned-capture-2084099.json"
+      },
+      {
+        "pid": 2084101,
+        "start_ticks": "15130604",
+        "token_retired": true,
+        "PID_absent": true,
+        "receipt": "/tmp/cse180-validation/20261203-depth10-positive-F3-02/owned-capture-2084101.json"
+      },
+      {
+        "pid": 2082639,
+        "start_ticks": "15124899",
+        "token_retired": true,
+        "PID_absent": true
+      }
+    ],
+    "actual_runner_exit": 1,
+    "owner_survivors": 0,
+    "FD_guard": {
+      "selected_inodes": 298,
+      "writable_FDs": [],
+      "inspection_errors": [],
+      "SQL_opened": false
+    },
+    "SQL_opened": false
+  },
+  "closure_after_raw_analysis": {
+    "selected_inodes": 298,
+    "writable_FDs": [],
+    "inspection_errors": [],
+    "SQL_opened": false
+  },
+  "main_independent_selected_action_and_stop": {
+    "checks": {
+      "same_source_readonly_collector": true,
+      "collector_source_body_hash": true,
+      "selected_UUID_active_then_manifest_terminal": true,
+      "actual_terminal_source_and_status": true,
+      "fresh_three_sim_zero_recomputed": true,
+      "command_zero_within250ms_no_late_nonzero": true,
+      "clock_and_no_truncated_nonterminal_goals": true,
+      "original_primary_observer_PASS_retained": true
+    },
+    "pass": true,
+    "selected_goal_uuid": "43c37a0a468ced005233b34dc6fb4a6e",
+    "terminal_status": 4,
+    "recomputed_zero_sim_sec": 18.0,
+    "invalid_odom": 0,
+    "earlier_nonzero_odom": 0,
+    "odom_gaps": 0,
+    "original_status": "PASS",
+    "original_pass": true
+  },
+  "secondary_zero_only_original": {
+    "schema_version": 1,
+    "pass_fresh_continuous_zero_window": true,
+    "mission_end_sim_ns": 21264255000000,
+    "zero_start_ns": 21273588000000,
+    "zero_through_ns": 21281724000000,
+    "continuous_zero_sim_sec": 8.136000000000001,
+    "invalid_samples": 1,
+    "earlier_nonzero_samples": 0,
+    "source_gaps": 0,
+    "guard_overall_status": "UNVERIFIED",
+    "guard_overall_status_is_not_relabelled": true,
+    "raw_guard_path": "/tmp/cse180-validation/20261203-depth10-positive-F3-02/zero-guard-10.json",
+    "raw_guard_sha256": "dc50d92d3001ab6850284bdedee075897b63c970ef5a0585e2df85bf056f2875"
+  },
+  "source_history_original": {
+    "exit": "1",
+    "collection_completed": false,
+    "interrupted": true,
+    "interruption_signal": 15,
+    "pass": false,
+    "a4_contract_pass": false,
+    "all_inputs_available": false,
+    "production_no_fake_points_verified": false,
+    "b3_acceptance_gate_pass_claimed": false
+  },
+  "recovery_raw": {
+    "counts": {
+      "/rgbd_camera/camera_info": 803,
+      "/rgbd_camera/depth_image": 802,
+      "/rgbd_camera/image": 791,
+      "/people/detections": 157
+    },
+    "decode_errors": 0,
+    "nearest_depth_comparisons": {
+      "/rgbd_camera/image": {
+        "count": 791,
+        "nearest_abs_delta_ms_min_median_max": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "within20ms": 791,
+        "outside20ms": 0,
+        "signed_delta_histogram_ms": {
+          "0.0": 791
+        }
+      },
+      "/people/detections": {
+        "count": 157,
+        "nearest_abs_delta_ms_min_median_max": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "within20ms": 157,
+        "outside20ms": 0,
+        "signed_delta_histogram_ms": {
+          "0.0": 157
+        }
+      }
+    },
+    "layouts": [
+      {
+        "topic": "/rgbd_camera/image",
+        "records": 791,
+        "layouts": [
+          {
+            "width": 320,
+            "height": 240,
+            "encoding": "rgb8",
+            "endian": 0,
+            "step": 960,
+            "payload_bytes": 230400,
+            "frame": "oakd_rgb_camera_optical_frame",
+            "count": 791
+          }
+        ]
+      },
+      {
+        "topic": "/rgbd_camera/depth_image",
+        "records": 802,
+        "layouts": [
+          {
+            "width": 320,
+            "height": 240,
+            "encoding": "32FC1",
+            "endian": 0,
+            "step": 1280,
+            "payload_bytes": 307200,
+            "frame": "oakd_rgb_camera_optical_frame",
+            "count": 802
+          }
+        ]
+      }
+    ],
+    "logged_rejections": {
+      "stale_future_or_clock_not_ready": 3,
+      "view_outside_localization_observation_fence": 16,
+      "before_mission_observation_epoch": 3,
+      "view_stale_or_future": 99,
+      "unmatched_depth": 40
+    },
+    "logged_depth_header_or_age_rejections": 0,
+    "retained_depth_buffer_occupancy": [
+      3,
+      7,
+      7,
+      8,
+      10,
+      8,
+      9,
+      12,
+      10,
+      8,
+      10,
+      12,
+      12
+    ],
+    "retained_depth_status_samples": [
+      {
+        "wall_system_s": 1796298467.8195179,
+        "images": 6,
+        "observations": 0,
+        "confirmed": 0,
+        "pending": 3,
+        "retained_depth_buffer_size": 3
+      },
+      {
+        "wall_system_s": 1796298472.8173742,
+        "images": 15,
+        "observations": 0,
+        "confirmed": 0,
+        "pending": 10,
+        "retained_depth_buffer_size": 7
+      },
+      {
+        "wall_system_s": 1796298477.8139975,
+        "images": 25,
+        "observations": 0,
+        "confirmed": 0,
+        "pending": 10,
+        "retained_depth_buffer_size": 7
+      },
+      {
+        "wall_system_s": 1796298482.8165956,
+        "images": 34,
+        "observations": 0,
+        "confirmed": 0,
+        "pending": 9,
+        "retained_depth_buffer_size": 8
+      },
+      {
+        "wall_system_s": 1796298487.8182323,
+        "images": 43,
+        "observations": 3,
+        "confirmed": 1,
+        "pending": 10,
+        "retained_depth_buffer_size": 10
+      },
+      {
+        "wall_system_s": 1796298492.8169358,
+        "images": 52,
+        "observations": 5,
+        "confirmed": 1,
+        "pending": 3,
+        "retained_depth_buffer_size": 8
+      },
+      {
+        "wall_system_s": 1796298497.8154085,
+        "images": 62,
+        "observations": 5,
+        "confirmed": 1,
+        "pending": 0,
+        "retained_depth_buffer_size": 9
+      },
+      {
+        "wall_system_s": 1796298502.8141558,
+        "images": 71,
+        "observations": 5,
+        "confirmed": 1,
+        "pending": 0,
+        "retained_depth_buffer_size": 12
+      },
+      {
+        "wall_system_s": 1796298507.8146114,
+        "images": 80,
+        "observations": 5,
+        "confirmed": 1,
+        "pending": 0,
+        "retained_depth_buffer_size": 10
+      },
+      {
+        "wall_system_s": 1796298512.8133836,
+        "images": 90,
+        "observations": 5,
+        "confirmed": 1,
+        "pending": 0,
+        "retained_depth_buffer_size": 8
+      },
+      {
+        "wall_system_s": 1796298517.815144,
+        "images": 100,
+        "observations": 5,
+        "confirmed": 1,
+        "pending": 0,
+        "retained_depth_buffer_size": 10
+      },
+      {
+        "wall_system_s": 1796298522.8112576,
+        "images": 109,
+        "observations": 5,
+        "confirmed": 1,
+        "pending": 0,
+        "retained_depth_buffer_size": 12
+      },
+      {
+        "wall_system_s": 1796298527.814929,
+        "images": 119,
+        "observations": 5,
+        "confirmed": 1,
+        "pending": 0,
+        "retained_depth_buffer_size": 12
+      }
+    ],
+    "production_unmatched_depth_sources": 40,
+    "TF_test_sources": 41,
+    "exact_depth_match_and_TF_by_detection_recorder_receipt": 41,
+    "first_blocked_source": {
+      "source_ns": 21309402000000,
+      "home_delta_sim_sec": 0.234,
+      "RGB_receipt_age_sim_sec": 0.03,
+      "depth_receipt_age_sim_sec": 0.036,
+      "detection_receipt_age_sim_sec": 0.3
+    }
+  },
+  "interpretation": {
+    "recorded_global_RGB_depth_phase_failure_supported": false,
+    "recorded_depth_layout_failure_supported": false,
+    "recorded_image_time_TF_absence_at_unmatched_sources_supported": false,
+    "Search_receive_side_source_unavailability_supported": true,
+    "exact_DDS_or_callback_loss_cause_proven": false,
+    "Search_per_source_callback_arrival_logged": false,
+    "FIFO_amplification_supported_by_static_source": true,
+    "processing_arrival_ns_is_processing_time_not_DDS_callback_receipt": true,
+    "production_depth_tolerance_ms": 20,
+    "production_max_age_sim_sec": 5,
+    "production_depth_range_m": [
+      0.3,
+      10
+    ],
+    "production_confidence": 0.5,
+    "criteria_or_source_changes_performed": false,
+    "recovery_postterminal_independent_3sim_stop_PASS_claimed": false
+  },
+  "reproduction": {
+    "actual_owner_command": "timeout --signal=INT --kill-after=120 1800 bash /tmp/cse180-depth10-positive-faults-v3-F3-only-static-20261203/F3/run-case.sh --acknowledge-gazebo-validation F3 /tmp/cse180-validation/20261203-depth10-positive-F3-02 /tmp/cse180-validation/20261203-depth10-detector-owner-01 17 /tmp/cse180-final-fault-prep-20261202/build/depth_relay",
+    "diagnostic_review_command": "ruby /tmp/cse180-depth10-F3-closed-audit-20261203/review.rb /tmp/cse180-depth10-F3-02-diagnostic-root-message-review-20261203.json /tmp/cse180-depth10-F3-02-closed-diagnostic-20261203",
+    "diagnostic_review_actual_exit": 1,
+    "header_command": "ruby /tmp/cse180-depth10-F3-02-queue-diagnosis-20261203/headers.rb /tmp/cse180-depth10-F3-02-queue-diagnosis-20261203/raw-headers.json",
+    "header_actual_exit": 0,
+    "TF_layout_command": "ruby /tmp/cse180-depth10-F3-02-queue-diagnosis-20261203/tf-layout.rb /tmp/cse180-depth10-F3-02-queue-diagnosis-20261203/raw-tf-layout.json",
+    "TF_layout_actual_exit": 0,
+    "source_TF_command": "python3 /tmp/cse180-depth10-F3-02-queue-diagnosis-20261203/check-source-tf.py",
+    "source_TF_actual_exit": 0,
+    "closed_outputs_are_immutable_reruns_need_new_output_paths": true
+  },
+  "frozen_diagnostic_manifest": {
+    "path": "/tmp/cse180-depth10-F3-02-queue-diagnosis-20261203/final-review-manifest.json",
+    "bytes": 57235,
+    "sha256": "39636a8b3c57b4e45628c91ee2633a3832cea981c5addc3c0454c81792c653fc"
+  },
+  "artifact_pins": [
+    {
+      "path": "/tmp/cse180-depth10-F3-02-queue-diagnosis-20261203/result.json",
+      "bytes": 24064,
+      "sha256": "db667f41e4b58e7719fe1f48e4bf34516c1dba32f01f3437f99ce29914b17e06"
+    },
+    {
+      "path": "/tmp/cse180-depth10-F3-02-queue-diagnosis-20261203/nearest-depth-summary.json",
+      "bytes": 348008,
+      "sha256": "430999a0018f6436af47b83370ea8f8ef43cb07dcf28ec44a039b3ee4671b966"
+    },
+    {
+      "path": "/tmp/cse180-depth10-F3-02-queue-diagnosis-20261203/tf-layout-status-summary.json",
+      "bytes": 189928,
+      "sha256": "f9533776c215e01495c1aa117384fc6da73370526abf5210b5e40bc8e6c8b838"
+    },
+    {
+      "path": "/tmp/cse180-depth10-F3-02-queue-diagnosis-20261203/source-time-TF-summary.json",
+      "bytes": 90401,
+      "sha256": "0dec81435a07e2b25b9a2fb31887c6d8f042019b6cb2c4a205dc06f1aa6420f1"
+    },
+    {
+      "path": "/tmp/cse180-depth10-F3-02-queue-diagnosis-20261203/primary-observer-crosscheck.json",
+      "bytes": 672,
+      "sha256": "f9411d59b55ea5cf7b138a8bee38b4be74f4b5e0c3430cc921258855f7a9963e"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-positive-F3-02/assessment.json",
+      "bytes": 1274,
+      "sha256": "7b000e00a913ed0476103356f93b1a08e674d2625699c247099393ffd3a4f243"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-positive-F3-02/capture-review.json",
+      "bytes": 1259,
+      "sha256": "2b670f0c0449fe5c966c61826aee37310c0768e2e5bf1ae4d901c3555a5d5351"
+    }
+  ],
+  "qualification_or_full_PASS_claimed": false
+}

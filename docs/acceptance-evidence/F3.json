@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "gate_id": "F3",
+  "status": "FAIL",
+  "source_identity": "9df914eff7fb3b392d304bee9d4e5b49290f95eeb15444d72a981e563c8bdb82",
+  "source_commit": "7bf57c6f3c0d023e4295bd5e1b8043dcf36f6b28",
+  "scenario_id": "failure-depth",
+  "observed_at_utc": "2026-12-03T12:09:43.141889Z",
+  "summary": "Actualdepthgap4.701sim with9 genuine independent positive witnesses; main safe failure0views/stop. Required ordinary recovery FAILED2/8/nohome; all40 Search unmatched sources had exactrawdepth+imageTF. Receive-side mechanism underdiagnosis; noF3PASS.",
+  "evidence": [
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/depth10-depth-recovery-failure-20261203.md",
+      "sha256": "e2e2707d2a4ac588bb5bec9b46dff0cef8e9e8234d5fd2c6f8d65ab2513df055",
+      "bytes": 9265
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/data/depth10-depth-recovery-failure-20261203.json",
+      "sha256": "3ff129b9750dc1599496d13db71fb4a3efe163cf7ddf9be6dc99cd136536b785",
+      "bytes": 25843
+    },
+    {
+      "path": "/tmp/cse180-depth10-F3-02-queue-diagnosis-20261203/final-review-manifest.json",
+      "sha256": "39636a8b3c57b4e45628c91ee2633a3832cea981c5addc3c0454c81792c653fc",
+      "bytes": 57235
+    }
+  ],
+  "metrics": {
+    "loss_or_failure_actually_injected": true,
+    "bounded_response": true,
+    "no_false_success": true,
+    "stopped": true,
+    "cleanup_verified": true,
+    "ordinary_recovery_success": false,
+    "ordinary_recovery_views_completed": 2,
+    "ordinary_recovery_views_required": 8,
+    "ordinary_recovery_reason": "view_evidence_timeout_collecting",
+    "ordinary_recovery_home_return": false,
+    "actual_gap_sim_sec": 4.701,
+    "independent_positive_gap_sources": 9,
+    "production_main_gap_rejection_reason": "outside_localization_observation_fence afterfinalization",
+    "recovery_production_unmatched_depth_sources": 40,
+    "all_recovery_unmatched_sources_have_exact_raw_depth": true,
+    "all_recovery_unmatched_sources_have_raw_image_time_TF": true,
+    "Search_internal_callback_delivery": "UNVERIFIED",
+    "scope": "OverallcaseFAILretainedbecauseordinaryrecoveryfailed; receive-sidecauseunproved"
+  }
+}
