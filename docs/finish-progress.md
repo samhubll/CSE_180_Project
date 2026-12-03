@@ -14,7 +14,7 @@ results remain unchanged.
    ↓
 [done] Timestamp-matched median depth, image-time TF, merging and RViz markers
    ↓
-[HERE] Default-world full search: run 02 active, 74 stops / 592 views
+[HERE] Default-world full search: run 03 active, 74 stops / 592 views
    ↓
 [next] Check both default people, errors, false positives and return home
    ↓
@@ -27,9 +27,10 @@ results remain unchanged.
 [next] Final assignment checklist and demonstration commands
 ```
 
-The current full run is `/tmp/cse180-validation/20261203-full-default74-depth10-02`.
-Its corrected v16 recorder supervisor passed startup and the robot is executing
-the unchanged route. Production source remains `9df914ef…`, with confidence 0.5,
+The current full run is `/tmp/cse180-validation/20261203-assignment-default-full-03`.
+It uses the normal project launcher and executes the unchanged route with fewer
+background recorders. [Run 02 stopped safely after a host sleep/pause](assignment-validation.md)
+at 124/592; its partial result is preserved. Production source remains `9df914ef…`, with confidence 0.5,
 10 m depth cap, 20 ms matching and image-time TF. The prior startup failure and
 background-depth false-track attempt remain documented; no failed run is renamed
 a completed search. A completed default-world result is still pending.
