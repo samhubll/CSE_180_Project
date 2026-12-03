@@ -72,5 +72,10 @@ is relaxed and no repeat/full mission is certified by the new build.
 Both a956 short runs are now independently qualified. Their sequential/inherited
 filter scope is explicit; all1759 saved arrays were empty. The northern
 source-collision-eligible female fixture was newly inserted and verified in
-Gazebo after closure; actual viewing, recognition and depth/localization are
-pending. Full-route, faults, coverage, report and final ZIP remain required.
+Gazebo after closure; the first controlled Stop38 run completed8views/home but its wrapper failed124
+from a terminal-recorder race. Northern160credited arrays had0boxes;9later
+return detections were default-standing and were fenced from Search.
+[Closed evidence](e7-north-stop38-visibility-20261203.md) supports shelf
+occlusion rather than range/FOV/depth shortage. The preexisting geometry
+proposal northwest point is being prepared privately; production74stops stay
+unchanged and no E7/coverage pass is claimed. Full-route, faults, coverage, report and final ZIP remain required.

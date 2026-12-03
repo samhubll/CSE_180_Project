@@ -1,0 +1,2280 @@
+{
+  "scope": "CLOSED privateStop38 visibility/occlusion diagnosis; driver124/missingproof retained, no overallE7/coverage/recognition PASS",
+  "source_identity": "5f9038d20f276f79ce5e6a535374af42829f9e7725c8c2bb1c48a1b00fa04696",
+  "production_parent_source_identity": "a956b5b745fc4079ee8ecf06d872eee29fac03e8632177790c157c422a8de31a",
+  "original_exit_receipts": {
+    "driver": 124,
+    "recorder": 0,
+    "native": 0,
+    "camera": 0,
+    "hold": 0
+  },
+  "hold_internal": {
+    "status": "completed",
+    "views_completed": 8,
+    "views_required": 8,
+    "wall_duration": 762.907330679,
+    "sim_duration": 634.683,
+    "return": {
+      "action_result": "success",
+      "xy_error": 0.050370058472622346,
+      "yaw_error": 0.038800420464139895
+    },
+    "stopped": true,
+    "cleanup": {
+      "cancellation_responses_received": true,
+      "nav2_parameters_restored": true,
+      "worker_reaped": true
+    }
+  },
+  "intended_post_terminal_stop_observed": false,
+  "immediate_seven_parameter_readback_observed": false,
+  "late_readiness_not_a_replacement": true,
+  "all_captured_frames": 1280,
+  "empty_frames": 1271,
+  "positive_frames": 9,
+  "real_boxes": 9,
+  "northern_credited_sources": 160,
+  "northern_boxes": 0,
+  "return_boxes": 9,
+  "actual_production_person_observations": 0,
+  "return_boxes_offline_replay_eligible_not_actual_localizations": true,
+  "positive_episode": {
+    "scope": "All9latebox Nativecamera geometric episode association; projectionsnotsemanticgroundtruthlabels; noactualproductionlocalizations",
+    "source_identity": "5f9038d20f276f79ce5e6a535374af42829f9e7725c8c2bb1c48a1b00fa04696",
+    "rows": [
+      {
+        "source_ns": 2044902000000,
+        "afterlastcredit": true,
+        "Nativebrackets": [
+          2044899000000,
+          2044905000000
+        ],
+        "boxcenter": [
+          52.62505340576172,
+          106.53451538085938
+        ],
+        "confidence": 0.5207783579826355,
+        "projected_defaultstanding_center_minus_box_px": [
+          0.6682279437870307,
+          -1.1139546111238303
+        ],
+        "bodyprojections": [
+          {
+            "body": "defaultstanding",
+            "root_plus0_9m_optical_xyz": [
+              -4.535799593686094,
+              -0.6197305602979943,
+              9.426600575122992
+            ],
+            "uv": [
+              53.29328134954875,
+              105.42056076973554
+            ]
+          },
+          {
+            "body": "defaultwalking",
+            "root_plus0_9m_optical_xyz": [
+              14.407193305204565,
+              -0.5839557425667738,
+              17.56058730949836
+            ],
+            "uv": [
+              341.94216547539946,
+              112.6254774199488
+            ]
+          },
+          {
+            "body": "privatefemale",
+            "root_plus0_9m_optical_xyz": [
+              18.916556029401956,
+              -0.6122432758260983,
+              11.128954730045368
+            ],
+            "uv": [
+              536.9473617961833,
+              107.79992049073867
+            ]
+          }
+        ]
+      },
+      {
+        "source_ns": 2045400000000,
+        "afterlastcredit": true,
+        "Nativebrackets": [
+          2045400000000,
+          2045400000000
+        ],
+        "boxcenter": [
+          46.46363830566406,
+          105.92945098876953
+        ],
+        "confidence": 0.5491960644721985,
+        "projected_defaultstanding_center_minus_box_px": [
+          0.48408131861565096,
+          -0.9259479845099321
+        ],
+        "bodyprojections": [
+          {
+            "body": "defaultstanding",
+            "root_plus0_9m_optical_xyz": [
+              -4.680049213042123,
+              -0.6208131647592721,
+              9.180452878752876
+            ],
+            "uv": [
+              46.94771962427971,
+              105.0035030042596
+            ]
+          },
+          {
+            "body": "defaultwalking",
+            "root_plus0_9m_optical_xyz": [
+              14.133611703293466,
+              -0.5837416697919222,
+              17.60925994911625
+            ],
+            "uv": [
+              337.99387743169905,
+              112.64855682992147
+            ]
+          },
+          {
+            "body": "privatefemale",
+            "root_plus0_9m_optical_xyz": [
+              18.742862338745155,
+              -0.6117160424153365,
+              11.24882945943519
+            ],
+            "uv": [
+              529.5060857675483,
+              107.94032649074883
+            ]
+          }
+        ]
+      },
+      {
+        "source_ns": 2045901000000,
+        "afterlastcredit": true,
+        "Nativebrackets": [
+          2045889000000,
+          2045904000000
+        ],
+        "boxcenter": [
+          39.46744155883789,
+          104.37690734863281
+        ],
+        "confidence": 0.5157763957977295,
+        "projected_defaultstanding_center_minus_box_px": [
+          0.6240357667541616,
+          0.17398805526906358
+        ],
+        "bodyprojections": [
+          {
+            "body": "defaultstanding",
+            "root_plus0_9m_optical_xyz": [
+              -4.827089379654128,
+              -0.6219258402798031,
+              8.927467973900447
+            ],
+            "uv": [
+              40.09147732559205,
+              104.55089540390188
+            ]
+          },
+          {
+            "body": "defaultwalking",
+            "root_plus0_9m_optical_xyz": [
+              13.846192679819147,
+              -0.5835059294872469,
+              17.66285926667082
+            ],
+            "uv": [
+              333.84506833084424,
+              112.67382517859862
+            ]
+          },
+          {
+            "body": "privatefemale",
+            "root_plus0_9m_optical_xyz": [
+              18.55885843527051,
+              -0.6111449901783113,
+              11.378667388654986
+            ],
+            "uv": [
+              521.7036315448788,
+              108.08906468471952
+            ]
+          }
+        ]
+      },
+      {
+        "source_ns": 2046402000000,
+        "afterlastcredit": true,
+        "Nativebrackets": [
+          2046402000000,
+          2046402000000
+        ],
+        "boxcenter": [
+          33.200103759765625,
+          104.89292907714844
+        ],
+        "confidence": 0.609332799911499,
+        "projected_defaultstanding_center_minus_box_px": [
+          0.4910681667346779,
+          -0.7999030812889885
+        ],
+        "bodyprojections": [
+          {
+            "body": "defaultstanding",
+            "root_plus0_9m_optical_xyz": [
+              -4.946838471188138,
+              -0.6229907454931214,
+              8.685344250900165
+            ],
+            "uv": [
+              33.6911719265003,
+              104.09302599585945
+            ]
+          },
+          {
+            "body": "defaultwalking",
+            "root_plus0_9m_optical_xyz": [
+              13.605163190726046,
+              -0.583450634470184,
+              17.67543162066214
+            ],
+            "uv": [
+              330.6973348799795,
+              112.67972997148749
+            ]
+          },
+          {
+            "body": "privatefemale",
+            "root_plus0_9m_optical_xyz": [
+              18.40337847928518,
+              -0.610803489651472,
+              11.456313365961492
+            ],
+            "uv": [
+              516.2424641482235,
+              108.17640247367092
+            ]
+          }
+        ]
+      },
+      {
+        "source_ns": 2046900000000,
+        "afterlastcredit": true,
+        "Nativebrackets": [
+          2046891000000,
+          2046903000000
+        ],
+        "boxcenter": [
+          29.587064743041992,
+          104.18353271484375
+        ],
+        "confidence": 0.6471835374832153,
+        "projected_defaultstanding_center_minus_box_px": [
+          1.0177520455924878,
+          -0.45288466621911994
+        ],
+        "bodyprojections": [
+          {
+            "body": "defaultstanding",
+            "root_plus0_9m_optical_xyz": [
+              -4.961222206063248,
+              -0.6237934687844875,
+              8.502831677838941
+            ],
+            "uv": [
+              30.60481678863448,
+              103.73064804862463
+            ]
+          },
+          {
+            "body": "defaultwalking",
+            "root_plus0_9m_optical_xyz": [
+              13.575812392056548,
+              -0.5841178102264077,
+              17.523739290170838
+            ],
+            "uv": [
+              331.80351982309713,
+              112.60791966696775
+            ]
+          },
+          {
+            "body": "privatefemale",
+            "root_plus0_9m_optical_xyz": [
+              18.38435717085634,
+              -0.611435556012065,
+              11.312604059712363
+            ],
+            "uv": [
+              520.3950974932895,
+              108.01381115630448
+            ]
+          }
+        ]
+      },
+      {
+        "source_ns": 2047401000000,
+        "afterlastcredit": true,
+        "Nativebrackets": [
+          2047392000000,
+          2047410000000
+        ],
+        "boxcenter": [
+          33.203575134277344,
+          104.46856689453125
+        ],
+        "confidence": 0.6002524495124817,
+        "projected_defaultstanding_center_minus_box_px": [
+          0.28588094625115446,
+          -0.9082984567339167
+        ],
+        "bodyprojections": [
+          {
+            "body": "defaultstanding",
+            "root_plus0_9m_optical_xyz": [
+              -4.803164642296847,
+              -0.6241593382025609,
+              8.41964466751375
+            ],
+            "uv": [
+              33.4894560805285,
+              103.56026843779733
+            ]
+          },
+          {
+            "body": "defaultwalking",
+            "root_plus0_9m_optical_xyz": [
+              13.900787113255578,
+              -0.5860291193454241,
+              17.089173767319437
+            ],
+            "uv": [
+              340.3895350857442,
+              112.39514140284744
+            ]
+          },
+          {
+            "body": "privatefemale",
+            "root_plus0_9m_optical_xyz": [
+              18.59127657172273,
+              -0.6137410594263546,
+              10.788412647551008
+            ],
+            "uv": [
+              542.1595131250649,
+              107.3840301632658
+            ]
+          }
+        ]
+      },
+      {
+        "source_ns": 2047902000000,
+        "afterlastcredit": true,
+        "Nativebrackets": [
+          2047902000000,
+          2047902000000
+        ],
+        "boxcenter": [
+          43.43917465209961,
+          105.0928955078125
+        ],
+        "confidence": 0.6021455526351929,
+        "projected_defaultstanding_center_minus_box_px": [
+          0.9936434422479294,
+          -1.4464944779195434
+        ],
+        "bodyprojections": [
+          {
+            "body": "defaultstanding",
+            "root_plus0_9m_optical_xyz": [
+              -4.409492036529262,
+              -0.6239752777406193,
+              8.46149402751668
+            ],
+            "uv": [
+              44.43281809434754,
+              103.64640102989296
+            ]
+          },
+          {
+            "body": "defaultwalking",
+            "root_plus0_9m_optical_xyz": [
+              14.681378103431111,
+              -0.5897548202164202,
+              16.242079240690334
+            ],
+            "uv": [
+              360.4556083466658,
+              111.94764548470879
+            ]
+          },
+          {
+            "body": "privatefemale",
+            "root_plus0_9m_optical_xyz": [
+              19.070447867839484,
+              -0.618406009187332,
+              9.727764563571426
+            ],
+            "uv": [
+              594.7512649572237,
+              105.90212476316637
+            ]
+          }
+        ]
+      },
+      {
+        "source_ns": 2048400000000,
+        "afterlastcredit": true,
+        "Nativebrackets": [
+          2048391000000,
+          2048406000000
+        ],
+        "boxcenter": [
+          60.491943359375,
+          104.86831665039062
+        ],
+        "confidence": 0.5648748874664307,
+        "projected_defaultstanding_center_minus_box_px": [
+          0.7913007366509817,
+          -0.9875078998350091
+        ],
+        "bodyprojections": [
+          {
+            "body": "defaultstanding",
+            "root_plus0_9m_optical_xyz": [
+              -3.8182089180880276,
+              -0.6234649752962294,
+              8.577521703830353
+            ],
+            "uv": [
+              61.28324409602598,
+              103.88080875055562
+            ]
+          },
+          {
+            "body": "defaultwalking",
+            "root_plus0_9m_optical_xyz": [
+              15.76978417904644,
+              -0.5951966997422318,
+              15.004786077668555
+            ],
+            "uv": [
+              393.0713836708193,
+              111.20322023496358
+            ]
+          },
+          {
+            "body": "privatefemale",
+            "root_plus0_9m_optical_xyz": [
+              19.692815185301228,
+              -0.6251270031829401,
+              8.199642295139085
+            ],
+            "uv": [
+              692.6058238545165,
+              103.09300730184748
+            ]
+          }
+        ]
+      },
+      {
+        "source_ns": 2051400000000,
+        "afterlastcredit": true,
+        "Nativebrackets": [
+          2051391000000,
+          2051409000000
+        ],
+        "boxcenter": [
+          271.943115234375,
+          102.55825805664062
+        ],
+        "confidence": 0.7174015641212463,
+        "projected_defaultstanding_center_minus_box_px": [
+          0.32203249888107166,
+          -1.0789019034363037
+        ],
+        "bodyprojections": [
+          {
+            "body": "defaultstanding",
+            "root_plus0_9m_optical_xyz": [
+              3.807376966277524,
+              -0.6281118780555516,
+              7.520971427987456
+            ],
+            "uv": [
+              272.2651477332561,
+              101.47935615320432
+            ]
+          },
+          {
+            "body": "defaultwalking",
+            "root_plus0_9m_optical_xyz": [
+              21.073822805184438,
+              -0.6776511596994421,
+              -3.7425712629987338
+            ],
+            "uv": null
+          },
+          {
+            "body": "privatefemale",
+            "root_plus0_9m_optical_xyz": [
+              18.217700336984635,
+              -0.7098339382511574,
+              -11.059850724342887
+            ],
+            "uv": null
+          }
+        ]
+      }
+    ],
+    "knownposes_only_validation": true
+  },
+  "Native_credited_geometry_summary": {
+    "base_horizontal_map_native_error_m": 0.20436679407252603,
+    "base_yaw_map_native_error_rad": 0.007115736030598341,
+    "camera_horizontal_discrepancy_m": 0.2035865037721647,
+    "native_base_tilt_deg": 0.2519960555857806
+  },
+  "h5_raw_K_depth": {
+    "sources": 20,
+    "current_raw_K_exact_contract_match": true,
+    "exact_depth_image_headers": true,
+    "summary": {
+      "geometric_ROI_area_bounds": [
+        507,
+        507
+      ],
+      "ROI_valid_fraction_min": 0.9763313609467456,
+      "ROI_median_depth_m_bounds": [
+        4.504908561706543,
+        4.504908561706543
+      ],
+      "expected_bodycenter_optical_z_m_bounds": [
+        4.945092738304346,
+        4.945092738304346
+      ],
+      "center_depth_minus_bodycenter_m_bounds": [
+        -0.5220747596361335,
+        -0.5220747596361335
+      ]
+    },
+    "first_source_diagnostic": {
+      "source_ns": 1898400000000,
+      "depth_source_ns": 1898400000000,
+      "source_delta_ns": 0,
+      "depth_payload_sha256": "34fe5997e568779856cdcad67bc1d150867715623b18a78e774ad99ff0e9c8d4",
+      "raw_encoding": "32FC1",
+      "units": "metres per observed32FC1 contract, finitevalues listed",
+      "K_exact_source_ns": 1898400000000,
+      "K_matches_prior_contract": true,
+      "Native_brackets_ns": [
+        1898388000000,
+        1898406000000
+      ],
+      "projected_source_visual_uv_bounds": [
+        [
+          169.31760829699198,
+          56.39200356128399
+        ],
+        [
+          193.68919609707012,
+          132.06734386002697
+        ]
+      ],
+      "projected_body_optical_z_bounds_m": [
+        4.502039228226317,
+        5.124855990142159
+      ],
+      "root_plus0_9m_optical_xyz": [
+        0.4141046887431873,
+        -0.6394410762467951,
+        4.945092738304346
+      ],
+      "geometric_ROI_only_not_detection": {
+        "bounds_xyxy": [
+          175,
+          75,
+          188,
+          114
+        ],
+        "area": 507,
+        "finite_in_range_pixels": 495,
+        "valid_fraction": 0.9763313609467456,
+        "minimum_depth_m": 4.3112101554870605,
+        "median_depth_m": 4.504908561706543,
+        "maximum_depth_m": 5.067779541015625,
+        "center_pixel": [
+          182,
+          94
+        ],
+        "center_depth_m": 4.423017978668213,
+        "body_center_expected_optical_z_m": 4.945092738304346,
+        "center_depth_minus_expected_body_center_m": -0.5220747596361335
+      },
+      "source_vertex_pixel_diagnostic_not_pixel_occlusion_fraction": {
+        "unique_rounded_pixels": 964,
+        "valid_depth_pixels": 940,
+        "depth_min_m": 4.191098213195801,
+        "depth_median_m": 4.5339202880859375,
+        "depth_max_m": 7.867496013641357,
+        "shallower_than_closest_sourcevertex_by_0_10m": 687,
+        "within_0_10m_of_closest_sourcevertex": 233,
+        "deeper_by_more_than_0_10m": 20
+      },
+      "actual_detector_boxes": 0,
+      "actual_person_ROI_evaluations": 0
+    }
+  },
+  "source_box_rays": {
+    "scope": "Frozen source collision BOX ray diagnostics only; collision boxes do not certify visual occlusion; actualdepth crosscheck pending; sourcebody scoring-only and no waypoint derived",
+    "actual_native_camera": [
+      -3.3687543317842037,
+      24.424018339100037,
+      0.23881586640230779
+    ],
+    "source_scene_sha256": "91bd5cc669b9798f1cc0f2c49d812bb6cccd18b839ab9de65bbc1a3c26eb9f96",
+    "checked_fixed_box_count": 40,
+    "records": [
+      {
+        "source": "actual_native_h5_camera",
+        "body_height_m": 0.2,
+        "target_xyz": [
+          -7.045,
+          21.095,
+          0.2
+        ],
+        "source_collision_box_hits": [
+          {
+            "name": "shelf_1/shelf_chassi_collision",
+            "entry_fraction": 0.9066295207150866,
+            "entry_world_xyz": [
+              -6.701747179989605,
+              21.405832037870034,
+              0.20362425604984266
+            ],
+            "ray_distance_m": 4.496612983631124
+          }
+        ]
+      },
+      {
+        "source": "actual_native_h5_camera",
+        "body_height_m": 0.5,
+        "target_xyz": [
+          -7.045,
+          21.095,
+          0.5
+        ],
+        "source_collision_box_hits": [
+          {
+            "name": "shelf_1/shelf_chassi_collision",
+            "entry_fraction": 0.9066295207150866,
+            "entry_world_xyz": [
+              -6.701747179989605,
+              21.405832037870034,
+              0.47561311226436864
+            ],
+            "ray_distance_m": 4.502706165270909
+          }
+        ]
+      },
+      {
+        "source": "actual_native_h5_camera",
+        "body_height_m": 0.9,
+        "target_xyz": [
+          -7.045,
+          21.095,
+          0.9
+        ],
+        "source_collision_box_hits": [
+          {
+            "name": "shelf_1/shelf_chassi_collision",
+            "entry_fraction": 0.9066295207150866,
+            "entry_world_xyz": [
+              -6.701747179989605,
+              21.405832037870034,
+              0.8382649205504032
+            ],
+            "ray_distance_m": 4.536257162423648
+          }
+        ]
+      },
+      {
+        "source": "actual_native_h5_camera",
+        "body_height_m": 1.4,
+        "target_xyz": [
+          -7.045,
+          21.095,
+          1.4
+        ],
+        "source_collision_box_hits": [
+          {
+            "name": "shelf_1/shelf_chassi_collision",
+            "entry_fraction": 0.9066295207150866,
+            "entry_world_xyz": [
+              -6.701747179989605,
+              21.405832037870034,
+              1.2915796809079465
+            ],
+            "ray_distance_m": 4.618073356309237
+          }
+        ]
+      },
+      {
+        "source": "actual_native_h5_camera",
+        "body_height_m": 1.65,
+        "target_xyz": [
+          -7.045,
+          21.095,
+          1.65
+        ],
+        "source_collision_box_hits": [
+          {
+            "name": "shelf_1/shelf_chassi_collision",
+            "entry_fraction": 0.9066295207150866,
+            "entry_world_xyz": [
+              -6.701747179989605,
+              21.405832037870034,
+              1.518237061086718
+            ],
+            "ray_distance_m": 4.674955450967258
+          }
+        ]
+      },
+      {
+        "source": "existing_stop39_nominal_map_pose_only",
+        "nominal_physical_assumption_not_measured": true,
+        "nominal_camera_xyz": [
+          -3.7418880141120314,
+          24.594555588893233,
+          0.24353000000000002
+        ],
+        "body_height_m": 0.2,
+        "target_xyz": [
+          -7.045,
+          21.095,
+          0.2
+        ],
+        "source_collision_box_hits": [
+          {
+            "name": "shelf_1/shelf_chassi_collision",
+            "entry_fraction": 0.8960692429478428,
+            "entry_world_xyz": [
+              -6.701705070678609,
+              21.45871146169978,
+              0.20452410585448041
+            ],
+            "ray_distance_m": 4.3122565853824355
+          }
+        ]
+      },
+      {
+        "source": "existing_stop39_nominal_map_pose_only",
+        "nominal_physical_assumption_not_measured": true,
+        "nominal_camera_xyz": [
+          -3.7418880141120314,
+          24.594555588893233,
+          0.24353000000000002
+        ],
+        "body_height_m": 0.5,
+        "target_xyz": [
+          -7.045,
+          21.095,
+          0.5
+        ],
+        "source_collision_box_hits": [
+          {
+            "name": "shelf_1/shelf_chassi_collision",
+            "entry_fraction": 0.8960692429478428,
+            "entry_world_xyz": [
+              -6.701705070678609,
+              21.45871146169978,
+              0.47334487873883324
+            ],
+            "ray_distance_m": 4.3181998884819865
+          }
+        ]
+      },
+      {
+        "source": "existing_stop39_nominal_map_pose_only",
+        "nominal_physical_assumption_not_measured": true,
+        "nominal_camera_xyz": [
+          -3.7418880141120314,
+          24.594555588893233,
+          0.24353000000000002
+        ],
+        "body_height_m": 0.9,
+        "target_xyz": [
+          -7.045,
+          21.095,
+          0.9
+        ],
+        "source_collision_box_hits": [
+          {
+            "name": "shelf_1/shelf_chassi_collision",
+            "entry_fraction": 0.8960692429478428,
+            "entry_world_xyz": [
+              -6.701705070678609,
+              21.45871146169978,
+              0.8317725759179704
+            ],
+            "ray_distance_m": 4.352018465783286
+          }
+        ]
+      },
+      {
+        "source": "existing_stop39_nominal_map_pose_only",
+        "nominal_physical_assumption_not_measured": true,
+        "nominal_camera_xyz": [
+          -3.7418880141120314,
+          24.594555588893233,
+          0.24353000000000002
+        ],
+        "body_height_m": 1.4,
+        "target_xyz": [
+          -7.045,
+          21.095,
+          1.4
+        ],
+        "source_collision_box_hits": [
+          {
+            "name": "shelf_1/shelf_chassi_collision",
+            "entry_fraction": 0.8960692429478428,
+            "entry_world_xyz": [
+              -6.701705070678609,
+              21.45871146169978,
+              1.2798071973918916
+            ],
+            "ray_distance_m": 4.43485127464614
+          }
+        ]
+      },
+      {
+        "source": "existing_stop39_nominal_map_pose_only",
+        "nominal_physical_assumption_not_measured": true,
+        "nominal_camera_xyz": [
+          -3.7418880141120314,
+          24.594555588893233,
+          0.24353000000000002
+        ],
+        "body_height_m": 1.65,
+        "target_xyz": [
+          -7.045,
+          21.095,
+          1.65
+        ],
+        "source_collision_box_hits": [
+          {
+            "name": "shelf_1/shelf_chassi_collision",
+            "entry_fraction": 0.8960692429478428,
+            "entry_world_xyz": [
+              -6.701705070678609,
+              21.45871146169978,
+              1.5038245081288524
+            ],
+            "ray_distance_m": 4.492480121894347
+          }
+        ]
+      }
+    ],
+    "E7_PASS": false,
+    "existing_stop39_was_preplanned": true,
+    "no_ROS_calls": true
+  },
+  "existing_stop39_finite_diagnostic": {
+    "route_pose": [
+      -3.775,
+      24.545
+    ],
+    "heading_offset": 0.19634954084936207,
+    "parent_yaw_acceptance": 0.17453292519943295,
+    "declared_probes": "XY{-0.05,0,+0.05}m/yaw{-10,0,+10}degrees,27probes pernominal and observedbias/tilt scenario; corners arediagnosticfinite notanuncertaintycertificate",
+    "summary": {
+      "nominal_planar_map_pose": {
+        "probes": 27,
+        "minimum_framed_vertices": 17041,
+        "source_vertices": 17041,
+        "minimum_unintercepted_vertices": 667,
+        "maximum_unintercepted_vertices": 834,
+        "uv_u_bounds": [
+          145.47168096160834,
+          260.4711058621032
+        ],
+        "uv_v_bounds": [
+          48.51706605641087,
+          132.68514773367423
+        ]
+      },
+      "one_observed_bias_and_tilt_not_a_future_bound": {
+        "probes": 27,
+        "minimum_framed_vertices": 17041,
+        "source_vertices": 17041,
+        "minimum_unintercepted_vertices": 723,
+        "maximum_unintercepted_vertices": 921,
+        "uv_u_bounds": [
+          149.38620443768107,
+          266.4597238940797
+        ],
+        "uv_v_bounds": [
+          45.89488424168985,
+          134.04605821692078
+        ]
+      }
+    },
+    "expected_clear_body_proved": false,
+    "selection_not_derived_from_fixture": true,
+    "coordinates_unmodified": true
+  },
+  "NW_or_other_candidate_tested": false,
+  "all_known_positions_only_validation": true,
+  "primary_closed_analysis_manifest": "/tmp/cse180-e7-north-a956-stop38-closed-analysis-20261203/final-review-manifest.json",
+  "recognition_range_PASS": false,
+  "person_localization_range_PASS": false,
+  "E7_PASS": false,
+  "full_mission_PASS": false,
+  "raw_h5_twenty_source_diagnostics": [
+    {
+      "source_ns": 1898400000000,
+      "depth_source_ns": 1898400000000,
+      "source_delta_ns": 0,
+      "depth_payload_sha256": "34fe5997e568779856cdcad67bc1d150867715623b18a78e774ad99ff0e9c8d4",
+      "raw_encoding": "32FC1",
+      "units": "metres per observed32FC1 contract, finitevalues listed",
+      "K_exact_source_ns": 1898400000000,
+      "K_matches_prior_contract": true,
+      "Native_brackets_ns": [
+        1898388000000,
+        1898406000000
+      ],
+      "projected_source_visual_uv_bounds": [
+        [
+          169.31760829699198,
+          56.39200356128399
+        ],
+        [
+          193.68919609707012,
+          132.06734386002697
+        ]
+      ],
+      "projected_body_optical_z_bounds_m": [
+        4.502039228226317,
+        5.124855990142159
+      ],
+      "root_plus0_9m_optical_xyz": [
+        0.4141046887431873,
+        -0.6394410762467951,
+        4.945092738304346
+      ],
+      "geometric_ROI_only_not_detection": {
+        "bounds_xyxy": [
+          175,
+          75,
+          188,
+          114
+        ],
+        "area": 507,
+        "finite_in_range_pixels": 495,
+        "valid_fraction": 0.9763313609467456,
+        "minimum_depth_m": 4.3112101554870605,
+        "median_depth_m": 4.504908561706543,
+        "maximum_depth_m": 5.067779541015625,
+        "center_pixel": [
+          182,
+          94
+        ],
+        "center_depth_m": 4.423017978668213,
+        "body_center_expected_optical_z_m": 4.945092738304346,
+        "center_depth_minus_expected_body_center_m": -0.5220747596361335
+      },
+      "source_vertex_pixel_diagnostic_not_pixel_occlusion_fraction": {
+        "unique_rounded_pixels": 964,
+        "valid_depth_pixels": 940,
+        "depth_min_m": 4.191098213195801,
+        "depth_median_m": 4.5339202880859375,
+        "depth_max_m": 7.867496013641357,
+        "shallower_than_closest_sourcevertex_by_0_10m": 687,
+        "within_0_10m_of_closest_sourcevertex": 233,
+        "deeper_by_more_than_0_10m": 20
+      },
+      "actual_detector_boxes": 0,
+      "actual_person_ROI_evaluations": 0
+    },
+    {
+      "source_ns": 1898901000000,
+      "depth_source_ns": 1898901000000,
+      "source_delta_ns": 0,
+      "depth_payload_sha256": "34fe5997e568779856cdcad67bc1d150867715623b18a78e774ad99ff0e9c8d4",
+      "raw_encoding": "32FC1",
+      "units": "metres per observed32FC1 contract, finitevalues listed",
+      "K_exact_source_ns": 1898901000000,
+      "K_matches_prior_contract": true,
+      "Native_brackets_ns": [
+        1898898000000,
+        1898913000000
+      ],
+      "projected_source_visual_uv_bounds": [
+        [
+          169.31760829699198,
+          56.39200356128399
+        ],
+        [
+          193.68919609707012,
+          132.06734386002697
+        ]
+      ],
+      "projected_body_optical_z_bounds_m": [
+        4.502039228226317,
+        5.124855990142159
+      ],
+      "root_plus0_9m_optical_xyz": [
+        0.4141046887431873,
+        -0.6394410762467951,
+        4.945092738304346
+      ],
+      "geometric_ROI_only_not_detection": {
+        "bounds_xyxy": [
+          175,
+          75,
+          188,
+          114
+        ],
+        "area": 507,
+        "finite_in_range_pixels": 495,
+        "valid_fraction": 0.9763313609467456,
+        "minimum_depth_m": 4.3112101554870605,
+        "median_depth_m": 4.504908561706543,
+        "maximum_depth_m": 5.067779541015625,
+        "center_pixel": [
+          182,
+          94
+        ],
+        "center_depth_m": 4.423017978668213,
+        "body_center_expected_optical_z_m": 4.945092738304346,
+        "center_depth_minus_expected_body_center_m": -0.5220747596361335
+      },
+      "source_vertex_pixel_diagnostic_not_pixel_occlusion_fraction": {
+        "unique_rounded_pixels": 964,
+        "valid_depth_pixels": 940,
+        "depth_min_m": 4.191098213195801,
+        "depth_median_m": 4.5339202880859375,
+        "depth_max_m": 7.867496013641357,
+        "shallower_than_closest_sourcevertex_by_0_10m": 687,
+        "within_0_10m_of_closest_sourcevertex": 233,
+        "deeper_by_more_than_0_10m": 20
+      },
+      "actual_detector_boxes": 0,
+      "actual_person_ROI_evaluations": 0
+    },
+    {
+      "source_ns": 1899402000000,
+      "depth_source_ns": 1899402000000,
+      "source_delta_ns": 0,
+      "depth_payload_sha256": "34fe5997e568779856cdcad67bc1d150867715623b18a78e774ad99ff0e9c8d4",
+      "raw_encoding": "32FC1",
+      "units": "metres per observed32FC1 contract, finitevalues listed",
+      "K_exact_source_ns": 1899402000000,
+      "K_matches_prior_contract": true,
+      "Native_brackets_ns": [
+        1899393000000,
+        1899411000000
+      ],
+      "projected_source_visual_uv_bounds": [
+        [
+          169.31760829699198,
+          56.39200356128399
+        ],
+        [
+          193.68919609707012,
+          132.06734386002697
+        ]
+      ],
+      "projected_body_optical_z_bounds_m": [
+        4.502039228226317,
+        5.124855990142159
+      ],
+      "root_plus0_9m_optical_xyz": [
+        0.4141046887431873,
+        -0.6394410762467951,
+        4.945092738304346
+      ],
+      "geometric_ROI_only_not_detection": {
+        "bounds_xyxy": [
+          175,
+          75,
+          188,
+          114
+        ],
+        "area": 507,
+        "finite_in_range_pixels": 495,
+        "valid_fraction": 0.9763313609467456,
+        "minimum_depth_m": 4.3112101554870605,
+        "median_depth_m": 4.504908561706543,
+        "maximum_depth_m": 5.067779541015625,
+        "center_pixel": [
+          182,
+          94
+        ],
+        "center_depth_m": 4.423017978668213,
+        "body_center_expected_optical_z_m": 4.945092738304346,
+        "center_depth_minus_expected_body_center_m": -0.5220747596361335
+      },
+      "source_vertex_pixel_diagnostic_not_pixel_occlusion_fraction": {
+        "unique_rounded_pixels": 964,
+        "valid_depth_pixels": 940,
+        "depth_min_m": 4.191098213195801,
+        "depth_median_m": 4.5339202880859375,
+        "depth_max_m": 7.867496013641357,
+        "shallower_than_closest_sourcevertex_by_0_10m": 687,
+        "within_0_10m_of_closest_sourcevertex": 233,
+        "deeper_by_more_than_0_10m": 20
+      },
+      "actual_detector_boxes": 0,
+      "actual_person_ROI_evaluations": 0
+    },
+    {
+      "source_ns": 1899900000000,
+      "depth_source_ns": 1899900000000,
+      "source_delta_ns": 0,
+      "depth_payload_sha256": "34fe5997e568779856cdcad67bc1d150867715623b18a78e774ad99ff0e9c8d4",
+      "raw_encoding": "32FC1",
+      "units": "metres per observed32FC1 contract, finitevalues listed",
+      "K_exact_source_ns": 1899900000000,
+      "K_matches_prior_contract": true,
+      "Native_brackets_ns": [
+        1899888000000,
+        1899906000000
+      ],
+      "projected_source_visual_uv_bounds": [
+        [
+          169.31760829699198,
+          56.39200356128399
+        ],
+        [
+          193.68919609707012,
+          132.06734386002697
+        ]
+      ],
+      "projected_body_optical_z_bounds_m": [
+        4.502039228226317,
+        5.124855990142159
+      ],
+      "root_plus0_9m_optical_xyz": [
+        0.4141046887431873,
+        -0.6394410762467951,
+        4.945092738304346
+      ],
+      "geometric_ROI_only_not_detection": {
+        "bounds_xyxy": [
+          175,
+          75,
+          188,
+          114
+        ],
+        "area": 507,
+        "finite_in_range_pixels": 495,
+        "valid_fraction": 0.9763313609467456,
+        "minimum_depth_m": 4.3112101554870605,
+        "median_depth_m": 4.504908561706543,
+        "maximum_depth_m": 5.067779541015625,
+        "center_pixel": [
+          182,
+          94
+        ],
+        "center_depth_m": 4.423017978668213,
+        "body_center_expected_optical_z_m": 4.945092738304346,
+        "center_depth_minus_expected_body_center_m": -0.5220747596361335
+      },
+      "source_vertex_pixel_diagnostic_not_pixel_occlusion_fraction": {
+        "unique_rounded_pixels": 964,
+        "valid_depth_pixels": 940,
+        "depth_min_m": 4.191098213195801,
+        "depth_median_m": 4.5339202880859375,
+        "depth_max_m": 7.867496013641357,
+        "shallower_than_closest_sourcevertex_by_0_10m": 687,
+        "within_0_10m_of_closest_sourcevertex": 233,
+        "deeper_by_more_than_0_10m": 20
+      },
+      "actual_detector_boxes": 0,
+      "actual_person_ROI_evaluations": 0
+    },
+    {
+      "source_ns": 1900401000000,
+      "depth_source_ns": 1900401000000,
+      "source_delta_ns": 0,
+      "depth_payload_sha256": "34fe5997e568779856cdcad67bc1d150867715623b18a78e774ad99ff0e9c8d4",
+      "raw_encoding": "32FC1",
+      "units": "metres per observed32FC1 contract, finitevalues listed",
+      "K_exact_source_ns": 1900401000000,
+      "K_matches_prior_contract": true,
+      "Native_brackets_ns": [
+        1900395000000,
+        1900410000000
+      ],
+      "projected_source_visual_uv_bounds": [
+        [
+          169.31760829699198,
+          56.39200356128399
+        ],
+        [
+          193.68919609707012,
+          132.06734386002697
+        ]
+      ],
+      "projected_body_optical_z_bounds_m": [
+        4.502039228226317,
+        5.124855990142159
+      ],
+      "root_plus0_9m_optical_xyz": [
+        0.4141046887431873,
+        -0.6394410762467951,
+        4.945092738304346
+      ],
+      "geometric_ROI_only_not_detection": {
+        "bounds_xyxy": [
+          175,
+          75,
+          188,
+          114
+        ],
+        "area": 507,
+        "finite_in_range_pixels": 495,
+        "valid_fraction": 0.9763313609467456,
+        "minimum_depth_m": 4.3112101554870605,
+        "median_depth_m": 4.504908561706543,
+        "maximum_depth_m": 5.067779541015625,
+        "center_pixel": [
+          182,
+          94
+        ],
+        "center_depth_m": 4.423017978668213,
+        "body_center_expected_optical_z_m": 4.945092738304346,
+        "center_depth_minus_expected_body_center_m": -0.5220747596361335
+      },
+      "source_vertex_pixel_diagnostic_not_pixel_occlusion_fraction": {
+        "unique_rounded_pixels": 964,
+        "valid_depth_pixels": 940,
+        "depth_min_m": 4.191098213195801,
+        "depth_median_m": 4.5339202880859375,
+        "depth_max_m": 7.867496013641357,
+        "shallower_than_closest_sourcevertex_by_0_10m": 687,
+        "within_0_10m_of_closest_sourcevertex": 233,
+        "deeper_by_more_than_0_10m": 20
+      },
+      "actual_detector_boxes": 0,
+      "actual_person_ROI_evaluations": 0
+    },
+    {
+      "source_ns": 1900902000000,
+      "depth_source_ns": 1900902000000,
+      "source_delta_ns": 0,
+      "depth_payload_sha256": "34fe5997e568779856cdcad67bc1d150867715623b18a78e774ad99ff0e9c8d4",
+      "raw_encoding": "32FC1",
+      "units": "metres per observed32FC1 contract, finitevalues listed",
+      "K_exact_source_ns": 1900902000000,
+      "K_matches_prior_contract": true,
+      "Native_brackets_ns": [
+        1900896000000,
+        1900914000000
+      ],
+      "projected_source_visual_uv_bounds": [
+        [
+          169.31760829699198,
+          56.39200356128399
+        ],
+        [
+          193.68919609707012,
+          132.06734386002697
+        ]
+      ],
+      "projected_body_optical_z_bounds_m": [
+        4.502039228226317,
+        5.124855990142159
+      ],
+      "root_plus0_9m_optical_xyz": [
+        0.4141046887431873,
+        -0.6394410762467951,
+        4.945092738304346
+      ],
+      "geometric_ROI_only_not_detection": {
+        "bounds_xyxy": [
+          175,
+          75,
+          188,
+          114
+        ],
+        "area": 507,
+        "finite_in_range_pixels": 495,
+        "valid_fraction": 0.9763313609467456,
+        "minimum_depth_m": 4.3112101554870605,
+        "median_depth_m": 4.504908561706543,
+        "maximum_depth_m": 5.067779541015625,
+        "center_pixel": [
+          182,
+          94
+        ],
+        "center_depth_m": 4.423017978668213,
+        "body_center_expected_optical_z_m": 4.945092738304346,
+        "center_depth_minus_expected_body_center_m": -0.5220747596361335
+      },
+      "source_vertex_pixel_diagnostic_not_pixel_occlusion_fraction": {
+        "unique_rounded_pixels": 964,
+        "valid_depth_pixels": 940,
+        "depth_min_m": 4.191098213195801,
+        "depth_median_m": 4.5339202880859375,
+        "depth_max_m": 7.867496013641357,
+        "shallower_than_closest_sourcevertex_by_0_10m": 687,
+        "within_0_10m_of_closest_sourcevertex": 233,
+        "deeper_by_more_than_0_10m": 20
+      },
+      "actual_detector_boxes": 0,
+      "actual_person_ROI_evaluations": 0
+    },
+    {
+      "source_ns": 1901400000000,
+      "depth_source_ns": 1901400000000,
+      "source_delta_ns": 0,
+      "depth_payload_sha256": "34fe5997e568779856cdcad67bc1d150867715623b18a78e774ad99ff0e9c8d4",
+      "raw_encoding": "32FC1",
+      "units": "metres per observed32FC1 contract, finitevalues listed",
+      "K_exact_source_ns": 1901400000000,
+      "K_matches_prior_contract": true,
+      "Native_brackets_ns": [
+        1901397000000,
+        1901415000000
+      ],
+      "projected_source_visual_uv_bounds": [
+        [
+          169.31760829699198,
+          56.39200356128399
+        ],
+        [
+          193.68919609707012,
+          132.06734386002697
+        ]
+      ],
+      "projected_body_optical_z_bounds_m": [
+        4.502039228226317,
+        5.124855990142159
+      ],
+      "root_plus0_9m_optical_xyz": [
+        0.4141046887431873,
+        -0.6394410762467951,
+        4.945092738304346
+      ],
+      "geometric_ROI_only_not_detection": {
+        "bounds_xyxy": [
+          175,
+          75,
+          188,
+          114
+        ],
+        "area": 507,
+        "finite_in_range_pixels": 495,
+        "valid_fraction": 0.9763313609467456,
+        "minimum_depth_m": 4.3112101554870605,
+        "median_depth_m": 4.504908561706543,
+        "maximum_depth_m": 5.067779541015625,
+        "center_pixel": [
+          182,
+          94
+        ],
+        "center_depth_m": 4.423017978668213,
+        "body_center_expected_optical_z_m": 4.945092738304346,
+        "center_depth_minus_expected_body_center_m": -0.5220747596361335
+      },
+      "source_vertex_pixel_diagnostic_not_pixel_occlusion_fraction": {
+        "unique_rounded_pixels": 964,
+        "valid_depth_pixels": 940,
+        "depth_min_m": 4.191098213195801,
+        "depth_median_m": 4.5339202880859375,
+        "depth_max_m": 7.867496013641357,
+        "shallower_than_closest_sourcevertex_by_0_10m": 687,
+        "within_0_10m_of_closest_sourcevertex": 233,
+        "deeper_by_more_than_0_10m": 20
+      },
+      "actual_detector_boxes": 0,
+      "actual_person_ROI_evaluations": 0
+    },
+    {
+      "source_ns": 1901901000000,
+      "depth_source_ns": 1901901000000,
+      "source_delta_ns": 0,
+      "depth_payload_sha256": "34fe5997e568779856cdcad67bc1d150867715623b18a78e774ad99ff0e9c8d4",
+      "raw_encoding": "32FC1",
+      "units": "metres per observed32FC1 contract, finitevalues listed",
+      "K_exact_source_ns": 1901901000000,
+      "K_matches_prior_contract": true,
+      "Native_brackets_ns": [
+        1901898000000,
+        1901913000000
+      ],
+      "projected_source_visual_uv_bounds": [
+        [
+          169.31760829699198,
+          56.39200356128399
+        ],
+        [
+          193.68919609707012,
+          132.06734386002697
+        ]
+      ],
+      "projected_body_optical_z_bounds_m": [
+        4.502039228226317,
+        5.124855990142159
+      ],
+      "root_plus0_9m_optical_xyz": [
+        0.4141046887431873,
+        -0.6394410762467951,
+        4.945092738304346
+      ],
+      "geometric_ROI_only_not_detection": {
+        "bounds_xyxy": [
+          175,
+          75,
+          188,
+          114
+        ],
+        "area": 507,
+        "finite_in_range_pixels": 495,
+        "valid_fraction": 0.9763313609467456,
+        "minimum_depth_m": 4.3112101554870605,
+        "median_depth_m": 4.504908561706543,
+        "maximum_depth_m": 5.067779541015625,
+        "center_pixel": [
+          182,
+          94
+        ],
+        "center_depth_m": 4.423017978668213,
+        "body_center_expected_optical_z_m": 4.945092738304346,
+        "center_depth_minus_expected_body_center_m": -0.5220747596361335
+      },
+      "source_vertex_pixel_diagnostic_not_pixel_occlusion_fraction": {
+        "unique_rounded_pixels": 964,
+        "valid_depth_pixels": 940,
+        "depth_min_m": 4.191098213195801,
+        "depth_median_m": 4.5339202880859375,
+        "depth_max_m": 7.867496013641357,
+        "shallower_than_closest_sourcevertex_by_0_10m": 687,
+        "within_0_10m_of_closest_sourcevertex": 233,
+        "deeper_by_more_than_0_10m": 20
+      },
+      "actual_detector_boxes": 0,
+      "actual_person_ROI_evaluations": 0
+    },
+    {
+      "source_ns": 1902402000000,
+      "depth_source_ns": 1902402000000,
+      "source_delta_ns": 0,
+      "depth_payload_sha256": "34fe5997e568779856cdcad67bc1d150867715623b18a78e774ad99ff0e9c8d4",
+      "raw_encoding": "32FC1",
+      "units": "metres per observed32FC1 contract, finitevalues listed",
+      "K_exact_source_ns": 1902402000000,
+      "K_matches_prior_contract": true,
+      "Native_brackets_ns": [
+        1902399000000,
+        1902417000000
+      ],
+      "projected_source_visual_uv_bounds": [
+        [
+          169.31760829699198,
+          56.39200356128399
+        ],
+        [
+          193.68919609707012,
+          132.06734386002697
+        ]
+      ],
+      "projected_body_optical_z_bounds_m": [
+        4.502039228226317,
+        5.124855990142159
+      ],
+      "root_plus0_9m_optical_xyz": [
+        0.4141046887431873,
+        -0.6394410762467951,
+        4.945092738304346
+      ],
+      "geometric_ROI_only_not_detection": {
+        "bounds_xyxy": [
+          175,
+          75,
+          188,
+          114
+        ],
+        "area": 507,
+        "finite_in_range_pixels": 495,
+        "valid_fraction": 0.9763313609467456,
+        "minimum_depth_m": 4.3112101554870605,
+        "median_depth_m": 4.504908561706543,
+        "maximum_depth_m": 5.067779541015625,
+        "center_pixel": [
+          182,
+          94
+        ],
+        "center_depth_m": 4.423017978668213,
+        "body_center_expected_optical_z_m": 4.945092738304346,
+        "center_depth_minus_expected_body_center_m": -0.5220747596361335
+      },
+      "source_vertex_pixel_diagnostic_not_pixel_occlusion_fraction": {
+        "unique_rounded_pixels": 964,
+        "valid_depth_pixels": 940,
+        "depth_min_m": 4.191098213195801,
+        "depth_median_m": 4.5339202880859375,
+        "depth_max_m": 7.867496013641357,
+        "shallower_than_closest_sourcevertex_by_0_10m": 687,
+        "within_0_10m_of_closest_sourcevertex": 233,
+        "deeper_by_more_than_0_10m": 20
+      },
+      "actual_detector_boxes": 0,
+      "actual_person_ROI_evaluations": 0
+    },
+    {
+      "source_ns": 1902900000000,
+      "depth_source_ns": 1902900000000,
+      "source_delta_ns": 0,
+      "depth_payload_sha256": "34fe5997e568779856cdcad67bc1d150867715623b18a78e774ad99ff0e9c8d4",
+      "raw_encoding": "32FC1",
+      "units": "metres per observed32FC1 contract, finitevalues listed",
+      "K_exact_source_ns": 1902900000000,
+      "K_matches_prior_contract": true,
+      "Native_brackets_ns": [
+        1902897000000,
+        1902915000000
+      ],
+      "projected_source_visual_uv_bounds": [
+        [
+          169.31760829699198,
+          56.39200356128399
+        ],
+        [
+          193.68919609707012,
+          132.06734386002697
+        ]
+      ],
+      "projected_body_optical_z_bounds_m": [
+        4.502039228226317,
+        5.124855990142159
+      ],
+      "root_plus0_9m_optical_xyz": [
+        0.4141046887431873,
+        -0.6394410762467951,
+        4.945092738304346
+      ],
+      "geometric_ROI_only_not_detection": {
+        "bounds_xyxy": [
+          175,
+          75,
+          188,
+          114
+        ],
+        "area": 507,
+        "finite_in_range_pixels": 495,
+        "valid_fraction": 0.9763313609467456,
+        "minimum_depth_m": 4.3112101554870605,
+        "median_depth_m": 4.504908561706543,
+        "maximum_depth_m": 5.067779541015625,
+        "center_pixel": [
+          182,
+          94
+        ],
+        "center_depth_m": 4.423017978668213,
+        "body_center_expected_optical_z_m": 4.945092738304346,
+        "center_depth_minus_expected_body_center_m": -0.5220747596361335
+      },
+      "source_vertex_pixel_diagnostic_not_pixel_occlusion_fraction": {
+        "unique_rounded_pixels": 964,
+        "valid_depth_pixels": 940,
+        "depth_min_m": 4.191098213195801,
+        "depth_median_m": 4.5339202880859375,
+        "depth_max_m": 7.867496013641357,
+        "shallower_than_closest_sourcevertex_by_0_10m": 687,
+        "within_0_10m_of_closest_sourcevertex": 233,
+        "deeper_by_more_than_0_10m": 20
+      },
+      "actual_detector_boxes": 0,
+      "actual_person_ROI_evaluations": 0
+    },
+    {
+      "source_ns": 1903401000000,
+      "depth_source_ns": 1903401000000,
+      "source_delta_ns": 0,
+      "depth_payload_sha256": "34fe5997e568779856cdcad67bc1d150867715623b18a78e774ad99ff0e9c8d4",
+      "raw_encoding": "32FC1",
+      "units": "metres per observed32FC1 contract, finitevalues listed",
+      "K_exact_source_ns": 1903401000000,
+      "K_matches_prior_contract": true,
+      "Native_brackets_ns": [
+        1903395000000,
+        1903407000000
+      ],
+      "projected_source_visual_uv_bounds": [
+        [
+          169.31760829699198,
+          56.39200356128399
+        ],
+        [
+          193.68919609707012,
+          132.06734386002697
+        ]
+      ],
+      "projected_body_optical_z_bounds_m": [
+        4.502039228226317,
+        5.124855990142159
+      ],
+      "root_plus0_9m_optical_xyz": [
+        0.4141046887431873,
+        -0.6394410762467951,
+        4.945092738304346
+      ],
+      "geometric_ROI_only_not_detection": {
+        "bounds_xyxy": [
+          175,
+          75,
+          188,
+          114
+        ],
+        "area": 507,
+        "finite_in_range_pixels": 495,
+        "valid_fraction": 0.9763313609467456,
+        "minimum_depth_m": 4.3112101554870605,
+        "median_depth_m": 4.504908561706543,
+        "maximum_depth_m": 5.067779541015625,
+        "center_pixel": [
+          182,
+          94
+        ],
+        "center_depth_m": 4.423017978668213,
+        "body_center_expected_optical_z_m": 4.945092738304346,
+        "center_depth_minus_expected_body_center_m": -0.5220747596361335
+      },
+      "source_vertex_pixel_diagnostic_not_pixel_occlusion_fraction": {
+        "unique_rounded_pixels": 964,
+        "valid_depth_pixels": 940,
+        "depth_min_m": 4.191098213195801,
+        "depth_median_m": 4.5339202880859375,
+        "depth_max_m": 7.867496013641357,
+        "shallower_than_closest_sourcevertex_by_0_10m": 687,
+        "within_0_10m_of_closest_sourcevertex": 233,
+        "deeper_by_more_than_0_10m": 20
+      },
+      "actual_detector_boxes": 0,
+      "actual_person_ROI_evaluations": 0
+    },
+    {
+      "source_ns": 1903902000000,
+      "depth_source_ns": 1903902000000,
+      "source_delta_ns": 0,
+      "depth_payload_sha256": "34fe5997e568779856cdcad67bc1d150867715623b18a78e774ad99ff0e9c8d4",
+      "raw_encoding": "32FC1",
+      "units": "metres per observed32FC1 contract, finitevalues listed",
+      "K_exact_source_ns": 1903902000000,
+      "K_matches_prior_contract": true,
+      "Native_brackets_ns": [
+        1903899000000,
+        1903905000000
+      ],
+      "projected_source_visual_uv_bounds": [
+        [
+          169.31760829699198,
+          56.39200356128399
+        ],
+        [
+          193.68919609707012,
+          132.06734386002697
+        ]
+      ],
+      "projected_body_optical_z_bounds_m": [
+        4.502039228226317,
+        5.124855990142159
+      ],
+      "root_plus0_9m_optical_xyz": [
+        0.4141046887431873,
+        -0.6394410762467951,
+        4.945092738304346
+      ],
+      "geometric_ROI_only_not_detection": {
+        "bounds_xyxy": [
+          175,
+          75,
+          188,
+          114
+        ],
+        "area": 507,
+        "finite_in_range_pixels": 495,
+        "valid_fraction": 0.9763313609467456,
+        "minimum_depth_m": 4.3112101554870605,
+        "median_depth_m": 4.504908561706543,
+        "maximum_depth_m": 5.067779541015625,
+        "center_pixel": [
+          182,
+          94
+        ],
+        "center_depth_m": 4.423017978668213,
+        "body_center_expected_optical_z_m": 4.945092738304346,
+        "center_depth_minus_expected_body_center_m": -0.5220747596361335
+      },
+      "source_vertex_pixel_diagnostic_not_pixel_occlusion_fraction": {
+        "unique_rounded_pixels": 964,
+        "valid_depth_pixels": 940,
+        "depth_min_m": 4.191098213195801,
+        "depth_median_m": 4.5339202880859375,
+        "depth_max_m": 7.867496013641357,
+        "shallower_than_closest_sourcevertex_by_0_10m": 687,
+        "within_0_10m_of_closest_sourcevertex": 233,
+        "deeper_by_more_than_0_10m": 20
+      },
+      "actual_detector_boxes": 0,
+      "actual_person_ROI_evaluations": 0
+    },
+    {
+      "source_ns": 1904400000000,
+      "depth_source_ns": 1904400000000,
+      "source_delta_ns": 0,
+      "depth_payload_sha256": "34fe5997e568779856cdcad67bc1d150867715623b18a78e774ad99ff0e9c8d4",
+      "raw_encoding": "32FC1",
+      "units": "metres per observed32FC1 contract, finitevalues listed",
+      "K_exact_source_ns": 1904400000000,
+      "K_matches_prior_contract": true,
+      "Native_brackets_ns": [
+        1904385000000,
+        1904403000000
+      ],
+      "projected_source_visual_uv_bounds": [
+        [
+          169.31760829699198,
+          56.39200356128399
+        ],
+        [
+          193.68919609707012,
+          132.06734386002697
+        ]
+      ],
+      "projected_body_optical_z_bounds_m": [
+        4.502039228226317,
+        5.124855990142159
+      ],
+      "root_plus0_9m_optical_xyz": [
+        0.4141046887431873,
+        -0.6394410762467951,
+        4.945092738304346
+      ],
+      "geometric_ROI_only_not_detection": {
+        "bounds_xyxy": [
+          175,
+          75,
+          188,
+          114
+        ],
+        "area": 507,
+        "finite_in_range_pixels": 495,
+        "valid_fraction": 0.9763313609467456,
+        "minimum_depth_m": 4.3112101554870605,
+        "median_depth_m": 4.504908561706543,
+        "maximum_depth_m": 5.067779541015625,
+        "center_pixel": [
+          182,
+          94
+        ],
+        "center_depth_m": 4.423017978668213,
+        "body_center_expected_optical_z_m": 4.945092738304346,
+        "center_depth_minus_expected_body_center_m": -0.5220747596361335
+      },
+      "source_vertex_pixel_diagnostic_not_pixel_occlusion_fraction": {
+        "unique_rounded_pixels": 964,
+        "valid_depth_pixels": 940,
+        "depth_min_m": 4.191098213195801,
+        "depth_median_m": 4.5339202880859375,
+        "depth_max_m": 7.867496013641357,
+        "shallower_than_closest_sourcevertex_by_0_10m": 687,
+        "within_0_10m_of_closest_sourcevertex": 233,
+        "deeper_by_more_than_0_10m": 20
+      },
+      "actual_detector_boxes": 0,
+      "actual_person_ROI_evaluations": 0
+    },
+    {
+      "source_ns": 1904901000000,
+      "depth_source_ns": 1904901000000,
+      "source_delta_ns": 0,
+      "depth_payload_sha256": "34fe5997e568779856cdcad67bc1d150867715623b18a78e774ad99ff0e9c8d4",
+      "raw_encoding": "32FC1",
+      "units": "metres per observed32FC1 contract, finitevalues listed",
+      "K_exact_source_ns": 1904901000000,
+      "K_matches_prior_contract": true,
+      "Native_brackets_ns": [
+        1904895000000,
+        1904910000000
+      ],
+      "projected_source_visual_uv_bounds": [
+        [
+          169.31760829699198,
+          56.39200356128399
+        ],
+        [
+          193.68919609707012,
+          132.06734386002697
+        ]
+      ],
+      "projected_body_optical_z_bounds_m": [
+        4.502039228226317,
+        5.124855990142159
+      ],
+      "root_plus0_9m_optical_xyz": [
+        0.4141046887431873,
+        -0.6394410762467951,
+        4.945092738304346
+      ],
+      "geometric_ROI_only_not_detection": {
+        "bounds_xyxy": [
+          175,
+          75,
+          188,
+          114
+        ],
+        "area": 507,
+        "finite_in_range_pixels": 495,
+        "valid_fraction": 0.9763313609467456,
+        "minimum_depth_m": 4.3112101554870605,
+        "median_depth_m": 4.504908561706543,
+        "maximum_depth_m": 5.067779541015625,
+        "center_pixel": [
+          182,
+          94
+        ],
+        "center_depth_m": 4.423017978668213,
+        "body_center_expected_optical_z_m": 4.945092738304346,
+        "center_depth_minus_expected_body_center_m": -0.5220747596361335
+      },
+      "source_vertex_pixel_diagnostic_not_pixel_occlusion_fraction": {
+        "unique_rounded_pixels": 964,
+        "valid_depth_pixels": 940,
+        "depth_min_m": 4.191098213195801,
+        "depth_median_m": 4.5339202880859375,
+        "depth_max_m": 7.867496013641357,
+        "shallower_than_closest_sourcevertex_by_0_10m": 687,
+        "within_0_10m_of_closest_sourcevertex": 233,
+        "deeper_by_more_than_0_10m": 20
+      },
+      "actual_detector_boxes": 0,
+      "actual_person_ROI_evaluations": 0
+    },
+    {
+      "source_ns": 1905402000000,
+      "depth_source_ns": 1905402000000,
+      "source_delta_ns": 0,
+      "depth_payload_sha256": "34fe5997e568779856cdcad67bc1d150867715623b18a78e774ad99ff0e9c8d4",
+      "raw_encoding": "32FC1",
+      "units": "metres per observed32FC1 contract, finitevalues listed",
+      "K_exact_source_ns": 1905402000000,
+      "K_matches_prior_contract": true,
+      "Native_brackets_ns": [
+        1905396000000,
+        1905411000000
+      ],
+      "projected_source_visual_uv_bounds": [
+        [
+          169.31760829699198,
+          56.39200356128399
+        ],
+        [
+          193.68919609707012,
+          132.06734386002697
+        ]
+      ],
+      "projected_body_optical_z_bounds_m": [
+        4.502039228226317,
+        5.124855990142159
+      ],
+      "root_plus0_9m_optical_xyz": [
+        0.4141046887431873,
+        -0.6394410762467951,
+        4.945092738304346
+      ],
+      "geometric_ROI_only_not_detection": {
+        "bounds_xyxy": [
+          175,
+          75,
+          188,
+          114
+        ],
+        "area": 507,
+        "finite_in_range_pixels": 495,
+        "valid_fraction": 0.9763313609467456,
+        "minimum_depth_m": 4.3112101554870605,
+        "median_depth_m": 4.504908561706543,
+        "maximum_depth_m": 5.067779541015625,
+        "center_pixel": [
+          182,
+          94
+        ],
+        "center_depth_m": 4.423017978668213,
+        "body_center_expected_optical_z_m": 4.945092738304346,
+        "center_depth_minus_expected_body_center_m": -0.5220747596361335
+      },
+      "source_vertex_pixel_diagnostic_not_pixel_occlusion_fraction": {
+        "unique_rounded_pixels": 964,
+        "valid_depth_pixels": 940,
+        "depth_min_m": 4.191098213195801,
+        "depth_median_m": 4.5339202880859375,
+        "depth_max_m": 7.867496013641357,
+        "shallower_than_closest_sourcevertex_by_0_10m": 687,
+        "within_0_10m_of_closest_sourcevertex": 233,
+        "deeper_by_more_than_0_10m": 20
+      },
+      "actual_detector_boxes": 0,
+      "actual_person_ROI_evaluations": 0
+    },
+    {
+      "source_ns": 1905900000000,
+      "depth_source_ns": 1905900000000,
+      "source_delta_ns": 0,
+      "depth_payload_sha256": "34fe5997e568779856cdcad67bc1d150867715623b18a78e774ad99ff0e9c8d4",
+      "raw_encoding": "32FC1",
+      "units": "metres per observed32FC1 contract, finitevalues listed",
+      "K_exact_source_ns": 1905900000000,
+      "K_matches_prior_contract": true,
+      "Native_brackets_ns": [
+        1905891000000,
+        1905903000000
+      ],
+      "projected_source_visual_uv_bounds": [
+        [
+          169.31760829699198,
+          56.39200356128399
+        ],
+        [
+          193.68919609707012,
+          132.06734386002697
+        ]
+      ],
+      "projected_body_optical_z_bounds_m": [
+        4.502039228226317,
+        5.124855990142159
+      ],
+      "root_plus0_9m_optical_xyz": [
+        0.4141046887431873,
+        -0.6394410762467951,
+        4.945092738304346
+      ],
+      "geometric_ROI_only_not_detection": {
+        "bounds_xyxy": [
+          175,
+          75,
+          188,
+          114
+        ],
+        "area": 507,
+        "finite_in_range_pixels": 495,
+        "valid_fraction": 0.9763313609467456,
+        "minimum_depth_m": 4.3112101554870605,
+        "median_depth_m": 4.504908561706543,
+        "maximum_depth_m": 5.067779541015625,
+        "center_pixel": [
+          182,
+          94
+        ],
+        "center_depth_m": 4.423017978668213,
+        "body_center_expected_optical_z_m": 4.945092738304346,
+        "center_depth_minus_expected_body_center_m": -0.5220747596361335
+      },
+      "source_vertex_pixel_diagnostic_not_pixel_occlusion_fraction": {
+        "unique_rounded_pixels": 964,
+        "valid_depth_pixels": 940,
+        "depth_min_m": 4.191098213195801,
+        "depth_median_m": 4.5339202880859375,
+        "depth_max_m": 7.867496013641357,
+        "shallower_than_closest_sourcevertex_by_0_10m": 687,
+        "within_0_10m_of_closest_sourcevertex": 233,
+        "deeper_by_more_than_0_10m": 20
+      },
+      "actual_detector_boxes": 0,
+      "actual_person_ROI_evaluations": 0
+    },
+    {
+      "source_ns": 1906401000000,
+      "depth_source_ns": 1906401000000,
+      "source_delta_ns": 0,
+      "depth_payload_sha256": "34fe5997e568779856cdcad67bc1d150867715623b18a78e774ad99ff0e9c8d4",
+      "raw_encoding": "32FC1",
+      "units": "metres per observed32FC1 contract, finitevalues listed",
+      "K_exact_source_ns": 1906401000000,
+      "K_matches_prior_contract": true,
+      "Native_brackets_ns": [
+        1906395000000,
+        1906404000000
+      ],
+      "projected_source_visual_uv_bounds": [
+        [
+          169.31760829699198,
+          56.39200356128399
+        ],
+        [
+          193.68919609707012,
+          132.06734386002697
+        ]
+      ],
+      "projected_body_optical_z_bounds_m": [
+        4.502039228226317,
+        5.124855990142159
+      ],
+      "root_plus0_9m_optical_xyz": [
+        0.4141046887431873,
+        -0.6394410762467951,
+        4.945092738304346
+      ],
+      "geometric_ROI_only_not_detection": {
+        "bounds_xyxy": [
+          175,
+          75,
+          188,
+          114
+        ],
+        "area": 507,
+        "finite_in_range_pixels": 495,
+        "valid_fraction": 0.9763313609467456,
+        "minimum_depth_m": 4.3112101554870605,
+        "median_depth_m": 4.504908561706543,
+        "maximum_depth_m": 5.067779541015625,
+        "center_pixel": [
+          182,
+          94
+        ],
+        "center_depth_m": 4.423017978668213,
+        "body_center_expected_optical_z_m": 4.945092738304346,
+        "center_depth_minus_expected_body_center_m": -0.5220747596361335
+      },
+      "source_vertex_pixel_diagnostic_not_pixel_occlusion_fraction": {
+        "unique_rounded_pixels": 964,
+        "valid_depth_pixels": 940,
+        "depth_min_m": 4.191098213195801,
+        "depth_median_m": 4.5339202880859375,
+        "depth_max_m": 7.867496013641357,
+        "shallower_than_closest_sourcevertex_by_0_10m": 687,
+        "within_0_10m_of_closest_sourcevertex": 233,
+        "deeper_by_more_than_0_10m": 20
+      },
+      "actual_detector_boxes": 0,
+      "actual_person_ROI_evaluations": 0
+    },
+    {
+      "source_ns": 1906902000000,
+      "depth_source_ns": 1906902000000,
+      "source_delta_ns": 0,
+      "depth_payload_sha256": "34fe5997e568779856cdcad67bc1d150867715623b18a78e774ad99ff0e9c8d4",
+      "raw_encoding": "32FC1",
+      "units": "metres per observed32FC1 contract, finitevalues listed",
+      "K_exact_source_ns": 1906902000000,
+      "K_matches_prior_contract": true,
+      "Native_brackets_ns": [
+        1906902000000,
+        1906902000000
+      ],
+      "projected_source_visual_uv_bounds": [
+        [
+          169.31760829699198,
+          56.39200356128399
+        ],
+        [
+          193.68919609707012,
+          132.06734386002697
+        ]
+      ],
+      "projected_body_optical_z_bounds_m": [
+        4.502039228226317,
+        5.124855990142159
+      ],
+      "root_plus0_9m_optical_xyz": [
+        0.4141046887431873,
+        -0.6394410762467951,
+        4.945092738304346
+      ],
+      "geometric_ROI_only_not_detection": {
+        "bounds_xyxy": [
+          175,
+          75,
+          188,
+          114
+        ],
+        "area": 507,
+        "finite_in_range_pixels": 495,
+        "valid_fraction": 0.9763313609467456,
+        "minimum_depth_m": 4.3112101554870605,
+        "median_depth_m": 4.504908561706543,
+        "maximum_depth_m": 5.067779541015625,
+        "center_pixel": [
+          182,
+          94
+        ],
+        "center_depth_m": 4.423017978668213,
+        "body_center_expected_optical_z_m": 4.945092738304346,
+        "center_depth_minus_expected_body_center_m": -0.5220747596361335
+      },
+      "source_vertex_pixel_diagnostic_not_pixel_occlusion_fraction": {
+        "unique_rounded_pixels": 964,
+        "valid_depth_pixels": 940,
+        "depth_min_m": 4.191098213195801,
+        "depth_median_m": 4.5339202880859375,
+        "depth_max_m": 7.867496013641357,
+        "shallower_than_closest_sourcevertex_by_0_10m": 687,
+        "within_0_10m_of_closest_sourcevertex": 233,
+        "deeper_by_more_than_0_10m": 20
+      },
+      "actual_detector_boxes": 0,
+      "actual_person_ROI_evaluations": 0
+    },
+    {
+      "source_ns": 1907400000000,
+      "depth_source_ns": 1907400000000,
+      "source_delta_ns": 0,
+      "depth_payload_sha256": "34fe5997e568779856cdcad67bc1d150867715623b18a78e774ad99ff0e9c8d4",
+      "raw_encoding": "32FC1",
+      "units": "metres per observed32FC1 contract, finitevalues listed",
+      "K_exact_source_ns": 1907400000000,
+      "K_matches_prior_contract": true,
+      "Native_brackets_ns": [
+        1907400000000,
+        1907400000000
+      ],
+      "projected_source_visual_uv_bounds": [
+        [
+          169.31760829699198,
+          56.39200356128399
+        ],
+        [
+          193.68919609707012,
+          132.06734386002697
+        ]
+      ],
+      "projected_body_optical_z_bounds_m": [
+        4.502039228226317,
+        5.124855990142159
+      ],
+      "root_plus0_9m_optical_xyz": [
+        0.4141046887431873,
+        -0.6394410762467951,
+        4.945092738304346
+      ],
+      "geometric_ROI_only_not_detection": {
+        "bounds_xyxy": [
+          175,
+          75,
+          188,
+          114
+        ],
+        "area": 507,
+        "finite_in_range_pixels": 495,
+        "valid_fraction": 0.9763313609467456,
+        "minimum_depth_m": 4.3112101554870605,
+        "median_depth_m": 4.504908561706543,
+        "maximum_depth_m": 5.067779541015625,
+        "center_pixel": [
+          182,
+          94
+        ],
+        "center_depth_m": 4.423017978668213,
+        "body_center_expected_optical_z_m": 4.945092738304346,
+        "center_depth_minus_expected_body_center_m": -0.5220747596361335
+      },
+      "source_vertex_pixel_diagnostic_not_pixel_occlusion_fraction": {
+        "unique_rounded_pixels": 964,
+        "valid_depth_pixels": 940,
+        "depth_min_m": 4.191098213195801,
+        "depth_median_m": 4.5339202880859375,
+        "depth_max_m": 7.867496013641357,
+        "shallower_than_closest_sourcevertex_by_0_10m": 687,
+        "within_0_10m_of_closest_sourcevertex": 233,
+        "deeper_by_more_than_0_10m": 20
+      },
+      "actual_detector_boxes": 0,
+      "actual_person_ROI_evaluations": 0
+    },
+    {
+      "source_ns": 1907901000000,
+      "depth_source_ns": 1907901000000,
+      "source_delta_ns": 0,
+      "depth_payload_sha256": "34fe5997e568779856cdcad67bc1d150867715623b18a78e774ad99ff0e9c8d4",
+      "raw_encoding": "32FC1",
+      "units": "metres per observed32FC1 contract, finitevalues listed",
+      "K_exact_source_ns": 1907901000000,
+      "K_matches_prior_contract": true,
+      "Native_brackets_ns": [
+        1907895000000,
+        1907910000000
+      ],
+      "projected_source_visual_uv_bounds": [
+        [
+          169.31760829699198,
+          56.39200356128399
+        ],
+        [
+          193.68919609707012,
+          132.06734386002697
+        ]
+      ],
+      "projected_body_optical_z_bounds_m": [
+        4.502039228226317,
+        5.124855990142159
+      ],
+      "root_plus0_9m_optical_xyz": [
+        0.4141046887431873,
+        -0.6394410762467951,
+        4.945092738304346
+      ],
+      "geometric_ROI_only_not_detection": {
+        "bounds_xyxy": [
+          175,
+          75,
+          188,
+          114
+        ],
+        "area": 507,
+        "finite_in_range_pixels": 495,
+        "valid_fraction": 0.9763313609467456,
+        "minimum_depth_m": 4.3112101554870605,
+        "median_depth_m": 4.504908561706543,
+        "maximum_depth_m": 5.067779541015625,
+        "center_pixel": [
+          182,
+          94
+        ],
+        "center_depth_m": 4.423017978668213,
+        "body_center_expected_optical_z_m": 4.945092738304346,
+        "center_depth_minus_expected_body_center_m": -0.5220747596361335
+      },
+      "source_vertex_pixel_diagnostic_not_pixel_occlusion_fraction": {
+        "unique_rounded_pixels": 964,
+        "valid_depth_pixels": 940,
+        "depth_min_m": 4.191098213195801,
+        "depth_median_m": 4.5339202880859375,
+        "depth_max_m": 7.867496013641357,
+        "shallower_than_closest_sourcevertex_by_0_10m": 687,
+        "within_0_10m_of_closest_sourcevertex": 233,
+        "deeper_by_more_than_0_10m": 20
+      },
+      "actual_detector_boxes": 0,
+      "actual_person_ROI_evaluations": 0
+    }
+  ],
+  "frozen_visibility_packet_manifest": {
+    "path": "/tmp/cse180-e7-stop38-visibility-20261203/final-review-manifest.json",
+    "sha256": "9db6819073bae36571ca13893dacf8bcbf2711fc1c68708a58a09a68f80bf315"
+  },
+  "reproduction": {
+    "scope": "Closed data only; no ROS, new goal, source mutation or duplicateconversion",
+    "helpers": [
+      "/tmp/cse180-e7-stop38-visibility-20261203/closed-guard.py",
+      "/tmp/cse180-e7-stop38-visibility-20261203/quick-geometry.py",
+      "/tmp/cse180-e7-stop38-visibility-20261203/source-ray-check.py",
+      "/tmp/cse180-e7-stop38-visibility-20261203/stop39-probes.py",
+      "/tmp/cse180-e7-stop38-visibility-20261203/raw-depth-visibility.py",
+      "/tmp/cse180-e7-stop38-visibility-20261203/all-return-box-projections.py"
+    ],
+    "raw_data_not_in_Git": true,
+    "private_helpers_not_claimed_portable_from_git_checkout_alone": true,
+    "late_stop_and_late_readbacks_only_next_readiness": true
+  }
+}
