@@ -13,7 +13,7 @@ runs and use a new evidence path for each attempt.
 | Combined unknown-person/second-home search | **0 completed**; declared five-person full run pending. |
 | Controlled fault scenarios | Historical713 **F1 passed** with8-view/home recovery; its credited-image native error reached0.284697m. That diagnostic is retained. Fault groups need currenta956b5b7 evidence; earlier source results remain historical. |
 | Obstacle and close-pair scenarios | Required observed checks pending. |
-| Coverage | Current74-stop geometry retains3496 nominal misses/3.1464m² and unresolved continuous/3D/recognition scope. The exterior-domain review accounts for10 cells conditionally; it does not change the generic denominator or establish complete coverage. Actual E7 fixture views are pending. The84-stop proposal remains unadopted. |
+| Coverage | Current74-stop geometry retains3496 nominal misses/3.1464m² and unresolved continuous/3D/recognition scope. The exterior-domain review accounts for10 cells conditionally; it does not change the generic denominator or establish complete coverage. Actual Stop38 missed the northern fixture; a geometry-selected northwest diagnostic is running privately. The84-stop proposal remains unadopted. |
 | Final PDF | Required actual full-mission table and final rendered PDF pending. |
 | Whole-workspace ZIP | Six-package UNFINISHED checkpoint ZIP verified; separate extracted build passed all6 packages in21m32s atd7a069b7. Final PDF/submission G3 remain pending. |
 | Final acceptance | Candidatea956b5b7 automated mode passed, with7/34 gates PASS and27 required checks not passed. Overall acceptance remainsINCOMPLETE; automated-mode exit0 does not certify the required live observations. |
@@ -64,10 +64,11 @@ missions completed16/home, but trial2 failed independent credited-image
 accuracy (0.330539m >0.25m); only trial1 qualified. No full-mission acceptance
 follows, and all earlier failures remain recorded.
 
-Candidatea956b5b7 is the next unqualified trial, changing only alpha4 to the
+Candidatea956b5b7 changed only alpha4 to the
 course default0.2 alongside LFP. New captures add particle clouds. The failed
 8a second run and earlier failed alpha4/LF experiment are retained; no gate
-is relaxed and no repeat/full mission is certified by the new build.
+is relaxed. Its subsequent two short qualifications passed; no full mission
+is certified by the build or those short runs.
 
 Both a956 short runs are now independently qualified. Their sequential/inherited
 filter scope is explicit; all1759 saved arrays were empty. The northern
@@ -77,5 +78,6 @@ from a terminal-recorder race. Northern160credited arrays had0boxes;9later
 return detections were default-standing and were fenced from Search.
 [Closed evidence](e7-north-stop38-visibility-20261203.md) supports shelf
 occlusion rather than range/FOV/depth shortage. The preexisting geometry
-proposal northwest point is being prepared privately; production74stops stay
+proposal northwest point is undergoing the private
+[predeclared diagnostic](northwest-viewpoint-protocol-20261203.md); production74stops stay
 unchanged and no E7/coverage pass is claimed. Full-route, faults, coverage, report and final ZIP remain required.
