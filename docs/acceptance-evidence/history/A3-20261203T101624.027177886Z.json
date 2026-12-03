@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "gate_id": "A3",
+  "status": "PASS",
+  "source_identity": "a956b5b745fc4079ee8ecf06d872eee29fac03e8632177790c157c422a8de31a",
+  "source_commit": "76f58a98593bc0a4af28cfecb7da9157888f6eb0",
+  "scenario_id": "build-tests",
+  "observed_at_utc": "2026-12-02T23:44:05.045498Z",
+  "summary": "Installed resource/model check exit 0",
+  "evidence": [
+    {
+      "path": "/tmp/cse180-validation/20261202-amcl-lfp-proposal-candidate-01/acceptance/installed-resources.log",
+      "sha256": "5cf8e058c9d1cd0abbdf6dbb7a8981693de0657a95c1caafa1b5968851157db5",
+      "bytes": 447
+    }
+  ],
+  "metrics": {
+    "build": 0,
+    "env": 0,
+    "test": 0,
+    "search": 0,
+    "detector": 0,
+    "install": 0,
+    "source_identity_unchanged": true
+  }
+}

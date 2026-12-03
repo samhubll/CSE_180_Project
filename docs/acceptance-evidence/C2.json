@@ -2,40 +2,50 @@
   "schema_version": 1,
   "gate_id": "C2",
   "status": "PASS",
-  "source_identity": "a956b5b745fc4079ee8ecf06d872eee29fac03e8632177790c157c422a8de31a",
-  "source_commit": "76f58a98593bc0a4af28cfecb7da9157888f6eb0",
+  "source_identity": "9df914eff7fb3b392d304bee9d4e5b49290f95eeb15444d72a981e563c8bdb82",
+  "source_commit": "fd273c8cd539b89598bd45662ddaa539a29d0692",
   "scenario_id": "build-tests",
-  "observed_at_utc": "2026-12-02T23:44:04.346133Z",
-  "summary": "Fresh scoped checks; test_mission XML present. 220 cases, 0 failures, 0 errors, 1 explicit skips.",
+  "observed_at_utc": "2026-12-03T10:16:21.641837Z",
+  "summary": "Same-source scoped checks 221cases;0failures/0errors/1explicit skips. Actual original09:55test execution; current test-result readers0.",
   "evidence": [
     {
-      "path": "/tmp/cse180-validation/20261202-amcl-lfp-proposal-candidate-01/acceptance/package-tests.log",
-      "sha256": "2fea63823f1d755c099edfe28f8e3da85ef7ac0852729cec8f6cf8c5797752df",
-      "bytes": 46412
+      "path": "/tmp/cse180-depth10-current-build-receipt-view-20261203/package-tests.log",
+      "sha256": "597e2a5550db1999618f5f02b1bdba0424b46fbaeacc63bd0b601b7cd0d8a95b",
+      "bytes": 46606
     },
     {
-      "path": "/tmp/cse180-validation/20261202-amcl-lfp-proposal-candidate-01/acceptance/search-tests.log",
-      "sha256": "b5cd1878fce7586e686b6b229d529a244de67f73c2b804730d632905ef09dca5",
+      "path": "/tmp/cse180-depth10-current-build-receipt-view-20261203/search-tests.log",
+      "sha256": "1fc9621e801fbf8e95fe03688a69435c130fd8b7467284e8b5e57e1475cf2fa5",
       "bytes": 52
     },
     {
-      "path": "/tmp/cse180-validation/20261202-amcl-lfp-proposal-candidate-01/acceptance/detector-tests.log",
+      "path": "/tmp/cse180-depth10-current-build-receipt-view-20261203/detector-tests.log",
       "sha256": "4ccd88de7b5eefbc8d7250d6f3e74c0956d34f9678406007c8025ea01835cbc3",
       "bytes": 50
     },
     {
-      "path": "/tmp/cse180-validation/20261202-amcl-lfp-proposal-candidate-01/acceptance/command-results.json",
+      "path": "/tmp/cse180-depth10-current-build-receipt-view-20261203/command-results.json",
       "sha256": "ebbb3817f52bbb41b8af2bfdd8ab8226f062cc50ae7fa4b0525f92cbc8cdbb12",
       "bytes": 127
     },
     {
+      "path": "/tmp/cse180-depth10-current-build-receipt-view-20261203/derivation.json",
+      "sha256": "63ce70dc412abb80fb3362895302e73a3dd01ce041f0ce6bf495cd62bf6215c7",
+      "bytes": 688
+    },
+    {
+      "path": "/tmp/cse180-depth-cap-comparison-20261203/package-tests.exit",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "bytes": 2
+    },
+    {
       "path": "/MRTP/CSE180/build/search/test_results/search/test_mission.gtest.xml",
-      "sha256": "c86edacfbc6ea784c5f38d56c7fd8895a98bf83cd750a43e57df6c45284d8b7d",
+      "sha256": "169cf38ba30c4984daf0a733bebfc54d5a68467673c1fa5d83623f805d432404",
       "bytes": 15648
     }
   ],
   "metrics": {
-    "tests": 220,
+    "tests": 221,
     "failures": 0,
     "errors": 0,
     "skipped": 1,

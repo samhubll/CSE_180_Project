@@ -2,21 +2,31 @@
   "schema_version": 1,
   "gate_id": "A1",
   "status": "PASS",
-  "source_identity": "a956b5b745fc4079ee8ecf06d872eee29fac03e8632177790c157c422a8de31a",
-  "source_commit": "76f58a98593bc0a4af28cfecb7da9157888f6eb0",
+  "source_identity": "9df914eff7fb3b392d304bee9d4e5b49290f95eeb15444d72a981e563c8bdb82",
+  "source_commit": "fd273c8cd539b89598bd45662ddaa539a29d0692",
   "scenario_id": "build-tests",
-  "observed_at_utc": "2026-12-02T23:44:03.028008Z",
-  "summary": "Documented build exit 0",
+  "observed_at_utc": "2026-12-03T10:16:16.967985Z",
+  "summary": "Prescribed same-source depth10 build exit0; original receipt/log retained, no new rebuild claimed.",
   "evidence": [
     {
-      "path": "/tmp/cse180-validation/20261202-amcl-lfp-proposal-candidate-01/acceptance/build.log",
-      "sha256": "e0539e4c933f91a2da860cae63f824c9fd4f8627b9abe7474cb3a52936ebd705",
-      "bytes": 138
+      "path": "/tmp/cse180-depth10-current-build-receipt-view-20261203/build.log",
+      "sha256": "542cf12eb91d85c3853aa251b94e7a602b04d3d243b1746796f3a6ede36e6992",
+      "bytes": 207
     },
     {
-      "path": "/tmp/cse180-validation/20261202-amcl-lfp-proposal-candidate-01/acceptance/command-results.json",
+      "path": "/tmp/cse180-depth-cap-comparison-20261203/project-build.exit",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "bytes": 2
+    },
+    {
+      "path": "/tmp/cse180-depth10-current-build-receipt-view-20261203/command-results.json",
       "sha256": "ebbb3817f52bbb41b8af2bfdd8ab8226f062cc50ae7fa4b0525f92cbc8cdbb12",
       "bytes": 127
+    },
+    {
+      "path": "/tmp/cse180-depth10-current-build-receipt-view-20261203/derivation.json",
+      "sha256": "63ce70dc412abb80fb3362895302e73a3dd01ce041f0ce6bf495cd62bf6215c7",
+      "bytes": 688
     }
   ],
   "metrics": {

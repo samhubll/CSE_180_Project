@@ -2,16 +2,26 @@
   "schema_version": 1,
   "gate_id": "A3",
   "status": "PASS",
-  "source_identity": "a956b5b745fc4079ee8ecf06d872eee29fac03e8632177790c157c422a8de31a",
-  "source_commit": "76f58a98593bc0a4af28cfecb7da9157888f6eb0",
+  "source_identity": "9df914eff7fb3b392d304bee9d4e5b49290f95eeb15444d72a981e563c8bdb82",
+  "source_commit": "fd273c8cd539b89598bd45662ddaa539a29d0692",
   "scenario_id": "build-tests",
-  "observed_at_utc": "2026-12-02T23:44:05.045498Z",
-  "summary": "Installed resource/model check exit 0",
+  "observed_at_utc": "2026-12-03T10:16:24.017253Z",
+  "summary": "Actual current environment, installed executables/config/model and MRTP dependency read-only checks exit0.",
   "evidence": [
     {
-      "path": "/tmp/cse180-validation/20261202-amcl-lfp-proposal-candidate-01/acceptance/installed-resources.log",
+      "path": "/tmp/cse180-depth10-current-build-receipt-view-20261203/installed-resources.log",
       "sha256": "5cf8e058c9d1cd0abbdf6dbb7a8981693de0657a95c1caafa1b5968851157db5",
       "bytes": 447
+    },
+    {
+      "path": "/tmp/cse180-depth10-current-build-receipt-view-20261203/command-results.json",
+      "sha256": "ebbb3817f52bbb41b8af2bfdd8ab8226f062cc50ae7fa4b0525f92cbc8cdbb12",
+      "bytes": 127
+    },
+    {
+      "path": "/tmp/cse180-depth10-current-build-receipt-view-20261203/derivation.json",
+      "sha256": "63ce70dc412abb80fb3362895302e73a3dd01ce041f0ce6bf495cd62bf6215c7",
+      "bytes": 688
     }
   ],
   "metrics": {

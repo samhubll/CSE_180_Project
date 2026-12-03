@@ -359,5 +359,5 @@ reported3checks with one existing skip.
   conjunctive34-gate test.
 
 Parent a956's9/34matrix is historical after the depth-limit behavior change.
-No new aggregate count or milestone4–6 completion is claimed here. The
+The current interim matrix is8/34PASS and26not passed, based on actual same-source build/scoped receipts and current observed GUI. [Receipt derivation](docs/depth10-build-receipts-20261203.md) distinguishes the original test execution from new read-only checks. No milestone4–6 completion or final fresh acceptance is claimed. The
 [current text roadmap](docs/finish-progress.md) marks the active step.
