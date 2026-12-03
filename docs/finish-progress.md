@@ -8,7 +8,7 @@ runs and use a new evidence path for each attempt.
 | --- | --- |
 | Build and scoped checks | Candidatea956b5b7 tests course alpha4=.2 alongside LFP after parent8a failed its second accuracy qualification. Fresh prescribed build/scoped checks passed217 Search tests and3 detector tests with one existing skip. Overall remains7/34 PASS,27 not passed. [Receipt](amcl-lfp-proposal-candidate.md). |
 | Perception | Source-time C++ implementation retained. This hour's side-on fixture missed; frontal fixture produced real finite localizations/stableID0 and a visible green RViz marker. Exact numerical/source-flag audit is being finalized; no full-mission claim. |
-| Transit, scan, return integration | Parent8a completed both16-view/home missions with stopped cleanup/all captures closed. Qualification passed trial1 (credited Native maximum0.097425m) and failed trial2 (0.330539m >0.25m). Repeatability is unresolved; E7/fault/full starts remain held. Earlier713/55/6b runs stay historical. |
+| Transit, scan, return integration | Currenta956 passed both closed16-view/home short qualifications: credited Native xy maxima0.058115/0.064229m, all captures/source guards/stopped cleanup/actual7restore passed. [Measured record](amcl-lfp-proposal-repeated-short-validation-20261203.md). These sequential shorts prove no positive person, full route or complete coverage; earlier failures remain historical. |
 | Full default search | **0 completed**; complete route/person scoring/home evidence pending. |
 | Combined unknown-person/second-home search | **0 completed**; declared five-person full run pending. |
 | Controlled fault scenarios | Historical713 **F1 passed** with8-view/home recovery; its credited-image native error reached0.284697m. That diagnostic is retained. Fault groups need currenta956b5b7 evidence; earlier source results remain historical. |
@@ -68,3 +68,9 @@ Candidatea956b5b7 is the next unqualified trial, changing only alpha4 to the
 course default0.2 alongside LFP. New captures add particle clouds. The failed
 8a second run and earlier failed alpha4/LF experiment are retained; no gate
 is relaxed and no repeat/full mission is certified by the new build.
+
+Both a956 short runs are now independently qualified. Their sequential/inherited
+filter scope is explicit; all1759 saved arrays were empty. The northern
+source-collision-eligible female fixture was newly inserted and verified in
+Gazebo after closure; actual viewing, recognition and depth/localization are
+pending. Full-route, faults, coverage, report and final ZIP remain required.

@@ -29,3 +29,11 @@ all original mandatory channels, source-time/depth/TF, native0.25m/0.10rad,
 recording and cleanup checks remain. Broader proposal noise is a prospective
 configuration experiment, not a completed localization or full-search fix.
 [Build receipt](data/amcl-lfp-proposal-candidate-20261202.json).
+
+Both actual sequential short qualifications subsequently passed on this source:
+16/16 and home twice, all6 exits0, stopped cleanup, actual7parameter restoration
+and complete independent source audits. Credited-image Native xy maxima were
+0.058115m and0.064229m. These are scoped two-stop results in one continuing
+world, not independent fresh-PF reliability. All1759 saved arrays were empty;
+positive-person, E7, full route and full acceptance remain unverified. See
+[the closed measurement record](amcl-lfp-proposal-repeated-short-validation-20261203.md).

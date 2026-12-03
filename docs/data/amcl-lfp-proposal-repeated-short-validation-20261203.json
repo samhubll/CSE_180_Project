@@ -1,0 +1,2223 @@
+{
+  "schema_version": 1,
+  "scope": "Two CLOSED a956 2-stop/16-view/home sequential short qualifications only; no full mission/person/E7/coverage acceptance",
+  "source_identity": "a956b5b745fc4079ee8ecf06d872eee29fac03e8632177790c157c422a8de31a",
+  "result": "PASS: 2 of 2 predeclared short qualifications",
+  "date_utc": "2026-12-02 through 2026-12-03",
+  "profile": {
+    "laser_model_type": "likelihood_field_prob",
+    "laser_max_range_m": 20.0,
+    "do_beamskip": false,
+    "alpha3": 0.02,
+    "alpha4": 0.2,
+    "BT_default_server_timeout_ms": 200,
+    "only_candidate_change_from_8a": "alpha4 .001 to course .2 plus YAML comments; C++/person geometry/source-time/depth/view/home/Native gates unchanged",
+    "all_simulation_facing_nodes_use_sim_time": true
+  },
+  "design": {
+    "fresh_default_world_first_trial": true,
+    "normal_startup_prior_once": true,
+    "second_trial_inherits_continuing_world_and_PF": true,
+    "independent_fresh_PF_repeats": false,
+    "parameter_effect_causal_AB_proof": false,
+    "root_world_review": {
+      "scope": "UNRUN actual a956 alpha4 course-default0.2 plus LFP20 candidate; root reviews launch/freshworld before repetition",
+      "source_identity": "a956b5b745fc4079ee8ecf06d872eee29fac03e8632177790c157c422a8de31a",
+      "root_approved": true,
+      "actual_candidate_build_reviewed_by_root": true,
+      "fresh_default_world_normal_physics_reviewed_by_root": true,
+      "owned_detector_and_no_competing_goals_reviewed_by_root": true,
+      "qualification_and_capture_protocol_reviewed_by_root": true,
+      "previous_owned_world_directory": "/tmp/cse180-validation/20261202-amcl-lfp-mission-01",
+      "future_candidate_rebase_required_before_use": false,
+      "previous_owner_stop_proof": "/tmp/cse180-validation/20261202-amcl-lfp-mission-01/world-review/owned-stop-request.json",
+      "future_candidate_source_identity": "a956b5b745fc4079ee8ecf06d872eee29fac03e8632177790c157c422a8de31a",
+      "launch_only_reviewed_utc": "2026-12-02T23:46:37.511269+00:00",
+      "fresh_world_reviewed_utc": "2026-12-02T23:48:26.813380+00:00"
+    },
+    "root_review_scope_note": "Historical UNRUN scope text is preparation wording; actual approval flags and reviewed UTCs are retained verbatim. Protocol root_approved=false belongs to frozen preparation; actual root-review file has approval true.",
+    "Native_only_independent_offline_score": true,
+    "unchanged_native_limits": {
+      "xy_m": 0.25,
+      "yaw_rad": 0.1
+    },
+    "cloud_capture_adds_observer_only_not_acceptance_criterion": true
+  },
+  "actual_build": {
+    "source_identity": "a956b5b745fc4079ee8ecf06d872eee29fac03e8632177790c157c422a8de31a",
+    "automated_result": "PASS",
+    "overall_result_at_build": "INCOMPLETE",
+    "required_not_passed_at_build": [
+      "A4",
+      "B2",
+      "B3",
+      "D1",
+      "D2",
+      "D3",
+      "D4",
+      "D5",
+      "E1",
+      "E2",
+      "E3",
+      "E4",
+      "E5",
+      "E6",
+      "E7",
+      "F1",
+      "F2",
+      "F3",
+      "F4",
+      "F5",
+      "F6",
+      "F7",
+      "F8",
+      "G1",
+      "G2",
+      "G3",
+      "G4"
+    ],
+    "command_results": {
+      "build": 0,
+      "env": 0,
+      "test": 0,
+      "search": 0,
+      "detector": 0,
+      "install": 0,
+      "source_identity_unchanged": true
+    },
+    "search_tests": 217,
+    "detector_tests": 3,
+    "detector_skips": 1
+  },
+  "detector": {
+    "model": "yolov8n.pt",
+    "model_path": "/opt/cse180-models/yolov8n.pt",
+    "device": "cpu",
+    "cpu_threads": 1,
+    "input_resolution": [
+      320,
+      240
+    ],
+    "inference_size": 640,
+    "confidence_threshold": 0.5,
+    "configured_max_rate_hz": 2.0,
+    "threshold_comparison_performed": false,
+    "positive_arrays": 0,
+    "boxes": 0,
+    "positive_confidence_scores": [],
+    "inference_duration_not_remeasured_here": true,
+    "latencies_are_recorded_end_to_end_image_age_not_inference_only": true
+  },
+  "trials": [
+    {
+      "trial": 1,
+      "independent_short_result": "PASS",
+      "mission": {
+        "status": "completed",
+        "views_completed": 16,
+        "views_required": 16,
+        "wall_duration": 442.755866087,
+        "sim_duration": 420.62100000000004,
+        "stopped": true,
+        "cleanup": {
+          "cancellation_responses_received": true,
+          "nav2_parameters_restored": true,
+          "worker_reaped": true
+        },
+        "return": {
+          "action_result": "success",
+          "xy_error": 0.0594508271070595,
+          "yaw_error": 0.0345538826422791
+        }
+      },
+      "all_declared_checks": {
+        "expected_a956_source_identity": true,
+        "completed16_required_views": true,
+        "all_view_distinct_source_lists": true,
+        "actual_home_epoch_action_stopped_cleanup": true,
+        "recorded_home_map_limits": true,
+        "all_six_actual_exit_receipts0": true,
+        "camera_history_source_and_image_time_rawTF": true,
+        "all_credited_Native_0_25m_0_10rad": true,
+        "exact_logged_CPPscan_replay": true,
+        "independent_actual_seven_parameter_restore": true
+      },
+      "credited_Native_guard": {
+        "required": ".25m/.1rad nativebaseerrorforcreditedimages",
+        "credited_views": 16,
+        "credited_sources": 59,
+        "status": "PASS",
+        "PASS": true,
+        "xy_error_m": {
+          "count": 59,
+          "median": 0.0546147837462508,
+          "p95": 0.05808908078153736,
+          "maximum": 0.058114675625919016
+        },
+        "yaw_error_rad": {
+          "count": 59,
+          "median": 0.0011913283149154186,
+          "p95": 0.002323123956402162,
+          "maximum": 0.0032365132838010346
+        }
+      },
+      "exact_CPP_scan_replay": {
+        "paired_source_count": 85,
+        "expected_observation_counts": {
+          "local": 85,
+          "full_sensor": 85
+        },
+        "exact_observation_counts": {
+          "local": 85,
+          "full_sensor": 85
+        },
+        "mismatch_count": 0,
+        "minimum_local_support": 93,
+        "maximum_local_support": 264,
+        "minimum_full_support": 122,
+        "state_transitions": {
+          "healthy->healthy": 85
+        },
+        "maximum_native_xy_error_m": 0.11503733664213449,
+        "maximum_native_yaw_error_rad": 0.012013393459165633,
+        "maximum_physical_tilt_deg": 0.25199630937214496,
+        "local_rejected_sources": []
+      },
+      "source_recording_checks": {
+        "expected_8a_identity": true,
+        "all_six_actual_exits_zero": true,
+        "CameraV5_complete": true,
+        "CameraV5_source": true,
+        "Camera_actual_QoS_reliable_volatile_keep50": true,
+        "Camera_manifest_counts": true,
+        "Camera_unique_ordered_sources": true,
+        "all_PPM_bytes_hashes_headers": true,
+        "no_missing_or_unmanifested_PPM": true,
+        "HistoryV2_declared_source_contract": true,
+        "History_unique_ordered_sources": true,
+        "History_exact_headers_image_timeTF_20ms_depth": true,
+        "history_camera_overlap_box_counts": true,
+        "all_credited_sources_global_unique": true,
+        "all_credited_sources_have_exact_savedPPM": true,
+        "all_credited_image_time_raw_TF_crosschecks": true,
+        "all_seven_parameters_actual_restore": true,
+        "declared_raw10_nonzero_including_cloud": true,
+        "actual_particle_cloud_type": true,
+        "actual_LFP_range20_alpha4_course_profile": true,
+        "actual_BT200": true
+      },
+      "camera": {
+        "captured_images": 875,
+        "empty": 875,
+        "positive": 0,
+        "boxes": 0,
+        "dropped_by_reason": {},
+        "actual_qos": {
+          "avoid_ros_namespace_conventions": false,
+          "deadline": {
+            "nsec": 854775807,
+            "sec": 9223372036
+          },
+          "depth": 50,
+          "durability": "volatile",
+          "durability_policy": 2,
+          "history": "keep_last",
+          "history_policy": 1,
+          "lifespan": {
+            "nsec": 854775807,
+            "sec": 9223372036
+          },
+          "liveliness_lease_duration": {
+            "nsec": 854775807,
+            "sec": 9223372036
+          },
+          "liveliness_policy": 1,
+          "reliability": "reliable",
+          "reliability_policy": 1
+        },
+        "mission_cohort": {
+          "distinct_sources": 841,
+          "source_hz": 2.0,
+          "source_span_ns": [
+            171900000000,
+            591900000000
+          ]
+        },
+        "mission_age_sim_sec": {
+          "count": 841,
+          "median": 0.27,
+          "p95": 0.30000000000000004,
+          "maximum": 0.687
+        },
+        "PPM_failures": []
+      },
+      "camera_mission_wall_arrival_hz": 1.9124594567523963,
+      "history_actual_flags": {
+        "pass": true,
+        "collection_completed": true,
+        "interrupted": false,
+        "planned_collection_wall_sec": 180.0,
+        "collection_wall_sec": 180.000101905,
+        "all_inputs_available": false,
+        "a4_contract_pass": true,
+        "b3_motion_source_contract_pass": true,
+        "b3_acceptance_gate_pass_claimed": false,
+        "positive_box_header_witness_observed": false,
+        "positive_boxes_with_verified_headers": 0,
+        "production_no_fake_points_verified": false,
+        "rejections": {
+          "depth_match_missing": 1
+        },
+        "accepted_records_complete": true,
+        "rejection_records_complete": true
+      },
+      "history_exact_PPM_overlap": 332,
+      "Search_observations": {
+        "recorded_images": 664,
+        "rate": {
+          "distinct_sources": 664,
+          "source_hz": 2.0,
+          "source_span_ns": [
+            171900000000,
+            503400000000
+          ]
+        },
+        "age_sim_sec": {
+          "count": 664,
+          "median": 0.29700000000000004,
+          "p95": 0.33,
+          "maximum": 0.39
+        },
+        "by_state": {
+          "traveling": 354,
+          "turning": 211,
+          "settling": 21,
+          "collecting_views": 64,
+          "arrival_verification": 4,
+          "draining_delayed_observations": 10
+        }
+      },
+      "credited_raw_image_TF_crosschecks": {
+        "count": 59,
+        "maximum_translation_difference_m": 7.108895957933346e-15,
+        "maximum_quaternion_angle_rad": 2.9802322387695312e-08
+      },
+      "Native_home_and_AMCL_diagnostics_separate_scope": {
+        "scope": "Source-time TF/native snapshots +all recorded AMCL means; independent diagnostics, not reinterpretation of logged action gates",
+        "home_reference_source_ns": 171396000000,
+        "home_reference_native_xyz": [
+          2.1200000155853433,
+          -21.299980402170757,
+          -0.004449700243967509
+        ],
+        "home_reference_native_yaw_rad": 1.5699999984642088,
+        "home_reference_native_brackets_ns": [
+          171396000000,
+          171396000000
+        ],
+        "logged_return": {
+          "action_result": "success",
+          "xy_error": 0.0594508271070595,
+          "yaw_error": 0.0345538826422791
+        },
+        "logged_home_arrival_events": [
+          {
+            "actual": [
+              2.265531238947188,
+              -21.224476440697376,
+              1.532184200504877
+            ],
+            "event": "arrival_verified",
+            "returning_home": true,
+            "sim_ns": 590142000000,
+            "state": "arrival_verification",
+            "wall_elapsed_sec": 440.751157462,
+            "xy_error_m": 0.0594508271070595,
+            "yaw_error_rad": 0.0345538826422791
+          }
+        ],
+        "snapshots": [
+          {
+            "label": "recorded_home_pose_source",
+            "source_ns": 171396000000,
+            "map_xyz": [
+              2.2135240289201263,
+              -21.253280102772095,
+              0
+            ],
+            "map_yaw_rad": 1.566738083147162,
+            "native_xyz": [
+              2.1200000155853433,
+              -21.299980402170757,
+              -0.004449700243967509
+            ],
+            "native_yaw_rad": 1.5699999984642088,
+            "native_brackets_ns": [
+              171396000000,
+              171396000000
+            ],
+            "mapodom": {
+              "brackets_ns": [
+                171301000000,
+                171400000000
+              ],
+              "receipt_ns": [
+                170370000000,
+                170487000000
+              ],
+              "maximum_allowed_bracket_ns": null
+            },
+            "odombase": {
+              "brackets_ns": [
+                171396000000,
+                171396000000
+              ],
+              "receipt_ns": [
+                171396000000,
+                171396000000
+              ],
+              "maximum_allowed_bracket_ns": 50000000
+            },
+            "xy_error_m": 0.10453544391338912,
+            "yaw_error_rad": 0.003261915317046782,
+            "map_distance_to_recorded_home_m": 0.0,
+            "native_distance_to_actual_initial_native_m": 0.0,
+            "native_yaw_difference_from_actual_initial_rad": 0.0
+          },
+          {
+            "label": "mission_terminal_source",
+            "source_ns": 592038000000,
+            "map_xyz": [
+              2.2691150460327574,
+              -21.225731106198445,
+              0
+            ],
+            "map_yaw_rad": 1.5280205697907299,
+            "native_xyz": [
+              2.219356818388186,
+              -21.30038614690872,
+              -0.0044496486767668245
+            ],
+            "native_yaw_rad": 1.5279262799563804,
+            "native_brackets_ns": [
+              592038000000,
+              592038000000
+            ],
+            "mapodom": {
+              "brackets_ns": [
+                592000000000,
+                592102000000
+              ],
+              "receipt_ns": [
+                591066000000,
+                591174000000
+              ],
+              "maximum_allowed_bracket_ns": null
+            },
+            "odombase": {
+              "brackets_ns": [
+                592020000000,
+                592056000000
+              ],
+              "receipt_ns": [
+                592020000000,
+                592053000000
+              ],
+              "maximum_allowed_bracket_ns": 50000000
+            },
+            "xy_error_m": 0.08971764777223012,
+            "yaw_error_rad": 9.428983434944804e-05,
+            "map_distance_to_recorded_home_m": 0.0620427948744397,
+            "native_distance_to_actual_initial_native_m": 0.09935763127206358,
+            "native_yaw_difference_from_actual_initial_rad": 0.04207371850782837
+          },
+          {
+            "label": "first_credited_image",
+            "source_ns": 270900000000,
+            "map_xyz": [
+              0.6511985054118692,
+              -16.087775171089042,
+              0
+            ],
+            "map_yaw_rad": 0.1227374065171194,
+            "native_xyz": [
+              0.6060361502957275,
+              -16.095547331332266,
+              -0.004449648679076033
+            ],
+            "native_yaw_rad": 0.1204142825607171,
+            "native_brackets_ns": [
+              270897000000,
+              270915000000
+            ],
+            "mapodom": {
+              "brackets_ns": [
+                270802000000,
+                270901000000
+              ],
+              "receipt_ns": [
+                269871000000,
+                269943000000
+              ],
+              "maximum_allowed_bracket_ns": null
+            },
+            "odombase": {
+              "brackets_ns": [
+                270900000000,
+                270900000000
+              ],
+              "receipt_ns": [
+                270900000000,
+                270900000000
+              ],
+              "maximum_allowed_bracket_ns": 50000000
+            },
+            "xy_error_m": 0.04582624569482906,
+            "yaw_error_rad": 0.002323123956402301,
+            "map_distance_to_recorded_home_m": 5.396600989571796,
+            "native_distance_to_actual_initial_native_m": 5.42016698767114,
+            "native_yaw_difference_from_actual_initial_rad": 1.4495857159034917
+          },
+          {
+            "label": "last_credited_image",
+            "source_ns": 498402000000,
+            "map_xyz": [
+              3.8770120800319487,
+              -15.6540437166716,
+              0
+            ],
+            "map_yaw_rad": -0.7176448987050195,
+            "native_xyz": [
+              3.829950849642609,
+              -15.668425783322906,
+              -0.004449648673751493
+            ],
+            "native_yaw_rad": -0.7187421096160275,
+            "native_brackets_ns": [
+              498393000000,
+              498408000000
+            ],
+            "mapodom": {
+              "brackets_ns": [
+                498400000000,
+                498502000000
+              ],
+              "receipt_ns": [
+                497457000000,
+                497562000000
+              ],
+              "maximum_allowed_bracket_ns": null
+            },
+            "odombase": {
+              "brackets_ns": [
+                498384000000,
+                498420000000
+              ],
+              "receipt_ns": [
+                498384000000,
+                498420000000
+              ],
+              "maximum_allowed_bracket_ns": 50000000
+            },
+            "xy_error_m": 0.04920978812107543,
+            "yaw_error_rad": 0.0010972109110080064,
+            "map_distance_to_recorded_home_m": 5.84111638333149,
+            "native_distance_to_actual_initial_native_m": 5.885434502223238,
+            "native_yaw_difference_from_actual_initial_rad": 2.2887421080802364
+          },
+          {
+            "label": "home_arrival_event_time_offline_snapshot_not_logged_control_stamp",
+            "source_ns": 590142000000,
+            "map_xyz": [
+              2.265472961243366,
+              -21.22428246489763,
+              0
+            ],
+            "map_yaw_rad": 1.5320284742209922,
+            "native_xyz": [
+              2.219356818388186,
+              -21.30038614690872,
+              -0.0044496486767668245
+            ],
+            "native_yaw_rad": 1.5279262799563804,
+            "native_brackets_ns": [
+              590130000000,
+              590151000000
+            ],
+            "mapodom": {
+              "brackets_ns": [
+                590101000000,
+                590200000000
+              ],
+              "receipt_ns": [
+                589176000000,
+                589293000000
+              ],
+              "maximum_allowed_bracket_ns": null
+            },
+            "odombase": {
+              "brackets_ns": [
+                590112000000,
+                590148000000
+              ],
+              "receipt_ns": [
+                590112000000,
+                590148000000
+              ],
+              "maximum_allowed_bracket_ns": 50000000
+            },
+            "xy_error_m": 0.08898578002964651,
+            "yaw_error_rad": 0.00410219426461178,
+            "map_distance_to_recorded_home_m": 0.05949415577872455,
+            "native_distance_to_actual_initial_native_m": 0.09935763127206358,
+            "native_yaw_difference_from_actual_initial_rad": 0.04207371850782837
+          }
+        ],
+        "all_recorded_AMCL_mean_xy_error_m": {
+          "count": 882,
+          "median": 0.05823383253929804,
+          "p95": 0.10145634203130735,
+          "maximum": 0.12333267197857745
+        },
+        "AMCL_after_last_credit_through_terminal_xy_error_m": {
+          "count": 222,
+          "median": 0.07312438636005106,
+          "p95": 0.0887496358380212,
+          "maximum": 0.09369667682697591
+        },
+        "last_recorded_AMCL": {
+          "source_ns": 590001000000,
+          "map_xyz": [
+            2.2691150460327405,
+            -21.22573110619882,
+            0.0
+          ],
+          "native_xyz": [
+            2.2193565353525573,
+            -21.30038918409339,
+            -0.004449648679431165
+          ],
+          "native_brackets_ns": [
+            589989000000,
+            590007000000
+          ],
+          "reported_covariance_xy_yaw": [
+            2.9727697926418273e-05,
+            0.0007867915733754671,
+            9.205691715801426e-06
+          ],
+          "xy_error_m": 0.08972033203249914,
+          "yaw_error_rad": 4.9936992074117725e-05
+        },
+        "mapodom_policy": "Recorded source-time planar interpolation; actual brackets/receipt stamps retained; AMCL future-dates mapodom by1s so no50msbracketlimit applied tothat edge; no latest/extrapolation",
+        "pose_source_vs_event_time": "Home-reference uses logged exactpose_source_ns; terminal and homeevent snapshots are independently requested exact source times, not claims to reproduce the internal latestcontrolsample"
+      },
+      "raw_10_channel_check": {
+        "scope": "Closed raw10 topic presence/count only; not stream continuity, PF support, source/native accuracy or qualification certification",
+        "original_required_topics": [
+          "/clock",
+          "/odom",
+          "/scan",
+          "/tf",
+          "/tf_static",
+          "/map",
+          "/amcl_pose",
+          "/cmd_vel",
+          "/search/mission_status"
+        ],
+        "new_recorded_topic": "/particle_cloud",
+        "required_topics": [
+          "/clock",
+          "/odom",
+          "/scan",
+          "/tf",
+          "/tf_static",
+          "/map",
+          "/amcl_pose",
+          "/cmd_vel",
+          "/search/mission_status",
+          "/particle_cloud"
+        ],
+        "actual_topic_counts": {
+          "/search/mission_status": 81,
+          "/particle_cloud": 881,
+          "/cmd_vel": 6519,
+          "/map": 1,
+          "/amcl_pose": 883,
+          "/tf_static": 1,
+          "/scan": 4745,
+          "/odom": 13183,
+          "/tf": 27240,
+          "/clock": 158454
+        },
+        "extra_topics_allowed": true,
+        "all_required_nonzero": true,
+        "raw_SQL_opened": false,
+        "qualification_or_support_cause_PASS_claimed": false
+      },
+      "Cloud_inventory_only": {
+        "scope": "Optional closed raw10 cloud geometry/chronology inventory only; not Nativeaccuracy/person/qualification proof",
+        "actual_messages": 881,
+        "actual_AMCL_messages": 883,
+        "all_payloads_checked": true,
+        "particle_count_bounds": [
+          501,
+          2000
+        ],
+        "cloud_header_semantics": "Nav2processingnode.now; never image/scanacquisition. SourceimageTF/depthmatching remainsunchanged.",
+        "association_rule": "Only uniqueexactreceiptcloud/AMCL relation reported aschronology; no arbitraryfixedoffsetbound. Other matches explicitlyunverified.",
+        "no_prior_likelihood_weight_claim": "Resampleinterval1normallypublishuniform1/Nweights; extents/multiplicity areactualposes, notrawperbeamweight evidence"
+      },
+      "Cloud_fixed_view_event_snapshots": [
+        {
+          "event_index": 0,
+          "waypoint": 1,
+          "heading": 0,
+          "first_credited_image_source_ns": 270900000000,
+          "actual_AMCL_header_ns": 269802000000,
+          "AMCL_receipt_ns": 269871000000,
+          "AMCL_mean": {
+            "xyz": [
+              0.6511985054127151,
+              -16.087775171088946,
+              0.0
+            ],
+            "q": [
+              0.0,
+              0.0,
+              0.06567346343985701,
+              0.9978411678217199
+            ]
+          },
+          "reported_covariance": [
+            0.0002869470129008289,
+            7.739206581547364e-05,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            7.739206581547364e-05,
+            0.0003823348754963263,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            3.196905456905839e-05
+          ],
+          "selection": "Fixed temporal view quantiles then latest actualAMCLheader<=firstcreditedimage; noNative input",
+          "association_is_chronological_not_callback_ID_proof": true,
+          "cloud_header_is_processing_node_now_not_acquisition": true,
+          "unique_equal_receipt_cloud": true,
+          "equal_receipt_cloud_count": 1,
+          "association_status": "UNIQUE_EQUAL_RECEIPT_CHRONOLOGY_ONLY",
+          "cloud_summary": {
+            "raw_message_id": 65556,
+            "header_processing_ns": 269871000000,
+            "receipt_ns": 269871000000,
+            "frame": "map",
+            "particles": 2000,
+            "unique_exact_poses": 486,
+            "x_bounds": [
+              0.5946315346704381,
+              0.7096293960611495
+            ],
+            "y_bounds": [
+              -16.128487892053112,
+              -16.046151280346788
+            ],
+            "raw_wrapped_yaw_bounds": [
+              0.11036612898002879,
+              0.14888703712614898
+            ],
+            "raw_yaw_bounds_can_cross_branch_cut": true,
+            "weight_min": 0.0005,
+            "weight_max": 0.0005,
+            "weight_sum": 1.0,
+            "approximately_uniform_postsample_weights": true,
+            "XY_arithmetic_mean": [
+              0.6511985054126781,
+              -16.087775171088108
+            ],
+            "circular_yaw_mean": 0.1314415272326926
+          },
+          "processing_header_minus_AMCL_source_ns": 69000000
+        },
+        {
+          "event_index": 8,
+          "waypoint": 2,
+          "heading": 0,
+          "first_credited_image_source_ns": 436401000000,
+          "actual_AMCL_header_ns": 435102000000,
+          "AMCL_receipt_ns": 435165000000,
+          "AMCL_mean": {
+            "xyz": [
+              3.874151995268547,
+              -15.646683480930413,
+              0.0
+            ],
+            "q": [
+              0.0,
+              0.0,
+              0.0008086892493318602,
+              0.9999996730107955
+            ]
+          },
+          "reported_covariance": [
+            0.0003606072419177764,
+            -2.1737150142087103e-05,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            -2.173715014919253e-05,
+            6.774345089866074e-05,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            3.537352176564311e-05
+          ],
+          "selection": "Fixed temporal view quantiles then latest actualAMCLheader<=firstcreditedimage; noNative input",
+          "association_is_chronological_not_callback_ID_proof": true,
+          "cloud_header_is_processing_node_now_not_acquisition": true,
+          "unique_equal_receipt_cloud": true,
+          "equal_receipt_cloud_count": 1,
+          "association_status": "UNIQUE_EQUAL_RECEIPT_CHRONOLOGY_ONLY",
+          "cloud_summary": {
+            "raw_message_id": 139479,
+            "header_processing_ns": 435165000000,
+            "receipt_ns": 435165000000,
+            "frame": "map",
+            "particles": 501,
+            "unique_exact_poses": 150,
+            "x_bounds": [
+              3.8221554664768695,
+              3.9324190253659
+            ],
+            "y_bounds": [
+              -15.660285377544568,
+              -15.628672148837204
+            ],
+            "raw_wrapped_yaw_bounds": [
+              -0.015117460026961673,
+              0.018537242267650418
+            ],
+            "raw_yaw_bounds_can_cross_branch_cut": true,
+            "weight_min": 0.001996007984031936,
+            "weight_max": 0.001996007984031936,
+            "weight_sum": 0.9999999999999999,
+            "approximately_uniform_postsample_weights": true,
+            "XY_arithmetic_mean": [
+              3.8741519952685914,
+              -15.646683480930616
+            ],
+            "circular_yaw_mean": 0.0016173786749521803
+          },
+          "processing_header_minus_AMCL_source_ns": 63000000
+        },
+        {
+          "event_index": 15,
+          "waypoint": 2,
+          "heading": 7,
+          "first_credited_image_source_ns": 496902000000,
+          "actual_AMCL_header_ns": 496002000000,
+          "AMCL_receipt_ns": 496080000000,
+          "AMCL_mean": {
+            "xyz": [
+              3.877012080032026,
+              -15.654043716671653,
+              0.0
+            ],
+            "q": [
+              0.0,
+              0.0,
+              -0.3542093383048507,
+              0.9351661588496666
+            ]
+          },
+          "reported_covariance": [
+            0.00024102324937125275,
+            -0.00022370235653568216,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            -0.00022370235652857673,
+            0.0008896508816178539,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            2.906229526225038e-05
+          ],
+          "selection": "Fixed temporal view quantiles then latest actualAMCLheader<=firstcreditedimage; noNative input",
+          "association_is_chronological_not_callback_ID_proof": true,
+          "cloud_header_is_processing_node_now_not_acquisition": true,
+          "unique_equal_receipt_cloud": true,
+          "equal_receipt_cloud_count": 1,
+          "association_status": "UNIQUE_EQUAL_RECEIPT_CHRONOLOGY_ONLY",
+          "cloud_summary": {
+            "raw_message_id": 166261,
+            "header_processing_ns": 496083000000,
+            "receipt_ns": 496080000000,
+            "frame": "map",
+            "particles": 2000,
+            "unique_exact_poses": 561,
+            "x_bounds": [
+              3.8293653687080504,
+              3.931781128261954
+            ],
+            "y_bounds": [
+              -15.724083671489053,
+              -15.551166734187206
+            ],
+            "raw_wrapped_yaw_bounds": [
+              -0.7438616232078537,
+              -0.7081949922944637
+            ],
+            "raw_yaw_bounds_can_cross_branch_cut": true,
+            "weight_min": 0.0005,
+            "weight_max": 0.0005,
+            "weight_sum": 1.0,
+            "approximately_uniform_postsample_weights": true,
+            "XY_arithmetic_mean": [
+              3.8770120800318146,
+              -15.654043716670785
+            ],
+            "circular_yaw_mean": -0.724136909035956
+          },
+          "processing_header_minus_AMCL_source_ns": 81000000
+        }
+      ],
+      "closed_recording_guard": {
+        "scope": "Closed recording read guard only; all status/failure flags retained, no qualification inferred",
+        "raw_not_opened_by_guard": true,
+        "exit_files": {
+          "driver": 0,
+          "mission": 0,
+          "recorder": 0,
+          "native-poses": 0,
+          "camera": 0,
+          "source-safety-v2": 0
+        },
+        "tokens": [
+          {
+            "pid": 1596945,
+            "start_ticks": "12457074",
+            "launch_monotonic_sec": 124570.826624013,
+            "path": "/tmp/cse180-validation/20261202-amcl-lfp-proposal-mission-01/trial-01/camera.token.json",
+            "state": "absent"
+          },
+          {
+            "pid": 1596420,
+            "start_ticks": "12454935",
+            "launch_monotonic_sec": 124549.456226954,
+            "path": "/tmp/cse180-validation/20261202-amcl-lfp-proposal-mission-01/trial-01/native.token.json",
+            "state": "absent"
+          },
+          {
+            "pid": 1596241,
+            "start_ticks": "12454177",
+            "launch_monotonic_sec": 124541.886262818,
+            "path": "/tmp/cse180-validation/20261202-amcl-lfp-proposal-mission-01/trial-01/recorder.token.json",
+            "state": "absent"
+          },
+          {
+            "pid": 1597155,
+            "start_ticks": "12458034",
+            "launch_monotonic_sec": 124580.340147084,
+            "path": "/tmp/cse180-validation/20261202-amcl-lfp-proposal-mission-01/trial-01/source-safety.token.json",
+            "state": "absent"
+          }
+        ],
+        "canonical_write_fds": [],
+        "source_identity": "a956b5b745fc4079ee8ecf06d872eee29fac03e8632177790c157c422a8de31a",
+        "mission_status": "completed",
+        "all_actual_exits_zero": true,
+        "closed_raw_read_guard_pass": true,
+        "history_closure": {
+          "protocol": "full-history-closure-v1",
+          "cohort_start_monotonic_sec": 124580.340147084,
+          "declared_minimum_wall_sec": 180.0,
+          "declared_deadline_monotonic_sec": 124760.340147084,
+          "closure_entered_monotonic_sec": 125037.065974073,
+          "closure_finished_monotonic_sec": 125037.066066608,
+          "waited_wall_sec": 9.253498865291476e-05,
+          "observed_elapsed_wall_sec": 456.72591952398943,
+          "declared_duration_observed_before_signal": true,
+          "finalization_grace_sec": 30.0,
+          "partial_termination_requested": false,
+          "termination_signal": null,
+          "signal_requested_monotonic_sec": null,
+          "termination_reason": null,
+          "explicit_driver_interruption": null,
+          "mission_terminal_status": "completed",
+          "intentional_failed_mission_partial": false,
+          "cohort_exit_observed": 0,
+          "owner_still_alive": false,
+          "collector_metadata_rewritten": false,
+          "missing_counts_overridden": false,
+          "collection_or_acceptance_pass_claimed": false,
+          "scope": "Short180wall source-history closure only; actual exit comes from original Bash wait",
+          "actual_mission_terminal_evidence": {
+            "status": "completed",
+            "path": "/tmp/cse180-validation/20261202-amcl-lfp-proposal-mission-01/trial-01/mission.json",
+            "sha256": "84289d6228a7f48b707b609856835d7731d7a4b3a5d5b40492b987a7979b872b",
+            "source_identity": "a956b5b745fc4079ee8ecf06d872eee29fac03e8632177790c157c422a8de31a",
+            "mission_command_returned": true
+          },
+          "actual_exit_status_pending_original_Bash_wait": false,
+          "pending_receipt_sha256": "088c23b070ef2df15857a9dbaa866fe84542a2e4281b31e07d397d54eb67ebf8",
+          "actual_exit_receipt_present": true,
+          "actual_exit_status_observed": 0,
+          "actual_exit_authority": "Original Bash parent wait on its exact collector child"
+        }
+      },
+      "actual_adapter_exit_receipts": {
+        "scan-driver.exit": 0,
+        "qualification-result.exit": 0,
+        "cloud-audit.exit": 0,
+        "native-camera-audit.exit": 0,
+        "tail-tf-decoder.exit": 0,
+        "source-recording-audit.exit": 0
+      },
+      "frozen_manifest": {
+        "path": "/tmp/cse180-amcl-lfp-proposal-mission-01-trial-01-offline/final-review-manifest.json",
+        "bytes": 10924,
+        "sha256": "fec84959732c50166781da08577b7e20e16afbc14f3798579a40553e8c40f43d"
+      }
+    },
+    {
+      "trial": 2,
+      "independent_short_result": "PASS",
+      "mission": {
+        "status": "completed",
+        "views_completed": 16,
+        "views_required": 16,
+        "wall_duration": 451.655167223,
+        "sim_duration": 423.94500000000005,
+        "stopped": true,
+        "cleanup": {
+          "cancellation_responses_received": true,
+          "nav2_parameters_restored": true,
+          "worker_reaped": true
+        },
+        "return": {
+          "action_result": "success",
+          "xy_error": 0.06243836028099397,
+          "yaw_error": 0.04678536659400545
+        }
+      },
+      "all_declared_checks": {
+        "expected_a956_source_identity": true,
+        "completed16_required_views": true,
+        "all_view_distinct_source_lists": true,
+        "actual_home_epoch_action_stopped_cleanup": true,
+        "recorded_home_map_limits": true,
+        "all_six_actual_exit_receipts0": true,
+        "camera_history_source_and_image_time_rawTF": true,
+        "all_credited_Native_0_25m_0_10rad": true,
+        "exact_logged_CPPscan_replay": true,
+        "independent_actual_seven_parameter_restore": true
+      },
+      "credited_Native_guard": {
+        "required": ".25m/.1rad nativebaseerrorforcreditedimages",
+        "credited_views": 16,
+        "credited_sources": 56,
+        "status": "PASS",
+        "PASS": true,
+        "xy_error_m": {
+          "count": 56,
+          "median": 0.05250146159051791,
+          "p95": 0.0642285097093181,
+          "maximum": 0.0642285097093181
+        },
+        "yaw_error_rad": {
+          "count": 56,
+          "median": 0.0007576256371248924,
+          "p95": 0.003375215898870694,
+          "maximum": 0.003375215898870694
+        }
+      },
+      "exact_CPP_scan_replay": {
+        "paired_source_count": 86,
+        "expected_observation_counts": {
+          "local": 86,
+          "full_sensor": 86
+        },
+        "exact_observation_counts": {
+          "local": 86,
+          "full_sensor": 86
+        },
+        "mismatch_count": 0,
+        "minimum_local_support": 115,
+        "maximum_local_support": 264,
+        "minimum_full_support": 164,
+        "state_transitions": {
+          "healthy->healthy": 86
+        },
+        "maximum_native_xy_error_m": 0.10080901679895385,
+        "maximum_native_yaw_error_rad": 0.013412540238334714,
+        "maximum_physical_tilt_deg": 0.2519963005713216,
+        "local_rejected_sources": []
+      },
+      "source_recording_checks": {
+        "expected_8a_identity": true,
+        "all_six_actual_exits_zero": true,
+        "CameraV5_complete": true,
+        "CameraV5_source": true,
+        "Camera_actual_QoS_reliable_volatile_keep50": true,
+        "Camera_manifest_counts": true,
+        "Camera_unique_ordered_sources": true,
+        "all_PPM_bytes_hashes_headers": true,
+        "no_missing_or_unmanifested_PPM": true,
+        "HistoryV2_declared_source_contract": true,
+        "History_unique_ordered_sources": true,
+        "History_exact_headers_image_timeTF_20ms_depth": true,
+        "history_camera_overlap_box_counts": true,
+        "all_credited_sources_global_unique": true,
+        "all_credited_sources_have_exact_savedPPM": true,
+        "all_credited_image_time_raw_TF_crosschecks": true,
+        "all_seven_parameters_actual_restore": true,
+        "declared_raw10_nonzero_including_cloud": true,
+        "actual_particle_cloud_type": true,
+        "actual_LFP_range20_alpha4_course_profile": true,
+        "actual_BT200": true
+      },
+      "camera": {
+        "captured_images": 884,
+        "empty": 884,
+        "positive": 0,
+        "boxes": 0,
+        "dropped_by_reason": {},
+        "actual_qos": {
+          "avoid_ros_namespace_conventions": false,
+          "deadline": {
+            "nsec": 854775807,
+            "sec": 9223372036
+          },
+          "depth": 50,
+          "durability": "volatile",
+          "durability_policy": 2,
+          "history": "keep_last",
+          "history_policy": 1,
+          "lifespan": {
+            "nsec": 854775807,
+            "sec": 9223372036
+          },
+          "liveliness_lease_duration": {
+            "nsec": 854775807,
+            "sec": 9223372036
+          },
+          "liveliness_policy": 1,
+          "reliability": "reliable",
+          "reliability_policy": 1
+        },
+        "mission_cohort": {
+          "distinct_sources": 848,
+          "source_hz": 1.9999952774609742,
+          "source_span_ns": [
+            675900000000,
+            1099401000000
+          ]
+        },
+        "mission_age_sim_sec": {
+          "count": 848,
+          "median": 0.28200000000000003,
+          "p95": 0.315,
+          "maximum": 0.39
+        },
+        "PPM_failures": []
+      },
+      "camera_mission_wall_arrival_hz": 1.8937854047726117,
+      "history_actual_flags": {
+        "pass": true,
+        "collection_completed": true,
+        "interrupted": false,
+        "planned_collection_wall_sec": 180.0,
+        "collection_wall_sec": 180.00769003,
+        "all_inputs_available": false,
+        "a4_contract_pass": true,
+        "b3_motion_source_contract_pass": true,
+        "b3_acceptance_gate_pass_claimed": false,
+        "positive_box_header_witness_observed": false,
+        "positive_boxes_with_verified_headers": 0,
+        "production_no_fake_points_verified": false,
+        "rejections": {
+          "depth_match_missing": 1
+        },
+        "accepted_records_complete": true,
+        "rejection_records_complete": true
+      },
+      "history_exact_PPM_overlap": 321,
+      "Search_observations": {
+        "recorded_images": 657,
+        "rate": {
+          "distinct_sources": 657,
+          "source_hz": 1.999987804952409,
+          "source_span_ns": [
+            675900000000,
+            1003902000000
+          ]
+        },
+        "age_sim_sec": {
+          "count": 657,
+          "median": 0.309,
+          "p95": 0.35100000000000003,
+          "maximum": 0.41400000000000003
+        },
+        "by_state": {
+          "traveling": 350,
+          "turning": 210,
+          "settling": 18,
+          "collecting_views": 66,
+          "arrival_verification": 3,
+          "draining_delayed_observations": 10
+        }
+      },
+      "credited_raw_image_TF_crosschecks": {
+        "count": 56,
+        "maximum_translation_difference_m": 3.972054645195637e-15,
+        "maximum_quaternion_angle_rad": 2.9802322387695312e-08
+      },
+      "Native_home_and_AMCL_diagnostics_separate_scope": {
+        "scope": "Source-time TF/native snapshots +all recorded AMCL means; independent diagnostics, not reinterpretation of logged action gates",
+        "home_reference_source_ns": 675684000000,
+        "home_reference_native_xyz": [
+          2.219356818388186,
+          -21.30038614690872,
+          -0.0044496486767668245
+        ],
+        "home_reference_native_yaw_rad": 1.5279262799563804,
+        "home_reference_native_brackets_ns": [
+          675678000000,
+          675696000000
+        ],
+        "logged_return": {
+          "action_result": "success",
+          "xy_error": 0.06243836028099397,
+          "yaw_error": 0.04678536659400545
+        },
+        "logged_home_arrival_events": [
+          {
+            "actual": [
+              2.2983646185531343,
+              -21.18746374299285,
+              1.4817632326919183
+            ],
+            "event": "arrival_verified",
+            "returning_home": true,
+            "sim_ns": 1097682000000,
+            "state": "arrival_verification",
+            "wall_elapsed_sec": 449.653000565,
+            "xy_error_m": 0.06243836028099397,
+            "yaw_error_rad": 0.04678536659400545
+          }
+        ],
+        "snapshots": [
+          {
+            "label": "recorded_home_pose_source",
+            "source_ns": 675684000000,
+            "map_xyz": [
+              2.2712863063011617,
+              -21.243724864917,
+              0
+            ],
+            "map_yaw_rad": 1.5285485992859236,
+            "native_xyz": [
+              2.219356818388186,
+              -21.30038614690872,
+              -0.0044496486767668245
+            ],
+            "native_yaw_rad": 1.5279262799563804,
+            "native_brackets_ns": [
+              675678000000,
+              675696000000
+            ],
+            "mapodom": {
+              "brackets_ns": [
+                675601000000,
+                675700000000
+              ],
+              "receipt_ns": [
+                674679000000,
+                674775000000
+              ],
+              "maximum_allowed_bracket_ns": null
+            },
+            "odombase": {
+              "brackets_ns": [
+                675684000000,
+                675684000000
+              ],
+              "receipt_ns": [
+                675690000000,
+                675690000000
+              ],
+              "maximum_allowed_bracket_ns": 50000000
+            },
+            "xy_error_m": 0.07685813289333396,
+            "yaw_error_rad": 0.0006223193295431528,
+            "map_distance_to_recorded_home_m": 0.0,
+            "native_distance_to_actual_initial_native_m": 0.0,
+            "native_yaw_difference_from_actual_initial_rad": 0.0
+          },
+          {
+            "label": "mission_terminal_source",
+            "source_ns": 1099644000000,
+            "map_xyz": [
+              2.2958360525820534,
+              -21.178435741208958,
+              0
+            ],
+            "map_yaw_rad": 1.479369268361767,
+            "native_xyz": [
+              2.242942218708648,
+              -21.254853796418534,
+              -0.00444964866875667
+            ],
+            "native_yaw_rad": 1.4800278664458015,
+            "native_brackets_ns": [
+              1099635000000,
+              1099653000000
+            ],
+            "mapodom": {
+              "brackets_ns": [
+                1099600000000,
+                1099702000000
+              ],
+              "receipt_ns": [
+                1098651000000,
+                1098750000000
+              ],
+              "maximum_allowed_bracket_ns": null
+            },
+            "odombase": {
+              "brackets_ns": [
+                1099620000000,
+                1099656000000
+              ],
+              "receipt_ns": [
+                1099620000000,
+                1099659000000
+              ],
+              "maximum_allowed_bracket_ns": 50000000
+            },
+            "xy_error_m": 0.09293802679119678,
+            "yaw_error_rad": 0.0006585980840345673,
+            "map_distance_to_recorded_home_m": 0.06975213055541778,
+            "native_distance_to_actual_initial_native_m": 0.05127831948726221,
+            "native_yaw_difference_from_actual_initial_rad": 0.047898413510578886
+          },
+          {
+            "label": "first_credited_image",
+            "source_ns": 773901000000,
+            "map_xyz": [
+              0.6776503301939067,
+              -16.108401873099307,
+              0
+            ],
+            "map_yaw_rad": 0.05099829445686943,
+            "native_xyz": [
+              0.6305178341606535,
+              -16.134950869480384,
+              -0.004449648674905807
+            ],
+            "native_yaw_rad": 0.0504325298106809,
+            "native_brackets_ns": [
+              773901000000,
+              773901000000
+            ],
+            "mapodom": {
+              "brackets_ns": [
+                773800000000,
+                773902000000
+              ],
+              "receipt_ns": [
+                772863000000,
+                772971000000
+              ],
+              "maximum_allowed_bracket_ns": null
+            },
+            "odombase": {
+              "brackets_ns": [
+                773892000000,
+                773928000000
+              ],
+              "receipt_ns": [
+                773892000000,
+                773928000000
+              ],
+              "maximum_allowed_bracket_ns": 50000000
+            },
+            "xy_error_m": 0.05409548401823464,
+            "yaw_error_rad": 0.0005657646461885296,
+            "map_distance_to_recorded_home_m": 5.376915273150092,
+            "native_distance_to_actual_initial_native_m": 5.404269693779385,
+            "native_yaw_difference_from_actual_initial_rad": 1.4774937501456995
+          },
+          {
+            "label": "last_credited_image",
+            "source_ns": 998901000000,
+            "map_xyz": [
+              3.881306828668156,
+              -15.647410375975758,
+              0
+            ],
+            "map_yaw_rad": -0.71192603126326,
+            "native_xyz": [
+              3.83127700915731,
+              -15.672695676631239,
+              -0.004449648673912667
+            ],
+            "native_yaw_rad": -0.7128794787742172,
+            "native_brackets_ns": [
+              998892000000,
+              998910000000
+            ],
+            "mapodom": {
+              "brackets_ns": [
+                998800000000,
+                998902000000
+              ],
+              "receipt_ns": [
+                997869000000,
+                997962000000
+              ],
+              "maximum_allowed_bracket_ns": null
+            },
+            "odombase": {
+              "brackets_ns": [
+                998892000000,
+                998928000000
+              ],
+              "receipt_ns": [
+                998892000000,
+                998928000000
+              ],
+              "maximum_allowed_bracket_ns": 50000000
+            },
+            "xy_error_m": 0.05605648285012071,
+            "yaw_error_rad": 0.0009534475109571616,
+            "map_distance_to_recorded_home_m": 5.823306787520004,
+            "native_distance_to_actual_initial_native_m": 5.853988958877626,
+            "native_yaw_difference_from_actual_initial_rad": 2.2408057587305974
+          },
+          {
+            "label": "home_arrival_event_time_offline_snapshot_not_logged_control_stamp",
+            "source_ns": 1097682000000,
+            "map_xyz": [
+              2.2980452813661687,
+              -21.18742497987561,
+              0
+            ],
+            "map_yaw_rad": 1.4820735534828646,
+            "native_xyz": [
+              2.242942218708648,
+              -21.254853796418534,
+              -0.00444964866875667
+            ],
+            "native_yaw_rad": 1.4800278664458015,
+            "native_brackets_ns": [
+              1097682000000,
+              1097682000000
+            ],
+            "mapodom": {
+              "brackets_ns": [
+                1097602000000,
+                1097701000000
+              ],
+              "receipt_ns": [
+                1096665000000,
+                1096773000000
+              ],
+              "maximum_allowed_bracket_ns": null
+            },
+            "odombase": {
+              "brackets_ns": [
+                1097676000000,
+                1097712000000
+              ],
+              "receipt_ns": [
+                1097676000000,
+                1097712000000
+              ],
+              "maximum_allowed_bracket_ns": 50000000
+            },
+            "xy_error_m": 0.08708038134171295,
+            "yaw_error_rad": 0.002045687037063093,
+            "map_distance_to_recorded_home_m": 0.06233554204627929,
+            "native_distance_to_actual_initial_native_m": 0.05127831948726221,
+            "native_yaw_difference_from_actual_initial_rad": 0.047898413510578886
+          }
+        ],
+        "all_recorded_AMCL_mean_xy_error_m": {
+          "count": 874,
+          "median": 0.05713951465319174,
+          "p95": 0.08977067891331166,
+          "maximum": 0.11530167428278841
+        },
+        "AMCL_after_last_credit_through_terminal_xy_error_m": {
+          "count": 228,
+          "median": 0.07741540599814054,
+          "p95": 0.10261841410880755,
+          "maximum": 0.11530167428278841
+        },
+        "last_recorded_AMCL": {
+          "source_ns": 1097400000000,
+          "map_xyz": [
+            2.295836052581943,
+            -21.178435741210137,
+            0.0
+          ],
+          "native_xyz": [
+            2.2429429350864094,
+            -21.254891618994122,
+            -0.004449648676936488
+          ],
+          "native_brackets_ns": [
+            1097388000000,
+            1097406000000
+          ],
+          "reported_covariance_xy_yaw": [
+            2.9684040100619313e-05,
+            0.0009037702532737057,
+            9.026169503796729e-06
+          ],
+          "xy_error_m": 0.09296872122448487,
+          "yaw_error_rad": 0.0010691556205790764
+        },
+        "mapodom_policy": "Recorded source-time planar interpolation; actual brackets/receipt stamps retained; AMCL future-dates mapodom by1s so no50msbracketlimit applied tothat edge; no latest/extrapolation",
+        "pose_source_vs_event_time": "Home-reference uses logged exactpose_source_ns; terminal and homeevent snapshots are independently requested exact source times, not claims to reproduce the internal latestcontrolsample"
+      },
+      "raw_10_channel_check": {
+        "scope": "Closed raw10 topic presence/count only; not stream continuity, PF support, source/native accuracy or qualification certification",
+        "original_required_topics": [
+          "/clock",
+          "/odom",
+          "/scan",
+          "/tf",
+          "/tf_static",
+          "/map",
+          "/amcl_pose",
+          "/cmd_vel",
+          "/search/mission_status"
+        ],
+        "new_recorded_topic": "/particle_cloud",
+        "required_topics": [
+          "/clock",
+          "/odom",
+          "/scan",
+          "/tf",
+          "/tf_static",
+          "/map",
+          "/amcl_pose",
+          "/cmd_vel",
+          "/search/mission_status",
+          "/particle_cloud"
+        ],
+        "actual_topic_counts": {
+          "/tf_static": 1,
+          "/scan": 4726,
+          "/search/mission_status": 80,
+          "/particle_cloud": 874,
+          "/odom": 13136,
+          "/cmd_vel": 6623,
+          "/tf": 27161,
+          "/clock": 157880,
+          "/map": 1,
+          "/amcl_pose": 875
+        },
+        "extra_topics_allowed": true,
+        "all_required_nonzero": true,
+        "raw_SQL_opened": false,
+        "qualification_or_support_cause_PASS_claimed": false
+      },
+      "Cloud_inventory_only": {
+        "scope": "Optional closed raw10 cloud geometry/chronology inventory only; not Nativeaccuracy/person/qualification proof",
+        "actual_messages": 874,
+        "actual_AMCL_messages": 875,
+        "all_payloads_checked": true,
+        "particle_count_bounds": [
+          501,
+          2000
+        ],
+        "cloud_header_semantics": "Nav2processingnode.now; never image/scanacquisition. SourceimageTF/depthmatching remainsunchanged.",
+        "association_rule": "Only uniqueexactreceiptcloud/AMCL relation reported aschronology; no arbitraryfixedoffsetbound. Other matches explicitlyunverified.",
+        "no_prior_likelihood_weight_claim": "Resampleinterval1normallypublishuniform1/Nweights; extents/multiplicity areactualposes, notrawperbeamweight evidence"
+      },
+      "Cloud_fixed_view_event_snapshots": [
+        {
+          "event_index": 0,
+          "waypoint": 1,
+          "heading": 0,
+          "first_credited_image_source_ns": 773901000000,
+          "actual_AMCL_header_ns": 772701000000,
+          "AMCL_receipt_ns": 772776000000,
+          "AMCL_mean": {
+            "xyz": [
+              0.6776503301928969,
+              -16.10840187309936,
+              0.0
+            ],
+            "q": [
+              0.0,
+              0.0,
+              0.015341090321629483,
+              0.9998823185494099
+            ]
+          },
+          "reported_covariance": [
+            0.00030794952172386036,
+            -6.923367978473038e-06,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            -6.923367978473038e-06,
+            0.0003804956966177997,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            3.270924955692175e-05
+          ],
+          "selection": "Fixed temporal view quantiles then latest actualAMCLheader<=firstcreditedimage; noNative input",
+          "association_is_chronological_not_callback_ID_proof": true,
+          "cloud_header_is_processing_node_now_not_acquisition": true,
+          "unique_equal_receipt_cloud": true,
+          "equal_receipt_cloud_count": 1,
+          "association_status": "UNIQUE_EQUAL_RECEIPT_CHRONOLOGY_ONLY",
+          "cloud_summary": {
+            "raw_message_id": 62722,
+            "header_processing_ns": 772776000000,
+            "receipt_ns": 772776000000,
+            "frame": "map",
+            "particles": 2000,
+            "unique_exact_poses": 612,
+            "x_bounds": [
+              0.6172104455957454,
+              0.7385525632250571
+            ],
+            "y_bounds": [
+              -16.141923258118144,
+              -16.061762294828117
+            ],
+            "raw_wrapped_yaw_bounds": [
+              0.009954868228635503,
+              0.0508446533918801
+            ],
+            "raw_yaw_bounds_can_cross_branch_cut": true,
+            "weight_min": 0.0005,
+            "weight_max": 0.0005,
+            "weight_sum": 1.0,
+            "approximately_uniform_postsample_weights": true,
+            "XY_arithmetic_mean": [
+              0.6776503301928595,
+              -16.10840187309848
+            ],
+            "circular_yaw_mean": 0.030683384274425525
+          },
+          "processing_header_minus_AMCL_source_ns": 75000000
+        },
+        {
+          "event_index": 8,
+          "waypoint": 2,
+          "heading": 0,
+          "first_credited_image_source_ns": 936900000000,
+          "actual_AMCL_header_ns": 934902000000,
+          "AMCL_receipt_ns": 934971000000,
+          "AMCL_mean": {
+            "xyz": [
+              3.8775049906755523,
+              -15.6420074315502,
+              0.0
+            ],
+            "q": [
+              0.0,
+              0.0,
+              -0.024018010403851688,
+              0.99971152597949
+            ]
+          },
+          "reported_covariance": [
+            0.00029680834631307107,
+            2.0600406308801666e-05,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            2.0600406308801666e-05,
+            0.00021286608176751542,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            3.0467710553065786e-05
+          ],
+          "selection": "Fixed temporal view quantiles then latest actualAMCLheader<=firstcreditedimage; noNative input",
+          "association_is_chronological_not_callback_ID_proof": true,
+          "cloud_header_is_processing_node_now_not_acquisition": true,
+          "unique_equal_receipt_cloud": true,
+          "equal_receipt_cloud_count": 1,
+          "association_status": "UNIQUE_EQUAL_RECEIPT_CHRONOLOGY_ONLY",
+          "cloud_summary": {
+            "raw_message_id": 135385,
+            "header_processing_ns": 934971000000,
+            "receipt_ns": 934971000000,
+            "frame": "map",
+            "particles": 501,
+            "unique_exact_poses": 145,
+            "x_bounds": [
+              3.834116205550951,
+              3.91778346360328
+            ],
+            "y_bounds": [
+              -15.677255120112306,
+              -15.61599594610997
+            ],
+            "raw_wrapped_yaw_bounds": [
+              -0.06260300048429679,
+              -0.034015489840650864
+            ],
+            "raw_yaw_bounds_can_cross_branch_cut": true,
+            "weight_min": 0.001996007984031936,
+            "weight_max": 0.001996007984031936,
+            "weight_sum": 0.9999999999999999,
+            "approximately_uniform_postsample_weights": true,
+            "XY_arithmetic_mean": [
+              3.8773069871536245,
+              -15.643244811027447
+            ],
+            "circular_yaw_mean": -0.04806741709086813
+          },
+          "processing_header_minus_AMCL_source_ns": 69000000
+        },
+        {
+          "event_index": 15,
+          "waypoint": 2,
+          "heading": 7,
+          "first_credited_image_source_ns": 997401000000,
+          "actual_AMCL_header_ns": 997101000000,
+          "AMCL_receipt_ns": 997173000000,
+          "AMCL_mean": {
+            "xyz": [
+              3.881306828668156,
+              -15.647410375975761,
+              0.0
+            ],
+            "q": [
+              0.0,
+              0.0,
+              -0.34849317214440717,
+              0.9373113191297375
+            ]
+          },
+          "reported_covariance": [
+            0.00023213127952459445,
+            -0.00015590292277067874,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            -0.0001559029227848896,
+            0.001267076098798725,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.805591951987441e-05
+          ],
+          "selection": "Fixed temporal view quantiles then latest actualAMCLheader<=firstcreditedimage; noNative input",
+          "association_is_chronological_not_callback_ID_proof": true,
+          "cloud_header_is_processing_node_now_not_acquisition": true,
+          "unique_equal_receipt_cloud": true,
+          "equal_receipt_cloud_count": 1,
+          "association_status": "UNIQUE_EQUAL_RECEIPT_CHRONOLOGY_ONLY",
+          "cloud_summary": {
+            "raw_message_id": 162757,
+            "header_processing_ns": 997173000000,
+            "receipt_ns": 997173000000,
+            "frame": "map",
+            "particles": 501,
+            "unique_exact_poses": 294,
+            "x_bounds": [
+              3.84071034128713,
+              3.9182063878204376
+            ],
+            "y_bounds": [
+              -15.726308080403095,
+              -15.574289771579846
+            ],
+            "raw_wrapped_yaw_bounds": [
+              -0.7241942000386274,
+              -0.6973350619246641
+            ],
+            "raw_yaw_bounds_can_cross_branch_cut": true,
+            "weight_min": 0.001996007984031936,
+            "weight_max": 0.001996007984031936,
+            "weight_sum": 0.9999999999999999,
+            "approximately_uniform_postsample_weights": true,
+            "XY_arithmetic_mean": [
+              3.880566123217789,
+              -15.647098311238558
+            ],
+            "circular_yaw_mean": -0.7121355023302433
+          },
+          "processing_header_minus_AMCL_source_ns": 72000000
+        }
+      ],
+      "closed_recording_guard": {
+        "scope": "Closed recording read guard only; all status/failure flags retained, no qualification inferred",
+        "raw_not_opened_by_guard": true,
+        "exit_files": {
+          "driver": 0,
+          "mission": 0,
+          "recorder": 0,
+          "native-poses": 0,
+          "camera": 0,
+          "source-safety-v2": 0
+        },
+        "tokens": [
+          {
+            "pid": 1608519,
+            "start_ticks": "12509851",
+            "launch_monotonic_sec": 125098.630897473,
+            "path": "/tmp/cse180-validation/20261202-amcl-lfp-proposal-mission-01/trial-02/camera.token.json",
+            "state": "absent"
+          },
+          {
+            "pid": 1608027,
+            "start_ticks": "12507918",
+            "launch_monotonic_sec": 125079.322506351,
+            "path": "/tmp/cse180-validation/20261202-amcl-lfp-proposal-mission-01/trial-02/native.token.json",
+            "state": "absent"
+          },
+          {
+            "pid": 1607827,
+            "start_ticks": "12507053",
+            "launch_monotonic_sec": 125070.676880166,
+            "path": "/tmp/cse180-validation/20261202-amcl-lfp-proposal-mission-01/trial-02/recorder.token.json",
+            "state": "absent"
+          },
+          {
+            "pid": 1608708,
+            "start_ticks": "12510723",
+            "launch_monotonic_sec": 125107.23468004,
+            "path": "/tmp/cse180-validation/20261202-amcl-lfp-proposal-mission-01/trial-02/source-safety.token.json",
+            "state": "absent"
+          }
+        ],
+        "canonical_write_fds": [],
+        "source_identity": "a956b5b745fc4079ee8ecf06d872eee29fac03e8632177790c157c422a8de31a",
+        "mission_status": "completed",
+        "all_actual_exits_zero": true,
+        "closed_raw_read_guard_pass": true,
+        "history_closure": {
+          "protocol": "full-history-closure-v1",
+          "cohort_start_monotonic_sec": 125107.23468004,
+          "declared_minimum_wall_sec": 180.0,
+          "declared_deadline_monotonic_sec": 125287.23468004,
+          "closure_entered_monotonic_sec": 125573.309662199,
+          "closure_finished_monotonic_sec": 125573.309738946,
+          "waited_wall_sec": 7.674700464121997e-05,
+          "observed_elapsed_wall_sec": 466.0750589060044,
+          "declared_duration_observed_before_signal": true,
+          "finalization_grace_sec": 30.0,
+          "partial_termination_requested": false,
+          "termination_signal": null,
+          "signal_requested_monotonic_sec": null,
+          "termination_reason": null,
+          "explicit_driver_interruption": null,
+          "mission_terminal_status": "completed",
+          "intentional_failed_mission_partial": false,
+          "cohort_exit_observed": 0,
+          "owner_still_alive": false,
+          "collector_metadata_rewritten": false,
+          "missing_counts_overridden": false,
+          "collection_or_acceptance_pass_claimed": false,
+          "scope": "Short180wall source-history closure only; actual exit comes from original Bash wait",
+          "actual_mission_terminal_evidence": {
+            "status": "completed",
+            "path": "/tmp/cse180-validation/20261202-amcl-lfp-proposal-mission-01/trial-02/mission.json",
+            "sha256": "5ba9df0ef528e7d7166025533f8ebea3f5a1c159e1fbc6764f7c51a86e2196e2",
+            "source_identity": "a956b5b745fc4079ee8ecf06d872eee29fac03e8632177790c157c422a8de31a",
+            "mission_command_returned": true
+          },
+          "actual_exit_status_pending_original_Bash_wait": false,
+          "pending_receipt_sha256": "a9eded5952d8d15677e00bbd2259eefeff98dd35eff18aa31f3e654eb6ea361a",
+          "actual_exit_receipt_present": true,
+          "actual_exit_status_observed": 0,
+          "actual_exit_authority": "Original Bash parent wait on its exact collector child"
+        }
+      },
+      "actual_adapter_exit_receipts": {
+        "scan-driver.exit": 0,
+        "qualification-result.exit": 0,
+        "cloud-audit.exit": 0,
+        "native-camera-audit.exit": 0,
+        "tail-tf-decoder.exit": 0,
+        "source-recording-audit.exit": 0
+      },
+      "frozen_manifest": {
+        "path": "/tmp/cse180-amcl-lfp-proposal-mission-01-trial-02-offline/final-review-manifest.json",
+        "bytes": 10921,
+        "sha256": "322e457c8920f46c006fd77789199b139e006f877af6e8af92fb35cd2e01cbb9"
+      }
+    }
+  ],
+  "aggregate": {
+    "accepted_shorts": 2,
+    "requested_shorts": 2,
+    "credited_image_sources": 115,
+    "saved_PPMs": 1759,
+    "saved_empty_arrays": 1759,
+    "boxes": 0,
+    "Cloud_messages": 1755,
+    "repeat_driver_exit": 0,
+    "restoration_monitor_exit": 0
+  },
+  "limitations": {
+    "positive_person_or_reliability_or_range_proof": false,
+    "full_B3_source_gate_satisfied": false,
+    "full_default_world_missions_completed": 0,
+    "E7_acceptance_proved": false,
+    "complete_warehouse_coverage_proved": false,
+    "all_motion_Native_continuous_accuracy_claimed": false,
+    "Cloud_peak_objective_support_measured_in_this_packet": false,
+    "new_localization_parameter_statistically_validated": false,
+    "prior_8a_two_run_failure_retained": true,
+    "prior_private_LF_alpha4_primary_failure_retained": true,
+    "actual_cloud_chronology_not_callback_ID_or_acquisition_proof": true,
+    "cloud_uniform_postresampling_weights_not_pre_sensor_likelihood": true
+  },
+  "reproduction": {
+    "current_run_protocol": "/tmp/cse180-validation/20261202-amcl-lfp-proposal-mission-01/protocol.json",
+    "root_only_execution": "bash /tmp/cse180-validation/20261202-amcl-lfp-proposal-mission-01/repeat-trials.sh (fresh new owned run required; never overwrite frozen runs)",
+    "closed_analysis_commands": [
+      "bash /tmp/cse180-amcl-lfp-proposal-mission-01-trial-01-offline/run-audit-after-closed.sh",
+      "bash /tmp/cse180-amcl-lfp-proposal-mission-01-trial-02-offline/run-audit-after-closed.sh",
+      "bash /tmp/cse180-amcl-lfp-proposal-mission-01-trial-01-offline/run-cloud-audit.sh",
+      "bash /tmp/cse180-amcl-lfp-proposal-mission-01-trial-02-offline/run-cloud-audit.sh"
+    ],
+    "raw_recordings_and_generated_analysis_ignored_by_Git": true,
+    "private_absolute_adapters_not_claimed_portable_from_Git_alone": true,
+    "tracked_observers": "docs/validation-tools; NativeV2, CameraV5, offline CDR and exact C++ scan source are tracked",
+    "source_audit_legacy_label_note": "expected_8a_identity remains a cosmetic inherited check name; its exact asserted value is a956."
+  },
+  "artifacts": [
+    {
+      "path": "/tmp/cse180-amcl-lfp-proposal-mission-01-trial-01-offline/review-summary.json",
+      "bytes": 566157,
+      "sha256": "4b1d0b0feb712ed9e9a85b6dee60ea4ed598a95ae68e567ad2e4ffaf083568cd"
+    },
+    {
+      "path": "/tmp/cse180-amcl-lfp-proposal-mission-01-trial-01-offline/qualification-result.json",
+      "bytes": 12773,
+      "sha256": "b5cf81347ef48fe75a67223c742f250baee5ad572f63051580d20841a39a1167"
+    },
+    {
+      "path": "/tmp/cse180-amcl-lfp-proposal-mission-01-trial-01-offline/source-recording-audit.json",
+      "bytes": 53710,
+      "sha256": "552cd7f65ee0f0d3bf9d06ba193e8f05c9ddef2ecb99fcec5098443a3fe85712"
+    },
+    {
+      "path": "/tmp/cse180-amcl-lfp-proposal-mission-01-trial-01-offline/native-camera-audit.json",
+      "bytes": 765969,
+      "sha256": "4873eed9706943523349e65a667d941f4423eb494956f12fbc8d92779e80e14e"
+    },
+    {
+      "path": "/tmp/cse180-amcl-lfp-proposal-mission-01-trial-01-offline/cloud-audit.json",
+      "bytes": 733724,
+      "sha256": "1763051c66fb6c8d84b2a7665dacab256458b463cd50540ea16087f3a6869826"
+    },
+    {
+      "path": "/tmp/cse180-amcl-lfp-proposal-mission-01-trial-01-offline/cloud-snapshots.json",
+      "bytes": 1315364,
+      "sha256": "1c052e2ba38fb75bcfe525ef83726c75f438aca4be23e9a5d816991bba0768c0"
+    },
+    {
+      "path": "/tmp/cse180-amcl-lfp-proposal-mission-01-trial-01-offline/analysis/comparison.json",
+      "bytes": 365405,
+      "sha256": "cdeb96c1f7e8f82a056bca1b7149cb2e78360d78b0f440572bda85bc3cbca9ae"
+    },
+    {
+      "path": "/tmp/cse180-amcl-lfp-proposal-mission-01-trial-01-offline/final-review-manifest.json",
+      "bytes": 10924,
+      "sha256": "fec84959732c50166781da08577b7e20e16afbc14f3798579a40553e8c40f43d"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-amcl-lfp-proposal-mission-01/trial-01/mission.json",
+      "bytes": 168515,
+      "sha256": "84289d6228a7f48b707b609856835d7731d7a4b3a5d5b40492b987a7979b872b"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-amcl-lfp-proposal-mission-01/trial-01/native-credited-guard.json",
+      "bytes": 2856,
+      "sha256": "8c4f47e5bb88a30d64b3d95af784d4ae31e9e3f6ef3bcc6db7b6c404e0957e82"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-amcl-lfp-proposal-mission-01/trial-01/parameter-restoration-check.json",
+      "bytes": 1431,
+      "sha256": "02b7ac19ab1187f0b36eb82560d8fadc885212e678d1794e1b104039af74c9e3"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-amcl-lfp-proposal-mission-01/trial-01/mission.json.detector-parameters-1.yaml",
+      "bytes": 361,
+      "sha256": "a4ce950f78d0871ddb3c1340c3972ff2bf4298a61736c7353ebdc787d3929d95"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-amcl-lfp-proposal-mission-01/trial-01/history-closure.json",
+      "bytes": 1728,
+      "sha256": "a6c3913ab7b5939a085de14b7697ff28d142da2c905fe37324b63fbd76b95394"
+    },
+    {
+      "path": "/tmp/cse180-amcl-lfp-proposal-mission-01-trial-02-offline/review-summary.json",
+      "bytes": 561989,
+      "sha256": "d5d53a8a8d32ee8676b126752b8ab22dc8b41ce190a15d4d6e23360419d29533"
+    },
+    {
+      "path": "/tmp/cse180-amcl-lfp-proposal-mission-01-trial-02-offline/qualification-result.json",
+      "bytes": 12802,
+      "sha256": "85d1bd4968386d6ac15764eed37729af7503112edbc0119214602ce13f37622f"
+    },
+    {
+      "path": "/tmp/cse180-amcl-lfp-proposal-mission-01-trial-02-offline/source-recording-audit.json",
+      "bytes": 51217,
+      "sha256": "c019e709c1a75b8f37734998d6fb0c1e48d23c6bf3171f07d8748f476ae32282"
+    },
+    {
+      "path": "/tmp/cse180-amcl-lfp-proposal-mission-01-trial-02-offline/native-camera-audit.json",
+      "bytes": 754152,
+      "sha256": "d095820209b4293140a492f3cbd29bc397bf58a346850eaaf299f5bb47059506"
+    },
+    {
+      "path": "/tmp/cse180-amcl-lfp-proposal-mission-01-trial-02-offline/cloud-audit.json",
+      "bytes": 729875,
+      "sha256": "7dd1684380a5220a45b32ef4929e2ac7018421a2a6d3951423df4ef35d5e5307"
+    },
+    {
+      "path": "/tmp/cse180-amcl-lfp-proposal-mission-01-trial-02-offline/cloud-snapshots.json",
+      "bytes": 890082,
+      "sha256": "669fe4038ebb7e172db4b9f96ffc5f2ed821919d43571296b52952fe5edc7179"
+    },
+    {
+      "path": "/tmp/cse180-amcl-lfp-proposal-mission-01-trial-02-offline/analysis/comparison.json",
+      "bytes": 369507,
+      "sha256": "8633a47e898f988858c2d4f75a13f78b80ff125a7bd78ac0c13f9f71cb1612e8"
+    },
+    {
+      "path": "/tmp/cse180-amcl-lfp-proposal-mission-01-trial-02-offline/final-review-manifest.json",
+      "bytes": 10921,
+      "sha256": "322e457c8920f46c006fd77789199b139e006f877af6e8af92fb35cd2e01cbb9"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-amcl-lfp-proposal-mission-01/trial-02/mission.json",
+      "bytes": 164525,
+      "sha256": "5ba9df0ef528e7d7166025533f8ebea3f5a1c159e1fbc6764f7c51a86e2196e2"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-amcl-lfp-proposal-mission-01/trial-02/native-credited-guard.json",
+      "bytes": 2851,
+      "sha256": "acc9b0a0f96fae37f3ddb6078c9c19db7d7222fd53ace2c350a087f4b444d4c4"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-amcl-lfp-proposal-mission-01/trial-02/parameter-restoration-check.json",
+      "bytes": 1431,
+      "sha256": "fa3ef49d4aded6f5aac3290f15002e70d5073ab5f81ceb7b4bc3b3859c56554a"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-amcl-lfp-proposal-mission-01/trial-02/mission.json.detector-parameters-1.yaml",
+      "bytes": 361,
+      "sha256": "a4ce950f78d0871ddb3c1340c3972ff2bf4298a61736c7353ebdc787d3929d95"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-amcl-lfp-proposal-mission-01/trial-02/history-closure.json",
+      "bytes": 1725,
+      "sha256": "b6c52d1e09fa3419238fde6cfca65d1d276d01d4df7865792b5bd6976b9c8f21"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-amcl-lfp-proposal-candidate-01/acceptance/acceptance.json",
+      "bytes": 33887,
+      "sha256": "0ef8c90c64280badd7ce92b2be602b15a5b5418cbc48eadf88125ed54510a5dd"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-amcl-lfp-proposal-candidate-01/acceptance/command-results.json",
+      "bytes": 127,
+      "sha256": "ebbb3817f52bbb41b8af2bfdd8ab8226f062cc50ae7fa4b0525f92cbc8cdbb12"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-amcl-lfp-proposal-candidate-01/acceptance/search-tests.log",
+      "bytes": 52,
+      "sha256": "b5cd1878fce7586e686b6b229d529a244de67f73c2b804730d632905ef09dca5"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-amcl-lfp-proposal-candidate-01/acceptance/detector-tests.log",
+      "bytes": 50,
+      "sha256": "4ccd88de7b5eefbc8d7250d6f3e74c0956d34f9678406007c8025ea01835cbc3"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-amcl-lfp-proposal-mission-01/protocol.json",
+      "bytes": 5856,
+      "sha256": "c9d86e4a3b14851f60f6c67318564753d686caf44204ae7e2eca212ff7026613"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-amcl-lfp-proposal-mission-01/root-review.json",
+      "bytes": 996,
+      "sha256": "0a2e2ee2cf14ac684c2c2d21caa2f3fd26a486840970517b3bd9e9597e263236"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-amcl-lfp-proposal-mission-01/repeat-driver.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261202-amcl-lfp-proposal-mission-01/restoration-monitor.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-a956-public-short-packet-20261203.py",
+      "bytes": 7484,
+      "sha256": "3ab66de40984c045997ad71727dc10e60d32437f89d5fec5fe936927f20ad10f"
+    }
+  ]
+}
