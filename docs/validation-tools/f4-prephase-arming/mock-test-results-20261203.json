@@ -1,0 +1,51 @@
+{
+  "utc": "2026-12-03T11:42:44.000022Z",
+  "scope": "Pure mocked CLI responses and ordering/refusal only; no live executor or F4 acceptance",
+  "helper_sha256": "ffcdae2afaf8d768440a81e8cefc37903d64ec150160a4402625064b7daafe0b",
+  "checks": [
+    {
+      "name": "both_true",
+      "actual_exit": 0,
+      "expected_exit": 0,
+      "mock_parameter_replies": 2,
+      "offset_reached": true,
+      "expected_offset_reached": true,
+      "passed": true,
+      "real_ROS_or_timeout_process_launched": false
+    },
+    {
+      "name": "search_false",
+      "actual_exit": 1,
+      "expected_exit": 1,
+      "mock_parameter_replies": 2,
+      "offset_reached": false,
+      "expected_offset_reached": false,
+      "passed": true,
+      "real_ROS_or_timeout_process_launched": false
+    },
+    {
+      "name": "probe_timeout",
+      "actual_exit": 1,
+      "expected_exit": 1,
+      "mock_parameter_replies": 1,
+      "offset_reached": false,
+      "expected_offset_reached": false,
+      "passed": true,
+      "real_ROS_or_timeout_process_launched": false
+    },
+    {
+      "name": "untyped_true",
+      "actual_exit": 1,
+      "expected_exit": 1,
+      "mock_parameter_replies": 1,
+      "offset_reached": false,
+      "expected_offset_reached": false,
+      "passed": true,
+      "real_ROS_or_timeout_process_launched": false
+    }
+  ],
+  "all_mock_checks_passed": true,
+  "runtime_evidence_directory": "/tmp/cse180-f4-prephase-mocks-20261203-2076050-9fqzi8",
+  "actual_ROS_parameter_requests_sent": 0,
+  "simulation_or_SQL_or_build_or_Git_actions": false
+}
