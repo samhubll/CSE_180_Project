@@ -1,0 +1,32 @@
+{
+  "source_identity": "9df914eff7fb3b392d304bee9d4e5b49290f95eeb15444d72a981e563c8bdb82",
+  "observed_utc": "2026-12-03T10:11:05.552460+00:00",
+  "root_visually_inspected_actual_images": true,
+  "rviz_map": true,
+  "rviz_localization": true,
+  "rviz_confirmed_markers": true,
+  "gazebo_motion": true,
+  "robot_visible_in_both_Gazebo_images": true,
+  "camera_follow_only_commands_no_robot_motion_commands": "/gui/move_to,/gui/follow/offset,/gui/follow select visualization; movement from ordinary C++smoke/home only",
+  "supporting_native_xy_displacement_m": 0.33341372583862283,
+  "supporting_native_yaw_change_rad": 1.3744061872784177,
+  "native_samples_are_read_after_each_image_not_exact_exposure_times": true,
+  "scope": "Actual GUI render/motion demonstration only; no full-route, person accuracy, complete coverage or final acceptance claim",
+  "artifacts": [
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-live-regression-01/gui-observation/rviz-confirmed-map.png",
+      "bytes": 76234,
+      "sha256": "bde7b9b425c03312efaeeb533fb39ea75ff3e48661cf87c3638faac6870cef8e"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-live-regression-01/gui-observation/gazebo-robot-01.png",
+      "bytes": 836987,
+      "sha256": "6090513bc00da945698254d2d084bd52b7f7780ebc64b0e39b1113e751e80227"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-live-regression-01/gui-observation/gazebo-robot-02.png",
+      "bytes": 845332,
+      "sha256": "717e1bd6ad00004b8ed951f407d953c955afceee5c6624d979ebd51ff0e51895"
+    }
+  ]
+}

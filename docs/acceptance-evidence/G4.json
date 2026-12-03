@@ -2,51 +2,36 @@
   "schema_version": 1,
   "gate_id": "G4",
   "status": "PASS",
-  "source_identity": "d7a069b7a8c2c703fc39720d019685d9112e17e747b225e27687180854cbdd2b",
-  "source_commit": "c9eee668adf01134eb5428fdb3801e063a9867d6",
+  "source_identity": "9df914eff7fb3b392d304bee9d4e5b49290f95eeb15444d72a981e563c8bdb82",
+  "source_commit": "2d1ddfe36b7db48cb1a30d8f6301488b36b8c325",
   "scenario_id": "observed-demo",
-  "observed_at_utc": "2026-12-02T13:29:15.140555Z",
-  "summary": "Root visually inspected actual map/localization/greenconfirmedmarker and Gazebo controlledturn sequence; nativeC++ recorded.495radmotion; bothMRTPactions succeeded. Separate fromfullmission.",
+  "observed_at_utc": "2026-12-03T10:11:22.500110Z",
+  "summary": "Root inspected actual RViz map/localization/confirmed marker and Gazebo robot motion during current9df C++smoke/home; no fullmission or coverage claim.",
   "evidence": [
     {
-      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/assets/hour-demo-confirmed.png",
-      "sha256": "ed2762172395d020ff8b3ddc9a3bd1895aded9db2605290a449599febfc49ac1",
-      "bytes": 493229
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/depth10-gui-observation-20261203.md",
+      "sha256": "4a96bb124d4b2cb6a6f1049d6c3ec30406de077b7e6194684325db2644eb346d",
+      "bytes": 1629
     },
     {
-      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/assets/hour-demo-turn.png",
-      "sha256": "56f6f07cc08dbe89e1ce463faf1cb510bae39fd72369bb6e5fb8efc19e177b29",
-      "bytes": 493394
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/data/depth10-gui-observation-20261203.json",
+      "sha256": "29d9f6e84add388987e805f542d237f7c24d1f4da023e92a4b91e56b29f5fcfa",
+      "bytes": 1567
     },
     {
-      "path": "/tmp/cse180-validation/20261202-hour-frontal-stationary-01/gui-motion/native.meta.json",
-      "sha256": "ee8c311b557cab128dbb61a0a559539d50226fbd9c5fc3a5f8b9f4ccf166e5a2",
-      "bytes": 2147
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/assets/depth10-demo-rviz-confirmed-map.png",
+      "sha256": "bde7b9b425c03312efaeeb533fb39ea75ff3e48661cf87c3638faac6870cef8e",
+      "bytes": 76234
     },
     {
-      "path": "/tmp/cse180-validation/20261202-hour-frontal-stationary-01/gui-motion/plus.json",
-      "sha256": "8798c8e803d2f443fa1325fab1eb2a14013ec7c042afc83b1a25f497181f8ff8",
-      "bytes": 539
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/assets/depth10-demo-gazebo-robot-01.png",
+      "sha256": "6090513bc00da945698254d2d084bd52b7f7780ebc64b0e39b1113e751e80227",
+      "bytes": 836987
     },
     {
-      "path": "/tmp/cse180-validation/20261202-hour-frontal-stationary-01/gui-motion/minus.json",
-      "sha256": "ca680c732064e40e52087cda2772afa980a843a52b0b1f3987db6d84a788fceb",
-      "bytes": 555
-    },
-    {
-      "path": "/tmp/cse180-validation/20261202-hour-frontal-stationary-01/gui-motion/frame-10.utc.txt",
-      "sha256": "9afbac6bf956e1e65ee060a0dabea735da708bf4d16d36afab6f4849d5676901",
-      "bytes": 31
-    },
-    {
-      "path": "/tmp/cse180-validation/20261202-hour-frontal-stationary-01/gui-motion/frame-20.utc.txt",
-      "sha256": "51e6cdc31c0795e29b62c0ac5f456a5d24b00ff10ccd512203c2ebdba473a8f8",
-      "bytes": 31
-    },
-    {
-      "path": "/tmp/cse180-validation/20261202-hour-frontal-stationary-01/rviz-log-through-gui-review.txt",
-      "sha256": "5ddc52c8725ad326e2f0b1aaf543ada52bf0cdea16c857fa5e0ff1ffc90a761b",
-      "bytes": 580
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/assets/depth10-demo-gazebo-robot-02.png",
+      "sha256": "717e1bd6ad00004b8ed951f407d953c955afceee5c6624d979ebd51ff0e51895",
+      "bytes": 845332
     }
   ],
   "metrics": {
@@ -54,8 +39,6 @@
     "rviz_localization": true,
     "rviz_confirmed_markers": true,
     "gazebo_motion": true,
-    "scope": "Actual separately observed Gazebo/RViz perception demonstration only; no full-mission/home/coverage/PDF claim",
-    "native_yaw_span_rad": 0.49472540972833756,
-    "temporary_fixture_only": true
+    "scope": "Actual GUI demonstration only; supporting native samples are after screenshots, not exact exposure timestamps."
   }
 }
