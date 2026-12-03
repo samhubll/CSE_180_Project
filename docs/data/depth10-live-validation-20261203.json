@@ -1,0 +1,691 @@
+{
+  "schema_version": 1,
+  "scope": "Two current-source short smoke16 qualifiers and bounded perception/source-admission validation; not a full default-world/project acceptance result.",
+  "source_identity": "9df914eff7fb3b392d304bee9d4e5b49290f95eeb15444d72a981e563c8bdb82",
+  "parent_world_source_identity": "a956b5b745fc4079ee8ecf06d872eee29fac03e8632177790c157c422a8de31a",
+  "world_context": {
+    "path": "/tmp/cse180-validation/20261203-a956-resumed-world-01",
+    "continuing_parent_world": true,
+    "scope": "Nav2/localization/robot description unchanged from parent a956; new Search and detector owners use9df. No claim of fresh-world qualification or transfer of parent faults."
+  },
+  "operational_settings": {
+    "search_min_confidence": 0.5,
+    "detector_confidence_threshold": 0.5,
+    "search_depth_min_m": 0.3,
+    "search_depth_max_m": 10.0,
+    "source_depth_match_tolerance_ms": 20,
+    "central_ROI_required_valid_pixels": 25,
+    "central_ROI_required_valid_fraction": 0.25,
+    "association_m": 0.6,
+    "confirmation_distinct_source_images": 2,
+    "detector_profile_unchanged": true,
+    "range_reliability_at10m_claimed": false,
+    "new_formal_range_sweep_performed": false
+  },
+  "trials": [
+    {
+      "trial": 1,
+      "run": "/tmp/cse180-validation/20261203-depth10-live-regression-01",
+      "source_identity": "9df914eff7fb3b392d304bee9d4e5b49290f95eeb15444d72a981e563c8bdb82",
+      "declared_zero_based_route_indices": [
+        5,
+        6
+      ],
+      "global_stop_numbers": [
+        6,
+        7
+      ],
+      "declared_smoke_checks_pass": true,
+      "declared_check_count": 20,
+      "actual_mission": {
+        "mode": "smoke",
+        "declared_zero_based_indices": [
+          5,
+          6
+        ],
+        "global_stops": [
+          6,
+          7
+        ],
+        "waypoints": 2,
+        "views_completed": 16,
+        "views_required": 16,
+        "status": "completed",
+        "wall_sec": 454.307142864,
+        "sim_sec": 342.204,
+        "return": {
+          "action_result": "success",
+          "xy_error": 0.05853489156363184,
+          "yaw_error": 0.021944734763262697
+        },
+        "cleanup": {
+          "cancellation_responses_received": true,
+          "nav2_parameters_restored": true,
+          "worker_reaped": true
+        },
+        "stopped": true
+      },
+      "actual_runtime_parameters": {
+        "status": "PASS",
+        "max_depth_m": 10.0,
+        "min_confidence": 0.5,
+        "source_identity": "9df914eff7fb3b392d304bee9d4e5b49290f95eeb15444d72a981e563c8bdb82",
+        "mode": "smoke",
+        "smoke_start_index": 5,
+        "smoke_waypoints": 2
+      },
+      "detector_profile": {
+        "parameters": {
+          "confidence_threshold": 0.5,
+          "cpu_threads": 1,
+          "detections_topic": "/people/detections",
+          "device": "cpu",
+          "image_topic": "/rgbd_camera/image",
+          "inference_size": 640,
+          "log_performance": true,
+          "max_rate_hz": 2.0,
+          "model_path": "/opt/cse180-models/yolov8n.pt",
+          "start_type_description_service": true,
+          "use_sim_time": true
+        },
+        "model_path": "/opt/cse180-models/yolov8n.pt",
+        "weights_sha256": "f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36",
+        "verified": true
+      },
+      "credited_source_Native_comparison": {
+        "count": 56,
+        "maximum_xy_m": 0.062381446862380965,
+        "maximum_yaw_rad": 0.0028007926128124083,
+        "unverified": []
+      },
+      "saved_processed_source_images": 715,
+      "saved_empty_source_images": 612,
+      "saved_positive_source_images": 103,
+      "actual_confirmed_person_estimates": [
+        {
+          "id": 0,
+          "last_source_ns": 15857400000000,
+          "observations": 96,
+          "x": 1.0917062098820352,
+          "y": -0.8821517582332772,
+          "z": 0.854513331572664
+        }
+      ],
+      "standing_person_validation_xy_error_m": 0.1493259422151283,
+      "validation_truth_used_only_by_offline_score": {
+        "id": "default-standing",
+        "model": "Person 1 - Standing",
+        "x": 1.0,
+        "y": -1.0,
+        "yaw": 1.57,
+        "z": 0.0
+      },
+      "extra_confirmed_tracks": [],
+      "invalid_estimates": [],
+      "retained_unvisited_default_truth_misses": [
+        {
+          "id": "default-walking",
+          "model": "Person 2 - Walking",
+          "x": -12.0,
+          "y": 15.0,
+          "yaw": 0.0,
+          "z": 0.0
+        }
+      ],
+      "default_full_scorer": {
+        "exit": 1,
+        "pass": false,
+        "mission_completion_pass": false,
+        "person_scoring_pass": false
+      },
+      "actual_admission_corroboration": {
+        "scope": "Bounded CLOSED01 actual-production-admission corroboration; offline eligibility never counts as production admission or reconstructs internal Search input availability. No injected-F4/dropout or marker-reset/reconnect acceptance inferred.",
+        "source_identity": "9df914eff7fb3b392d304bee9d4e5b49290f95eeb15444d72a981e563c8bdb82",
+        "raw_depth_cap_m": 10.0,
+        "logged_map_rounding_euclidean_tolerance_m": 0.0008660264037844386,
+        "actual_logged_admissions": 96,
+        "matched_one_to_one_admissions": 96,
+        "distinct_admitted_source_images": 96,
+        "all_actual_admissions_have_real_NN_same_image_headers_timestamp_matched_depth_CPP_cap10_and_image_time_TF": true,
+        "maximum_logged_vs_raw_CPP_map_difference_m": 0.0007084065408608886,
+        "maximum_depth_delta_ns": 0,
+        "moving_admissions_observed_nearest_odom_within50ms": 54,
+        "rejected_real_boxes_credited_as_admissions_by_this_review": 0,
+        "errors": []
+      },
+      "stable_marker_IDs": [
+        {
+          "id": 0,
+          "ADD_messages": 173,
+          "distinct_publish_stamps": 172,
+          "atleast2_snapshots_same_ID": true
+        }
+      ],
+      "actual_postterminal_stopped_odom": {
+        "status": "PASS",
+        "samples": 210,
+        "first_source_ns": 15983352000000,
+        "last_source_ns": 15990984000000,
+        "actual_metadata_pass": true
+      },
+      "actual_independent_seven_restore": {
+        "all_seven_restored": true,
+        "errors": [],
+        "actual_values": {
+          "general_goal_checker.xy_goal_tolerance": 0.25,
+          "general_goal_checker.yaw_goal_tolerance": 0.25,
+          "general_goal_checker.stateful": true,
+          "progress_checker.required_movement_radius": 0.5,
+          "FollowPath.GoalAngleCritic.threshold_to_consider": 0.5,
+          "FollowPath.PathAngleCritic.threshold_to_consider": 0.5,
+          "FollowPath.GoalAngleCritic.enabled": true
+        },
+        "all_match_original_runtime_values": true
+      },
+      "actual_history90wall_flags": {
+        "source_identity": "9df914eff7fb3b392d304bee9d4e5b49290f95eeb15444d72a981e563c8bdb82",
+        "source_context_identity": "9df914eff7fb3b392d304bee9d4e5b49290f95eeb15444d72a981e563c8bdb82",
+        "source_safety_protocol_version": 2,
+        "pass": true,
+        "collection_completed": true,
+        "interrupted": false,
+        "collection_wall_sec": 90.002592548,
+        "all_inputs_available": false,
+        "a4_contract_pass": true,
+        "b3_motion_source_contract_pass": true,
+        "b3_acceptance_gate_pass_claimed": false,
+        "positive_box_header_witness_observed": true,
+        "positive_boxes_with_verified_headers": 24,
+        "production_no_fake_points_verified": false,
+        "accepted_records_complete": true,
+        "rejection_records_complete": true,
+        "rejections": {}
+      },
+      "reported_raw_message_loss": 5,
+      "whole_trace_delivery_continuity": "UNVERIFIED_COUNTS_NOT_CONTINUITY",
+      "actual_exit_receipts": {
+        "outer_analysis_driver": 0,
+        "pipeline": 0,
+        "offline_bag_convert": 0,
+        "actual_admission_crosscheck": 0,
+        "default_full_person_scorer": 1
+      },
+      "frozen_review_manifest": {
+        "path": "/tmp/cse180-depth10-trial01-closed-analysis-20261203/final-review-manifest.json",
+        "bytes": 48414,
+        "sha256": "7169a66d44841deb3b79472eb1ffd7a8d4bb3af194af9290db549b8e35a9f22f"
+      },
+      "independent_review": {
+        "path": "/tmp/cse180-depth10-trial01-closed-analysis-20261203/independent-review.json",
+        "bytes": 7929,
+        "sha256": "df04a989be8f742e6bcd166ef14121d368f95b29bb683e0fe2bf73c772eb2437"
+      },
+      "actual_admission_crosscheck": {
+        "path": "/tmp/cse180-depth10-trial01-closed-analysis-20261203/actual-admission-crosscheck.json",
+        "bytes": 43601,
+        "sha256": "adb9f0d7d38f2fb286ceb07dbf83035d42a5ede3cffb9d17d5c3d7a6f016acee"
+      },
+      "actual_reproduction_command": {
+        "scope": "Actual authorized CLOSED01 analysis command only; no active02 reads/goals/collectors/build",
+        "command": [
+          "bash",
+          "/tmp/cse180-depth10-smoke16-closed-audit-9df-20261203/run-closed.sh",
+          "/tmp/cse180-validation/20261203-depth10-live-regression-01",
+          "/tmp/cse180-depth10-trial01-closed-analysis-20261203"
+        ],
+        "initial_independent_closed_guard": "/tmp/cse180-depth10-trial01-independent-closure-before.json",
+        "outer_log": "/tmp/cse180-depth10-trial01-closed-analysis-driver.log",
+        "outer_exit_receipt": "/tmp/cse180-depth10-trial01-closed-analysis-driver.exit",
+        "recorded_utc": "2026-12-03T10:17:59.155586+00:00"
+      },
+      "capture_protocol": {
+        "path": "/tmp/cse180-depth10-live-regression-protocol-20261203/protocol.json",
+        "bytes": 1449,
+        "sha256": "a62ce6bfdf0cccad0c36d944ab230ca035ce62fd3e0d43762f980215617f44cd"
+      },
+      "capture_entrypoint": {
+        "path": "/tmp/cse180-depth10-live-regression-protocol-20261203/capture.rb",
+        "bytes": 6437,
+        "sha256": "8ba46b333fb6647efdafbc3bf7f8f2827a74b4eaf28aedf6075a813a11b4c0ea"
+      },
+      "capture_helpers": [
+        {
+          "path": "/tmp/cse180-depth10-live-regression-protocol-20261203/owned-jobs.rb",
+          "bytes": 7957,
+          "sha256": "f7c50f7543e878e79bf85baf3183af6930296de19c426f8214b2fef58b8aaf21"
+        },
+        {
+          "path": "/tmp/cse180-depth10-live-regression-protocol-20261203/postterminal-checks.rb",
+          "bytes": 2899,
+          "sha256": "c8c3e8149640db59274dae9f108f4f784ec70780880b4c6e0c5d01aa4552e10f"
+        },
+        {
+          "path": "/tmp/cse180-depth10-live-regression-protocol-20261203/bag-qos.yaml",
+          "bytes": 726,
+          "sha256": "b68e8fd35d09ac6c84554747e494f136b430d3efa54de3eee9515ddc94d583b2"
+        }
+      ],
+      "actual_owned_capture_command": {
+        "receipt": {
+          "path": "/tmp/cse180-validation/20261203-depth10-live-regression-01-driver-owner/command.txt",
+          "bytes": 244,
+          "sha256": "1b1c03e2c08080b03184e5dc27611b6502bdbdd4cd628eb55de928a349b5365d"
+        },
+        "command": "bash -c run=/tmp/cse180-validation/20261203-depth10-live-regression-01\\;\\ ruby\\ /tmp/cse180-depth10-live-regression-protocol-20261203/capture.rb\\ \\\"\\$run\\\"\\;\\ rc=\\$\\?\\;\\ printf\\ \\\"%s\\\\n\\\"\\ \\\"\\$rc\\\"\\ \\>\\ \\\"\\$run/driver.exit\\\"\\;\\ exit\\ \\\"\\$rc\\\""
+      },
+      "scope_correction": "Original protocol reason mistakenly refers to the exact cropped failure; actual indices5/6 are adjacent to index4. Preserved without rewriting.",
+      "actual_rejected_real_box_summary": {
+        "count": 7,
+        "sources": [
+          15885900000000,
+          15886401000000,
+          15886902000000,
+          15887400000000,
+          15887901000000,
+          15888402000000,
+          15888900000000
+        ],
+        "actual_admissions_at_these_sources": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "scope": "Retained actual rejection detail in pinned private admission crosscheck; offline eligibility never overrides rejection."
+      }
+    },
+    {
+      "trial": 2,
+      "run": "/tmp/cse180-validation/20261203-depth10-cropped-point-02",
+      "source_identity": "9df914eff7fb3b392d304bee9d4e5b49290f95eeb15444d72a981e563c8bdb82",
+      "declared_zero_based_route_indices": [
+        4,
+        5
+      ],
+      "global_stop_numbers": [
+        5,
+        6
+      ],
+      "declared_smoke_checks_pass": true,
+      "declared_check_count": 20,
+      "actual_mission": {
+        "mode": "smoke",
+        "declared_zero_based_indices": [
+          4,
+          5
+        ],
+        "global_stops": [
+          5,
+          6
+        ],
+        "waypoints": 2,
+        "views_completed": 16,
+        "views_required": 16,
+        "status": "completed",
+        "wall_sec": 450.652923,
+        "sim_sec": 338.163,
+        "return": {
+          "action_result": "success",
+          "xy_error": 0.08070127385781958,
+          "yaw_error": 0.035817099622640625
+        },
+        "cleanup": {
+          "cancellation_responses_received": true,
+          "nav2_parameters_restored": true,
+          "worker_reaped": true
+        },
+        "stopped": true
+      },
+      "actual_runtime_parameters": {
+        "status": "PASS",
+        "max_depth_m": 10.0,
+        "min_confidence": 0.5,
+        "source_identity": "9df914eff7fb3b392d304bee9d4e5b49290f95eeb15444d72a981e563c8bdb82",
+        "mode": "smoke",
+        "smoke_start_index": 4,
+        "smoke_waypoints": 2
+      },
+      "detector_profile": {
+        "parameters": {
+          "confidence_threshold": 0.5,
+          "cpu_threads": 1,
+          "detections_topic": "/people/detections",
+          "device": "cpu",
+          "image_topic": "/rgbd_camera/image",
+          "inference_size": 640,
+          "log_performance": true,
+          "max_rate_hz": 2.0,
+          "model_path": "/opt/cse180-models/yolov8n.pt",
+          "start_type_description_service": true,
+          "use_sim_time": true
+        },
+        "model_path": "/opt/cse180-models/yolov8n.pt",
+        "weights_sha256": "f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36",
+        "verified": true
+      },
+      "credited_source_Native_comparison": {
+        "count": 55,
+        "maximum_xy_m": 0.05567028310584457,
+        "maximum_yaw_rad": 0.0018868675646565858,
+        "unverified": []
+      },
+      "saved_processed_source_images": 708,
+      "saved_empty_source_images": 580,
+      "saved_positive_source_images": 128,
+      "actual_confirmed_person_estimates": [
+        {
+          "id": 0,
+          "last_source_ns": 16374402000000,
+          "observations": 128,
+          "x": 1.1941618960066183,
+          "y": -0.8646381237297406,
+          "z": 0.8302477411313666
+        }
+      ],
+      "standing_person_validation_xy_error_m": 0.23668899300197688,
+      "validation_truth_used_only_by_offline_score": {
+        "id": "default-standing",
+        "model": "Person 1 - Standing",
+        "x": 1.0,
+        "y": -1.0,
+        "yaw": 1.57,
+        "z": 0.0
+      },
+      "extra_confirmed_tracks": [],
+      "invalid_estimates": [],
+      "retained_unvisited_default_truth_misses": [
+        {
+          "id": "default-walking",
+          "model": "Person 2 - Walking",
+          "x": -12.0,
+          "y": 15.0,
+          "yaw": 0.0,
+          "z": 0.0
+        }
+      ],
+      "default_full_scorer": {
+        "exit": 1,
+        "pass": false,
+        "mission_completion_pass": false,
+        "person_scoring_pass": false
+      },
+      "actual_admission_corroboration": {
+        "scope": "Bounded CLOSED02 actual-production-admission corroboration; offline eligibility never counts as production admission or reconstructs internal Search input availability. No injected-F4/dropout or marker-reset/reconnect acceptance inferred.",
+        "source_identity": "9df914eff7fb3b392d304bee9d4e5b49290f95eeb15444d72a981e563c8bdb82",
+        "raw_depth_cap_m": 10.0,
+        "logged_map_rounding_euclidean_tolerance_m": 0.0008660264037844386,
+        "actual_logged_admissions": 128,
+        "matched_one_to_one_admissions": 128,
+        "distinct_admitted_source_images": 128,
+        "all_actual_admissions_have_real_NN_same_image_headers_timestamp_matched_depth_CPP_cap10_and_image_time_TF": true,
+        "maximum_logged_vs_raw_CPP_map_difference_m": 0.0007721468826809635,
+        "maximum_depth_delta_ns": 0,
+        "moving_admissions_observed_nearest_odom_within50ms": 85,
+        "rejected_real_boxes_credited_as_admissions_by_this_review": 0,
+        "errors": []
+      },
+      "stable_marker_IDs": [
+        {
+          "id": 0,
+          "ADD_messages": 211,
+          "distinct_publish_stamps": 211,
+          "atleast2_snapshots_same_ID": true
+        }
+      ],
+      "actual_postterminal_stopped_odom": {
+        "status": "PASS",
+        "samples": 222,
+        "first_source_ns": 16418340000000,
+        "last_source_ns": 16426584000000,
+        "actual_metadata_pass": true
+      },
+      "actual_independent_seven_restore": {
+        "all_seven_restored": true,
+        "errors": [],
+        "actual_values": {
+          "general_goal_checker.xy_goal_tolerance": 0.25,
+          "general_goal_checker.yaw_goal_tolerance": 0.25,
+          "general_goal_checker.stateful": true,
+          "progress_checker.required_movement_radius": 0.5,
+          "FollowPath.GoalAngleCritic.threshold_to_consider": 0.5,
+          "FollowPath.PathAngleCritic.threshold_to_consider": 0.5,
+          "FollowPath.GoalAngleCritic.enabled": true
+        },
+        "all_match_original_runtime_values": true
+      },
+      "actual_history90wall_flags": {
+        "source_identity": "9df914eff7fb3b392d304bee9d4e5b49290f95eeb15444d72a981e563c8bdb82",
+        "source_context_identity": "9df914eff7fb3b392d304bee9d4e5b49290f95eeb15444d72a981e563c8bdb82",
+        "source_safety_protocol_version": 2,
+        "pass": true,
+        "collection_completed": true,
+        "interrupted": false,
+        "collection_wall_sec": 90.001133077,
+        "all_inputs_available": false,
+        "a4_contract_pass": true,
+        "b3_motion_source_contract_pass": true,
+        "b3_acceptance_gate_pass_claimed": false,
+        "positive_box_header_witness_observed": true,
+        "positive_boxes_with_verified_headers": 23,
+        "production_no_fake_points_verified": false,
+        "accepted_records_complete": true,
+        "rejection_records_complete": true,
+        "rejections": {}
+      },
+      "reported_raw_message_loss": 4,
+      "whole_trace_delivery_continuity": "UNVERIFIED_COUNTS_NOT_CONTINUITY",
+      "actual_exit_receipts": {
+        "outer_analysis_driver": 0,
+        "pipeline": 0,
+        "offline_bag_convert": 0,
+        "actual_admission_crosscheck": 0,
+        "default_full_person_scorer": 1
+      },
+      "frozen_review_manifest": {
+        "path": "/tmp/cse180-depth10-trial02-closed-analysis-20261203/final-review-manifest.json",
+        "bytes": 55893,
+        "sha256": "51c08e9a3a19238321dffd4ff07972840aa78e7b7da9941e86f78de7248424db"
+      },
+      "independent_review": {
+        "path": "/tmp/cse180-depth10-trial02-closed-analysis-20261203/independent-review.json",
+        "bytes": 12809,
+        "sha256": "f8626a1281d358ff4e05ab4d3287db56c36cbbd5312fed0c8cd861c143a04098"
+      },
+      "actual_admission_crosscheck": {
+        "path": "/tmp/cse180-depth10-trial02-closed-analysis-20261203/actual-admission-crosscheck.json",
+        "bytes": 55791,
+        "sha256": "95fee487c7aefedb35f5533029496f37d3dbd70883f5d56a9d8def3c24b9c463"
+      },
+      "actual_reproduction_command": {
+        "scope": "Actual authorized CLOSED02 analysis command only; no live goals/collectors/build/source edits",
+        "command": [
+          "bash",
+          "/tmp/cse180-depth10-smoke16-closed-audit-9df-20261203/run-closed.sh",
+          "/tmp/cse180-validation/20261203-depth10-cropped-point-02",
+          "/tmp/cse180-depth10-trial02-closed-analysis-20261203"
+        ],
+        "initial_independent_closed_guard": "/tmp/cse180-depth10-trial02-independent-closure-before.json",
+        "root_initial_closed_guard": "/tmp/cse180-depth10-trial02-root-closure-before.json",
+        "outer_log": "/tmp/cse180-depth10-trial02-closed-analysis-driver.log",
+        "outer_exit_receipt": "/tmp/cse180-depth10-trial02-closed-analysis-driver.exit",
+        "recorded_utc": "2026-12-03T10:24:11.449192+00:00"
+      },
+      "capture_protocol": {
+        "path": "/tmp/cse180-depth10-cropped-point-protocol-20261203/protocol.json",
+        "bytes": 1707,
+        "sha256": "17e9f7f81532357e19453bc0b8075604b8741f179b8f99ab1aa1d745911df4c9"
+      },
+      "capture_entrypoint": {
+        "path": "/tmp/cse180-depth10-cropped-point-protocol-20261203/capture.rb",
+        "bytes": 6437,
+        "sha256": "0b75fef87a1d1cef7cec79377be9c153385a7f078d4b47aade9e83e823a38fba"
+      },
+      "capture_helpers": [
+        {
+          "path": "/tmp/cse180-depth10-cropped-point-protocol-20261203/owned-jobs.rb",
+          "bytes": 7957,
+          "sha256": "f7c50f7543e878e79bf85baf3183af6930296de19c426f8214b2fef58b8aaf21"
+        },
+        {
+          "path": "/tmp/cse180-depth10-cropped-point-protocol-20261203/postterminal-checks.rb",
+          "bytes": 2899,
+          "sha256": "c8c3e8149640db59274dae9f108f4f784ec70780880b4c6e0c5d01aa4552e10f"
+        },
+        {
+          "path": "/tmp/cse180-depth10-cropped-point-protocol-20261203/bag-qos.yaml",
+          "bytes": 726,
+          "sha256": "b68e8fd35d09ac6c84554747e494f136b430d3efa54de3eee9515ddc94d583b2"
+        }
+      ],
+      "actual_owned_capture_command": {
+        "receipt": {
+          "path": "/tmp/cse180-validation/20261203-depth10-cropped-point-02-driver-owner/command.txt",
+          "bytes": 240,
+          "sha256": "118fd7173a8d3ce142003b161dfc2a61af87b10dd6dbe1fa4332d8e4576a9cba"
+        },
+        "command": "bash -c run=/tmp/cse180-validation/20261203-depth10-cropped-point-02\\;\\ ruby\\ /tmp/cse180-depth10-cropped-point-protocol-20261203/capture.rb\\ \\\"\\$run\\\"\\;\\ rc=\\$\\?\\;\\ printf\\ \\\"%s\\\\n\\\"\\ \\\"\\$rc\\\"\\ \\>\\ \\\"\\$run/driver.exit\\\"\\;\\ exit\\ \\\"\\$rc\\\""
+      },
+      "scope_correction": "Trial01 protocol reason was imprecise: it used indices5/6, adjacent points rather than exact cropped-failure pointindex4. This NEW trial explicitly covers index4. Original01protocol preserved.",
+      "actual_rejected_real_box_summary": {
+        "count": 2,
+        "sources": [
+          16217400000000,
+          16217400000000
+        ],
+        "actual_admissions_at_these_sources": [
+          1,
+          1
+        ],
+        "scope": "Retained actual rejection detail in pinned private admission crosscheck; offline eligibility never overrides rejection."
+      }
+    }
+  ],
+  "aggregate": {
+    "completed_views": 32,
+    "actual_logged_admissions": 224,
+    "one_to_one_real_NN_depth_CPP_sourceTF_matches": 224,
+    "moving_admissions_descriptive_nearest_odom_within50ms": 139,
+    "reported_raw_message_loss_by_trial": [
+      5,
+      4
+    ],
+    "no_extra_confirmed_tracks_in_these_runs": true,
+    "distinctness_scope": "96 distinct source images in trial01 plus128 in trial02; no independent-sample/reliability claim."
+  },
+  "actual_cropped_source": {
+    "source_ns": 16223400000000,
+    "root_manual_receipt": {
+      "path": "/tmp/cse180-depth10-trial02-root-cropped-frame-review.json",
+      "bytes": 2649,
+      "sha256": "2c82b1e4bbdd78cee597a0be399a15ce3be7de73feac98d1e70f28645dd1da44"
+    },
+    "tracked_manual_review": "docs/data/depth10-cropped-frame-review-20261203.json",
+    "tracked_display_copy": {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/assets/depth10-actual-cropped-source-20261203.png",
+      "bytes": 82197,
+      "sha256": "4d2ba1f87b6bacf145058045266b322818ec44b47ca9fb9f979775ce6bec39a0"
+    },
+    "manual_root_observation": "Person legs/part of body are visible at left; head and upper body extend beyond the upper image edge. Central box region contains both person foreground and shelf/wall background. Actual NN box retained exactly; no manual box used.",
+    "supported_scope": "This establishes a real cropped-person appearance at exact existingrouteindex4, not identicalpixels to the parent full failure. Numerical support/median/sourceTF/personerror assessed separately from closedrawdata.",
+    "actual_NN_box": {
+      "center_x": 78.09685516357422,
+      "center_y": 75.20307922363281,
+      "frame": "oakd_rgb_camera_optical_frame",
+      "hypotheses": [
+        {
+          "class_id": "person",
+          "score": 0.5501740574836731
+        }
+      ],
+      "size_x": 67.23014831542969,
+      "size_y": 150.3668212890625,
+      "source_ns": 16223400000000,
+      "theta": 0.0
+    },
+    "central_ROI_support": {
+      "clipped_central_ROI_xyxy": [
+        61,
+        37,
+        95,
+        113
+      ],
+      "valid_pixels": 1116,
+      "total_pixels": 2584,
+      "valid_fraction": 0.43188854489164086,
+      "production_support_threshold_satisfied": true
+    },
+    "production_CPP_offline_replay": {
+      "box_index": 0,
+      "median_depth_m": 1.6419714093208313,
+      "offline_depth_usable": true,
+      "offline_projection_usable": true,
+      "optical_point_xyz_m": [
+        -0.6108386750693326,
+        -0.3368867844321774,
+        1.6419714093208313
+      ],
+      "source_ns": 16223400000000,
+      "total_pixels": 2584,
+      "u": 77.5,
+      "v": 74.5,
+      "valid_fraction": 0.43188854489164086,
+      "valid_pixels": 1116
+    },
+    "actual_Search_admissions": [
+      {
+        "depth_dt_ms": 0.0,
+        "age_sim_sec": 0.408,
+        "valid_pixels": 1116,
+        "total_pixels": 2584,
+        "map_xyz_m": [
+          1.274,
+          -0.918,
+          0.58
+        ],
+        "id": 0,
+        "images": 36,
+        "confirmed": true
+      }
+    ],
+    "raw_image_time_map_projection": [
+      1.273652748216964,
+      -0.9180307977789821,
+      0.580416784432178
+    ],
+    "manual_pixels_were_not_used_to_create_box_or_goal": true
+  },
+  "offline_adapter": {
+    "path": "/tmp/cse180-depth10-smoke16-closed-audit-9df-20261203/manifest.json",
+    "bytes": 10882,
+    "sha256": "43b11c76f6b36691abf762b96c32cb388778cfbf47432ade4eca4e858c3ec865"
+  },
+  "closure_method": "Exact ownerPID/start retirement and selected-inode/no-writable-FD checks before conversion and before SQLite; canonical FILE-zstd bytes copied/hash-pinned; queries only on closed uncompressed derivative. Repeated final guards and unchanged canonical hashes retained.",
+  "admission_method": "Each actual Search log admission one-to-one matched to retained real person box, raw sourceRGB/detection headers, timestamp-matched depth, C++ current cap10 projection and image-time TF. Rounded3-decimal log point tolerance sqrt(3)*0.0005+1e-9m; rejected boxes never forced matched/admitted. Internal Search delivery availability cannot be reconstructed.",
+  "limitations": [
+    "Only smoke2/16 per run; full74/592 and unknown-person coverage untested for current source.",
+    "Default full scorer exits1 in both runs, with unvisited walking-person miss retained. No both-default-people/full-mission PASS.",
+    "HistoryV2 covers initial90wall; all_inputs_available=false, production_no_fake_points_verified=false and b3_acceptance_gate_pass_claimed=false remain unchanged. Separate actual-admission proof is bounded to these224 admissions.",
+    "Raw reported loss5/4; complete trace delivery continuity unverified.",
+    "Stable ID0 ADD snapshots observed; marker reset/reconnect acceptance incomplete. Root reports separate follow-up observers; these do not complete reset/reconnect acceptance, and whole partial History outcomes are not relabeled.",
+    "No F3/F4/positive-epoch F6 or complete current-source fault acceptance claimed; parent a956 results remain historical.",
+    "Cropped source is actual at existingindex4, not identical pixels to the parent failure or a new reliability/range sweep.",
+    "Known default-person positions are used only in offline validation, never to generate route/goals/detection targets/counts."
+  ],
+  "overall_project_acceptance_PASS": false,
+  "full_default_world_PASS": false,
+  "complete_warehouse_coverage": false,
+  "formal_detector_range_remeasured": false,
+  "admission_reproduction_commands": [
+    [
+      "python3",
+      "/tmp/cse180-depth10-trial01-closed-analysis-20261203/actual-admission-crosscheck.py"
+    ],
+    [
+      "python3",
+      "/tmp/cse180-depth10-trial02-closed-analysis-20261203/actual-admission-crosscheck.py"
+    ]
+  ]
+}

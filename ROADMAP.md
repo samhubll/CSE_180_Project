@@ -350,10 +350,11 @@ reported3checks with one existing skip.
 - [x] Observe current-source RViz map/localization/confirmed marker and Gazebo
   robot motion. [Actual GUI evidence](docs/depth10-gui-observation-20261203.md)
   supports G4 only, independently of full-mission success.
-- [ ] Complete independent audit of both current-source16-view/home qualifiers.
-  The first adjacent-stop run completed16/16, returned with0.058535m/0.021945rad
-  errors, stopped and restored all seven controller values. The exact cropped
-  failure-stop regression is recording; neither result is a full mission.
+- [x] Complete independent audit of both current-source16-view/home qualifiers.
+  Both completed16/16, stopped and restored seven controller values. Standing
+  errors were0.149326/0.236689m with0extras; all224admissions matched realNN,
+  depth10 and image-timeTF. [Actual record](docs/depth10-live-validation-20261203.md)
+  retains the full-scorer misses and rawloss5+4. Neither is a full mission.
 - [ ] Repeat affected faults, both complete scored full scenarios, remaining
   coverage checks, final PDF and whole-workspace packaging, then the final
   conjunctive34-gate test.

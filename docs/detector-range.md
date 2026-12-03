@@ -1,5 +1,15 @@
 # Detector range and settings validation
 
+**Current operational note (2026-12-03):** the detector profile is unchanged,
+but current Search source `9df914eff7fb3b392d304bee9d4e5b49290f95eeb15444d72a981e563c8bdb82`
+accepts depth samples only through **10 m**. Earlier projection/localization
+measurements using the larger depth allowance, including 20 m results below,
+are **historical pre-cap10 evidence**. This cap does not establish reliable
+10 m detection/localization or widen the measured **2.7–8 m** planning envelope.
+No new formal range sweep was performed; the [new short live validation](depth10-live-validation-20261203.md)
+records separate route/cropped-person checks. Original measurement tables and
+outcomes below are preserved.
+
 Milestone 3 validation in the course Gazebo warehouse. This protocol was written
 before the new range trials. Actual results must be inserted below from the
 recorded distinct source images; an intended pose or configured rate is not a

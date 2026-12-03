@@ -1,0 +1,59 @@
+{
+  "scope": "Root manual visual review of actual saved sourceRGB only; no invented box or depth/TF result",
+  "observed_utc": "2026-12-03T10:24:20.766136+00:00",
+  "source_identity": "9df914eff7fb3b392d304bee9d4e5b49290f95eeb15444d72a981e563c8bdb82",
+  "source_ns": 16223400000000,
+  "actual_saved_frame": {
+    "array_frame": "oakd_rgb_camera_optical_frame",
+    "array_source_ns": 16223400000000,
+    "arrival_clock_ns": 16223808000000,
+    "arrival_latency_sim_sec": 0.40800000000000003,
+    "arrival_wall_sec": 228.485559546,
+    "boxes": [
+      {
+        "center_x": 78.09685516357422,
+        "center_y": 75.20307922363281,
+        "frame": "oakd_rgb_camera_optical_frame",
+        "hypotheses": [
+          {
+            "class_id": "person",
+            "score": 0.5501740574836731
+          }
+        ],
+        "size_x": 67.23014831542969,
+        "size_y": 150.3668212890625,
+        "source_ns": 16223400000000,
+        "theta": 0.0
+      }
+    ],
+    "capture_empty_arrays_policy": true,
+    "empty_detection_array": false,
+    "encoding": "rgb8",
+    "exact_header_match": true,
+    "file": "images/source_nonempty_16223400000000.ppm",
+    "frame": "oakd_rgb_camera_optical_frame",
+    "height": 240,
+    "is_bigendian": 0,
+    "ppm_bytes": 230415,
+    "ppm_sha256": "05c6c2852f93be0dadc2083a480b80eaa6dc0db54c379ce9c4a043b0ecc59f35",
+    "saved_clock_ns": 16223817000000,
+    "source_context_identity": "9df914eff7fb3b392d304bee9d4e5b49290f95eeb15444d72a981e563c8bdb82",
+    "source_ns": 16223400000000,
+    "step": 960,
+    "width": 320
+  },
+  "source_PPM": {
+    "path": "/tmp/cse180-validation/20261203-depth10-cropped-point-02/camera/images/source_nonempty_16223400000000.ppm",
+    "sha256": "05c6c2852f93be0dadc2083a480b80eaa6dc0db54c379ce9c4a043b0ecc59f35",
+    "bytes": 230415
+  },
+  "lossless_PNG_display_copy": {
+    "path": "/MRTP/CSE180/src/CSE_180_Project/docs/assets/depth10-actual-cropped-source-20261203.png",
+    "sha256": "4d2ba1f87b6bacf145058045266b322818ec44b47ca9fb9f979775ce6bec39a0",
+    "bytes": 82197
+  },
+  "root_visually_inspected_actual_pixels": true,
+  "manual_observation": "Person legs/part of body are visible at left; head and upper body extend beyond the upper image edge. Central box region contains both person foreground and shelf/wall background. Actual NN box retained exactly; no manual box used.",
+  "supported_limits": "This establishes a real cropped-person appearance at exact existingrouteindex4, not identicalpixels to the parent full failure. Numerical support/median/sourceTF/personerror assessed separately from closedrawdata.",
+  "full_mission_or_reliability_PASS_claimed": false
+}
