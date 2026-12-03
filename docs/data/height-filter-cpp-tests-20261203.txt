@@ -1,0 +1,70 @@
+Running main() from /opt/ros/jazzy/src/gtest_vendor/src/gtest_main.cc
+[==========] Running 23 tests from 6 test suites.
+[----------] Global test environment set-up.
+[----------] 8 tests from Depth
+[ RUN      ] Depth.MedianRejectsInvalidValuesAndOutliers
+[       OK ] Depth.MedianRejectsInvalidValuesAndOutliers (0 ms)
+[ RUN      ] Depth.LayoutValidityIsSeparateFromPersonDepthSupport
+[       OK ] Depth.LayoutValidityIsSeparateFromPersonDepthSupport (0 ms)
+[ RUN      ] Depth.EvenMedianAveragesCentralValues
+[       OK ] Depth.EvenMedianAveragesCentralValues (0 ms)
+[ RUN      ] Depth.LocalizationRangeRemovesFarBackgroundButStillRequiresForegroundSupport
+[       OK ] Depth.LocalizationRangeRemovesFarBackgroundButStillRequiresForegroundSupport (0 ms)
+[ RUN      ] Depth.HandlesPaddedBigEndianFloatAndMillimetreImages
+[       OK ] Depth.HandlesPaddedBigEndianFloatAndMillimetreImages (0 ms)
+[ RUN      ] Depth.ClipsCentralRegionAndRejectsDisjointSmallOrRotatedBoxes
+[       OK ] Depth.ClipsCentralRegionAndRejectsDisjointSmallOrRotatedBoxes (0 ms)
+[ RUN      ] Depth.RequiresAbsoluteAndFractionalSupport
+[       OK ] Depth.RequiresAbsoluteAndFractionalSupport (0 ms)
+[ RUN      ] Depth.RejectsMalformedLayoutEncodingAndAllInvalidPixels
+[       OK ] Depth.RejectsMalformedLayoutEncodingAndAllInvalidPixels (0 ms)
+[----------] 8 tests from Depth (0 ms total)
+
+[----------] 3 tests from Projection
+[ RUN      ] Projection.PinholeAxesAndMetricUnits
+[       OK ] Projection.PinholeAxesAndMetricUnits (0 ms)
+[ RUN      ] Projection.RejectsInvalidPixelsIntrinsicsFramesDistortionAndBinning
+[       OK ] Projection.RejectsInvalidPixelsIntrinsicsFramesDistortionAndBinning (0 ms)
+[ RUN      ] Projection.NonidentityOpticalToMapTransformPreservesSourceStamp
+[       OK ] Projection.NonidentityOpticalToMapTransformPreservesSourceStamp (0 ms)
+[----------] 3 tests from Projection (0 ms total)
+
+[----------] 3 tests from PersonHeight
+[ RUN      ] PersonHeight.RejectsObservedHighPointAndKeepsFloorAndBodyPoints
+[       OK ] PersonHeight.RejectsObservedHighPointAndKeepsFloorAndBodyPoints (0 ms)
+[ RUN      ] PersonHeight.IncludesBoundariesAndRejectsNonfiniteMapPoints
+[       OK ] PersonHeight.IncludesBoundariesAndRejectsNonfiniteMapPoints (0 ms)
+[ RUN      ] PersonHeight.RequiresFiniteStrictlyOrderedBounds
+[       OK ] PersonHeight.RequiresFiniteStrictlyOrderedBounds (0 ms)
+[----------] 3 tests from PersonHeight (0 ms total)
+
+[----------] 4 tests from Timestamps
+[ RUN      ] Timestamps.MalformedOrZeroNeverRequestsLatestTransform
+[       OK ] Timestamps.MalformedOrZeroNeverRequestsLatestTransform (0 ms)
+[ RUN      ] Timestamps.HistoricalRotatingTransformDiffersFromLatestAndMissingTimeThrows
+[       OK ] Timestamps.HistoricalRotatingTransformDiffersFromLatestAndMissingTimeThrows (0 ms)
+[ RUN      ] Timestamps.NearestMatchIncludesToleranceBoundaryAndUsesEarlierTie
+[       OK ] Timestamps.NearestMatchIncludesToleranceBoundaryAndUsesEarlierTie (0 ms)
+[ RUN      ] Timestamps.HistoryBoundsAgeAndCountEvenForOutOfOrderArrival
+[       OK ] Timestamps.HistoryBoundsAgeAndCountEvenForOutOfOrderArrival (0 ms)
+[----------] 4 tests from Timestamps (0 ms total)
+
+[----------] 4 tests from Tracks
+[ RUN      ] Tracks.DistinctImagesConfirmRunningMeanAndKeepStableId
+[       OK ] Tracks.DistinctImagesConfirmRunningMeanAndKeepStableId (0 ms)
+[ RUN      ] Tracks.SameOrOlderImageCannotConfirmOrCreateDuplicateTrack
+[       OK ] Tracks.SameOrOlderImageCannotConfirmOrCreateDuplicateTrack (0 ms)
+[ RUN      ] Tracks.MergeBoundaryIsInclusiveInHorizontalMapPlane
+[       OK ] Tracks.MergeBoundaryIsInclusiveInHorizontalMapPlane (0 ms)
+[ RUN      ] Tracks.NearestAssociationAndBoundedCapacityRejectBadInput
+[       OK ] Tracks.NearestAssociationAndBoundedCapacityRejectBadInput (0 ms)
+[----------] 4 tests from Tracks (0 ms total)
+
+[----------] 1 test from Configuration
+[ RUN      ] Configuration.InvalidMemoryAndAssociationLimitsAreRejected
+[       OK ] Configuration.InvalidMemoryAndAssociationLimitsAreRejected (5 ms)
+[----------] 1 test from Configuration (5 ms total)
+
+[----------] Global test environment tear-down
+[==========] 23 tests from 6 test suites ran. (6 ms total)
+[  PASSED  ] 23 tests.

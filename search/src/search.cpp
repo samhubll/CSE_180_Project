@@ -52,13 +52,18 @@ public:
     // The sensor reaches 100 m, but far background can dominate a cropped
     // person's ROI. Keep a margin around the planned 8 m observation range.
     depth_options_.max_depth_m = declare_parameter<double>("max_depth_m", 10.0);
+    // The map's warehouse floor is z=0. Reject background samples above a
+    // plausible standing person's body, with a small margin below the floor.
+    min_person_height_m_ = declare_parameter<double>("min_person_height_m", -0.25);
+    max_person_height_m_ = declare_parameter<double>("max_person_height_m", 2.5);
     if (optical_frame_.empty() || !std::isfinite(match_tolerance_) ||
       match_tolerance_ < 0 || match_tolerance_ > 0.1 ||
       !std::isfinite(max_age_) || max_age_ <= 0 || max_age_ > 7 ||
       !std::isfinite(min_confidence_) || min_confidence_ < 0 || min_confidence_ > 1 ||
       !std::isfinite(depth_options_.min_depth_m) || depth_options_.min_depth_m <= 0 ||
       !std::isfinite(depth_options_.max_depth_m) ||
-      depth_options_.max_depth_m <= depth_options_.min_depth_m)
+      depth_options_.max_depth_m <= depth_options_.min_depth_m ||
+      !perception::valid_person_height_bounds(min_person_height_m_, max_person_height_m_))
     {
       throw std::runtime_error("Invalid localization parameters (age must be <=7 s)");
     }
@@ -191,8 +196,10 @@ public:
     RCLCPP_INFO(get_logger(),
       "Perception ready; mission_mode selects perception/full/smoke. depth tolerance=%.3fs, max age=%.1fs; "
       "depth history <=160 frames/8s; usable depth=%.1f..%.1fm; "
+      "map person height=%.2f..%.2fm (floor z=0); "
       "merge=0.6m, confirm=2 distinct images",
-      match_tolerance_, max_age_, depth_options_.min_depth_m, depth_options_.max_depth_m);
+      match_tolerance_, max_age_, depth_options_.min_depth_m, depth_options_.max_depth_m,
+      min_person_height_m_, max_person_height_m_);
   }
 
   bool finished() const {return mission_ && mission_->finished();}
@@ -372,6 +379,13 @@ private:
         optical_point.point = *point;
         geometry_msgs::msg::PointStamped map_point;
         tf2::doTransform(optical_point, map_point, transform);
+        if (!perception::plausible_person_height(
+            map_point.point, min_person_height_m_, max_person_height_m_))
+        {
+          reject("implausible_person_height");
+          log_rejection(detections.header, "implausible_person_height");
+          continue;
+        }
         auto track = tracks_.observe(map_point.point, source);
         if (!track) {
           reject("duplicate_box_or_invalid_track");
@@ -493,6 +507,7 @@ private:
 
   std::string optical_frame_;
   double match_tolerance_, max_age_, min_confidence_;
+  double min_person_height_m_, max_person_height_m_;
   int64_t newest_source_{0}, newest_camera_source_{0}, calibration_epoch_{0}, last_now_{0};
   size_t images_{0}, observations_{0};
   bool markers_dirty_{false};

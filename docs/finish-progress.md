@@ -14,11 +14,13 @@ results remain unchanged.
    ↓
 [done] Timestamp-matched median depth, image-time TF, merging and RViz markers
    ↓
-[HERE] Default-world full search: run 03 active, 74 stops / 592 views
+[done] Height filter: prescribed build, 23/23 C++ cases, ordinary-person trial
+   ↓
+[HERE] Retry default-world full search: 74 stops / 592 views
    ↓
 [next] Check both default people, errors, false positives and return home
    ↓
-[next] Bounded added-person trials: ordinary, partly hidden and weak coverage
+[next] Bounded partly hidden / weak-coverage trials
    ↓
 [next] Actual report PDF, at most 2 pages; render and inspect
    ↓
@@ -27,13 +29,34 @@ results remain unchanged.
 [next] Final assignment checklist and demonstration commands
 ```
 
-The current full run is `/tmp/cse180-validation/20261203-assignment-default-full-03`.
-It uses the normal project launcher and executes the unchanged route with fewer
-background recorders. [Run 02 stopped safely after a host sleep/pause](assignment-validation.md)
-at 124/592; its partial result is preserved. Production source remains `9df914ef…`, with confidence 0.5,
-10 m depth cap, 20 ms matching and image-time TF. The prior startup failure and
-background-depth false-track attempt remain documented; no failed run is renamed
-a completed search. A completed default-world result is still pending.
+The latest run, `/tmp/cse180-validation/20261203-assignment-default-full-03`,
+was deliberately cancelled at **144/592 views**, after **3737.374282146 wall
+seconds**, when it confirmed a two-image false track at map height **3.287 m**.
+Its standing-person estimate had **0.147777 m horizontal error** from 494 images.
+The robot stopped and cleanup flags were true; the outside owner exited 1 with
+zero survivors. Home return remains unverified. RGB was not recorded, so the
+exact background object is unknown. [Run 02 and run 03 results](assignment-validation.md)
+remain failed partial runs; the user confirmed the host sleep/pause during
+run 02.
+
+The height fix built successfully in **9 min 11 s** and passed **23/23 C++
+perception cases**, including three height cases. Source identity is
+`67be38ea…`. It applies configurable inclusive map-z bounds **−0.25 to 2.5 m**
+after image-time TF and before tracking. A focused ordinary-person trial at
+**3.5779 m**, with the whole person visibly unobstructed, produced 10/10 boxes
+at confidence **0.6943** and about **1.9515 wall Hz**. Search separately confirmed
+stable ID 0 from **112 images**, with **0.19888 m horizontal error** and actual
+depth matching difference 0 ms. Search retired with exit 0 and zero survivors.
+The generic 100 m replay is separate from actual Search admissions. Failed
+CLI attempts and startup/stale rejections remain in the
+[validation record](assignment-validation.md). The owned fixture was removed
+and verified absent (exit 0) before the default-world retry.
+
+The filter assumes a flat floor at z=0 and floor-standing people; elevated
+people and false points inside the band remain limitations. The unchanged
+settings are confidence 0.5, 10 m depth cap, 20 ms matching, image-time TF,
+0.6 m merging and two distinct-image confirmation. A completed default-world
+result and partly hidden / weak-coverage observations are still pending.
 
 Completion requires actual default-world estimates for both people within about
 0.5 m, the final observation counts, stopped return to the recorded start, and
@@ -54,7 +77,7 @@ detector, gotogoal, patrol, safedrive and scout. Build/runtime commands are in
 [SETUP.md](../SETUP.md); [the package inventory](package-readiness-20261203.md)
 records source contents and external dependencies.
 
-At the recent short/full-prefix rates, allow roughly 4–5 wall hours for one full
-route, plus added trials and report/package preparation. This is a planning
-estimate, subject to actual failures; update it from the current run. Existing
+At the recent short/full-prefix rates, allow roughly 4–5 wall hours for a fresh
+full route, plus remaining added trials and report/package preparation.
+This is a planning estimate, subject to actual failures. Existing
 fault/geometry evidence is preserved without expanding those campaigns.

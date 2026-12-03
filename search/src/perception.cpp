@@ -62,6 +62,19 @@ bool valid_depth_layout(const sensor_msgs::msg::Image & image, std::string * rea
   return true;
 }
 
+bool valid_person_height_bounds(double min_height_m, double max_height_m)
+{
+  return std::isfinite(min_height_m) && std::isfinite(max_height_m) &&
+         min_height_m < max_height_m;
+}
+
+bool plausible_person_height(
+  const geometry_msgs::msg::Point & map_point, double min_height_m, double max_height_m)
+{
+  return valid_person_height_bounds(min_height_m, max_height_m) && finite_point(map_point) &&
+         map_point.z >= min_height_m && map_point.z <= max_height_m;
+}
+
 std::optional<DepthEstimate> sample_depth(
   const sensor_msgs::msg::Image & image, const vision_msgs::msg::BoundingBox2D & box,
   const DepthOptions & options, std::string * reason)

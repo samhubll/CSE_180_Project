@@ -30,7 +30,9 @@ records remain unchanged; they are not an additional 34-gate delivery condition.
 - [ ] Package the whole workspace, verify the ZIP/extraction build and provide
   the final demonstration commands and explanation checklist.
 
-The current default run is active. Added trials can use bounded existing route
+The last default run was cancelled at 144/592 views after a false high-height
+track; its focused filter fix is under validation before a fresh full retry.
+Added trials can use bounded existing route
 subsets; no second full mission, second-start test or further fault/proof campaign
 is required. The older milestone/session entries below preserve their original
 scope and do not claim unobserved full-search success.

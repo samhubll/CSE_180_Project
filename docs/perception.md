@@ -53,6 +53,14 @@ camera inspected there. Recheck registration before remapping sensor topics.
   with `X=(u-cx)*d/fx`, `Y=(v-cy)*d/fy`, `Z=d`. The optical point carries the
   RGB source header. Query `map <- optical` at that exact, nonzero timestamp
   and apply the transform. There is no latest-TF fallback.
+- After image-time TF, reject map points outside the configurable inclusive
+  `min_person_height_m=-0.25` to `max_person_height_m=2.5` band, before tracking.
+  This bounds a sampled body point for floor-standing people on the course's
+  flat map (`z=0`); it does not estimate full body height. Elevated people
+  require adjusted bounds, and false points inside this band remain possible.
+  Run 03's two-source false track was at map z approximately 3.287 m; its exact
+  image/background cause is unproved because RGB was not recorded. See
+  [assignment-validation.md](assignment-validation.md) for actual fix checks.
 - Associate the nearest track within 0.6 m in the horizontal map plane,
   inclusively. Average x, y and z over observations. Count a source image
   only once for each track, including duplicate boxes. Require two distinct

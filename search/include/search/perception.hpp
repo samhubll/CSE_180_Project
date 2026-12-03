@@ -59,6 +59,13 @@ std::optional<geometry_msgs::msg::Point> project(
   const DepthEstimate & sample, const sensor_msgs::msg::CameraInfo & camera,
   const sensor_msgs::msg::Image & image, std::string * reason = nullptr);
 
+bool valid_person_height_bounds(double min_height_m, double max_height_m);
+
+// Apply after image-time TF into map, whose warehouse floor is at z=0. This
+// bounds the sampled body point, not an estimate of the person's full height.
+bool plausible_person_height(
+  const geometry_msgs::msg::Point & map_point, double min_height_m, double max_height_m);
+
 class DepthHistory
 {
 public:

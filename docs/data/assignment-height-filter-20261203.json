@@ -1,0 +1,204 @@
+{
+  "scope": "bounded_added_ordinary_view_and_height_filter_regression_not_full_search",
+  "source_identity": "67be38ea2c04770e557f8a5b053fc6e7f9d8eccfee940f168d9dd390b83d561b",
+  "build": {
+    "command": "bash scripts/project.sh build",
+    "exit_code": 0,
+    "log_sha256": "e7b599983c7db391b7c9da282ad7b4a31097ab7d7a58b38db2d0ee0f71929d7d"
+  },
+  "unit_test": {
+    "command": "/MRTP/CSE180/build/search/test_perception",
+    "exit_code": 0,
+    "tests": 23,
+    "failures": 0,
+    "height_tests": 3,
+    "xml_sha256": "8642242ccdfa7f0cb4c1438e766137f4b2c6632d10f80639dcadab7d8bf440a6"
+  },
+  "configuration": {
+    "use_sim_time": true,
+    "detector_confidence_threshold": 0.5,
+    "search_min_confidence": 0.5,
+    "search_depth_m": [
+      0.3,
+      10.0
+    ],
+    "search_map_height_m": [
+      -0.25,
+      2.5
+    ],
+    "depth_match_tolerance_sec": 0.02
+  },
+  "validation_only_truth": {
+    "model": "Validation ordinary person",
+    "native_id": 219,
+    "position_xyz_m": [
+      -5.0,
+      -9.0,
+      0.0
+    ],
+    "yaw_rad": 0.0
+  },
+  "native_robot_pose": {
+    "xyz_m": [
+      -4.51678009020928,
+      -12.54507198728163,
+      -0.0044496486603138544
+    ],
+    "yaw_rad": 1.5910164022525495,
+    "horizontal_target_distance_m": 3.5778536689231832,
+    "target_aspect_rad": -1.4353237220480548,
+    "base_heading_target_bearing_rad": 0.11525252928918905
+  },
+  "visual_review": "Saved source image shows a whole unobstructed side-view person; no additional person visible.",
+  "trial": {
+    "label": "assignment_height_ordinary_20261203_02",
+    "summary": {
+      "box_rejection_reasons": {
+      },
+      "complete": true,
+      "discarded_warmup_or_duplicate_arrays": 15,
+      "distinct_processed_images": 10,
+      "frame_rejection_reasons": {
+      },
+      "latency_sim_sec": {
+        "max": 0.318,
+        "median": 0.29400000000000004,
+        "min": 0.279
+      },
+      "map_tf_bearing_rad": {
+        "max": 0.12090500890514821,
+        "median": 0.12090500890514821,
+        "min": 0.12090500890514821
+      },
+      "map_tf_horizontal_distance_m": {
+        "max": 3.590935690997595,
+        "median": 3.590935690997595,
+        "min": 3.590935690997595
+      },
+      "map_tf_person_aspect_rad": {
+        "max": -1.4281948945832326,
+        "median": -1.4281948945832326,
+        "min": -1.4281948945832326
+      },
+      "source_processing_hz": 2.0,
+      "target_detection_images": 10,
+      "target_projection_ok_images": 10,
+      "target_usable_localization_images": 10,
+      "trial": "assignment_height_ordinary_20261203_02",
+      "type": "trial_summary",
+      "unassociated_boxes": 0,
+      "wall_processing_hz": 1.9514593650608651,
+      "wall_sec": 15.08030859
+    },
+    "confidence_min": 0.6942687630653381,
+    "confidence_max": 0.6942687630653381,
+    "images_jsonl_sha256": "07fce6e3bbce453b856d66e68cf41627a08dd47cbd32c8a76a8cca858e3257c5",
+    "replay_caveat": "Independent range_probe uses the generic sensor-depth default up to100m, not the Search node10m admission/height gates."
+  },
+  "actual_search_marker": {
+    "marker": {
+      "header": {
+        "stamp": {
+          "sec": 7805,
+          "nanosec": 226000000
+        },
+        "frame_id": "map"
+      },
+      "ns": "confirmed_people",
+      "id": 0,
+      "type": 2,
+      "action": 0,
+      "pose": {
+        "position": {
+          "x": -4.878204263319679,
+          "y": -9.157223218485168,
+          "z": 0.8653511204726074
+        },
+        "orientation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        }
+      },
+      "scale": {
+        "x": 0.35,
+        "y": 0.35,
+        "z": 0.35
+      },
+      "color": {
+        "r": 0.15000000596046448,
+        "g": 0.8999999761581421,
+        "b": 0.30000001192092896,
+        "a": 1.0
+      },
+      "lifetime": {
+        "sec": 0,
+        "nanosec": 0
+      },
+      "frame_locked": false,
+      "points": [
+
+      ],
+      "colors": [
+
+      ],
+      "texture_resource": "",
+      "texture": {
+        "header": {
+          "stamp": {
+            "sec": 0,
+            "nanosec": 0
+          },
+          "frame_id": ""
+        },
+        "format": "",
+        "data": [
+
+        ]
+      },
+      "uv_coordinates": [
+
+      ],
+      "text": "person 0 (112 images)",
+      "mesh_resource": "",
+      "mesh_file": {
+        "filename": "",
+        "data": [
+
+        ]
+      },
+      "mesh_use_embedded_materials": false
+    },
+    "horizontal_error_m": 0.1988802199926802,
+    "raw_marker_yaml_sha256": "7b97d8636e94b32d03e50aa4e6a79c5c6d11ed94734f93c2ef4806f4be680846"
+  },
+  "observed_search_startup_rejections": {
+    "depth_header_or_age": 12,
+    "stale_future_or_clock_not_ready": 1,
+    "stale_image": 3
+  },
+  "perception_owner": {
+    "exit_code": 0,
+    "live_survivors": 0
+  },
+  "failed_attempts_preserved": [
+    "Trial01 failed before images because integer target args were supplied to declared double parameters; retry02 used decimal arguments.",
+    "First ROS CLI marker snapshot exited124; explicit-type retry exited0."
+  ],
+  "raw_evidence_paths": [
+    "/tmp/cse180-validation/20261203-height-filter-build-01",
+    "/tmp/cse180-validation/20261203-assignment-added-ordinary-01",
+    "/MRTP/CSE180/src/CSE_180_Project/setup-logs/milestone3/trials/assignment_height_ordinary_20261203_02"
+  ],
+  "not_verified": [
+    "Complete default full route and recorded-home return",
+    "Added partial-shelf and weak-coverage views",
+    "General false-positive elimination or unknown-person reliability"
+  ],
+  "fixture_removal": {
+    "exit_code": 0,
+    "native_pose_verified": true,
+    "evidence_dir": "setup-logs/fixtures/20261203T234744Z-remove-added-ordinary-uecqUw"
+  }
+}

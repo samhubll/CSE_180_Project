@@ -336,6 +336,49 @@ TEST(Projection, NonidentityOpticalToMapTransformPreservesSourceStamp)
   EXPECT_EQ(mapped.header.stamp, source.header.stamp);
 }
 
+TEST(PersonHeight, RejectsObservedHighPointAndKeepsFloorAndBodyPoints)
+{
+  constexpr double low = -0.25, high = 2.5;
+  // Recorded implausible source-time sample and its confirmed running mean.
+  EXPECT_FALSE(sp::plausible_person_height(point(-2.903, -3.844, 3.288), low, high));
+  EXPECT_FALSE(sp::plausible_person_height(point(-2.894309, -3.888973, 3.287362), low, high));
+  EXPECT_TRUE(sp::plausible_person_height(point(0, 0, 0), low, high));
+  EXPECT_TRUE(sp::plausible_person_height(point(12, -7, 0.83297), low, high));
+  EXPECT_TRUE(sp::plausible_person_height(point(-10, 15, 2.2), low, high));
+}
+
+TEST(PersonHeight, IncludesBoundariesAndRejectsNonfiniteMapPoints)
+{
+  constexpr double low = -0.25, high = 2.5;
+  const double infinity = std::numeric_limits<double>::infinity();
+  const double nan = std::numeric_limits<double>::quiet_NaN();
+  EXPECT_TRUE(sp::plausible_person_height(point(0, 0, low), low, high));
+  EXPECT_TRUE(sp::plausible_person_height(point(0, 0, high), low, high));
+  EXPECT_FALSE(sp::plausible_person_height(point(0, 0, std::nextafter(low, -infinity)), low, high));
+  EXPECT_FALSE(sp::plausible_person_height(point(0, 0, std::nextafter(high, infinity)), low, high));
+  EXPECT_FALSE(sp::plausible_person_height(point(nan, 0, 1), low, high));
+  EXPECT_FALSE(sp::plausible_person_height(point(0, infinity, 1), low, high));
+  EXPECT_FALSE(sp::plausible_person_height(point(0, 0, nan), low, high));
+  EXPECT_FALSE(sp::plausible_person_height(point(0, 0, -infinity), low, high));
+}
+
+TEST(PersonHeight, RequiresFiniteStrictlyOrderedBounds)
+{
+  const double infinity = std::numeric_limits<double>::infinity();
+  const double nan = std::numeric_limits<double>::quiet_NaN();
+  EXPECT_TRUE(sp::valid_person_height_bounds(-0.25, 2.5));
+  EXPECT_FALSE(sp::valid_person_height_bounds(2.5, -0.25));
+  EXPECT_FALSE(sp::valid_person_height_bounds(1, 1));
+  EXPECT_FALSE(sp::valid_person_height_bounds(-infinity, 2.5));
+  EXPECT_FALSE(sp::valid_person_height_bounds(-0.25, infinity));
+  EXPECT_FALSE(sp::valid_person_height_bounds(nan, 2.5));
+  EXPECT_FALSE(sp::valid_person_height_bounds(-0.25, nan));
+  EXPECT_FALSE(sp::plausible_person_height(point(0, 0, 1), 2.5, -0.25));
+  EXPECT_FALSE(sp::plausible_person_height(point(0, 0, 1), 1, 1));
+  EXPECT_FALSE(sp::plausible_person_height(point(0, 0, 1), nan, 2.5));
+  EXPECT_FALSE(sp::plausible_person_height(point(0, 0, 1), -0.25, infinity));
+}
+
 TEST(Timestamps, MalformedOrZeroNeverRequestsLatestTransform)
 {
   builtin_interfaces::msg::Time stamp;

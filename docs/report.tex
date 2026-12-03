@@ -83,7 +83,10 @@ The C++ localizer keeps $8$ s/160 depth frames and matches within $20$ ms.
 It takes the median in a clipped central $50\%$ ROI with at least 25 valid
 pixels/$25\%$ support, then projects and transforms at the RGB source time.
 Missing inputs retry within the age limit, then reject; latest TF never
-substitutes. Points within $0.6$ m update a running average; two distinct
+substitutes. After image-time TF, points outside the configurable map-height
+band $[-0.25,2.5]$ m are rejected before tracking. This assumes flat floor near
+map $z=0$; elevated people require adjusted limits.
+Points within $0.6$ m update a running average; two distinct
 images confirm a stable RViz ID. Close people can merge into one track.
 
 \heading{Actual default full-route result --- independent one-to-one scoring}
@@ -105,14 +108,14 @@ Recorded home: \ReportHome. Return xy/yaw errors: \ReportReturn.
 Declared return gates are $0.25$ m and $0.10$ rad; stopped flag: \ReportStopped.
 
 \heading{Observed failures and limitations}
-An earlier full attempt stopped at $47/592$ views with two extra confirmed
-tracks. Cropped-person ROIs sampled wall depth near $18$ m under the old
-$100$ m filter. Correct image-time TF could not repair this wrong surface
-choice, motivating the $10$ m cap with margin above the planned $8$ m range.
-The table above uses only the new
-default run's recorded data; the earlier attempt is separate. A historical
-partly hidden shelf view at $5.741$ m returned no box: recognition, usable
-person depth and accurate AMCL localization are distinct limitations.
+An earlier attempt stopped at $47/592$ views after cropped-person ROIs sampled
+$18$ m wall depth under the old $100$ m filter, motivating the $10$ m cap.
+Run 03 was cancelled at $144/592$ after an extra track confirmed from two images
+at map $z\approx3.287$ m. RGB was not recorded, so its cause remains unproved.
+This motivated the height band; false points within it remain possible.
+A historical partly hidden shelf view at $5.741$ m returned no box.
+These earlier failures are separate from the table above; recognition,
+usable person depth and accurate AMCL localization remain distinct limitations.
 
 \newpage
 \begin{center}
