@@ -9,10 +9,10 @@ runs and use a new evidence path for each attempt.
 ```text
 [done] Sensor contract and source-time C++ perception
 [done] Detector measurements and initial warehouse coverage plan
-[done] Mission implementation and qualified short scan/home runs
-[done] Basic fault runs: service cancel, SIGINT, clock and covariance
+[implemented; parent qualified] Mission and short scan/home runs
+[parent passed; current-source repeat pending] Basic fault runs
    |
-   +--> YOU ARE HERE: fixing background-depth artifacts; new candidate live checks pending
+   +--> YOU ARE HERE: depth-limit fix built; live 16-view regression recording
    |
 [retry pending] Full default mission: 74 stops / 592 views, scoring and home
 [todo] Remaining positive-input and localization-epoch fault cases
@@ -35,17 +35,17 @@ unit, preserving failures and keeping raw logs out of Git.
 
 | Work | Current observed state |
 | --- | --- |
-| Build and scoped checks | Candidatea956b5b7 tests course alpha4=.2 alongside LFP after parent8a failed its second accuracy qualification. Fresh prescribed build/scoped checks passed217 Search tests and3 detector tests with one existing skip. Overall remains7/34 PASS,27 not passed. [Receipt](amcl-lfp-proposal-candidate.md). |
-| Perception | Source-time C++ implementation retained. This hour's side-on fixture missed; frontal fixture produced real finite localizations/stableID0 and a visible green RViz marker. Exact numerical/source-flag audit is being finalized; no full-mission claim. |
-| Transit, scan, return integration | Currenta956 passed both closed16-view/home short qualifications: credited Native xy maxima0.058115/0.064229m, all captures/source guards/stopped cleanup/actual7restore passed. [Measured record](amcl-lfp-proposal-repeated-short-validation-20261203.md). These sequential shorts prove no positive person, full route or complete coverage; earlier failures remain historical. |
+| Build and scoped checks | Current candidate `9df914ef` (`b07e910`) applies the 10 m localization-depth default. The prescribed build and scoped checks passed 218 Search tests and 3 detector tests with one existing skip. Live regression, current-source qualifications, faults and full runs remain pending. [Receipt](localization-depth-limit-candidate-20261203.md). |
+| Perception | Source-time C++ implementation retained. Historical parent-a956 frontal fixtures produced finite localizations and a visible stable-ID marker. The first parent full attempt exposed background-depth extras. Current 9df live regression is recording; no current live pass is claimed. |
+| Transit, scan, return integration | Historical parent a956 passed both closed16-view/home short qualifications: credited Native xy maxima0.058115/0.064229m, all captures/source guards/stopped cleanup/actual7restore passed. [Measured record](amcl-lfp-proposal-repeated-short-validation-20261203.md). These sequential shorts prove no positive person, full route or complete coverage; earlier failures remain historical. |
 | Full default search | **0 completed**; [first attempt](full-attempt01-background-depth-20261203.md) cancelled47/592 after two confirmed background-depth extras. Clean stopped/cancelled capture retained; bounded-depth fix and fresh full run pending. |
 | Combined unknown-person/second-home search | **0 completed**; declared five-person full run pending. |
-| Controlled fault scenarios | Currenta956 [four-case batch](basic-faults-a956-validation-20261203.md) passed closed review: F5 and both F7 methods, each with8-view/home recovery and actual seven-parameter readbacks. Covariance failed safely after one pre-injection view; positive epochF6 and other fault groups remain unverified. |
+| Controlled fault scenarios | Historical parent a956 [four-case batch](basic-faults-a956-validation-20261203.md) passed closed review: F5 and both F7 methods, each with8-view/home recovery and actual seven-parameter readbacks. Covariance failed safely after one pre-injection view; positive epochF6 and other fault groups remain unverified. |
 | Obstacle and close-pair scenarios | Required observed checks pending. |
 | Coverage | Current74-stop geometry retains3496 nominal misses/3.1464m² and unresolved continuous/3D/recognition scope. The [gap audit](coverage-gap-audit-20261203.md) conditionally accounts for the nominal cells without changing that denominator. Both Stop38 and the private northwest test missed the northern fixture. Neither the75-stop northwest nor84-stop proposal is adopted. |
 | Final PDF | Required actual full-mission table and final rendered PDF pending. |
 | Whole-workspace ZIP | Six-package UNFINISHED checkpoint ZIP verified; separate extracted build passed all6 packages in21m32s atd7a069b7. Final PDF/submission G3 remain pending. |
-| Final acceptance | Currenta956b5b7 has9/34 gates PASS after reviewed F5/F7 evidence;25 required checks are not passed. Full evaluate-only mode exited1/INCOMPLETE. This is an interim matrix, not the final fresh-build acceptance run. |
+| Final acceptance | Parent a956 recorded 9/34 PASS and 25 not passed; that matrix is historical after the depth-limit behavior change. Current 9df live and final conjunctive acceptance remain pending. No current-source gate count is asserted. |
 
 The historical **AMCL8 candidate** passed one short mission, following retained failures;
 the subsequent tight-stop failure means repeatability is not established.
@@ -118,9 +118,11 @@ failed cleanup and unverified home. Production74stops and confidence0.5 remain
 unchanged; no E7/coverage pass is claimed.
 
 The impaired old world was subsequently stopped with zero owned survivors,
-after verified private-fixture removal. A fresh a956 default world now uses a
+after verified private-fixture removal. A fresh a956 default world was then started with a
 separate clock epoch and normal launch prior; its initialization does not repair
 the failed old-world restoration. Independent basic faults and the default full
 mission can collect their own evidence while coverage remains pending. Both
 full missions, positive-input faults, coverage resolution, report and final ZIP
 remain required.
+
+Current live regression uses the unchanged existing route at indices 5–6, two stops and 16 views, with ordinary C++ navigation and return to its actual localized start. The continuing world retains the parent a956 launch context; new Search/detector owners use 9df. The predeclared protocol requires closed raw camera/depth/TF capture, independent credited robot-pose checks, visible finite person localization, no unmatched confirmed tracks, actual home/stopped cleanup and seven-parameter restoration. Results remain pending until those checks finish. Runtime evidence: `/tmp/cse180-validation/20261203-depth10-live-regression-01`.
