@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "gate_id": "F8",
+  "status": "PASS",
+  "source_identity": "9df914eff7fb3b392d304bee9d4e5b49290f95eeb15444d72a981e563c8bdb82",
+  "source_commit": "77253cb96d89ef43c440cbf93d237f4222b371e7",
+  "scenario_id": "default-world",
+  "observed_at_utc": "2026-12-03T19:42:14.842271Z",
+  "summary": "Scoped cleanup after E5 recovery02: owned fixture removed, defaults intact, exact process tokens retired, observed Navigate and Spin goals terminal, independent 133.776 simulated seconds stopped, and only two normal Nav2 publishers. Covers the prior world before retirement; later missions need their own cleanup evidence.",
+  "evidence": [
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/depth10-temporary-obstacle-validation-20261203.md",
+      "sha256": "e7338dc9ad9e5fd1a1d863828c14ca0e8713f8e86d3955337bf92a5080ce5739",
+      "bytes": 9922
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/data/depth10-temporary-obstacle-validation-20261203.json",
+      "sha256": "230086228d40f4cd15c56abe7f2ec0085596f67d2e9134a6ef49c98de97bb35e",
+      "bytes": 34012
+    },
+    {
+      "path": "/tmp/cse180-depth10-E5-cleanup-F8-closed-review-20261203/final-review-manifest.json",
+      "sha256": "8da6ad0ad173719fda41af871e3a8734885a8ea93198fea7c680f927c8c513ba",
+      "bytes": 7008
+    }
+  ],
+  "metrics": {
+    "fixtures_restored": true,
+    "owned_processes_retired": true,
+    "observed_action_goals_terminal": true,
+    "normal_cmd_vel_publishers_only": true,
+    "independent_stopped_motion": true,
+    "observer_actual_exit": 0,
+    "independent_raw_checks_passed": 8,
+    "continuous_zero_odom_sim_sec": 133.776,
+    "navigate_callbacks": 2,
+    "spin_callbacks": 2,
+    "normal_cmd_vel_publishers": [
+      "/collision_monitor",
+      "/docking_server"
+    ],
+    "scope": "Cleanup after E5 recovery02, before continuing parent world retirement; current fresh world/future missions separate",
+    "later_warehouse_shutdown_exit": 130,
+    "later_detector_shutdown_exit": 1,
+    "shutdown_codes_not_relabelled": true
+  }
+}

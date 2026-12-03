@@ -1,7 +1,7 @@
 # Finish progress
 
 Production remains source `9df914ef…`, with the 10 m localization depth limit.
-The latest observed acceptance matrix is **19/34 PASS; 15 not passed**, with actual
+The latest observed acceptance matrix is **21/34 PASS; 13 not passed**, with actual
 exit 1/INCOMPLETE from `--full --evaluate-only`. This reuses current-source saved
 build/test receipts; the final fresh suite remains pending. **0/2 full missions
 have completed.** Gate counts are not a percentage of time remaining.
@@ -21,13 +21,13 @@ have completed.** Gate counts are not a percentage of time remaining.
    ↓
 [done] Close-pair diagnostic: real two-box/depth/TF merge witnesses, scoring
    ↓
-[HERE] Recovery 02 completed/home; closed obstacle and cleanup audit
+[done] Obstacle bounded failure, removal, 16-view/home recovery and cleanup audit
    ↓
-[active] Main failed 2/16; barrier removed; recovery 02 completed 16/16/home
+[HERE] Correct full-run supervisor startup check; re-arm the fresh default run
    ↓
 [parallel] Resolve coverage accounting and prepare visibility tests
    ↓
-[todo] Full default mission: 74 stops/592 views, score and home
+[next] Full default mission: 74 stops/592 views, score and home
    ↓
 [todo] Full added-person/second-start mission, score and home
    ↓
@@ -48,15 +48,15 @@ have completed.** Gate counts are not a percentage of time remaining.
 | Depth loss | Retry 03 passed canonical case API exit 0, 13 assessment checks, primary-stop checks and 8-view/home recovery, with return errors 0.003303 m/0.061850 rad. **Root tool exit 143 and the missing outer receipt remain unresolved**; no outer exit 0 claim. Earlier recovery failed at 2/8 and stays in acceptance history. [Retry 03](depth10-positive-depth-loss-validation-20261203.md), [failure](depth10-depth-recovery-failure-20261203.md). |
 | Receive-side diagnosis | Failed recovery had 40 unmatched Search sources, each with exact recorded depth and image-time TF. The header QoS comparison found no common-window advantage; real Search perception and new staging later retained 80–81 frames. The exact cause/fix is unproved. [Transport](depth10-image-transport-probe-20261203.md), [baselines](depth10-search-perception-transport-baselines-20261203.md). Private callback diagnostics are built, UNRUN; production unchanged. |
 | Close pair | The closed private D4 C++ diagnostic completed 8/8 long views/home, errors 0.004677 m/0.034940 rad, one 40-image track. At least 48 actual two-box sources include 39 qualified depth/image-time TF witnesses with premerge separation below 0.6 m. All-four scoring retains one match, three misses and diagnostic exit 1; this passes the limitation diagnostic, not person-search success. Stop and seven-value restoration passed. Pair 223/227 is removed; fresh all-25/default/physics and A4/stop/settings checks passed. Transport loss, shutdown warning and earlier preflight-schema failure remain explicit. [Measured record](depth10-close-pair-validation-20261203.md). |
-| Obstacle | Main failed at 2/16 with `localization_recovery_wall_timeout` after 276.252454 wall seconds; watcher exited 0. Independent bounded-main checks passed, retaining no home return. The owned barrier was removed and defaults/health rechecked. Recovery 02 completed 16/16 views/home in 413.557 wall seconds with return errors 0.028916 m/0.038899 rad. Its driver and all job owners exited 0 with zero survivors; independent closed-data and current-goal cleanup audits remain pending, so E5 is not yet passed. |
+| Obstacle | Main failed at 2/16 with `localization_recovery_wall_timeout` after 276.252454 wall seconds; watcher exited 0. Independent bounded-main checks passed, retaining no home return. The owned barrier was removed and defaults/health rechecked. Recovery 02 completed 16/16 views/home in 413.557 wall seconds with return errors 0.028916 m/0.038899 rad. Its driver and all job owners exited 0 with zero survivors. Independent closed-source, stop/restoration and actual Navigate/Spin cleanup checks passed; E5 and scoped F8 are registered. [Measured record](depth10-temporary-obstacle-validation-20261203.md). |
 | Coverage | Production 74/592 unchanged. Nominal 3496 cells/3.1464 m² have conditional two-body accounting, while broader execution/3D domains remain unproved. [Gap audit](coverage-gap-audit-20261203.md), [critical path](coverage-critical-path-20261203.md). Retained 53 then 56 tests precede any geometry-based route change. |
-| Full default | **0 complete.** Parent attempt cancelled at 47/592 after 2 background extras; failed evidence retained. [Failure/fix rationale](full-attempt01-background-depth-20261203.md). Current full run pending. |
+| Full default | **0 complete.** Parent attempt cancelled at 47/592 after 2 background extras; [failure/fix rationale](full-attempt01-background-depth-20261203.md) retained. Current v15 attempt exited 12 at 0/592 before movement: the supervisor watched the wrapper log instead of Search's mission log. Both depth-readback log references are being corrected in a new v16 supervisor; production remains unchanged. The failed attempt and partial recordings stay preserved. |
 | Added/second start | **0 complete.** Locked five-person scenario, partial/weak visibility and legitimate second localized start remain required. Failed required cases cannot be renamed diagnostics. |
 | Report/package | Report source/tooling exist; actual completed-full table/PDF/layout and final whole-workspace ZIP/extracted build remain pending. Historical UNFINISHED checkpoint is not final. |
-| Final suite | Latest 19/34 PASS, 15 not passed. Final fresh `bash scripts/acceptance.sh --full` must remain nonzero until every required gate passes. Student oral explanation is a separate manual checklist. |
+| Final suite | Latest 21/34 PASS, 13 not passed. Final fresh `bash scripts/acceptance.sh --full` must remain nonzero until every required gate passes. Student oral explanation is a separate manual checklist. |
 
 The latest matrix is
-`/tmp/cse180-depth10-close-pair-interim-acceptance-20261203/acceptance.json`.
+`/tmp/cse180-depth10-E5-F8-interim-acceptance-02-20261203/acceptance.json`.
 F3 uses the predeclared canonical owned-case receipt; the separately reported
 outer exit 143/missing file is preserved, with no fabricated successful outer exit.
 All original partial History/zero-observer flags and adverse outcomes remain

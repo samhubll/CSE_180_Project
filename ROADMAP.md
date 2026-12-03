@@ -162,15 +162,19 @@ Target: December 2 to 7. Dependency: milestone 4.
   within about 0.5 m of Gazebo truth. Record estimates, truth and errors.
 - [ ] Add people in new places, including partial shelf occlusion and an area
   with weak coverage; measure misses and false positives.
-- [ ] Test repeated views, two people closer than 0.6 m, stale/missing input,
-  unavailable TF and an unreachable waypoint.
-- [ ] Check that repeated boxes from one image do not inflate observation counts.
+- [x] Test repeated views, two people closer than 0.6 m, stale/missing input,
+  unavailable TF and an unreachable waypoint. Current-source bounded fault
+  and close-pair evidence is recorded separately from full-search acceptance.
+- [x] Check that repeated boxes from one image do not inflate observation counts.
+  The closed close-pair diagnostic corroborated 39 source-qualified two-box
+  cases with one admission and a same-source rejection into the same track.
 - [x] Observe at least one failure and explain its supported cause/limits.
   The range20 short mission failed0/16 at bounded localization recovery;
   later actual particles omitted a better sensor-fitting pose region.
   [Closed evidence](docs/amcl-range20-particle-support-20261202.md) separates
   the observed support limitation from unproven causes of its earlier loss.
-  Close-person merging still requires its own observed diagnostic.
+  The [close-pair diagnostic](docs/depth10-close-pair-validation-20261203.md)
+  now records the actual merge limitation; it is not person-search success.
 - [ ] Fix concrete failures and repeat the relevant end-to-end cases.
 
 Acceptance: keep reproducible scenario descriptions and measured results.
@@ -374,3 +378,20 @@ The positive fixture was removed and all25nonrobotincludes/default people/physic
 ### Close-pair diagnostic, December 3
 
 The private D4 diagnostic completed eight long views and home; 39 actual two-box sources corroborate valid depth/image-time TF points within 0.6 m and one stable track. All-four scoring retains one match/three misses/exit1; this is the required limitation diagnostic, not full-search success. [Measured record](docs/depth10-close-pair-validation-20261203.md). The evaluator is 19/34 PASS, 15 not passed, exit1. Pair fixtures are removed; obstacle main/watcher are active and its removal/recovery acceptance remains pending.
+
+### December 3: temporary obstacle and scenario cleanup
+
+Current source `9df914ef…` passed E5's bounded-failure/removal/recovery branch
+and the scoped F8 cleanup check. The obstacle run failed explicitly at 2/16
+views; after owned removal, the separate normal run completed 16/16 and returned
+within 0.028916 m/0.038899 rad. Independent source/TF/Native, seven-value readback,
+stopped motion, observed action terminals and publisher ownership are recorded
+in [the validation note](docs/depth10-temporary-obstacle-validation-20261203.md).
+All partial flags, misses and nonzero shutdown codes remain explicit.
+
+The interim saved-receipt evaluator returned exit 1 with 21/34 PASS and 13 not
+passed. This is not the final fresh suite. Full default attempt v15 was cancelled
+before movement at 0/592 because its startup helper read the wrapper log rather
+than Search's mission log. The new supervisor corrects the log path while retaining
+source, timeouts and criteria; a complete route remains unverified. See the
+[current text progress map](docs/finish-progress.md).

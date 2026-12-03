@@ -1,0 +1,929 @@
+{
+  "schema_version": 1,
+  "scope": "Current9df E5temporary-obstacle bounded explicit failure + owned removal + successful normal recovery; F8scoped cleanup separately verified",
+  "source_identity": "9df914eff7fb3b392d304bee9d4e5b49290f95eeb15444d72a981e563c8bdb82",
+  "independent_E5_checks_pass": true,
+  "independent_F8_scoped_checks_pass": true,
+  "main_bounded_failure": {
+    "source_identity": "9df914eff7fb3b392d304bee9d4e5b49290f95eeb15444d72a981e563c8bdb82",
+    "scope": "CLOSED E5main/onset only; expected OR bounded explicit failure branch, no avoidance claim; owned removal/default-health and separate normal16/home recovery PENDING/not read",
+    "main_bounded_explicit_failure_checks_pass": true,
+    "E5_overall_fault_cleanup_and_normal_recovery_PASS": false,
+    "checks": {
+      "current_source_smoke2_index0_16_required": true,
+      "first_successful_accepted_navigation_then_first_settle_zero_views": true,
+      "owned_spawn_service_exit_zero": true,
+      "explicit_main_failure_incomplete_not_false_success": true,
+      "localization_recovery_bounded_explicit_failure": true,
+      "no_view_credit_at_or_after_first_unhealthy_scan_source": true,
+      "actual_controller_seven_restore_and_postterminal_zero": true,
+      "actual_native_camera_and_finalized_raw_recordings": true,
+      "all103_logged_quality_metrics_exactly_replayed_from55_sources": true,
+      "all_saved_PPM_hashes_headers_verified": true,
+      "Search_and_detector_parameters_current_consistent": true
+    },
+    "main": {
+      "status": "failed",
+      "reason": "localization_recovery_wall_timeout",
+      "wall_duration": 276.252453507,
+      "sim_duration": 218.75400000000002,
+      "views_completed": 2,
+      "views_required": 16,
+      "home_navigation_action_succeeded": false,
+      "stopped": true,
+      "cleanup": {
+        "cancellation_responses_received": true,
+        "nav2_parameters_restored": true,
+        "worker_reaped": true
+      },
+      "return": {
+        "action_result": "unverified",
+        "xy_error": -1.0,
+        "yaw_error": -1.0
+      },
+      "localization_quality": {
+        "excluded_beyond_quality_range": 19,
+        "full_range_diagnostic": {
+          "median_m": 0.0,
+          "p90_m": 2.9224263415498726,
+          "support": 291,
+          "used_for_readiness": false
+        },
+        "max_median_m": 0.2,
+        "max_p90_m": 0.5,
+        "median_m": 0.0,
+        "p90_m": 2.9224263415498726,
+        "quality_range_m": 8.0,
+        "sensor_range_max_m": 20.0,
+        "source_ns": 24752802000000,
+        "support": 275
+      },
+      "localization_recovery": {
+        "count": 1,
+        "observation_cutoff_source_ns": 24536523000000,
+        "observations_paused": true,
+        "strict_max_xy_variance": 0.25,
+        "strict_max_yaw_variance": 0.12,
+        "records": [
+          {
+            "began_sim_ns": 24726486000000,
+            "ended_sim_ns": 24753327000000,
+            "began_wall_sec": 244.155470058,
+            "ended_wall_sec": 274.205279969,
+            "loss_source_ns": 24726402000000,
+            "nomotion_requests": 10,
+            "outcome": "failed",
+            "reason": "localization_recovery_wall_timeout",
+            "scan_quality": {
+              "age_sim_sec": 0.084,
+              "finite_hits": 282,
+              "known_hits": 276,
+              "median_m": 0.0,
+              "p90_m": 2.9099999349564314,
+              "source_ns": 24726402000000,
+              "sufficient": true,
+              "support": 276
+            }
+          }
+        ]
+      }
+    },
+    "onset": {
+      "scope": "Actual event onset before upcoming first-to-second transit",
+      "observed": true,
+      "utc": "2026-12-03T12:46:35Z",
+      "last_state": {
+        "event": "state",
+        "heading": 0,
+        "sim_ns": 24710145000000,
+        "state": "settling",
+        "wall_elapsed_sec": 222.258351568,
+        "waypoint": 1
+      },
+      "actual_navigate_result": {
+        "action": "navigate",
+        "event": "action_result",
+        "exit_status": 0,
+        "path": "/tmp/cse180-validation/20261203-depth10-E5-obstacle-main-01/mission.json.action-0-0.json",
+        "result": {
+          "accepted": true,
+          "clock_startup": {
+            "clock_type": 1,
+            "dedicated_clock_thread": true,
+            "first_positive_wall_sec": 2.164172207,
+            "last_source_ns": 24539649000000,
+            "last_update_age_wall_sec": 7.1319e-05,
+            "minimum_discovery_wall_sec": 3.0,
+            "progressions": 54,
+            "publisher_count": 1,
+            "rewinds": 0,
+            "ros_time_active": true,
+            "wall_sec": 3.0006287
+          },
+          "mode": "navigate",
+          "requested_fastdds_builtin_transports": "UDPv4",
+          "simulated_sec": 155.274,
+          "status": "success",
+          "wall_sec": 197.47475543
+        },
+        "sim_ns": 24695151000000,
+        "state": "traveling",
+        "wall_elapsed_sec": 201.352330117
+      },
+      "home": {
+        "amcl": {
+          "covariance": [
+            4.2574749613777385e-05,
+            9.329697283533278e-05,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            9.329697283533278e-05,
+            0.000755215738337256,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            3.7842795272402917e-06
+          ],
+          "x": -4.528614514842487,
+          "y": -12.500739846590951
+        },
+        "event": "home_recorded",
+        "home": {
+          "position_tolerance_m": 0.25,
+          "x": -4.528124390081064,
+          "y": -12.498956622933008,
+          "yaw": 1.6431647262826232
+        },
+        "pose_source_ns": 24536520000000,
+        "sim_ns": 24536526000000,
+        "state": "recording_home",
+        "wall_elapsed_sec": 2.404721869
+      },
+      "trigger": "first waypoint/heading0 settling or collecting, before first view credit",
+      "spawning_is_fixture_only_not_robot_motion": true
+    },
+    "actual_view_completion_sources": [
+      24712722000000,
+      24720084000000
+    ],
+    "actual_credited_image_sources": [
+      24710901000000,
+      24711402000000,
+      24711900000000,
+      24718401000000,
+      24718902000000,
+      24719400000000
+    ],
+    "first_bad_scan_source_ns": 24726402000000,
+    "no_after_loss_view_credit": true,
+    "logged_credited_view_image_pose_and_timing_checks": [
+      {
+        "pass_": true,
+        "errors": []
+      },
+      {
+        "pass_": true,
+        "errors": []
+      }
+    ],
+    "postterminal_seven_stop": {
+      "source_identity": "9df914eff7fb3b392d304bee9d4e5b49290f95eeb15444d72a981e563c8bdb82",
+      "seven_value_original_snapshot_readback_recomputed": true,
+      "canonical_seven_receipt_matches_recomputed": true,
+      "postterminal_tenwall_stop_check": true,
+      "raw_stop_samples": 240,
+      "stop_source_first": 24757776000000,
+      "stop_source_last": 24766380000000,
+      "stop_sim_span_sec": 8.604000000000001,
+      "maximum_abs_twist_component": 0.0,
+      "terminal_source_ns": 24755277000000,
+      "collection_wall_sec": 10.004379514,
+      "no_future_vs_final_clock": true,
+      "no_SQL": true
+    },
+    "raw_topic_counts": {
+      "/people/markers": 56,
+      "/map": 1,
+      "/clock": 85584,
+      "/tf": 14715,
+      "/cmd_vel": 4921,
+      "/amcl_pose": 574,
+      "/odom": 7114,
+      "/rgbd_camera/camera_info": 2547,
+      "/rgbd_camera/image": 2568,
+      "/people/detections": 512,
+      "/rgbd_camera/depth_image": 2551,
+      "/tf_static": 1,
+      "/scan": 2546,
+      "/search/mission_status": 20
+    },
+    "raw_status": {
+      "compression_mode": "FILE",
+      "compression_format": "zstd",
+      "canonical_relative_files": [
+        "raw-bag_0.db3.zstd",
+        "raw-bag_1.db3.zstd"
+      ],
+      "actual_bag_owner_final": 0,
+      "filtered_offline_convert_exit": 0,
+      "selected_derivative_topics": [
+        "/clock",
+        "/scan",
+        "/map",
+        "/tf",
+        "/tf_static",
+        "/odom",
+        "/amcl_pose",
+        "/cmd_vel",
+        "/search/mission_status"
+      ],
+      "canonical14topics_unchanged": true
+    },
+    "scan_replay": {
+      "scope": "All logged source-stamped residual containers replayed from CLOSED recorded scan/map/image-time TF; Native only validation",
+      "observations": 103,
+      "sources": 55,
+      "mismatch_count": 0,
+      "all_logged_metrics_exact": true
+    },
+    "barrier_scan_geometry": {
+      "scope": "Validation-only posthoc geometric coincidence of actual scan endpoints using heldout Native pose with source-locked barrier; not exact collider identity or insertion timestamp",
+      "surface_tolerance_m": 0.03,
+      "barrier_bounds_xyz": [
+        [
+          2.1,
+          2.5
+        ],
+        [
+          -18.8,
+          -12.8
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "records": [
+        {
+          "source_ns": 24725202000000,
+          "all_endpoints": 293,
+          "within_3cm_fixed_barrier_surface": 0,
+          "bounds_xyz": null
+        },
+        {
+          "source_ns": 24726402000000,
+          "all_endpoints": 301,
+          "within_3cm_fixed_barrier_surface": 128,
+          "bounds_xyz": [
+            [
+              2.0888224185968403,
+              2.116097234655313
+            ],
+            [
+              -18.751820989554595,
+              -12.907263159446348
+            ],
+            [
+              0.17642246197994613,
+              0.20212379840940872
+            ]
+          ]
+        },
+        {
+          "source_ns": 24734202000000,
+          "all_endpoints": 301,
+          "within_3cm_fixed_barrier_surface": 128,
+          "bounds_xyz": [
+            [
+              2.0888224185968403,
+              2.116097234655313
+            ],
+            [
+              -18.751820989554595,
+              -12.907263159446348
+            ],
+            [
+              0.17642246197994613,
+              0.20212379840940872
+            ]
+          ]
+        },
+        {
+          "source_ns": 24752802000000,
+          "all_endpoints": 301,
+          "within_3cm_fixed_barrier_surface": 128,
+          "bounds_xyz": [
+            [
+              2.0888224185968403,
+              2.116097234655313
+            ],
+            [
+              -18.751820989554595,
+              -12.907263159446348
+            ],
+            [
+              0.17642246197994613,
+              0.20212379840940872
+            ]
+          ]
+        }
+      ]
+    },
+    "native_barrier_review": {
+      "path": "/tmp/cse180-depth10-E5-main01-native-barrier-review-20261203/review.json",
+      "bytes": 13116,
+      "sha256": "42f0423e9f9e7b37291b34bb5abc376f40f99736fb05c6d0e81a366f50750bd5"
+    },
+    "physical_insertion_timing_scope": "Trigger observation at zero views is distinct from insertion. BEFORE/AFTER Native placement bracket straddles first bad scan; both completed views precede BEFORE.128 first-loss physical endpoints match boxsurface within3cm, validation-only geometric association, no colliderID/exact insertion-time proof.",
+    "camera": {
+      "captured_images": 464,
+      "nonempty_images": 0,
+      "empty_images": 464,
+      "recording_only_pass": true,
+      "dropped_by_reason": {},
+      "all_saved_headers_SHA_verified": true
+    },
+    "native": {
+      "recording_checks_pass": true,
+      "mission_interval_covered": true,
+      "recorded_samples": 15814,
+      "source_hash_verified": true
+    },
+    "source_contract_original": {
+      "pass": true,
+      "a4_contract_pass": true,
+      "all_inputs_available": false,
+      "production_no_fake_points_verified": false,
+      "b3_acceptance_gate_pass_claimed": false,
+      "collection_completed": true,
+      "interrupted": false,
+      "interruption_signal": 0
+    },
+    "AMCL_BT_runtime_scope": "No new per-case AMCL/BT parameter dump performed by ordinary capture; retained source-bound prearm context is distinct from a new runtime readback.",
+    "no_full_score_or_avoidance_success_claimed": true,
+    "person_performance_scope": "All464savedarrays empty; no positive-person localization/range or full person-count claim.",
+    "only_closed_main_read": true
+  },
+  "owned_removal": {
+    "schema_version": 1,
+    "scope": "independent_validation_fixture_only",
+    "operation": "--remove",
+    "world": "warehouse",
+    "finished_at_utc": "2026-12-03T12:53:38Z",
+    "exit_code": 0,
+    "native_obstacle_verification_passed": true,
+    "mission_or_detector_success_claimed": false,
+    "plan": {
+      "name": "Validation temporary transit barrier",
+      "operation": "--remove",
+      "size_m": [
+        0.4,
+        6.0,
+        1.0
+      ],
+      "center": {
+        "x": 2.3,
+        "y": -15.8,
+        "z": 0.5
+      },
+      "yaw_rad": 0.0,
+      "placement_tolerance_m": 0.01,
+      "yaw_tolerance_rad": 0.01,
+      "service_required": true,
+      "rationale": "Map/route-only barrier across first-to-second aisle transit; no person truth."
+    },
+    "snapshots": [
+      {
+        "path": "/MRTP/CSE180/src/CSE_180_Project/setup-logs/fixtures/20261203T125321Z-remove-temporary-obstacle-TG5PZJ/after-01-pose.json",
+        "sha256": "607b275c45453fc408b6339f728e4f594f1b426638e2c9cf4c3a8b93cbac78c3"
+      },
+      {
+        "path": "/MRTP/CSE180/src/CSE_180_Project/setup-logs/fixtures/20261203T125321Z-remove-temporary-obstacle-TG5PZJ/before-pose.json",
+        "sha256": "fa922a4223e1139b9c13dfda44a4d54d4520dfaf4069937c0b2d0822bb5e86c5"
+      }
+    ]
+  },
+  "default_restoration_review": {
+    "utc": "2026-12-03T12:57:15.825856+00:00",
+    "source_identity": "9df914eff7fb3b392d304bee9d4e5b49290f95eeb15444d72a981e563c8bdb82",
+    "world_root": "/tmp/cse180-validation/20261203-a956-resumed-world-01",
+    "world_launch_parent_source_identity": "a956b5b745fc4079ee8ecf06d872eee29fac03e8632177790c157c422a8de31a",
+    "normal_physics_and_fixed_scene_unchanged": true,
+    "fixed_include_count": 25,
+    "maximum_fixed_include_pose_delta": 0,
+    "all_25_native_IDs_and_poses_unchanged": true,
+    "default_people_unchanged": true,
+    "default_native_ids": [
+      128,
+      132
+    ],
+    "all_owned_validation_fixtures_absent": true,
+    "native_truth_used_only_for_validation": true,
+    "evidence": [
+      {
+        "path": "/tmp/cse180-validation/20261203-depth10-after-E5-barrier-removal-01/world.reply",
+        "sha256": "afff7f32921dd998e80b2f22055559ccd0ca63fd2f4329ecc71aacc785e64c69"
+      },
+      {
+        "path": "/tmp/cse180-validation/20261203-depth10-after-E5-barrier-removal-01/world.sdf",
+        "sha256": "44358278cc53723d694727221321f2ccc1267781980cf5cd7f46a2706341ad99"
+      },
+      {
+        "path": "/tmp/cse180-validation/20261203-depth10-after-E5-barrier-removal-01/native-defaults.json",
+        "sha256": "cce3bd2280e7af82a2291a0b3c44ee25b0f05d4682934a21bbfcc02c6be3bc59"
+      },
+      {
+        "path": "/tmp/cse180-validation/20261203-depth10-after-E5-barrier-removal-01/remove-barrier.exit",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      }
+    ],
+    "parser_note": "Literal-onlyStringMsg; urdfsentinel parser-normalized only; all25URIs exactbaseline."
+  },
+  "postremoval_health_review": {
+    "utc": "2026-12-03T12:58:24.172393+00:00",
+    "source_identity": "9df914eff7fb3b392d304bee9d4e5b49290f95eeb15444d72a981e563c8bdb82",
+    "a4_all6_true": true,
+    "original_environment_whole_pass": false,
+    "original_environment_exit": 1,
+    "actual_stopped_span_sim_sec": 7.632000000000001,
+    "all_seven_at_source_defaults": true,
+    "actual7": {
+      "general_goal_checker.xy_goal_tolerance": 0.25,
+      "general_goal_checker.yaw_goal_tolerance": 0.25,
+      "general_goal_checker.stateful": true,
+      "progress_checker.required_movement_radius": 0.5,
+      "FollowPath.GoalAngleCritic.threshold_to_consider": 0.5,
+      "FollowPath.PathAngleCritic.threshold_to_consider": 0.5,
+      "FollowPath.GoalAngleCritic.enabled": true
+    },
+    "competing_supervisors_workers": [],
+    "truth_seeding": false,
+    "robot_motion_commands_sent_by_health": 0,
+    "perception_YAML_mission_only_source_identity_absent": true,
+    "evidence": [
+      {
+        "path": "/tmp/cse180-validation/20261203-depth10-after-E5-barrier-removal-01/default-scene-review.json",
+        "sha256": "0cd2ccbf3c277066996a69c0c15c9bc9d5df036816ede07774a0223179972a6c"
+      },
+      {
+        "path": "/tmp/cse180-validation/20261203-depth10-post-E5-removal-health-01/environment-a4.json",
+        "sha256": "d303eaadcfc80f4443844ec950f84f54a0b6a101c80736d40ea2b90539523e5d"
+      },
+      {
+        "path": "/tmp/cse180-validation/20261203-depth10-post-E5-removal-health-01/stopped-odom.json",
+        "sha256": "6d23198d70a7cdc67be20f2d693cafbc492802e8aa666d8d4de85fbdcfb4834f"
+      },
+      {
+        "path": "/tmp/cse180-validation/20261203-depth10-post-E5-removal-health-01/controller-after.yaml",
+        "sha256": "0f083e8643242b4df078b49955aee755729434d9b387aa2c105ad2bd95024ba0"
+      },
+      {
+        "path": "/tmp/cse180-validation/20261203-depth10-post-E5-removal-health-01/search-parameters.yaml",
+        "sha256": "218eb773a25221f5773fbb63a8c4c78df8a4d31199474e0510035ded6f7de33f"
+      },
+      {
+        "path": "/tmp/cse180-validation/20261203-depth10-post-E5-removal-health-01/driver-job-exits.json",
+        "sha256": "fe1d7d6a6ec7519e8aa9c9d497e737b3a486e15ab35fedeb1854b106b59083e0"
+      }
+    ]
+  },
+  "recovery01": {
+    "status": "ROOT_REPORTED_PRELAUNCH_REFUSAL",
+    "root_reported_cause": "pgrep matched parent command text",
+    "Search_launched": false,
+    "robot_movement": false,
+    "independent_runtime_receipt_reviewed": false,
+    "refusal_not_relabelled_as_success": true
+  },
+  "recovery02": {
+    "source_identity": "9df914eff7fb3b392d304bee9d4e5b49290f95eeb15444d72a981e563c8bdb82",
+    "normal_16view_home_source_cleanup_checks_pass": true,
+    "applicable_E5_checks": {
+      "actual_search_runtime_depth10_and_current_smoke_parameters": true,
+      "all_saved_credited_empty_or_positive_PPMs_present": true,
+      "raw14_required_topics_nonzero": true,
+      "actual_smoke2_16_completed": true,
+      "actualcapture_driver_exit0": true,
+      "actual_route_view_order": true,
+      "HistoryV2_received_contract_only_notwholeB3": true,
+      "all_observed_mission_positive_arrays_have_PPMs": true,
+      "all_saved_empty_and_positive_PPM_rawjoins": true,
+      "all_view_normal_source_pose_dwell_gates": true,
+      "raw_RGB_array_depth_at_every_credited_source": true,
+      "every_logged_source_TF_matches_raw_image_time": true,
+      "all_credited_Native_0_25m_0_10rad": true,
+      "all_original_main_job_finalexits0": true,
+      "actual_stopped_sidecar": true,
+      "independent_actual7_restore": true,
+      "CPP_no_unmatched_or_invalid_confirmed_tracks": true
+    },
+    "original_combined20checks": {
+      "actual_search_runtime_depth10_and_current_smoke_parameters": true,
+      "all_saved_credited_empty_or_positive_PPMs_present": true,
+      "raw14_required_topics_nonzero": true,
+      "actual_smoke2_16_completed": true,
+      "actualcapture_driver_exit0": true,
+      "actual_route_view_order": true,
+      "HistoryV2_received_contract_only_notwholeB3": true,
+      "all_observed_mission_positive_arrays_have_PPMs": true,
+      "all_saved_empty_and_positive_PPM_rawjoins": true,
+      "all_view_normal_source_pose_dwell_gates": true,
+      "raw_RGB_array_depth_at_every_credited_source": true,
+      "every_logged_source_TF_matches_raw_image_time": true,
+      "all_credited_Native_0_25m_0_10rad": true,
+      "all_original_main_job_finalexits0": true,
+      "actual_stopped_sidecar": true,
+      "independent_actual7_restore": true,
+      "CPP_no_unmatched_or_invalid_confirmed_tracks": true,
+      "CPP_atleast_one_actual_default_person_match": false,
+      "actual_confirmed_track_source_images": false,
+      "stable_finite_map_marker_ID_snapshots": false
+    },
+    "original_combined20gate": false,
+    "mission": {
+      "status": "completed",
+      "reason": "all_required_views_and_home_verified",
+      "wall_duration": 413.557236782,
+      "sim_duration": 337.278,
+      "views_completed": 16,
+      "views_required": 16,
+      "home_navigation_action_succeeded": true,
+      "stopped": true,
+      "cleanup": {
+        "cancellation_responses_received": true,
+        "nav2_parameters_restored": true,
+        "worker_reaped": true
+      },
+      "return": {
+        "action_result": "success",
+        "xy_error": 0.028916034675281255,
+        "yaw_error": 0.03889863206026645
+      }
+    },
+    "actual_seven_stop": {
+      "source_identity": "9df914eff7fb3b392d304bee9d4e5b49290f95eeb15444d72a981e563c8bdb82",
+      "seven_value_original_snapshot_readback_recomputed": true,
+      "canonical_seven_receipt_matches_recomputed": true,
+      "postterminal_tenwall_stop_check": true,
+      "raw_stop_samples": 231,
+      "stop_source_first": 26073360000000,
+      "stop_source_last": 26081640000000,
+      "stop_sim_span_sec": 8.280000000000001,
+      "maximum_abs_twist_component": 0.0,
+      "terminal_source_ns": 26071068000000,
+      "collection_wall_sec": 10.002056166,
+      "no_future_vs_final_clock": true,
+      "no_SQL": true
+    },
+    "Native_credited": {
+      "count": 57,
+      "maximum_xy_m": 0.06444351297234727,
+      "maximum_yaw_rad": 0.00414646775859661,
+      "unverified": [],
+      "all_records_reference": {
+        "path": "/tmp/cse180-depth10-E5-recovery02-closed-review-20261203/summary.json",
+        "sha256": "d1f97e74ab8f4d37ac56f4fe07e30fa3281cde2c1441827ca1b7d0956eba5fb0"
+      }
+    },
+    "sourceTF_checks": {
+      "count": 114,
+      "passed": 114,
+      "max_translation_difference_m": 5.0242958677880805e-15,
+      "max_rotation_difference_rad": 2.9802322387695312e-08,
+      "all_records_reference": {
+        "path": "/tmp/cse180-depth10-E5-recovery02-closed-review-20261203/summary.json",
+        "sha256": "d1f97e74ab8f4d37ac56f4fe07e30fa3281cde2c1441827ca1b7d0956eba5fb0"
+      }
+    },
+    "capture_array_counts": {
+      "saved_processed_PPM_arrays": 703,
+      "saved_empty_PPM_arrays": 703,
+      "saved_nonempty_PPM_arrays": 0,
+      "complete_smoke2_16_source_cohort_observed": true,
+      "all_raw_RGB_joins_verified": true,
+      "all_raw_array_joins_verified": true
+    },
+    "full_default_CPP_scorer_exit": 1,
+    "full_default_CPP_score": {
+      "diagnostic_only": false,
+      "estimate_count": 0,
+      "extra_confirmed_tracks": [],
+      "horizontal_tolerance_m": 0.5,
+      "invalid_estimates": [],
+      "matched_count": 0,
+      "matches": [],
+      "minimum_distinct_images": 2,
+      "misses": [
+        {
+          "id": "default-standing",
+          "model": "Person 1 - Standing",
+          "x": 1.0,
+          "y": -1.0,
+          "yaw": 1.57,
+          "z": 0.0
+        },
+        {
+          "id": "default-walking",
+          "model": "Person 2 - Walking",
+          "x": -12.0,
+          "y": 15.0,
+          "yaw": 0.0,
+          "z": 0.0
+        }
+      ],
+      "mission_completion_pass": false,
+      "mission_path": "/tmp/cse180-validation/20261203-depth10-E5-obstacle-recovery-02/mission.json",
+      "mission_status": "completed",
+      "pass": false,
+      "person_scoring_pass": false,
+      "scenario_id": "default-world",
+      "scenario_kind": "required_success",
+      "source_identity": "9df914eff7fb3b392d304bee9d4e5b49290f95eeb15444d72a981e563c8bdb82",
+      "truth_count": 2
+    },
+    "all_false_person_marker_flags_retained": true,
+    "HistoryV2_original": {
+      "source_identity": "9df914eff7fb3b392d304bee9d4e5b49290f95eeb15444d72a981e563c8bdb82",
+      "source_context_identity": "9df914eff7fb3b392d304bee9d4e5b49290f95eeb15444d72a981e563c8bdb82",
+      "source_safety_protocol_version": 2,
+      "pass": true,
+      "collection_completed": true,
+      "interrupted": false,
+      "collection_wall_sec": 90.008895531,
+      "all_inputs_available": false,
+      "a4_contract_pass": true,
+      "b3_motion_source_contract_pass": true,
+      "b3_acceptance_gate_pass_claimed": false,
+      "positive_box_header_witness_observed": false,
+      "positive_boxes_with_verified_headers": 0,
+      "production_no_fake_points_verified": false,
+      "accepted_records_complete": true,
+      "rejection_records_complete": true,
+      "rejections": {}
+    },
+    "raw_transport_reported_loss": 2,
+    "raw_transport_warning_lines": [
+      "[WARN] [1796303487.872678384] [depth10_regression_raw]: Number of messages lost on the transport layer: 2"
+    ],
+    "whole_trace_delivery_continuity": "UNVERIFIED_COUNTS_NOT_CONTINUITY"
+  },
+  "F8": {
+    "source_identity": "9df914eff7fb3b392d304bee9d4e5b49290f95eeb15444d72a981e563c8bdb82",
+    "F8_scoped_cleanup_checks_pass": true,
+    "scope": "Scenario cleanup after E5recovery02 in continuing parent world BEFORE its retirement; not a statement about the new fresh world",
+    "checks": {
+      "actual_owned_barrier_removal_native_verification": true,
+      "default_fixtures_absent_fixed25_and_default_people_restored": true,
+      "all_test_job_owners_and_cleanup_observer_retired": true,
+      "actual_observed_navigate_and_spin_channels": true,
+      "latest_observed_arrays_no_ACTIVE_ACCEPTED_CANCELING": true,
+      "all_observed_executing_goals_reached_terminal": true,
+      "only_normal_cmd_vel_publishers_in_observer_and_CLI": true,
+      "independent_raw_postterminal_stopped_commands_and_odom": true,
+      "old_world_and_detector_exact_tokens_later_retired": true
+    },
+    "observer_original_status": "PASS",
+    "observer_owner_closure": {
+      "utc": "2026-12-03T13:15:59.392660+00:00",
+      "closed_guard_pass": true,
+      "observer_owner_requested_exit": 0,
+      "observer_owner_final_exit": 0,
+      "survivors": 0,
+      "retired_tokens": [
+        {
+          "pid": 2189638,
+          "start_ticks": "15621751",
+          "retired": true,
+          "PID_absent": true
+        },
+        {
+          "pid": 2189647,
+          "start_ticks": "15621763",
+          "retired": true,
+          "PID_absent": true
+        }
+      ],
+      "selected_inodes": 12,
+      "writable_FDs": [],
+      "inspection_errors": [],
+      "SQL_opened": false
+    },
+    "primary_raw_recomputed": {
+      "checks": {
+        "same_source_readonly_collector": true,
+        "collector_source_body_hash": true,
+        "selected_UUID_active_then_manifest_terminal": true,
+        "actual_terminal_source_and_status": true,
+        "fresh_three_sim_zero_recomputed": true,
+        "command_zero_within250ms_no_late_nonzero": true,
+        "clock_and_no_truncated_nonterminal_goals": true,
+        "original_primary_observer_PASS_retained": true
+      },
+      "pass": true,
+      "selected_goal_uuid": "1aa73ea19ab6d6a49c1402ae6ae92636",
+      "terminal_status": 4,
+      "recomputed_zero_sim_sec": 133.776,
+      "invalid_odom": 0,
+      "earlier_nonzero_odom": 0,
+      "odom_gaps": 0,
+      "original_status": "PASS",
+      "original_pass": true
+    },
+    "latest_observed_status_arrays": {
+      "navigate": {
+        "action": "navigate",
+        "arrival_sim_ns": 26064324000000,
+        "arrival_wall_sec": 91.813836784,
+        "goals": [
+          {
+            "goal_source_ns": 25736706000000,
+            "status": 4,
+            "status_name": "SUCCEEDED",
+            "uuid": "337031a4cc20e6c04975939783c31898"
+          },
+          {
+            "goal_source_ns": 25810686000000,
+            "status": 4,
+            "status_name": "SUCCEEDED",
+            "uuid": "87680664c6db73b90c7d5fc21dd7daa4"
+          },
+          {
+            "goal_source_ns": 25994514000000,
+            "status": 4,
+            "status_name": "SUCCEEDED",
+            "uuid": "1aa73ea19ab6d6a49c1402ae6ae92636"
+          }
+        ],
+        "status_array_has_header": false
+      },
+      "spin": {
+        "action": "spin",
+        "arrival_sim_ns": 26068953000000,
+        "arrival_wall_sec": 97.849901336,
+        "goals": [
+          {
+            "goal_source_ns": 26067402000000,
+            "status": 4,
+            "status_name": "SUCCEEDED",
+            "uuid": "62f4a250d6b092f475dde212b47c1012"
+          }
+        ],
+        "status_array_has_header": false
+      }
+    },
+    "status_array_header_scope": "GoalStatusArray has no source header; receipt times are observer clocks, not invented goal-acquisition stamps",
+    "observed_spin_terminal_goals": [
+      {
+        "action": "spin",
+        "executing_observed": true,
+        "goal_source_ns": 26067402000000,
+        "last_status": 4,
+        "transitions": [
+          {
+            "arrival_sim_ns": 26067405000000,
+            "arrival_wall_sec": 96.038408295,
+            "status": 2,
+            "status_name": "EXECUTING"
+          },
+          {
+            "arrival_sim_ns": 26068953000000,
+            "arrival_wall_sec": 97.849916664,
+            "status": 4,
+            "status_name": "SUCCEEDED"
+          }
+        ]
+      }
+    ],
+    "current_cmd_vel_publishers": [
+      {
+        "depth": 0,
+        "durability": 2,
+        "durability_name": "VOLATILE",
+        "node": "/collision_monitor",
+        "reliability": 1,
+        "reliability_name": "RELIABLE",
+        "type": "geometry_msgs/msg/Twist"
+      },
+      {
+        "depth": 0,
+        "durability": 2,
+        "durability_name": "VOLATILE",
+        "node": "/docking_server",
+        "reliability": 1,
+        "reliability_name": "RELIABLE",
+        "type": "geometry_msgs/msg/Twist"
+      }
+    ],
+    "independent_CLI": {
+      "path": "/tmp/cse180-validation/20261203-depth10-E5-recovery02-cmdvel-publishers.txt",
+      "bytes": 1854,
+      "sha256": "4b59b2463b29d33aec7f029c5b8c2255b316898f1d520df0d60d56a1d40f0a15"
+    },
+    "default_scene_review": {
+      "path": "/tmp/cse180-validation/20261203-depth10-after-E5-barrier-removal-01/default-scene-review.json",
+      "bytes": 1583,
+      "sha256": "0cd2ccbf3c277066996a69c0c15c9bc9d5df036816ede07774a0223179972a6c"
+    },
+    "owned_barrier_removal": {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/setup-logs/fixtures/20261203T125321Z-remove-temporary-obstacle-TG5PZJ/result.json",
+      "bytes": 1212,
+      "sha256": "46872d4d007b44e55bc6cca7bc2d6bff7bc44f49aa54c218b70eb04f1830f624"
+    },
+    "postremoval_health_original": {
+      "all6_A4": true,
+      "overall_environment_pass": false,
+      "environment_exit": 1
+    },
+    "later_world_retirement": {
+      "utc": "2026-12-03T13:14:26.417063+00:00",
+      "warehouse_requested_exit": 130,
+      "warehouse_actual_exit": 130,
+      "warehouse_live_survivors": 0,
+      "detector_actual_exit": 1,
+      "both_exact_PID_start_tokens_retired": true,
+      "shutdown_nonzero_codes_preserved": true,
+      "evidence": [
+        {
+          "path": "/tmp/cse180-validation/20261203-a956-resumed-world-01/warehouse/final.exit",
+          "sha256": "f5bde7eb9f6c71611dc5726e8aca3eb4eba3e386da49e0a4ed5c295a90a73a0d"
+        },
+        {
+          "path": "/tmp/cse180-validation/20261203-a956-resumed-world-01/warehouse/live-survivor-count",
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        },
+        {
+          "path": "/tmp/cse180-validation/20261203-a956-resumed-world-01/warehouse/session.ready",
+          "sha256": "8680f7fe0ef32e169b0b7799082c2425a19d4b8b7eef80ed01c57f358faa9c01"
+        },
+        {
+          "path": "/tmp/cse180-validation/20261203-depth10-detector-owner-01/detector.exit",
+          "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+        },
+        {
+          "path": "/tmp/cse180-validation/20261203-depth10-detector-owner-01/detector-process.json",
+          "sha256": "4bb4a1780e9831e3a4ac0fb8f3f914c5641bc0fa8f0e7932e2ad3e5b1a2f793c"
+        },
+        {
+          "path": "/tmp/cse180-validation/20261203-depth10-retire-parent-world-01/before-signal.json",
+          "sha256": "1901529ef890dd43f9d143c6eda215b0b8aa3e48e4f0012c4956d5da26007916"
+        }
+      ]
+    },
+    "future_fresh_world_not_read": true
+  },
+  "original_failures_and_partial_flags_preserved": true,
+  "no_avoidance_or_full_mission_or_full_person_or_E7_coverage_claim": true,
+  "main_manifest": {
+    "path": "/tmp/cse180-depth10-E5-main01-closed-review-20261203/final-review-manifest.json",
+    "bytes": 157458,
+    "sha256": "7de589e3803a7951438ac65e0de626b63ca8af800dab0dfd7b336dbc00410346"
+  },
+  "recovery_manifest": {
+    "path": "/tmp/cse180-depth10-E5-recovery02-closure-evidence-20261203/final-review-manifest.json",
+    "bytes": 28329,
+    "sha256": "72750a62b4f78d0dd487bde7f591a958915f18f1111551e284be19f4784d5e0e"
+  },
+  "F8_manifest": {
+    "path": "/tmp/cse180-depth10-E5-cleanup-F8-closed-review-20261203/final-review-manifest.json",
+    "bytes": 7008,
+    "sha256": "8da6ad0ad173719fda41af871e3a8734885a8ea93198fea7c680f927c8c513ba"
+  },
+  "commands": {
+    "main_guard": "python3 /tmp/cse180-depth10-E5-main01-closed-review-20261203/closure.py",
+    "main_offline_scan_commands": {
+      "path": "/tmp/cse180-depth10-E5-main01-closed-review-20261203/actual-command-results.json",
+      "bytes": 1995,
+      "sha256": "57756eaf308865527f8eadfb5a99fd36c2607f74d3efb8e83c727c5ba6b7b466"
+    },
+    "recovery_closed_analysis": "bash /tmp/cse180-depth10-E5-recovery02-closed-audit-20261203/run-closed.sh /tmp/cse180-validation/20261203-depth10-E5-obstacle-recovery-02 /tmp/cse180-depth10-E5-recovery02-closed-review-20261203",
+    "recovery_analysis_actual_exit": 0,
+    "F8_guard": "python3 /tmp/cse180-depth10-E5-cleanup-F8-closed-review-20261203/guard.py"
+  },
+  "acceptance_JSON_tracker_ROADMAP_Git_or_production_changed_by_review": false
+}

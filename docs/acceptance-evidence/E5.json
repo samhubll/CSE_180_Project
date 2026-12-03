@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "gate_id": "E5",
+  "status": "PASS",
+  "source_identity": "9df914eff7fb3b392d304bee9d4e5b49290f95eeb15444d72a981e563c8bdb82",
+  "source_commit": "77253cb96d89ef43c440cbf93d237f4222b371e7",
+  "scenario_id": "temporary-obstacle",
+  "observed_at_utc": "2026-12-03T19:42:59.516704Z",
+  "summary": "Temporary-barrier test recorded bounded explicit failure at 2/16 views, verified removal and restored defaults, then normal 16/16/home recovery (0.028916 m, 0.038899 rad). Avoidance, exact onset causation and full person-search success are not claimed; adverse outcomes retained.",
+  "evidence": [
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/depth10-temporary-obstacle-validation-20261203.md",
+      "sha256": "e7338dc9ad9e5fd1a1d863828c14ca0e8713f8e86d3955337bf92a5080ce5739",
+      "bytes": 9922
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/data/depth10-temporary-obstacle-validation-20261203.json",
+      "sha256": "230086228d40f4cd15c56abe7f2ec0085596f67d2e9134a6ef49c98de97bb35e",
+      "bytes": 34012
+    },
+    {
+      "path": "/tmp/cse180-depth10-E5-main01-closed-review-20261203/final-review-manifest.json",
+      "sha256": "7de589e3803a7951438ac65e0de626b63ca8af800dab0dfd7b336dbc00410346",
+      "bytes": 157458
+    },
+    {
+      "path": "/tmp/cse180-depth10-E5-recovery02-closure-evidence-20261203/final-review-manifest.json",
+      "sha256": "72750a62b4f78d0dd487bde7f591a958915f18f1111551e284be19f4784d5e0e",
+      "bytes": 28329
+    }
+  ],
+  "metrics": {
+    "obstacle_verified": true,
+    "bounded_response": true,
+    "removed": true,
+    "recovery_success": true,
+    "bounded_branch": "explicit localization recovery failure, not obstacle avoidance",
+    "main_status": "failed",
+    "main_exit": 1,
+    "main_views": 2,
+    "main_required_views": 16,
+    "recovery_status": "completed",
+    "recovery_views": 16,
+    "recovery_required_views": 16,
+    "recovery_root_exit": 0,
+    "recovery_home_xy_error_m": 0.028916034675281255,
+    "recovery_home_yaw_error_rad": 0.03889863206026645,
+    "default_person_scorer_exit": 1,
+    "person_or_full_search_success_claimed": false,
+    "main_insertion_exact_timestamp": "unverified; source-native before/after bracket retained"
+  }
+}
