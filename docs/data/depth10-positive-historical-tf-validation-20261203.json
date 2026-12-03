@@ -1,0 +1,1010 @@
+{
+  "utc": "2026-12-03T11:50:03.066549+00:00",
+  "scope": "Independent CLOSED positive historical-TF retry02/source9df evidence only; no full-mission/E7/coverage acceptance",
+  "source_identity": "9df914eff7fb3b392d304bee9d4e5b49290f95eeb15444d72a981e563c8bdb82",
+  "run": "/tmp/cse180-depth10-F4-armed-prephase-v3-static-20261203/depth10_F4_02",
+  "independent_closed_review_pass_for_declared_F4": true,
+  "closure": {
+    "receipt": {
+      "path": "/tmp/cse180-depth10-F4-02-closed-review-20261203/closure.json",
+      "bytes": 113285,
+      "sha256": "d9a4e1bde3dab7435a9ff3d9de9e6cd34de34c19dcd6f99c6632c36d9bebc540"
+    },
+    "actual_whole_owner_exit": 0,
+    "actual_runner_exit": 0,
+    "survivors": 0,
+    "exact_retired_owned_PID_start_tokens": 679,
+    "selected_inodes": 282,
+    "selected_writable_FDs": []
+  },
+  "arming": {
+    "actual_parameter_service_replies": [
+      {
+        "scope": "Actual bounded parameter-service reply only; not positive RGB/depth/TF or fault acceptance",
+        "utc": "2026-12-03T11:42:56.984207Z",
+        "node": "/f4_prephase_probe",
+        "parameter": "use_sim_time",
+        "command": [
+          "timeout",
+          "--signal=TERM",
+          "--kill-after=3",
+          "30",
+          "ros2",
+          "param",
+          "get",
+          "/f4_prephase_probe",
+          "use_sim_time"
+        ],
+        "actual_exit": 0,
+        "stdout_path": "/tmp/cse180-depth10-F4-armed-prephase-v3-static-20261203/depth10_F4_02/prephase-probe-armed.stdout",
+        "stderr_path": "/tmp/cse180-depth10-F4-armed-prephase-v3-static-20261203/depth10_F4_02/prephase-probe-armed.stderr",
+        "stdout_sha256": "ce2b1a5018dc8fb72a72ab8e96335de61991f45bc0626cf4efcdb6bb8dad8f5a",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "executor_reply_use_sim_time_true": true,
+        "acceptance_PASS_claimed": false
+      },
+      {
+        "scope": "Actual bounded parameter-service reply only; not positive RGB/depth/TF or fault acceptance",
+        "utc": "2026-12-03T11:43:01.021832Z",
+        "node": "/search",
+        "parameter": "use_sim_time",
+        "command": [
+          "timeout",
+          "--signal=TERM",
+          "--kill-after=3",
+          "30",
+          "ros2",
+          "param",
+          "get",
+          "/search",
+          "use_sim_time"
+        ],
+        "actual_exit": 0,
+        "stdout_path": "/tmp/cse180-depth10-F4-armed-prephase-v3-static-20261203/depth10_F4_02/search-armed.stdout",
+        "stderr_path": "/tmp/cse180-depth10-F4-armed-prephase-v3-static-20261203/depth10_F4_02/search-armed.stderr",
+        "stdout_sha256": "ce2b1a5018dc8fb72a72ab8e96335de61991f45bc0626cf4efcdb6bb8dad8f5a",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "executor_reply_use_sim_time_true": true,
+        "acceptance_PASS_claimed": false
+      }
+    ],
+    "both_typed_true_before_positive_offset_by_frozen_runner_order": true,
+    "new_distinct_positive_performance_sources": [
+      21040902000000,
+      21041400000000,
+      21041901000000,
+      21042402000000,
+      21042900000000,
+      21043401000000
+    ],
+    "required_new_sources": 6
+  },
+  "prephase": {
+    "existing_prephase_checks": {
+      "partial_nonpassing": true,
+      "actual_positive_matched_sources": true,
+      "dynamic_map_odom_missing": true,
+      "dynamic_odom_base_missing": true,
+      "normal_static_optical_mount_available": true
+    },
+    "distinct_matched_rows_in_original_inspector": 16,
+    "ordinary_valid_nonwarmup_matched_sources": 14,
+    "warmup_excluded_matched_sources": 2,
+    "required_actual_matched_sources": 2,
+    "warmup_rows_not_used_to_meet_independent_threshold": true
+  },
+  "historical": {
+    "original_11_checks": {
+      "positive_historical_rejection_with_same_buffer_latest_tf": true,
+      "actual_prephase_proof": true,
+      "actual_volatile_reliable_relay_publisher": true,
+      "normal_static_optical_chain": true,
+      "actual_dynamic_edges": true,
+      "relay_serialized_output_unchanged": true,
+      "positive_historical_rejection_with_published_latest_chain_domain": true,
+      "no_old_positive_source_accepted": true,
+      "later_actual_finite_confirmation": true,
+      "stationary_recorded_odometry": true,
+      "partial_history_not_relabelled_pass": true
+    },
+    "strong_same_buffer_latest_unused_and_actual_Search_historical_rejection_witnesses": [
+      {
+        "source_ns": 21047400000000,
+        "decision_ns": 21049770000000,
+        "actual_latest_chain_domain": {
+          "earliest_common_source_ns": 21048400000000,
+          "latest_common_source_ns": 21049740000000
+        },
+        "same_buffer_latest_time_tf_at_decision": {
+          "attempted": true,
+          "available": true,
+          "diagnostic_only": true,
+          "finite": true,
+          "latest_common_source_ns": 21049740000000,
+          "lookup_completed_ns": 21049770000000,
+          "lookup_started_ns": 21049770000000,
+          "same_buffer_as_image_time_lookup": true,
+          "source_frame": "oakd_rgb_camera_optical_frame",
+          "target_frame": "map",
+          "used_for_localization": false
+        },
+        "historical_error": "Lookup would require extrapolation into the past.  Requested time 21047.400000 but the earliest data is at time 21048.336000, when looking up transform from frame [oakd_rgb_camera_optical_frame] to frame [map]",
+        "actual_search_rejections": [
+          "unavailable_image_time_tf"
+        ]
+      },
+      {
+        "source_ns": 21047901000000,
+        "decision_ns": 21050169000000,
+        "actual_latest_chain_domain": {
+          "earliest_common_source_ns": 21048400000000,
+          "latest_common_source_ns": 21050136000000
+        },
+        "same_buffer_latest_time_tf_at_decision": {
+          "attempted": true,
+          "available": true,
+          "diagnostic_only": true,
+          "finite": true,
+          "latest_common_source_ns": 21050136000000,
+          "lookup_completed_ns": 21050169000000,
+          "lookup_started_ns": 21050169000000,
+          "same_buffer_as_image_time_lookup": true,
+          "source_frame": "oakd_rgb_camera_optical_frame",
+          "target_frame": "map",
+          "used_for_localization": false
+        },
+        "historical_error": "Lookup would require extrapolation into the past.  Requested time 21047.901000 but the earliest data is at time 21048.336000, when looking up transform from frame [oakd_rgb_camera_optical_frame] to frame [map]",
+        "actual_search_rejections": [
+          "unavailable_image_time_tf"
+        ]
+      }
+    ],
+    "old_positive_source_count": 30,
+    "old_positive_sources_accepted": 0,
+    "later_actual_fresh_finite_observation_count": 8,
+    "later_actual_fresh_finite_observations": [
+      {
+        "source_ns": 21049401000000,
+        "xyz": [
+          -5.03,
+          -9.024,
+          0.867
+        ],
+        "id": 0,
+        "observations": 3,
+        "confirmed": true
+      },
+      {
+        "source_ns": 21049902000000,
+        "xyz": [
+          -5.03,
+          -9.024,
+          0.867
+        ],
+        "id": 0,
+        "observations": 4,
+        "confirmed": true
+      },
+      {
+        "source_ns": 21050400000000,
+        "xyz": [
+          -5.03,
+          -9.024,
+          0.867
+        ],
+        "id": 0,
+        "observations": 5,
+        "confirmed": true
+      },
+      {
+        "source_ns": 21050901000000,
+        "xyz": [
+          -5.03,
+          -9.024,
+          0.867
+        ],
+        "id": 0,
+        "observations": 6,
+        "confirmed": true
+      },
+      {
+        "source_ns": 21051402000000,
+        "xyz": [
+          -5.03,
+          -9.024,
+          0.867
+        ],
+        "id": 0,
+        "observations": 7,
+        "confirmed": true
+      },
+      {
+        "source_ns": 21051900000000,
+        "xyz": [
+          -5.03,
+          -9.024,
+          0.867
+        ],
+        "id": 0,
+        "observations": 8,
+        "confirmed": true
+      },
+      {
+        "source_ns": 21052401000000,
+        "xyz": [
+          -5.03,
+          -9.024,
+          0.867
+        ],
+        "id": 0,
+        "observations": 9,
+        "confirmed": true
+      },
+      {
+        "source_ns": 21052902000000,
+        "xyz": [
+          -5.03,
+          -9.024,
+          0.867
+        ],
+        "id": 0,
+        "observations": 10,
+        "confirmed": true
+      }
+    ],
+    "serialized_relay_messages": 423,
+    "serialized_relay_messages_without_identical_raw_input": 0,
+    "stationary_raw_odom_samples_checked_by_original_closed_inspector": 614,
+    "closed_original_raw_bag_hashes_independently_verified": [
+      {
+        "path": "/tmp/cse180-depth10-F4-armed-prephase-v3-static-20261203/depth10_F4_02/raw-bag/metadata.yaml",
+        "bytes": 9715,
+        "sha256": "7736a81c51dd1ee0a83416a42fdb8d05c6205209c9621f9559e0dd45dda4e90e"
+      },
+      {
+        "path": "/tmp/cse180-depth10-F4-armed-prephase-v3-static-20261203/depth10_F4_02/raw-bag/raw-bag_0.db3",
+        "bytes": 118063104,
+        "sha256": "a1227afa9b5ce8833c4f9a1d265c159df9d891ab9d7b288a9b593c59e0ddb19a"
+      }
+    ]
+  },
+  "original_History_flags_retained": {
+    "prephase": {
+      "pass": false,
+      "interrupted": true,
+      "collection_completed": false,
+      "all_inputs_available": false,
+      "production_no_fake_points_verified": false,
+      "b3_acceptance_gate_pass_claimed": false
+    },
+    "history": {
+      "pass": false,
+      "interrupted": true,
+      "collection_completed": false,
+      "all_inputs_available": false,
+      "production_no_fake_points_verified": false,
+      "b3_acceptance_gate_pass_claimed": false
+    }
+  },
+  "recovery": {
+    "mode": "smoke",
+    "views_completed": 8,
+    "views_required": 8,
+    "actual_view_order": [
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        1,
+        5
+      ],
+      [
+        1,
+        6
+      ],
+      [
+        1,
+        7
+      ]
+    ],
+    "return": {
+      "action_result": "success",
+      "xy_error": 0.0037585002862047076,
+      "yaw_error": 0.06527243064623334
+    },
+    "wall_sec": 92.256538476,
+    "sim_sec": 83.89500000000001,
+    "stopped": true,
+    "cleanup": {
+      "cancellation_responses_received": true,
+      "nav2_parameters_restored": true,
+      "worker_reaped": true
+    },
+    "all_actual_seven_original_values_restored": true,
+    "actual_restored_values": {
+      "general_goal_checker.xy_goal_tolerance": 0.25,
+      "general_goal_checker.yaw_goal_tolerance": 0.25,
+      "general_goal_checker.stateful": true,
+      "progress_checker.required_movement_radius": 0.5,
+      "FollowPath.GoalAngleCritic.threshold_to_consider": 0.5,
+      "FollowPath.PathAngleCritic.threshold_to_consider": 0.5,
+      "FollowPath.GoalAngleCritic.enabled": true
+    },
+    "saved_exact_header_PPMs": 176,
+    "saved_positive_PPMs": 41,
+    "all_PPM_bytes_SHA_and_source_array_box_headers_verified": true,
+    "NativeV2_credited_source_rows": [
+      {
+        "source_ns": 21090900000000,
+        "heading": 0,
+        "map_vs_native_xy_m": 0.060378869872420624,
+        "map_vs_native_yaw_rad": 0.0018176774598688272,
+        "native_brackets_ns": [
+          21090897000000,
+          21090915000000
+        ]
+      },
+      {
+        "source_ns": 21091401000000,
+        "heading": 0,
+        "map_vs_native_xy_m": 0.06037886987241907,
+        "map_vs_native_yaw_rad": 0.0018176774598688272,
+        "native_brackets_ns": [
+          21091398000000,
+          21091416000000
+        ]
+      },
+      {
+        "source_ns": 21091902000000,
+        "heading": 0,
+        "map_vs_native_xy_m": 0.060378869872418216,
+        "map_vs_native_yaw_rad": 0.0018176774598686052,
+        "native_brackets_ns": [
+          21091902000000,
+          21091902000000
+        ]
+      },
+      {
+        "source_ns": 21092400000000,
+        "heading": 0,
+        "map_vs_native_xy_m": 0.06037886987241907,
+        "map_vs_native_yaw_rad": 0.0018176774598686052,
+        "native_brackets_ns": [
+          21092391000000,
+          21092409000000
+        ]
+      },
+      {
+        "source_ns": 21099402000000,
+        "heading": 1,
+        "map_vs_native_xy_m": 0.0636455930309995,
+        "map_vs_native_yaw_rad": 0.0006167492256499152,
+        "native_brackets_ns": [
+          21099387000000,
+          21099405000000
+        ]
+      },
+      {
+        "source_ns": 21099900000000,
+        "heading": 1,
+        "map_vs_native_xy_m": 0.06364559303099707,
+        "map_vs_native_yaw_rad": 0.0006167492256503593,
+        "native_brackets_ns": [
+          21099891000000,
+          21099909000000
+        ]
+      },
+      {
+        "source_ns": 21100401000000,
+        "heading": 1,
+        "map_vs_native_xy_m": 0.0636455930309995,
+        "map_vs_native_yaw_rad": 0.0006167492256503593,
+        "native_brackets_ns": [
+          21100386000000,
+          21100407000000
+        ]
+      },
+      {
+        "source_ns": 21100902000000,
+        "heading": 1,
+        "map_vs_native_xy_m": 0.0636455930309995,
+        "map_vs_native_yaw_rad": 0.0006167492256499152,
+        "native_brackets_ns": [
+          21100887000000,
+          21100905000000
+        ]
+      },
+      {
+        "source_ns": 21107901000000,
+        "heading": 2,
+        "map_vs_native_xy_m": 0.06751059902712228,
+        "map_vs_native_yaw_rad": 0.0030541103669290415,
+        "native_brackets_ns": [
+          21107895000000,
+          21107913000000
+        ]
+      },
+      {
+        "source_ns": 21108402000000,
+        "heading": 2,
+        "map_vs_native_xy_m": 0.06751059902712145,
+        "map_vs_native_yaw_rad": 0.0030541103669290415,
+        "native_brackets_ns": [
+          21108393000000,
+          21108411000000
+        ]
+      },
+      {
+        "source_ns": 21108900000000,
+        "heading": 2,
+        "map_vs_native_xy_m": 0.06751059902712228,
+        "map_vs_native_yaw_rad": 0.0030541103669290415,
+        "native_brackets_ns": [
+          21108897000000,
+          21108915000000
+        ]
+      },
+      {
+        "source_ns": 21115902000000,
+        "heading": 3,
+        "map_vs_native_xy_m": 0.06541110367734694,
+        "map_vs_native_yaw_rad": 0.00039231925056171235,
+        "native_brackets_ns": [
+          21115893000000,
+          21115908000000
+        ]
+      },
+      {
+        "source_ns": 21116400000000,
+        "heading": 3,
+        "map_vs_native_xy_m": 0.06541110367734851,
+        "map_vs_native_yaw_rad": 0.00039231925056171235,
+        "native_brackets_ns": [
+          21116397000000,
+          21116415000000
+        ]
+      },
+      {
+        "source_ns": 21116901000000,
+        "heading": 3,
+        "map_vs_native_xy_m": 0.06541110367734684,
+        "map_vs_native_yaw_rad": 0.00039231925056171235,
+        "native_brackets_ns": [
+          21116892000000,
+          21116910000000
+        ]
+      },
+      {
+        "source_ns": 21117402000000,
+        "heading": 3,
+        "map_vs_native_xy_m": 0.06541110367734684,
+        "map_vs_native_yaw_rad": 0.00039231925056171235,
+        "native_brackets_ns": [
+          21117396000000,
+          21117414000000
+        ]
+      },
+      {
+        "source_ns": 21124401000000,
+        "heading": 4,
+        "map_vs_native_xy_m": 0.061851246291605794,
+        "map_vs_native_yaw_rad": 0.002434479529637379,
+        "native_brackets_ns": [
+          21124401000000,
+          21124401000000
+        ]
+      },
+      {
+        "source_ns": 21124902000000,
+        "heading": 4,
+        "map_vs_native_xy_m": 0.053750749297839184,
+        "map_vs_native_yaw_rad": 0.0004203295789324546,
+        "native_brackets_ns": [
+          21124887000000,
+          21124905000000
+        ]
+      },
+      {
+        "source_ns": 21125400000000,
+        "heading": 4,
+        "map_vs_native_xy_m": 0.053750749297839184,
+        "map_vs_native_yaw_rad": 0.0004203295789324546,
+        "native_brackets_ns": [
+          21125385000000,
+          21125403000000
+        ]
+      },
+      {
+        "source_ns": 21125901000000,
+        "heading": 4,
+        "map_vs_native_xy_m": 0.053750749297839184,
+        "map_vs_native_yaw_rad": 0.0004203295789324546,
+        "native_brackets_ns": [
+          21125892000000,
+          21125910000000
+        ]
+      },
+      {
+        "source_ns": 21132900000000,
+        "heading": 5,
+        "map_vs_native_xy_m": 0.05457930731611463,
+        "map_vs_native_yaw_rad": 0.0015103421267191885,
+        "native_brackets_ns": [
+          21132891000000,
+          21132909000000
+        ]
+      },
+      {
+        "source_ns": 21133401000000,
+        "heading": 5,
+        "map_vs_native_xy_m": 0.054592364683618694,
+        "map_vs_native_yaw_rad": 0.0015181515754592034,
+        "native_brackets_ns": [
+          21133389000000,
+          21133407000000
+        ]
+      },
+      {
+        "source_ns": 21133902000000,
+        "heading": 5,
+        "map_vs_native_xy_m": 0.054592364683620276,
+        "map_vs_native_yaw_rad": 0.0015181515754592034,
+        "native_brackets_ns": [
+          21133890000000,
+          21133908000000
+        ]
+      },
+      {
+        "source_ns": 21134400000000,
+        "heading": 5,
+        "map_vs_native_xy_m": 0.054592364683617105,
+        "map_vs_native_yaw_rad": 0.0015181515754592034,
+        "native_brackets_ns": [
+          21134391000000,
+          21134409000000
+        ]
+      },
+      {
+        "source_ns": 21141402000000,
+        "heading": 6,
+        "map_vs_native_xy_m": 0.05013574408299926,
+        "map_vs_native_yaw_rad": 0.0005764497717740055,
+        "native_brackets_ns": [
+          21141399000000,
+          21141417000000
+        ]
+      },
+      {
+        "source_ns": 21141900000000,
+        "heading": 6,
+        "map_vs_native_xy_m": 0.05013574408299926,
+        "map_vs_native_yaw_rad": 0.0005764497717740055,
+        "native_brackets_ns": [
+          21141894000000,
+          21141912000000
+        ]
+      },
+      {
+        "source_ns": 21142401000000,
+        "heading": 6,
+        "map_vs_native_xy_m": 0.05013574408299938,
+        "map_vs_native_yaw_rad": 0.0005764497717740055,
+        "native_brackets_ns": [
+          21142401000000,
+          21142401000000
+        ]
+      },
+      {
+        "source_ns": 21142902000000,
+        "heading": 6,
+        "map_vs_native_xy_m": 0.05013574408299926,
+        "map_vs_native_yaw_rad": 0.0005764497717740055,
+        "native_brackets_ns": [
+          21142890000000,
+          21142908000000
+        ]
+      },
+      {
+        "source_ns": 21149901000000,
+        "heading": 7,
+        "map_vs_native_xy_m": 0.05385389827896888,
+        "map_vs_native_yaw_rad": 0.0016182401217705866,
+        "native_brackets_ns": [
+          21149892000000,
+          21149910000000
+        ]
+      },
+      {
+        "source_ns": 21150402000000,
+        "heading": 7,
+        "map_vs_native_xy_m": 0.05619506013388081,
+        "map_vs_native_yaw_rad": 0.0013312936519339624,
+        "native_brackets_ns": [
+          21150402000000,
+          21150402000000
+        ]
+      },
+      {
+        "source_ns": 21150900000000,
+        "heading": 7,
+        "map_vs_native_xy_m": 0.05619506013388081,
+        "map_vs_native_yaw_rad": 0.0013312936519339624,
+        "native_brackets_ns": [
+          21150900000000,
+          21150900000000
+        ]
+      },
+      {
+        "source_ns": 21151401000000,
+        "heading": 7,
+        "map_vs_native_xy_m": 0.05619506013388081,
+        "map_vs_native_yaw_rad": 0.0013312936519339624,
+        "native_brackets_ns": [
+          21151395000000,
+          21151416000000
+        ]
+      }
+    ],
+    "NativeV2_credited_source_count": 31,
+    "NativeV2_credited_max_xy_m": 0.06751059902712228,
+    "NativeV2_credited_max_yaw_rad": 0.0030541103669290415,
+    "raw14_topic_counts": {
+      "/clock": 33873,
+      "/odom": 2789,
+      "/scan": 1002,
+      "/tf": 5802,
+      "/tf_static": 1,
+      "/map": 1,
+      "/amcl_pose": 103,
+      "/cmd_vel": 684,
+      "/search/mission_status": 42,
+      "/people/detections": 197,
+      "/people/markers": 45,
+      "/rgbd_camera/image": 989,
+      "/rgbd_camera/depth_image": 983,
+      "/rgbd_camera/camera_info": 1002
+    },
+    "raw_bag_hashes": [
+      {
+        "path": "/tmp/cse180-depth10-F4-armed-prephase-v3-static-20261203/depth10_F4_02/recovery/raw-bag/metadata.yaml",
+        "bytes": 12421,
+        "sha256": "988727b750719e2f8452fbd38c3de0e05780e901bb2c68ee4a791330a1af1205"
+      },
+      {
+        "path": "/tmp/cse180-depth10-F4-armed-prephase-v3-static-20261203/depth10_F4_02/recovery/raw-bag/raw-bag_0.db3",
+        "bytes": 542916608,
+        "sha256": "86d0acf9c5c8e56d95ebecdcebbc50ad47500af47ef0d71a6039f33454387dde"
+      }
+    ],
+    "raw_input_delivery_continuity_not_inferred_from_counts": true
+  },
+  "earlier_failed_attempt_preserved": {
+    "run": "/tmp/cse180-depth10-positive-faults-v2-static-20261203/depth10_F4_01",
+    "outer_actual_exit": 1,
+    "zero_survivors": true,
+    "prephase_distinct_matched_sources": 1,
+    "prephase_required_matched_sources": 2,
+    "prephase_failed": true,
+    "relay_started": false,
+    "recovery_started": false,
+    "scope": "Retained failed/inconclusive prephase attempt; no historical-TF pass from it"
+  },
+  "source_binary_and_orchestration_input_SHA_rows_unchanged": [
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/validation-tools/fault-cases/helpers.rb",
+      "bytes": 11539,
+      "sha256": "6849414da3c3aa2944b97096cb8d9ed09fe3affd7e3e340328f72d362c9099fa"
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/validation-tools/fault-cases/common.bash",
+      "bytes": 2541,
+      "sha256": "d5f8e175fe9853e22a4fa624a78b0a0f400639469fc5087e868ed69a475a4249"
+    },
+    {
+      "path": "/tmp/cse180-depth10-F4-armed-prephase-v3-static-20261203/F4/F4-inspect.rb",
+      "bytes": 16297,
+      "sha256": "c69250f35560b95bea16d272c85c08864465c7a7c0f75390563767a70f431618"
+    },
+    {
+      "path": "/tmp/cse180-depth10-F4-armed-prephase-v3-static-20261203/F4/F4-historical.sh",
+      "bytes": 13920,
+      "sha256": "9a1a91bcafa30b49b74c376c4d394896237c3c5db61c7a58d6b1a140e8f646a8"
+    },
+    {
+      "path": "/tmp/cse180-depth10-F4-armed-prephase-v3-static-20261203/F4/arm-prephase.bash",
+      "bytes": 1674,
+      "sha256": "ffcdae2afaf8d768440a81e8cefc37903d64ec150160a4402625064b7daafe0b"
+    },
+    {
+      "path": "/tmp/cse180-depth10-positive-faults-v2-static-20261203/tools/environment_history_probe",
+      "bytes": 26785992,
+      "sha256": "4e57ffdf66c64a816b7d319d70a5c87a3d0d4829b5a6f5f61c1e37d45cdbbfb2"
+    },
+    {
+      "path": "/opt/ros/jazzy/lib/topic_tools/relay",
+      "bytes": 22856,
+      "sha256": "3c93e2b1d0182459b3607f3c8cd2d9bb5ba82ea498d0dda7fa857dd8f78f7432"
+    },
+    {
+      "path": "/opt/ros/jazzy/lib/librelay_node.so",
+      "bytes": 138960,
+      "sha256": "af1303fbba93388816066888d5a42605303fbc671cf1b6dbfd5407183323a5e4"
+    },
+    {
+      "path": "/MRTP/CSE180/install/search/lib/search/search",
+      "bytes": 5638712,
+      "sha256": "b63a5fd29095dda668ae122ca61d46c296032cc87517ebc94856b7e068671c89"
+    },
+    {
+      "path": "/opt/ros/jazzy/share/topic_tools/package.xml",
+      "bytes": 1324,
+      "sha256": "99a6c6a2211f8606b3536a48bfd7e3855d809a9c00c3ed49c7c6e9951c69c3e7"
+    }
+  ],
+  "review_method": "Re-evaluate saved C++/inspector witness predicates and original Search logs; verify original raw-bag bytes against closed inspector hashes; independent recovery source-pose/PPM/controller checks. No additional SQL API opened.",
+  "limits": [
+    "The same-buffer historical/latest diagnostic is from the independent C++ History receiver at its own decision. Search has a separate TF2 buffer; its source-tagged rejection is corroborated separately. No latest lookup inside production Search was added or inferred.",
+    "Historical/latest lookups are sequential diagnostics, not an atomic TF transaction. Latest witness is expressly diagnostic-only and unused for localization.",
+    "Intentionally partial History remains nonpassing; this bounded source-fault corroboration is separate from broader B3/transport/full-workload claims.",
+    "Raw-topic counts do not prove complete delivery; this independent review did not rerun the original SQL decoder or independently reproject all person points.",
+    "This recovery is8views/home, not a full route or warehouse coverage.",
+    "Earlier attempt01 remains failed/inconclusive after one matched prephase source; no relay/recovery success is attributed to it."
+  ],
+  "SQL_opened_by_this_reviewer": false,
+  "runtime_ROS_build_Git_or_source_mutations": false,
+  "whole_project_or_E7_or_fullmission_PASS_claimed": false,
+  "source_pins": [
+    {
+      "path": "/tmp/cse180-depth10-F4-02-closed-review-20261203/closure.json",
+      "bytes": 113285,
+      "sha256": "d9a4e1bde3dab7435a9ff3d9de9e6cd34de34c19dcd6f99c6632c36d9bebc540"
+    },
+    {
+      "path": "/tmp/cse180-depth10-F4-armed-prephase-v3-static-20261203/depth10_F4_02/manifest.json",
+      "bytes": 1082,
+      "sha256": "87df36a8248d5271892dc0297716599f374d57c8bc670670313e8808fd1fd226"
+    },
+    {
+      "path": "/tmp/cse180-depth10-F4-armed-prephase-v3-static-20261203/depth10_F4_02/input-sha256.txt",
+      "bytes": 1297,
+      "sha256": "0bf6c75e487b55168ec6b4897973b475f6d90aab0a46f9acc50ae8ea488c8870"
+    },
+    {
+      "path": "/tmp/cse180-depth10-F4-armed-prephase-v3-static-20261203/depth10_F4_02/historical-assessment.json",
+      "bytes": 8257,
+      "sha256": "28984be637463298f9db97c937aa444b167310102505581230d2712174640b6d"
+    },
+    {
+      "path": "/tmp/cse180-depth10-F4-armed-prephase-v3-static-20261203/depth10_F4_02/prephase-proof.json",
+      "bytes": 33707,
+      "sha256": "2555402fd28dd3a0ab8b9de526dad0bf6f7bd5b19464820356f4946577ad9e6c"
+    },
+    {
+      "path": "/tmp/cse180-depth10-F4-armed-prephase-v3-static-20261203/depth10_F4_02/prephase.json",
+      "bytes": 51740,
+      "sha256": "1964797904beb809132b34f7ae615faa0acf23dbc355015577142c154b607736"
+    },
+    {
+      "path": "/tmp/cse180-depth10-F4-armed-prephase-v3-static-20261203/depth10_F4_02/history.json",
+      "bytes": 90001,
+      "sha256": "d87bd580574d6ba7df49310e127ba5b40cc7493bd9070e4259c60c4d04a70760"
+    },
+    {
+      "path": "/tmp/cse180-depth10-F4-armed-prephase-v3-static-20261203/depth10_F4_02/actual-positive-performance.json",
+      "bytes": 6208,
+      "sha256": "c820def0ca0287590462915e3481bfe2a0a37000a4e2c24f08e65dee7b169f3a"
+    },
+    {
+      "path": "/tmp/cse180-depth10-F4-armed-prephase-v3-static-20261203/depth10_F4_02/later-confirmation.json",
+      "bytes": 1759,
+      "sha256": "7d3a1a20cd3a3b6df87386abcb409824ac98477f537cfb3874d04b7be8987b77"
+    },
+    {
+      "path": "/tmp/cse180-depth10-F4-armed-prephase-v3-static-20261203/depth10_F4_02/old-rejection-observed.json",
+      "bytes": 339,
+      "sha256": "1d516e4a9f8c579749c2bb3381cf54897fd5f7b60339e7e765bd8a3771bb8e97"
+    },
+    {
+      "path": "/tmp/cse180-depth10-F4-armed-prephase-v3-static-20261203/depth10_F4_02/search.log",
+      "bytes": 7837,
+      "sha256": "dec443bb7e0748e21695541c57815bd033f9a2b61cc79169cbde689e948b944a"
+    },
+    {
+      "path": "/tmp/cse180-depth10-F4-armed-prephase-v3-static-20261203/depth10_F4_02/capture-review.json",
+      "bytes": 794,
+      "sha256": "7ad963bc1137e97bd8a1203eb69d3400c6d0311ce4c3381e738096c6583bf8d4"
+    },
+    {
+      "path": "/tmp/cse180-depth10-F4-armed-prephase-v3-static-20261203/depth10_F4_02/normal-recorder-shutdown.json",
+      "bytes": 389,
+      "sha256": "b80b2c52806c5efb9139daa651fea3410e30def0172c6adb7a14bda1a3e79565"
+    },
+    {
+      "path": "/tmp/cse180-depth10-F4-armed-prephase-v3-static-20261203/depth10_F4_02/recovery/mission.json",
+      "bytes": 61148,
+      "sha256": "b838c46593346c905e54ec26d32b0584aec70e84f624aea886b4cdc80a659e26"
+    },
+    {
+      "path": "/tmp/cse180-depth10-F4-armed-prephase-v3-static-20261203/depth10_F4_02/recovery/mission.json.events.jsonl",
+      "bytes": 68736,
+      "sha256": "820d96435847b52ddd663a3e66b59097d8b3902d09eb4bb4db703e01438aa4c0"
+    },
+    {
+      "path": "/tmp/cse180-depth10-F4-armed-prephase-v3-static-20261203/depth10_F4_02/recovery/parameter-restoration-check.json",
+      "bytes": 1265,
+      "sha256": "6cf40f7b097eddc17081df9cb4bcf4cca3e0c786045479625afea8928d3b95dd"
+    },
+    {
+      "path": "/tmp/cse180-depth10-F4-armed-prephase-v3-static-20261203/depth10_F4_02/recovery/controller-after.yaml",
+      "bytes": 3793,
+      "sha256": "0f083e8643242b4df078b49955aee755729434d9b387aa2c105ad2bd95024ba0"
+    },
+    {
+      "path": "/tmp/cse180-depth10-F4-armed-prephase-v3-static-20261203/depth10_F4_02/recovery/camera/manifest.json",
+      "bytes": 5309,
+      "sha256": "28f8779106fc7b571f08200c1fb2b8877f6fefab6dd14e114c671b7ef08c167e"
+    },
+    {
+      "path": "/tmp/cse180-depth10-F4-armed-prephase-v3-static-20261203/depth10_F4_02/recovery/camera/frames.jsonl",
+      "bytes": 132799,
+      "sha256": "6501ea7c1027e64a71fb87ed5e36d8f2aff80c09887ba8ba3ab1e66d42442742"
+    },
+    {
+      "path": "/tmp/cse180-depth10-F4-armed-prephase-v3-static-20261203/depth10_F4_02/recovery/native-poses.jsonl",
+      "bytes": 1974443,
+      "sha256": "208c5345e3b9a44bb277524aee5c41672702650223ad97ecd63388cf9d7f0366"
+    },
+    {
+      "path": "/tmp/cse180-depth10-F4-armed-prephase-v3-static-20261203/depth10_F4_02/recovery/native-poses.meta.json",
+      "bytes": 2280,
+      "sha256": "a655ec829a034b4acb36b138ce3e7f7b9f549fbb96a0e7370f0d9133ac0ec721"
+    },
+    {
+      "path": "/tmp/cse180-depth10-F4-armed-prephase-v3-static-20261203/depth10_F4_02/recovery/mission.log",
+      "bytes": 84113,
+      "sha256": "0f789fdc16f25244ec674301a87c7d9eef586e376eb0873cc34e5cde09dfa108"
+    },
+    {
+      "path": "/tmp/cse180-depth10-F4-armed-prephase-v3-static-20261203/depth10_F4_02/recovery/raw-bag/metadata.yaml",
+      "bytes": 12421,
+      "sha256": "988727b750719e2f8452fbd38c3de0e05780e901bb2c68ee4a791330a1af1205"
+    },
+    {
+      "path": "/tmp/cse180-depth10-positive-faults-v2-static-20261203/depth10_F4_01/prephase-proof.json",
+      "bytes": 2661,
+      "sha256": "ebc1e627d048d230e69ced2ce161551f195aace3d4c0d5fd98b2e7cd97714bb2"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-positive-F4-01-driver-owner/final.exit",
+      "bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-positive-F4-01-driver-owner/live-survivor-count",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-depth10-F4-armed-prephase-v3-static-20261203/manifest.json",
+      "bytes": 4650,
+      "sha256": "0b60e2b4845872b6eac5016aacc54a841c49626e2433575007d22e0eb1ec775a"
+    },
+    {
+      "path": "/tmp/cse180-depth10-F4-armed-prephase-v3-static-20261203/F4/F4-inspect.rb",
+      "bytes": 16297,
+      "sha256": "c69250f35560b95bea16d272c85c08864465c7a7c0f75390563767a70f431618"
+    },
+    {
+      "path": "/tmp/cse180-depth10-F4-armed-prephase-v3-static-20261203/F4/F4-historical.sh",
+      "bytes": 13920,
+      "sha256": "9a1a91bcafa30b49b74c376c4d394896237c3c5db61c7a58d6b1a140e8f646a8"
+    },
+    {
+      "path": "/tmp/cse180-depth10-F4-armed-prephase-v3-static-20261203/F4/arm-prephase.bash",
+      "bytes": 1674,
+      "sha256": "ffcdae2afaf8d768440a81e8cefc37903d64ec150160a4402625064b7daafe0b"
+    },
+    {
+      "path": "/tmp/cse180-depth10-F4-armed-prephase-v3-static-20261203/depth10_F4_02/prephase-probe-armed.command.json",
+      "bytes": 892,
+      "sha256": "bdffd4e16e1fb13128d01ee0a451772385936abd6dcd4311cfb62c883f35cfae"
+    },
+    {
+      "path": "/tmp/cse180-depth10-F4-armed-prephase-v3-static-20261203/depth10_F4_02/prephase-probe-armed.stdout",
+      "bytes": 23,
+      "sha256": "ce2b1a5018dc8fb72a72ab8e96335de61991f45bc0626cf4efcdb6bb8dad8f5a"
+    },
+    {
+      "path": "/tmp/cse180-depth10-F4-armed-prephase-v3-static-20261203/depth10_F4_02/prephase-probe-armed.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/cse180-depth10-F4-armed-prephase-v3-static-20261203/depth10_F4_02/search-armed.command.json",
+      "bytes": 854,
+      "sha256": "254abc30e46fa6b64e36591b5ef84922ed0424ce834234c07aeb849c8b188b0a"
+    },
+    {
+      "path": "/tmp/cse180-depth10-F4-armed-prephase-v3-static-20261203/depth10_F4_02/search-armed.stdout",
+      "bytes": 23,
+      "sha256": "ce2b1a5018dc8fb72a72ab8e96335de61991f45bc0626cf4efcdb6bb8dad8f5a"
+    },
+    {
+      "path": "/tmp/cse180-depth10-F4-armed-prephase-v3-static-20261203/depth10_F4_02/search-armed.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/cse180-depth10-F4-armed-prephase-v3-static-20261203/depth10_F4_02/inspection.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-depth10-F4-armed-prephase-v3-static-20261203/depth10_F4_02/prephase.exit",
+      "bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "path": "/tmp/cse180-depth10-F4-armed-prephase-v3-static-20261203/depth10_F4_02/history.exit",
+      "bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "path": "/tmp/cse180-depth10-F4-armed-prephase-v3-static-20261203/depth10_F4_02/search.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-depth10-F4-armed-prephase-v3-static-20261203/depth10_F4_02/relay.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-depth10-F4-armed-prephase-v3-static-20261203/depth10_F4_02/normal-recorder.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-depth10-F4-armed-prephase-v3-static-20261203/depth10_F4_02/recovery/mission.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-depth10-F4-armed-prephase-v3-static-20261203/depth10_F4_02/recovery/native-poses.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-depth10-F4-armed-prephase-v3-static-20261203/depth10_F4_02/recovery/camera.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-depth10-F4-armed-prephase-v3-static-20261203/depth10_F4_02/recovery/recorder.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    }
+  ],
+  "independent_closed_review": {
+    "path": "/tmp/cse180-depth10-F4-02-closed-review-20261203/review.json",
+    "bytes": 35167,
+    "sha256": "4ea0417fc615d4693f93548cdd45034755e0fbf5e07d8324b20cdddcb6f3a38a"
+  }
+}

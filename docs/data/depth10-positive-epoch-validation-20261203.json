@@ -1,0 +1,198 @@
+{
+  "schema_version": 1,
+  "scope": "Actual CLOSED current9df positive epoch/localization fault handling only; not a fullwarehouse/personaccuracy/E7 result",
+  "source_identity": "9df914eff7fb3b392d304bee9d4e5b49290f95eeb15444d72a981e563c8bdb82",
+  "run": "/tmp/cse180-depth10-positive-faults-v2-static-20261203/depth10_F6_epoch_01",
+  "outer_owner_exit": 0,
+  "outer_survivors": 0,
+  "existing_assessor_checks": {
+    "identity_matches": true,
+    "actual_guarded_positive_before_injection": true,
+    "actual_fault_and_original_AMCL_resume": true,
+    "exact_point8_offset_original_stamp_rotation": true,
+    "explicit_epoch_correction_and_reference": true,
+    "recorded_home_invalidated": true,
+    "confirmed_person_in_quarantine_archive": true,
+    "reset_archive_and_clearing_logged": true,
+    "no_person_remaining_after_reset": true,
+    "deleteall_only_after_epoch": true,
+    "no_post_epoch_person_acceptance": true,
+    "no_post_epoch_view_credit": true,
+    "explicit_failed_not_complete": true,
+    "actual_selected_goal_and_stop": true,
+    "cleanup_acknowledged": true,
+    "ordinary_unremapped_restart": true
+  },
+  "all16_existing_assessor_checks_reproduced": true,
+  "independent_raw_metadata_checks": {
+    "current_source_and_expected_terminal": true,
+    "existing_all16_assessor_checks_reproduced": true,
+    "original_capture_review_alltrue": true,
+    "actual_raw_private_TF_only_ordinary_or_exact_point8": true,
+    "every_logged_mutation_has_real_before_after_stamp_rotation": true,
+    "real_confirmed_ID_before_epoch_then_DELETEALL": true,
+    "no_post_epoch_ADD_or_retired_ID_reappearance_in_main": true,
+    "no_post_epoch_view_or_home_return": true,
+    "independent_raw_fresh_postterminal_three_sim_stopped": true,
+    "actual_closed_capture_seven_main": true,
+    "actual_closed_capture_seven_recovery": true,
+    "actual_recovery_unremapped_normal8_home": true
+  },
+  "all_independent_checks_pass": true,
+  "closure": {
+    "exact_tokens_retired": 554,
+    "selected_inodes": 331,
+    "writable_FDs_before": 0,
+    "writable_FDs_after": 0,
+    "closure_before": {
+      "path": "/tmp/cse180-depth10-F6-epoch-01-closed-review-20261203/closure-before.json",
+      "sha256": "86485ff2facb2a44819e3dcd8280feffb621ed2f24e8d72da4e9e63506872dc3"
+    },
+    "closure_after": {
+      "path": "/tmp/cse180-depth10-F6-epoch-01-closed-review-20261203/closure-after.json",
+      "sha256": "86485ff2facb2a44819e3dcd8280feffb621ed2f24e8d72da4e9e63506872dc3"
+    },
+    "initial_guard_schema_refusal_preserved": "/tmp/cse180-depth10-F6-epoch-01-closed-review-20261203/closure-preflight-correction.json"
+  },
+  "actual_fault": {
+    "offset_m": 0.8,
+    "window_wall_sec": 2.0,
+    "raw_exact_mutations": 19,
+    "all19_logged_samples_have_raw_before_after_same_stamp_rotation": true,
+    "unmatched_private_TF_transforms": 0,
+    "main_confirmed_ID_retired": 0,
+    "actual_empty_DELETEALL_after_epoch": 19,
+    "post_epoch_ADD_in_main": 0,
+    "no_post_epoch_view_or_old_home_return": true
+  },
+  "main": {
+    "status": "failed",
+    "reason": "epoch_invalidated_map_odom_discontinuity_before_observation",
+    "views_completed": 1,
+    "views_required": 8,
+    "wall_duration": 18.808844042,
+    "sim_duration": 13.071000000000002,
+    "home_epoch_valid": false,
+    "home_navigation_action_succeeded": false,
+    "stopped": true,
+    "cleanup": {
+      "cancellation_responses_received": true,
+      "nav2_parameters_restored": true,
+      "worker_reaped": true
+    }
+  },
+  "recovery": {
+    "status": "completed",
+    "views_completed": 8,
+    "views_required": 8,
+    "wall_duration": 92.801817461,
+    "return": {
+      "action_result": "success",
+      "xy_error": 0.0037506096549910833,
+      "yaw_error": 0.05011941210589832
+    },
+    "home_epoch_valid": true,
+    "home_navigation_action_succeeded": true,
+    "stopped": true,
+    "cleanup": {
+      "cancellation_responses_received": true,
+      "nav2_parameters_restored": true,
+      "worker_reaped": true
+    }
+  },
+  "actual_raw_postterminal_stopped_sim_sec": 15.732000000000001,
+  "actual_captures_and_seven": [
+    {
+      "path": "/tmp/cse180-depth10-positive-faults-v2-static-20261203/depth10_F6_epoch_01",
+      "native_bytes_and_SHA_valid": true,
+      "camera_frames": 40,
+      "camera_bad_frames": 0,
+      "camera_complete": true,
+      "actual_seven_restored": true,
+      "actual_exits": {
+        "native-poses": 0,
+        "camera": 0,
+        "recorder": 0
+      }
+    },
+    {
+      "path": "/tmp/cse180-depth10-positive-faults-v2-static-20261203/depth10_F6_epoch_01/recovery",
+      "native_bytes_and_SHA_valid": true,
+      "camera_frames": 178,
+      "camera_bad_frames": 0,
+      "camera_complete": true,
+      "actual_seven_restored": true,
+      "actual_exits": {
+        "native-poses": 0,
+        "camera": 0,
+        "recorder": 0
+      }
+    }
+  ],
+  "saved_camera_source_array_box_headers_and_PPM_hashes_verified": true,
+  "Native_credited": {
+    "all_at_most0_25m0_10rad": true,
+    "sources": 32,
+    "scopes": [
+      {
+        "scope": "main",
+        "actual_views": 1,
+        "credited_sources": 4,
+        "max_xy_m": 0.06323321725896057,
+        "max_yaw_rad": 0.0010634352390566093,
+        "native_samples": 1547,
+        "no_credited_main_source_is_not_missing_native_data": false
+      },
+      {
+        "scope": "recovery",
+        "actual_views": 8,
+        "credited_sources": 28,
+        "max_xy_m": 0.06387054349248528,
+        "max_yaw_rad": 0.0028502589741880024,
+        "native_samples": 5497,
+        "no_credited_main_source_is_not_missing_native_data": false
+      }
+    ]
+  },
+  "original_partial_history_flags": {
+    "pass": false,
+    "collection_completed": false,
+    "interrupted": true,
+    "a4_contract_pass": true,
+    "b3_motion_source_contract_pass": false,
+    "b3_acceptance_gate_pass_claimed": false,
+    "all_inputs_available": false,
+    "positive_box_header_witness_observed": true,
+    "production_no_fake_points_verified": false
+  },
+  "original_zero_only_observer": {
+    "status": "UNVERIFIED",
+    "pass_expected_action_and_stop": false,
+    "fresh_zero_odom_proof": false,
+    "continuous_zero_odom_after_terminal_sim_sec": 0.0
+  },
+  "pending_queue": {
+    "status": "UNVERIFIED",
+    "reported_pending_counts": [
+      0,
+      1,
+      0
+    ],
+    "nonempty_live_queue_at_injection_proved": false,
+    "scope": "Status samples do not pin a nonempty queue to injection; no live pending-queue clearing claim follows."
+  },
+  "known_limits": [
+    "The one valid pre-fault view remains valid; only post-epoch credit is prohibited.",
+    "Main ID0 is retired in that epoch; a fresh recovery Search may legitimately create a new ID0.",
+    "Raw presence does not establish exact internal Search input delivery.",
+    "No nonempty pendingqueue clearing/reconnect/fullmission/personaccuracy/coverage acceptance follows."
+  ],
+  "final_review_manifest": {
+    "path": "/tmp/cse180-depth10-F6-epoch-01-closed-review-20261203/final-review-manifest.json",
+    "sha256": "4059879ebdf499429fae5302868c8396e162e3b41396ce0b937278e49de4cf56"
+  },
+  "canonical_case_mutated": false,
+  "active_F4_read": false,
+  "acceptance_record_written": false,
+  "full_or_project_or_E7_or_person_accuracy_PASS_claimed": false
+}

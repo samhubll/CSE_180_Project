@@ -1,0 +1,17 @@
+{
+  "scope": "Exact actual source/CMake persistence only, no new build or runtime",
+  "actual_source_root": "/tmp/cse180-final-fault-prep-20261202",
+  "files": {
+    "depth_relay.cpp": {
+      "sha256": "db7f9675233af9eee1c5b29750ac85afd3f44b7b32e98690f4ffff764fd51008",
+      "byte_exact_to_actual": true
+    },
+    "CMakeLists.txt": {
+      "sha256": "f6f308b74a8b95ebe6102a5f4f1ec627e6e8156f5b80a175eeaee121f1c4bebf",
+      "byte_exact_to_actual": true
+    }
+  },
+  "actual_original_ELF_sha256": "d069ad1b71ad8d011e10b5cdfd60a241de1a75db00676da46e3c6a90b52c4cde",
+  "new_build_run": false,
+  "new_runtime_result": false
+}

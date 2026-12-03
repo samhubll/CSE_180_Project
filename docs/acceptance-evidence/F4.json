@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "gate_id": "F4",
+  "status": "PASS",
+  "source_identity": "9df914eff7fb3b392d304bee9d4e5b49290f95eeb15444d72a981e563c8bdb82",
+  "source_commit": "c32cf84864a8ad8a48832336a38c3f30cfcbf0c5",
+  "scenario_id": "failure-tf",
+  "observed_at_utc": "2026-12-03T11:51:46.413124Z",
+  "summary": "Actual private TF withholding;14 nonwarmup matched positives,2 independent same-buffer unavailable historical/finite diagnostic-latest witnesses corroborated by exact-source Search rejections;0old accepts;fresh confirmation and normal8/home recovery. Search uses separateTFbuffer; intentionally partial History remains nonpassing.",
+  "evidence": [
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/depth10-positive-historical-tf-validation-20261203.md",
+      "sha256": "f4fb681186c3925b2aa0625fd305251c8607173fd95ed05662559225e808db9f",
+      "bytes": 3365
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/data/depth10-positive-historical-tf-validation-20261203.json",
+      "sha256": "001e2090ff304d382827b7a9fd76fc6f4c1a7121f9a6f5cbb639654284fd8005",
+      "bytes": 35382
+    },
+    {
+      "path": "/tmp/cse180-depth10-F4-02-closed-review-20261203/review.json",
+      "sha256": "4ea0417fc615d4693f93548cdd45034755e0fbf5e07d8324b20cdddcb6f3a38a",
+      "bytes": 35167
+    },
+    {
+      "path": "/tmp/cse180-depth10-F4-armed-prephase-v3-static-20261203/depth10_F4_02/historical-assessment.json",
+      "sha256": "28984be637463298f9db97c937aa444b167310102505581230d2712174640b6d",
+      "bytes": 8257
+    }
+  ],
+  "metrics": {
+    "loss_or_failure_actually_injected": true,
+    "bounded_response": true,
+    "no_false_success": true,
+    "stopped": true,
+    "cleanup_verified": true,
+    "actual_matched_nonwarmup_positive_sources": 14,
+    "actual_strong_same_buffer_diagnostic_witnesses": 2,
+    "actual_old_positive_sources_accepted": 0,
+    "ordinary_recovery_views": 8,
+    "ordinary_recovery_home_xy_error_m": 0.0037585002862047076,
+    "ordinary_recovery_home_yaw_error_rad": 0.06527243064623334,
+    "Search_latest_lookup_performed": false,
+    "diagnostic_TF_buffer": "Independent History receiver; separate Search source-tagged rejection corroboration",
+    "scope": "Actualclosed F4 bounded missinghistoricalTF, no fullworkloadclaim; partial History remains false"
+  }
+}

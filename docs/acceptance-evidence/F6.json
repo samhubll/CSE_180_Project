@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "gate_id": "F6",
+  "status": "PASS",
+  "source_identity": "9df914eff7fb3b392d304bee9d4e5b49290f95eeb15444d72a981e563c8bdb82",
+  "source_commit": "c32cf84864a8ad8a48832336a38c3f30cfcbf0c5",
+  "scenario_id": "failure-localization",
+  "observed_at_utc": "2026-12-03T11:50:28.840546Z",
+  "summary": "Guarded real confirmed-track/home epoch fault: exact .8m/2wall private TF; home invalidated, archived track and empty DELETEALL, no post-epoch view/old-home return; stopped and normal8/home recovery; independent closed raw review. Pending queue at injection remains unverified.",
+  "evidence": [
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/depth10-positive-epoch-validation-20261203.md",
+      "sha256": "053070b630c80bbe21da974f8043d9f50db0b7721fa4403bb5e446bb68b90739",
+      "bytes": 4515
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/data/depth10-positive-epoch-validation-20261203.json",
+      "sha256": "6758b67c7b1daac1bbc036fa6673964d16031fdf5b9d0439a964e17be455e7aa",
+      "bytes": 7267
+    },
+    {
+      "path": "/tmp/cse180-depth10-F6-epoch-01-closed-review-20261203/final-review-manifest.json",
+      "sha256": "4059879ebdf499429fae5302868c8396e162e3b41396ce0b937278e49de4cf56",
+      "bytes": 14375
+    },
+    {
+      "path": "/tmp/cse180-depth10-F6-epoch-01-closed-review-20261203/raw-review.json",
+      "sha256": "a5209d8d221ce14c827b2dc47465e5d442ec81baab6755e9ef56cc953fbbe708",
+      "bytes": 8722
+    }
+  ],
+  "metrics": {
+    "loss_or_failure_actually_injected": true,
+    "bounded_response": true,
+    "no_false_success": true,
+    "stopped": true,
+    "cleanup_verified": true,
+    "guarded_real_confirmed_person": true,
+    "recorded_home_invalidated": true,
+    "actual_offset_m": 0.8,
+    "actual_window_wall_sec": 2,
+    "actual_mutated_transforms": 19,
+    "actual_postterminal_zero_sim_sec": 15.732,
+    "ordinary_recovery_views": 8,
+    "ordinary_recovery_home_xy_error_m": 0.0037506096549910833,
+    "ordinary_recovery_home_yaw_error_rad": 0.05011941210589832,
+    "nonempty_pending_queue_at_injection": "UNVERIFIED",
+    "main_pre_fault_views": 1,
+    "source": "ActualclosedF6review16assessor+12independent+32Nativechecks; nofull/personaccuracy/queueclaim"
+  }
+}

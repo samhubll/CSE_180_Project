@@ -1,7 +1,7 @@
 # Finish progress
 
 Current implementation: source `9df914ef…` with the operational10m localization
-depth limit. The latest observed matrix is **15/34PASS;19not passed**.
+depth limit. The latest observed matrix is **17/34PASS;17not passed**.
 `--full --evaluate-only` exited1/INCOMPLETE. No full mission has completed.
 A gate count is not a percentage of time remaining.
 
@@ -24,7 +24,9 @@ A gate count is not a percentage of time remaining.
    ├─ unreachable goal ............ passed independently checked retry
    └─ detector interruption ....... passed independently checked retry
    ↓
-[HERE] Positive depth loss, historical TF loss and localization-epoch fault
+[done] Historical TF loss and positive epoch/home/track/marker invalidation
+   ↓
+[HERE] Diagnose depth-loss recovery: actual unmatched depth, failed2/8views
    ↓
 [todo] Temporary obstacle and close-person diagnostic
    ↓
@@ -50,14 +52,14 @@ The covariance test above is not the positive localization-epoch test. Both faul
 | Navigation/scan/home | Current two-stop qualifiers completed16/16each and stopped/restored all7controller values. Home XY/yaw errors0.058535m/0.021945rad and0.080701m/0.035817rad. Independent credited Native maxima0.062381/0.055670m. These are short subsets. |
 | Motion contract and markers | Current A4/B2/B3/G4 evidence supports live inputs, measured bounded-motion source correctness, stable/reset snapshots, late C++subscribers and actual RViz/Gazebo rendering. [Scope and original flags](depth10-contract-motion-markers-20261203.md), [GUI evidence](depth10-gui-observation-20261203.md). |
 | Current basic faults | Service/SIGINT/clock/covariance passed closed review; F1/F2 passed the later retry. Original batch exit1 and interrupted History flags remain. [Original/firstfour record](depth10-basic-faults-validation-20261203.md), [retry record](depth10-f1-f2-retry-validation-20261203.md). F5/F7/F1/F2 acceptance is registered. |
-| Positive fault cases | A controlled frontal-person fixture is verified in Gazebo. Existing routeindex17 staging closed0 with intentional cancellation/0creditedviews, stopped/restored settings; two stationary source images each had a real person detection at0.871493 confidence and root inspected the full frontal image. The first depth-relay and historicalTF attempts stopped on validation startup problems; both failures are retained with no credit. The F3 variable fix passed9 pure checks; F4 startup synchronization passed4 mocks and its live retry is running. The guarded0.8m epoch case closed0 with all16assessorchecks true and an8-view/home recovery; independent raw review is pending. Staging earns no mission/fault acceptance credit. |
+| Positive fault cases | A controlled frontal-person fixture is verified in Gazebo. Existing routeindex17 staging closed0 with intentional cancellation/0creditedviews, stopped/restored settings; two stationary source images each had a real person detection at0.871493 confidence and root inspected the full frontal image. The first depth-relay and historicalTF attempts stopped on validation startup problems; both failures are retained with no credit. F4historicalTF and guardedF6positiveepoch cases passed independent closed review and normal8-view/home recovery. F3retry02 recorded nine real positive unmatched-depth rejections and expected main failure, but normal recovery failed2/8views with unmatched-depth/stale-view evidence; it remains nonpassing and is under diagnosis. Staging earns no mission/fault acceptance credit. |
 | Obstacle/close pair | Source-bound test preparation exists; fixtures have not been placed and no current runtime result is claimed. Close-pair merge attribution requires two genuine NNboxes with usable depth in two images. |
 | Coverage | Production remains74stops/592views. Nominal known-free misses remain3496cells/3.1464m², with continuous/3D/recognition limits. [Gap audit](coverage-gap-audit-20261203.md). Stop38/NW northern-fixture misses remain; neither75nor84stop proposal is adopted. Retained stop53 diagnostic is prepared, UNRUN. |
 | Full default search | **0completed.** [Parent attempt01](full-attempt01-background-depth-20261203.md) cancelled47/592 after2background-depth extras; actual failed score/cleanup retained. Fresh current full attempt pending. |
 | Combined added-person/second-start search | **0completed.** Locked five-person full scenario and legitimate second start remain required. No failed required case may be renamed diagnostic. |
 | Final PDF | Source/tooling exist; the actual completed full-mission table and final rendered/inspected PDF remain pending. |
 | Workspace package | Historical UNFINISHED six-package ZIP/extracted build is a checkpoint. The final report/package and new separate extracted build are pending. Validation evidence archives are separate. |
-| Final acceptance | Current interim15/34PASS,19not passed. Final fresh `bash scripts/acceptance.sh --full` remains required; all required failures or pending checks must keep its exit nonzero. |
+| Final acceptance | Current interim17/34PASS,17not passed. Final fresh `bash scripts/acceptance.sh --full` remains required; all required failures or pending checks must keep its exit nonzero. |
 
 The route is chosen from map/shelf geometry and measured conditional2.7–8m
 range, not person locations. The10m pixel-depth limit does not widen the range
@@ -86,6 +88,8 @@ committed and pushed to `origin/main`; raw logs, model blobs and generated
 archives remain ignored. Final oral explanation remains a separate student
 demonstration checklist and is never automatically certified.
 
-[Positive staging](depth10-positive-staging-20261203.md) and [two failed fault startups](depth10-positive-fault-startup-failures-20261203.md) are recorded separately. The localization-epoch case closed0 with an8-view/home recovery (0.003751m/0.050119rad); independent raw review is pending. F4retry02 is active and F3retry02 is next. No new acceptance pass is registered.
+[Positive staging](depth10-positive-staging-20261203.md) and [two failed fault startups](depth10-positive-fault-startup-failures-20261203.md) are recorded separately. The localization-epoch case closed0 with an8-view/home recovery (0.003751m/0.050119rad) and independent raw review. F4retry02 also passed closed review and8/home (0.003759m/0.065272rad). Their acceptance records are registered. F3retry02 closed1 after its recovery failed2/8; no F3pass is claimed. No movement owner remains while that capture is diagnosed.
 
-The source-query retirement race is fixed in the validation helpers with the original8-second bound and11pure regression checks. A4/B2/B3 final document hashes were rebound after an appended note invalidated their earlier hashes; actual measurements were unchanged and both interim matrices are retained. The latest evaluator exited1 with15/34PASS and19not passed. Postretry A4/stop10/actual7/default-scene checks passed; its broader stationary environment result1/startupTFrejection remains explicit.
+The source-query retirement race is fixed in the validation helpers with the original8-second bound and11pure regression checks. A4/B2/B3 final document hashes were rebound after an appended note invalidated their earlier hashes; actual measurements were unchanged and both interim matrices are retained. The latest evaluator exited1 with17/34PASS and17not passed. Postretry A4/stop10/actual7/default-scene checks passed; its broader stationary environment result1/startupTFrejection remains explicit.
+
+Current positive fault records: [historical TF](depth10-positive-historical-tf-validation-20261203.md) and [localization epoch](depth10-positive-epoch-validation-20261203.md). The latest evaluation is `/tmp/cse180-depth10-positive-tf-epoch-interim-acceptance-20261203/acceptance.json`, actualexit1/INCOMPLETE. It reuses the same-source build evidence; this is not the final fresh suite.

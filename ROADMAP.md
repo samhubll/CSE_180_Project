@@ -364,3 +364,7 @@ The current interim matrix is15/34PASS and19not passed, including actual same-so
 [current text roadmap](docs/finish-progress.md) marks the active step.
 
 Current9df closed fault evidence supports F1/F2/F5/F7: [firstfour and original failed wrapper](docs/depth10-basic-faults-validation-20261203.md), [successful F1/F2 retry](docs/depth10-f1-f2-retry-validation-20261203.md). The covariance result does not complete positive-epoch F6. Original batch1/partial flags and source-timing correction remain; positive faults, full missions, coverage, final report/archive and fresh full acceptance remain unverified.
+
+### Current positive-fault validation, December3
+
+F4historicalTF and F6guardedpositiveepoch passed current9df closed independent review with ordinary8-view/home recovery; [text progress](docs/finish-progress.md) and their linked measured records contain exact source/raw/Native/cleanup scope. The interim evaluator is17/34PASS,17not passed, actualexit1. F3retry02 main loss handling has nine genuine positive unmatched-depth witnesses, but its recovery failed2/8views; this is not a completed F3acceptance check. Raw diagnosis is ongoing. Full default/combined missions, residual coverage, final report/ZIP/extracted build and final fresh suite remain unverified.
