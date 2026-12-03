@@ -12,9 +12,9 @@ runs and use a new evidence path for each attempt.
 [done] Mission implementation and qualified short scan/home runs
 [done] Basic fault runs: service cancel, SIGINT, clock and covariance
    |
-   +--> YOU ARE HERE: full-default recording preflight; F5/F7 reviewed
+   +--> YOU ARE HERE: first full-default mission RUNNING; F5/F7 reviewed
    |
-[next] Full default mission: 74 stops / 592 views, scoring and home
+[running] Full default mission: 74 stops / 592 views, scoring and home
 [todo] Remaining positive-input and localization-epoch fault cases
 [todo] Obstacle response and close-person merge diagnostic
 [todo] Resolve or justify remaining coverage gaps
@@ -37,7 +37,7 @@ unit, preserving failures and keeping raw logs out of Git.
 | Build and scoped checks | Candidatea956b5b7 tests course alpha4=.2 alongside LFP after parent8a failed its second accuracy qualification. Fresh prescribed build/scoped checks passed217 Search tests and3 detector tests with one existing skip. Overall remains7/34 PASS,27 not passed. [Receipt](amcl-lfp-proposal-candidate.md). |
 | Perception | Source-time C++ implementation retained. This hour's side-on fixture missed; frontal fixture produced real finite localizations/stableID0 and a visible green RViz marker. Exact numerical/source-flag audit is being finalized; no full-mission claim. |
 | Transit, scan, return integration | Currenta956 passed both closed16-view/home short qualifications: credited Native xy maxima0.058115/0.064229m, all captures/source guards/stopped cleanup/actual7restore passed. [Measured record](amcl-lfp-proposal-repeated-short-validation-20261203.md). These sequential shorts prove no positive person, full route or complete coverage; earlier failures remain historical. |
-| Full default search | **0 completed**; complete route/person scoring/home evidence pending. |
+| Full default search | **0 completed**; [first full74/592 attempt](full-default-protocol-20261203.md) is running with raw/image/native/source recording. Outcome and one-to-one scoring pending. |
 | Combined unknown-person/second-home search | **0 completed**; declared five-person full run pending. |
 | Controlled fault scenarios | Currenta956 [four-case batch](basic-faults-a956-validation-20261203.md) passed closed review: F5 and both F7 methods, each with8-view/home recovery and actual seven-parameter readbacks. Covariance failed safely after one pre-injection view; positive epochF6 and other fault groups remain unverified. |
 | Obstacle and close-pair scenarios | Required observed checks pending. |
