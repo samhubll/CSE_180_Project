@@ -1,0 +1,326 @@
+{
+  "schema_version": 1,
+  "scope": "CLOSED fullv15 startup attempt01 failure preservation; no formal full raw audit or PASS",
+  "source_identity": "9df914eff7fb3b392d304bee9d4e5b49290f95eeb15444d72a981e563c8bdb82",
+  "classification": "SUPERVISOR_STARTUP_LOG_PATH_FAILURE",
+  "full_mission_PASS": false,
+  "actual_root_tool_session": 76366,
+  "actual_root_tool_exit_reported_by_root": 12,
+  "actual_root_exit_receipt": {
+    "path": "/tmp/cse180-validation/20261203-full-default74-depth10-01-root.exit",
+    "bytes": 3,
+    "sha256": "a1fb50e6c86fae1679ef3351296fd6713411a08cf8dd1790a4fd05fae8688164"
+  },
+  "actual_driver_exit": 12,
+  "actual_outside_owner_exit": 12,
+  "outside_owner_survivors": 0,
+  "driver_reason": "Timeout: actual current Search depth10 startup configuration",
+  "driver_interrupted": null,
+  "cancellation_scope": "Root did not request cancellation; supervisor cleanup sent TERM after its own startup guard timeout; Search reported SIGINT_or_SIGTERM",
+  "mission": {
+    "status": "cancelled",
+    "reason": "SIGINT_or_SIGTERM",
+    "mode": "full",
+    "wall_duration": 6.307188272,
+    "sim_duration": 0.0,
+    "views_completed": 0,
+    "views_required": 592,
+    "waypoints_required": 74,
+    "actions": [],
+    "home_recorded": false,
+    "home_navigation_action_succeeded": false,
+    "stopped": true,
+    "cleanup": {
+      "cancellation_responses_received": true,
+      "nav2_parameters_restored": true,
+      "worker_reaped": true
+    },
+    "start_sim_ns": 0,
+    "end_sim_ns": 362316000000
+  },
+  "missed_views": 592,
+  "mission_action_started_event_count": 0,
+  "log_path_proof": {
+    "capture_source": {
+      "path": "/tmp/cse180-full-default-v15-depth10-lineage-20261203/runner/capture.rb",
+      "bytes": 53229,
+      "sha256": "eb12011983c235b5ecf4d36c3c181af15bf4dd5d3a265c85d931b563e4f7dce4"
+    },
+    "startup_check_lines": [
+      574,
+      575,
+      576
+    ],
+    "final_check_lines": [
+      738,
+      739
+    ],
+    "wrong_inspected_owner_log": {
+      "path": "/tmp/cse180-validation/20261203-full-default74-depth10-01/owners/mission/launch.log",
+      "bytes": 342,
+      "sha256": "a1cf7c9339df1c0e8ce426c964bbd6ad035cba34c09102a595ccb17bbdd35db5"
+    },
+    "wrong_log_contains_required_depth_literal": false,
+    "actual_Search_log": {
+      "path": "/tmp/cse180-validation/20261203-full-default74-depth10-01/mission.json.mission.log",
+      "bytes": 4936,
+      "sha256": "11bbf925e198de76d7ff63c0a97c83d81a380a8e9228fc3d481cdcd9dae61636"
+    },
+    "actual_Search_log_contains_required_depth_literal": true,
+    "actual_startup_witness": [
+      "[INFO] [1796326757.155676829] [search]: Perception ready; mission_mode selects perception/full/smoke. depth tolerance=0.020s, max age=5.0s; depth history <=160 frames/8s; usable depth=0.3..10.0m; merge=0.6m, confirm=2 distinct images"
+    ],
+    "wrapper_source": {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/scripts/run-mission.sh",
+      "bytes": 4425,
+      "sha256": "f67f00d9cc9d26d4729f2d080020d17f107dce3bc6b5e015d61d71f492c576b5"
+    },
+    "wrapper_redirect_line": 91,
+    "required_literal": "usable depth=0.3..10.0m",
+    "source_cleanup_sends_owned_TERM_lines": [
+      608,
+      609,
+      615,
+      616,
+      617
+    ],
+    "no_claim_that_correct_log_was_available_before_any_specific_deadline": true
+  },
+  "actual_job_exits": {
+    "bag": {
+      "owner_process_exit": 0,
+      "final_exit": 0,
+      "live_survivors": 0,
+      "owner_still_verified_alive": null
+    },
+    "native": {
+      "owner_process_exit": 1,
+      "final_exit": 1,
+      "live_survivors": 0,
+      "owner_still_verified_alive": null
+    },
+    "cohort": {
+      "owner_process_exit": 1,
+      "final_exit": 1,
+      "live_survivors": 0,
+      "owner_still_verified_alive": null
+    },
+    "camera": {
+      "owner_process_exit": 1,
+      "final_exit": 1,
+      "live_survivors": 0,
+      "owner_still_verified_alive": null
+    },
+    "mission": {
+      "owner_process_exit": 143,
+      "final_exit": 143,
+      "live_survivors": 0,
+      "owner_still_verified_alive": null
+    },
+    "stopped-odom": {
+      "owner_process_exit": 0,
+      "final_exit": 0,
+      "live_survivors": 0,
+      "owner_still_verified_alive": null
+    }
+  },
+  "aggregate_original_checks": {
+    "source_identity_unchanged": true,
+    "collector_sources_and_binaries_unchanged": true,
+    "compression_profile_artifacts_unchanged": true,
+    "installed_goal_checker_artifacts_unchanged": true,
+    "initializer_description_upstream_and_saved_world_review_unchanged": true,
+    "reviewed_smoke_and_scenario_context_unchanged": true,
+    "independent_full_default_context_artifacts_unchanged": true,
+    "actual_effective_depth10_startup": false,
+    "persistent_detector_preserved": true,
+    "actual_post_terminal_seven_parameter_readback": false,
+    "actual_post_terminal_ten_wall_stopped_odometry": true,
+    "mission": false,
+    "native": false,
+    "camera": false,
+    "history_closure": false,
+    "representative_source_cohort": false,
+    "bag": false,
+    "owned_cleanup": false
+  },
+  "aggregate_verification_errors": [
+    {
+      "check": "actual_effective_depth10_startup",
+      "error": "Actual Search startup maxdepth10 missing"
+    },
+    {
+      "check": "actual_post_terminal_seven_parameter_readback",
+      "error": "No such file or directory @ rb_sysopen - /tmp/cse180-validation/20261203-full-default74-depth10-01/parameter-restoration-check.json"
+    },
+    {
+      "check": "mission",
+      "error": "Mission did not complete all requested views"
+    },
+    {
+      "check": "native",
+      "error": "Native recording incomplete or failed"
+    },
+    {
+      "check": "camera",
+      "error": "Camera recording incomplete/empty/budgeted/dropped"
+    },
+    {
+      "check": "history_closure",
+      "error": "History closure missing/explicitly partial/unreaped"
+    },
+    {
+      "check": "representative_source_cohort",
+      "error": "Representative cohort partial/failed"
+    },
+    {
+      "check": "bag",
+      "error": "Bag global interval does not cover mission"
+    },
+    {
+      "check": "owned_cleanup",
+      "error": "Nonzero native process exit"
+    }
+  ],
+  "aggregate_postterminal_errors": [
+    "Original runtime seven-parameter snapshot missing"
+  ],
+  "native_original": {
+    "pass": false,
+    "recording_checks_pass": false,
+    "collection_completed": false,
+    "interrupted": false,
+    "interruption_signal": 0,
+    "stop_reason": "invalid_or_stale_mission_interval",
+    "mission_interval_covered": false,
+    "recorded_samples": 4465,
+    "mission_status": "unobserved"
+  },
+  "camera_original": {
+    "recording_only_pass": false,
+    "collection_completed": true,
+    "interrupted": false,
+    "interruption_signal": 0,
+    "end_reason": "matching_new_mission_terminal_and_wall_tail",
+    "recording_status": "complete_without_captured_images",
+    "captured_images": 0,
+    "captured_empty_images": 0,
+    "captured_nonempty_images": 0,
+    "dropped_by_reason": {}
+  },
+  "history_original": {
+    "pass": false,
+    "collection_completed": false,
+    "interrupted": true,
+    "interruption_signal": 15,
+    "a4_contract_pass": true,
+    "b3_motion_source_contract_pass": false,
+    "b3_acceptance_gate_pass_claimed": false,
+    "all_inputs_available": false,
+    "production_no_fake_points_verified": false,
+    "collection_wall_sec": 113.815091581,
+    "planned_collection_wall_sec": 1800.0
+  },
+  "history_closure_original": {
+    "protocol": "full-history-closure-v1",
+    "cohort_start_monotonic_sec": 156854.529315094,
+    "declared_minimum_wall_sec": 1800.0,
+    "declared_deadline_monotonic_sec": 158654.529315094,
+    "closure_entered_monotonic_sec": 156968.981080207,
+    "closure_finished_monotonic_sec": 156970.604924167,
+    "waited_wall_sec": 1.6238439599983394,
+    "observed_elapsed_wall_sec": 116.07560907301377,
+    "declared_duration_observed_before_signal": false,
+    "finalization_grace_sec": 30.0,
+    "partial_termination_requested": true,
+    "termination_signal": "TERM",
+    "signal_requested_monotonic_sec": 156968.982438167,
+    "termination_reason": "mission_terminal_cancelled_intentional_partial",
+    "explicit_driver_interruption": null,
+    "mission_terminal_status": "cancelled",
+    "intentional_failed_mission_partial": true,
+    "cohort_exit_observed": 1,
+    "owner_still_alive": false,
+    "collector_metadata_rewritten": false,
+    "missing_counts_overridden": false,
+    "collection_or_acceptance_pass_claimed": false,
+    "actual_mission_terminal_evidence": {
+      "status": "cancelled",
+      "path": "/tmp/cse180-validation/20261203-full-default74-depth10-01/mission.json",
+      "sha256": "ddb8d24d1cd366f78a87aaf4472e271e35b277694070059769ff1dce98a2d8cf",
+      "source_identity": "9df914eff7fb3b392d304bee9d4e5b49290f95eeb15444d72a981e563c8bdb82",
+      "mission_owner_closed_before_read": true
+    }
+  },
+  "postterminal_stop": {
+    "original_pass": true,
+    "recorded_samples": 223,
+    "collection_wall_sec": 10.002108572,
+    "source_span_sim_sec": 8.1,
+    "maximum_abs_twist_component": 3.9341358401424866e-18,
+    "all_samples_after_mission_terminal": true
+  },
+  "clock_jump": {
+    "first_progress": {
+      "utc": "2026-12-03T13:19:49Z",
+      "wall_elapsed_sec": 0.008814147004159167,
+      "completed_view_event_pairs": 0,
+      "requested_views": 592,
+      "native_bytes": 0,
+      "positive_source_images": 0,
+      "job_exits": {
+        "bag": null
+      },
+      "mission_rc": null
+    },
+    "second_progress": {
+      "utc": "2026-12-03T19:38:40Z",
+      "wall_elapsed_sec": 66.40783552400535,
+      "completed_view_event_pairs": 0,
+      "requested_views": 592,
+      "native_bytes": 872448,
+      "positive_source_images": 0,
+      "job_exits": {
+        "bag": null,
+        "native": null,
+        "cohort": null,
+        "camera": null,
+        "mission": null
+      },
+      "mission_rc": null
+    },
+    "UTC_seconds_between_entries": 22731.0,
+    "monotonic_seconds_between_entries": 66.39902137700119,
+    "cause": "UNPROVED",
+    "causal_need_for_logpath_diagnosis": false
+  },
+  "no_SQL_or_conversion": true,
+  "no_live_postattempt_health_or_future_attempt_read": true,
+  "production_and_capture_sources_unchanged_by_review": true,
+  "no_acceptance_PASS_record_created": true,
+  "frozen_failure_manifest": {
+    "path": "/tmp/cse180-depth10-full-startup-attempt01-closed-review-20261203/final-review-manifest.json",
+    "bytes": 25748,
+    "sha256": "f84931935e4f0d1e17be41742ae12fdd14168a5729789bc8f80def654fc673b5"
+  },
+  "closure": {
+    "scope": "Independent CLOSED fullv15startupattempt01 only; no active health or future attempt selected",
+    "utc": "2026-12-03T19:42:33.267358+00:00",
+    "job_receipts_match": true,
+    "actual_full_driver_exit": 12,
+    "selected_inodes": 111,
+    "selected_writable_FDs": [],
+    "inspection_errors": [],
+    "closed_guard_pass": true,
+    "SQL_opened": false,
+    "exact_retired_token_count": 709,
+    "full_before_receipt": {
+      "path": "/tmp/cse180-depth10-full-startup-attempt01-closed-review-20261203/closure-before.json",
+      "sha256": "a3efe0d528e8598b12bddecd7988ea07e63921ecdf60763114bd5b16662b6997"
+    },
+    "full_after_receipt": {
+      "path": "/tmp/cse180-depth10-full-startup-attempt01-closed-review-20261203/closure-after.json",
+      "sha256": "a0a3fc4b796cdc2e42550e0a0ceb2a8ef4b2f176c867f87b29bc21d83b3038aa"
+    }
+  }
+}
