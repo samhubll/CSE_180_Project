@@ -1,0 +1,24 @@
+{
+  "declared_utc": "2026-12-03T12:00:59.703137+00:00",
+  "scope": "Prospective30wallstationaryheadertransportcomparison only; no detector/person/fullmission reliabilityclaim",
+  "source_context": "9df914eff7fb3b392d304bee9d4e5b49290f95eeb15444d72a981e563c8bdb82",
+  "duration_wall_sec": 30,
+  "topics": [
+    "/rgbd_camera/depth_image",
+    "/rgbd_camera/image"
+  ],
+  "profiles": [
+    "BE5",
+    "BE50",
+    "R5",
+    "R50"
+  ],
+  "candidate_target_before_run": {
+    "profile": "R50",
+    "minimum_common_source_window_fraction_of_observed_union": 0.99,
+    "minimum_source_span_rate_sim_hz": 9.0,
+    "maximum_forward_header_gap_sim_sec": 0.21,
+    "invalid_or_wrong_frame_or_overflow": 0
+  },
+  "comparison_plan": "Comparematchedcommon source window for all readers, report rawcounts/headergaps/age/QoS; observedunion isnotcompletepublishertruth. A lightweightgenericprobe doesnotreproduceSearchtyped/executorworkload. Noactualrunhasstarted; noPASSifmissinginputs orunmatchedpublisher."
+}

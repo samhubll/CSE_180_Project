@@ -1,0 +1,1 @@
+{"ROS_initialized":false,"application_pixel_copies":0,"profiles":["BE5","BE50","R5","R50"],"serialized_header_only":true,"source_sha256":"b1ece85e489d64043649b9af8ba6ec45db589beba1d6cd99bb536656e693a754","topics":["/rgbd_camera/depth_image","/rgbd_camera/image"]}

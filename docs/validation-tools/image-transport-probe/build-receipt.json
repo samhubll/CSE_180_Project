@@ -1,0 +1,79 @@
+{
+  "scope": "Standalone build and pre-ROS-only tests; no live ROS initialization by preparing agent",
+  "files": [
+    {
+      "path": "/tmp/cse180-depth10-qos-header-compare-20261203/qos_header_compare.cpp",
+      "bytes": 10198,
+      "sha256": "b1ece85e489d64043649b9af8ba6ec45db589beba1d6cd99bb536656e693a754"
+    },
+    {
+      "path": "/tmp/cse180-depth10-qos-header-compare-20261203/CMakeLists.txt",
+      "bytes": 650,
+      "sha256": "31354d02c1412026aa7222d2a9abe49184a0345d4210e993012a27c8abbd5e2e"
+    },
+    {
+      "path": "/tmp/cse180-depth10-qos-header-compare-20261203/build/qos_header_compare",
+      "bytes": 261512,
+      "sha256": "d823d38fe64a021c5b89fbc27e6b5a9155c5297b3766de017c3765615cb2fd11"
+    },
+    {
+      "path": "/tmp/cse180-depth10-qos-header-compare-20261203/configure.log",
+      "bytes": 971,
+      "sha256": "86aed22d3473e3a4358d821d3f5d2a38508d0e6a80ad21e767aef83179ca9fc7"
+    },
+    {
+      "path": "/tmp/cse180-depth10-qos-header-compare-20261203/configure.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-depth10-qos-header-compare-20261203/build.log",
+      "bytes": 174,
+      "sha256": "6f6c75a1b735e536cb285cdee82335a944c645ce47f160a9ef3fe9721e20c711"
+    },
+    {
+      "path": "/tmp/cse180-depth10-qos-header-compare-20261203/build.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-depth10-qos-header-compare-20261203/self-test.json",
+      "bytes": 50,
+      "sha256": "5230621a38c01c845387d944b170260174bcb67c8d4879da2a1373e6d476e774"
+    },
+    {
+      "path": "/tmp/cse180-depth10-qos-header-compare-20261203/self-test.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/tmp/cse180-depth10-qos-header-compare-20261203/capabilities.json",
+      "bytes": 264,
+      "sha256": "385eae257ad2c9dc5bd58aa2406ff1a920b539fce8e695f6eac83bf387bf16cc"
+    }
+  ],
+  "build_exit": 0,
+  "self_test": {
+    "ROS_initialized": false,
+    "checks": 11,
+    "pass": true
+  },
+  "capabilities": {
+    "ROS_initialized": false,
+    "application_pixel_copies": 0,
+    "profiles": [
+      "BE5",
+      "BE50",
+      "R5",
+      "R50"
+    ],
+    "serialized_header_only": true,
+    "source_sha256": "b1ece85e489d64043649b9af8ba6ec45db589beba1d6cd99bb536656e693a754",
+    "topics": [
+      "/rgbd_camera/depth_image",
+      "/rgbd_camera/image"
+    ]
+  },
+  "live_run_by_preparing_agent": false,
+  "source_and_ELF_frozen": true
+}

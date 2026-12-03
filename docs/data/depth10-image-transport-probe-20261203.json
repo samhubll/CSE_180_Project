@@ -1,0 +1,459 @@
+{
+  "scope": "Independent CLOSED30wallstationary generic serialized HEADER comparison only; no Search workload/causal/efficacy claim",
+  "source_identity": "9df914eff7fb3b392d304bee9d4e5b49290f95eeb15444d72a981e563c8bdb82",
+  "actual_collection_wall_sec": 30.003028187,
+  "collection_completed": true,
+  "interrupted": false,
+  "rows": [
+    {
+      "topic": "/rgbd_camera/depth_image",
+      "profile": "BE5",
+      "callbacks": 267,
+      "distinct_sources": 267,
+      "first_source_ns": 22140201000000,
+      "last_source_ns": 22166802000000,
+      "source_span_sim_sec": 26.601000000000003,
+      "source_span_rate_hz": 9.99962407428292,
+      "wall_rate_hz": 8.899417252215905,
+      "maximum_forward_header_gap_sim_sec": 0.10200000000000001,
+      "first_callback_wall_sec": 2.782888518,
+      "last_callback_wall_sec": 29.910853606,
+      "arrival_age_sim_sec": {
+        "count": 267,
+        "maximum": 0.048,
+        "median": 0.018000000000000002,
+        "minimum": 0.006,
+        "p95": 0.030000000000000002
+      },
+      "source_clock_lag_max_sim_sec": 0.048,
+      "invalid_header": 0,
+      "unexpected_frame": 0,
+      "sample_limit_overflow": 0,
+      "duplicates": 0,
+      "reordered": 0,
+      "clock_unavailable": 0,
+      "actual_subscription_qos": {
+        "depth": 5,
+        "durability": "volatile",
+        "history": "keep_last",
+        "reliability": "best_effort"
+      },
+      "matched_publisher_count": 1,
+      "common_window_distinct": 267,
+      "common_window_observed_union": 267,
+      "common_window_fraction_of_observed_union": 1.0,
+      "requested_actual_QoS_matches": true,
+      "R50_predeclared_candidate_criterion_pass": null
+    },
+    {
+      "topic": "/rgbd_camera/depth_image",
+      "profile": "BE50",
+      "callbacks": 267,
+      "distinct_sources": 267,
+      "first_source_ns": 22140201000000,
+      "last_source_ns": 22166802000000,
+      "source_span_sim_sec": 26.601000000000003,
+      "source_span_rate_hz": 9.99962407428292,
+      "wall_rate_hz": 8.89925642737548,
+      "maximum_forward_header_gap_sim_sec": 0.10200000000000001,
+      "first_callback_wall_sec": 2.781492691,
+      "last_callback_wall_sec": 29.910559492,
+      "arrival_age_sim_sec": {
+        "count": 267,
+        "maximum": 0.048,
+        "median": 0.018000000000000002,
+        "minimum": 0.006,
+        "p95": 0.030000000000000002
+      },
+      "source_clock_lag_max_sim_sec": 0.048,
+      "invalid_header": 0,
+      "unexpected_frame": 0,
+      "sample_limit_overflow": 0,
+      "duplicates": 0,
+      "reordered": 0,
+      "clock_unavailable": 0,
+      "actual_subscription_qos": {
+        "depth": 50,
+        "durability": "volatile",
+        "history": "keep_last",
+        "reliability": "best_effort"
+      },
+      "matched_publisher_count": 1,
+      "common_window_distinct": 267,
+      "common_window_observed_union": 267,
+      "common_window_fraction_of_observed_union": 1.0,
+      "requested_actual_QoS_matches": true,
+      "R50_predeclared_candidate_criterion_pass": null
+    },
+    {
+      "topic": "/rgbd_camera/depth_image",
+      "profile": "R5",
+      "callbacks": 268,
+      "distinct_sources": 268,
+      "first_source_ns": 22140102000000,
+      "last_source_ns": 22166802000000,
+      "source_span_sim_sec": 26.700000000000003,
+      "source_span_rate_hz": 9.999999999999998,
+      "wall_rate_hz": 8.932578405401978,
+      "maximum_forward_header_gap_sim_sec": 0.10200000000000001,
+      "first_callback_wall_sec": 2.791627862,
+      "last_callback_wall_sec": 29.910282055,
+      "arrival_age_sim_sec": {
+        "count": 268,
+        "maximum": 0.14100000000000001,
+        "median": 0.018000000000000002,
+        "minimum": 0.006,
+        "p95": 0.030000000000000002
+      },
+      "source_clock_lag_max_sim_sec": 0.14100000000000001,
+      "invalid_header": 0,
+      "unexpected_frame": 0,
+      "sample_limit_overflow": 0,
+      "duplicates": 0,
+      "reordered": 0,
+      "clock_unavailable": 0,
+      "actual_subscription_qos": {
+        "depth": 5,
+        "durability": "volatile",
+        "history": "keep_last",
+        "reliability": "reliable"
+      },
+      "matched_publisher_count": 1,
+      "common_window_distinct": 267,
+      "common_window_observed_union": 267,
+      "common_window_fraction_of_observed_union": 1.0,
+      "requested_actual_QoS_matches": true,
+      "R50_predeclared_candidate_criterion_pass": null
+    },
+    {
+      "topic": "/rgbd_camera/depth_image",
+      "profile": "R50",
+      "callbacks": 268,
+      "distinct_sources": 268,
+      "first_source_ns": 22140102000000,
+      "last_source_ns": 22166802000000,
+      "source_span_sim_sec": 26.700000000000003,
+      "source_span_rate_hz": 9.999999999999998,
+      "wall_rate_hz": 8.932570750240309,
+      "maximum_forward_header_gap_sim_sec": 0.10200000000000001,
+      "first_callback_wall_sec": 2.791273103,
+      "last_callback_wall_sec": 29.909955112,
+      "arrival_age_sim_sec": {
+        "count": 268,
+        "maximum": 0.14100000000000001,
+        "median": 0.018000000000000002,
+        "minimum": 0.006,
+        "p95": 0.030000000000000002
+      },
+      "source_clock_lag_max_sim_sec": 0.14100000000000001,
+      "invalid_header": 0,
+      "unexpected_frame": 0,
+      "sample_limit_overflow": 0,
+      "duplicates": 0,
+      "reordered": 0,
+      "clock_unavailable": 0,
+      "actual_subscription_qos": {
+        "depth": 50,
+        "durability": "volatile",
+        "history": "keep_last",
+        "reliability": "reliable"
+      },
+      "matched_publisher_count": 1,
+      "common_window_distinct": 267,
+      "common_window_observed_union": 267,
+      "common_window_fraction_of_observed_union": 1.0,
+      "requested_actual_QoS_matches": true,
+      "R50_predeclared_candidate_criterion_pass": true
+    },
+    {
+      "topic": "/rgbd_camera/image",
+      "profile": "BE5",
+      "callbacks": 264,
+      "distinct_sources": 264,
+      "first_source_ns": 22140501000000,
+      "last_source_ns": 22166802000000,
+      "source_span_sim_sec": 26.301000000000002,
+      "source_span_rate_hz": 9.999619786319911,
+      "wall_rate_hz": 8.799242277889118,
+      "maximum_forward_header_gap_sim_sec": 0.10200000000000001,
+      "first_callback_wall_sec": 3.070402432,
+      "last_callback_wall_sec": 29.915061918,
+      "arrival_age_sim_sec": {
+        "count": 264,
+        "maximum": 0.039,
+        "median": 0.018000000000000002,
+        "minimum": 0.006,
+        "p95": 0.030000000000000002
+      },
+      "source_clock_lag_max_sim_sec": 0.039,
+      "invalid_header": 0,
+      "unexpected_frame": 0,
+      "sample_limit_overflow": 0,
+      "duplicates": 0,
+      "reordered": 0,
+      "clock_unavailable": 0,
+      "actual_subscription_qos": {
+        "depth": 5,
+        "durability": "volatile",
+        "history": "keep_last",
+        "reliability": "best_effort"
+      },
+      "matched_publisher_count": 1,
+      "common_window_distinct": 264,
+      "common_window_observed_union": 264,
+      "common_window_fraction_of_observed_union": 1.0,
+      "requested_actual_QoS_matches": true,
+      "R50_predeclared_candidate_criterion_pass": null
+    },
+    {
+      "topic": "/rgbd_camera/image",
+      "profile": "BE50",
+      "callbacks": 264,
+      "distinct_sources": 264,
+      "first_source_ns": 22140501000000,
+      "last_source_ns": 22166802000000,
+      "source_span_sim_sec": 26.301000000000002,
+      "source_span_rate_hz": 9.999619786319911,
+      "wall_rate_hz": 8.799236345661503,
+      "maximum_forward_header_gap_sim_sec": 0.10200000000000001,
+      "first_callback_wall_sec": 3.070383928,
+      "last_callback_wall_sec": 29.915025266,
+      "arrival_age_sim_sec": {
+        "count": 264,
+        "maximum": 0.039,
+        "median": 0.018000000000000002,
+        "minimum": 0.006,
+        "p95": 0.030000000000000002
+      },
+      "source_clock_lag_max_sim_sec": 0.039,
+      "invalid_header": 0,
+      "unexpected_frame": 0,
+      "sample_limit_overflow": 0,
+      "duplicates": 0,
+      "reordered": 0,
+      "clock_unavailable": 0,
+      "actual_subscription_qos": {
+        "depth": 50,
+        "durability": "volatile",
+        "history": "keep_last",
+        "reliability": "best_effort"
+      },
+      "matched_publisher_count": 1,
+      "common_window_distinct": 264,
+      "common_window_observed_union": 264,
+      "common_window_fraction_of_observed_union": 1.0,
+      "requested_actual_QoS_matches": true,
+      "R50_predeclared_candidate_criterion_pass": null
+    },
+    {
+      "topic": "/rgbd_camera/image",
+      "profile": "R5",
+      "callbacks": 265,
+      "distinct_sources": 265,
+      "first_source_ns": 22140402000000,
+      "last_source_ns": 22166802000000,
+      "source_span_sim_sec": 26.400000000000002,
+      "source_span_rate_hz": 10.0,
+      "wall_rate_hz": 8.832561819363068,
+      "maximum_forward_header_gap_sim_sec": 0.10200000000000001,
+      "first_callback_wall_sec": 3.087995306,
+      "last_callback_wall_sec": 29.91474132,
+      "arrival_age_sim_sec": {
+        "count": 265,
+        "maximum": 0.129,
+        "median": 0.018000000000000002,
+        "minimum": 0.006,
+        "p95": 0.030000000000000002
+      },
+      "source_clock_lag_max_sim_sec": 0.129,
+      "invalid_header": 0,
+      "unexpected_frame": 0,
+      "sample_limit_overflow": 0,
+      "duplicates": 0,
+      "reordered": 0,
+      "clock_unavailable": 0,
+      "actual_subscription_qos": {
+        "depth": 5,
+        "durability": "volatile",
+        "history": "keep_last",
+        "reliability": "reliable"
+      },
+      "matched_publisher_count": 1,
+      "common_window_distinct": 264,
+      "common_window_observed_union": 264,
+      "common_window_fraction_of_observed_union": 1.0,
+      "requested_actual_QoS_matches": true,
+      "R50_predeclared_candidate_criterion_pass": null
+    },
+    {
+      "topic": "/rgbd_camera/image",
+      "profile": "R50",
+      "callbacks": 265,
+      "distinct_sources": 265,
+      "first_source_ns": 22140402000000,
+      "last_source_ns": 22166802000000,
+      "source_span_sim_sec": 26.400000000000002,
+      "source_span_rate_hz": 10.0,
+      "wall_rate_hz": 8.832556522058379,
+      "maximum_forward_header_gap_sim_sec": 0.10200000000000001,
+      "first_callback_wall_sec": 3.087953184,
+      "last_callback_wall_sec": 29.914703056,
+      "arrival_age_sim_sec": {
+        "count": 265,
+        "maximum": 0.129,
+        "median": 0.018000000000000002,
+        "minimum": 0.006,
+        "p95": 0.030000000000000002
+      },
+      "source_clock_lag_max_sim_sec": 0.129,
+      "invalid_header": 0,
+      "unexpected_frame": 0,
+      "sample_limit_overflow": 0,
+      "duplicates": 0,
+      "reordered": 0,
+      "clock_unavailable": 0,
+      "actual_subscription_qos": {
+        "depth": 50,
+        "durability": "volatile",
+        "history": "keep_last",
+        "reliability": "reliable"
+      },
+      "matched_publisher_count": 1,
+      "common_window_distinct": 264,
+      "common_window_observed_union": 264,
+      "common_window_fraction_of_observed_union": 1.0,
+      "requested_actual_QoS_matches": true,
+      "R50_predeclared_candidate_criterion_pass": true
+    }
+  ],
+  "topics": [
+    {
+      "topic": "/rgbd_camera/depth_image",
+      "first_common_source_ns": 22140201000000,
+      "last_common_source_ns": 22166802000000,
+      "common_window_span_sim_sec": 26.601000000000003,
+      "common_window_observed_union": 267,
+      "full_window_observed_union": 268,
+      "compatible_sole_reliable_volatile_publisher": true,
+      "actual_publishers": [
+        {
+          "namespace": "/",
+          "node": "bridge_gz_ros_camera_depth",
+          "offered_qos": {
+            "depth": 0,
+            "durability": "volatile",
+            "history": "other",
+            "reliability": "reliable"
+          },
+          "type": "sensor_msgs/msg/Image"
+        }
+      ],
+      "all_four_common_window_source_sets_identical": true,
+      "R50_predeclared_criterion_pass": true
+    },
+    {
+      "topic": "/rgbd_camera/image",
+      "first_common_source_ns": 22140501000000,
+      "last_common_source_ns": 22166802000000,
+      "common_window_span_sim_sec": 26.301000000000002,
+      "common_window_observed_union": 264,
+      "full_window_observed_union": 265,
+      "compatible_sole_reliable_volatile_publisher": true,
+      "actual_publishers": [
+        {
+          "namespace": "/",
+          "node": "bridge_gz_ros_camera_image",
+          "offered_qos": {
+            "depth": 0,
+            "durability": "volatile",
+            "history": "other",
+            "reliability": "reliable"
+          },
+          "type": "sensor_msgs/msg/Image"
+        }
+      ],
+      "all_four_common_window_source_sets_identical": true,
+      "R50_predeclared_criterion_pass": true
+    }
+  ],
+  "R50_predeclared_target_met_both_topics": true,
+  "actual_common_window_reliable_delivery_improvement_observed": false,
+  "Search_QoS_fault_cause_proven": false,
+  "Search_runtime_efficacy_proven": false,
+  "no_QoS_change_justified_by_this_comparison_alone": true,
+  "application_pixel_copies": 0,
+  "image_deserialization": false,
+  "criterion": {
+    "declared_utc": "2026-12-03T12:00:59.703137+00:00",
+    "scope": "Prospective30wallstationaryheadertransportcomparison only; no detector/person/fullmission reliabilityclaim",
+    "source_context": "9df914eff7fb3b392d304bee9d4e5b49290f95eeb15444d72a981e563c8bdb82",
+    "duration_wall_sec": 30,
+    "topics": [
+      "/rgbd_camera/depth_image",
+      "/rgbd_camera/image"
+    ],
+    "profiles": [
+      "BE5",
+      "BE50",
+      "R5",
+      "R50"
+    ],
+    "candidate_target_before_run": {
+      "profile": "R50",
+      "minimum_common_source_window_fraction_of_observed_union": 0.99,
+      "minimum_source_span_rate_sim_hz": 9.0,
+      "maximum_forward_header_gap_sim_sec": 0.21,
+      "invalid_or_wrong_frame_or_overflow": 0
+    },
+    "comparison_plan": "Comparematchedcommon source window for all readers, report rawcounts/headergaps/age/QoS; observedunion isnotcompletepublishertruth. A lightweightgenericprobe doesnotreproduceSearchtyped/executorworkload. Noactualrunhasstarted; noPASSifmissinginputs orunmatchedpublisher."
+  },
+  "limitations": [
+    "Different QoS readers share a lightweight process; this does not reproduce Search executor workload.",
+    "Observed header union is not a complete publisher ground-truth count; common-window comparison excludes endpoint startup skew.",
+    "Arrival age uses this node's ROS clock at callback, not Search callback or later processing time.",
+    "Reliability policy is not a promise of zero loss; no robot motion or navigation is issued.",
+    "All tested readers matched the observed common-window union; raw endpoint-skew count differences are not a reliability advantage.",
+    "The union can miss messages that all readers missed; it is not complete publisher truth."
+  ],
+  "inputs": [
+    {
+      "path": "/tmp/cse180-validation/20261203-depth10-qos-header-compare-01.json",
+      "bytes": 63790,
+      "sha256": "12b51a465ada79d784ec7a2f20bde9117423d5a3f4b85d5ae27d648f43370548"
+    },
+    {
+      "path": "/tmp/cse180-depth10-qos-comparison-criterion-20261203.json",
+      "bytes": 995,
+      "sha256": "31d62357ce76119ec39896da91357c0c34dcf99c000f8ca24d027b7eea3606cb"
+    },
+    {
+      "path": "/tmp/cse180-depth10-image-transport-probe-review-20261203/closed-guard.json",
+      "bytes": 957,
+      "sha256": "6380a51ff9f65b7d956f057e3925aa848e24052093e2af95a25a73da9c1b3b3b"
+    }
+  ],
+  "whole_project_E7_person_recognition_reliability_PASS_claimed": false,
+  "closure": {
+    "actual_probe_exit": 0,
+    "actual_owner_exit": 0,
+    "survivors": 0,
+    "exact_tokens_retired": 4,
+    "selected_inodes": 13,
+    "writable_FDs": 0,
+    "SQL_opened": false
+  },
+  "reproduction": {
+    "tool_directory": "docs/validation-tools/image-transport-probe",
+    "CPP_source_sha256": "b1ece85e489d64043649b9af8ba6ec45db589beba1d6cd99bb536656e693a754",
+    "CMake_sha256": "31354d02c1412026aa7222d2a9abe49184a0345d4210e993012a27c8abbd5e2e",
+    "observed_ELF_sha256": "d823d38fe64a021c5b89fbc27e6b5a9155c5297b3766de017c3765615cb2fd11",
+    "configure_exit": 0,
+    "build_exit": 0,
+    "pre_ROS_self_test_checks": 11,
+    "pre_ROS_self_test_pass": true,
+    "raw_header_only_json": "docs/validation-tools/image-transport-probe/observed/comparison-20261203.json",
+    "raw_header_only_json_sha256": "12b51a465ada79d784ec7a2f20bde9117423d5a3f4b85d5ae27d648f43370548",
+    "criterion": "docs/validation-tools/image-transport-probe/criterion-20261203.json",
+    "criterion_sha256": "31d62357ce76119ec39896da91357c0c34dcf99c000f8ca24d027b7eea3606cb"
+  }
+}
