@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "synthetic_layout_fixture": false,
+  "source_identity": "67be38ea2c04770e557f8a5b053fc6e7f9d8eccfee940f168d9dd390b83d561b",
+  "source_commit": "3def53699030f0e0bce4a0a2a6010790bd616f15",
+  "scenario_id": "default-world",
+  "mission_status": "cancelled",
+  "default_scoring_pass": false,
+  "visually_inspected": true,
+  "generated_at_utc": "2026-12-04T00:12:25Z",
+  "inputs": [
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/data/assignment-closeout-default-20261204.json",
+      "sha256": "0670dbd08954591e6ca3ed5c7733d4c3a1260b43eea2809fe675ecafbc4fe1db"
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/data/assignment-closeout-default-score-20261204.json",
+      "sha256": "a1b2ebd8db8604dcdd7b71c558fe1db6ab66b25d0e2ab0bfdb0359948d10b249"
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/data/assignment-full04-performance-summary-20261203.json",
+      "sha256": "fb06cdd01f32dca69b321b2fdc58eff811dc719b336a79d561c49d1d6da9ff5e"
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/assets/coverage-metrics.json",
+      "sha256": "caaf371cfc19e57b9b67f6f168cc9a41e85bd7711053f419a5d67fbce3f53e27"
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/report.tex",
+      "sha256": "9d3f4c87ba01060281d515d7645d8562d6a36a661b8d07cc7dd0864d9e94305f"
+    },
+    {
+      "path": "/MRTP/CSE180/src/CSE_180_Project/docs/assets/coverage-plan.png",
+      "sha256": "03cbfc475fc2bc57658aa39f4adde97028da7012654af26dcaa65041d03f6560"
+    }
+  ],
+  "pdf": {
+    "path": "/MRTP/CSE180/src/CSE_180_Project/docs/report.pdf",
+    "pages": 2,
+    "bytes": 520580,
+    "sha256": "c22029edd65afbff0e3f9f46b4816e0564f8d21c7c688ef424ae26bba81e321b"
+  },
+  "render_directory": "/tmp/cse180-report.kaxRtr",
+  "visual_inspection": {
+    "reviewer": "Codex rendered-page inspection",
+    "at_utc": "2026-12-04T00:13:02Z",
+    "pages": 2,
+    "render_directory": "/tmp/cse180-report.kaxRtr",
+    "result": "Both pages viewed; readable table and map, no clipped text; partial status and unverified return explicit."
+  }
+}

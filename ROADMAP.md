@@ -9,33 +9,45 @@ The current text progress map and remaining sequence are in
 [finish-progress.md](docs/finish-progress.md). Historical session entries below
 retain their original scope; final acceptance must match the current source.
 
-## Active assignment closeout — revised December 3
+## Active assignment closeout — revised December 4
 
 The user explicitly replaced `CODEX_FINISH.md` with the original assignment in
 `README.md` as the completion scope. The current text map is
 [finish-progress.md](docs/finish-progress.md). Historical extended acceptance
 records remain unchanged; they are not an additional 34-gate delivery condition.
+The user now explicitly requests the report and ZIP **now**, stopping the long
+run and further trials. This closeout delivers the current implementation and
+honest measured results; it does not complete the unverified assignment checks.
 
 - [x] Implement/build the C++ search and Python detector, with simulated time.
 - [x] Inspect sensors/TF/Nav2 and measure detector range/settings.
 - [x] Choose hardcoded warehouse waypoints and save the annotated map.
 - [x] Verify median-depth projection, source-image TF, merging and RViz markers.
+- [x] Build the height filter, pass 23/23 perception cases and verify the bounded
+  ordinary added-person case (0.19888 m horizontal error, 112 source images).
 - [ ] Finish the actual default full search, find both people within about
   0.5 m, record false positives/counts and return to the starting pose.
-- [ ] Run and record added-person trials, including partial shelf occlusion
-  and a weak-coverage area; state observed misses and limitations honestly.
-- [ ] Produce and visually inspect the report PDF, at most two pages, with
-  inspection answers, map, detector settings/range, actual default error table
-  and one observed failure/cause.
-- [ ] Package the whole workspace, verify the ZIP/extraction build and provide
+  **Unverified; further long-run validation is not planned for this closeout.**
+- [ ] Run partial shelf-occlusion and weak-coverage added-person trials.
+  **Untested; no further trials are planned for this closeout.**
+- [x] Produce and visually inspect the report PDF, at most two pages, with
+  inspection answers, map, detector settings/range, actual partial results,
+  explicit unverified/untested items and one observed failure/cause.
+- [ ] Package the whole workspace, verify ZIP contents/integrity/extraction and provide
   the final demonstration commands and explanation checklist.
+  A separate extracted-workspace rebuild is not run in this fast closeout.
 
-The last default run was cancelled at 144/592 views after a false high-height
-track; its focused filter fix is under validation before a fresh full retry.
-Added trials can use bounded existing route
-subsets; no second full mission, second-start test or further fault/proof campaign
-is required. The older milestone/session entries below preserve their original
-scope and do not claim unobserved full-search success.
+Run 03 was cancelled at 144/592 views after a false high-height track; its
+focused filter fix built and passed the ordinary-person check. Run 04 closed
+as `cancelled/cancel_service` at **32/592 views**, after **935.902985535 wall
+seconds**. It confirmed one standing person from 10 images with **0.240909 m**
+horizontal error; the walking person was unvisited and has no current estimate.
+The robot stopped, all three cleanup flags were true, and the outside owner
+exited 1 with zero survivors. Full-route search and home return remain
+unverified. The actual [two-page report](docs/report.pdf) was rendered and both
+pages visually inspected. Whole-workspace ZIP preparation is the active work.
+The older milestone/session entries below preserve their original scope and do
+not claim unobserved full-search success.
 
 ## Verified starting point
 

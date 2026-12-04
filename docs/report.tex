@@ -14,6 +14,7 @@
 \begin{document}
 \begin{center}
 {\Large\bfseries Search the warehouse --- CSE180}\\[-1pt]
+{\small Partial submission: full route cancelled at user request; completion unverified.}\\[-1pt]
 \ReportStatus\\[-1pt]
 {\small Default scenario; source/configuration SHA-256 prefix \texttt{\ReportSource}.}
 \end{center}
@@ -27,58 +28,41 @@
 \topic{/rgbd\_camera/camera\_info} & \texttt{CameraInfo} & Common registered RGB-D calibration\\
 \bottomrule
 \end{tabularx}
-These three message types have prefix \texttt{sensor\_msgs/msg/}.
-All images use \topic{\ReportOpticalFrame}. The inspected Gazebo RGB-D sensor has a common viewpoint, 10 Hz camera rate
-and $1.25$ rad ($71.6^\circ$) horizontal FOV. Sensor/bridge inspection verified
-RGB/depth registration.
+Types above use prefix \texttt{sensor\_msgs/msg/}; frame \topic{\ReportOpticalFrame}.
+The registered RGB-D camera shares one viewpoint, 10 Hz rate and
+$1.25$ rad ($71.6^\circ$) horizontal FOV.
 $f_x=K[0]=\ReportFx$, $f_y=K[4]=\ReportFy$,
 $c_x=K[2]=\ReportCx$, $c_y=K[5]=\ReportCy$; distortion is zero.
-For optical-axis depth $d$ in meters:
-\[X=(u-c_x)d/f_x,\qquad Y=(v-c_y)d/f_y,\qquad Z=d.\]
-Optical $x$ points right (base $-y$), $y$ down (base $-z$), and $z$ forward
-(base $+x$). These axes follow image columns, rows and viewing depth; the
-base uses forward/left/up. The measured optical origin in base is
-$(-0.0596,0,0.24353)$ m, quaternion $(-0.5,0.5,-0.5,0.5)$.
+For optical-axis depth $d$ in meters, $X=(u-c_x)d/f_x$,
+$Y=(v-c_y)d/f_y$, $Z=d$. Optical $x$ points right (base $-y$), $y$ down
+(base $-z$), $z$ forward (base $+x$); the base uses forward/left/up.
 Depth is \texttt{32FC1} meters; no-return $+\infty$ was observed.
 NaN, nonpositive and out-of-range samples are rejected.
 
-The map is \topic{/map}, \texttt{nav\_msgs/msg/OccupancyGrid}. Actual AMCL pose is
-\topic{\ReportAmclTopic}, \texttt{geometry\_msgs/msg/}\allowbreak\texttt{PoseWithCovarianceStamped},
-QoS \texttt{\ReportAmclQos}; \topic{/amcl} is a node name here, not the pose topic.
-{\small\raggedright Nav2 action servers: \topic{navigate\_to\_pose}, \topic{spin},
-\topic{compute\_path\_to\_pose}, \topic{compute\_path\_through\_poses},
-\topic{navigate\_through\_poses}, \topic{follow\_path}, \topic{follow\_waypoints},
-\topic{backup}, \topic{drive\_on\_heading}, \topic{wait}, \topic{smooth\_path},
-\topic{assisted\_teleop}, \topic{compute\_route}, \topic{compute\_and\_track\_route},
-\topic{follow\_gps\_waypoints}, \topic{dock\_robot}, \topic{undock\_robot}.\par}
-MRTP provides \texttt{GoToPose}, \texttt{Spin}, \texttt{IsTaskComplete},
-\texttt{GetResult}, \texttt{CancelTask}, \texttt{SetInitialPose} and
-\texttt{WaitUntilNav2Active}. The C++ mission visits the route, records its
-localized starting pose and returns there. A supervised worker keeps MRTP's
-internal spins from blocking perception.
+Map: \topic{/map} (\texttt{nav\_msgs/msg/OccupancyGrid}); AMCL: \topic{\ReportAmclTopic}.\\
+Type: \texttt{geometry\_msgs/msg/PoseWithCovarianceStamped};
+QoS \texttt{\ReportAmclQos}.\\
+Main Nav2 servers: \topic{navigate\_to\_pose}, \topic{spin}, \topic{compute\_path\_to\_pose}.\\
+MRTP: \texttt{GoToPose}, \texttt{Spin}, \texttt{IsTaskComplete}, \texttt{GetResult},
+\texttt{CancelTask}. A worker isolates internal spins;
+the full API/server list is in \texttt{docs/sensor-contract.md}.
 
 \heading{Detection and calibrated map positions}
-YOLOv8n uses CPU, confidence \ReportThreshold{} in both nodes,
+YOLOv8n CPU uses confidence \ReportThreshold{} in both nodes,
 \ReportThreads{} thread(s), requested size \ReportInferenceSize{} and a
-\ReportRateCap{} simulated Hz cap. Earlier inference used FP32
-$[1,3,480,640]$ from $320\times240$ RGB. At $13.94$ m, matched
-$0.35/0.50/0.65$ trials recognized the frontal view; lowering to $0.35$
-still missed the side view. We retain $0.5$ to keep weaker recorded frontal
-scores: the $19.96$ m score was $0.632$, below $0.65$ (that comparison is
-analytic, not a separately executed far-range/$0.65$ trial).
+\ReportRateCap{} simulated Hz cap; earlier tensor FP32 $[1,3,480,640]$.
+Lowering confidence to $0.35$ still missed the $13.94$ m side view.
+Historical ten-image trials required $8/10$ recognition and localization
+within $0.5$ m under the old $0.3$--$100$ m depth filter. Seeded side repeats
+at $8.60$--$8.74$ m passed; unseeded $8.74$ m errors were $0.590$--$0.675$ m.
+Sides at $11.34/13.94$ m and cropped $2.058$ m views missed; a frontal
+$19.96$ m case passed. Current depth is $0.3$--$10$ m, separate from the
+conditional $2.7$--$8$ m planning range; no new formal sweep is claimed.
 
-The historical ten-source-image criterion required $8/10$ recognition and
-$8/10$ localizations within $0.5$ m, using the old $0.3$--$100$ m depth filter.
-Three side-view repeats at $8.60$--$8.74$ m passed after validation-only pose
-initialization; unseeded $8.74$ m errors were $0.590$--$0.675$ m despite
-recognition. Side views at $11.34$ and $13.94$ m missed; one favorable frontal
-$19.96$ m view passed. Current depth filtering is $0.3$--$10$ m, not a measured
-recognition range. The route uses a conditional $2.7$--$8$ m planning range.
-Cropped $2.058$ m views missed; no formal range sweep followed the cap change.
-
-During the initial independent representative probe (\ReportProbeWall{} wall s),
-\ReportProcessedCount{} distinct processed source-image stamps gave \ReportRate.
-Source-to-arrival age was \ReportLatency; this probe is not the whole mission.
+The representative \ReportProbeWall{} wall-s probe received
+\ReportProcessedCount{} processed source stamps at \ReportRate.
+Source-to-arrival age: \ReportLatency. This is not whole-mission coverage;
+one RGB source was unavailable to the receiver, so input completeness is unproved.
 The C++ localizer keeps $8$ s/160 depth frames and matches within $20$ ms.
 It takes the median in a clipped central $50\%$ ROI with at least 25 valid
 pixels/$25\%$ support, then projects and transforms at the RGB source time.
@@ -89,7 +73,7 @@ map $z=0$; elevated people require adjusted limits.
 Points within $0.6$ m update a running average; two distinct
 images confirm a stable RViz ID. Close people can merge into one track.
 
-\heading{Actual default full-route result --- independent one-to-one scoring}
+\heading{Current partial default run --- independent one-to-one scoring}
 Status \textbf{\ReportMissionStatus}: \ReportReason.
 Views: \ReportViewCounts. Duration: \ReportSimDuration{} simulated s /
 \ReportWallDuration{} wall s. \ReportMatchCounts.
@@ -106,16 +90,21 @@ from Gazebo; these positions are not search inputs. One-to-one scoring checks
 both people within $0.5$ m, at least two images each and no extra confirmed tracks.
 Recorded home: \ReportHome. Return xy/yaw errors: \ReportReturn.
 Declared return gates are $0.25$ m and $0.10$ rad; stopped flag: \ReportStopped.
+The user-requested cancellation leaves full-route completion and home return
+unverified. A MISS row means no estimate before cancellation, not failure of a
+completed warehouse search. The walking person's area was unvisited; it has no
+current estimate.
+
+Separately, an ordinary added-person view at $3.578$ m gave $10/10$ recognition
+(recorded confidence about $0.694$) and actual Search marker error $0.199$ m.
+Partial-shelf and weak-area added-person trials remain unverified.
 
 \heading{Observed failures and limitations}
-An earlier attempt stopped at $47/592$ views after cropped-person ROIs sampled
-$18$ m wall depth under the old $100$ m filter, motivating the $10$ m cap.
-Run 03 was cancelled at $144/592$ after an extra track confirmed from two images
-at map $z\approx3.287$ m. RGB was not recorded, so its cause remains unproved.
-This motivated the height band; false points within it remain possible.
-A historical partly hidden shelf view at $5.741$ m returned no box.
-These earlier failures are separate from the table above; recognition,
-usable person depth and accurate AMCL localization remain distinct limitations.
+An older $47/592$ run sampled $18$ m background wall in cropped-person ROIs
+under the $100$ m filter, motivating the $10$ m cap. Run 03 stopped at
+$144/592$ after a two-image extra at map $z\approx3.287$ m; RGB was not recorded,
+so its cause is unproved. The height band cannot reject all plausible-height
+false points. A historical $5.741$ m shelf-occluded view missed.
 
 \newpage
 \begin{center}
@@ -141,9 +130,7 @@ the count. These figures predict viewing opportunities, not person recognition.
 The map legend uses a coarser $0.15$ m grid; these metrics use the native grid.
 Shelf occlusion and missed robot poses can still leave people unseen.
 
-\textbf{Evidence.} Inputs: \ReportEvidenceFiles.
-See \texttt{docs/sensor-contract.md}, \texttt{docs/detector-range.md},
-\texttt{docs/coverage-plan.md} and \texttt{docs/mission-validation.md}.
-Adjacent provenance records the actual inputs. The demonstration explains the
-coordinate conversion, image-time TF, merge rule, route and return home.
+\textbf{Evidence.} Adjacent PDF provenance lists and hashes the actual inputs.
+Detailed inspection, range, route and mission notes are in \texttt{docs/}.
+The demonstration explains projection, image-time TF, merging and home return.
 \end{document}

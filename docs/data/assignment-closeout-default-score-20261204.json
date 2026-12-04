@@ -1,0 +1,51 @@
+{
+  "diagnostic_only": false,
+  "estimate_count": 1,
+  "extra_confirmed_tracks": [],
+  "horizontal_tolerance_m": 0.5,
+  "invalid_estimates": [],
+  "matched_count": 1,
+  "matches": [
+    {
+      "estimate": {
+        "id": 0,
+        "last_source_ns": 8758902000000,
+        "observations": 10,
+        "x": 1.2399646758527294,
+        "y": -0.97869200148561,
+        "z": 0.7641261368955232
+      },
+      "estimate_index": 0,
+      "horizontal_error_m": 0.24090885508381535,
+      "truth": {
+        "id": "default-standing",
+        "model": "Person 1 - Standing",
+        "x": 1.0,
+        "y": -1.0,
+        "yaw": 1.57,
+        "z": 0.0
+      },
+      "truth_index": 0
+    }
+  ],
+  "minimum_distinct_images": 2,
+  "misses": [
+    {
+      "id": "default-walking",
+      "model": "Person 2 - Walking",
+      "x": -12.0,
+      "y": 15.0,
+      "yaw": 0.0,
+      "z": 0.0
+    }
+  ],
+  "mission_completion_pass": false,
+  "mission_path": "/MRTP/CSE180/src/CSE_180_Project/docs/data/assignment-closeout-default-20261204.json",
+  "mission_status": "cancelled",
+  "pass": false,
+  "person_scoring_pass": false,
+  "scenario_id": "default-world",
+  "scenario_kind": "required_success",
+  "source_identity": "67be38ea2c04770e557f8a5b053fc6e7f9d8eccfee940f168d9dd390b83d561b",
+  "truth_count": 2
+}

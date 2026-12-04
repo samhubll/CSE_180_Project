@@ -4,6 +4,12 @@ The active specification is the original [README](../README.md). The extended
 `CODEX_FINISH.md` suite is historical and is not the completion checklist.
 No incomplete run below is a completed default-world search.
 
+On December 4 the user explicitly requested **report and ZIP closeout now**
+and stopping the long run. No further motion or added-person trials are planned.
+The ordinary added-person case is verified below; partial shelf-occlusion and
+weak-coverage cases are **untested**. Full-route search and recorded-home return
+remain **unverified** and will be labeled that way in the delivery.
+
 ## Default-world run 02: interrupted
 
 Production source stayed `9df914ef…`. The run failed safely at **124/592 views**
@@ -127,9 +133,9 @@ marker CLI attempt exited **124** with an invalid-context error after a host
 clock jump; its retry exited **0**. Search's recorded rejections are retained:
 `depth_header_or_age=12`, `stale_future_or_clock_not_ready=1`, and `stale_image=3`.
 The owned fixture was removed and verified absent by the native-pose fixture
-helper (exit **0**). The full
-default mission, partly hidden and weak-coverage trials, final report and
-workspace ZIP remain pending.
+helper (exit **0**). The full default mission remains unverified; partly hidden
+and weak-coverage trials are untested and will not be run for this closeout.
+The final report and workspace ZIP are being prepared.
 
 Concise evidence: [height-filter results](data/assignment-height-filter-20261203.json)
 and [reviewed ordinary-person frame](assets/assignment-added-ordinary-20261203.png).
@@ -150,9 +156,9 @@ The partial Search estimates above are separate from this observer window;
 completed full-search scoring remains pending. The raw observer JSON is
 `/tmp/cse180-validation/20261203-assignment-default-full-03/performance.json`.
 
-## Default-world run 04: active
+## Default-world run 04: cancelled for requested closeout
 
-The normal full launcher is now running the height-filter build (`67be38ea…`):
+The normal full launcher started the height-filter build (`67be38ea…`):
 
 ```bash
 bash scripts/project.sh mission full \
@@ -160,8 +166,23 @@ bash scripts/project.sh mission full \
 ```
 
 The ordinary fixture was verified absent before startup, leaving the two native
-default people. Startup recorded the actual localized home. The full result,
-default one-to-one accuracy and recorded-home return are still **unverified**.
+default people. Startup recorded the localized home as
+`(-4.490954182791199,-12.49490040698532, yaw=1.592492750101412)`.
+At the user's direction, the run closed as **`cancelled`**, reason
+**`cancel_service`**, at **32/592 views**, after **935.902985535 wall seconds /
+793.8 simulated seconds**. The cancel service exited **0**. Stopped motion and
+all three cleanup booleans were true; the outside owner exited **1** with
+zero survivors.
+
+The final result confirmed standing-person ID 0 at
+`(1.2399646758527294,-0.97869200148561,0.7641261368955232)` m from **10 distinct
+source images**, last source timestamp `8758902000000` ns. Horizontal error
+against validation truth `(1,-1)` is **0.24090885508381532 m**, calculated as
+`hypot(x-1,y+1)`. The walking person was unvisited and has **no current estimate**;
+this is not a measured detector miss. Both-person full-search accuracy and
+recorded-home return are **unverified**. The return error is recorded as `-1`,
+an unverified sentinel rather than a measured negative error. The report and
+ZIP will preserve this cancelled partial result; no further run is planned.
 
 One read-only C++ `environment_probe` collected 120.002454 wall seconds during
 motion with simulated time and the same source identity. It received 204 distinct

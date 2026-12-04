@@ -1,17 +1,19 @@
 # Project setup
 
-The active completion scope is the original assignment in [README.md](README.md),
-as requested by the user on December 3. The C++ mission/perception implementation
-and detector are built; the current default full run, added-person observations,
-actual two-page report and whole-workspace ZIP still need their observed results.
-See [the current progress map](docs/finish-progress.md). Historical
-`CODEX_FINISH.md` fault/proof campaigns are preserved as optional evidence.
+The reference specification is the original assignment in [README.md](README.md).
+On December 4 the user requested the report and workspace ZIP immediately,
+with the long route stopped and full-route validation explicitly unverified.
+The closed run completed 32/592 views and confirmed the standing person within
+0.241 m; the walking person and recorded-home return remain unverified.
+See [the current progress map](docs/finish-progress.md) and
+[actual evidence](docs/assignment-validation.md). Historical `CODEX_FINISH.md`
+fault/proof campaigns are optional records.
 
 The C++ `search` node now contains perception and an explicit autonomous mission
-controller. Its default mode remains **stationary perception**. The default
-full-route search and home return, bounded ordinary/partly hidden/weak-coverage
-observations, the final report and submission ZIP need their recorded results.
-Implemented code and an earlier passing perception test are not full-mission evidence.
+controller. Its default mode remains **stationary perception**. The prescribed
+build, 23 C++ perception checks and bounded ordinary-person trial passed.
+Partly hidden and weak-coverage added-person cases remain untested in this
+closeout. Implemented code and these bounded checks are not full-mission evidence.
 See [ROADMAP.md](ROADMAP.md) and the [implementation record](docs/implementation-progress.md).
 
 ## Environment and build
@@ -379,8 +381,24 @@ the complete report command.
 
 Verify at most two pages, every required section, actual full-world results,
 and legible/unclipped rendered pages. Report source alone is not PDF/layout
-acceptance. A default full-mission table, final PDF inspection and submission
-artifact verification remain pending until their evidence is recorded.
+acceptance. The December 4 [report PDF](docs/report.pdf) contains the actual
+partial default result; both pages were rendered and visually inspected.
+It explicitly labels the cancelled route and unverified home return.
+
+For the archived December 4 **partial** result, regenerate the score at the
+current extraction path before rebuilding its report:
+
+```bash
+source scripts/ros-env.bash
+report_work=$(mktemp -d /tmp/cse180-partial-report.XXXXXX)
+"$CSE180_WS/install/search/lib/search/score_mission" \
+  "$CSE180_PROJECT_ROOT/docs/data/assignment-closeout-default-20261204.json" \
+  "$CSE180_PROJECT_ROOT/docs/scenarios.json" default-world "$report_work/score.json"
+# Expected scorer exit 1: the stored run was cancelled, not a complete search.
+bash scripts/render-report.sh docs/data/assignment-closeout-default-20261204.json \
+  "$report_work/score.json" docs/data/assignment-full04-performance-summary-20261203.json \
+  docs/assets/coverage-metrics.json "$report_work/report.pdf"
+```
 
 ```bash
 bash scripts/package-workspace.sh
@@ -403,6 +421,12 @@ not silently omitted. `--no-extracted-build` leaves packaging incomplete and
 returns nonzero. The external ROS Jazzy/course MRTP overlay and detector
 setup are documented dependencies, not archived cached-install substitutes.
 Keep generated ZIPs and large raw artifacts out of source commits.
+
+The requested December 4 fast closeout uses `--no-extracted-build`: ZIP
+integrity, required paths and separate extraction are checked, but a new build
+of the extracted six-package workspace is not run. That flag deliberately
+leaves the strict packaging tool's overall `pass=false` and a nonzero exit;
+read its individual archive checks rather than claiming a rebuild PASS.
 
 ## Recreate detector dependencies
 
