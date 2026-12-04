@@ -16,6 +16,17 @@ Partly hidden and weak-coverage added-person cases remain untested in this
 closeout. Implemented code and these bounded checks are not full-mission evidence.
 See [ROADMAP.md](ROADMAP.md) and the [implementation record](docs/implementation-progress.md).
 
+The delivered files are [the two-page PDF](docs/report.pdf) and
+`/MRTP/submissions/CSE180-assignment-closeout-20261204.zip` (11,081,505 bytes).
+The [package receipt](docs/data/assignment-closeout-package-20261204.json)
+records verified ZIP integrity, all six source packages, the report and separate
+extraction; the extracted rebuild was not run. To copy the archive to a Windows
+host, run Docker's copy command from the host:
+
+```powershell
+docker cp mrtp-jazzy:/MRTP/submissions/CSE180-assignment-closeout-20261204.zip .
+```
+
 ## Environment and build
 
 Open this repository in the `mrtp-jazzy` course Docker container:

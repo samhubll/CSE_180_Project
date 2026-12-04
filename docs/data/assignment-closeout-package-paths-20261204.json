@@ -1,0 +1,22 @@
+{
+  "whole_workspace": true,
+  "source_packages": 6,
+  "package_paths": [
+    "src/CSE_180_Project/detector/package.xml",
+    "src/CSE_180_Project/search/package.xml",
+    "src/gotogoal/package.xml",
+    "src/patrol/package.xml",
+    "src/safedrive/package.xml",
+    "src/scout/package.xml"
+  ],
+  "report_pdfs": [
+    "CSE180/src/CSE_180_Project/docs/report.pdf"
+  ],
+  "missing_required_paths": [
+
+  ],
+  "unsafe_paths": [
+
+  ],
+  "expected_paths_verified": true
+}

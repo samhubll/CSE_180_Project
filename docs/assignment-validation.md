@@ -199,3 +199,26 @@ The [aggregate observer evidence](data/assignment-full04-performance-summary-202
 retains every aggregate field, flags and the original JSON hash; the 204 detailed
 image records remain in the raw run directory. This short observer is not a
 full-route success result.
+
+## Delivered artifacts — December 4
+
+The actual [report PDF](report.pdf) rendered successfully to **two pages** with
+no overfull boxes; both rendered pages were visually inspected. Its SHA256 is
+`c22029edd65afbff0e3f9f46b4816e0564f8d21c7c688ef424ae26bba81e321b`.
+The table comes from the preserved [cancelled run](data/assignment-closeout-default-20261204.json)
+and its [actual C++ score](data/assignment-closeout-default-score-20261204.json).
+The score's exit 1 and incomplete flags remain unchanged.
+
+The whole-workspace ZIP is
+`/MRTP/submissions/CSE180-assignment-closeout-20261204.zip`, **11,081,505 bytes**,
+SHA256 `109b64d1bcc6f0b9a5679fc77a65c214ddb5600ad79bbf07e62f869c70ef1909`.
+It was packaged from commit `c6e2839`. Integrity, all six package paths, the
+report path and separate extraction passed. Hashing the PDF inside the ZIP
+gave the exact PDF hash above; extracted source identity matched `67be38ea…`.
+
+The fast closeout used `--no-extracted-build`. A separate rebuild was **not
+run** (`build=125`); the strict packaging script therefore exited **1** and
+retained `pass=false`. The [raw packaging receipt](data/assignment-closeout-package-20261204.json)
+and [path inventory](data/assignment-closeout-package-paths-20261204.json) preserve
+these results. Artifact delivery does not complete the unverified full route,
+walking-person result, home return or remaining added-person cases.

@@ -19,9 +19,9 @@ search. No further motion or added-person trials are planned. Historical
    ↓
 [done] Actual 2-page report PDF; render and visual inspection passed
    ↓
-[HERE] Whole six-package workspace ZIP; integrity, contents and extraction
+[done] Whole six-package workspace ZIP; integrity, contents and extraction
    ↓
-[next] Deliver files, demonstration commands and explicit limitations
+[done] Deliver files, demonstration commands and explicit limitations
 
 [UNVERIFIED] Complete default full route, both-person result and return home
 [UNTESTED] Partly hidden and weak-coverage added-person cases
@@ -53,9 +53,15 @@ recognition guarantee. See [detector measurements](detector-range.md),
 [perception](perception.md) and [coverage plan](coverage-plan.md).
 
 [The report](report.pdf) is two pages; both rendered pages were inspected for
-readable text/table/map and clipping. The final ZIP is being prepared. The
+readable text/table/map and clipping. The ZIP is
+`/MRTP/submissions/CSE180-assignment-closeout-20261204.zip` (11,081,505 bytes).
+It includes all six source packages and the exact inspected PDF. ZIP integrity,
+required paths, separate extraction and extracted source identity passed.
+The [package receipt](data/assignment-closeout-package-20261204.json) retains
+the SHA256 and individual check results. The
 separate extracted-workspace rebuild is intentionally not run for fast delivery
-and must not be claimed as passed. The archive must include search,
+and must not be claimed as passed. The strict packager therefore returns 1
+and retains `pass=false`. The archive includes search,
 detector, gotogoal, patrol, safedrive and scout; see [SETUP](../SETUP.md) and the
 [package inventory](package-readiness-20261203.md). The previous 4–5 hour estimate
 was for another full route and no longer describes the requested closeout.

@@ -33,7 +33,7 @@ honest measured results; it does not complete the unverified assignment checks.
 - [x] Produce and visually inspect the report PDF, at most two pages, with
   inspection answers, map, detector settings/range, actual partial results,
   explicit unverified/untested items and one observed failure/cause.
-- [ ] Package the whole workspace, verify ZIP contents/integrity/extraction and provide
+- [x] Package the whole workspace, verify ZIP contents/integrity/extraction and provide
   the final demonstration commands and explanation checklist.
   A separate extracted-workspace rebuild is not run in this fast closeout.
 
@@ -45,7 +45,11 @@ horizontal error; the walking person was unvisited and has no current estimate.
 The robot stopped, all three cleanup flags were true, and the outside owner
 exited 1 with zero survivors. Full-route search and home return remain
 unverified. The actual [two-page report](docs/report.pdf) was rendered and both
-pages visually inspected. Whole-workspace ZIP preparation is the active work.
+pages visually inspected. The whole six-package workspace ZIP passed integrity,
+required-path and separate-extraction checks; its extracted source identity
+matches. The extracted rebuild was intentionally not run, so the strict
+packaging tool's overall result remains false. See
+[the actual package receipt](docs/data/assignment-closeout-package-20261204.json).
 The older milestone/session entries below preserve their original scope and do
 not claim unobserved full-search success.
 
